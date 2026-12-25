@@ -1,1 +1,1 @@
-{ "framework": null, "installCommand": "", "buildCommand": "node build.js", "outputDirectory": "public" }
+{ "framework": null, "installCommand": "", "buildCommand": "node build.js", "outputDirectory": "public", "cleanUrls": true }
