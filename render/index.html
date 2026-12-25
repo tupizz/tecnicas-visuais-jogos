@@ -6,7 +6,10 @@ gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,n
 const only=new URLSearchParams(location.search).get('only');let log=[];
 for(const k in T){if(only&&!only.split(',').includes(k))continue;try{const p=gl.createProgram();gl.attachShader(p,sh(gl.VERTEX_SHADER,'attribute vec2 a;void main(){gl_Position=vec4(a,0,1);}'));
 gl.attachShader(p,sh(gl.FRAGMENT_SHADER,C+T[k]+`
-void main(){vec3 s=vec3(0);float H2=S.x*.5;ON=step(H2,gl_FragCoord.x);for(int i=0;i<2;i++)for(int j=0;j<2;j++){vec2 f=gl_FragCoord.xy+vec2(i,j)*.5-.25;f.x-=ON*H2;s+=clamp(r((f-vec2(H2,S.y)*.5)/(S.y*.5)),0.,1.);}s*=.25;if(abs(gl_FragCoord.x-H2)<2.)s=vec3(1);gl_FragColor=vec4(s,1);}`));
-gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw gl.getProgramInfoLog(p);gl.useProgram(p);gl.enableVertexAttribArray(0);gl.bindAttribLocation(p,0,'a');gl.vertexAttribPointer(gl.getAttribLocation(p,'a'),2,gl.FLOAT,false,0,0);gl.uniform2f(gl.getUniformLocation(p,'S'),W,HH);gl.viewport(0,0,W,HH);gl.drawArrays(gl.TRIANGLES,0,3);
-const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.88));await fetch('/save/'+k,{method:'POST',body:b});}catch(e){log.push(k+': '+e)}}
+uniform float MODO;
+void main(){vec3 s=vec3(0);float H2=S.x*.5;float lado=step(H2,gl_FragCoord.x);ON=MODO<0.?lado:MODO;for(int i=0;i<2;i++)for(int j=0;j<2;j++){vec2 f=gl_FragCoord.xy+vec2(i,j)*.5-.25;f.x-=MODO<0.?lado*H2:0.;s+=clamp(r((f-vec2(H2,S.y)*.5)/(S.y*.5)),0.,1.);}s*=.25;if(MODO<0.&&abs(gl_FragCoord.x-H2)<2.)s=vec3(1);gl_FragColor=vec4(s,1);}`));
+gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw gl.getProgramInfoLog(p);gl.useProgram(p);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(gl.getAttribLocation(p,'a'),2,gl.FLOAT,false,0,0);
+// Cartão com as duas metades, depois uma imagem grande de cada lado.
+for(const [nome,w,h,modo] of [[k,960,400,-1],[k+'-sem',960,800,0],[k+'-com',960,800,1]]){c.width=w;c.height=h;gl.viewport(0,0,w,h);gl.uniform2f(gl.getUniformLocation(p,'S'),modo<0?w:w*2,h);gl.uniform1f(gl.getUniformLocation(p,'MODO'),modo);gl.drawArrays(gl.TRIANGLES,0,3);
+const b=await new Promise(r=>c.toBlob(r,'image/jpeg',modo<0?.88:.84));await fetch('/save/'+nome,{method:'POST',body:b});}}catch(e){log.push(k+': '+e)}}
 await fetch('/done',{method:'POST',body:log.join('\n')||'ok'});document.getElementById('s').textContent=log.length?log.join(' | '):'Pronto: imagens salvas em public/img'})()</script>

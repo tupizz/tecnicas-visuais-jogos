@@ -12,7 +12,7 @@ http.createServer((req, res) => {
     const parts = [];
     req.on('data', d => parts.push(d)).on('end', () => {
       const body = Buffer.concat(parts);
-      const name = url.match(/^\/save\/([a-z]+)$/)?.[1];
+      const name = url.match(/^\/save\/([a-z]+(?:-sem|-com)?)$/)?.[1];
       if (name) fs.writeFileSync(path.join(root, 'public/img', `${name}.jpg`), body);
       if (url === '/done') console.log(String(body));
       res.end();
