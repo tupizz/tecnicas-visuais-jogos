@@ -44,11 +44,11 @@ export const tempo={
         robo(x,y,i<8?verde:ambar);
         if(i>=8){ponto(x+19,y-17,11,'#f7e6b5');linha(x+19,y-24,x+19,y-17,'#20232a');linha(x+19,y-17,x+24,y-14,'#20232a')}
       }
-      return [max(0,a-8),'na fila',Math.ceil(a/8)+' rodada(s) para atender todos'];
+      return [max(0,a-8),'na fila',a<=8?'Uma rodada atende todos':Math.ceil(a/8)+' rodadas para atender todos'];
     }),
   gpu:estudo('Cada luz adiciona um cálculo a cada ponto do piso. Veja quais regiões recebem mais luz e confira o total no modelo simplificado.', ['Luzes',2,7,'',1],
     ({caixa,ponto,halo},n,b,grade)=>{
-      const fontes=Array.from({length:n},(_,i)=>[76+(i*229)%600,60+i*43%247,[paleta[i%4],[1,.35,.42],[.45,1,.64],[.46,.56,1]][1+i%3]]);
+      const fontes=Array.from({length:n},(_,i)=>[76+(i*229)%600,60+i*43%247,[[1,.35,.42],[.45,1,.64],[.46,.56,1]][i%3]]);
       for(let y=0;y<360;y+=9)for(let x=0;x<720;x+=9){
         const rgb=[12,20,30];
         for(const [u,v,cor] of fontes){
@@ -74,7 +74,7 @@ export const tempo={
     }),
   cadencia:estudo('Os dois robôs chegam juntos. Aumente a irregularidade para ver o segundo segurar a pose e saltar à frente. Os traços marcam as entregas.', ['Irregularidade',56,92,'%'],
     ({grade,robo,linha,texto},a,b,m,t)=>{
-      grade();const f=(.36+t/4)%1;
+      grade();const f=(.305+t/4)%1;
       for(let j=0;j<2;j++){
         const y=98+j*161,col=j?ambar:verde;
         texto(j?'Irregular':'Regular',40,y-45,col);let pos=0;
@@ -142,7 +142,7 @@ export const tempo={
         const x=s*i,y=s*j;
         const cor=y>250+25*sin(x/60)?'#112a32':y>154+37*sin(x/51)+22*cos(x/26)?'#754259':
           hypot(x-532,y-122)<67?'#fff5c8':'hsl('+(226+y*.74)%360+' 65% '+(42+y/7)+'%)';
-        caixa(x,y,s-.4,s-.4,cor);
+        caixa(x,y,s>5?s-.4:s+.3,s>5?s-.4:s+.3,cor);
       }
       return [(w*w/2).toLocaleString('pt-BR'),'pixels',w+' × '+w/2+' por quadro'];
     }),

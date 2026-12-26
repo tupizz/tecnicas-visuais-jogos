@@ -5,7 +5,8 @@ export const mundo={
     ({c,linha,oval,ponto,vale,grade},n,ang,estrutura)=>{
       if(estrutura)grade();else vale();
       const r=sorteio(71);
-      function galho(x,y,d,comp,k){
+      function galho(x,y,d,comp,k,codigo){
+        const ramo=sorteio(codigo*701);
         const u=x+cos(d)*comp,v=y+sin(d)*comp;
         const esp=1+20*.65**k;
         linha(x,y,u,v,estrutura?verde:'#281530',esp);
@@ -18,10 +19,11 @@ export const mundo={
           }
           return;
         }
-        for(const sinal of [-1,1])galho(u,v,d+sinal*ang*grau*(.68+.58*r()),comp*(.68+r()*.11),k+1);
+        for(const sinal of [-1,1])galho(u,v,d+sinal*ang*grau*(.68+.58*ramo()),comp*(.68+ramo()*.11),k+1,codigo*2+(sinal>0?1:0));
       }
       c.lineCap='round';
-      galho(334,311,-1.61,89,0);
+      c.save();c.translate(334,0);c.scale(1.25,1);
+      galho(0,311,-1.61,76,0,1);c.restore();
       if(!estrutura){
         for(let i=0;i<185;i++)oval(337+(r()-.5)*419,306+r()*53,3.3,1.4,i%3?'#cc506e':'#ffbfba',-r());
         for(let i=0;i<60;i++)oval(360+(r()-.5)*449,130+r()*158,3,1.4,'#ffe0ca',r()*3);
@@ -70,7 +72,7 @@ export const mundo={
         if(i===6)borda(x-50,y-50,100,100,verde,4);
         op.forEach((p,k)=>{
           const u=op.length===1?x:x+(k%3-1)*30,v=op.length===1?y:y+(floor(k/3)-.5)*37;
-          for(let j=0;j<4;j++)if((1<<j)&p)linha(u,v,u+sin(j*PI/2)*(i===6?50:12),v-cos(j*PI/2)*(i===6?50:12),i===6?verde:gelo,i===6?13:5);
+          for(let j=0;j<4;j++)if((1<<j)&p)linha(u,v,u+sin(j*PI/2)*(op.length===1?50:12),v-cos(j*PI/2)*(op.length===1?50:12),i===6?verde:gelo,op.length===1?13:5);
         });
       });
       return [cel.reduce((s,o)=>s+6-o.length,0),'opções excluídas','A primeira peça fica em verde'];
@@ -104,14 +106,15 @@ export const mundo={
     ({caixa,grad,oval,halo,ponto},n,vida,_,t)=>{
       caixa(0,0,720,360,grad(0,360,'#081322','#42253d'));
       oval(360,319,147,15,'#0c1221');halo(360,288,108,'#ff723885');
-      const r=sorteio();let vivos=0;
+      const r=sorteio();
       for(let i=0;i<n*vida/10;i++){
         const v=(t+i/n)%(vida/10),x=360+(r()-.5)*286*v,y=312-(200+r()*207)*v+161*v*v;
+        const raio=2+r()*3;
         if(y>=321)continue;
         if(i%3===0)halo(x,y,20,'#f8794555');
-        oval(x,y,2+r()*3,6,v<.5?'#fff6ac':v<1?'#ffa555':rosa,x>360?.5:-.5);vivos++;
+        oval(x,y,raio,6,v<.5?'#fff6ac':v<1?'#ffa555':rosa,x>360?.5:-.5);
       }
-      return [vivos,'faíscas visíveis','Vida máxima de '+decimal(vida/10)+' s'];
+      return [Math.ceil(n*vida/10),'faíscas no ciclo','Vida máxima de '+decimal(vida/10)+' s'];
     },{extra:['Vida em décimos',12,20,'',3],animado:true}),
   deformacao:estudo('Aumente a rajada. O deslocamento cresce da raiz à ponta e chega mais tarde às touceiras da direita.', ['Vento',48,100,'%'],
     ({c,vale,grade,ponto,linha},a,b,malha,t)=>{
@@ -131,7 +134,7 @@ export const mundo={
           if(malha)ponto(x,y,f===1/6?5:3,f===1/6?ambar:gelo);
         }
       }
-      return [0,'desvio na raiz','Força da rajada em '+a+'%'];
+      return [a,'% de vento','Raízes fixas · sem deslocamento na base'];
     },{modo:'Vértices',animado:true}),
   quaternion:estudo('Percorra o arco entre as duas orientações. A nave cruza o zero pelo caminho curto. Compare com a leitura direta dos graus.', ['Interpolação',32,100,'%'],
     ({c,grade,linha,ponto,forma,texto},a,b,longo)=>{
@@ -147,7 +150,7 @@ export const mundo={
       texto('300°',150,113);texto('60°',510,113);
       return [decimal(ang%360),'°',longo?'Ângulo linear · 240°':'Arco curto · 120° em torno de um eixo'];
     },{modo:'Giro longo'}),
-  passo:estudo('Troque a frequência da física. Cada ponto marca uma atualização no salto de um segundo. A curva contínua serve de referência.', ['Física',12,60,'Hz',4],
+  passo:estudo('Troque a frequência da física. Cada ponto marca uma atualização no salto de um segundo. A curva contínua serve de referência.', ['Física',12,60,'Hz',8],
     ({grade,ponto,linha,robo},a)=>{
       grade();
       for(let i=0;i<=200;i++)ponto(55+3*i,241-187*4*i*(200-i)/40000,1.8,'#466581');
@@ -155,7 +158,7 @@ export const mundo={
       for(let i=0;i<=a;i++){
         const x=55+600*i/a;
         if(i<a){ponto(x,y,5,ambar);v-=1496/a;y-=v/a}
-        else robo(x,min(326,y-17));
+        else robo(x,y-17);
       }
       linha(0,241,720,241,gelo);
       return [decimal(1000/a),'ms por passo','Euler semi-implícito · sem colisão com o chão'];

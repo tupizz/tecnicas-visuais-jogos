@@ -18,9 +18,9 @@ function bandeira({caixa,forma,linha},x,ativa){
   forma(ativa?verde:ambar,x,142,x+65,154,x+45,170,x+65,188,x,180);
 }
 // Busca no grafo de regiões convexas. Cada porta liga dois quadrados vizinhos.
-function caminho(coluna){
-  const bloqueios=new Set([14,15,16,17,26,27,28,29,38,39,40,41,56,68,80,44,32]);
-  for(let j=0;j<5;j++)bloqueios.add((j+1)*12+coluna);
+function caminho(abertura){
+  const bloqueios=new Set([14,15,26,38,50,58,69,21,33]);
+  for(let j=0;j<7;j++)if(j!==abertura-1)bloqueios.add(j*12+6);
   const inicio=37,fim=46,fila=[inicio],anterior=new Map([[inicio,null]]);
   for(const atual of fila){
     if(atual===fim)break;
@@ -52,7 +52,7 @@ export const jogo={
       for(let k=0;k<2;k++){
         const u=251+k*235,cor=k?rosa:azul;
         for(let i=0;i<4;i++)caixa(u,116+38*i,42,35,cor+((a&(1<<k))?'ff':'42'));
-        borda(u,116,42,149,cor,3);texto((k?'B':'A')+' · '+(a&(1<<k)?'para':'passa'),u+21,79,gelo,22,'center');
+        borda(u,116,42,149,cor,3);caixa(u-69,49,180,44,'#17192c');texto((k?'B':'A')+' · '+(a&(1<<k)?'para':'passa'),u+21,79,gelo,24,'center');
       }
       linha(41,259,x,259,verde,6);
       return [a.toString(2).padStart(2,'0'),'máscara B A',['Passa pelas duas','Para em A','Para em B','Encontra A primeiro'][a]];
@@ -84,7 +84,7 @@ export const jogo={
           linha(x-33,y,x,y,ambar,6);ponto(x,y,13,ambar);texto(a-idade,x,y-17,'white',20,'center');
         }
       }
-      return [max(0,a-4),'reutilizações',a===0?'Reserva pronta':'Último tiro usou o ID '+(a-1)%4+1];
+      return [max(0,a-4),'reutilizações',a===0?'Reserva pronta':'Último tiro usou o ID '+((a-1)%4+1)];
     },{acao:'Disparar'}),
   fsm:estudo('Avance o encontro. Quando o alvo entra no alcance, o guarda muda de estado. Ao perder a pista, volta ao posto.', ['Momento',1,5,'',1],
     (d,a)=>{
@@ -97,12 +97,12 @@ export const jogo={
       d.texto(['','Patrulha','Perseguição','Perseguição','Retorno','Patrulha'][a],360,58,gelo,29,'center');
       return [abs(g-x),'distância ao alvo','Alcance de 260 unidades'];
     },{acao:'Avançar'}),
-  navmesh:estudo('Mova a barreira. O robô procura a menor sequência de regiões livres até a bandeira. Veja por onde ainda é possível passar.', ['Coluna',6,10,'',2],
+  navmesh:estudo('Mude a abertura na barreira. O robô procura a menor sequência de regiões livres até a bandeira. Veja por onde ainda é possível passar.', ['Passagem na linha',2,7,'',1],
     ({caixa,borda,linha,robo,forma,ponto},a,b,m)=>{
       const {bloqueios,rota}=caminho(a),xy=i=>[118+44*(i%12),48+44*floor(i/12)];
       for(let i=0;i<84;i++){
         const [x,y]=xy(i),travado=bloqueios.has(i);
-        caixa(x-22,y-22,44,44,travado?i%12===a?ambar:'#38465c':'#14514a');
+        caixa(x-22,y-22,44,44,travado?i%12===6?ambar:'#38465c':'#14514a');
         if(m||travado)borda(x-22,y-22,44,44,'#101722');
         if(m&&!travado)linha(x-22,y-22,x+22,y+22,'#20675c',1);
       }

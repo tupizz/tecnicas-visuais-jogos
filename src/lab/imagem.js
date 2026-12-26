@@ -76,14 +76,16 @@ export const imagem={
     },{modo:'Profundidade'}),
   'z-fighting':estudo('Separe as placas. Quando a distância supera a incerteza deste exemplo, o desenho de cima deixa de disputar pontos com o de baixo.', ['Separação',0,10,'mm'],
     ({caixa,forma,linha,texto},a)=>{
+      // A incerteza na comparação de profundidade varia de célula para célula.
+      // A amostra permanece fixa para evitar a cintilação no exemplo.
+      const p=(u,v,z=0)=>[360+(u-v-4)*15,21+(u+v)*6.5-z*4];
+      forma('#42556c',...p(0,0),...p(26,0),...p(26,17),...p(0,17));
       let conflito=0;
       for(let j=0;j<17;j++)for(let i=0;i<26;i++){
-        const p=(u,v)=>[360+(u-v-4)*15,21+(u+v)*6.5-a*4];
-        const erro=(1-j/17)*(.5+.5*sin(i*4.7+j*7.8))*9;
-        const faixa=abs(i-12.5)<4||abs(j-8)<2;
-        if(faixa&&erro>a)conflito++;
-        if(a)forma('#42556c',...p(i,j).map((n,k)=>k?n+a*4:n),...p(i+1,j).map((n,k)=>k?n+a*4:n),...p(i+1,j+1).map((n,k)=>k?n+a*4:n),...p(i,j+1).map((n,k)=>k?n+a*4:n));
-        if(faixa||!a)forma(faixa&&erro<=a?ambar:'#42556c',...p(i,j),...p(i+1,j),...p(i+1,j+1),...p(i,j+1));
+        if(abs(i-12.5)>=4&&abs(j-8)>=2)continue;
+        const erro=(1-j/17)*sin(i*4.7+j*7.8+.2)*9;
+        if(erro>a){conflito++;continue}
+        forma(ambar,...p(i,j,a),...p(i+1,j,a),...p(i+1,j+1,a),...p(i,j+1,a));
       }
       linha(65,329,655,329,azul,9);linha(227,329-a*4,493,329-a*4,ambar,8);
       return [conflito,'partes em disputa','Vista lateral abaixo · erro simulado'];
@@ -101,7 +103,7 @@ export const imagem={
       }
       return [a>180?a-360:a,'° aparentes',a===180?'Sentido ambíguo':a>180?'Parece voltar':'Parece avançar'];
     }),
-  taa:estudo('Misture as imagens anteriores. O rastro aparece quando o histórico não acompanha o movimento. Alinhe as poses para comparar.', ['Histórico',53,95,'%'],
+  taa:estudo('Misture as imagens anteriores. O rastro aparece quando o histórico não acompanha o movimento. Alinhe as poses para comparar.', ['Histórico',41,86,'%'],
     ({c,grade,robo,linha},a,b,alinhar)=>{
       grade();linha(42,240,678,240);
       for(let i=6;i>=0;i--){
@@ -134,8 +136,8 @@ export const imagem={
         const u=(x-54)/602,v=y-238+112*sin(u*2.53);
         if(u<0||u>1)continue;
         const folio=abs(v)/(123*sin(PI*u)+.1),dist=abs(((x-v*.59+900)%38)-19);
-        const alpha=max(1-abs(v)/6,(1-folio)*(1-dist/18));
-        if(alpha*100>=a){cont++;if(!m)caixa(x,y,3,3,abs(v)<4?'#3e4723':v<0?'#28644a':'#19473e')}
+        const alpha=max(1-abs(v)/6,max(0,1-folio)*max(0,1-dist/18));
+        if(alpha>0&&alpha*100>=a){cont++;if(!m)caixa(x,y,3,3,abs(v)<4?'#3e4723':v<0?'#28644a':'#19473e')}
         if(m&&alpha>0)caixa(x,y,3,3,'hsl(0 0% '+alpha*100+'%)');
       }
       return [cont.toLocaleString('pt-BR'),'pontos mantidos','Máscara procedural'];

@@ -7,9 +7,10 @@ function bola({c,oval},cx,cy,r,ang,rough,metal,base,ceu=false){
   const img=c.getImageData(cx-r,cy-r,r*2,r*2),d=img.data;
   const lx=.84*sin(ang),ly=-.5,lz=sqrt(.75-lx*lx);
   for(let y=0;y<2*r;y++)for(let x=0;x<2*r;x++){
-    const u=(x-r)/r,v=(y-r)/r,z2=1-u*u-v*v;
+    const u=(x+.5-r)/r,v=(y+.5-r)/r,z2=1-u*u-v*v;
     if(z2<0)continue;
     const z=sqrt(z2),cosL=u*lx+v*ly+z*lz;
+    const cobertura=min(1,z2*r*.5);
     const gloss=max(0,2*z*cosL-lz)**(4+160*(1-rough)**3);
     const sky=1-2*z*v,rx=u*z*2;
     const horizonte=limitar(.5-(sky-.87)/(.016+rough*.45));
@@ -18,8 +19,10 @@ function bola({c,oval},cx,cy,r,ang,rough,metal,base,ceu=false){
     for(let j=0;j<3;j++){
       const dif=base[j]*(.12+.85*max(0,cosL))*(1-metal);
       const spec=((1-metal)*.27+metal*base[j])*(ambiente+gloss*(3-2.6*rough)+janela);
-      const reflejo=ceu?(1-horizonte)*[72,144,234][j]+horizonte*[87,54,41][j]+(cos(rx*6+ang*3)>.28?45:0):0;
-      d[4*(2*r*y+x)+j]=255*sqrt(max(0,dif+spec*(ceu?.34:1)))+reflejo*.58+54*(1-z)**4;
+      const reflexo=ceu?(1-horizonte)*[72,144,234][j]+horizonte*[87,54,41][j]+(cos(rx*6+ang*3)>.28?45:0):0;
+      const pixel=4*(2*r*y+x)+j;
+      const valor=255*sqrt(max(0,dif+spec*(ceu?.34:1)))+reflexo*.58+54*(1-z)**4;
+      d[pixel]+=cobertura*(valor-d[pixel]);
     }
   }
   c.putImageData(img,cx-r,cy-r);
@@ -85,7 +88,7 @@ export const material={
       ['Barro','Ouro','Cerâmica'].forEach((s,i)=>d.texto(s,137+i*223,323,gelo,24,'center'));
       return [a,'° de luz','Mesma fonte nos três materiais'];
     }),
-  aspereza:estudo('Aumente a aspereza e compare o tamanho da mancha de luz. Depois revele o metal. O reflexo assume a cor do material.', ['Aspereza',21,100,'%'],
+  aspereza:estudo('Aumente a aspereza e compare o tamanho da mancha de luz. Depois reduza a metalicidade. O reflexo perde o tom dourado.', ['Aspereza',21,100,'%'],
     (d,a,b)=>{
       piso(d);bola(d,360,163,134,-.54,a/100,b/100,[.92,.39,.1]);
       return [decimal(a/100),'aspereza',b+'% de metalicidade'];
@@ -138,7 +141,7 @@ export const material={
     },{modo:'Outra parede'}),
   ssao:estudo('Mova a caixa para fora do quadro. Cada amostra próxima que encontra uma superfície mais à frente escurece o contato. As que saem da tela deixam de contribuir.', ['Caixa',52,100,'%'],
     ({caixa,ponto,grad,borda,oval},a,b,m)=>{
-      const x=a*7.1;
+      const x=110+a*7;
       caixa(0,0,720,360,grad(0,340,'#485970','#dfddcc'));
       caixa(0,221,720,139,'#cabfac');
       let n=0,vis=0;
