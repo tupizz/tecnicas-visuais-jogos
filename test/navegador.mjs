@@ -163,7 +163,7 @@ try {
   await desktop.selectOption('#area','');
   await desktop.locator('.principal [href="/glossario"]').click();
   await desktop.fill('.busca','PCSS');
-  const linha=desktop.locator('#pcss summary');
+  const linha=desktop.locator('[data-indice="pcss"]');
   await linha.focus();
   await desktop.keyboard.press('Enter');
   assert(await desktop.locator('#pcss .conceito').isVisible());
