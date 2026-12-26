@@ -1,3 +1,4 @@
+import { descobrir } from './caminhos.mjs';
 // Teste de aceitação opcional. Requer playwright-core externo ao gerador.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -88,16 +89,17 @@ try {
   await tamanho(p);
   await captura(p,'capa');
   assert.equal(await p.locator('.card').count(),59);
-  await p.locator('.atalhos a').first().click();
+  await descobrir(p,base,evidencias,captura);
   await p.fill('.busca','carpas');
   assert(await p.locator('#t-carpas').isVisible());
-  await p.locator('label[for="f-f"]').click();
+  await p.selectOption('#area','f');
   assert.equal(await p.locator('.card:visible').count(),0);
   await p.locator('#limpar').click();
   await p.fill('.busca','oclusao GTAO');
   assert(await p.locator('#t-gtao').isVisible());
   await p.fill('.busca','wind waves');
   assert.equal(await p.locator('.card:visible').count(),1);
+  await p.locator('#situacoes summary').click();
   await p.locator('.chip[href="#t-reflexo"]').first().click();
   assert(await p.locator('#t-reflexo').isVisible());
   evidencias.cenarios.push('390 px, busca em dois idiomas, acentos, filtro, estados vazio e limpo, atalho');
@@ -149,12 +151,33 @@ try {
   const desktop=await pagina(false);
   await desktop.emulateMedia({reducedMotion:'no-preference'});
   await ir(desktop,'/');
-  for(const f of await desktop.locator('.f label').all()){
-    await f.click();
-    const count=Number((await f.textContent()).match(/\d+/)[0]);
-    assert.equal(await desktop.locator('.card:visible').count(),count);
+  await captura(desktop,'biblioteca-escuro');
+  await desktop.keyboard.press('/');
+  assert(await desktop.locator('.busca').evaluate(e=>e===document.activeElement));
+  await desktop.keyboard.press('Tab');
+  assert(await desktop.locator('#objetivo').evaluate(e=>e===document.activeElement));
+  for(const [area,count] of Object.entries({m:11,p:6,s:13,l:8,a:11,f:10})){
+    await desktop.selectOption('#area',area);
+    assert.equal(await desktop.locator('.card:visible').count(),count,area);
   }
-  await desktop.locator('.f label').first().click();
+  await desktop.selectOption('#area','');
+  await desktop.locator('.principal [href="/glossario"]').click();
+  await desktop.fill('.busca','PCSS');
+  const linha=desktop.locator('#pcss summary');
+  await linha.focus();
+  await desktop.keyboard.press('Enter');
+  assert(await desktop.locator('#pcss .conceito').isVisible());
+  await captura(desktop,'glossario-escuro');
+  await desktop.locator('#pcss a[href="/prompts#pcss"]').click();
+  await desktop.selectOption('#engine','three');
+  await desktop.selectOption('#plataforma','web');
+  await desktop.locator('[value=adicionar]').focus();
+  await desktop.keyboard.press('ArrowRight');
+  await desktop.locator('.cop').click();
+  const copiado=await desktop.evaluate(()=>navigator.clipboard.readText());
+  assert(copiado.includes('Three.js')&&copiado.includes('Navegador')&&copiado.includes('bloqueador encontrado'));
+  await captura(desktop,'prompt-escuro');
+  await ir(desktop,'/');
   await desktop.fill('.busca','vento');
   await desktop.locator('#t-vento .mais').click();
   await desktop.waitForSelector('canvas');
