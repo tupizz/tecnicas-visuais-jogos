@@ -47,3 +47,6 @@ for(const campo of [engine,plataforma,...botoes])campo.addEventListener('change'
 cena.addEventListener('input',atualizar);
 window.addEventListener('hashchange',carregar);
 carregar();
+// Só aceite edições depois de aplicar a seleção compartilhada e preencher o texto.
+for(const controle of document.querySelectorAll('.montagem [disabled]'))controle.disabled=false;
+el('ver').hidden=false;

@@ -6,6 +6,7 @@ export async function descobrir(p,base,evidencias,captura){
   const primeiro=async()=>p.locator('.card:visible').first().getAttribute('id');
   const selecionar=async(selector)=>p.locator(selector).tap();
   const conferir=async()=>{
+    await p.locator('.cop:enabled').waitFor();
     const antes=await p.locator('#texto').textContent();
     await selecionar('.cop');
     await p.getByText('Prompt copiado.',{exact:true}).waitFor();
@@ -63,6 +64,22 @@ export async function descobrir(p,base,evidencias,captura){
   assert.equal(await p.evaluate(()=>getSelection().toString()),await p.locator('#texto').textContent());
   await captura(p,'copia-manual');
   evidencias.cenarios.push('3 buscas leigas, prompts de ação, cópia real no toque, opções na URL, cena local sem rede e recusa simulada');
+  // Reproduz a chegada tardia dos roteiros, mantendo o módulo real do site.
+  let liberar;
+  const espera=new Promise(resolve=>{liberar=resolve});
+  await p.route('**/roteiros.js',async route=>{await espera;await route.continue()},{times:1});
+  await p.goto(base+'/prompts#pulo&engine=unity',{waitUntil:'commit'});
+  try{
+    await p.locator('#engine').waitFor();
+    for(const controle of ['#engine','#plataforma','#cena','#assunto','.cop','[value=adicionar]']){
+      assert(await p.locator(controle).isDisabled(),controle+' disponível antes da prévia');
+    }
+  }finally{liberar()}
+  await p.locator('#engine:enabled').waitFor();
+  assert.equal(await p.inputValue('#engine'),'unity');
+  await p.selectOption('#engine','three');
+  assert((await conferir()).includes('Three.js'));
+  evidencias.cenarios.push('Carga tardia simulada, controles liberados com prévia pronta e troca de engine preservada');
   await ir('/glossario');
   for(const [q,id] of [['CPU','cpu'],['draw calls','draw-call'],['oclusao','gtao'],['z fighting','z-fighting'],['orçamento de quadro','orcamento'],['colisao','colisao'],['timestep','passo'],['pooling','pool'],['navmesh','navmesh']]){
     await campo.fill(q);

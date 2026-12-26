@@ -180,3 +180,4 @@ function abrirAncora(hash){
 window.addEventListener('hashchange',carregar);
 window.addEventListener('pageshow',e=>{if(e.persisted)carregar()});
 carregar();
+for(const controle of [campo,...filtros])controle.disabled=false;
