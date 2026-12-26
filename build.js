@@ -1,11 +1,16 @@
+import { cenas } from './src/cenas.js';
+import { oficina, exercicios } from './src/oficina.js';
+import { extras } from './src/ilustracoes.js';
+import { aprofundar, busca, galeria, leituras, miniatura, outras, paginaCena, prancha, videoCena } from './src/paginas.js';
 import fs from 'node:fs';
 import { DETALHES } from './src/details.js';
 import { TECNICAS, SITUACOES, GENEROS, EXTRAS, CATEGORIAS, PESOS, ids } from './src/content.js';
 
+const fonte = nome => fs.readFileSync(new URL('src/'+nome,import.meta.url),'utf8');
 const chips=s=>s.split(' ').map(k=>`<a class="chip" href="#t-${k}">${ids[k][2]}</a>`).join('');
 const html=`<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Técnicas visuais para jogos</title>
-<meta name="description" content="32 técnicas gráficas para jogos, com imagem sem e com: quando usar, quando evitar e quanto pesa no celular.">
-<meta property="og:title" content="Técnicas visuais para jogos"><meta property="og:description" content="32 técnicas com imagem sem e com: quando usar, quando evitar e quanto pesa."><meta property="og:image" content="https://tecnicas-visuais-jogos.vercel.app/og.jpg"><meta property="og:url" content="https://tecnicas-visuais-jogos.vercel.app"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="${TECNICAS.length} técnicas gráficas para jogos, com imagem sem e com: quando usar, quando evitar e quanto pesa no celular.">
+<meta property="og:title" content="Técnicas visuais para jogos"><meta property="og:description" content="${TECNICAS.length} técnicas com imagem sem e com: quando usar, quando evitar e quanto pesa."><meta property="og:image" content="https://tecnicas-visuais-jogos.vercel.app/og.jpg"><meta property="og:url" content="https://tecnicas-visuais-jogos.vercel.app"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://tecnicas-visuais-jogos.vercel.app"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23e58430' d='M0 0h16v32H0z'/%3E%3Cpath fill='%23285a7a' d='M16 0h16v32H16z'/%3E%3C/svg%3E">
 <style>
 :root{color-scheme:light dark;--background:#fff;--foreground:#171717;--muted-foreground:#5f6368;--border:#dcdee1;--secondary:#eff1f3;--secondary-foreground:#171717;--accent:#e0e4e8;--accent-foreground:#171717;--primary:#171717;--primary-foreground:#fff;--ring:#2563eb;--radius:10px}
@@ -22,34 +27,41 @@ table{width:100%;border-collapse:collapse}th{text-align:left;font-size:13px;font
 .hd{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:9px 0 5px}h3{font-size:16px;margin:0;line-height:1.3}h3 small{display:block;font-weight:400;font-size:13px;color:var(--muted-foreground,#666)}
 .pe{flex:none;font-size:12.5px;font-weight:600;padding:2px 8px;border-radius:6px}.g{background:#d5efdc;color:#11512a}.y{background:#fbe9b5;color:#5f4300}.r{background:#f9d3cd;color:#7a1c10}
 dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14px}dt{color:var(--muted-foreground,#666)}dd{margin:0}
-${['t','m','p','s','l','a','f'].map(k=>`#f-${k}:checked~.f label[for=f-${k}]{background:var(--primary,#171717);color:var(--primary-foreground,#fff);border-color:transparent}#f-${k}:focus-visible~.f label[for=f-${k}]{outline:2px solid var(--ring,#888);outline-offset:2px}${k=='t'?'':`#f-${k}:checked~.cards .card:not(.c-${k}){display:none}`}`).join('\n')}
+${['t',...Object.keys(CATEGORIAS)].map(k=>`#f-${k}:checked~.f label[for=f-${k}]{background:var(--primary,#171717);color:var(--primary-foreground,#fff);border-color:transparent}#f-${k}:focus-visible~.f label[for=f-${k}]{outline:2px solid var(--ring,#888);outline-offset:2px}${k=='t'?'':`#f-${k}:checked~.cards .card:not(.c-${k}){display:none}`}`).join('\n')}
 @media(max-width:560px){.st thead{display:none}.st tr{display:block;padding:10px 0;border-bottom:1px solid var(--border,#ddd)}.st td{display:block;border:0;padding:0 0 5px}.st td[data-l]:before{content:attr(data-l) ": ";color:var(--muted-foreground,#666);font-size:13px}}
+${fonte('cenas.css')}
+#limpar{border:0;background:none;color:inherit;text-decoration:underline;cursor:pointer;font:inherit}
 </style></head><body><main>
 <h1>Técnicas visuais para jogos</h1>
-<h2>Qual usar em cada situação</h2>
+<nav class="atalhos"><a href="#tecnicas">Buscar entre ${TECNICAS.length} técnicas</a><a href="#situacoes">Escolher por situação</a></nav>
+<h2>Explorar por cena</h2>
+${galeria}
+<h2 id="situacoes">Qual usar em cada situação</h2>
 <table class="st"><thead><tr><th style="width:27%">O problema</th><th>Use</th><th style="width:30%">Não resolve</th></tr></thead><tbody>${SITUACOES.map(s=>`<tr><td>${s[0]}</td><td>${chips(s[1])}</td><td data-l="Não resolve" class="mu">${s[2]}</td></tr>`).join('')}</tbody></table>
 <h2>Qual usar em cada tipo de jogo</h2>
 <table class="st"><thead><tr><th style="width:27%">Jogo</th><th>Comece por</th><th style="width:30%">Depois, se couber</th></tr></thead><tbody>${GENEROS.map(s=>`<tr><td>${s[0]}</td><td>${chips(s[1])}</td><td data-l="Depois">${chips(s[2])}</td></tr>`).join('')}</tbody></table>
-<h2>As 32 técnicas, com e sem</h2>
-<p class="mu">A etiqueta é o peso no celular, em estimativa. "Alivia" deixa o jogo mais leve ou não pesa.</p>
+<h2 id="tecnicas">As ${TECNICAS.length} técnicas, com e sem</h2>
+<p class="mu">As etiquetas estimam o custo no celular. “Alivia” indica uma possível economia.</p>
+<input class="busca" type="search" aria-label="Buscar técnica ou cena" placeholder="Buscar por técnica, cena ou efeito">
 <div><input class="rd" type="radio" name="f" id="f-t" checked>${Object.keys(CATEGORIAS).map(k=>`<input class="rd" type="radio" name="f" id="f-${k}">`).join('')}
-<div class="f"><label for="f-t">Todas</label>${Object.entries(CATEGORIAS).map(([k,v])=>`<label for="f-${k}">${v}</label>`).join('')}</div>
-<div class="cards">${TECNICAS.map(d=>`<article class="card c-${d[1]}" id="t-${d[0]}"><a class="im" href="/t/${d[0]}" aria-label="Como funciona: ${d[2]}"><img src="/img/${d[0]}.jpg" width="960" height="400" loading="lazy" alt="${d[2]}: sem a técnica à esquerda, com a técnica à direita"><span class="a">sem</span><span class="b">com</span></a><div class="hd"><h3><a href="/t/${d[0]}">${d[2]}</a><small>${d[3]}</small></h3><span class="pe ${PESOS[d[6]][1]}">${PESOS[d[6]][0]}</span></div><dl><dt>Use</dt><dd>${d[4]}</dd><dt>Evite</dt><dd>${d[5]}</dd><dt>Jogos</dt><dd>${d[7]}</dd></dl><a class="mais" href="/t/${d[0]}">Como funciona</a></article>`).join('')}</div></div>
+<div class="f"><label for="f-t">Todas (${TECNICAS.length})</label>${Object.entries(CATEGORIAS).map(([k,v])=>`<label for="f-${k}">${v} (${TECNICAS.filter(d=>d[1]===k).length})</label>`).join('')}</div>
+<p><span id="contador" class="mu" role="status"></span> <button type="button" id="limpar" hidden>Limpar busca e filtros</button></p>
+<div class="cards">${TECNICAS.map(d=>`<article class="card c-${d[1]}" id="t-${d[0]}" data-busca="${busca(d[0])}"><a class="im" href="/t/${d[0]}" aria-label="Como funciona: ${d[2]}">${miniatura(d[0],d[2])}</a><div class="hd"><h3><a href="/t/${d[0]}">${d[2]}</a><small>${d[3]}</small></h3><span class="pe ${PESOS[d[6]][1]}">${PESOS[d[6]][0]}</span></div><dl><dt>Use</dt><dd>${d[4]}</dd><dt>Evite</dt><dd>${d[5]}</dd><dt>Jogos</dt><dd>${d[7]}</dd></dl><a class="mais" href="/t/${d[0]}">Como funciona</a></article>`).join('')}</div></div>
 <h2>Desempenho que não aparece na imagem</h2>
 <table class="st"><thead><tr><th style="width:32%">Técnica</th><th>Quando usar</th><th style="width:18%">Fonte</th></tr></thead><tbody>${EXTRAS.map(s=>`<tr><td>${s[0]}</td><td>${s[1]}</td><td data-l="Fonte">${s[2]}</td></tr>`).join('')}</tbody></table>
 <footer class="mu"><p>As imagens são ilustrações geradas por código, não capturas dos jogos. Algumas simulam o resultado da técnica em vez de rodar o método completo. O peso é estimativa: meça no seu jogo.</p>
 <p>A ideia partiu de dois vídeos de <a href="https://www.instagram.com/ali.builds.things/" target="_blank" rel="noopener">@ali.builds.things</a>. <a href="https://github.com/tupizz/tecnicas-visuais-jogos">Código e shaders no GitHub</a>, licença MIT.</p></footer>
 </main><script>
-// Um atalho pode apontar para um cartão escondido pelo filtro: volta para "Todas" antes de rolar.
-document.addEventListener('click',e=>{if(e.target.closest('.chip'))document.getElementById('f-t').checked=true});
+${fonte('busca.js')}
 </script></body></html>`;
 
 const base = html.slice(html.indexOf('<style>') + 7, html.indexOf('main{max-width'));
 const url = 'https://tecnicas-visuais-jogos.vercel.app';
 const fora = 'target="_blank" rel="noopener"';
+const pedido = texto => '<div class="ped"><p>'+texto+'</p><button class="cop" type="button">Copiar</button></div>';
 const pagina = (d, i) => {
-  const [id, cat, nome, en, use, evite, peso, jogos] = d, x = DETALHES[id];
-  const [vid, vt, va, vd] = x.video, [lt, la, lu] = x.leitura;
+  const [id, cat, nome, en, use, evite, peso, jogos] = d, x = DETALHES[id] || oficina[id];
+  const [vid, vt, va, vd] = x.video || [];
   const ant = TECNICAS[(i + TECNICAS.length - 1) % TECNICAS.length], prox = TECNICAS[(i + 1) % TECNICAS.length];
   return `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${nome} (${en}): como funciona</title>
 <meta name="description" content="${x.passos[0].replace(/"/g, '&quot;')}"><link rel="canonical" href="${url}/t/${id}">
@@ -68,30 +80,40 @@ dl{margin:0;display:grid;grid-template-columns:58px 1fr;gap:8px 10px}dt{color:va
 .vid{position:relative;display:block;width:100%;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#000;border:0;padding:0;cursor:pointer}.vid img,.vid iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}.vid:after{content:"";position:absolute;left:50%;top:50%;width:66px;height:46px;margin:-23px -33px;border-radius:12px;background:rgba(0,0,0,.78) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 66 46' fill='%23fff'%3E%3Cpath d='M26 13l18 10-18 10z'/%3E%3C/svg%3E")}.vid.on:after{display:none}
 .cap{margin:8px 0 0}.nav{display:flex;justify-content:space-between;gap:20px;margin-top:40px;padding-top:18px;border-top:1px solid var(--border);font-weight:600}.nav a:last-child{text-align:right}
 @media(min-width:860px){.g2{grid-template-columns:1fr 1fr}}
-</style></head><body><main><a class="topo" href="/">Todas as técnicas</a>
+${fonte('ficha.css')}
+</style></head><body><main><nav class="voltar"><a class="topo" href="/#t-${id}">Todas as técnicas</a><a class="topo" href="/#cenas">Cenas</a></nav>
 <h1>${nome}</h1><p class="en">${en}</p>
 <div class="g2"><div>
-<div class="cmp"><img src="/img/${id}-com.jpg" width="960" height="800" alt="${nome}: com a técnica"><img class="sem" src="/img/${id}-sem.jpg" width="960" height="800" alt="${nome}: sem a técnica"><input type="range" min="0" max="100" value="32" step="0.5" aria-label="Comparar sem e com a técnica"><i></i><span class="l">sem</span><span class="r">com</span></div>
-<h2>Repare</h2><p>${x.repare}</p></div>
+${prancha(id,nome)}
+${oficina[id]?'<p class="observacao">Ilustração didática da biblioteca. O resultado no jogo depende da implementação.</p>':''}
+<h2>Repare</h2><p>${x.repare}</p>${outras(id)}</div>
 <div><h2 style="margin-top:0">Como funciona</h2><ol>${x.passos.map(p => `<li>${p}</li>`).join('')}</ol>
-<h2>Quando usar</h2><dl><dt>Use</dt><dd>${use}</dd><dt>Evite</dt><dd>${evite}</dd><dt>Peso</dt><dd>${PESOS[peso][0]} no celular, em estimativa</dd><dt>Jogos</dt><dd>${jogos}</dd></dl></div></div>
-<div class="g2"><div><h2>Como pedir para uma IA</h2><div class="ped"><p>${x.pedido}</p><button class="cop" type="button">Copiar</button></div>
-<h2>Para ler</h2><p><a href="${lu}" ${fora}>${lt}</a><br><span class="mu">${la}, em inglês</span></p></div>
-<div><h2>Para ver</h2><button class="vid" type="button" data-v="${vid}" aria-label="Tocar o vídeo ${vt.replace(/"/g, '&quot;')}"><img src="https://i.ytimg.com/vi/${vid}/hqdefault.jpg" alt="" loading="lazy"></button><p class="cap"><a href="https://www.youtube.com/watch?v=${vid}" ${fora}>${vt}</a><br><span class="mu">${va}, ${vd}, em inglês</span></p></div></div>
+<h2>Quando usar</h2><dl><dt>Use</dt><dd>${use}</dd><dt>Evite</dt><dd>${evite}</dd><dt>Peso</dt><dd>${PESOS[peso][0]} no celular, em estimativa</dd><dt>Jogos</dt><dd>${jogos}</dd></dl>${aprofundar(id)}</div></div>
+<div class="g2"><div><h2>Como pedir para uma IA</h2>${pedido(x.pedido)}${exercicios[id]?'<h2>Exercício da cena</h2>'+pedido(exercicios[id]):''}
+<h2>Para ler</h2>${leituras(id,x.leitura)}</div>
+<div><h2>Para ver</h2>${vid?`<button class="vid" type="button" data-v="${vid}" aria-label="Tocar o vídeo ${vt.replace(/"/g, '&quot;')}"><img src="https://i.ytimg.com/vi/${vid}/hqdefault.jpg" alt="" loading="lazy"></button><p class="cap"><a href="https://www.youtube.com/watch?v=${vid}" ${fora}>${vt}</a><br><span class="mu">${va}, ${vd}, em inglês</span></p>`:videoCena(id)}</div></div>
 <nav class="nav"><a href="/t/${ant[0]}">${ant[2]}</a><a href="/t/${prox[0]}">${prox[2]}</a></nav>
 </main><script>
-const c=document.querySelector('.cmp');c.querySelector('input').addEventListener('input',e=>c.style.setProperty('--x',e.target.value+'%'));
-document.querySelector('.cop').addEventListener('click',async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(b.previousElementSibling.textContent);b.textContent='Copiado'}catch{b.textContent='Selecione o texto para copiar'}setTimeout(()=>b.textContent='Copiar',1800)});
-document.querySelector('.vid').addEventListener('click',e=>{const b=e.currentTarget;if(b.classList.contains('on'))return;const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.v+'?autoplay=1';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.title='Vídeo';const d=document.createElement('div');d.className='vid on';d.append(f);b.replaceWith(d)});
-</script></body></html>`;
+for(const copiar of document.querySelectorAll('.cop'))copiar.addEventListener('click',async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(b.previousElementSibling.textContent);b.textContent='Copiado'}catch{b.textContent='Selecione o texto para copiar'}setTimeout(()=>b.textContent='Copiar',1800)});
+document.querySelector('.vid')?.addEventListener('click',e=>{const b=e.currentTarget;if(b.classList.contains('on'))return;const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.v+'?autoplay=1';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.title='Vídeo';const d=document.createElement('div');d.className='vid on';d.append(f);b.replaceWith(d)});
+</script><script type="module" src="/comparar.js"></script></body></html>`;
 };
 
 const existe = f => { if (!fs.existsSync(new URL(`public/img/${f}.jpg`, import.meta.url))) throw new Error(`Falta a imagem ${f}.jpg`); };
 fs.mkdirSync(new URL('public/t/', import.meta.url), { recursive: true });
 TECNICAS.forEach((d, i) => {
-  if (!DETALHES[d[0]]) throw new Error(`Falta a explicação de ${d[0]} em src/details.js`);
+  if (!DETALHES[d[0]] && !oficina[d[0]]?.passos) throw new Error(`Falta a explicação de ${d[0]} em src/details.js`);
   for (const lado of ['', '-sem', '-com']) existe(d[0] + lado);
   fs.writeFileSync(new URL(`public/t/${d[0]}.html`, import.meta.url), pagina(d, i));
 });
 fs.writeFileSync(new URL('public/index.html', import.meta.url), html);
-console.log(`${TECNICAS.length} técnicas em public/`);
+for(const k of Object.keys(extras)) for(const lado of ['', '-sem', '-com']) existe(k+lado);
+const estilo=html.slice(html.indexOf('<style>') + 7,html.indexOf('</style>'));
+fs.mkdirSync(new URL('public/cenas/',import.meta.url),{recursive:true});
+for(const cena of cenas) {
+  fs.writeFileSync(new URL('public/cenas/'+cena.id+'.html',import.meta.url), paginaCena(cena,estilo));
+}
+for(const arq of ['comparar.js','ilustracoes.js']) {
+  fs.writeFileSync(new URL('public/'+arq,import.meta.url),fonte(arq));
+}
+console.log(`${TECNICAS.length} técnicas e ${cenas.length} cenas em public/`);

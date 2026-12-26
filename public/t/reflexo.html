@@ -18,19 +18,55 @@ dl{margin:0;display:grid;grid-template-columns:58px 1fr;gap:8px 10px}dt{color:va
 .vid{position:relative;display:block;width:100%;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#000;border:0;padding:0;cursor:pointer}.vid img,.vid iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}.vid:after{content:"";position:absolute;left:50%;top:50%;width:66px;height:46px;margin:-23px -33px;border-radius:12px;background:rgba(0,0,0,.78) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 66 46' fill='%23fff'%3E%3Cpath d='M26 13l18 10-18 10z'/%3E%3C/svg%3E")}.vid.on:after{display:none}
 .cap{margin:8px 0 0}.nav{display:flex;justify-content:space-between;gap:20px;margin-top:40px;padding-top:18px;border-top:1px solid var(--border);font-weight:600}.nav a:last-child{text-align:right}
 @media(min-width:860px){.g2{grid-template-columns:1fr 1fr}}
-</style></head><body><main><a class="topo" href="/">Todas as técnicas</a>
+.prancha .cmp{--x:inherit}
+.cmp canvas{position:absolute;inset:0;width:100%;height:100%}
+.inteira i{display:none}
+.inteira .cmp:focus-within{outline:2px solid var(--ring)}
+.controle{display:flex;align-items:center;gap:5px;margin-top:10px;flex-wrap:wrap}
+.controle button{border:0;background:var(--secondary);color:inherit;cursor:pointer;border-radius:8px;font-size:14px;font-weight:550;padding:10px 12px;min-height:40px}
+.controle button::first-letter{text-transform:uppercase}
+.controle button:hover{background:var(--accent)}
+.controle button[aria-pressed=true],.controle button.tocar{background:var(--primary);color:var(--primary-foreground)}
+.controle button.tocar:hover{outline:2px solid var(--ring);outline-offset:2px}
+.controle .tocar{margin-left:auto}
+.filme{position:relative;display:block;overflow:hidden;color:white;border-radius:12px}
+.filme img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.filme span{position:absolute;bottom:14px;left:14px;background:#131517ec;border-radius:7px;padding:9px 12px;font-weight:600;font-size:15px}
+.g2>div{min-width:0}
+.ref{margin-bottom:20px;overflow-wrap:anywhere}
+.nav{overflow-wrap:anywhere}
+section{scroll-margin-top:18px}
+.voltar{display:flex;justify-content:space-between}
+.observacao{font-size:14px;color:var(--muted-foreground);margin:10px 0 20px}
+@media(max-width:410px){.controle button{padding:8px;font-size:13px}}
+
+</style></head><body><main><nav class="voltar"><a class="topo" href="/#t-reflexo">Todas as técnicas</a><a class="topo" href="/#cenas">Cenas</a></nav>
 <h1>Reflexo na água</h1><p class="en">planar / screen space reflections</p>
 <div class="g2"><div>
-<div class="cmp"><img src="/img/reflexo-com.jpg" width="960" height="800" alt="Reflexo na água: com a técnica"><img class="sem" src="/img/reflexo-sem.jpg" width="960" height="800" alt="Reflexo na água: sem a técnica"><input type="range" min="0" max="100" value="32" step="0.5" aria-label="Comparar sem e com a técnica"><i></i><span class="l">sem</span><span class="r">com</span></div>
-<h2>Repare</h2><p>A torre aparece invertida, e o reflexo treme mais quanto mais perto está de quem olha.</p></div>
+<div class="prancha" data-id="reflexo">
+  <div class="cmp">
+  <img src="/img/reflexo-com.jpg" width="960" height="800" alt="Reflexo na água, com">
+  <img class="sem" src="/img/reflexo-sem.jpg" width="960" height="800" alt="Reflexo na água, sem">
+  <input type="range" min="0" max="100" value="32" step="0.5" aria-label="Comparar Reflexo na água"><i></i>
+  <span class="l">sem</span><span class="r">com</span></div>
+  <div class="controle"><button type="button" data-corte="100">sem</button><button type="button" data-corte="50">Dividir</button><button type="button" data-corte="0">com</button></div></div>
+<p class="observacao">Ilustração didática da biblioteca. O resultado no jogo depende da implementação.</p>
+<h2>Repare</h2><p>A torre aparece invertida, e o reflexo treme mais quanto mais perto está de quem olha.</p><section id="espelho"><h2>Reflexo da cabana</h2><div class="prancha" data-id="espelho">
+  <div class="cmp">
+  <img src="/img/espelho-com.jpg" width="960" height="800" alt="Reflexo da cabana, com">
+  <img class="sem" src="/img/espelho-sem.jpg" width="960" height="800" alt="Reflexo da cabana, sem">
+  <input type="range" min="0" max="100" value="32" step="0.5" aria-label="Comparar Reflexo da cabana"><i></i>
+  <span class="l">sem</span><span class="r">com</span></div>
+  <div class="controle"><button type="button" data-corte="100">sem</button><button type="button" data-corte="50">Dividir</button><button type="button" data-corte="0">com</button></div></div></section></div>
 <div><h2 style="margin-top:0">Como funciona</h2><ol><li>Reflexo plano: uma segunda câmera, espelhada embaixo da água, desenha a cena de novo.</li><li>Reflexo de tela (SSR): reaproveita a imagem já pronta. É mais barato, mas não reflete o que está fora da tela.</li><li>Distorça com as ondas e deixe mais forte onde se olha a água de lado.</li></ol>
-<h2>Quando usar</h2><dl><dt>Use</dt><dd>Lago calmo, piso molhado, espelho.</dd><dt>Evite</dt><dd>Cena cheia: o reflexo plano desenha tudo de novo. Imagem fixa do céu é a opção leve.</dd><dt>Peso</dt><dd>Pesado no celular, em estimativa</dd><dt>Jogos</dt><dd>Corrida na chuva, terror. <a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/planar-reflections-in-unreal-engine" target="_blank" rel="noopener">Comparação da Epic</a></dd></dl></div></div>
+<h2>Quando usar</h2><dl><dt>Use</dt><dd>Lago calmo, piso molhado, espelho.</dd><dt>Evite</dt><dd>Cena cheia: o reflexo plano desenha tudo de novo. Imagem fixa do céu é a opção leve.</dd><dt>Peso</dt><dd>Pesado no celular, em estimativa</dd><dt>Jogos</dt><dd>Corrida na chuva, terror. <a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/planar-reflections-in-unreal-engine" target="_blank" rel="noopener">Comparação da Epic</a></dd></dl><h2>Como aplicar</h2><p>Para a cabana, alinhe um Reflector do Three.js ao plano da água. Ajuste o corte para não duplicar a margem e teste a imagem refletida em resolução menor. Abaixo, a corrente segue igual nos dois lados. A diferença é a vista invertida. No mapa de fluxo, faça o teste inverso.</p>
+<p>Compare com <a href="/t/fluxo">Mapa de fluxo</a> · <a href="/t/refracao">Refração na água</a>.</p>
+    <h2>Onde aparece</h2><p><a href="/cenas/enseada#etapa-12">Enseada pirata · Reflexo planar</a> <span class="mu">37 s</span></p><p><a href="/cenas/cachoeira#etapa-7">Cabana e cachoeira · Reflexão planar</a> <span class="mu">26 s</span></p></div></div>
 <div class="g2"><div><h2>Como pedir para uma IA</h2><div class="ped"><p>Faça o reflexo do lago com reflexo plano em meia resolução, só com céu, montanhas e construções grandes. Distorça com o relevo das ondas e misture por Fresnel. No celular, use uma imagem fixa do céu.</p><button class="cop" type="button">Copiar</button></div>
-<h2>Para ler</h2><p><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/planar-reflections-in-unreal-engine" target="_blank" rel="noopener">Planar Reflections</a><br><span class="mu">Epic Games, em inglês</span></p></div>
+<h2>Para ler</h2><p class="ref"><span class="mu">Livro</span><br><a href="https://pbr-book.org/4ed/Reflection_Models/Dielectric_BSDF" target="_blank" rel="noopener">PBRT 4, Dielectric BSDF</a><br>Acompanhe a divisão da luz entre reflexão e transmissão na fronteira entre materiais.</p><p class="ref"><span class="mu">Documentação</span><br><a href="https://threejs.org/docs/pages/Reflector.html" target="_blank" rel="noopener">Three.js · Reflector</a><br>Ajuste o tamanho da imagem refletida e o corte junto ao plano.</p><p class="ref"><span class="mu">Documentação</span><br><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/planar-reflections-in-unreal-engine" target="_blank" rel="noopener">Unreal · Planar Reflections</a><br>Compare o que desaparece no reflexo de tela e o custo da segunda vista.</p><p class="ref"><span class="mu">Artigo</span><br><a href="https://habibs.wordpress.com/lake/" target="_blank" rel="noopener">Habib · Lake water shader</a><br>Compare a câmera espelhada e a leitura do fundo antes de misturar as duas no lago.</p></div>
 <div><h2>Para ver</h2><button class="vid" type="button" data-v="4wRSEmOLJ60" aria-label="Tocar o vídeo How mid 90s games pulled off perfect reflections"><img src="https://i.ytimg.com/vi/4wRSEmOLJ60/hqdefault.jpg" alt="" loading="lazy"></button><p class="cap"><a href="https://www.youtube.com/watch?v=4wRSEmOLJ60" target="_blank" rel="noopener">How mid 90s games pulled off perfect reflections</a><br><span class="mu">Game Tech Explained, 4:12, em inglês</span></p></div></div>
 <nav class="nav"><a href="/t/fresnel">Luz de contorno</a><a href="/t/causticas">Linhas de luz na água</a></nav>
 </main><script>
-const c=document.querySelector('.cmp');c.querySelector('input').addEventListener('input',e=>c.style.setProperty('--x',e.target.value+'%'));
-document.querySelector('.cop').addEventListener('click',async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(b.previousElementSibling.textContent);b.textContent='Copiado'}catch{b.textContent='Selecione o texto para copiar'}setTimeout(()=>b.textContent='Copiar',1800)});
-document.querySelector('.vid').addEventListener('click',e=>{const b=e.currentTarget;if(b.classList.contains('on'))return;const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.v+'?autoplay=1';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.title='Vídeo';const d=document.createElement('div');d.className='vid on';d.append(f);b.replaceWith(d)});
-</script></body></html>
+for(const copiar of document.querySelectorAll('.cop'))copiar.addEventListener('click',async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(b.previousElementSibling.textContent);b.textContent='Copiado'}catch{b.textContent='Selecione o texto para copiar'}setTimeout(()=>b.textContent='Copiar',1800)});
+document.querySelector('.vid')?.addEventListener('click',e=>{const b=e.currentTarget;if(b.classList.contains('on'))return;const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.v+'?autoplay=1';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.title='Vídeo';const d=document.createElement('div');d.className='vid on';d.append(f);b.replaceWith(d)});
+</script><script type="module" src="/comparar.js"></script></body></html>

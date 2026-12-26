@@ -18,19 +18,49 @@ dl{margin:0;display:grid;grid-template-columns:58px 1fr;gap:8px 10px}dt{color:va
 .vid{position:relative;display:block;width:100%;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#000;border:0;padding:0;cursor:pointer}.vid img,.vid iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}.vid:after{content:"";position:absolute;left:50%;top:50%;width:66px;height:46px;margin:-23px -33px;border-radius:12px;background:rgba(0,0,0,.78) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 66 46' fill='%23fff'%3E%3Cpath d='M26 13l18 10-18 10z'/%3E%3C/svg%3E")}.vid.on:after{display:none}
 .cap{margin:8px 0 0}.nav{display:flex;justify-content:space-between;gap:20px;margin-top:40px;padding-top:18px;border-top:1px solid var(--border);font-weight:600}.nav a:last-child{text-align:right}
 @media(min-width:860px){.g2{grid-template-columns:1fr 1fr}}
-</style></head><body><main><a class="topo" href="/">Todas as técnicas</a>
+.prancha .cmp{--x:inherit}
+.cmp canvas{position:absolute;inset:0;width:100%;height:100%}
+.inteira i{display:none}
+.inteira .cmp:focus-within{outline:2px solid var(--ring)}
+.controle{display:flex;align-items:center;gap:5px;margin-top:10px;flex-wrap:wrap}
+.controle button{border:0;background:var(--secondary);color:inherit;cursor:pointer;border-radius:8px;font-size:14px;font-weight:550;padding:10px 12px;min-height:40px}
+.controle button::first-letter{text-transform:uppercase}
+.controle button:hover{background:var(--accent)}
+.controle button[aria-pressed=true],.controle button.tocar{background:var(--primary);color:var(--primary-foreground)}
+.controle button.tocar:hover{outline:2px solid var(--ring);outline-offset:2px}
+.controle .tocar{margin-left:auto}
+.filme{position:relative;display:block;overflow:hidden;color:white;border-radius:12px}
+.filme img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.filme span{position:absolute;bottom:14px;left:14px;background:#131517ec;border-radius:7px;padding:9px 12px;font-weight:600;font-size:15px}
+.g2>div{min-width:0}
+.ref{margin-bottom:20px;overflow-wrap:anywhere}
+.nav{overflow-wrap:anywhere}
+section{scroll-margin-top:18px}
+.voltar{display:flex;justify-content:space-between}
+.observacao{font-size:14px;color:var(--muted-foreground);margin:10px 0 20px}
+@media(max-width:410px){.controle button{padding:8px;font-size:13px}}
+
+</style></head><body><main><nav class="voltar"><a class="topo" href="/#t-neblina">Todas as técnicas</a><a class="topo" href="/#cenas">Cenas</a></nav>
 <h1>Neblina com volume</h1><p class="en">volumetric fog</p>
 <div class="g2"><div>
-<div class="cmp"><img src="/img/neblina-com.jpg" width="960" height="800" alt="Neblina com volume: com a técnica"><img class="sem" src="/img/neblina-sem.jpg" width="960" height="800" alt="Neblina com volume: sem a técnica"><input type="range" min="0" max="100" value="32" step="0.5" aria-label="Comparar sem e com a técnica"><i></i><span class="l">sem</span><span class="r">com</span></div>
+<div class="prancha" data-id="neblina">
+  <div class="cmp">
+  <img src="/img/neblina-com.jpg" width="960" height="800" alt="Neblina com volume, com">
+  <img class="sem" src="/img/neblina-sem.jpg" width="960" height="800" alt="Neblina com volume, sem">
+  <input type="range" min="0" max="100" value="32" step="0.5" aria-label="Comparar Neblina com volume"><i></i>
+  <span class="l">sem</span><span class="r">com</span></div>
+  <div class="controle"><button type="button" data-corte="100">sem</button><button type="button" data-corte="50">Dividir</button><button type="button" data-corte="0">com</button></div></div>
+<p class="observacao">Ilustração didática da biblioteca. O resultado no jogo depende da implementação.</p>
 <h2>Repare</h2><p>O facho nasce na lâmpada, e as casas do fundo perdem contraste antes das da frente.</p></div>
 <div><h2 style="margin-top:0">Como funciona</h2><ol><li>Divida o espaço na frente da câmera em pequenos blocos.</li><li>Em cada bloco, calcule quanta neblina existe e quanta luz chega ali.</li><li>Some os blocos de perto para longe. A luz do poste vira um facho e o fundo desaparece aos poucos.</li></ol>
-<h2>Quando usar</h2><dl><dt>Use</dt><dd>Clima, facho de poste e farol, e esconder a distância.</dd><dt>Evite</dt><dd>Celular: use neblina simples por distância e cones falsos nas luzes.</dd><dt>Peso</dt><dd>Pesado no celular, em estimativa</dd><dt>Jogos</dt><dd>Terror, fantasia. <a href="https://www.thesixthaxis.com/2022/10/20/silent-hill-2-remake-is-using-unreal-engine-5-with-lumen-and-nanite-graphics/" target="_blank" rel="noopener">Silent Hill 2</a> tem a neblina como marca</dd></dl></div></div>
+<h2>Quando usar</h2><dl><dt>Use</dt><dd>Clima, facho de poste e farol, e esconder a distância.</dd><dt>Evite</dt><dd>Celular: use neblina simples por distância e cones falsos nas luzes.</dd><dt>Peso</dt><dd>Pesado no celular, em estimativa</dd><dt>Jogos</dt><dd>Terror, fantasia. <a href="https://www.thesixthaxis.com/2022/10/20/silent-hill-2-remake-is-using-unreal-engine-5-with-lumen-and-nanite-graphics/" target="_blank" rel="noopener">Silent Hill 2</a> tem a neblina como marca</dd></dl><h2>Como aplicar</h2><p>Perto da queda, a névoa deixa a luz visível no ar. Para representar o volume em Three.js, amostre densidade e sombra ao longo da vista em ShaderMaterial. Reduza a resolução e procure faixas. Um degradê por distância perde os feixes de luz entre os galhos. Partículas podem complementar o vapor junto à água.</p>
+<p>Compare com <a href="/t/bruma">Bruma por distância</a> · <a href="/t/raios">Raios de sol</a>.</p>
+    <h2>Onde aparece</h2><p><a href="/cenas/cerejeiras#etapa-8">Vale das cerejeiras · Luz e pétalas</a> <span class="mu">35 s</span></p><p><a href="/cenas/cachoeira#etapa-10">Cabana e cachoeira · Luz volumétrica</a> <span class="mu">36 s</span></p></div></div>
 <div class="g2"><div><h2>Como pedir para uma IA</h2><div class="ped"><p>Use neblina volumétrica mais densa perto do chão, com ruído lento. As casas devem ser legíveis a 25 metros e sumir a 60. Só os postes próximos espalham luz. No celular, use neblina por distância e um cone transparente em cada poste.</p><button class="cop" type="button">Copiar</button></div>
-<h2>Para ler</h2><p><a href="https://blog.maximeheckel.com/posts/shaping-light-volumetric-lighting-with-post-processing-and-raymarching/" target="_blank" rel="noopener">Volumetric lighting com raymarching, com demonstrações</a><br><span class="mu">Maxime Heckel, em inglês</span></p></div>
+<h2>Para ler</h2><p class="ref"><span class="mu">Livro</span><br><a href="https://pbr-book.org/4ed/Volume_Scattering/Volume_Scattering_Processes" target="_blank" rel="noopener">PBRT 4, Volume Scattering Processes</a><br>Entenda quanto da luz o meio absorve e quanto ele desvia para outra direção.</p><p class="ref"><span class="mu">Livro</span><br><a href="https://developer.nvidia.com/gpugems/gpugems3/part-ii-light-and-shadows/chapter-13-volumetric-light-scattering-post-process" target="_blank" rel="noopener">GPU Gems 3, cap. 13</a><br>Acompanhe uma aproximação que acumula luz na imagem ao longo dos raios.</p><p class="ref"><span class="mu">Documentação</span><br><a href="https://threejs.org/docs/pages/ShaderMaterial.html" target="_blank" rel="noopener">Three.js · ShaderMaterial</a><br>Passe tempo e mapas ao programa que move os vértices ou calcula a cor de cada ponto.</p><p class="ref"><span class="mu">Artigo</span><br><a href="https://www.guerrilla-games.com/read/nubis-authoring-real-time-volumetric-cloudscapes-with-the-decima-engine" target="_blank" rel="noopener">Guerrilla · Nubis</a><br>Conheça o estudo de formas das nuvens e as ferramentas de autoria para o céu de Horizon Zero Dawn.</p><p class="ref"><span class="mu">Maxime Heckel</span><br><a href="https://blog.maximeheckel.com/posts/shaping-light-volumetric-lighting-with-post-processing-and-raymarching/" target="_blank" rel="noopener">Volumetric lighting com raymarching, com demonstrações</a></p></div>
 <div><h2>Para ver</h2><button class="vid" type="button" data-v="G0sYTrX3VHI" aria-label="Tocar o vídeo Tech Focus: Volumetric Lighting"><img src="https://i.ytimg.com/vi/G0sYTrX3VHI/hqdefault.jpg" alt="" loading="lazy"></button><p class="cap"><a href="https://www.youtube.com/watch?v=G0sYTrX3VHI" target="_blank" rel="noopener">Tech Focus: Volumetric Lighting</a><br><span class="mu">Digital Foundry, 19:45, em inglês</span></p></div></div>
 <nav class="nav"><a href="/t/causticas">Linhas de luz na água</a><a href="/t/raios">Raios de sol</a></nav>
 </main><script>
-const c=document.querySelector('.cmp');c.querySelector('input').addEventListener('input',e=>c.style.setProperty('--x',e.target.value+'%'));
-document.querySelector('.cop').addEventListener('click',async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(b.previousElementSibling.textContent);b.textContent='Copiado'}catch{b.textContent='Selecione o texto para copiar'}setTimeout(()=>b.textContent='Copiar',1800)});
-document.querySelector('.vid').addEventListener('click',e=>{const b=e.currentTarget;if(b.classList.contains('on'))return;const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.v+'?autoplay=1';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.title='Vídeo';const d=document.createElement('div');d.className='vid on';d.append(f);b.replaceWith(d)});
-</script></body></html>
+for(const copiar of document.querySelectorAll('.cop'))copiar.addEventListener('click',async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(b.previousElementSibling.textContent);b.textContent='Copiado'}catch{b.textContent='Selecione o texto para copiar'}setTimeout(()=>b.textContent='Copiar',1800)});
+document.querySelector('.vid')?.addEventListener('click',e=>{const b=e.currentTarget;if(b.classList.contains('on'))return;const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.v+'?autoplay=1';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.title='Vídeo';const d=document.createElement('div');d.className='vid on';d.append(f);b.replaceWith(d)});
+</script><script type="module" src="/comparar.js"></script></body></html>

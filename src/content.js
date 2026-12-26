@@ -1,3 +1,4 @@
+import { novas } from './oficina.js';
 export const LINKS={wiki:'https://en.wikipedia.org/wiki/Model_synthesis',int:'https://gamedeveloper.com/programming/interior-mapping-rendering-real-rooms-without-geometry',forza:'https://www.gamedeveloper.com/design/game-tech-deep-dive-a-window-into-playground-games-latest-shader-development',imp:'https://dev.epicgames.com/documentation/en-us/unreal-engine/impostor-baker-plugin-in-unreal-engine',got:'https://gdcvault.com/play/1027214/',acu:'https://advances.realtimerendering.com/s2015/aaltonenhaar_siggraph2015_combined_final_footer_220dpi.pdf',doom:'https://www.adriancourreges.com/blog/2016/09/09/doom-2016-graphics-study/',mir:'https://www.slideshare.net/slideshow/henrikgdc09-compat/3128065',tf2:'https://www.cs.princeton.edu/courses/archive/fall07/cos597B/papers/mitchell-team-fortress.pdf',gg:'https://gdcvault.com/play/1022031/',ssao:'https://en.wikipedia.org/wiki/Screen_space_ambient_occlusion',gta2:'https://adriancourreges.com/blog/2015/11/02/gta-v-graphics-study-part-2',gta3:'https://www.adriancourreges.com/blog/2015/11/02/gta-v-graphics-study-part-3/',nms:'https://gdcvault.com/play/1024265/',sot:'https://history.siggraph.org/wp-content/uploads/2022/09/2018-Talks-Ang_The-Technical-Art-of-Sea-of-Thieves.pdf',clip:'https://developer.nvidia.com/gpugems/gpugems2/part-i-geometric-complexity/chapter-2-terrain-rendering-using-gpu-based-geometry',plan:'https://dev.epicgames.com/documentation/en-us/unreal-engine/planar-reflections-in-unreal-engine',sh2:'https://www.thesixthaxis.com/2022/10/20/silent-hill-2-remake-is-using-unreal-engine-5-with-lumen-and-nanite-graphics/',nub:'https://guerrilla-games.com/read/nubis-authoring-real-time-volumetric-cloudscapes-with-the-decima-engine',ktx:'https://www.donmccurdy.com/2024/02/11/web-texture-formats/',vsm:'https://dev.epicgames.com/documentation/unreal-engine/virtual-shadow-maps-in-unreal-engine',lum:'https://dev.epicgames.com/documentation/unreal-engine/using-lumen-global-illumination-on-mobile-in-unreal-engine',bat:'https://threejs.org/docs/pages/BatchedMesh.html',arm:'https://developer.arm.com/community/arm-community-blogs/b/mobile-graphics-and-gaming-blog/posts/it-s-just-criminal-examples-of-performance-thrown-away-in-real-apps-part-1'};
 const a=(k,t)=>`<a href="${LINKS[k]}" target="_blank" rel="noopener">${t}</a>`;
 // id, cat, nome pt, nome en, quando, evite, peso(0 alivia,1 leve,2 medio,3 pesado), jogos
@@ -30,10 +31,11 @@ export const TECNICAS=[
 ['raios','a','Raios de sol','crepuscular rays','Floresta, janela de igreja, nascer do sol.','Meio-dia sem poeira, ou o tempo todo: cansa.',2,'Fantasia, aventura, exploração'],
 ['rayleigh','a','Azul da distância','Rayleigh, perspectiva aérea','Dar tamanho ao mundo e separar as montanhas.','Interior e mapa pequeno. A versão falsa por distância já resolve muito.',1,'Mundo aberto, voo, estratégia'],
 ['particulas','a','Partículas','VFX: fogo, vapor, rastros','Fogo, fumaça, poeira, magia, jato e rastro de asa.','Muitas transparências grandes na frente da câmera.',2,'Ação, voo, magia, horda'],
-['bloom','f','Brilho que vaza','emissive bloom','Néon, fogo, lâmpada, magia, sol.','Em tudo: a imagem fica lavada. Só o que emite luz deve brilhar.',2,`Ficção, terror, ação. ${a('gta3','GTA V')}`],
+['bloom','f','Brilho que vaza','emissive bloom','Néon, fogo, lâmpada, magia, sol.','Em tudo: a imagem fica lavada. Reflexos fortes também podem ganhar halo.',2,`Ficção, terror, ação. ${a('gta3','GTA V')}`],
 ['aces','f','Tratamento de cor','ACES tone mapping','Cena com sol e sombra juntos, fogo, noite com lâmpadas.','Desenho com cores exatas ou interface: ele muda as cores.',1,'Todo jogo com luz realista'],
 ['aa','f','Bordas limpas','anti-aliasing, MSAA, TAA','Fios, grades, telhas e folhas que tremem ao andar.','TAA pode borrar movimento rápido. No celular, MSAA costuma ser boa troca.',1,`Todo jogo 3D. TAA: ${a('doom','DOOM (2016)')}`],
-['quaternion','f','Giro sem travar','quaternion rotation','Avião, nave, câmera livre, ossos de personagem.','Porta ou roda que só gira em um eixo: um ângulo basta.',0,'Voo, espaço, animação']];
+['quaternion','f','Giro sem travar','quaternion rotation','Avião, nave, câmera livre, ossos de personagem.','Porta ou roda que só gira em um eixo: um ângulo basta.',0,'Voo, espaço, animação'],
+...novas];
 export const CATEGORIAS={m:'Mundo',p:'Desempenho',s:'Superfície',l:'Luz',a:'Água e ar',f:'Acabamento'};
 export const PESOS=[['Alivia','g'],['Leve','g'],['Médio','y'],['Pesado','r']];
 export const ids={};TECNICAS.forEach(d=>ids[d[0]]=d);
@@ -50,6 +52,9 @@ export const SITUACOES=[
 ['Personagem some no fundo','fresnel toon','Aumentar o brilho de tudo.'],
 ['Quarto escuro e sem vida','gi ibl','Encher de lâmpadas com sombra.'],
 ['A imagem treme ao andar','aa lod','Desfoque de movimento.'],
+['Grama parece um tapete','raiz variacao vento','Mover todos os tufos de uma vez.'],
+['Fundo disputa atenção','foco bruma','Borrar tudo, inclusive o assunto.'],
+['O rio parece parado','fluxo reflexo','Mover só a imagem refletida.'],
 ['Fogo e magia fracos','particulas bloom aces','Uma chapa laranja maior.']];
 export const GENEROS=[
 ['Terror na rua','neblina ao pbr decal gi','parallax'],
@@ -59,6 +64,7 @@ export const GENEROS=[
 ['Corrida','pbr ibl lod sombra','reflexo'],
 ['Voo','clipmap rayleigh quaternion particulas','impostor'],
 ['Construção e estratégia','wfc instancia ao','toon'],
+['Pesca e navegação','carpas refracao causticas','fluxo bioluz'],
 ['Casa e arquitetura','gi pbr normal ibl','reflexo']];
 export const EXTRAS=[
 ['Juntar desenhos (batching)','Muitas peças diferentes com o mesmo material. Reduz os pedidos à placa de vídeo.',a('bat','three.js')],

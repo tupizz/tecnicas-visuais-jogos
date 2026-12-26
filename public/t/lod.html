@@ -18,19 +18,47 @@ dl{margin:0;display:grid;grid-template-columns:58px 1fr;gap:8px 10px}dt{color:va
 .vid{position:relative;display:block;width:100%;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#000;border:0;padding:0;cursor:pointer}.vid img,.vid iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}.vid:after{content:"";position:absolute;left:50%;top:50%;width:66px;height:46px;margin:-23px -33px;border-radius:12px;background:rgba(0,0,0,.78) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 66 46' fill='%23fff'%3E%3Cpath d='M26 13l18 10-18 10z'/%3E%3C/svg%3E")}.vid.on:after{display:none}
 .cap{margin:8px 0 0}.nav{display:flex;justify-content:space-between;gap:20px;margin-top:40px;padding-top:18px;border-top:1px solid var(--border);font-weight:600}.nav a:last-child{text-align:right}
 @media(min-width:860px){.g2{grid-template-columns:1fr 1fr}}
-</style></head><body><main><a class="topo" href="/">Todas as técnicas</a>
+.prancha .cmp{--x:inherit}
+.cmp canvas{position:absolute;inset:0;width:100%;height:100%}
+.inteira i{display:none}
+.inteira .cmp:focus-within{outline:2px solid var(--ring)}
+.controle{display:flex;align-items:center;gap:5px;margin-top:10px;flex-wrap:wrap}
+.controle button{border:0;background:var(--secondary);color:inherit;cursor:pointer;border-radius:8px;font-size:14px;font-weight:550;padding:10px 12px;min-height:40px}
+.controle button::first-letter{text-transform:uppercase}
+.controle button:hover{background:var(--accent)}
+.controle button[aria-pressed=true],.controle button.tocar{background:var(--primary);color:var(--primary-foreground)}
+.controle button.tocar:hover{outline:2px solid var(--ring);outline-offset:2px}
+.controle .tocar{margin-left:auto}
+.filme{position:relative;display:block;overflow:hidden;color:white;border-radius:12px}
+.filme img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.filme span{position:absolute;bottom:14px;left:14px;background:#131517ec;border-radius:7px;padding:9px 12px;font-weight:600;font-size:15px}
+.g2>div{min-width:0}
+.ref{margin-bottom:20px;overflow-wrap:anywhere}
+.nav{overflow-wrap:anywhere}
+section{scroll-margin-top:18px}
+.voltar{display:flex;justify-content:space-between}
+.observacao{font-size:14px;color:var(--muted-foreground);margin:10px 0 20px}
+@media(max-width:410px){.controle button{padding:8px;font-size:13px}}
+
+</style></head><body><main><nav class="voltar"><a class="topo" href="/#t-lod">Todas as técnicas</a><a class="topo" href="/#cenas">Cenas</a></nav>
 <h1>Níveis de detalhe</h1><p class="en">LOD</p>
 <div class="g2"><div>
-<div class="cmp"><img src="/img/lod-com.jpg" width="960" height="800" alt="Níveis de detalhe: com a técnica"><img class="sem" src="/img/lod-sem.jpg" width="960" height="800" alt="Níveis de detalhe: sem a técnica"><input type="range" min="0" max="100" value="32" step="0.5" aria-label="Comparar sem e com a técnica"><i></i><span class="l">sem</span><span class="r">com</span></div>
+<div class="prancha" data-id="lod">
+  <div class="cmp">
+  <img src="/img/lod-com.jpg" width="960" height="800" alt="Níveis de detalhe, com">
+  <img class="sem" src="/img/lod-sem.jpg" width="960" height="800" alt="Níveis de detalhe, sem">
+  <input type="range" min="0" max="100" value="32" step="0.5" aria-label="Comparar Níveis de detalhe"><i></i>
+  <span class="l">sem</span><span class="r">com</span></div>
+  <div class="controle"><button type="button" data-corte="100">sem</button><button type="button" data-corte="50">Dividir</button><button type="button" data-corte="0">com</button></div></div>
+
 <h2>Repare</h2><p>A bola do fundo tem poucos lados. No tamanho em que ela aparece no jogo, quase ninguém nota.</p></div>
 <div><h2 style="margin-top:0">Como funciona</h2><ol><li>Faça versões do mesmo objeto: completa, média e simples.</li><li>Meça o tamanho que ele ocupa na tela, ou a distância até a câmera.</li><li>Troque a versão quando ele ficar pequeno. Uma folga entre ida e volta evita que fique piscando na fronteira.</li></ol>
 <h2>Quando usar</h2><dl><dt>Use</dt><dd>Objetos vistos de perto e também de longe.</dd><dt>Evite</dt><dd>Cena pequena com câmera fixa. Cuide da troca, que pode "pular" na tela.</dd><dt>Peso</dt><dd>Alivia no celular, em estimativa</dd><dt>Jogos</dt><dd>Mundo aberto, corrida. <a href="https://adriancourreges.com/blog/2015/11/02/gta-v-graphics-study-part-2" target="_blank" rel="noopener">GTA V</a></dd></dl></div></div>
 <div class="g2"><div><h2>Como pedir para uma IA</h2><div class="ped"><p>Crie 3 níveis de detalhe por objeto: 100%, 40% e 10% dos triângulos. Troque pelo tamanho na tela, com 10% de folga entre ida e volta e uma transição curta para não pular.</p><button class="cop" type="button">Copiar</button></div>
-<h2>Para ler</h2><p><a href="https://en.wikipedia.org/wiki/Level_of_detail_(computer_graphics)" target="_blank" rel="noopener">Level of detail</a><br><span class="mu">Wikipedia, em inglês</span></p></div>
+<h2>Para ler</h2><p class="ref"><span class="mu">Wikipedia</span><br><a href="https://en.wikipedia.org/wiki/Level_of_detail_(computer_graphics)" target="_blank" rel="noopener">Level of detail</a></p></div>
 <div><h2>Para ver</h2><button class="vid" type="button" data-v="mIkIMgEVnX0" aria-label="Tocar o vídeo What is LOD? (Level of Detail & LOD Groups)"><img src="https://i.ytimg.com/vi/mIkIMgEVnX0/hqdefault.jpg" alt="" loading="lazy"></button><p class="cap"><a href="https://www.youtube.com/watch?v=mIkIMgEVnX0" target="_blank" rel="noopener">What is LOD? (Level of Detail & LOD Groups)</a><br><span class="mu">Game Dev Academy, 2:32, em inglês</span></p></div></div>
 <nav class="nav"><a href="/t/instancia">Instâncias</a><a href="/t/clipmap">Malha em anéis</a></nav>
 </main><script>
-const c=document.querySelector('.cmp');c.querySelector('input').addEventListener('input',e=>c.style.setProperty('--x',e.target.value+'%'));
-document.querySelector('.cop').addEventListener('click',async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(b.previousElementSibling.textContent);b.textContent='Copiado'}catch{b.textContent='Selecione o texto para copiar'}setTimeout(()=>b.textContent='Copiar',1800)});
-document.querySelector('.vid').addEventListener('click',e=>{const b=e.currentTarget;if(b.classList.contains('on'))return;const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.v+'?autoplay=1';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.title='Vídeo';const d=document.createElement('div');d.className='vid on';d.append(f);b.replaceWith(d)});
-</script></body></html>
+for(const copiar of document.querySelectorAll('.cop'))copiar.addEventListener('click',async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(b.previousElementSibling.textContent);b.textContent='Copiado'}catch{b.textContent='Selecione o texto para copiar'}setTimeout(()=>b.textContent='Copiar',1800)});
+document.querySelector('.vid')?.addEventListener('click',e=>{const b=e.currentTarget;if(b.classList.contains('on'))return;const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.v+'?autoplay=1';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.title='Vídeo';const d=document.createElement('div');d.className='vid on';d.append(f);b.replaceWith(d)});
+</script><script type="module" src="/comparar.js"></script></body></html>

@@ -18,19 +18,49 @@ dl{margin:0;display:grid;grid-template-columns:58px 1fr;gap:8px 10px}dt{color:va
 .vid{position:relative;display:block;width:100%;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#000;border:0;padding:0;cursor:pointer}.vid img,.vid iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}.vid:after{content:"";position:absolute;left:50%;top:50%;width:66px;height:46px;margin:-23px -33px;border-radius:12px;background:rgba(0,0,0,.78) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 66 46' fill='%23fff'%3E%3Cpath d='M26 13l18 10-18 10z'/%3E%3C/svg%3E")}.vid.on:after{display:none}
 .cap{margin:8px 0 0}.nav{display:flex;justify-content:space-between;gap:20px;margin-top:40px;padding-top:18px;border-top:1px solid var(--border);font-weight:600}.nav a:last-child{text-align:right}
 @media(min-width:860px){.g2{grid-template-columns:1fr 1fr}}
-</style></head><body><main><a class="topo" href="/">Todas as técnicas</a>
+.prancha .cmp{--x:inherit}
+.cmp canvas{position:absolute;inset:0;width:100%;height:100%}
+.inteira i{display:none}
+.inteira .cmp:focus-within{outline:2px solid var(--ring)}
+.controle{display:flex;align-items:center;gap:5px;margin-top:10px;flex-wrap:wrap}
+.controle button{border:0;background:var(--secondary);color:inherit;cursor:pointer;border-radius:8px;font-size:14px;font-weight:550;padding:10px 12px;min-height:40px}
+.controle button::first-letter{text-transform:uppercase}
+.controle button:hover{background:var(--accent)}
+.controle button[aria-pressed=true],.controle button.tocar{background:var(--primary);color:var(--primary-foreground)}
+.controle button.tocar:hover{outline:2px solid var(--ring);outline-offset:2px}
+.controle .tocar{margin-left:auto}
+.filme{position:relative;display:block;overflow:hidden;color:white;border-radius:12px}
+.filme img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.filme span{position:absolute;bottom:14px;left:14px;background:#131517ec;border-radius:7px;padding:9px 12px;font-weight:600;font-size:15px}
+.g2>div{min-width:0}
+.ref{margin-bottom:20px;overflow-wrap:anywhere}
+.nav{overflow-wrap:anywhere}
+section{scroll-margin-top:18px}
+.voltar{display:flex;justify-content:space-between}
+.observacao{font-size:14px;color:var(--muted-foreground);margin:10px 0 20px}
+@media(max-width:410px){.controle button{padding:8px;font-size:13px}}
+
+</style></head><body><main><nav class="voltar"><a class="topo" href="/#t-interior">Todas as técnicas</a><a class="topo" href="/#cenas">Cenas</a></nav>
 <h1>Interior falso</h1><p class="en">interior mapping</p>
 <div class="g2"><div>
-<div class="cmp"><img src="/img/interior-com.jpg" width="960" height="800" alt="Interior falso: com a técnica"><img class="sem" src="/img/interior-sem.jpg" width="960" height="800" alt="Interior falso: sem a técnica"><input type="range" min="0" max="100" value="32" step="0.5" aria-label="Comparar sem e com a técnica"><i></i><span class="l">sem</span><span class="r">com</span></div>
+<div class="prancha" data-id="interior">
+  <div class="cmp">
+  <img src="/img/interior-com.jpg" width="960" height="800" alt="Interior falso, com">
+  <img class="sem" src="/img/interior-sem.jpg" width="960" height="800" alt="Interior falso, sem">
+  <input type="range" min="0" max="100" value="32" step="0.5" aria-label="Comparar Interior falso"><i></i>
+  <span class="l">sem</span><span class="r">com</span></div>
+  <div class="controle"><button type="button" data-corte="100">sem</button><button type="button" data-corte="50">Dividir</button><button type="button" data-corte="0">com</button></div></div>
+<p class="observacao">Ilustração didática da biblioteca. O resultado no jogo depende da implementação.</p>
 <h2>Repare</h2><p>Cada quarto mostra o fundo, uma lateral e o piso no ângulo certo, mesmo sem existir.</p></div>
 <div><h2 style="margin-top:0">Como funciona</h2><ol><li>A janela é um retângulo plano. Imagine uma caixa atrás dela.</li><li>Para cada pixel, siga a linha do olhar e calcule em que parede, piso ou teto dessa caixa ela bate.</li><li>Pinte a cor daquele ponto. Sorteie móveis, cores e luz acesa por janela.</li></ol>
-<h2>Quando usar</h2><dl><dt>Use</dt><dd>Centenas de janelas em que o jogador nunca entra.</dd><dt>Evite</dt><dd>Casas em que se entra, ou janela aberta bem de perto.</dd><dt>Peso</dt><dd>Leve no celular, em estimativa</dd><dt>Jogos</dt><dd>Cidade, corrida, herói. <a href="https://gamedeveloper.com/programming/interior-mapping-rendering-real-rooms-without-geometry" target="_blank" rel="noopener">Marvel's Spider-Man</a>, <a href="https://www.gamedeveloper.com/design/game-tech-deep-dive-a-window-into-playground-games-latest-shader-development" target="_blank" rel="noopener">Forza Horizon 4</a></dd></dl></div></div>
+<h2>Quando usar</h2><dl><dt>Use</dt><dd>Centenas de janelas em que o jogador nunca entra.</dd><dt>Evite</dt><dd>Casas em que se entra, ou janela aberta bem de perto.</dd><dt>Peso</dt><dd>Leve no celular, em estimativa</dd><dt>Jogos</dt><dd>Cidade, corrida, herói. <a href="https://gamedeveloper.com/programming/interior-mapping-rendering-real-rooms-without-geometry" target="_blank" rel="noopener">Marvel's Spider-Man</a>, <a href="https://www.gamedeveloper.com/design/game-tech-deep-dive-a-window-into-playground-games-latest-shader-development" target="_blank" rel="noopener">Forza Horizon 4</a></dd></dl><h2>Como aplicar</h2><p>Para cada janela da enseada, transforme a direção do olhar para os eixos da fachada. Em ShaderMaterial, encontre a primeira parede da caixa imaginária que o olhar atinge e use a posição para escolher a textura. Teste andando de lado. Um erro no sinal inverte o quarto.</p>
+
+    <h2>Onde aparece</h2><p><a href="/cenas/enseada#etapa-4">Enseada pirata · Interior das janelas</a> <span class="mu">14 s</span></p></div></div>
 <div class="g2"><div><h2>Como pedir para uma IA</h2><div class="ped"><p>Aplique interior mapping nas janelas do prédio: uma sala virtual por janela, com 4 variações de parede e móveis, 60% das luzes acesas à noite e reflexo do vidro por cima. Longe da câmera, troque por uma cor simples.</p><button class="cop" type="button">Copiar</button></div>
-<h2>Para ler</h2><p><a href="https://gamedeveloper.com/programming/interior-mapping-rendering-real-rooms-without-geometry" target="_blank" rel="noopener">Interior Mapping: rendering real rooms without geometry</a><br><span class="mu">Game Developer, em inglês</span></p></div>
+<h2>Para ler</h2><p class="ref"><span class="mu">Livro</span><br><a href="https://pbr-book.org/4ed/Cameras_and_Film/Projective_Camera_Models" target="_blank" rel="noopener">PBRT 4, Projective Camera Models</a><br>Use a projeção e o modelo de lente fina como base para entender a câmera.</p><p class="ref"><span class="mu">Documentação</span><br><a href="https://threejs.org/docs/pages/ShaderMaterial.html" target="_blank" rel="noopener">Three.js · ShaderMaterial</a><br>Passe tempo e mapas ao programa que move os vértices ou calcula a cor de cada ponto.</p><p class="ref"><span class="mu">Artigo</span><br><a href="https://joostdevblog.blogspot.com/2018/09/interior-mapping-real-rooms-without.html" target="_blank" rel="noopener">Joost van Dongen · Interior Mapping</a><br>O autor explica o encontro do raio de visão com os planos do quarto.</p><p class="ref"><span class="mu">Game Developer</span><br><a href="https://gamedeveloper.com/programming/interior-mapping-rendering-real-rooms-without-geometry" target="_blank" rel="noopener">Interior Mapping: rendering real rooms without geometry</a></p></div>
 <div><h2>Para ver</h2><button class="vid" type="button" data-v="dUjNoIxQXAA" aria-label="Tocar o vídeo Creating an Interior Mapping Shader using Unity's Shader Graph"><img src="https://i.ytimg.com/vi/dUjNoIxQXAA/hqdefault.jpg" alt="" loading="lazy"></button><p class="cap"><a href="https://www.youtube.com/watch?v=dUjNoIxQXAA" target="_blank" rel="noopener">Creating an Interior Mapping Shader using Unity's Shader Graph</a><br><span class="mu">Game Dev Guide, 10:52, em inglês</span></p></div></div>
 <nav class="nav"><a href="/t/impostor">Impostor</a><a href="/t/normal">Relevo pela luz</a></nav>
 </main><script>
-const c=document.querySelector('.cmp');c.querySelector('input').addEventListener('input',e=>c.style.setProperty('--x',e.target.value+'%'));
-document.querySelector('.cop').addEventListener('click',async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(b.previousElementSibling.textContent);b.textContent='Copiado'}catch{b.textContent='Selecione o texto para copiar'}setTimeout(()=>b.textContent='Copiar',1800)});
-document.querySelector('.vid').addEventListener('click',e=>{const b=e.currentTarget;if(b.classList.contains('on'))return;const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.v+'?autoplay=1';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.title='Vídeo';const d=document.createElement('div');d.className='vid on';d.append(f);b.replaceWith(d)});
-</script></body></html>
+for(const copiar of document.querySelectorAll('.cop'))copiar.addEventListener('click',async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(b.previousElementSibling.textContent);b.textContent='Copiado'}catch{b.textContent='Selecione o texto para copiar'}setTimeout(()=>b.textContent='Copiar',1800)});
+document.querySelector('.vid')?.addEventListener('click',e=>{const b=e.currentTarget;if(b.classList.contains('on'))return;const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.v+'?autoplay=1';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.title='Vídeo';const d=document.createElement('div');d.className='vid on';d.append(f);b.replaceWith(d)});
+</script><script type="module" src="/comparar.js"></script></body></html>

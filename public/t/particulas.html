@@ -18,19 +18,67 @@ dl{margin:0;display:grid;grid-template-columns:58px 1fr;gap:8px 10px}dt{color:va
 .vid{position:relative;display:block;width:100%;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#000;border:0;padding:0;cursor:pointer}.vid img,.vid iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}.vid:after{content:"";position:absolute;left:50%;top:50%;width:66px;height:46px;margin:-23px -33px;border-radius:12px;background:rgba(0,0,0,.78) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 66 46' fill='%23fff'%3E%3Cpath d='M26 13l18 10-18 10z'/%3E%3C/svg%3E")}.vid.on:after{display:none}
 .cap{margin:8px 0 0}.nav{display:flex;justify-content:space-between;gap:20px;margin-top:40px;padding-top:18px;border-top:1px solid var(--border);font-weight:600}.nav a:last-child{text-align:right}
 @media(min-width:860px){.g2{grid-template-columns:1fr 1fr}}
-</style></head><body><main><a class="topo" href="/">Todas as técnicas</a>
+.prancha .cmp{--x:inherit}
+.cmp canvas{position:absolute;inset:0;width:100%;height:100%}
+.inteira i{display:none}
+.inteira .cmp:focus-within{outline:2px solid var(--ring)}
+.controle{display:flex;align-items:center;gap:5px;margin-top:10px;flex-wrap:wrap}
+.controle button{border:0;background:var(--secondary);color:inherit;cursor:pointer;border-radius:8px;font-size:14px;font-weight:550;padding:10px 12px;min-height:40px}
+.controle button::first-letter{text-transform:uppercase}
+.controle button:hover{background:var(--accent)}
+.controle button[aria-pressed=true],.controle button.tocar{background:var(--primary);color:var(--primary-foreground)}
+.controle button.tocar:hover{outline:2px solid var(--ring);outline-offset:2px}
+.controle .tocar{margin-left:auto}
+.filme{position:relative;display:block;overflow:hidden;color:white;border-radius:12px}
+.filme img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.filme span{position:absolute;bottom:14px;left:14px;background:#131517ec;border-radius:7px;padding:9px 12px;font-weight:600;font-size:15px}
+.g2>div{min-width:0}
+.ref{margin-bottom:20px;overflow-wrap:anywhere}
+.nav{overflow-wrap:anywhere}
+section{scroll-margin-top:18px}
+.voltar{display:flex;justify-content:space-between}
+.observacao{font-size:14px;color:var(--muted-foreground);margin:10px 0 20px}
+@media(max-width:410px){.controle button{padding:8px;font-size:13px}}
+
+</style></head><body><main><nav class="voltar"><a class="topo" href="/#t-particulas">Todas as técnicas</a><a class="topo" href="/#cenas">Cenas</a></nav>
 <h1>Partículas</h1><p class="en">VFX: fogo, vapor, rastros</p>
 <div class="g2"><div>
-<div class="cmp"><img src="/img/particulas-com.jpg" width="960" height="800" alt="Partículas: com a técnica"><img class="sem" src="/img/particulas-sem.jpg" width="960" height="800" alt="Partículas: sem a técnica"><input type="range" min="0" max="100" value="32" step="0.5" aria-label="Comparar sem e com a técnica"><i></i><span class="l">sem</span><span class="r">com</span></div>
-<h2>Repare</h2><p>O fogo tem centro claro, borda colorida e se desfaz no fim. Os losangos ficam mais fracos com a distância.</p></div>
+<div class="prancha" data-id="particulas">
+  <div class="cmp">
+  <img src="/img/particulas-com.jpg" width="960" height="800" alt="Partículas, com">
+  <img class="sem" src="/img/particulas-sem.jpg" width="960" height="800" alt="Partículas, sem">
+  <input type="range" min="0" max="100" value="32" step="0.5" aria-label="Comparar Partículas"><i></i>
+  <span class="l">sem</span><span class="r">com</span></div>
+  <div class="controle"><button type="button" data-corte="100">sem</button><button type="button" data-corte="50">Dividir</button><button type="button" data-corte="0">com</button></div></div>
+<p class="observacao">Ilustração didática da biblioteca. O resultado no jogo depende da implementação.</p>
+<h2>Repare</h2><p>O fogo tem centro claro, borda colorida e se desfaz no fim. Os losangos ficam mais fracos com a distância.</p><section id="polen"><h2>Pólen no ar</h2><div class="prancha" data-id="polen">
+  <div class="cmp">
+  <img src="/img/polen-com.jpg" width="960" height="800" alt="Pólen no ar, com">
+  <img class="sem" src="/img/polen-sem.jpg" width="960" height="800" alt="Pólen no ar, sem">
+  <input type="range" min="0" max="100" value="32" step="0.5" aria-label="Comparar Pólen no ar"><i></i>
+  <span class="l">sem</span><span class="r">com</span></div>
+  <div class="controle"><button type="button" data-corte="100">sem</button><button type="button" data-corte="50">Dividir</button><button type="button" data-corte="0">com</button><button type="button" class="tocar">Animar</button></div></div></section><section id="petalas"><h2>Pétalas ao vento</h2><div class="prancha" data-id="petalas">
+  <div class="cmp">
+  <img src="/img/petalas-com.jpg" width="960" height="800" alt="Pétalas ao vento, com">
+  <img class="sem" src="/img/petalas-sem.jpg" width="960" height="800" alt="Pétalas ao vento, sem">
+  <input type="range" min="0" max="100" value="32" step="0.5" aria-label="Comparar Pétalas ao vento"><i></i>
+  <span class="l">sem</span><span class="r">com</span></div>
+  <div class="controle"><button type="button" data-corte="100">sem</button><button type="button" data-corte="50">Dividir</button><button type="button" data-corte="0">com</button><button type="button" class="tocar">Animar</button></div></div></section><section id="respingos"><h2>Gotas e névoa</h2><div class="prancha" data-id="respingos">
+  <div class="cmp">
+  <img src="/img/respingos-com.jpg" width="960" height="800" alt="Gotas e névoa, com">
+  <img class="sem" src="/img/respingos-sem.jpg" width="960" height="800" alt="Gotas e névoa, sem">
+  <input type="range" min="0" max="100" value="32" step="0.5" aria-label="Comparar Gotas e névoa"><i></i>
+  <span class="l">sem</span><span class="r">com</span></div>
+  <div class="controle"><button type="button" data-corte="100">sem</button><button type="button" data-corte="50">Dividir</button><button type="button" data-corte="0">com</button><button type="button" class="tocar">Animar</button></div></div></section></div>
 <div><h2 style="margin-top:0">Como funciona</h2><ol><li>Solte muitos cartões pequenos com uma imagem de fumaça, faísca ou brilho.</li><li>Dê a cada um tempo de vida, velocidade, tamanho e cor que mudam até ele sumir.</li><li>Junte camadas: um centro forte, chamas em volta, faíscas e fumaça. No jato, some losangos de luz em intervalos regulares.</li></ol>
-<h2>Quando usar</h2><dl><dt>Use</dt><dd>Fogo, fumaça, poeira, magia, jato e rastro de asa.</dd><dt>Evite</dt><dd>Muitas transparências grandes na frente da câmera.</dd><dt>Peso</dt><dd>Médio no celular, em estimativa</dd><dt>Jogos</dt><dd>Ação, voo, magia, horda</dd></dl></div></div>
-<div class="g2"><div><h2>Como pedir para uma IA</h2><div class="ped"><p>Crie o fogo do jato em camadas: centro branco, chama laranja e borda azulada, com losangos de choque em intervalos iguais que enfraquecem até sumir. Mistura aditiva, no máximo 60 partículas por motor e um único desenho.</p><button class="cop" type="button">Copiar</button></div>
-<h2>Para ler</h2><p><a href="https://learnopengl.com/In-Practice/2D-Game/Particles" target="_blank" rel="noopener">Particles</a><br><span class="mu">LearnOpenGL, em inglês</span></p></div>
+<h2>Quando usar</h2><dl><dt>Use</dt><dd>Fogo, fumaça, poeira, magia, jato e rastro de asa.</dd><dt>Evite</dt><dd>Muitas transparências grandes na frente da câmera.</dd><dt>Peso</dt><dd>Médio no celular, em estimativa</dd><dt>Jogos</dt><dd>Ação, voo, magia, horda</dd></dl><h2>Como aplicar</h2><p>Para pólen, espalhe pontos lentos que derivam com o ar. Para pétalas, gire planos recortados e varie a queda com o vento. Na cachoeira, separe as gotas que sobem e voltam sob gravidade das manchas de vapor que crescem e se dissipam. Use Points ou planos instanciados no Three.js. Recicle as partículas e corte transparências sobrepostas.</p>
+<p>Compare com <a href="/t/raios">Raios de sol</a>.</p>
+    <h2>Onde aparece</h2><p><a href="/cenas/cabine#etapa-15">Cabine na estrada · Pólen</a> <span class="mu">23,3 a 24,4 s</span></p><p><a href="/cenas/cerejeiras#etapa-8">Vale das cerejeiras · Luz e pétalas</a> <span class="mu">35 s</span></p><p><a href="/cenas/cachoeira#etapa-9">Cabana e cachoeira · Névoa e respingos</a> <span class="mu">32 s</span></p></div></div>
+<div class="g2"><div><h2>Como pedir para uma IA</h2><div class="ped"><p>Crie o fogo do jato em camadas: centro branco, chama laranja e borda azulada, com losangos de choque em intervalos iguais que enfraquecem até sumir. Mistura aditiva, no máximo 60 partículas por motor e um único desenho.</p><button class="cop" type="button">Copiar</button></div><h2>Exercício da cena</h2><div class="ped"><p>Monte três emissores independentes. Faça o pólen derivar com o ar, as pétalas girarem na queda e as gotas da cachoeira voltarem ao rio por gravidade. Separe a névoa das gotas e permita pausar cada camada.</p><button class="cop" type="button">Copiar</button></div>
+<h2>Para ler</h2><p class="ref"><span class="mu">Livro</span><br><a href="https://developer.nvidia.com/gpugems/gpugems3/part-iv-image-effects/chapter-23-high-speed-screen-particles" target="_blank" rel="noopener">GPU Gems 3, cap. 23</a><br>Veja por que muitas camadas transparentes custam caro e quando usar uma imagem menor.</p><p class="ref"><span class="mu">Documentação</span><br><a href="https://threejs.org/docs/pages/Points.html" target="_blank" rel="noopener">Three.js · Points</a><br>Monte um conjunto de pontos a partir de posições e de um material compartilhado.</p><p class="ref"><span class="mu">Artigo</span><br><a href="https://www.cyanilux.com/tutorials/waterfall-shader-breakdown/" target="_blank" rel="noopener">Cyanilux · Waterfall Shader Breakdown</a><br>Observe como separar a água que cai da espuma no impacto.</p><p class="ref"><span class="mu">LearnOpenGL</span><br><a href="https://learnopengl.com/In-Practice/2D-Game/Particles" target="_blank" rel="noopener">Particles</a></p></div>
 <div><h2>Para ver</h2><button class="vid" type="button" data-v="3QKK2o5rWSQ" aria-label="Tocar o vídeo So You Wanna Make Games?? Episode 7: Game VFX"><img src="https://i.ytimg.com/vi/3QKK2o5rWSQ/hqdefault.jpg" alt="" loading="lazy"></button><p class="cap"><a href="https://www.youtube.com/watch?v=3QKK2o5rWSQ" target="_blank" rel="noopener">So You Wanna Make Games?? Episode 7: Game VFX</a><br><span class="mu">Riot Games, 11:50, em inglês</span></p></div></div>
 <nav class="nav"><a href="/t/rayleigh">Azul da distância</a><a href="/t/bloom">Brilho que vaza</a></nav>
 </main><script>
-const c=document.querySelector('.cmp');c.querySelector('input').addEventListener('input',e=>c.style.setProperty('--x',e.target.value+'%'));
-document.querySelector('.cop').addEventListener('click',async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(b.previousElementSibling.textContent);b.textContent='Copiado'}catch{b.textContent='Selecione o texto para copiar'}setTimeout(()=>b.textContent='Copiar',1800)});
-document.querySelector('.vid').addEventListener('click',e=>{const b=e.currentTarget;if(b.classList.contains('on'))return;const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.v+'?autoplay=1';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.title='Vídeo';const d=document.createElement('div');d.className='vid on';d.append(f);b.replaceWith(d)});
-</script></body></html>
+for(const copiar of document.querySelectorAll('.cop'))copiar.addEventListener('click',async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(b.previousElementSibling.textContent);b.textContent='Copiado'}catch{b.textContent='Selecione o texto para copiar'}setTimeout(()=>b.textContent='Copiar',1800)});
+document.querySelector('.vid')?.addEventListener('click',e=>{const b=e.currentTarget;if(b.classList.contains('on'))return;const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.v+'?autoplay=1';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.title='Vídeo';const d=document.createElement('div');d.className='vid on';d.append(f);b.replaceWith(d)});
+</script><script type="module" src="/comparar.js"></script></body></html>

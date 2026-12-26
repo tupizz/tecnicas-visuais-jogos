@@ -18,19 +18,55 @@ dl{margin:0;display:grid;grid-template-columns:58px 1fr;gap:8px 10px}dt{color:va
 .vid{position:relative;display:block;width:100%;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#000;border:0;padding:0;cursor:pointer}.vid img,.vid iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}.vid:after{content:"";position:absolute;left:50%;top:50%;width:66px;height:46px;margin:-23px -33px;border-radius:12px;background:rgba(0,0,0,.78) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 66 46' fill='%23fff'%3E%3Cpath d='M26 13l18 10-18 10z'/%3E%3C/svg%3E")}.vid.on:after{display:none}
 .cap{margin:8px 0 0}.nav{display:flex;justify-content:space-between;gap:20px;margin-top:40px;padding-top:18px;border-top:1px solid var(--border);font-weight:600}.nav a:last-child{text-align:right}
 @media(min-width:860px){.g2{grid-template-columns:1fr 1fr}}
-</style></head><body><main><a class="topo" href="/">Todas as técnicas</a>
+.prancha .cmp{--x:inherit}
+.cmp canvas{position:absolute;inset:0;width:100%;height:100%}
+.inteira i{display:none}
+.inteira .cmp:focus-within{outline:2px solid var(--ring)}
+.controle{display:flex;align-items:center;gap:5px;margin-top:10px;flex-wrap:wrap}
+.controle button{border:0;background:var(--secondary);color:inherit;cursor:pointer;border-radius:8px;font-size:14px;font-weight:550;padding:10px 12px;min-height:40px}
+.controle button::first-letter{text-transform:uppercase}
+.controle button:hover{background:var(--accent)}
+.controle button[aria-pressed=true],.controle button.tocar{background:var(--primary);color:var(--primary-foreground)}
+.controle button.tocar:hover{outline:2px solid var(--ring);outline-offset:2px}
+.controle .tocar{margin-left:auto}
+.filme{position:relative;display:block;overflow:hidden;color:white;border-radius:12px}
+.filme img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.filme span{position:absolute;bottom:14px;left:14px;background:#131517ec;border-radius:7px;padding:9px 12px;font-weight:600;font-size:15px}
+.g2>div{min-width:0}
+.ref{margin-bottom:20px;overflow-wrap:anywhere}
+.nav{overflow-wrap:anywhere}
+section{scroll-margin-top:18px}
+.voltar{display:flex;justify-content:space-between}
+.observacao{font-size:14px;color:var(--muted-foreground);margin:10px 0 20px}
+@media(max-width:410px){.controle button{padding:8px;font-size:13px}}
+
+</style></head><body><main><nav class="voltar"><a class="topo" href="/#t-splat">Todas as técnicas</a><a class="topo" href="/#cenas">Cenas</a></nav>
 <h1>Mistura de texturas</h1><p class="en">texture splatting</p>
 <div class="g2"><div>
-<div class="cmp"><img src="/img/splat-com.jpg" width="960" height="800" alt="Mistura de texturas: com a técnica"><img class="sem" src="/img/splat-sem.jpg" width="960" height="800" alt="Mistura de texturas: sem a técnica"><input type="range" min="0" max="100" value="32" step="0.5" aria-label="Comparar sem e com a técnica"><i></i><span class="l">sem</span><span class="r">com</span></div>
-<h2>Repare</h2><p>A neve fica no alto e no plano, a pedra aparece onde é íngreme e a grama fica embaixo.</p></div>
+<div class="prancha" data-id="splat">
+  <div class="cmp">
+  <img src="/img/splat-com.jpg" width="960" height="800" alt="Mistura de texturas, com">
+  <img class="sem" src="/img/splat-sem.jpg" width="960" height="800" alt="Mistura de texturas, sem">
+  <input type="range" min="0" max="100" value="32" step="0.5" aria-label="Comparar Mistura de texturas"><i></i>
+  <span class="l">sem</span><span class="r">com</span></div>
+  <div class="controle"><button type="button" data-corte="100">sem</button><button type="button" data-corte="50">Dividir</button><button type="button" data-corte="0">com</button></div></div>
+<p class="observacao">Ilustração didática da biblioteca. O resultado no jogo depende da implementação.</p>
+<h2>Repare</h2><p>A neve fica no alto e no plano, a pedra aparece onde é íngreme e a grama fica embaixo.</p><section id="musgo"><h2>Musgo na pedra</h2><div class="prancha" data-id="musgo">
+  <div class="cmp">
+  <img src="/img/musgo-com.jpg" width="960" height="800" alt="Musgo na pedra, com">
+  <img class="sem" src="/img/musgo-sem.jpg" width="960" height="800" alt="Musgo na pedra, sem">
+  <input type="range" min="0" max="100" value="32" step="0.5" aria-label="Comparar Musgo na pedra"><i></i>
+  <span class="l">sem</span><span class="r">com</span></div>
+  <div class="controle"><button type="button" data-corte="100">sem</button><button type="button" data-corte="50">Dividir</button><button type="button" data-corte="0">com</button></div></div></section></div>
 <div><h2 style="margin-top:0">Como funciona</h2><ol><li>Tenha uma textura para cada chão: grama, terra, pedra, neve.</li><li>Crie um mapa que diz quanto de cada uma vai em cada ponto. Ele pode ser pintado ou calculado pela altura e pela inclinação.</li><li>O shader lê as texturas e mistura pelos pesos. Usar também o relevo de cada uma faz a grama entrar nas frestas da pedra.</li></ol>
-<h2>Quando usar</h2><dl><dt>Use</dt><dd>Chão com grama, terra, pedra e neve no mesmo terreno.</dd><dt>Evite</dt><dd>Muitas camadas no mesmo ponto. No celular, comece com até 4.</dd><dt>Peso</dt><dd>Médio no celular, em estimativa</dd><dt>Jogos</dt><dd>Quase todo jogo com terreno aberto</dd></dl></div></div>
-<div class="g2"><div><h2>Como pedir para uma IA</h2><div class="ped"><p>Pinte o terreno com texture splatting de 4 camadas. Pedra onde a inclinação passa de 40 graus, neve acima de 70% da altura, terra na transição e grama no resto. Misture pela altura das texturas, não só por transparência.</p><button class="cop" type="button">Copiar</button></div>
-<h2>Para ler</h2><p><a href="https://www.gamedeveloper.com/programming/advanced-terrain-texture-splatting" target="_blank" rel="noopener">Advanced Terrain Texture Splatting</a><br><span class="mu">Game Developer, em inglês</span></p></div>
+<h2>Quando usar</h2><dl><dt>Use</dt><dd>Chão com grama, terra, pedra e neve no mesmo terreno.</dd><dt>Evite</dt><dd>Muitas camadas no mesmo ponto. No celular, comece com até 4.</dd><dt>Peso</dt><dd>Médio no celular, em estimativa</dd><dt>Jogos</dt><dd>Quase todo jogo com terreno aberto</dd></dl><h2>Como aplicar</h2><p>Na falésia, use uma máscara clara nas fendas e escura na face exposta. No ShaderMaterial do Three.js, use esse peso para misturar a cor e a aspereza da rocha com as do musgo. Isole a máscara para encontrar vazamentos. Camadas adicionais pedem mais leituras de textura.</p>
+
+    <h2>Onde aparece</h2><p><a href="/cenas/enseada#etapa-6">Enseada pirata · Musgo nas fendas</a> <span class="mu">20 s</span></p></div></div>
+<div class="g2"><div><h2>Como pedir para uma IA</h2><div class="ped"><p>Pinte o terreno com texture splatting de 4 camadas. Pedra onde a inclinação passa de 40 graus, neve acima de 70% da altura, terra na transição e grama no resto. Misture pela altura das texturas, não só por transparência.</p><button class="cop" type="button">Copiar</button></div><h2>Exercício da cena</h2><div class="ped"><p>Misture pedra e musgo com uma máscara de fendas. Ajuste a aspereza junto com a cor. Mostre a máscara em tons de cinza e confirme que as faces expostas continuam secas.</p><button class="cop" type="button">Copiar</button></div>
+<h2>Para ler</h2><p class="ref"><span class="mu">Livro</span><br><a href="https://pbr-book.org/4ed/Textures_and_Materials/Texture_Interface_and_Basic_Textures" target="_blank" rel="noopener">PBRT 4, Texture Interface and Basic Textures</a><br>Veja como localizar pontos de uma textura e misturar duas entradas com um peso.</p><p class="ref"><span class="mu">Documentação</span><br><a href="https://threejs.org/docs/pages/ShaderMaterial.html" target="_blank" rel="noopener">Three.js · ShaderMaterial</a><br>Passe tempo e mapas ao programa que move os vértices ou calcula a cor de cada ponto.</p><p class="ref"><span class="mu">Artigo</span><br><a href="https://catlikecoding.com/unity/tutorials/rendering/part-3/" target="_blank" rel="noopener">Catlike Coding · Rendering 3</a><br>Siga a mistura de texturas e os pesos de cada canal da máscara.</p><p class="ref"><span class="mu">Game Developer</span><br><a href="https://www.gamedeveloper.com/programming/advanced-terrain-texture-splatting" target="_blank" rel="noopener">Advanced Terrain Texture Splatting</a></p></div>
 <div><h2>Para ver</h2><button class="vid" type="button" data-v="jhsfdTmHi5c" aria-label="Tocar o vídeo Terrain Shaders in Shader Graph"><img src="https://i.ytimg.com/vi/jhsfdTmHi5c/hqdefault.jpg" alt="" loading="lazy"></button><p class="cap"><a href="https://www.youtube.com/watch?v=jhsfdTmHi5c" target="_blank" rel="noopener">Terrain Shaders in Shader Graph</a><br><span class="mu">Unity, 9:53, em inglês</span></p></div></div>
 <nav class="nav"><a href="/t/wfc">Colapso de função de onda</a><a href="/t/triplanar">Projeção em três lados</a></nav>
 </main><script>
-const c=document.querySelector('.cmp');c.querySelector('input').addEventListener('input',e=>c.style.setProperty('--x',e.target.value+'%'));
-document.querySelector('.cop').addEventListener('click',async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(b.previousElementSibling.textContent);b.textContent='Copiado'}catch{b.textContent='Selecione o texto para copiar'}setTimeout(()=>b.textContent='Copiar',1800)});
-document.querySelector('.vid').addEventListener('click',e=>{const b=e.currentTarget;if(b.classList.contains('on'))return;const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.v+'?autoplay=1';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.title='Vídeo';const d=document.createElement('div');d.className='vid on';d.append(f);b.replaceWith(d)});
-</script></body></html>
+for(const copiar of document.querySelectorAll('.cop'))copiar.addEventListener('click',async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(b.previousElementSibling.textContent);b.textContent='Copiado'}catch{b.textContent='Selecione o texto para copiar'}setTimeout(()=>b.textContent='Copiar',1800)});
+document.querySelector('.vid')?.addEventListener('click',e=>{const b=e.currentTarget;if(b.classList.contains('on'))return;const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.v+'?autoplay=1';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.title='Vídeo';const d=document.createElement('div');d.className='vid on';d.append(f);b.replaceWith(d)});
+</script><script type="module" src="/comparar.js"></script></body></html>

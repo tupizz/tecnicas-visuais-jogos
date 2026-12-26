@@ -1,0 +1,116 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Enseada pirata · Técnicas visuais para jogos</title>
+    <meta name="description" content="Olhe primeiro para as tábuas e o casario. Na água, procure o que pertence ao fundo, o que espelha o céu e o que acompanha o barco."><link rel="canonical" href="https://tecnicas-visuais-jogos.vercel.app/cenas/enseada">
+    <meta property="og:title" content="Enseada pirata"><meta property="og:url" content="https://tecnicas-visuais-jogos.vercel.app/cenas/enseada">
+    <meta property="og:image" content="https://tecnicas-visuais-jogos.vercel.app/img/bioluz-com.jpg">
+    <style>
+:root{color-scheme:light dark;--background:#fff;--foreground:#171717;--muted-foreground:#5f6368;--border:#dcdee1;--secondary:#eff1f3;--secondary-foreground:#171717;--accent:#e0e4e8;--accent-foreground:#171717;--primary:#171717;--primary-foreground:#fff;--ring:#2563eb;--radius:10px}
+@media(prefers-color-scheme:dark){:root{--background:#131517;--foreground:#eceef0;--muted-foreground:#a2a8ae;--border:#2f3438;--secondary:#24282c;--secondary-foreground:#eceef0;--accent:#343a40;--accent-foreground:#fff;--primary:#eceef0;--primary-foreground:#131517;--ring:#7aa7ff}}
+main{max-width:1160px;margin:0 auto;padding:28px 18px 56px}h1{font-size:clamp(26px,6vw,38px);line-height:1.12;margin:0 0 26px;letter-spacing:-.02em;text-wrap:balance}footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--border)}
+*{box-sizing:border-box}html,body{margin:0}body{background:var(--background,#fff);color:var(--foreground,#171717);font:15px/1.45 var(--font-sans,system-ui,sans-serif)}
+h2{font-size:19px;margin:34px 0 10px;line-height:1.25}h2:first-child{margin-top:0}p{margin:0 0 12px}.mu{color:var(--muted-foreground,#666)}
+a{color:inherit;text-underline-offset:3px;text-decoration-color:var(--muted-foreground,#888)}
+table{width:100%;border-collapse:collapse}th{text-align:left;font-size:13px;font-weight:600;color:var(--muted-foreground,#666);padding:6px 12px 6px 0;border-bottom:1px solid var(--border,#ddd)}td{padding:10px 12px 10px 0;border-bottom:1px solid var(--border,#ddd);vertical-align:top}td:first-child{font-weight:600}
+.chip{display:inline-block;margin:0 5px 5px 0;padding:3px 9px;border-radius:7px;background:var(--secondary,#f0f0f0);color:var(--secondary-foreground,#171717);text-decoration:none;font-size:13.5px;font-weight:500}.chip:hover{background:var(--accent,#e5e5e5);color:var(--accent-foreground,#171717)}
+.f{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}.f label{padding:7px 12px;border:1px solid var(--border,#ddd);border-radius:8px;cursor:pointer;font-size:14px}.rd{position:absolute;opacity:0;pointer-events:none}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:26px 20px}.card{min-width:0;scroll-margin-top:12px}.card:target h3{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.mais{display:inline-block;margin-top:9px;font-weight:600;font-size:14.5px}h3 a{text-decoration:none}h3 a:hover{text-decoration:underline}.im{display:block;position:relative;border-radius:var(--radius,10px);overflow:hidden;aspect-ratio:12/5}.im img{width:100%;height:100%;display:block;object-fit:cover}.im span{position:absolute;bottom:6px;background:rgba(0,0,0,.72);color:#fff;font-size:12px;padding:1px 7px;border-radius:5px}.im .a{left:6px}.im .b{left:calc(50% + 6px)}
+.hd{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:9px 0 5px}h3{font-size:16px;margin:0;line-height:1.3}h3 small{display:block;font-weight:400;font-size:13px;color:var(--muted-foreground,#666)}
+.pe{flex:none;font-size:12.5px;font-weight:600;padding:2px 8px;border-radius:6px}.g{background:#d5efdc;color:#11512a}.y{background:#fbe9b5;color:#5f4300}.r{background:#f9d3cd;color:#7a1c10}
+dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14px}dt{color:var(--muted-foreground,#666)}dd{margin:0}
+#f-t:checked~.f label[for=f-t]{background:var(--primary,#171717);color:var(--primary-foreground,#fff);border-color:transparent}#f-t:focus-visible~.f label[for=f-t]{outline:2px solid var(--ring,#888);outline-offset:2px}
+#f-m:checked~.f label[for=f-m]{background:var(--primary,#171717);color:var(--primary-foreground,#fff);border-color:transparent}#f-m:focus-visible~.f label[for=f-m]{outline:2px solid var(--ring,#888);outline-offset:2px}#f-m:checked~.cards .card:not(.c-m){display:none}
+#f-p:checked~.f label[for=f-p]{background:var(--primary,#171717);color:var(--primary-foreground,#fff);border-color:transparent}#f-p:focus-visible~.f label[for=f-p]{outline:2px solid var(--ring,#888);outline-offset:2px}#f-p:checked~.cards .card:not(.c-p){display:none}
+#f-s:checked~.f label[for=f-s]{background:var(--primary,#171717);color:var(--primary-foreground,#fff);border-color:transparent}#f-s:focus-visible~.f label[for=f-s]{outline:2px solid var(--ring,#888);outline-offset:2px}#f-s:checked~.cards .card:not(.c-s){display:none}
+#f-l:checked~.f label[for=f-l]{background:var(--primary,#171717);color:var(--primary-foreground,#fff);border-color:transparent}#f-l:focus-visible~.f label[for=f-l]{outline:2px solid var(--ring,#888);outline-offset:2px}#f-l:checked~.cards .card:not(.c-l){display:none}
+#f-a:checked~.f label[for=f-a]{background:var(--primary,#171717);color:var(--primary-foreground,#fff);border-color:transparent}#f-a:focus-visible~.f label[for=f-a]{outline:2px solid var(--ring,#888);outline-offset:2px}#f-a:checked~.cards .card:not(.c-a){display:none}
+#f-f:checked~.f label[for=f-f]{background:var(--primary,#171717);color:var(--primary-foreground,#fff);border-color:transparent}#f-f:focus-visible~.f label[for=f-f]{outline:2px solid var(--ring,#888);outline-offset:2px}#f-f:checked~.cards .card:not(.c-f){display:none}
+@media(max-width:560px){.st thead{display:none}.st tr{display:block;padding:10px 0;border-bottom:1px solid var(--border,#ddd)}.st td{display:block;border:0;padding:0 0 5px}.st td[data-l]:before{content:attr(data-l) ": ";color:var(--muted-foreground,#666);font-size:13px}}
+.atalhos{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px;font-weight:600;flex-wrap:wrap}
+#cenas{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+#cenas a{text-decoration:none;display:block;line-height:1.25}
+#cenas a:hover strong{text-decoration:underline}
+#cenas img{width:100%;aspect-ratio:6/5;object-fit:cover;height:auto;display:block;border-radius:var(--radius)}
+#cenas strong{display:block;margin:9px 0 4px;text-wrap:balance}
+#cenas .mu,.etapas .mu{font-size:13px}
+#tecnicas{scroll-margin-top:18px}
+.busca{width:min(100%,520px);font:inherit;padding:11px 12px;border:1px solid var(--border);border-radius:8px;color:inherit;background:var(--background);margin:0 0 12px}
+[hidden]{display:none!important}
+.cena{max-width:924px;font-size:16px;line-height:1.48}
+.cena h1{margin-bottom:12px}
+.cena>p{max-width:660px}
+.cena>p.mu{font-size:14px}
+.etapas{padding:0;margin:24px 0 40px;list-style:none;border-bottom:1px solid var(--border)}
+.etapas li{display:grid;grid-template-columns:minmax(0,44%) minmax(0,1fr);gap:28px;align-items:center;padding:24px 0;scroll-margin-top:12px;border-top:1px solid var(--border)}
+.etapas li:target h2{text-decoration:underline;text-underline-offset:4px}
+.etapas h2{margin:4px 0 6px;font-size:21px}
+.etapas p{margin:0 0 6px}
+.etapas .link{font-size:15px;margin-right:15px;padding:6px 0;display:inline-block;font-weight:600}
+@media(max-width:700px){
+  #cenas{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}
+  #cenas a:last-child{grid-column:span 2;display:grid;grid-template-columns:calc(50% - 6px) 1fr;gap:4px 12px}
+  #cenas a:last-child img{grid-row:span 2;aspect-ratio:1.8;height:100%}
+  #cenas a:last-child strong{align-self:end;margin-top:0}
+  #cenas img{aspect-ratio:1.56;height:auto}
+  .etapas li{grid-template-columns:1fr;gap:12px}
+  .cena{padding-top:20px}
+}
+
+#limpar{border:0;background:none;color:inherit;text-decoration:underline;cursor:pointer;font:inherit}
+</style></head><body><main class="cena">
+    <nav class="atalhos"><a href="/#cenas">Todas as cenas</a><a href="/#tecnicas">Buscar técnica</a></nav>
+    <h1>Enseada pirata</h1>
+    <p><a href="https://www.instagram.com/reel/DhOL7zZJbC-/" target="_blank" rel="noopener">Ver Reel de @prompting.atlas ↗</a> · 15 etapas · Three.js</p>
+    <p>Olhe primeiro para as tábuas e o casario. Na água, procure o que pertence ao fundo, o que espelha o céu e o que acompanha o barco.</p><p class="mu">Os tempos são aproximados. As ilustrações e as sugestões de implementação são da biblioteca.</p>
+    <ol class="etapas"><li id="etapa-1">
+    <a href="/t/veios" class="im"><img src="/img/veios.jpg" width="960" height="400" loading="lazy" alt="Veios de madeira, lisa à esquerda e com veios à direita"><span class="a">lisa</span><span class="b">com veios</span></a>
+    <div><span class="mu">Etapa 1 · 7 s</span><h2>Veios na madeira</h2><p>Linhas irregulares percorrem o comprimento das tábuas.</p>
+    <a class="link" href="/t/veios">Veios de madeira ↗</a><a class="link" href="/t/ruido">Ruído procedural ↗</a></div></li><li id="etapa-2">
+    <a href="/t/variacao#telhas" class="im"><img src="/img/telhas.jpg" width="960" height="400" loading="lazy" alt="Cor por telha, sem à esquerda e com à direita"><span class="a">sem</span><span class="b">com</span></a>
+    <div><span class="mu">Etapa 2 · 9 s</span><h2>Cor das telhas</h2><p>O tom muda de uma peça inteira para outra.</p>
+    <a class="link" href="/t/variacao#telhas">Cor por peça ↗</a></div></li><li id="etapa-3">
+    <a href="/t/desgaste#madeira" class="im"><img src="/img/madeira.jpg" width="960" height="400" loading="lazy" alt="Madeira sob a pintura, tinta nova à esquerda e desgaste à direita"><span class="a">tinta nova</span><span class="b">desgaste</span></a>
+    <div><span class="mu">Etapa 3 · 12 s</span><h2>Tinta descascada</h2><p>Lascas abrem espaço para os veios da madeira.</p>
+    <a class="link" href="/t/desgaste#madeira">Pintura gasta e ferrugem ↗</a></div></li><li id="etapa-4">
+    <a href="/t/interior" class="im"><img src="/img/interior.jpg" width="960" height="400" loading="lazy" alt="Interior falso, sem à esquerda e com à direita"><span class="a">sem</span><span class="b">com</span></a>
+    <div><span class="mu">Etapa 4 · 14 s</span><h2>Interior das janelas</h2><p>Por trás das fachadas aparecem cômodos com profundidade aparente.</p>
+    <a class="link" href="/t/interior">Interior falso ↗</a></div></li><li id="etapa-5">
+    <a href="/t/deslocamento" class="im"><img src="/img/deslocamento.jpg" width="960" height="400" loading="lazy" alt="Deslocamento da superfície, sem à esquerda e com à direita"><span class="a">sem</span><span class="b">com</span></a>
+    <div><span class="mu">Etapa 5 · 17 s</span><h2>Falésias</h2><p>O deslocamento quebra a silhueta lisa das rochas.</p>
+    <a class="link" href="/t/deslocamento">Deslocamento da superfície ↗</a></div></li><li id="etapa-6">
+    <a href="/t/splat#musgo" class="im"><img src="/img/musgo.jpg" width="960" height="400" loading="lazy" alt="Musgo na pedra, sem à esquerda e com à direita"><span class="a">sem</span><span class="b">com</span></a>
+    <div><span class="mu">Etapa 6 · 20 s</span><h2>Musgo nas fendas</h2><p>Uma máscara concentra a cobertura verde nos sulcos da pedra.</p>
+    <a class="link" href="/t/splat#musgo">Mistura de texturas ↗</a></div></li><li id="etapa-7">
+    <a href="/t/recorte" class="im"><img src="/img/recorte.jpg" width="960" height="400" loading="lazy" alt="Folhas em planos recortados, sem à esquerda e com à direita"><span class="a">sem</span><span class="b">com</span></a>
+    <div><span class="mu">Etapa 7 · 23 s</span><h2>Palmeiras</h2><p>O recorte alfa abre vãos entre as folhas.</p>
+    <a class="link" href="/t/recorte">Folhas em planos recortados ↗</a></div></li><li id="etapa-8">
+    <a href="/t/decal#vela" class="im"><img src="/img/vela.jpg" width="960" height="400" loading="lazy" alt="Marca na vela, sem à esquerda e com à direita"><span class="a">sem</span><span class="b">com</span></a>
+    <div><span class="mu">Etapa 8 · 26 s</span><h2>Desenho na vela</h2><p>Uma marca cobre apenas parte do tecido.</p>
+    <a class="link" href="/t/decal#vela">Adesivos ↗</a></div></li><li id="etapa-9">
+    <a href="/t/pbr" class="im"><img src="/img/pbr.jpg" width="960" height="400" loading="lazy" alt="Aspereza e metal, sem à esquerda e com à direita"><span class="a">sem</span><span class="b">com</span></a>
+    <div><span class="mu">Etapa 9 · 29 s</span><h2>Ouro</h2><p>O material metálico devolve reflexos tingidos pelo ouro.</p>
+    <a class="link" href="/t/pbr">Aspereza e metal ↗</a><a class="link" href="/t/ibl">Luz do ambiente ↗</a></div></li><li id="etapa-10">
+    <a href="/t/sombra" class="im"><img src="/img/sombra.jpg" width="960" height="400" loading="lazy" alt="Sombra suave do sol, sem à esquerda e com à direita"><span class="a">sem</span><span class="b">com</span></a>
+    <div><span class="mu">Etapa 10 · 32 s</span><h2>Sombras suaves</h2><p>A borda da sombra perde o corte seco.</p>
+    <a class="link" href="/t/sombra">Sombra suave do sol ↗</a></div></li><li id="etapa-11">
+    <a href="/t/causticas#rede" class="im"><img src="/img/rede.jpg" width="960" height="400" loading="lazy" alt="Cáusticas no leito, sem à esquerda e com à direita"><span class="a">sem</span><span class="b">com</span></a>
+    <div><span class="mu">Etapa 11 · 34 s</span><h2>Cáusticas</h2><p>Linhas de luz percorrem o fundo da enseada.</p>
+    <a class="link" href="/t/causticas#rede">Linhas de luz na água ↗</a></div></li><li id="etapa-12">
+    <a href="/t/reflexo" class="im"><img src="/img/reflexo.jpg" width="960" height="400" loading="lazy" alt="Reflexo na água, sem à esquerda e com à direita"><span class="a">sem</span><span class="b">com</span></a>
+    <div><span class="mu">Etapa 12 · 37 s</span><h2>Reflexo planar</h2><p>Uma segunda vista invertida aparece sobre a água.</p>
+    <a class="link" href="/t/reflexo">Reflexo na água ↗</a></div></li><li id="etapa-13">
+    <a href="/t/rayleigh" class="im"><img src="/img/rayleigh.jpg" width="960" height="400" loading="lazy" alt="Azul da distância, sem à esquerda e com à direita"><span class="a">sem</span><span class="b">com</span></a>
+    <div><span class="mu">Etapa 13 · 39 s</span><h2>Pôr do sol</h2><p>A luz muda de cor ao atravessar a atmosfera.</p>
+    <a class="link" href="/t/rayleigh">Azul da distância ↗</a></div></li><li id="etapa-14">
+    <a href="/t/emissao" class="im"><img src="/img/emissao.jpg" width="960" height="400" loading="lazy" alt="Material emissivo, sem à esquerda e com à direita"><span class="a">sem</span><span class="b">com</span></a>
+    <div><span class="mu">Etapa 14 · 42 s</span><h2>Luzes do cais</h2><p>O material das luminárias fica claro mesmo no escuro.</p>
+    <a class="link" href="/t/emissao">Material emissivo ↗</a></div></li><li id="etapa-15">
+    <a href="/t/bioluz" class="im"><img src="/img/bioluz.jpg" width="960" height="400" loading="lazy" alt="Rastro bioluminescente, sem à esquerda e com à direita"><span class="a">sem</span><span class="b">com</span></a>
+    <div><span class="mu">Etapa 15 · 44 s</span><h2>Bioluminescência</h2><p>Uma faixa luminosa acompanha as ondas junto ao casco.</p>
+    <a class="link" href="/t/bioluz">Rastro bioluminescente ↗</a></div></li></ol>
+    <h2>Explorar cenas</h2><nav id="cenas" aria-label="Cenas"><a href="/cenas/encosta"><img src="/img/vento-com.jpg" alt="" width="960" height="800">
+   <strong>Grama na encosta</strong><span class="mu">3 etapas</span></a><a href="/cenas/cabine"><img src="/img/foco-com.jpg" alt="" width="960" height="800">
+   <strong>Cabine na estrada</strong><span class="mu">17 etapas</span></a><a href="/cenas/enseada"><img src="/img/bioluz-com.jpg" alt="" width="960" height="800">
+   <strong>Enseada pirata</strong><span class="mu">15 etapas</span></a><a href="/cenas/cerejeiras"><img src="/img/colonizacao-com.jpg" alt="" width="960" height="800">
+   <strong>Vale das cerejeiras</strong><span class="mu">9 etapas</span></a><a href="/cenas/cachoeira"><img src="/img/fluxo-com.jpg" alt="" width="960" height="800">
+   <strong>Cabana e cachoeira</strong><span class="mu">11 etapas</span></a></nav></main></body></html>

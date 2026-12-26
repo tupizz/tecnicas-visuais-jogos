@@ -18,19 +18,49 @@ dl{margin:0;display:grid;grid-template-columns:58px 1fr;gap:8px 10px}dt{color:va
 .vid{position:relative;display:block;width:100%;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#000;border:0;padding:0;cursor:pointer}.vid img,.vid iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}.vid:after{content:"";position:absolute;left:50%;top:50%;width:66px;height:46px;margin:-23px -33px;border-radius:12px;background:rgba(0,0,0,.78) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 66 46' fill='%23fff'%3E%3Cpath d='M26 13l18 10-18 10z'/%3E%3C/svg%3E")}.vid.on:after{display:none}
 .cap{margin:8px 0 0}.nav{display:flex;justify-content:space-between;gap:20px;margin-top:40px;padding-top:18px;border-top:1px solid var(--border);font-weight:600}.nav a:last-child{text-align:right}
 @media(min-width:860px){.g2{grid-template-columns:1fr 1fr}}
-</style></head><body><main><a class="topo" href="/">Todas as técnicas</a>
+.prancha .cmp{--x:inherit}
+.cmp canvas{position:absolute;inset:0;width:100%;height:100%}
+.inteira i{display:none}
+.inteira .cmp:focus-within{outline:2px solid var(--ring)}
+.controle{display:flex;align-items:center;gap:5px;margin-top:10px;flex-wrap:wrap}
+.controle button{border:0;background:var(--secondary);color:inherit;cursor:pointer;border-radius:8px;font-size:14px;font-weight:550;padding:10px 12px;min-height:40px}
+.controle button::first-letter{text-transform:uppercase}
+.controle button:hover{background:var(--accent)}
+.controle button[aria-pressed=true],.controle button.tocar{background:var(--primary);color:var(--primary-foreground)}
+.controle button.tocar:hover{outline:2px solid var(--ring);outline-offset:2px}
+.controle .tocar{margin-left:auto}
+.filme{position:relative;display:block;overflow:hidden;color:white;border-radius:12px}
+.filme img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.filme span{position:absolute;bottom:14px;left:14px;background:#131517ec;border-radius:7px;padding:9px 12px;font-weight:600;font-size:15px}
+.g2>div{min-width:0}
+.ref{margin-bottom:20px;overflow-wrap:anywhere}
+.nav{overflow-wrap:anywhere}
+section{scroll-margin-top:18px}
+.voltar{display:flex;justify-content:space-between}
+.observacao{font-size:14px;color:var(--muted-foreground);margin:10px 0 20px}
+@media(max-width:410px){.controle button{padding:8px;font-size:13px}}
+
+</style></head><body><main><nav class="voltar"><a class="topo" href="/#t-parallax">Todas as técnicas</a><a class="topo" href="/#cenas">Cenas</a></nav>
 <h1>Relevo com profundidade</h1><p class="en">parallax occlusion</p>
 <div class="g2"><div>
-<div class="cmp"><img src="/img/parallax-com.jpg" width="960" height="800" alt="Relevo com profundidade: com a técnica"><img class="sem" src="/img/parallax-sem.jpg" width="960" height="800" alt="Relevo com profundidade: sem a técnica"><input type="range" min="0" max="100" value="32" step="0.5" aria-label="Comparar sem e com a técnica"><i></i><span class="l">sem</span><span class="r">com</span></div>
+<div class="prancha" data-id="parallax">
+  <div class="cmp">
+  <img src="/img/parallax-com.jpg" width="960" height="800" alt="Relevo com profundidade, com">
+  <img class="sem" src="/img/parallax-sem.jpg" width="960" height="800" alt="Relevo com profundidade, sem">
+  <input type="range" min="0" max="100" value="32" step="0.5" aria-label="Comparar Relevo com profundidade"><i></i>
+  <span class="l">sem</span><span class="r">com</span></div>
+  <div class="controle"><button type="button" data-corte="100">sem</button><button type="button" data-corte="50">Dividir</button><button type="button" data-corte="0">com</button></div></div>
+<p class="observacao">Ilustração didática da biblioteca. O resultado no jogo depende da implementação.</p>
 <h2>Repare</h2><p>De lado, os tijolos cobrem parte das juntas e fazem sombra nelas.</p></div>
 <div><h2 style="margin-top:0">Como funciona</h2><ol><li>Use um mapa de altura junto com a textura.</li><li>Para cada pixel, avance em pequenos passos pela linha do olhar até bater na altura do mapa.</li><li>Use a cor do ponto em que bateu. O tijolo da frente passa a tapar a junta de trás.</li></ol>
-<h2>Quando usar</h2><dl><dt>Use</dt><dd>Muro, paralelepípedo e trilha vistos de perto e de lado.</dd><dt>Evite</dt><dd>Superfícies distantes e celular fraco.</dd><dt>Peso</dt><dd>Pesado no celular, em estimativa</dd><dt>Jogos</dt><dd>Terror e tiro em primeira pessoa</dd></dl></div></div>
+<h2>Quando usar</h2><dl><dt>Use</dt><dd>Muro, paralelepípedo e trilha vistos de perto e de lado.</dd><dt>Evite</dt><dd>Superfícies distantes e celular fraco.</dd><dt>Peso</dt><dd>Pesado no celular, em estimativa</dd><dt>Jogos</dt><dd>Terror e tiro em primeira pessoa</dd></dl><h2>Como aplicar</h2><p>No ShaderMaterial, caminhe pelo mapa de altura na direção do olhar até cruzar o relevo. A leitura muda de lugar e uma saliência pode esconder a junta seguinte. O normal map só muda a luz. Reserve deslocamento real para o perfil da falésia. Limite os passos nos ângulos rasantes.</p>
+<p>Compare com <a href="/t/deslocamento">Deslocamento da superfície</a> · <a href="/t/normal">Relevo pela luz</a>.</p>
+    <h2>Onde aparece</h2><p><a href="/cenas/cachoeira#etapa-1">Cabana e cachoeira · Pedra irregular</a> <span class="mu">6 s</span></p></div></div>
 <div class="g2"><div><h2>Como pedir para uma IA</h2><div class="ped"><p>Use parallax occlusion mapping no muro, com 3 cm de profundidade: 8 passos de frente e 32 de lado, com refinamento no final. Desligue aos poucos entre 8 e 12 metros e deixe só o relevo pela luz.</p><button class="cop" type="button">Copiar</button></div>
-<h2>Para ler</h2><p><a href="https://learnopengl.com/Advanced-Lighting/Parallax-Mapping" target="_blank" rel="noopener">Parallax Mapping</a><br><span class="mu">LearnOpenGL, em inglês</span></p></div>
+<h2>Para ler</h2><p class="ref"><span class="mu">Livro</span><br><a href="https://pbr-book.org/4ed/Textures_and_Materials/Texture_Interface_and_Basic_Textures" target="_blank" rel="noopener">PBRT 4, Texture Interface and Basic Textures</a><br>Veja como localizar pontos de uma textura e misturar duas entradas com um peso.</p><p class="ref"><span class="mu">Documentação</span><br><a href="https://threejs.org/docs/pages/ShaderMaterial.html" target="_blank" rel="noopener">Three.js · ShaderMaterial</a><br>Passe tempo e mapas ao programa que move os vértices ou calcula a cor de cada ponto.</p><p class="ref"><span class="mu">Artigo</span><br><a href="https://catlikecoding.com/unity/tutorials/advanced-rendering/surface-displacement/" target="_blank" rel="noopener">Catlike Coding · Surface Displacement</a><br>Compare as silhuetas antes e depois de aumentar a quantidade de vértices.</p><p class="ref"><span class="mu">LearnOpenGL</span><br><a href="https://learnopengl.com/Advanced-Lighting/Parallax-Mapping" target="_blank" rel="noopener">Parallax Mapping</a></p></div>
 <div><h2>Para ver</h2><button class="vid" type="button" data-v="LrnE5f3h2SU" aria-label="Tocar o vídeo OpenGL Tutorial 28: Parallax Occlusion Mapping"><img src="https://i.ytimg.com/vi/LrnE5f3h2SU/hqdefault.jpg" alt="" loading="lazy"></button><p class="cap"><a href="https://www.youtube.com/watch?v=LrnE5f3h2SU" target="_blank" rel="noopener">OpenGL Tutorial 28: Parallax Occlusion Mapping</a><br><span class="mu">Victor Gordan, 4:34, em inglês</span></p></div></div>
 <nav class="nav"><a href="/t/normal">Relevo pela luz</a><a href="/t/decal">Adesivos</a></nav>
 </main><script>
-const c=document.querySelector('.cmp');c.querySelector('input').addEventListener('input',e=>c.style.setProperty('--x',e.target.value+'%'));
-document.querySelector('.cop').addEventListener('click',async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(b.previousElementSibling.textContent);b.textContent='Copiado'}catch{b.textContent='Selecione o texto para copiar'}setTimeout(()=>b.textContent='Copiar',1800)});
-document.querySelector('.vid').addEventListener('click',e=>{const b=e.currentTarget;if(b.classList.contains('on'))return;const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.v+'?autoplay=1';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.title='Vídeo';const d=document.createElement('div');d.className='vid on';d.append(f);b.replaceWith(d)});
-</script></body></html>
+for(const copiar of document.querySelectorAll('.cop'))copiar.addEventListener('click',async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(b.previousElementSibling.textContent);b.textContent='Copiado'}catch{b.textContent='Selecione o texto para copiar'}setTimeout(()=>b.textContent='Copiar',1800)});
+document.querySelector('.vid')?.addEventListener('click',e=>{const b=e.currentTarget;if(b.classList.contains('on'))return;const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.v+'?autoplay=1';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.title='Vídeo';const d=document.createElement('div');d.className='vid on';d.append(f);b.replaceWith(d)});
+</script><script type="module" src="/comparar.js"></script></body></html>

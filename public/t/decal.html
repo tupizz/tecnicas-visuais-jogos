@@ -18,19 +18,55 @@ dl{margin:0;display:grid;grid-template-columns:58px 1fr;gap:8px 10px}dt{color:va
 .vid{position:relative;display:block;width:100%;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#000;border:0;padding:0;cursor:pointer}.vid img,.vid iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}.vid:after{content:"";position:absolute;left:50%;top:50%;width:66px;height:46px;margin:-23px -33px;border-radius:12px;background:rgba(0,0,0,.78) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 66 46' fill='%23fff'%3E%3Cpath d='M26 13l18 10-18 10z'/%3E%3C/svg%3E")}.vid.on:after{display:none}
 .cap{margin:8px 0 0}.nav{display:flex;justify-content:space-between;gap:20px;margin-top:40px;padding-top:18px;border-top:1px solid var(--border);font-weight:600}.nav a:last-child{text-align:right}
 @media(min-width:860px){.g2{grid-template-columns:1fr 1fr}}
-</style></head><body><main><a class="topo" href="/">Todas as técnicas</a>
+.prancha .cmp{--x:inherit}
+.cmp canvas{position:absolute;inset:0;width:100%;height:100%}
+.inteira i{display:none}
+.inteira .cmp:focus-within{outline:2px solid var(--ring)}
+.controle{display:flex;align-items:center;gap:5px;margin-top:10px;flex-wrap:wrap}
+.controle button{border:0;background:var(--secondary);color:inherit;cursor:pointer;border-radius:8px;font-size:14px;font-weight:550;padding:10px 12px;min-height:40px}
+.controle button::first-letter{text-transform:uppercase}
+.controle button:hover{background:var(--accent)}
+.controle button[aria-pressed=true],.controle button.tocar{background:var(--primary);color:var(--primary-foreground)}
+.controle button.tocar:hover{outline:2px solid var(--ring);outline-offset:2px}
+.controle .tocar{margin-left:auto}
+.filme{position:relative;display:block;overflow:hidden;color:white;border-radius:12px}
+.filme img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.filme span{position:absolute;bottom:14px;left:14px;background:#131517ec;border-radius:7px;padding:9px 12px;font-weight:600;font-size:15px}
+.g2>div{min-width:0}
+.ref{margin-bottom:20px;overflow-wrap:anywhere}
+.nav{overflow-wrap:anywhere}
+section{scroll-margin-top:18px}
+.voltar{display:flex;justify-content:space-between}
+.observacao{font-size:14px;color:var(--muted-foreground);margin:10px 0 20px}
+@media(max-width:410px){.controle button{padding:8px;font-size:13px}}
+
+</style></head><body><main><nav class="voltar"><a class="topo" href="/#t-decal">Todas as técnicas</a><a class="topo" href="/#cenas">Cenas</a></nav>
 <h1>Adesivos</h1><p class="en">decals</p>
 <div class="g2"><div>
-<div class="cmp"><img src="/img/decal-com.jpg" width="960" height="800" alt="Adesivos: com a técnica"><img class="sem" src="/img/decal-sem.jpg" width="960" height="800" alt="Adesivos: sem a técnica"><input type="range" min="0" max="100" value="32" step="0.5" aria-label="Comparar sem e com a técnica"><i></i><span class="l">sem</span><span class="r">com</span></div>
-<h2>Repare</h2><p>A mancha nasce no alto e escorre, e o reboco caiu perto do chão, onde há umidade. Sujeira com causa convence mais.</p></div>
+<div class="prancha" data-id="decal">
+  <div class="cmp">
+  <img src="/img/decal-com.jpg" width="960" height="800" alt="Adesivos, com">
+  <img class="sem" src="/img/decal-sem.jpg" width="960" height="800" alt="Adesivos, sem">
+  <input type="range" min="0" max="100" value="32" step="0.5" aria-label="Comparar Adesivos"><i></i>
+  <span class="l">sem</span><span class="r">com</span></div>
+  <div class="controle"><button type="button" data-corte="100">sem</button><button type="button" data-corte="50">Dividir</button><button type="button" data-corte="0">com</button></div></div>
+<p class="observacao">Ilustração didática da biblioteca. O resultado no jogo depende da implementação.</p>
+<h2>Repare</h2><p>A mancha nasce no alto e escorre, e o reboco caiu perto do chão, onde há umidade. Sujeira com causa convence mais.</p><section id="vela"><h2>Marca na vela</h2><div class="prancha" data-id="vela">
+  <div class="cmp">
+  <img src="/img/vela-com.jpg" width="960" height="800" alt="Marca na vela, com">
+  <img class="sem" src="/img/vela-sem.jpg" width="960" height="800" alt="Marca na vela, sem">
+  <input type="range" min="0" max="100" value="32" step="0.5" aria-label="Comparar Marca na vela"><i></i>
+  <span class="l">sem</span><span class="r">com</span></div>
+  <div class="controle"><button type="button" data-corte="100">sem</button><button type="button" data-corte="50">Dividir</button><button type="button" data-corte="0">com</button></div></div></section></div>
 <div><h2 style="margin-top:0">Como funciona</h2><ol><li>Coloque uma caixa invisível encostada na parede.</li><li>Tudo que estiver dentro dela recebe a imagem projetada, como um projetor de cinema.</li><li>A imagem pode mudar cor, relevo e brilho. Uma poça, por exemplo, muda quase só o brilho.</li></ol>
-<h2>Quando usar</h2><dl><dt>Use</dt><dd>Rachadura, infiltração, cartaz, remendo, marca de tiro. Quebra a repetição.</dd><dt>Evite</dt><dd>Dezenas empilhados no mesmo lugar.</dd><dt>Peso</dt><dd>Médio no celular, em estimativa</dd><dt>Jogos</dt><dd>Tiro, cidade, terror. <a href="https://www.adriancourreges.com/blog/2016/09/09/doom-2016-graphics-study/" target="_blank" rel="noopener">DOOM (2016)</a></dd></dl></div></div>
-<div class="g2"><div><h2>Como pedir para uma IA</h2><div class="ped"><p>Espalhe decals no muro com motivo: escorrido abaixo da borda, umidade até 40 cm do chão, rachadura saindo do canto da janela e um cartaz rasgado. No máximo 3 sobrepostos por ponto, e somem depois de 25 metros.</p><button class="cop" type="button">Copiar</button></div>
-<h2>Para ler</h2><p><a href="https://www.adriancourreges.com/blog/2016/09/09/doom-2016-graphics-study/" target="_blank" rel="noopener">DOOM (2016): Graphics Study</a><br><span class="mu">Adrian Courrèges, em inglês</span></p></div>
+<h2>Quando usar</h2><dl><dt>Use</dt><dd>Rachadura, infiltração, cartaz, remendo, marca de tiro. Quebra a repetição.</dd><dt>Evite</dt><dd>Dezenas empilhados no mesmo lugar.</dd><dt>Peso</dt><dd>Médio no celular, em estimativa</dd><dt>Jogos</dt><dd>Tiro, cidade, terror. <a href="https://www.adriancourreges.com/blog/2016/09/09/doom-2016-graphics-study/" target="_blank" rel="noopener">DOOM (2016)</a></dd></dl><h2>Como aplicar</h2><p>Na vela, use DecalGeometry do Three.js para projetar o desenho só no tecido. Mantenha a caixa fina para não marcar o mastro. Se a vela ondular, prefira misturar a marca nas coordenadas do próprio tecido. Uma projeção fixa se solta dele. O artigo compara problemas da projeção na tela.</p>
+
+    <h2>Onde aparece</h2><p><a href="/cenas/enseada#etapa-8">Enseada pirata · Desenho na vela</a> <span class="mu">26 s</span></p></div></div>
+<div class="g2"><div><h2>Como pedir para uma IA</h2><div class="ped"><p>Espalhe decals no muro com motivo: escorrido abaixo da borda, umidade até 40 cm do chão, rachadura saindo do canto da janela e um cartaz rasgado. No máximo 3 sobrepostos por ponto, e somem depois de 25 metros.</p><button class="cop" type="button">Copiar</button></div><h2>Exercício da cena</h2><div class="ped"><p>Aplique a marca apenas no pano da vela. Faça o decalque acompanhar as dobras quando o vento soprar e verifique, de lado, se a imagem invade o mastro.</p><button class="cop" type="button">Copiar</button></div>
+<h2>Para ler</h2><p class="ref"><span class="mu">Livro</span><br><a href="https://pbr-book.org/4ed/Textures_and_Materials/Texture_Interface_and_Basic_Textures" target="_blank" rel="noopener">PBRT 4, Texture Interface and Basic Textures</a><br>Veja como localizar pontos de uma textura e misturar duas entradas com um peso.</p><p class="ref"><span class="mu">Documentação</span><br><a href="https://threejs.org/docs/pages/DecalGeometry.html" target="_blank" rel="noopener">Three.js · DecalGeometry</a><br>Posicione e oriente a caixa que projeta o desenho na malha.</p><p class="ref"><span class="mu">Artigo</span><br><a href="https://bartwronski.com/2015/03/12/fixing-screen-space-deferred-decals/" target="_blank" rel="noopener">B. Wroński · Fixing screen-space deferred decals</a><br>Investigue bordas borradas na alternativa que projeta a marca em espaço de tela.</p><p class="ref"><span class="mu">Adrian Courrèges</span><br><a href="https://www.adriancourreges.com/blog/2016/09/09/doom-2016-graphics-study/" target="_blank" rel="noopener">DOOM (2016): Graphics Study</a></p></div>
 <div><h2>Para ver</h2><button class="vid" type="button" data-v="D-PcRuzBX0E" aria-label="Tocar o vídeo Intro to Decals [UE5]"><img src="https://i.ytimg.com/vi/D-PcRuzBX0E/hqdefault.jpg" alt="" loading="lazy"></button><p class="cap"><a href="https://www.youtube.com/watch?v=D-PcRuzBX0E" target="_blank" rel="noopener">Intro to Decals [UE5]</a><br><span class="mu">PrismaticaDev, 18:49, em inglês</span></p></div></div>
 <nav class="nav"><a href="/t/parallax">Relevo com profundidade</a><a href="/t/pbr">Aspereza e metal</a></nav>
 </main><script>
-const c=document.querySelector('.cmp');c.querySelector('input').addEventListener('input',e=>c.style.setProperty('--x',e.target.value+'%'));
-document.querySelector('.cop').addEventListener('click',async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(b.previousElementSibling.textContent);b.textContent='Copiado'}catch{b.textContent='Selecione o texto para copiar'}setTimeout(()=>b.textContent='Copiar',1800)});
-document.querySelector('.vid').addEventListener('click',e=>{const b=e.currentTarget;if(b.classList.contains('on'))return;const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.v+'?autoplay=1';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.title='Vídeo';const d=document.createElement('div');d.className='vid on';d.append(f);b.replaceWith(d)});
-</script></body></html>
+for(const copiar of document.querySelectorAll('.cop'))copiar.addEventListener('click',async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(b.previousElementSibling.textContent);b.textContent='Copiado'}catch{b.textContent='Selecione o texto para copiar'}setTimeout(()=>b.textContent='Copiar',1800)});
+document.querySelector('.vid')?.addEventListener('click',e=>{const b=e.currentTarget;if(b.classList.contains('on'))return;const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.v+'?autoplay=1';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.title='Vídeo';const d=document.createElement('div');d.className='vid on';d.append(f);b.replaceWith(d)});
+</script><script type="module" src="/comparar.js"></script></body></html>

@@ -118,7 +118,7 @@ export const DETALHES = {
     pedido: 'Faça o reflexo do lago com reflexo plano em meia resolução, só com céu, montanhas e construções grandes. Distorça com o relevo das ondas e misture por Fresnel. No celular, use uma imagem fixa do céu.',
     video: ['4wRSEmOLJ60', 'How mid 90s games pulled off perfect reflections', 'Game Tech Explained', '4:12'], leitura: ['Planar Reflections', 'Epic Games', 'https://dev.epicgames.com/documentation/en-us/unreal-engine/planar-reflections-in-unreal-engine'] },
   causticas: {
-    passos: ['As ondas agem como lentes: juntam a luz em alguns pontos e a espalham em outros.', 'No jogo, quase sempre é uma textura de linhas claras projetada no fundo.', 'Mova duas cópias em direções diferentes e fique com o menor valor. O desenho parece vivo e não se repete.'],
+    passos: ['As ondas agem como lentes: juntam a luz em alguns pontos e a espalham em outros.', 'No jogo, quase sempre é uma textura de linhas claras projetada no fundo.', 'Mova duas cópias em direções diferentes e fique com o menor valor. A repetição fica menos evidente.'],
     repare: 'As linhas formam células, passam por cima das pedras e somem com a distância.',
     pedido: 'Projete cáusticas no fundo a partir da direção do sol: duas camadas da mesma textura, em escalas e velocidades diferentes, combinadas pelo mínimo. Enfraqueça com a profundidade e apague onde houver sombra.',
     video: ['DrDkpdxw170', 'A neat realtime water caustics technique', 'Ghislain Girardot', '6:17'], leitura: ['Rendering Water Caustics', 'NVIDIA GPU Gems', NV + 'gpugems/part-i-natural-effects/chapter-2-rendering-water-caustics'] },
@@ -143,7 +143,7 @@ export const DETALHES = {
     pedido: 'Crie o fogo do jato em camadas: centro branco, chama laranja e borda azulada, com losangos de choque em intervalos iguais que enfraquecem até sumir. Mistura aditiva, no máximo 60 partículas por motor e um único desenho.',
     video: ['3QKK2o5rWSQ', 'So You Wanna Make Games?? Episode 7: Game VFX', 'Riot Games', '11:50'], leitura: ['Particles', 'LearnOpenGL', GL + 'In-Practice/2D-Game/Particles'] },
   bloom: {
-    passos: ['Pegue da imagem só o que é muito mais claro que o resto.', 'Borre em vários tamanhos, do pequeno ao enorme.', 'Some de volta à imagem. O olho entende que aquilo emite luz.'],
+    passos: ['Pegue da imagem só o que é muito mais claro que o resto.', 'Borre em vários tamanhos, do pequeno ao enorme.', 'Some de volta à imagem. A área clara parece mais intensa.'],
     repare: 'O tubo de néon tem centro quase branco e a cor fica no halo, como em uma foto real.',
     pedido: 'Aplique bloom só em materiais emissivos, em HDR e antes do tratamento de cor: 5 reduções com desfoque, limiar acima de 1 e força 0,3. A parede branca ao sol não pode brilhar.',
     video: ['ml-5OGZC7vE', 'How Big Budget AAA Games Render Bloom', 'SimonDev', '13:23'], leitura: ['Bloom', 'Catlike Coding', 'https://catlikecoding.com/unity/tutorials/advanced-rendering/bloom'] },

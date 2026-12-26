@@ -18,19 +18,47 @@ dl{margin:0;display:grid;grid-template-columns:58px 1fr;gap:8px 10px}dt{color:va
 .vid{position:relative;display:block;width:100%;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#000;border:0;padding:0;cursor:pointer}.vid img,.vid iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}.vid:after{content:"";position:absolute;left:50%;top:50%;width:66px;height:46px;margin:-23px -33px;border-radius:12px;background:rgba(0,0,0,.78) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 66 46' fill='%23fff'%3E%3Cpath d='M26 13l18 10-18 10z'/%3E%3C/svg%3E")}.vid.on:after{display:none}
 .cap{margin:8px 0 0}.nav{display:flex;justify-content:space-between;gap:20px;margin-top:40px;padding-top:18px;border-top:1px solid var(--border);font-weight:600}.nav a:last-child{text-align:right}
 @media(min-width:860px){.g2{grid-template-columns:1fr 1fr}}
-</style></head><body><main><a class="topo" href="/">Todas as técnicas</a>
+.prancha .cmp{--x:inherit}
+.cmp canvas{position:absolute;inset:0;width:100%;height:100%}
+.inteira i{display:none}
+.inteira .cmp:focus-within{outline:2px solid var(--ring)}
+.controle{display:flex;align-items:center;gap:5px;margin-top:10px;flex-wrap:wrap}
+.controle button{border:0;background:var(--secondary);color:inherit;cursor:pointer;border-radius:8px;font-size:14px;font-weight:550;padding:10px 12px;min-height:40px}
+.controle button::first-letter{text-transform:uppercase}
+.controle button:hover{background:var(--accent)}
+.controle button[aria-pressed=true],.controle button.tocar{background:var(--primary);color:var(--primary-foreground)}
+.controle button.tocar:hover{outline:2px solid var(--ring);outline-offset:2px}
+.controle .tocar{margin-left:auto}
+.filme{position:relative;display:block;overflow:hidden;color:white;border-radius:12px}
+.filme img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.filme span{position:absolute;bottom:14px;left:14px;background:#131517ec;border-radius:7px;padding:9px 12px;font-weight:600;font-size:15px}
+.g2>div{min-width:0}
+.ref{margin-bottom:20px;overflow-wrap:anywhere}
+.nav{overflow-wrap:anywhere}
+section{scroll-margin-top:18px}
+.voltar{display:flex;justify-content:space-between}
+.observacao{font-size:14px;color:var(--muted-foreground);margin:10px 0 20px}
+@media(max-width:410px){.controle button{padding:8px;font-size:13px}}
+
+</style></head><body><main><nav class="voltar"><a class="topo" href="/#t-erosao">Todas as técnicas</a><a class="topo" href="/#cenas">Cenas</a></nav>
 <h1>Erosão hidráulica</h1><p class="en">hydraulic erosion</p>
 <div class="g2"><div>
-<div class="cmp"><img src="/img/erosao-com.jpg" width="960" height="800" alt="Erosão hidráulica: com a técnica"><img class="sem" src="/img/erosao-sem.jpg" width="960" height="800" alt="Erosão hidráulica: sem a técnica"><input type="range" min="0" max="100" value="32" step="0.5" aria-label="Comparar sem e com a técnica"><i></i><span class="l">sem</span><span class="r">com</span></div>
+<div class="prancha" data-id="erosao">
+  <div class="cmp">
+  <img src="/img/erosao-com.jpg" width="960" height="800" alt="Erosão hidráulica, com">
+  <img class="sem" src="/img/erosao-sem.jpg" width="960" height="800" alt="Erosão hidráulica, sem">
+  <input type="range" min="0" max="100" value="32" step="0.5" aria-label="Comparar Erosão hidráulica"><i></i>
+  <span class="l">sem</span><span class="r">com</span></div>
+  <div class="controle"><button type="button" data-corte="100">sem</button><button type="button" data-corte="50">Dividir</button><button type="button" data-corte="0">com</button></div></div>
+
 <h2>Repare</h2><p>Os sulcos descem e se juntam, como a água faria. Morro de ruído puro não tem esse desenho.</p></div>
 <div><h2 style="margin-top:0">Como funciona</h2><ol><li>Comece com um terreno simples, feito de ruído.</li><li>Solte milhares de gotas virtuais. Cada uma desce pelo lado mais inclinado e ganha velocidade.</li><li>Gota rápida arranca terra; gota lenta deposita. Depois de muitas gotas, surgem vales, cristas e leques de terra.</li></ol>
 <h2>Quando usar</h2><dl><dt>Use</dt><dd>Montanhas vistas de longe ou exploradas a pé.</dd><dt>Evite</dt><dd>Terreno plano, ou refeito a cada quadro. Calcule uma vez e guarde.</dd><dt>Peso</dt><dd>Leve no celular, em estimativa</dd><dt>Jogos</dt><dd>Mundo aberto, voo, estratégia</dd></dl></div></div>
 <div class="g2"><div><h2>Como pedir para uma IA</h2><div class="ped"><p>Crie um mapa de altura de 512 por 512 com ruído e aplique erosão hidráulica por gotas: 70 mil gotas, com inércia, capacidade de carga, erosão, deposição e evaporação ajustáveis. Calcule uma vez, na criação do mundo, e guarde o resultado.</p><button class="cop" type="button">Copiar</button></div>
-<h2>Para ler</h2><p><a href="https://jobtalle.com/simulating_hydraulic_erosion.html" target="_blank" rel="noopener">Simulating hydraulic erosion</a><br><span class="mu">Job Talle, em inglês</span></p></div>
+<h2>Para ler</h2><p class="ref"><span class="mu">Job Talle</span><br><a href="https://jobtalle.com/simulating_hydraulic_erosion.html" target="_blank" rel="noopener">Simulating hydraulic erosion</a></p></div>
 <div><h2>Para ver</h2><button class="vid" type="button" data-v="eaXk97ujbPQ" aria-label="Tocar o vídeo Coding Adventure: Hydraulic Erosion"><img src="https://i.ytimg.com/vi/eaXk97ujbPQ/hqdefault.jpg" alt="" loading="lazy"></button><p class="cap"><a href="https://www.youtube.com/watch?v=eaXk97ujbPQ" target="_blank" rel="noopener">Coding Adventure: Hydraulic Erosion</a><br><span class="mu">Sebastian Lague, 5:19, em inglês</span></p></div></div>
 <nav class="nav"><a href="/t/ruido">Ruído procedural</a><a href="/t/wfc">Colapso de função de onda</a></nav>
 </main><script>
-const c=document.querySelector('.cmp');c.querySelector('input').addEventListener('input',e=>c.style.setProperty('--x',e.target.value+'%'));
-document.querySelector('.cop').addEventListener('click',async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(b.previousElementSibling.textContent);b.textContent='Copiado'}catch{b.textContent='Selecione o texto para copiar'}setTimeout(()=>b.textContent='Copiar',1800)});
-document.querySelector('.vid').addEventListener('click',e=>{const b=e.currentTarget;if(b.classList.contains('on'))return;const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.v+'?autoplay=1';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.title='Vídeo';const d=document.createElement('div');d.className='vid on';d.append(f);b.replaceWith(d)});
-</script></body></html>
+for(const copiar of document.querySelectorAll('.cop'))copiar.addEventListener('click',async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(b.previousElementSibling.textContent);b.textContent='Copiado'}catch{b.textContent='Selecione o texto para copiar'}setTimeout(()=>b.textContent='Copiar',1800)});
+document.querySelector('.vid')?.addEventListener('click',e=>{const b=e.currentTarget;if(b.classList.contains('on'))return;const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.v+'?autoplay=1';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.title='Vídeo';const d=document.createElement('div');d.className='vid on';d.append(f);b.replaceWith(d)});
+</script><script type="module" src="/comparar.js"></script></body></html>

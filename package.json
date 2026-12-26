@@ -1,7 +1,7 @@
 {
   "name": "tecnicas-visuais-jogos",
   "version": "1.0.0",
-  "description": "Guia visual de 32 técnicas gráficas para jogos, com imagens sem e com",
+  "description": "Guia visual de técnicas gráficas para jogos, com comparações e estudos de cena",
   "type": "module",
   "license": "MIT",
   "scripts": {
