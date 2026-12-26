@@ -15,12 +15,12 @@ export const cabecalho = (ativa='') => `<nav class="principal" aria-label="Princ
 export const voltar = (destino,rotulo) => `<a class="topo" data-volta href="${destino}">← ${rotulo}</a>`;
 const campo = placeholder=>`<div class="pesquisa">
   <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
-  <input disabled class="busca" type="search" autocomplete="off" maxlength="150" aria-label="${placeholder}" placeholder="Buscar · ${placeholder}">
+  <input disabled class="busca" type="search" autocomplete="off" maxlength="150" aria-label="${placeholder}" placeholder="Buscar ${placeholder.toLowerCase()}">
   <kbd aria-hidden="true">/</kbd></div>`;
 const limpar = '<button type="button" id="limpar" hidden>Limpar busca e filtros</button>';
 const problemas = (itens,prefixo) => itens.map(([nome,inicio,fim],i)=>`<option value="${prefixo}${i}" data-ids="${inicio}${prefixo==='g'?' '+fim:''}">${nome}</option>`).join('');
 export const descoberta = `<section id="tecnicas" aria-label="Busca na biblioteca">
-  <div class="filtros">${campo('Técnica, sigla ou problema')}
+  <div class="filtros">${campo('Técnica, sigla ou sintoma')}
   <select disabled id="objetivo" aria-label="Situação ou tipo de jogo"><option value="">Situação</option>
   <optgroup label="O que acontece">${problemas(SITUACOES,'s')}</optgroup><optgroup label="Tipo de jogo">${problemas(GENEROS,'g')}</optgroup></select>
   <select disabled id="area" aria-label="Área"><option value="">Área</option>${opcoes(CATEGORIAS)}</select>
