@@ -65,6 +65,7 @@ export async function descobrir(p,base,evidencias,captura){
   await captura(p,'copia-manual');
   evidencias.cenarios.push('3 buscas leigas, prompts de ação, cópia real no toque, opções na URL, cena local sem rede e recusa simulada');
   // Reproduz a chegada tardia dos roteiros, mantendo o módulo real do site.
+  await ir('/');
   let liberar;
   const espera=new Promise(resolve=>{liberar=resolve});
   await p.route('**/roteiros.js',async route=>{await espera;await route.continue()},{times:1});
