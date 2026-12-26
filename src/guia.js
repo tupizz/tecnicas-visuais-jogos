@@ -10,7 +10,12 @@ const prompt = (id,txt) => `<a href="/prompts#${id}">${txt}</a>`;
 const comparar = id => `<a href="/t/${id}">${nome(id)}</a>`;
 export const cabecalho = (ativa='') => `<nav class="principal" aria-label="Principal">
   ${[['/','Biblioteca'],['/#cenas','Cenas'],['/glossario','Glossário'],['/prompts','Prompts']].map(([url,t])=>
-    `<a href="${url}"${ativa===url?' aria-current="page"':''}>${t}</a>`).join('')}
+    `<a href="${url}"${ativa===url?' aria-current="page"':''}>${url==='/'?'<svg width="27" height="27" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2 26 9v11l-12 6-12-6V9zm0 24V15L2 9m12 6 12-6M8 6l12 6v6"/></svg>':''}${t}</a>`).join('')}
+<button type="button" data-tema aria-label="Ativar tema claro" title="Ativar tema claro">
+  <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+    <g><circle cx="12" cy="12" r="4"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/></g>
+    <path d="M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12Z"/>
+  </svg></button>
 </nav>`;
 export const voltar = (destino,rotulo) => `<a class="topo" data-volta href="${destino}">← ${rotulo}</a>`;
 const campo = placeholder=>`<div class="pesquisa">
@@ -46,25 +51,35 @@ const pagina = (rota,titulo,estilo,conteudo,script) => `<!doctype html>
 <link rel="modulepreload" href="/${script}.js">
 ${rota==='prompts'?'<link rel="modulepreload" href="/roteiros.js">':''}
 <link rel="canonical" href="https://tecnicas-visuais-jogos.vercel.app/${rota}">
-<style>${estilo}</style><link rel="stylesheet" href="/guia.css"></head><body><main class="${rota}">
+<style>${estilo}</style><link rel="stylesheet" href="/guia.css"><script src="/tema.js"></script></head><body><main class="${rota}">
 ${cabecalho('/'+rota)}${voltar('/','Biblioteca')}
 <h1>${titulo}</h1>${conteudo}</main>
 <script src="/comum.js"></script><script type="module" src="/${script}.js"></script></body></html>`;
 
+function experimento(id,grupo){
+  return `<div class="laboratorio" data-estudo="${id}" data-grupo="${grupo}"><noscript>Ative o JavaScript para experimentar.</noscript></div>`;
+}
+export const destaque=`<div class="destaque">
+  <div class="faixa"><h2>Árvore fractal</h2><a href="/glossario#recursao">[ Explorar 61 termos ↗ ]</a></div>
+  ${experimento('recursao','mundo')}
+  </div>`;
 function verbete(t) {
   const [fonte,url]=bibliografia[t.fonte];
   const id=t.pedido||t.fichas[0];
   return `<details id="${t.id}" data-area="${t.area}" data-chaves="${t.busca}">
     <summary><strong>${t.pt}</strong> <span>${t.en}</span></summary>
+    <div class="descricao"><span class="tipo">[ Simulação didática ]</span>
+    ${experimento(t.id,t.area)}
     <div class="conceito"><p>${t.definicao}</p><h3>No jogo</h3><p>${t.exemplo}</p><h3>Como conferir</h3><p>${t.teste}</p>
     <p class="links">${t.fichas.map(comparar).join(' ')}</p>
     <p>${prompt(id,'Montar prompt · '+nome(id))}</p>
-    <div class="referencia"><a href="${url}" target="_blank" rel="noopener">${fonte} ↗</a><a href="#${t.id}">Link deste termo</a></div></div></details>`;
+    <div class="referencia"><a href="${url}" target="_blank" rel="noopener">${fonte} ↗</a><a href="#${t.id}">Link deste termo</a></div></div></div></details>`;
 }
 export const glossario = estilo=>pagina('glossario','Glossário de engenharia de jogos',estilo,`
   <div class="filtros">${campo('Sigla, nome ou sintoma')}<select disabled id="area" aria-label="Área"><option value="">Todas as áreas</option>${opcoes(areas)}</select></div>
   <div class="resultado"><span id="contador" role="status">${termos.length} termos</span>${limpar}</div>
-  <div class="verbetes"><div id="correspondencias"></div>${Object.entries(areas).map(([k,n])=>`<section><h2>${n}</h2>${termos.filter(t=>t.area===k).map(verbete).join('')}</section>`).join('')}</div>`,'busca');
+  <div class="bancada"><nav class="indice" aria-label="Índice dos termos"></nav>
+  <div class="verbetes"><div id="correspondencias"></div>${Object.entries({mundo:areas.mundo,...areas}).map(([k,n])=>`<section><h2>${n}</h2>${termos.filter(t=>t.area===k).sort((a,b)=>Number(b.id==='recursao')-Number(a.id==='recursao')).map(verbete).join('')}</section>`).join('')}</div></div>`,'busca');
 
 const lista = (itens)=>itens.map(id=>`<option value="${id}">${nome(id)}</option>`).join('');
 const grupo= (label,itens)=>`<optgroup label="${label}">${lista(itens)}</optgroup>`;

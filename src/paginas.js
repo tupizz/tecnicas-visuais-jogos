@@ -97,7 +97,7 @@ export function paginaCena(c,estilo) {
     <meta name="description" content="${c.intro}"><link rel="canonical" href="${canon}">
     <meta property="og:title" content="${c.nome}"><meta property="og:url" content="${canon}">
     <meta property="og:image" content="${url}/img/${c.capa}-com.jpg">
-    <style>${estilo}</style><link rel="stylesheet" href="/guia.css"></head><body><main class="cena">${cabecalho()}
+    <style>${estilo}</style><link rel="stylesheet" href="/guia.css"><script src="/tema.js"></script></head><body><main class="cena">${cabecalho("/#cenas")}
     <nav class="atalhos"><a href="/#cenas">Todas as cenas</a><a href="/#tecnicas">Buscar técnica</a></nav>
     <h1>${c.nome}</h1>
     <p><a href="${reelURL(c)}" ${externo}>Ver Reel de @${c.autor} ↗</a> · ${c.etapas.length} etapas${c.engine?' · '+c.engine:''}</p>

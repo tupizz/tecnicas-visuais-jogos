@@ -13,7 +13,11 @@ if(retorno && origem && history.length>1) {
     retorno.addEventListener('click',e=>{
       if(e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey)return;
       e.preventDefault();
-      history.back();
+      // O botão do site retorna à página de origem mesmo após navegar entre verbetes.
+      // O Voltar do navegador continua andando um termo por vez.
+      const distancia=anterior?window.navigation.currentEntry.index-anterior.index:1+(history.state?.passos||0);
+      if(distancia>0)history.go(-distancia);
+      else location.assign(url);
     });
   }
 }

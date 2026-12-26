@@ -1,3 +1,5 @@
+import {listar} from './lab/indice.js';
+import {observar} from './lab/painel.js';
 const um=s=>document.querySelector(s);
 const lista=s=>[...document.querySelectorAll(s)];
 const campo=um('.busca'), area=um('#area'), custo=um('#custo'), objetivo=um('#objetivo');
@@ -62,7 +64,7 @@ function pontos(termos,item,destaques){
   if(nota||!item.contexto||termos.every(t=>t.length<=3))return nota;
   return termos.every(t=>item.contexto.split(' ').includes(t))?5:0;
 }
-function resultados(termos){
+function resultados(termos,inicio){
   const exemplo=exemplos.find(([,,palavras])=>termos.length &&
     termos.some(p=>palavras.slice(0,2).includes(p))&&termos.every(p=>palavras.includes(p)));
   const [,,,prioridade,destaques]=exemplo||[];
@@ -76,6 +78,7 @@ function resultados(termos){
     }
     exibir(relevantes,glossario,termos.length?painel:null);
     for(const s of lista('.verbetes section'))s.hidden=!s.querySelector('details:not([hidden])');
+    listar(relevantes,!!termos.length||!!area.value,inicio);
     return relevantes.length;
   }
   const ids=objetivo.selectedOptions[0].dataset.ids?.split(' ')||[];
@@ -116,7 +119,7 @@ function filtrar(salvar=true) {
   const valor=campo.value.trim();
   const partes=ajustar(valor).split(' ').filter(Boolean);
   const termos=partes.filter(p=>!semPeso.has(p));
-  const n=resultados(termos.length?termos:partes);
+  const n=resultados(termos.length?termos:partes,!salvar);
   const params=new URLSearchParams();
   if(valor)params.set('q',valor);
   for(const f of filtros)if(f.value)params.set(f.id,f.value);
@@ -124,10 +127,11 @@ function filtrar(salvar=true) {
   if(home){
     um('#exemplos').hidden=!!params.size;
     um('#explorar').hidden=!!params.size;
+    observar(params.size?null:um('.laboratorio'));
   }
   const item=home?'técnica':'termo';
   contador.textContent=n?n+' '+item+(n>1?'s':''):'Sem resultados. Tente outro termo ou remova um filtro.';
-  if(salvar)history.replaceState({},'',location.pathname+(params.size?'#'+params:''));
+  if(salvar)history.replaceState({passos:history.state?.passos||0},'',location.pathname+(params.size?'#'+params:''));
 }
 function carregar(){
   const chave=location.hash.slice(1);
@@ -136,8 +140,8 @@ function carregar(){
   for(const f of filtros)f.value=[...f.options].some(o=>o.value===params.get(f.id))?params.get(f.id):'';
   filtrar(false);
   const alvo=document.getElementById(chave);
-  if(alvo?.matches('details'))alvo.open=true;
-  if(alvo?.matches('.card,details,#cenas,#situacoes,#tecnicas'))alvo.scrollIntoView();
+  if(home&&alvo?.matches('details'))alvo.open=true;
+  if(home&&alvo?.matches('.card,details,#cenas,#situacoes,#tecnicas'))alvo.scrollIntoView();
   if(history.state?.volta){
     const {y,foco,abertos}=history.state.volta;
     for(const id of abertos)document.getElementById(id).open=true;
@@ -164,13 +168,13 @@ document.addEventListener('click',e=>{
   if(!link||link.origin!==location.origin||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
   if(link.pathname===location.pathname&&link.hash){
     e.preventDefault();
-    history.replaceState({},'',link.href);
+    history.replaceState({passos:history.state?.passos||0},'',link.href);
     abrirAncora(link.hash);
     return;
   }
   const foco=link.closest('.card,details')?.id;
   const abertos=lista('details[id][open]').map(d=>d.id);
-  history.replaceState({volta:{y:scrollY,foco,abertos}},'',location.href);
+  history.replaceState({...history.state,volta:{y:scrollY,foco,abertos}},'',location.href);
 });
 function abrirAncora(hash){
   carregar();

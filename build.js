@@ -1,4 +1,4 @@
-import { acoes, cabecalho, descoberta, editor, glossario, termosDaFicha, voltar } from './src/guia.js';
+import { acoes, cabecalho, descoberta, destaque, editor, glossario, termosDaFicha, voltar } from './src/guia.js';
 import { cenas } from './src/cenas.js';
 import { oficina, exercicios } from './src/oficina.js';
 import { extras } from './src/ilustracoes.js';
@@ -29,11 +29,11 @@ table{width:100%;border-collapse:collapse}th{text-align:left;font-size:13px;font
 dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14px}dt{color:var(--muted-foreground,#666)}dd{margin:0}
 @media(max-width:560px){.st thead{display:none}.st tr{display:block;padding:10px 0;border-bottom:1px solid var(--border,#ddd)}.st td{display:block;border:0;padding:0 0 5px}.st td[data-l]:before{content:attr(data-l) ": ";color:var(--muted-foreground,#666);font-size:13px}}
 ${fonte('cenas.css')}
-</style><link rel="stylesheet" href="/guia.css"></head><body><main class="biblioteca">
+</style><link rel="stylesheet" href="/guia.css"><script src="/tema.js"></script></head><body><main class="biblioteca">
 ${cabecalho('/')}
 <h1>Técnicas visuais para jogos</h1>
 ${descoberta}
-<section id="explorar"><h2>Explorar por cena</h2>
+<section id="explorar">${destaque}<h2>Explorar por cena</h2>
 ${galeria}</section>
 <div class="resultado" id="lista"><h2 id="contador" role="status">${TECNICAS.length} técnicas</h2>
 <p class="mu">Estimativa no celular · “Alivia” pode poupar recursos.</p></div>
@@ -75,7 +75,7 @@ dl{margin:0;display:grid;grid-template-columns:58px 1fr;gap:8px 10px}dt{color:va
 .cap{margin:8px 0 0}.nav{display:flex;justify-content:space-between;gap:20px;margin-top:40px;padding-top:18px;border-top:1px solid var(--border);font-weight:600}.nav a:last-child{text-align:right}
 @media(min-width:860px){.g2{grid-template-columns:1fr 1fr}}
 ${fonte('ficha.css')}
-</style><link rel="stylesheet" href="/guia.css"></head><body><main>${cabecalho()}<nav class="voltar">${voltar('/#t-'+id,'Todas as técnicas')}<a class="topo" href="/prompts#${id}">Montar prompt →</a></nav>
+</style><link rel="stylesheet" href="/guia.css"><script src="/tema.js"></script></head><body><main>${cabecalho()}<nav class="voltar">${voltar('/#t-'+id,'Todas as técnicas')}<a class="topo" href="/prompts#${id}">Montar prompt →</a></nav>
 <h1>${nome}</h1><p class="en">${en}</p>
 <div class="g2"><div>
 ${prancha(id,nome)}
@@ -109,7 +109,11 @@ fs.mkdirSync(new URL('public/cenas/',import.meta.url),{recursive:true});
 for(const cena of cenas) {
   fs.writeFileSync(new URL('public/cenas/'+cena.id+'.html',import.meta.url), paginaCena(cena,estilo));
 }
-for(const arq of ['comparar.js','ilustracoes.js','comum.js','busca.js','montar.js','roteiros.js','guia.css']) {
+for(const arq of ['comparar.js','ilustracoes.js','comum.js','busca.js','montar.js','roteiros.js','guia.css','tema.js']) {
   fs.writeFileSync(new URL('public/'+arq,import.meta.url),fonte(arq));
+}
+fs.mkdirSync(new URL('public/lab/',import.meta.url),{recursive:true});
+for(const arq of fs.readdirSync(new URL('src/lab/',import.meta.url)).filter(n=>n.endsWith('.js'))){
+  fs.writeFileSync(new URL('public/lab/'+arq,import.meta.url),fonte('lab/'+arq));
 }
 console.log(`${TECNICAS.length} técnicas, ${cenas.length} cenas, glossário e editor de prompts em public/`);

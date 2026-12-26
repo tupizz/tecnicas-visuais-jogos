@@ -47,9 +47,14 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
   .cena{padding-top:20px}
 }
 
-</style><link rel="stylesheet" href="/guia.css"></head><body><main class="biblioteca">
+</style><link rel="stylesheet" href="/guia.css"><script src="/tema.js"></script></head><body><main class="biblioteca">
 <nav class="principal" aria-label="Principal">
-  <a href="/" aria-current="page">Biblioteca</a><a href="/#cenas">Cenas</a><a href="/glossario">Glossário</a><a href="/prompts">Prompts</a>
+  <a href="/" aria-current="page"><svg width="27" height="27" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2 26 9v11l-12 6-12-6V9zm0 24V15L2 9m12 6 12-6M8 6l12 6v6"/></svg>Biblioteca</a><a href="/#cenas">Cenas</a><a href="/glossario">Glossário</a><a href="/prompts">Prompts</a>
+<button type="button" data-tema aria-label="Ativar tema claro" title="Ativar tema claro">
+  <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+    <g><circle cx="12" cy="12" r="4"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/></g>
+    <path d="M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12Z"/>
+  </svg></button>
 </nav>
 <h1>Técnicas visuais para jogos</h1>
 <section id="tecnicas" aria-label="Busca na biblioteca">
@@ -67,7 +72,10 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
     <a class="todos" href="/glossario">Ver no glossário</a>
   </div>
 </section>
-<section id="explorar"><h2>Explorar por cena</h2>
+<section id="explorar"><div class="destaque">
+  <div class="faixa"><h2>Árvore fractal</h2><a href="/glossario#recursao">[ Explorar 61 termos ↗ ]</a></div>
+  <div class="laboratorio" data-estudo="recursao" data-grupo="mundo"><noscript>Ative o JavaScript para experimentar.</noscript></div>
+  </div><h2>Explorar por cena</h2>
 <nav id="cenas" aria-label="Cenas"><a href="/cenas/encosta"><img src="/img/vento-com.jpg" alt="" width="960" height="800">
    <strong>Grama na encosta</strong><span class="mu">3 etapas</span></a><a href="/cenas/cabine"><img src="/img/foco-com.jpg" alt="" width="960" height="800">
    <strong>Cabine na estrada</strong><span class="mu">17 etapas</span></a><a href="/cenas/enseada"><img src="/img/bioluz-com.jpg" alt="" width="960" height="800">
