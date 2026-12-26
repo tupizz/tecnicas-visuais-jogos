@@ -1,9 +1,17 @@
 <canvas id=c></canvas><p id=s>Desenhando...</p><script type=module>
+import {pranchas} from '/render/pranchas.js';
 import {COMMON as C,TILES as T} from "/src/shaders.js";
-(async()=>{const W=960,HH=400,c=document.getElementById('c');c.width=W;c.height=HH;const gl=c.getContext('webgl',{preserveDrawingBuffer:true});
+(async()=>{
+const only=new URLSearchParams(location.search).get('only');
+await pranchas(only);
+if (only && !only.split(',').some(k=>Object.hasOwn(T,k))) {
+  document.getElementById('s').textContent='Pronto: ilustrações salvas';
+  return;
+}
+const W=960,HH=400,c=document.getElementById('c');c.width=W;c.height=HH;const gl=c.getContext('webgl',{preserveDrawingBuffer:true});
 const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(o);return o};
 gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
-const only=new URLSearchParams(location.search).get('only');let log=[];
+let log=[];
 for(const k in T){if(only&&!only.split(',').includes(k))continue;try{const p=gl.createProgram();gl.attachShader(p,sh(gl.VERTEX_SHADER,'attribute vec2 a;void main(){gl_Position=vec4(a,0,1);}'));
 gl.attachShader(p,sh(gl.FRAGMENT_SHADER,C+T[k]+`
 uniform float MODO;

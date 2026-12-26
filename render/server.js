@@ -6,6 +6,10 @@ import path from 'node:path';
 const root = path.resolve(import.meta.dirname, '..');
 const pages = { '/': ['render/index.html', 'text/html'], '/src/shaders.js': ['src/shaders.js', 'text/javascript'] };
 
+for (const file of ['src/ilustracoes.js','src/oficina.js','render/pranchas.js']) {
+  pages['/'+file] = [file, 'text/javascript'];
+}
+
 http.createServer((req, res) => {
   const url = new URL(req.url, 'http://localhost').pathname;
   if (req.method === 'POST') {
