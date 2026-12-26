@@ -77,4 +77,13 @@ export const fontes = {
   decal: [artigo, 'B. Wroński · Fixing screen-space deferred decals', 'https://bartwronski.com/2015/03/12/fixing-screen-space-deferred-decals/', 'Investigue bordas borradas na alternativa que projeta a marca em espaço de tela.'],
   perlin: [artigo, 'Catlike Coding · Perlin Noise', cat+'pseudorandom-noise/perlin-noise/', 'Compare a construção do ruído a partir de valores ou de direções.'],
   intel: [artigo, 'Intel · XeGTAO', 'https://github.com/GameTechDev/XeGTAO#readme', 'Leia como a implementação estima o horizonte e filtra o ruído sem perder detalhes.'],
+  blur: [doc, 'Blender · Blur', blender+'compositing/types/filter/blur/blur.html', 'Observe como o filtro e as dimensões horizontal e vertical mudam o desfoque.'],
+  deslocar: [doc, 'Blender · Displace', blender+'modeling/modifiers/deform/displace.html', 'Use Midlevel como altura de referência e Strength para controlar o deslocamento.'],
+  abertura: [doc, 'Blender · Cameras', blender+'render/cameras.html', 'Localize o objeto de foco e compare a profundidade de campo em duas aberturas.'],
+  placa: [doc, 'Blender · Principled BSDF', blender+'render/shader_nodes/shader/principled.html', 'Confira o efeito do índice de refração e do peso de transmissão no vidro.'],
+  lut: [doc, 'Three.js · LUTPass', three+'LUTPass.html', 'Controle quanto da transformação de cor entra na imagem pelo parâmetro intensity.'],
+  condutor: [livro, 'PBRT 4, Conductor BRDF', 'https://www.pbr-book.org/4ed/Reflection_Models/Conductor_BRDF', 'Compare um metal polido com outro de superfície rugosa e observe a mudança no reflexo.'],
+  vertices: [livro, 'PBRT 4, Triangle Meshes', 'https://www.pbr-book.org/4ed/Shapes/Triangle_Meshes', 'Localize os pontos, as direções da superfície e as coordenadas de textura na malha.'],
+  nadar: [artigo, 'Cyanilux · Vertex Displacement', 'https://www.cyanilux.com/tutorials/vertex-displacement/', 'Na seção Swimming Motion, acompanhe a onda que dobra o corpo do peixe.'],
+  plano: [artigo, 'Habib · Lake water shader', 'https://habibs.wordpress.com/lake/', 'Compare a câmera espelhada e a leitura do fundo antes de misturar as duas no lago.'],
 };

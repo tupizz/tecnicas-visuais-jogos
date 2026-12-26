@@ -1,6 +1,7 @@
 // O renderizador e o comparador animado usam a mesma prancha em coordenadas de 480 × 400.
 // Nenhum quadro depende do anterior. Assim dá para pausar, voltar e repetir a comparação.
 export const extras = {
+  asfalto: 'Relevo no asfalto', musgo: 'Musgo na pedra', vela: 'Marca na vela',
   telhas: 'Cor por telha', madeira: 'Madeira sob a pintura', papel: 'Papel contra a luz',
   espelho: 'Reflexo da cabana', rede: 'Cáusticas no leito', polen: 'Pólen no ar',
   petalas: 'Pétalas ao vento', respingos: 'Gotas e névoa', halo: 'Bloom na lâmpada',
@@ -147,6 +148,52 @@ export function desenhar(canvas, id, com, tempo = 0) {
           curva('M0 0 Q37 -43 104 -22 Q46 19 0 0',faixa(-33,40,'#d7df71','#69a44c','#155837'));
           curva('M0 0 Q43 -18 100 -22','#edf38a99',1.6); c.restore();
         }
+      }
+    }
+  }
+  function asfalto() {
+    rect(0,0,480,400,faixa(0,400,'#494a52','#68696c','#898584'));
+    linha([154,0,172,0,81,400,27,400],'#f7bc51');
+    for(let i=0;i<16000;i++){
+      const x=rnd()*480,y=rnd()*400;
+      oval(x,y,.2+rnd()*1.8,.3+rnd()*.94,i%3?'#16161e4a':'#dddac352');
+    }
+    function fissura(pts,w) {
+      if(com){
+        const borda=pts.map((v,i)=>i%2?v+w*.46:v);
+        linha(borda,'#d2c0ab',w*1.24);
+        linha(pts,'#312f31',w*1.26);
+        linha(pts.map((v,i)=>i%2?v-w*.2:v),'#141824',w*.71);
+      }else linha(pts,'#383637',w*.4);
+    }
+    fissura([-10,115,72,146,88,170,163,190,201,218,260,207,321,244,343,273,402,268,485,314],16);
+    fissura([201,218,199,254,153,299,113,313,85,355,23,372],8);
+    fissura([343,273,345,328,388,385,385,408],6);
+    fissura([260,207,294,171,311,139,380,116,423,81,455,72],6);
+  }
+  function musgo() {
+    rect(0,0,480,400,'#443c42');
+    const fendas=[];
+    for(let j=0;j<4;j++){
+      let x=-60-rnd()*83;
+      while(x<480){
+        const largura=105+floor(rnd()*98),y=j*106-14;
+        const a=9+rnd()*17,b=9+rnd()*17;
+        linha([x,y+19,x+a,y,x+largura-b,y,x+largura-7,y+22,x+largura-14,y+88,x+largura-b,y+101,x+a,y+98,x-3,y+82],faixa(y,95,'#b9a380','#8d7768','#675962'));
+        linha([x,y+19,x+a,y,x+largura-b,y,x+largura-47,y+16,x+34,y+12],'#e3c394');
+        linha([x+largura-14,y+88,x+largura-b,y+101,x+a,y+98,x+45,y+75],'#453c44a3');
+        fendas.push([x,y,largura]); x+=largura;
+      }
+    }
+    const pontos=sorteio(902);
+    if(com)for(const [x,y,w] of fendas) {
+      const densidade=pontos();
+      for(let i=0;i<160;i++){
+        const u=pontos(),v=pontos(),r=1+pontos()*7,vertical=i%2;
+        const dx=vertical?x+v*15-8:x+u*w*densidade;
+        const dy=vertical?y+u*102*densidade:y+v*22-14;
+        oval(dx,dy,r*1.3,r,['#284535','#536632','#7f9b41','#3a5b2b'][i%4]);
+        if(i%2===0)oval(dx-1,dy-r*.66,r*.7,r*.35,'#b4c757a6');
       }
     }
   }
@@ -472,11 +519,16 @@ export function desenhar(canvas, id, com, tempo = 0) {
     rect(245,25,7,180,'#231f2a');
     curva('M240 29 Q130 94 110 173 Q173 169 240 184Z',faixa(32,158,'#eaac70','#7e4250'));
     curva('M261 49 Q367 113 382 165 Q292 152 261 168Z','#e49661');
+    if(id==='vela'&&com) {
+      linha([200,82,214,118,235,127,215,136,203,162,190,135,162,126,190,116],'#732831');
+      oval(202,126,8,8,'#ffce86');
+    }
+    const aceso=id==='bioluz'&&com;
     for(let i=0;i<215;i++){
       const a=(rnd()+tempo*.28)%1,x=391-415*a,y=250+a*(16+rnd()*58)+8*sin(x*.04-tempo*4);
       c.globalAlpha=1-a;
-      if(com)brilho(x,y,11,'#00ffe6be');
-      oval(x,y,rnd()*14,1+rnd()*2,com?'#a8fff9':'#7394a8');
+      if(aceso)brilho(x,y,11,'#00ffe6be');
+      oval(x,y,rnd()*14,1+rnd()*2,aceso?'#a8fff9':'#7394a8');
     }
   }
   function lago() {
@@ -511,13 +563,14 @@ export function desenhar(canvas, id, com, tempo = 0) {
       c.save();c.translate(240+118*cos(a),200+94*sin(a));c.rotate(Math.atan2(94*cos(a),-118*sin(a)));
       const balanco=i=>com?sin(tempo*6-i*.075+j)*i*i*.00165:0;
       const cor=j?'#ffb632':'#ffe9be';
-      for(let i=100;i>=-72;i-=3){
+      // Primeiro a silhueta contínua, depois as manchas e os olhos.
+      for(let camada=0;camada<2;camada++)for(let i=100;i>=-72;i--){
         const x=-i,y=balanco(i+72)*.44;
         const w=i>68?4+(i-68)*.55:Math.sqrt(1-(i/73)**2)*(22-i*.18);
-        if(i===-20){
+        if(!camada&&i===-20){
           oval(x-8,y-26,19,10,'#ffcc8bdc',.65);oval(x-8,y+26,19,10,'#ffcc8bdc',-.65);
         }
-        oval(x,y,5,w,cor);
+        if(!camada){oval(x,y,4,w,cor);continue}
         if(i<60&&cos(i*.115+j)>.03)oval(x,y+sin(i*.036)*7,5,w*.69,'#f05225');
         if(i===-53)for(const z of [-1,1]){
           oval(x-3,y+z*20,5,5,'#2a1f27');oval(x-2,y+z*20,1.6,1.6,'#fff5cd');
@@ -555,7 +608,9 @@ export function desenhar(canvas, id, com, tempo = 0) {
   else if(id==='gramatica')templo();
   else if(['gtao','pcss'].includes(id))sombra();
   else if(['fluxo','espelho','respingos'].includes(id))rio();
-  else if(id==='bioluz')barco();
+  else if(id==='bioluz'||id==='vela')barco();
+  else if(id==='asfalto')asfalto();
+  else if(id==='musgo')musgo();
   else if(['carpas','rede','refracao'].includes(id))lago();
   else if(id==='papel') {
     desenhar(canvas,'emissao',false);

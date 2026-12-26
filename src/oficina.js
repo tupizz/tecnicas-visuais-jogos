@@ -59,7 +59,7 @@ ficha(['deslocamento','s','Deslocamento da superfície','displacement mapping','
    'Confira a silhueta de lado. Uma fenda menor que o espaço entre os pontos pode sumir.'],
   'No Blender, subdivida o asfalto e use o modificador Displace com o mapa de rachaduras, ajustando Midlevel e Strength. No Three.js, use displacementMap, displacementScale e displacementBias em uma malha já densa. Recalcule as normais se deslocar os pontos na CPU. Colisões exigem ajuste próprio.',
   'Desloque a rocha de verdade com um mapa de altura. Compare a silhueta em ângulo baixo com normal mapping e parallax. Preserve as emendas e use uma versão simplificada à distância.',
-  'mapa malha relevo');
+  'vertices malha deslocar relevo',['asfalto']);
 
 ficha(['desgaste','s','Pintura gasta e ferrugem','wear mask · chipped paint','Portas tocadas com frequência e madeira exposta à chuva.','Espalhar ferrugem pela madeira ou corroer toda quina por igual.',1,'Exploração, cenário urbano'],
   'A tinta falha primeiro perto do fecho e nas bordas. Na versão de madeira, os riscos revelam veios por baixo.',
@@ -77,7 +77,7 @@ ficha(['vidro','s','Vidro e reflexão angular','glass transmission · Fresnel','
    'Reserve o desvio forte do fundo para vidro espesso ou curvo. Uma placa fina quase plana pede sutileza.'],
   'No Blender, use Principled BSDF com Transmission Weight alto, rugosidade baixa e IOR próximo de 1,5 como ponto de partida. No Three.js, use MeshPhysicalMaterial com transmission e opacity igual a 1. Dê ao vidro um ambiente para refletir. Em tela pequena, compare com um reflexo fixo.',
   'Modele o vidro da cabine com transmissão, reflexão de Fresnel e ambiente visível. Mantenha o telefone legível de frente e confira o céu refletido na face lateral. Não pinte uma faixa branca fixa no vidro.',
-  'vidro fisico ouro');
+  'vidro fisico placa ouro');
 
 ficha(['veios','s','Veios de madeira','procedural wood grain','Tábuas compridas com fibras que acompanham o corte.','Trocar a direção do veio a cada face da mesma tábua.',1,'Construção, navegação'],
   'As linhas dobram ao redor dos nós e continuam na direção comprida da tábua. Nenhuma delas atravessa a junta.',
@@ -113,7 +113,7 @@ ficha(['foco','f','Profundidade de campo','depth of field · DOF','Destacar o te
    'Teste os cabos finos contra o céu. Vazamentos do fundo nas bordas denunciam um filtro por profundidade mal ajustado.'],
   'Na câmera do Blender, ative Depth of Field, defina o telefone como Focus Object e reduza o F-Stop aos poucos. Em tempo real, prefira reservar o efeito para cenas dirigidas. A comparação separa apenas duas camadas.',
   'Trave o foco no telefone e abra a lente até a estrada perder detalhe. Preserve o contorno do fone e confira se as luzes distantes não vazam na frente dele. Mantenha o enquadramento.',
-  'lente camera pos filme');
+  'lente camera abertura filme');
 
 ficha(['blur','f','Desfoque uniforme','blur · image filtering','Suavizar uma imagem de fundo ou uma camada de efeito.','Aplicar depois da interface ou supor que todo blur depende de movimento.',2,'Menus, transições'],
   'O telefone e a estrada perdem nitidez juntos. Esta é uma escolha para a comparação. O Reel identifica apenas desfoque.',
@@ -122,7 +122,7 @@ ficha(['blur','f','Desfoque uniforme','blur · image filtering','Suavizar uma im
    'Compare uma letra e uma nuvem. A borda da letra costuma acusar o excesso primeiro.'],
   'Como exercício, no compositor do Blender adicione Blur com filtro Gaussian e o mesmo alcance em X e Y. Em tempo real, separe o filtro em uma passagem horizontal e outra vertical. Teste resolução menor para fundos muito desfocados.',
   'Mostre uma versão com desfoque gaussiano uniforme e outra limpa. Mantenha a mesma abertura e exposição. Aplique o filtro antes da interface e permita regular o raio.',
-  'brilho efeitos glow');
+  'brilho blur glow');
 
 ficha(['halation','f','Halo avermelhado','film halation','Contornos de contraluz em uma imagem com aspecto de película.','Pintar uma linha vermelha em cada objeto ou cobrir os meios-tons.',2,'Cinema, suspense'],
   'Procure a faixa quente bem rente à lâmpada. O bloom se estende mais pelo fundo e o flare pode surgir longe da luz.',
@@ -131,7 +131,7 @@ ficha(['halation','f','Halo avermelhado','film halation','Contornos de contraluz
    'Retire o miolo da cópia e misture uma parcela quente na transição. A cor e a largura dependem do filme que se quer lembrar.'],
   'No compositor do Blender, combine uma máscara de luminância com Blur e Subtract. Pinte o resíduo de vermelho alaranjado e some pouco a pouco. A referência de GPU Gems explica o filtro de brilho. A origem na película está no artigo da Dehancer.',
   'Simule halation nas bordas dos pontos mais claros sobre fundo escuro. Subtraia o núcleo da máscara borrada, aqueça o resíduo e preserve o branco da lâmpada. Desligue bloom e flare durante o teste.',
-  'brilho efeitos halo');
+  'brilho blur halo');
 
 ficha(['flare','f','Reflexos na lente','lens flare · ghosts','Sol baixo ou farol em uma câmera que pede reflexos de lente.','Manter os reflexos quando a fonte se esconde atrás da parede.',2,'Corrida, fotografia'],
   'Trace uma reta da lâmpada ao centro. Os discos coloridos aparecem ao longo dessa direção, separados da fonte.',
@@ -149,7 +149,7 @@ ficha(['cor','f','Ajuste de cor','color grading · LUT','Unificar os tons de cen
    'Guarde a transformação em uma tabela de cores, ou LUT, se ela for se repetir. A curva de tons resolve outro problema, encaixar a luminosidade na tela.'],
   'No Blender, teste Color Balance no compositor e confira a transformação de visualização escolhida. No Three.js, combine LUTPass e a transformação de saída na ordem esperada pela tabela. Evite converter a imagem para sRGB duas vezes.',
   'Faça uma versão de fim de tarde com realces quentes e sombras frias. Preserve as áreas neutras e o contraste do telefone. Compare com a imagem sem ajuste usando a mesma curva de tons.',
-  'cores pos cor');
+  'cores pos lut cor');
 
 ficha(['grao','f','Grão de filme','film grain','Unir uma composição com elementos muito lisos.','Ruído forte sobre texto pequeno. A compressão de vídeo pode borrar o quadro.',1,'Cinema, terror'],
   'Observe uma faixa lisa do céu. Os pontos mudam de lugar entre os quadros, sem deslocar as bordas da cabine.',
@@ -219,9 +219,9 @@ ficha(['carpas','m','Nado das carpas','fish swimming · vertex deformation','Dar
   ['Escolha uma trajetória para o peixe inteiro. Oriente a cabeça na direção da viagem.',
    'Faça uma onda lateral percorrer o corpo da cabeça à cauda. Aumente o alcance da oscilação perto da ponta.',
    'Varie o momento inicial de cada peixe. Deixe a luz no fundo seguir outro ritmo.'],
-  'No Three.js, use uma malha dividida ao longo da espinha. No vertex shader, calcule o atraso pela distância à cabeça e passe a fase por instância. O tutorial do Godot mostra a deformação. O capítulo sobre vegetação e o estudo do capim ajudam a transferir a ideia dos pesos por vértice.',
+  'No Three.js, use uma malha dividida ao longo da espinha. No vertex shader, calcule o atraso pela distância à cabeça e passe a fase por instância. O tutorial do Godot mostra a deformação. O artigo da Cyanilux ilustra o nado no Unity. O capítulo sobre vegetação explica o princípio dos pesos por vértice.',
   'Anime duas carpas no mesmo lago com trajetórias suaves e fases independentes. Mantenha a cabeça estável e propague a onda até a cauda. Compare com a mesma trajetória sem deformação, mantendo as cáusticas desligadas.',
-  'crysis peixe shader grama');
+  'crysis peixe shader nadar');
 
 ficha(['pcss','l','Penumbra variável','percentage-closer soft shadows · PCSS','Sombras de pilares ou árvores que começam nítidas junto ao chão.','Aumentar o desfoque de toda a sombra, inclusive na base.',3,'Arquitetura, exploração'],
   'A sombra com filtro fixo mantém a mesma borda. Com penumbra variável, ela começa fina no pé do poste e abre perto da ponta.',
@@ -255,19 +255,19 @@ function ampliar(id, pratica, fontes, extras = []) {
 }
 
 ampliar('ruido', 'Para a pedra da cachoeira, comece com manchas grandes. Some grãos menores à aspereza e observe a pedra a distância. Em Three.js, calcule o padrão em coordenadas locais no ShaderMaterial ou guarde o resultado em uma textura. Se o material desliza quando a pedra gira, reveja as coordenadas.', 'ruido shader perlin');
-ampliar('splat', 'Na falésia, use uma máscara clara nas fendas e escura na face exposta. No ShaderMaterial do Three.js, use esse peso para misturar a cor e a aspereza da rocha com as do musgo. Isole a máscara para encontrar vazamentos. Camadas adicionais pedem mais leituras de textura.', 'mapa shader misturar');
-ampliar('instancia', 'Nas cerejeiras, distribua flores nas pontas dos ramos. No templo, alinhe telhas em fileiras. Em ambos os casos, use setMatrixAt em InstancedMesh e atualize instanceMatrix.needsUpdate. As posições vêm de uma regra separada. A comparação mostra a variação possível entre cópias. Só medir as chamadas de desenho revela a economia.', 'capim copias grama');
+ampliar('splat', 'Na falésia, use uma máscara clara nas fendas e escura na face exposta. No ShaderMaterial do Three.js, use esse peso para misturar a cor e a aspereza da rocha com as do musgo. Isole a máscara para encontrar vazamentos. Camadas adicionais pedem mais leituras de textura.', 'mapa shader misturar',['musgo']);
+ampliar('instancia', 'Nas cerejeiras, distribua flores nas pontas dos ramos. No templo, alinhe telhas em fileiras. Em ambos os casos, use setMatrixAt em InstancedMesh e atualize instanceMatrix.needsUpdate. As posições vêm de uma regra separada. A comparação mostra a variação possível entre cópias. Só medir as chamadas de desenho revela a economia. O telhado ilustra como variar a cor depois de posicionar as cópias.', 'capim copias grama',['telhas']);
 ampliar('interior', 'Para cada janela da enseada, transforme a direção do olhar para os eixos da fachada. Em ShaderMaterial, encontre a primeira parede da caixa imaginária que o olhar atinge e use a posição para escolher a textura. Teste andando de lado. Um erro no sinal inverte o quarto.', 'lente shader quarto');
 ampliar('normal', 'Na rocha, compare o contorno contra o céu. O normalMap de MeshStandardMaterial altera a orientação usada na luz. O parallax também desloca a leitura da textura. Para mudar a borda da pedra, mova os vértices com displacementMap. Se o sulco parecer saltado, confira a orientação do canal verde.', 'mapa malha relevo');
 ampliar('parallax', 'No ShaderMaterial, caminhe pelo mapa de altura na direção do olhar até cruzar o relevo. A leitura muda de lugar e uma saliência pode esconder a junta seguinte. O normal map só muda a luz. Reserve deslocamento real para o perfil da falésia. Limite os passos nos ângulos rasantes.', 'mapa shader relevo');
-ampliar('decal', 'Na vela, use DecalGeometry do Three.js para projetar o desenho só no tecido. Mantenha a caixa fina para não marcar o mastro. Se a vela ondular, prefira misturar a marca nas coordenadas do próprio tecido. Uma projeção fixa se solta dele. O artigo compara problemas da projeção na tela.', 'mapa adesivo decal');
-ampliar('pbr', 'Para o ouro da enseada, use MeshStandardMaterial com metalness próximo de um, cor dourada e ambiente para refletir. Varie a rugosidade e observe a largura do reflexo. Para a telha de barro, zere a fração metálica e use um padrão procedural na aspereza. Amarelo sem reflexão lembra tinta.', 'mapa malha ouro');
-ampliar('ibl', 'Gire o ambiente em torno do ouro. No Three.js, forneça uma imagem de ambiente a scene.environment e compare duas rugosidades com a mesma luz. Um reflexo largo deve conservar as cores do entorno. Um mapa fixo não acompanha personagens passando ao lado.', 'vidro malha ouro');
+ampliar('decal', 'Na vela, use DecalGeometry do Three.js para projetar o desenho só no tecido. Mantenha a caixa fina para não marcar o mastro. Se a vela ondular, prefira misturar a marca nas coordenadas do próprio tecido. Uma projeção fixa se solta dele. O artigo compara problemas da projeção na tela.', 'mapa adesivo decal',['vela']);
+ampliar('pbr', 'Para o ouro da enseada, use MeshStandardMaterial com metalness próximo de um, cor dourada e ambiente para refletir. Varie a rugosidade e observe a largura do reflexo. Para a telha de barro, zere a fração metálica e use um padrão procedural na aspereza. Amarelo sem reflexão lembra tinta.', 'condutor malha ouro');
+ampliar('ibl', 'Gire o ambiente em torno do ouro. No Three.js, forneça uma imagem de ambiente a scene.environment e compare duas rugosidades com a mesma luz. Um reflexo largo deve conservar as cores do entorno. Um mapa fixo não acompanha personagens passando ao lado.', 'condutor malha ouro');
 ampliar('sss', 'Na folha e no papel fino, uma aproximação barata é deixar a luz do verso se espalhar pela frente. No Blender, misture Translucent BSDF com a reflexão da face. No Three.js, use uma máscara de espessura para atenuar a luz traseira nas nervuras ou na armação. Isso difere da dispersão em profundidade na pele. Recortar o alfa apenas abre buracos.', 'crysis papel grama',['papel']);
-ampliar('fresnel', 'A borda desenhada aqui é um recurso artístico. No vidro da cabine, o ângulo regula a fração refletida e a transmitida. Em MeshPhysicalMaterial, teste o painel de frente e de lado com o mesmo ambiente. Somar uma borda branca fixa pode esconder o telefone.', 'vidro fisico ouro');
+ampliar('fresnel', 'A borda desenhada aqui é um recurso artístico. No vidro da cabine, o ângulo regula a fração refletida e a transmitida. Em MeshPhysicalMaterial, teste o painel de frente e de lado com o mesmo ambiente. Somar uma borda branca fixa pode esconder o telefone.', 'vidro fisico placa ouro');
 ampliar('ao', 'Na base dos pilares do templo, compare o material sem oclusão e com aoMap no Three.js. A versão gravada serve a encaixes fixos. Uma SSAO simples testa amostras da profundidade atual. GTAO procura horizontes em várias direções. Observe o que some ao tirar parte do pilar da tela e evite somar duas vezes a sombra já gravada.', 'oclusao gtao intel');
 ampliar('sombra', 'No Blender, aumente o ângulo do Sol ou a dimensão da luz de área para abrir a penumbra. No Three.js, teste primeiro PCF com filtro fixo. Ele suaviza a borda, mas não calcula o afastamento do obstáculo. PCSS faz essa estimativa. Só a cena da cachoeira identifica PCSS.', 'area sombra pcss filtro');
-ampliar('reflexo', 'Para a cabana, alinhe um Reflector do Three.js ao plano da água. Ajuste o corte para não duplicar a margem e teste a imagem refletida em resolução menor. Abaixo, a corrente segue igual nos dois lados. A diferença é a vista invertida. No mapa de fluxo, faça o teste inverso.', 'vidro espelho reflexo ouro',['espelho']);
+ampliar('reflexo', 'Para a cabana, alinhe um Reflector do Three.js ao plano da água. Ajuste o corte para não duplicar a margem e teste a imagem refletida em resolução menor. Abaixo, a corrente segue igual nos dois lados. A diferença é a vista invertida. No mapa de fluxo, faça o teste inverso.', 'vidro espelho reflexo plano',['espelho']);
 ampliar('causticas', 'Na enseada e no lago, projete uma textura animada no leito usando a posição no mundo em ShaderMaterial. Atenue em água funda e fora do sol. Pare o peixe e mova a luz. Depois inverta o teste. O nado deforma o corpo, enquanto as cáusticas alteram a iluminação recebida. O artigo sobre água ajuda com profundidade e bordas.', 'agua shader lago',['rede']);
 ampliar('neblina', 'Perto da queda, a névoa deixa a luz visível no ar. Para representar o volume em Three.js, amostre densidade e sombra ao longo da vista em ShaderMaterial. Reduza a resolução e procure faixas. Um degradê por distância perde os feixes de luz entre os galhos. Partículas podem complementar o vapor junto à água.', 'volume raios shader nubis');
 ampliar('raios', 'No vale, faça uma máscara do céu entre os galhos numa textura e acumule amostras na direção do sol com ShaderMaterial. É uma aproximação na tela. Se o sol sair do quadro, reduza a força. Para feixes que persistem fora do enquadramento, considere luz em um volume. As pétalas se movem de forma independente.', 'raios volume shader nubis');
@@ -275,3 +275,14 @@ ampliar('rayleigh', 'Na enseada, faça a cor do céu acompanhar a altura do sol.
 ampliar('particulas', 'Para pólen, espalhe pontos lentos que derivam com o ar. Para pétalas, gire planos recortados e varie a queda com o vento. Na cachoeira, separe as gotas que sobem e voltam sob gravidade das manchas de vapor que crescem e se dissipam. Use Points ou planos instanciados no Three.js. Recicle as partículas e corte transparências sobrepostas.', 'pontos pontos3 espuma',['polen','petalas','respingos']);
 ampliar('bloom', 'No Blender, teste Fog Glow em Glare. No Three.js, ajuste o limiar de UnrealBloomPass antes da força. Uma reflexão intensa também pode passar pelo limiar. O halo amplo difere da borda quente da halation e dos discos deslocados do lens flare. Ligue a emissão da lanterna antes de somar o halo.', 'brilho bloom efeitos glow',['halo']);
 ampliar('aces', 'O ajuste cinematográfico do vale não vem detalhado. Uma possibilidade no Three.js é testar ACESFilmicToneMapping, ajustar a exposição até recuperar o papel das lanternas e só então decidir a paleta. A curva comprime a luminosidade e o color grading dirige a cor. Verifique se a transformação de saída ocorre uma única vez.', 'cores pos cor');
+
+// As fichas antigas mantêm o pedido do exemplo original e ganham um exercício com a cena.
+export const exercicios = {
+  particulas: 'Monte três emissores independentes. Faça o pólen derivar com o ar, as pétalas girarem na queda e as gotas da cachoeira voltarem ao rio por gravidade. Separe a névoa das gotas e permita pausar cada camada.',
+  instancia: 'Distribua flores nas pontas da cerejeira e telhas ao longo dos beirais. Desenhe cada modelo por instâncias e compare com cópias individuais sem mudar as posições. Registre as chamadas de desenho e examine as sombras.',
+  splat: 'Misture pedra e musgo com uma máscara de fendas. Ajuste a aspereza junto com a cor. Mostre a máscara em tons de cinza e confirme que as faces expostas continuam secas.',
+  decal: 'Aplique a marca apenas no pano da vela. Faça o decalque acompanhar as dobras quando o vento soprar e verifique, de lado, se a imagem invade o mastro.',
+  pbr: 'Compare o ouro da enseada com uma telha de barro sob o mesmo céu. Faça o metal refletir com cor, deixe o barro sem resposta metálica e varie a aspereza sem mudar a iluminação.',
+  sss: 'Acenda uma luz dentro da lanterna. Faça o papel espalhar a luz de trás e preserve a sombra da armação. Desligue a emissão do papel e compare com uma versão opaca.',
+  ruido: 'Gere pedra com ruído em duas escalas. Mantenha as manchas maiores na cor e use o detalhe fino para variar a aspereza. Gire a pedra para garantir que o padrão não desliza.',
+};
