@@ -5,6 +5,9 @@ import { situacoes, modos, engines, plataformas } from './roteiros.js';
 const opcoes = lista => Object.entries(lista).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
 const nome = id => situacoes[id]?.[0] || ids[id][2];
 const favoritos = [['vento','Vento no capim'],['piso','Piso piscando'],['floresta','Floresta travando']];
+const guiaMat = '<a class="guia-mat" href="/matsynth"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m12 2 10 5-10 5L2 7zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>Matsynth · Testar materiais ↗</a>';
+const termosMat = new Set(['pbr','normal','aspereza','mascara','semente','uv','mipmaps']);
+const fichasMat = new Set(['pbr','normal','parallax','deslocamento','veios','ruido','desgaste','splat']);
 const ordem = (a,b) => a[2].localeCompare(b[2],'pt-BR');
 const prompt = (id,txt) => `<a href="/prompts#${id}">${txt}</a>`;
 const comparar = id => `<a href="/t/${id}">${nome(id)}</a>`;
@@ -30,28 +33,28 @@ export const descoberta = `<section id="tecnicas" aria-label="Busca na bibliotec
   <optgroup label="O que acontece">${problemas(SITUACOES,'s')}</optgroup><optgroup label="Tipo de jogo">${problemas(GENEROS,'g')}</optgroup></select>
   <select disabled id="area" aria-label="Área"><option value="">Área</option>${opcoes(CATEGORIAS)}</select>
   <select disabled id="custo" aria-label="Custo estimado no celular"><option value="">Custo</option>${opcoes(PESOS.map(p=>p[0]))}</select></div>
-  <div class="atalhos-busca"><span id="exemplos">${favoritos.map(([id,n])=>`<a href="#q=${encodeURIComponent(n)}">${n}</a>`).join('')}</span>${limpar}</div>
+  <div class="atalhos-busca"><span id="exemplos">${favoritos.map(([id,n])=>`<a href="#q=${encodeURIComponent(n)}">${n}</a>`).join('')}</span>${limpar}${guiaMat}</div>
   <div id="sugestoes" hidden>
-    <a class="convite" hidden></a><div class="acertos">${termos.map(t=>`<a hidden href="/glossario#${t.id}" data-termo="${t.id}" data-chaves="${t.busca}" data-ids="${t.fichas.join(' ')}" data-pedido="${t.pedido||t.fichas[0]}" data-nome="${nome(t.pedido||t.fichas[0])}"><strong>${t.en}</strong> <span>${t.pt}</span></a>`).join('')}</div>
+    <a class="convite" hidden></a><div class="acertos">${termos.map(t=>`<a hidden href="/glossario#${t.id}" data-termo="${t.id}" data-chaves="${t.busca}${termosMat.has(t.id)?' matsynth mat synth':''}" data-ids="${t.fichas.join(' ')}" data-pedido="${t.pedido||t.fichas[0]}" data-nome="${nome(t.pedido||t.fichas[0])}"><strong>${t.en}</strong> <span>${t.pt}</span></a>`).join('')}</div>
     <a class="todos" href="/glossario">Ver no glossário</a>
   </div>
 </section>`;
 export function termosDaFicha(id) {
   const lista=termos.filter(t=>t.fichas.includes(id));
-  return `<section class="contexto"><h2>Termos desta técnica</h2>
+  return `<section class="contexto"><h2>Termos desta técnica</h2>${fichasMat.has(id)?guiaMat:""}
     ${lista.map(t=>`<details><summary>${t.pt} <span>${t.en}</span></summary><p>${t.definicao}</p>
     <a href="/glossario#${t.id}">Exemplo e teste no jogo</a></details>`).join('')}</section>`;
 }
 export const acoes = id=>`<nav class="acoes" aria-label="Personalizar prompt">${Object.entries(modos).map(([modo,n])=>
   `<a href="/prompts#${id}${modo==='adicionar'?'':'&amp;modo='+modo}">${n}</a>`).join('')}</nav>`;
 
-const pagina = (rota,titulo,estilo,conteudo,script) => `<!doctype html>
+export const pagina = (rota,titulo,estilo,conteudo,script) => `<!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${titulo} · Técnicas visuais para jogos</title>
 <link rel="modulepreload" href="/${script}.js">
 ${rota==='prompts'?'<link rel="modulepreload" href="/roteiros.js">':''}
 <link rel="canonical" href="https://tecnicas-visuais-jogos.vercel.app/${rota}">
-<style>${estilo}</style><link rel="stylesheet" href="/guia.css"><script src="/tema.js"></script></head><body><main class="${rota}">
+<style>${estilo}</style><link rel="stylesheet" href="/guia.css">${rota==='matsynth'?'<link rel="stylesheet" href="/matsynth.css">':''}<script src="/tema.js"></script></head><body><main class="${rota}">
 ${cabecalho('/'+rota)}${voltar('/','Biblioteca')}
 <h1>${titulo}</h1>${conteudo}</main>
 <script src="/comum.js"></script><script type="module" src="/${script}.js"></script></body></html>`;
@@ -66,18 +69,18 @@ export const destaque=`<div class="destaque">
 function verbete(t) {
   const [fonte,url]=bibliografia[t.fonte];
   const id=t.pedido||t.fichas[0];
-  return `<details id="${t.id}" data-area="${t.area}" data-chaves="${t.busca}">
+  return `<details id="${t.id}" data-area="${t.area}" data-chaves="${t.busca}${termosMat.has(t.id)?' matsynth mat synth':''}">
     <summary><strong>${t.pt}</strong> <span>${t.en}</span></summary>
     <div class="descricao"><span class="tipo">[ Simulação didática ]</span>
     ${experimento(t.id,t.area)}
     <div class="conceito"><p>${t.definicao}</p><h3>No jogo</h3><p>${t.exemplo}</p><h3>Como conferir</h3><p>${t.teste}</p>
     <p class="links">${t.fichas.map(comparar).join(' ')}</p>
-    <p>${prompt(id,'Montar prompt · '+nome(id))}</p>
+    ${termosMat.has(t.id)?guiaMat:''}<p>${prompt(id,'Montar prompt · '+nome(id))}</p>
     <div class="referencia"><a href="${url}" target="_blank" rel="noopener">${fonte} ↗</a><a href="#${t.id}">Link deste termo</a></div></div></div></details>`;
 }
 export const glossario = estilo=>pagina('glossario','Glossário de engenharia de jogos',estilo,`
   <div class="filtros">${campo('Sigla, nome ou sintoma')}<select disabled id="area" aria-label="Área"><option value="">Todas as áreas</option>${opcoes(areas)}</select></div>
-  <div class="resultado"><span id="contador" role="status">${termos.length} termos</span>${limpar}</div>
+  <div class="resultado"><span id="contador" role="status">${termos.length} termos</span>${limpar}${guiaMat}</div>
   <div class="bancada"><nav class="indice" aria-label="Índice dos termos"></nav>
   <div class="verbetes"><div id="correspondencias"></div>${Object.entries({mundo:areas.mundo,...areas}).map(([k,n])=>`<section><h2>${n}</h2>${termos.filter(t=>t.area===k).sort((a,b)=>Number(b.id==='recursao')-Number(a.id==='recursao')).map(verbete).join('')}</section>`).join('')}</div></div>`,'busca');
 

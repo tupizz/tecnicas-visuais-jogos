@@ -42,6 +42,7 @@ const fichas=lista('.card').map(el=>({
   detalhe:ajustar(el.textContent+' '+el.dataset.busca)
 }));
 const exemplos=[
+  ['matsynth','Materiais do Matsynth',['matsynth','mat','synth','material','materiais','piso','casca'],['pbr','normal','parallax','deslocamento','veios','ruido','desgaste','splat'],['pbr','normal','aspereza','mascara','semente','uv','mipmaps']],
   ['vento','Adicionar vento ao capim',['vento','capim','raiz','fixa','rajada','balanca'],['vento','raiz','variacao'],['deformacao','vertices','mascara']],
   ['piso','Corrigir piso piscando',['piso','piscando','andar','treme','cintila','z','fighting','zfighting'],['aa','decal','parallax'],['z-fighting','aliasing','mipmaps']],
   ['pulo','Adicionar salto',['pulo','pula','personagem','toque','altura','borda'],['deslocamento','quaternion'],['passo','colisao','loop']],
@@ -124,6 +125,7 @@ function filtrar(salvar=true) {
   if(valor)params.set('q',valor);
   for(const f of filtros)if(f.value)params.set(f.id,f.value);
   limpar.hidden=!params.size;
+  um('.guia-mat').hidden=!!params.size&&!/mat\s*synth/.test(ajustar(valor));
   if(home){
     um('#exemplos').hidden=!!params.size;
     um('#explorar').hidden=!!params.size;

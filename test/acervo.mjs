@@ -42,7 +42,7 @@ for (const [id] of TECNICAS) {
 }
 console.log(TECNICAS.length+' fichas, '+usados.size+' ligadas às cenas, '+cenas.length+' cenas.');
 
-const arquivos = ['index','glossario','prompts',...cenas.map(c=>'cenas/'+c.id),...TECNICAS.map(d=>'t/'+d[0])];
+const arquivos = ['index','glossario','prompts','matsynth',...cenas.map(c=>'cenas/'+c.id),...TECNICAS.map(d=>'t/'+d[0])];
 const paginas = new Map(arquivos.map(rota=>[rota,page(rota)]));
 for (const [rota,html] of paginas) {
   const ancoras=[...html.matchAll(/\sid="([^"]+)"/g)].map(m=>m[1]);
@@ -56,8 +56,11 @@ for (const [rota,html] of paginas) {
     }
     const alvo=paginas.get(arquivo?arquivo.slice(1)||'index':rota);
     if(id && alvo===paginas.get('prompts')){
-      const [assunto,modo]=id.split('&amp;modo=');
-      assert(alvo.includes('value="'+assunto+'"')&&(!modo||alvo.includes('value="'+modo+'"')),link);
+      const [assunto,...args]=id.split('&amp;');
+      assert(alvo.includes('value="'+assunto+'"'),link);
+      for(const [chave,valor] of new URLSearchParams(args.join('&'))){
+        assert(['modo','engine','plataforma'].includes(chave)&&alvo.includes('value="'+valor+'"'),link);
+      }
       continue;
     }
     if(id?.startsWith('q=')&&alvo===home){assert(decodeURIComponent(id.slice(2)).length>0);continue}

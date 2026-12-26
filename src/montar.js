@@ -16,8 +16,8 @@ function atualizar() {
   const hash='#'+id+(opcoes.size?'&'+opcoes:'');
   if(location.hash!==hash)history.replaceState(history.state,'',hash);
   el('texto').textContent=compor(id,modo,engine.value,plataforma.value,cena.value);
-  el('ver').href='/t/'+(situacoes[id]?.[1]||id);
-  el('ver').textContent=situacoes[id]?'Ver comparação relacionada':'Ver comparação e fontes';
+  el('ver').href=id==='matsynth'?'/matsynth':'/t/'+(situacoes[id]?.[1]||id);
+  el('ver').textContent=id==='matsynth'?'Testar materiais no Matsynth':situacoes[id]?'Ver comparação relacionada':'Ver comparação e fontes';
   document.querySelector('.previa [role=status]').textContent='';
   for(const a of document.querySelectorAll('[data-exemplo]')){
     a.setAttribute('aria-current',a.dataset.exemplo===id?'true':'false');

@@ -1,3 +1,4 @@
+import { matsynth } from './src/guia-matsynth.js';
 import { acoes, cabecalho, descoberta, destaque, editor, glossario, termosDaFicha, voltar } from './src/guia.js';
 import { cenas } from './src/cenas.js';
 import { oficina, exercicios } from './src/oficina.js';
@@ -102,18 +103,18 @@ TECNICAS.forEach((d, i) => {
 fs.writeFileSync(new URL('public/index.html', import.meta.url), html);
 for(const k of Object.keys(extras)) for(const lado of ['', '-sem', '-com']) existe(k+lado);
 const estilo=html.slice(html.indexOf('<style>') + 7,html.indexOf('</style>'));
-for(const [rota,gerar] of Object.entries({glossario,prompts:editor})) {
+for(const [rota,gerar] of Object.entries({glossario,prompts:editor,matsynth})) {
   fs.writeFileSync(new URL('public/'+rota+'.html',import.meta.url),gerar(estilo));
 }
 fs.mkdirSync(new URL('public/cenas/',import.meta.url),{recursive:true});
 for(const cena of cenas) {
   fs.writeFileSync(new URL('public/cenas/'+cena.id+'.html',import.meta.url), paginaCena(cena,estilo));
 }
-for(const arq of ['comparar.js','ilustracoes.js','comum.js','busca.js','montar.js','roteiros.js','guia.css','tema.js']) {
+for(const arq of ['comparar.js','ilustracoes.js','comum.js','busca.js','montar.js','roteiros.js','guia.css','tema.js','matsynth.css','matsynth.js']) {
   fs.writeFileSync(new URL('public/'+arq,import.meta.url),fonte(arq));
 }
 fs.mkdirSync(new URL('public/lab/',import.meta.url),{recursive:true});
 for(const arq of fs.readdirSync(new URL('src/lab/',import.meta.url)).filter(n=>n.endsWith('.js'))){
   fs.writeFileSync(new URL('public/lab/'+arq,import.meta.url),fonte('lab/'+arq));
 }
-console.log(`${TECNICAS.length} técnicas, ${cenas.length} cenas, glossário e editor de prompts em public/`);
+console.log(`${TECNICAS.length} técnicas, ${cenas.length} cenas, Matsynth, glossário e editor de prompts em public/`);

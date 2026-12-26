@@ -9,7 +9,7 @@ if(retorno && origem && history.length>1) {
     retorno.href=url.href;
     retorno.textContent='← '+(url.pathname==='/'?'Voltar à biblioteca':
       url.pathname==='/glossario'?'Voltar ao glossário':url.pathname==='/prompts'?'Voltar ao prompt':
-      url.pathname.startsWith('/cenas/')?'Voltar à cena':'Voltar à técnica');
+      url.pathname==='/matsynth'?'Voltar ao Matsynth':url.pathname.startsWith('/cenas/')?'Voltar à cena':'Voltar à técnica');
     retorno.addEventListener('click',e=>{
       if(e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey)return;
       e.preventDefault();
@@ -29,7 +29,7 @@ for(const botao of document.querySelectorAll('.cop')){
     const texto=alvo.textContent;
     try {
       await navigator.clipboard.writeText(texto);
-      if(alvo.textContent===texto)status.textContent='Prompt copiado.';
+      if(alvo.textContent===texto)status.textContent=botao.hasAttribute('data-codigo')?'Código copiado.':'Prompt copiado.';
     } catch {
       const selecao=window.getSelection();
       const intervalo=document.createRange();

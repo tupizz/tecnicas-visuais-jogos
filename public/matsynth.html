@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Matsynth · Técnicas visuais para jogos</title>
+<link rel="modulepreload" href="/matsynth.js">
+
+<link rel="canonical" href="https://tecnicas-visuais-jogos.vercel.app/matsynth">
+<style>
+:root{color-scheme:light dark;--background:#fff;--foreground:#171717;--muted-foreground:#5f6368;--border:#dcdee1;--secondary:#eff1f3;--secondary-foreground:#171717;--accent:#e0e4e8;--accent-foreground:#171717;--primary:#171717;--primary-foreground:#fff;--ring:#2563eb;--radius:10px}
+@media(prefers-color-scheme:dark){:root{--background:#131517;--foreground:#eceef0;--muted-foreground:#a2a8ae;--border:#2f3438;--secondary:#24282c;--secondary-foreground:#eceef0;--accent:#343a40;--accent-foreground:#fff;--primary:#eceef0;--primary-foreground:#131517;--ring:#7aa7ff}}
+main{max-width:1160px;margin:0 auto;padding:28px 18px 56px}h1{font-size:clamp(26px,6vw,38px);line-height:1.12;margin:0 0 26px;letter-spacing:-.02em;text-wrap:balance}footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--border)}
+*{box-sizing:border-box}html,body{margin:0}body{background:var(--background,#fff);color:var(--foreground,#171717);font:15px/1.45 var(--font-sans,system-ui,sans-serif)}
+h2{font-size:19px;margin:34px 0 10px;line-height:1.25}h2:first-child{margin-top:0}p{margin:0 0 12px}.mu{color:var(--muted-foreground,#666)}
+a{color:inherit;text-underline-offset:3px;text-decoration-color:var(--muted-foreground,#888)}
+table{width:100%;border-collapse:collapse}th{text-align:left;font-size:13px;font-weight:600;color:var(--muted-foreground,#666);padding:6px 12px 6px 0;border-bottom:1px solid var(--border,#ddd)}td{padding:10px 12px 10px 0;border-bottom:1px solid var(--border,#ddd);vertical-align:top}td:first-child{font-weight:600}
+.chip{display:inline-block;margin:0 5px 5px 0;padding:3px 9px;border-radius:7px;background:var(--secondary,#f0f0f0);color:var(--secondary-foreground,#171717);text-decoration:none;font-size:13.5px;font-weight:500}.chip:hover{background:var(--accent,#e5e5e5);color:var(--accent-foreground,#171717)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:26px 20px}.card{min-width:0;scroll-margin-top:12px}.card:target h3{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.mais{display:inline-block;margin-top:9px;font-weight:600;font-size:14.5px}h3 a{text-decoration:none}h3 a:hover{text-decoration:underline}.im{display:block;position:relative;border-radius:var(--radius,10px);overflow:hidden;aspect-ratio:12/5}.im img{width:100%;height:100%;display:block;object-fit:cover}.im span{position:absolute;bottom:6px;background:rgba(0,0,0,.72);color:#fff;font-size:12px;padding:1px 7px;border-radius:5px}.im .a{left:6px}.im .b{left:calc(50% + 6px)}
+.hd{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:9px 0 5px}h3{font-size:16px;margin:0;line-height:1.3}h3 small{display:block;font-weight:400;font-size:13px;color:var(--muted-foreground,#666)}
+.pe{flex:none;font-size:12.5px;font-weight:600;padding:2px 8px;border-radius:6px}.g{background:#d5efdc;color:#11512a}.y{background:#fbe9b5;color:#5f4300}.r{background:#f9d3cd;color:#7a1c10}
+dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14px}dt{color:var(--muted-foreground,#666)}dd{margin:0}
+@media(max-width:560px){.st thead{display:none}.st tr{display:block;padding:10px 0;border-bottom:1px solid var(--border,#ddd)}.st td{display:block;border:0;padding:0 0 5px}.st td[data-l]:before{content:attr(data-l) ": ";color:var(--muted-foreground,#666);font-size:13px}}
+.atalhos{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px;font-weight:600;flex-wrap:wrap}
+#cenas{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+#cenas a{text-decoration:none;display:block;line-height:1.25}
+#cenas a:hover strong{text-decoration:underline}
+#cenas img{width:100%;aspect-ratio:6/5;object-fit:cover;height:auto;display:block;border-radius:var(--radius)}
+#cenas strong{display:block;margin:9px 0 4px;text-wrap:balance}
+#cenas .mu,.etapas .mu{font-size:13px}
+#tecnicas{scroll-margin-top:18px}
+.busca{width:min(100%,520px);font:inherit;padding:11px 12px;border:1px solid var(--border);border-radius:8px;color:inherit;background:var(--background);margin:0 0 12px}
+[hidden]{display:none!important}
+.cena{max-width:924px;font-size:16px;line-height:1.48}
+.cena h1{margin-bottom:12px}
+.cena>p{max-width:660px}
+.cena>p.mu{font-size:14px}
+.etapas{padding:0;margin:24px 0 40px;list-style:none;border-bottom:1px solid var(--border)}
+.etapas li{display:grid;grid-template-columns:minmax(0,44%) minmax(0,1fr);gap:28px;align-items:center;padding:24px 0;scroll-margin-top:12px;border-top:1px solid var(--border)}
+.etapas li:target h2{text-decoration:underline;text-underline-offset:4px}
+.etapas h2{margin:4px 0 6px;font-size:21px}
+.etapas p{margin:0 0 6px}
+.etapas .link{font-size:15px;margin-right:15px;padding:6px 0;display:inline-block;font-weight:600}
+@media(max-width:700px){
+  #cenas{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}
+  #cenas a:last-child{grid-column:span 2;display:grid;grid-template-columns:calc(50% - 6px) 1fr;gap:4px 12px}
+  #cenas a:last-child img{grid-row:span 2;aspect-ratio:1.8;height:100%}
+  #cenas a:last-child strong{align-self:end;margin-top:0}
+  #cenas img{aspect-ratio:1.56;height:auto}
+  .etapas li{grid-template-columns:1fr;gap:12px}
+  .cena{padding-top:20px}
+}
+
+</style><link rel="stylesheet" href="/guia.css"><link rel="stylesheet" href="/matsynth.css"><script src="/tema.js"></script></head><body><main class="matsynth">
+<nav class="principal" aria-label="Principal">
+  <a href="/"><svg width="27" height="27" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2 26 9v11l-12 6-12-6V9zm0 24V15L2 9m12 6 12-6M8 6l12 6v6"/></svg>Biblioteca</a><a href="/#cenas">Cenas</a><a href="/glossario">Glossário</a><a href="/prompts">Prompts</a>
+<button type="button" data-tema aria-label="Ativar tema claro" title="Ativar tema claro">
+  <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+    <g><circle cx="12" cy="12" r="4"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/></g>
+    <path d="M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12Z"/>
+  </svg></button>
+</nav><a class="topo" data-volta href="/">← Biblioteca</a>
+<h1>Matsynth</h1>
+  <nav class="atalhos" aria-label="Neste guia"><a href="#gerar">Gerar mapas</a><a href="#motores">Engines</a><a href="/prompts#matsynth">Prompt →</a></nav>
+  <section id="amostra" aria-label="Comparar materiais do Matsynth">
+    <div class="quadro">
+      <canvas width="512" height="512" role="img" aria-label="Piso seco, semente 17"></canvas>
+      <div class="aviso"><div role="status"></div><button id="tentar" hidden>Tentar de novo</button><noscript>Ative o JavaScript para testar os mapas.</noscript></div>
+    </div>
+    <div class="ajustes">
+      <div class="opcoes" role="group" aria-label="Material"><button type="button" data-chave="tipo" value="piso" aria-pressed="true">Piso seco</button><button type="button" data-chave="tipo" value="chuva" aria-pressed="false">Molhado</button><button type="button" data-chave="tipo" value="casca" aria-pressed="false">Casca</button></div>
+      <div class="linha"><span>Mapa</span><a hidden id="png" target="_blank" rel="noopener">Abrir PNG original ↗</a></div>
+      <div class="opcoes" role="group" aria-label="Mapa"><button type="button" data-chave="mapa" value="final" aria-pressed="true">Final</button><button type="button" data-chave="mapa" value="diff" aria-pressed="false">Cor</button><button type="button" data-chave="mapa" value="nor_gl" aria-pressed="false">Normal</button><button type="button" data-chave="mapa" value="rough" aria-pressed="false">Rugosidade</button><button type="button" data-chave="mapa" value="disp" aria-pressed="false">Altura</button></div>
+      <p id="repare"></p>
+      <div id="orientacao">
+        <div class="linha"><label for="luz">Luz <span aria-hidden="true" id="direcao">→</span></label><output for="luz" id="graus">135°</output><button id="girar">Girar luz</button></div>
+        <input type="range" id="luz" min="0" max="359" value="135" aria-describedby="repare">
+      </div>
+      <div class="linha"><span>Largura visível</span><strong id="largura">2 m</strong></div>
+      <div class="opcoes" role="group" aria-label="Área visível"><button type="button" data-chave="escala" value="1" aria-pressed="true">1 placa</button><button type="button" data-chave="escala" value="0.5" aria-pressed="false">De perto</button><button type="button" data-chave="escala" value="2" aria-pressed="false">2 × 2</button><button type="button" data-chave="escala" value="4" aria-pressed="false">4 × 4</button></div>
+      <div class="linha base"><span>Semente</span><div class="opcoes" role="group" aria-label="Semente"><button type="button" data-chave="seed" value="17" aria-pressed="true">17</button><button type="button" data-chave="seed" value="83" aria-pressed="false">83</button></div><button id="reiniciar">Reiniciar</button></div>
+    </div>
+  </section>
+  <p class="nota">Mapas pré-gerados no Matsynth · 512 × 512 px · Luz simulada no navegador</p>
+  <div class="leitura">
+    <h2>Por que a água fica nas juntas?</h2>
+    <p>Escolha Molhado e abra Rugosidade. As faixas escuras seguem as depressões entre as pedras. Volte a Final e gire a luz. Na casca, acompanhe como a luz troca de lado ao longo dos sulcos.</p>
+    <p>O <a href="https://github.com/xirtus/Matsynth/tree/5a34614fb7f1a9ef6c55a04848bae5c9c2a77e18" target="_blank" rel="noopener">Matsynth de xirtus ↗</a> é um gerador de materiais escrito em Rust. A receita descreve como a superfície se formou. Isso permite mudar a chuva sem redesenhar as pedras. Há também um conjunto de dados chamado MatSynth, de outro projeto.</p>
+    <p>No <a href="https://github.com/xirtus/Matsynth/blob/5a34614fb7f1a9ef6c55a04848bae5c9c2a77e18/src/masonry.rs#L208" target="_blank" rel="noopener">piso ↗</a>, o programa assenta fiadas, lasca cantos, desgasta a face e preenche pontos baixos com água. Na <a href="https://github.com/xirtus/Matsynth/blob/5a34614fb7f1a9ef6c55a04848bae5c9c2a77e18/src/bark.rs#L187" target="_blank" rel="noopener">casca ↗</a>, o tronco engrossa e as placas largas racham primeiro. Fendas antigas ficam mais profundas. O <a href="/t/ruido">ruído</a> ajuda a variar os detalhes. As regras de formação ligam esses detalhes à forma e à cor.</p>
+    <details><summary>Quanto chove com wet 0.75?</summary>
+      <p>O número escolhe um nível de água. O <a href="https://github.com/xirtus/Matsynth/blob/5a34614fb7f1a9ef6c55a04848bae5c9c2a77e18/src/masonry.rs#L271-L276" target="_blank" rel="noopener">cálculo ↗</a> ordena as alturas e usa 0,75 × 0,35 da lista, perto do percentil 26. Onde o relevo está abaixo desse nível, a <a href="https://github.com/xirtus/Matsynth/blob/5a34614fb7f1a9ef6c55a04848bae5c9c2a77e18/src/masonry.rs#L308-L319" target="_blank" rel="noopener">superfície fica plana ↗</a>. Com 1,5 mm de água ou mais, a rugosidade chega a 0,05. A cor escurece também na faixa úmida ao redor. Esse modelo serve para criar uma aparência de chuva sem simular o escoamento.</p>
+    </details>
+    <h2>Quatro mapas para uma superfície</h2>
+    <p>Escolha Cor, Normal, Rugosidade ou Altura para abrir o PNG original. O desenho é plano. A luz gira a 28° acima do plano, em relação ao centro da placa. Calculamos uma parcela difusa pela direção da normal e aproximamos o reflexo pela rugosidade. A água aqui não reflete objetos da cena. Veja como funciona um <a href="/t/pbr">material PBR</a>.</p>
+    <dl class="canais">
+      <dt>Cor</dt><dd><code>diff</code> traz a cor de base em sRGB, com 8 bits por canal. A receita usa cores lineares. É na gravação do PNG que ocorre a conversão.</dd>
+      <dt>Normal</dt><dd><code>nor_gl</code> codifica em RGB a inclinação calculada pela diferença de altura entre vizinhos. Usa o espaço tangente da superfície, com Y positivo para cima. O <a href="/t/normal">relevo aparente</a> muda com a luz, mas a borda continua reta.</dd>
+      <dt>Rugosidade</dt><dd><code>rough</code> vai de liso a áspero em cinza de 8 bits. As áreas claras espalham o reflexo. Para um controle de lisura, use <code>1 − roughness</code>.</dd>
+      <dt>Altura</dt><dd><code>disp</code> guarda 16 bits em cinza, normalizados entre os extremos de cada amostra. A prévia usa 8 bits. Para recuperar metros, registre mínimo e máximo antes de normalizar. Compare <a href="/t/parallax">paralaxe</a> com <a href="/t/deslocamento">deslocamento real</a>.</dd>
+    </dl>
+    <p>Importe normal, rugosidade e altura como dados lineares. A <a href="https://github.com/xirtus/Matsynth/blob/5a34614fb7f1a9ef6c55a04848bae5c9c2a77e18/src/material.rs#L32-L96" target="_blank" rel="noopener">saída padrão ↗</a> não traz metalicidade. Use zero para estas amostras. A opção <a href="https://github.com/xirtus/Matsynth/blob/5a34614fb7f1a9ef6c55a04848bae5c9c2a77e18/src/bin/matsynth.rs#L62-L86" target="_blank" rel="noopener">--stack ↗</a> cria máscaras adicionais, como cavidade e porosidade. Uma <a href="/t/splat">máscara de mistura</a> pode restringir o molhado à área exposta à chuva.</p>
+    <h2 id="gerar">Reproduza as amostras</h2>
+    <p>Use Rust com Cargo e Git, em uma pasta vazia. A revisão testada foi <a href="https://github.com/xirtus/Matsynth/blob/5a34614fb7f1a9ef6c55a04848bae5c9c2a77e18/Cargo.toml" target="_blank" rel="noopener">5a34614 ↗</a>. Confira o manifesto, as dependências e o script de compilação antes de compilar. O teste usou Rust 1.100.1 e dependências já baixadas.</p>
+    <div class="ped"><pre>git clone https://github.com/xirtus/Matsynth.git
+cd Matsynth
+git checkout --detach 5a34614fb7f1a9ef6c55a04848bae5c9c2a77e18
+cargo build --release --locked --bin matsynth -j 3</pre><button type="button" class="cop" data-codigo>Copiar comandos</button><span role="status"></span></div>
+    <p>Salve as receitas abaixo na raiz dessa cópia. O campo <code>scan</code> dá nome aos arquivos de saída. Para gerar estas duas amostras, você não precisa de fotos.</p>
+    <details><summary>piso.preset</summary><div class="ped"><pre>matsynth 1
+name piso
+scan piso
+engine masonry
+seed 17
+size_m 2
+bond ashlar
+courses 8
+aspect 1.65
+irregular 0.24
+joint_w 4.5
+corner 22
+chip 0.7
+wet 0
+stone0 0.098 0.129 0.165
+stone1 0.256 0.229 0.192
+stone2 0.42 0.375 0.292
+mortar 0.057 0.065 0.072
+plaster_col 0.68 0.61 0.49</pre><button type="button" class="cop" data-codigo>Copiar receita</button><span role="status"></span></div></details><details><summary>casca.preset</summary><div class="ped"><pre>matsynth 1
+name casca
+scan casca
+engine bark
+seed 17
+size_m 1
+crit_width 142
+knots 5
+lean 0.3
+depth_max 0.009
+col_face 0.25 0.104 0.048
+col_inner 0.54 0.27 0.097
+col_edge 0.46 0.27 0.124
+col_furrow 0.054 0.024 0.018
+col_wood 0.41 0.26 0.127</pre><button type="button" class="cop" data-codigo>Copiar receita</button><span role="status"></span></div></details>
+    <div class="ped"><pre>target/release/matsynth preset piso.preset --size 512 --out seco
+target/release/matsynth preset casca.preset --size 512 --out arvore
+target/release/matsynth oracle piso.preset --size 512 --out teste</pre><button type="button" class="cop" data-codigo>Copiar comandos</button><span role="status"></span></div>
+    <p>Em outra cópia do piso, troque <code>wet 0</code> por <code>wet 0.75</code> e escolha outra pasta de saída. Para mudar as pedras, troque <code>seed 17</code> por <code>seed 83</code>. A semente é o número de partida das escolhas do gerador. Guarde também a receita, a resolução e a versão do programa. O comando <a href="https://github.com/xirtus/Matsynth/blob/5a34614fb7f1a9ef6c55a04848bae5c9c2a77e18/src/bin/matsynth.rs#L42-L61" target="_blank" rel="noopener">preset ↗</a> lê a semente do arquivo. Conferimos que passar <code>--seed 83</code> só na linha de comando manteve os mapas da semente 17.</p>
+    <p><code>size_m</code> é a largura em metros. Uma placa de piso cobre 2 m por lado, com cerca de 3,9 mm por pixel. A casca cobre 1 m. Mudar a repetição das <a href="/glossario#uv">UV</a> estica o resultado. Para gerar mais detalhes com a mesma medida, aumente <code>--size</code> e confira as normais.</p>
+    <p>No primeiro piso, as juntas tomaram a placa inteira. A <a href="https://github.com/xirtus/Matsynth/blob/5a34614fb7f1a9ef6c55a04848bae5c9c2a77e18/src/masonry.rs#L169-L179" target="_blank" rel="noopener">distância até a borda ↗</a> fica limitada pelo raio do canto. Nesta receita, com raio zero, até o centro caiu na faixa de argamassa. Fixamos <code>corner 22</code> para <code>joint_w 4.5</code>. Confira sempre a imagem antes de repetir o processo em lote.</p>
+
+    <h2 id="medidas">O que medimos</h2>
+    <p>Compilar o executável levou 137,85 s no Mac com Apple Silicon, sem o recurso opcional de GPU. A tabela mostra uma execução de cada receita, em CPU, com outros trabalhos no Mac. A coluna Gerar vem do relógio interno do programa. O total inclui iniciar o processo, preparar os mapas derivados, codificar e gravar os arquivos.</p>
+    <table><caption>Semente 17 · 512 × 512 · quatro PNGs</caption>
+      <thead><tr><th>Amostra</th><th>Gerar</th><th>Total</th><th>PNG</th></tr></thead>
+      <tbody><tr><td>Casca</td><td>1,44 s</td><td>1,88 s</td><td>1,49 MB</td></tr>
+      <tr><td>Seco</td><td>3,32 s</td><td>6,40 s</td><td>1,14 MB</td></tr>
+      <tr><td>Molhado</td><td>0,85 s</td><td>0,90 s</td><td>0,99 MB</td></tr></tbody>
+    </table>
+    <p>Houve variação entre execuções. A segunda casca levou 0,36 s para crescer. No segundo piso seco foram 3,79 s. Não use a diferença entre seco e molhado para prever velocidade. Ao repetir a semente 17, os 12 arquivos tiveram o mesmo SHA-256. Com a semente 83, os 12 mudaram.</p>
+    <details><summary>Quanto pesa cada mapa?</summary>
+      <table><caption>Bytes em disco · semente 17</caption>
+        <thead><tr><th>Mapa</th><th>Casca</th><th>Seco</th><th>Molhado</th></tr></thead>
+        <tbody><tr><td>Cor</td><td>382.233</td><td>271.616</td><td>287.476</td></tr>
+        <tr><td>Normal</td><td>524.916</td><td>293.538</td><td>226.564</td></tr>
+        <tr><td>Rugosidade</td><td>86.999</td><td>94.057</td><td>88.232</td></tr>
+        <tr><td>Altura</td><td>491.186</td><td>479.748</td><td>384.628</td></tr></tbody>
+      </table>
+      <p>As receitas usadas tinham de 241 a 278 bytes, sem contar o gerador. Enviar só parâmetros exige portar ou instalar o gerador no destino e pagar o custo de síntese. Para a primeira tela de um jogo, prepare os arquivos antes e carregue apenas os canais visíveis. Aqui a altura chega quando você abre esse mapa.</p>
+      <p>O PNG economiza transferência. A memória depende do formato depois da leitura. Por exemplo, três texturas RGBA8 de 512² sem compressão ocupariam 3 MiB sem mips e cerca de 4 MiB com a cadeia completa. Isso é uma conta de armazenamento, sem incluir as cópias do navegador. Compare o tempo de leitura, a decodificação, o envio à GPU e o custo de amostrar cada textura no aparelho.</p>
+    </details>
+    <p>O comando <a href="https://github.com/xirtus/Matsynth/blob/5a34614fb7f1a9ef6c55a04848bae5c9c2a77e18/src/bin/matsynth.rs#L91-L148" target="_blank" rel="noopener">oracle ↗</a> gerou iluminação a 10° e 20° e um mosaico 2 × 2. Dividimos o salto médio de altura na emenda pelo salto médio no interior. Na semente 17, horizontal e vertical deram 1,15 e 1,13 na casca, 0,47 e 0,54 no piso seco e 0,95 e 0 no molhado. Na última borda, a lâmina d’água nivelou a junta. Mesmo com a emenda discreta, as mesmas pedras e os mesmos nós voltam a cada quadrado. <a href="https://github.com/xirtus/Matsynth/blob/5a34614fb7f1a9ef6c55a04848bae5c9c2a77e18/src/stack.rs#L146-L165" target="_blank" rel="noopener">Como calcular a razão ↗</a></p>
+
+    <h2 id="motores">Leve os mapas para o jogo</h2>
+    <p>Comece com um plano na medida da receita, uma luz lateral e a câmera parada. Ao girar a luz, o lado iluminado de cada junta deve mudar de forma coerente com a altura. Se virar uma saliência, verifique a convenção da normal, a orientação das UV e as tangentes antes de alterar a intensidade.</p>
+    <details id="unreal"><summary>Unreal Engine</summary><p>Importe a cor com sRGB e conecte a Base Color. Em <a href="https://dev.epicgames.com/documentation/unreal-engine/texture-asset-editor-in-unreal-engine" target="_blank" rel="noopener">Texture Asset Editor ↗</a>, use Normalmap e marque Flip Green Channel para converter a normal +Y do Matsynth para a convenção DirectX. Confira se a importação já fez a conversão.</p>
+  <p>Use Roughness com dados lineares e Metallic em zero. Para <a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/using-texture-masks-in-unreal-engine" target="_blank" rel="noopener">combinar máscaras ↗</a>, desligue sRGB e ligue explicitamente o canal escolhido. Teste o piso em um plano de 200 cm com uma repetição de UV. Crie instâncias do material para trocar os conjuntos seco e molhado.</p>
+      <p><a class="pedido" href="/prompts#matsynth&amp;engine=unreal">Montar prompt para Unreal Engine →</a></p></details><details id="unity"><summary>Unity</summary><p>No URP Lit, envie a cor para Base Map com sRGB. Importe a normal como Normal Map, mantenha +Y e teste a direção com luz lateral. Use <a href="https://docs.unity3d.com/ScriptReference/TextureImporterSettings-flipGreenChannel.html" target="_blank" rel="noopener">Flip Green Channel ↗</a> apenas se for necessário inverter Y.</p>
+  <p>No fluxo Metallic, selecione a origem Metallic Alpha para Smoothness. Ao <a href="https://docs.unity3d.com/Manual/urp/shaders-in-universalrp-channel-packed-texture.html" target="_blank" rel="noopener">empacotar canais ↗</a>, grave R = 0 para pedra, G = 1 se usar a mesma textura para oclusão sem mapa e A = 1 − rugosidade. Ajuste o multiplicador para 1. Importe a máscara como <a href="https://docs.unity3d.com/Manual/LinearRendering-LinearTextures.html" target="_blank" rel="noopener">dados lineares ↗</a>. Confira o shader ativo antes de reaproveitar esse arquivo em outro pipeline.</p>
+      <p><a class="pedido" href="/prompts#matsynth&amp;engine=unity">Montar prompt para Unity →</a></p></details><details id="godot"><summary>Godot</summary><p>Em <a href="https://docs.godotengine.org/en/stable/tutorials/3d/standard_material_3d.html" target="_blank" rel="noopener">StandardMaterial3D ↗</a>, coloque a cor em Albedo, ative Normal Map com a normal OpenGL +Y e ligue a textura cinza a Roughness. Deixe Metallic em zero. Se vier de outra fonte com Y invertido, veja <a href="https://docs.godotengine.org/en/stable/tutorials/assets_pipeline/importing_images.html" target="_blank" rel="noopener">Normal Map Invert Y ↗</a>.</p>
+  <p>Com <a href="https://docs.godotengine.org/en/stable/classes/class_ormmaterial3d.html" target="_blank" rel="noopener">ORMMaterial3D ↗</a>, crie outra imagem linear com oclusão em R (1 na ausência), rugosidade em G e metalicidade em B. Em um piso de 8 m, use quatro repetições de 2 m em cada eixo.</p>
+      <p><a class="pedido" href="/prompts#matsynth&amp;engine=godot">Montar prompt para Godot →</a></p></details><details id="three"><summary>Three.js</summary><p>No <a href="https://threejs.org/docs/pages/MeshStandardMaterial.html" target="_blank" rel="noopener">MeshStandardMaterial ↗</a>, use <code>map</code> com <code>THREE.SRGBColorSpace</code>. Mantenha <code>normalMap</code> e <code>roughnessMap</code> em <a href="https://threejs.org/manual/pages/color-management.html" target="_blank" rel="noopener">NoColorSpace ↗</a>. Use +Y, <code>roughness = 1</code> e <code>metalness = 0</code>. O shader lê rugosidade em G e metalicidade em B quando há mapa.</p>
+  <p>Aplique <code>THREE.RepeatWrapping</code> em S e T e o mesmo <code>repeat.set(4, 4)</code> nos três mapas para cobrir 8 m com o piso. Se usar <code>displacementMap</code>, subdivida a malha e calibre escala e deslocamento do zero. O contorno pode mudar sem que a colisão acompanhe.</p>
+      <p><a class="pedido" href="/prompts#matsynth&amp;engine=three">Montar prompt para Three.js →</a></p></details>
+    <p>Para afastar a câmera, gere <a href="/glossario#mipmaps">mipmaps</a> e teste filtragem anisotrópica em pisos vistos de lado. Compare a compressão nativa do alvo com o original. Procure degraus na altura, blocos na normal e perda do brilho fino. Passe por 0,5, 2 e 8 m de dia e à noite. Se as juntas cintilarem, teste os mapas isolados antes de tentar esconder o efeito com pós-processamento.</p>
+    <nav class="acoes" aria-label="Pedidos para o projeto"><a href="/prompts#matsynth">Adicionar</a><a href="/prompts#matsynth&amp;modo=corrigir">Corrigir</a><a href="/prompts#matsynth&amp;modo=otimizar">Otimizar</a></nav>
+
+    <h2 id="modelos">Quando o material precisa de um interior</h2>
+    <p>Um piso visto de cima pode usar os quatro mapas. Ao serrar uma tábua, porém, queremos ver na ponta os anéis que continuam pela lateral. Nessa situação, o Matsynth oferece outra forma de consultar o material.</p>
+    <details><summary>Peças cortadas, tinta e metal</summary>
+      <p><a href="https://github.com/xirtus/Matsynth/blob/5a34614fb7f1a9ef6c55a04848bae5c9c2a77e18/src/solid.rs#L155-L198" target="_blank" rel="noopener">At e Look ↗</a> descrevem um ponto da peça em metros, a normal, as meias dimensões originais, o tipo da face e o tamanho de um pixel na superfície. Para ver o mesmo veio depois de um corte, os fragmentos precisam manter a semente e as coordenadas da peça inteira. É o jogo que cria a nova face e informa, por exemplo, se ela foi serrada ou quebrada.</p>
+      <p><a href="https://github.com/xirtus/Matsynth/blob/5a34614fb7f1a9ef6c55a04848bae5c9c2a77e18/src/solid.rs#L928" target="_blank" rel="noopener">solid::look ↗</a> devolve cor linear, normal no espaço da peça, rugosidade, altura e fração de metal exposto. Ferrugem ou fuligem podem encobrir o metal. Na <a href="https://github.com/xirtus/Matsynth/blob/5a34614fb7f1a9ef6c55a04848bae5c9c2a77e18/src/solid/worn.rs#L4" target="_blank" rel="noopener">madeira pintada ↗</a>, o desgaste revela primeiro as bordas. Essa normal não pode ser ligada como textura em espaço tangente sem conversão.</p>
+      <p>Veja também <a href="/t/veios">veios de madeira</a> e <a href="/t/desgaste">desgaste da pintura</a>.</p>
+    </details>
+    <details><summary>Solo, folhas e marcas de uso</summary>
+      <p>Para uma imagem repetível do chão, <a href="https://github.com/xirtus/Matsynth/blob/5a34614fb7f1a9ef6c55a04848bae5c9c2a77e18/src/ground.rs#L180" target="_blank" rel="noopener">grow_layers ↗</a> deposita folhas, gravetos e outras partículas sobre um leito. Para um corte no terreno, <a href="https://github.com/xirtus/Matsynth/blob/5a34614fb7f1a9ef6c55a04848bae5c9c2a77e18/src/earth.rs#L65-L83" target="_blank" rel="noopener">Here ↗</a> informa posição em metros no mundo, eixo Y para cima, profundidade abaixo da superfície original, terra solta, saturação, água superficial, desgaste e cobertura viva. <a href="https://github.com/xirtus/Matsynth/blob/5a34614fb7f1a9ef6c55a04848bae5c9c2a77e18/src/earth.rs#L334" target="_blank" rel="noopener">earth::look ↗</a> escolhe a aparência daquela camada.</p>
+      <p>Para uma trilha de pneus, há ainda uma superfície com estado. Os <a href="https://github.com/xirtus/Matsynth/blob/5a34614fb7f1a9ef6c55a04848bae5c9c2a77e18/src/events.rs#L124" target="_blank" rel="noopener">eventos ↗</a> alteram o terreno. O programa pode <a href="https://github.com/xirtus/Matsynth/blob/5a34614fb7f1a9ef6c55a04848bae5c9c2a77e18/src/events.rs#L1060-L1110" target="_blank" rel="noopener">recalcular regiões alteradas ↗</a>. O jogo fornece o contato, a posição e o tempo. O piso molhado acima é uma receita fixa.</p>
+    </details>
+    <details><summary>O que roda em Rust e o que roda na GPU</summary>
+      <p>O caminho usado aqui calcula campos em linhas na CPU e grava PNGs. Para consultar pontos diretamente no shader, há funções WGSL como <a href="https://github.com/xirtus/Matsynth/blob/5a34614fb7f1a9ef6c55a04848bae5c9c2a77e18/src/shaders/solid.wgsl#L876" target="_blank" rel="noopener">solid_look ↗</a> e <a href="https://github.com/xirtus/Matsynth/blob/5a34614fb7f1a9ef6c55a04848bae5c9c2a77e18/src/shaders/earth.wgsl#L228" target="_blank" rel="noopener">earth_look ↗</a>. Elas precisam das funções auxiliares de <a href="https://github.com/xirtus/Matsynth/blob/5a34614fb7f1a9ef6c55a04848bae5c9c2a77e18/src/shaders/tools.wgsl#L39" target="_blank" rel="noopener">tools.wgsl ↗</a>. A largura física do pixel ajuda a atenuar detalhes pequenos demais para a distância atual.</p>
+      <p>A aplicação ainda precisa enviar parâmetros, converter coordenadas e ligar o resultado ao material. Há também <a href="https://github.com/xirtus/Matsynth/blob/5a34614fb7f1a9ef6c55a04848bae5c9c2a77e18/src/shaders/horizon_bake.wgsl#L45" target="_blank" rel="noopener">cálculo de horizontes ↗</a> e <a href="https://github.com/xirtus/Matsynth/blob/5a34614fb7f1a9ef6c55a04848bae5c9c2a77e18/tests/solid_gpu.rs" target="_blank" rel="noopener">testes de correspondência CPU/GPU ↗</a>. Rodamos 19 testes de CPU nas suítes de geração, receitas, peças, terreno e eventos. Não executamos os shaders WGSL nem instalamos um plugin de engine. <a href="https://github.com/xirtus/Matsynth/blob/5a34614fb7f1a9ef6c55a04848bae5c9c2a77e18/examples/solids.rs" target="_blank" rel="noopener">Exemplo de sólidos ↗</a> · <a href="https://github.com/xirtus/Matsynth/blob/5a34614fb7f1a9ef6c55a04848bae5c9c2a77e18/examples/earth.rs" target="_blank" rel="noopener">Exemplo de solo ↗</a></p>
+    </details>
+    <h2 id="referencias">Usar uma receita ou um escaneamento?</h2>
+    <p>Para uma fachada reconhecível em primeiro plano, preserve o escaneamento que já convence. Compare as duas opções sob a mesma luz, distância e exposição. Prefira a receita quando precisar de muitas variações coerentes ou de uma superfície que responda a cortes. Se uma pedra ocupa a tela toda, aumentar a resolução de uma imagem pronta não cria os poros que faltam.</p>
+    <details><summary>Ajuste a uma amostra, comparação e traçado</summary>
+      <p>Com uma amostra autorizada, o <a href="https://github.com/xirtus/Matsynth/blob/5a34614fb7f1a9ef6c55a04848bae5c9c2a77e18/src/fit.rs#L33-L46" target="_blank" rel="noopener">ajuste ↗</a> lê cor, normal e rugosidade, aproveita altura quando disponível e pode alinhar a direção dominante. O comando <code>fit</code> agrupa as cores em cinco tons e <a href="https://github.com/xirtus/Matsynth/blob/5a34614fb7f1a9ef6c55a04848bae5c9c2a77e18/src/fit.rs#L120-L134" target="_blank" rel="noopener">avalia cada candidato ↗</a> pelo brilho, pelas inclinações e, quando há alinhamento, pela direção das fibras. A <a href="https://github.com/xirtus/Matsynth/blob/5a34614fb7f1a9ef6c55a04848bae5c9c2a77e18/src/calib.rs" target="_blank" rel="noopener">calibração ↗</a> aproxima a distribuição de brilho, o balanço de cor e a rugosidade. Use uma cópia de trabalho, pois o ajuste escreve em <code>presets/</code> e <code>ab --fit</code> altera calibrações em <code>fits/</code>.</p>
+      <p>O <a href="https://github.com/xirtus/Matsynth/blob/5a34614fb7f1a9ef6c55a04848bae5c9c2a77e18/src/ab.rs#L216-L273" target="_blank" rel="noopener">comparador ab ↗</a> dos materiais básicos monta pranchas e mede diferenças de luminosidade e inclinação em várias escalas. A <a href="https://github.com/xirtus/Matsynth/blob/5a34614fb7f1a9ef6c55a04848bae5c9c2a77e18/README.md#L44-L57" target="_blank" rel="noopener">primeira rodada do autor ↗</a> informa 3,22 dB de distância no espectro de brilho da casca. É uma medida de semelhança estatística daquele teste. O próprio autor aponta que as escamas da casca ainda parecem artificiais à distância de um braço.</p>
+      <p>Se a posição das pedras importa, <a href="https://github.com/xirtus/Matsynth/blob/5a34614fb7f1a9ef6c55a04848bae5c9c2a77e18/src/trace.rs#L1-L25" target="_blank" rel="noopener">trace ↗</a> tenta preservar os contornos e cores do próprio escaneamento. É um problema diferente de gerar outra distribuição com a mesma aparência. Essas rotas exigem dados de referência e ficaram fora da prova local.</p>
+    </details>
+    <p>O <a href="https://github.com/xirtus/Matsynth/blob/5a34614fb7f1a9ef6c55a04848bae5c9c2a77e18/LICENSE" target="_blank" rel="noopener">código original ↗</a> usa MPL 2.0. Ao distribuir código ou binários, confira as obrigações sobre os arquivos cobertos na <a href="https://www.mozilla.org/en-US/MPL/2.0/FAQ/" target="_blank" rel="noopener">FAQ da Mozilla ↗</a>. Os ativos de referência do <a href="https://polyhaven.com/license" target="_blank" rel="noopener">Poly Haven ↗</a> são CC0. Para estes exemplos usamos receitas próprias, sem escaneamentos ou imagens da documentação. O projeto não declara licença separada para as saídas. Confira os direitos das entradas em cada novo uso.</p>
+    <p class="links"><a href="#amostra">Voltar à amostra ↑</a><a href="/glossario#semente">Experimento de sementes</a><a href="/glossario#aspereza">Aspereza e metal</a></p>
+  </div></main>
+<script src="/comum.js"></script><script type="module" src="/matsynth.js"></script></body></html>

@@ -311,3 +311,8 @@ h2,.card h3,.biblioteca h2,.prompts h2,.glossario h2{font-weight:540}
   .faixa a{font-size:11px;letter-spacing:-.04em}
   #explorar .faixa h2{font-size:15px}
 }
+
+.guia-mat,.contexto a.guia-mat,.conceito a.guia-mat{display:inline-flex;align-items:center;gap:9px;min-height:44px;color:var(--link);font:13px var(--mono);text-decoration:none}
+.guia-mat:hover,.contexto a.guia-mat:hover,.conceito a.guia-mat:hover{text-decoration:underline}
+.atalhos-busca,.glossario .resultado{flex-wrap:wrap;row-gap:0}
+@media(max-width:680px){.guia-mat{font-size:12px}.atalhos-busca{justify-content:flex-start}}

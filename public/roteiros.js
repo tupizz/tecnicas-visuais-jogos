@@ -10,6 +10,7 @@ export const situacoes={
   camera:['Câmera que acompanha o jogador','quaternion'],
   setores:['Carregamento por setores','clipmap'],
   patrulha:['Guarda que investiga ruídos','culling'],
+  matsynth:['Materiais do Matsynth','pbr'],
   checkpoint:['Salvar e retomar a partida','wfc']
 };
 export const roteiros={};
@@ -314,6 +315,19 @@ plano('fluxo','material','espuma que contorna a rocha e segue rio abaixo',
   'Compare o custo da leitura dupla com uma corrente simples nos trechos distantes.',
   'o reflexo e a geometria da margem','isole a espuma e acompanhe dois ciclos completos junto à pedra');
 
+plano('matsynth','material','um piso do Matsynth com juntas fundas e reflexos de chuva nos pontos baixos',
+  'Prepare fora do jogo dois conjuntos de 2 m, semente 17, wet 0 e 0.75. Troque seco e molhado juntos em cor, normal e rugosidade. Registre a receita e a revisão. Mantenha a escala das UV.',
+  'Congele a câmera e alterne cor, normal e rugosidade. Compare com a altura antes de corrigir juntas salientes, reflexo fosco na água ou emenda visível. Confira se os três mapas usam a mesma semente e repetição.',
+  'Compare 512 e 256 px por placa com mips e compressão do alvo. Separe tempo de geração, bytes transferidos, pico de memória e custo de desenho. Carregue a variante molhada sob demanda sem travar a primeira troca. Descarte a altura se não for amostrada.',
+  'a colisão, o contorno do piso e a iluminação de referência',
+  'gire a luz e atravesse quatro placas a 0,5, 2 e 8 m. Procure cintilação, saltos nas juntas e pedras que mudam de lugar ao chover');
+const canais={
+  atual:'Use albedo em sRGB, dados lineares e normal tangente OpenGL +Y adaptada ao motor. Pedra tem metalicidade zero.',
+  three:'No MeshStandardMaterial use map em SRGBColorSpace, normalMap +Y e roughnessMap (G) sem conversão de cor. Use roughness 1 e metalness 0.',
+  unreal:'Ligue Base Color em sRGB, Roughness linear e Metallic 0. Importe nor_gl como Normalmap e inverta o verde uma única vez para DirectX.',
+  unity:'Se usar URP Lit com Metallic Alpha, use Base Map em sRGB, Normal Map +Y e máscara linear com R zero e A igual a 1 menos a rugosidade. Confira o pipeline antes de empacotar.',
+  godot:'Em StandardMaterial3D use Albedo em sRGB, Normal Map +Y, Roughness linear e Metallic zero. No ORMMaterial3D, reserve G para rugosidade e B para metalicidade.'
+};
 plano('piso','material','piso estável, sem piscar ao andar',
   'Prepare uma faixa de teste com piso, marca pintada e textura detalhada. Inclua controles de diagnóstico removíveis para cada camada.',
   'Oculte a marca e procure superfícies sobrepostas (z-fighting). Se a cintilação persistir, teste cor lisa e compare mipmaps e filtragem de longe. Corrija a causa isolada antes de mudar a câmera.',
@@ -381,7 +395,7 @@ export function compor(id,modo,engine,plataforma,cena=''){
   return [
     acao+' '+r.alvo+' no projeto existente. '+(cena.trim()?'Aplique aqui: '+cena.trim():'Use a cena atual.'),
     engines[engine]+' · '+plataformas[plataforma]+'. Confirme a versão e examine '+onde+' antes de editar. Reaproveite a estrutura existente.',
-    r[modo]+' Preserve '+r.preservar+'.',
+    r[modo]+(id==='matsynth'?' '+canais[engine]:'')+' Preserve '+r.preservar+'.',
     'Para verificar, '+r.teste+'. '+conferir[plataforma]+' '+prova+' Se não puder medir, indique como medir e identifique as estimativas.'
   ].join('\n\n');
 }
