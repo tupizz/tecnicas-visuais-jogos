@@ -12,7 +12,11 @@ A página de cada técnica tem comparação de arrastar, explicação em passos,
 
 A busca aceita nomes, siglas e sintomas como [piso piscando](https://tecnicas-visuais-jogos.vercel.app/#q=piso+piscando).
 Pressione `/` para ir à busca.
-No [glossário](https://tecnicas-visuais-jogos.vercel.app/glossario), cada termo tem exemplo, teste, fonte e links para comparações.
+Cada um dos 61 termos do [glossário](https://tecnicas-visuais-jogos.vercel.app/glossario) traz um experimento, uma explicação, um teste e uma fonte.
+Experimente [abrir os galhos da árvore](https://tecnicas-visuais-jogos.vercel.app/glossario#recursao), [mover a luz sobre os materiais](https://tecnicas-visuais-jogos.vercel.app/glossario#pbr) ou [mudar a rota do robô](https://tecnicas-visuais-jogos.vercel.app/glossario#navmesh).
+Use as setas do teclado ou os botões de menos e mais para ajustar um valor.
+Reiniciar repõe a cena e pausa o movimento.
+O botão de sol ou lua alterna o tema e guarda a preferência no navegador.
 O [editor de prompts](https://tecnicas-visuais-jogos.vercel.app/prompts#vento) oferece pedidos para adicionar, corrigir ou otimizar uma técnica no projeto atual.
 Também dá para pedir recursos de jogo como [uma patrulha](https://tecnicas-visuais-jogos.vercel.app/prompts#patrulha) ou [um ponto de retorno](https://tecnicas-visuais-jogos.vercel.app/prompts#checkpoint).
 
@@ -23,6 +27,9 @@ Se a cópia automática falhar, o texto fica selecionado para a cópia manual.
 ## O que há aqui
 
 - `src/engenharia.js` liga termos, fontes e fichas.
+- `src/lab/` contém os desenhos em Canvas, separados pelas cinco áreas do glossário.
+  O painel carrega o módulo da área quando o exemplo entra na tela e libera o canvas quando ele sai.
+  Para incluir um exemplo, use o identificador do verbete como chave no módulo correspondente.
 - `src/roteiros.js` monta pedidos com ações, restrições e verificações específicas.
 - `src/guia.js` e `src/guia.css` organizam as páginas.
 - `src/busca.js`, `src/montar.js` e `src/comum.js` tratam a busca, o editor, o retorno e a cópia.
@@ -69,18 +76,25 @@ Se o módulo estiver fora do projeto, indique o caminho do arquivo de entrada em
 
 ```sh
 node test/navegador.mjs https://tecnicas-visuais-jogos.vercel.app ../evidencias
+node test/laboratorio.mjs https://tecnicas-visuais-jogos.vercel.app ../evidencias
 ```
 
-O teste percorre as cinco cenas, confere os controles e a área de transferência e grava as telas e o resultado em JSON.
+O primeiro teste percorre as cinco cenas, confere os controles e a área de transferência e grava as telas e o resultado em JSON.
 Também verifica o retorno à busca com posição e filtros, os atalhos por teclado e a prévia adaptada ao projeto.
 Ele simula as dimensões de celular, o toque, a preferência por movimento reduzido e a recusa de acesso à área de transferência.
 Os casos de cópia bem-sucedida usam a área de transferência do navegador.
 A reprodução dos vídeos depende do serviço de origem.
 
+O segundo teste visita os 61 links diretos, altera cada desenho e compara a imagem após o reinício com a original.
+Ele registra em JSON as leituras, as entradas usadas e o resultado de cada comparação.
+As quatro pranchas mostram os pares para a revisão visual.
+O teste também confere navegação, temas, pausa e descarte da cena fora da tela.
+
 ## Limites
 
 - As imagens são ilustrações, não capturas dos jogos citados. Algumas simulam o resultado da técnica em vez de rodar o método completo. A de erosão, por exemplo, usa ruído, não gotas de água.
-- O peso no celular é estimativa. Meça no seu jogo.
+- Os tempos e custos exibidos nos experimentos ilustram modelos didáticos.
+  O peso no celular é estimativa. Meça no seu jogo.
 
 ## Crédito
 
