@@ -40,7 +40,9 @@ section{scroll-margin-top:18px}
 .observacao{font-size:14px;color:var(--muted-foreground);margin:10px 0 20px}
 @media(max-width:410px){.controle button{padding:8px;font-size:13px}}
 
-</style></head><body><main><nav class="voltar"><a class="topo" href="/#t-lod">Todas as técnicas</a><a class="topo" href="/#cenas">Cenas</a></nav>
+</style><link rel="stylesheet" href="/guia.css"></head><body><main><nav class="principal" aria-label="Principal">
+  <a href="/">Biblioteca</a><a href="/#cenas">Cenas</a><a href="/glossario">Glossário</a><a href="/prompts">Prompts</a>
+</nav><nav class="voltar"><a class="topo" data-volta href="/#t-lod">← Todas as técnicas</a><a class="topo" href="/prompts#lod">Montar prompt →</a></nav>
 <h1>Níveis de detalhe</h1><p class="en">LOD</p>
 <div class="g2"><div>
 <div class="prancha" data-id="lod">
@@ -51,14 +53,19 @@ section{scroll-margin-top:18px}
   <span class="l">sem</span><span class="r">com</span></div>
   <div class="controle"><button type="button" data-corte="100">sem</button><button type="button" data-corte="50">Dividir</button><button type="button" data-corte="0">com</button></div></div>
 
-<h2>Repare</h2><p>A bola do fundo tem poucos lados. No tamanho em que ela aparece no jogo, quase ninguém nota.</p></div>
+<h2>Repare</h2><p>A bola do fundo tem poucos lados. No tamanho em que ela aparece no jogo, quase ninguém nota.</p><section class="contexto"><h2>Termos desta técnica</h2>
+    <details><summary>Orçamento de quadro <span>Frame budget · FPS, frames per second</span></summary><p>É o tempo disponível para produzir cada imagem na cadência desejada. A 60 quadros por segundo, 1.000 ÷ 60 dá cerca de 16,7 ms por quadro.</p>
+    <a href="/glossario#orcamento">Exemplo e teste no jogo</a></details><details><summary>Cadência dos quadros <span>Frame pacing</span></summary><p>Descreve a regularidade com que os quadros aparecem na tela. Intervalos desiguais fazem uma câmera suave parecer dar pequenos saltos.</p>
+    <a href="/glossario#cadencia">Exemplo e teste no jogo</a></details><details><summary>Análise de desempenho <span>Profiling · profiler</span></summary><p>Mede onde o jogo gasta tempo e memória durante uma ação concreta.</p>
+    <a href="/glossario#perfil">Exemplo e teste no jogo</a></details><details><summary>Nível de detalhe <span>LOD · Level of Detail</span></summary><p>Troca a representação de um objeto conforme o tamanho que ele ocupa na tela.</p>
+    <a href="/glossario#lod">Exemplo e teste no jogo</a></details><details><summary>Carregamento sob demanda <span>Asset streaming</span></summary><p>Traz recursos para a memória conforme o jogo se aproxima de onde eles serão usados.</p>
+    <a href="/glossario#streaming">Exemplo e teste no jogo</a></details></section></div>
 <div><h2 style="margin-top:0">Como funciona</h2><ol><li>Faça versões do mesmo objeto: completa, média e simples.</li><li>Meça o tamanho que ele ocupa na tela, ou a distância até a câmera.</li><li>Troque a versão quando ele ficar pequeno. Uma folga entre ida e volta evita que fique piscando na fronteira.</li></ol>
 <h2>Quando usar</h2><dl><dt>Use</dt><dd>Objetos vistos de perto e também de longe.</dd><dt>Evite</dt><dd>Cena pequena com câmera fixa. Cuide da troca, que pode "pular" na tela.</dd><dt>Peso</dt><dd>Alivia no celular, em estimativa</dd><dt>Jogos</dt><dd>Mundo aberto, corrida. <a href="https://adriancourreges.com/blog/2015/11/02/gta-v-graphics-study-part-2" target="_blank" rel="noopener">GTA V</a></dd></dl></div></div>
-<div class="g2"><div><h2>Como pedir para uma IA</h2><div class="ped"><p>Crie 3 níveis de detalhe por objeto: 100%, 40% e 10% dos triângulos. Troque pelo tamanho na tela, com 10% de folga entre ida e volta e uma transição curta para não pular.</p><button class="cop" type="button">Copiar</button></div>
+<div class="g2"><div><h2>Como pedir para uma IA</h2><nav class="acoes" aria-label="Personalizar prompt"><a href="/prompts#lod">Adicionar</a><a href="/prompts#lod&amp;modo=corrigir">Corrigir</a><a href="/prompts#lod&amp;modo=otimizar">Otimizar</a></nav><div class="ped"><p>Crie 3 níveis de detalhe por objeto: 100%, 40% e 10% dos triângulos. Troque pelo tamanho na tela, com 10% de folga entre ida e volta e uma transição curta para não pular.</p><button class="cop" type="button">Copiar</button><div role="status"></div></div>
 <h2>Para ler</h2><p class="ref"><span class="mu">Wikipedia</span><br><a href="https://en.wikipedia.org/wiki/Level_of_detail_(computer_graphics)" target="_blank" rel="noopener">Level of detail</a></p></div>
 <div><h2>Para ver</h2><button class="vid" type="button" data-v="mIkIMgEVnX0" aria-label="Tocar o vídeo What is LOD? (Level of Detail & LOD Groups)"><img src="https://i.ytimg.com/vi/mIkIMgEVnX0/hqdefault.jpg" alt="" loading="lazy"></button><p class="cap"><a href="https://www.youtube.com/watch?v=mIkIMgEVnX0" target="_blank" rel="noopener">What is LOD? (Level of Detail & LOD Groups)</a><br><span class="mu">Game Dev Academy, 2:32, em inglês</span></p></div></div>
 <nav class="nav"><a href="/t/instancia">Instâncias</a><a href="/t/clipmap">Malha em anéis</a></nav>
-</main><script>
-for(const copiar of document.querySelectorAll('.cop'))copiar.addEventListener('click',async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(b.previousElementSibling.textContent);b.textContent='Copiado'}catch{b.textContent='Selecione o texto para copiar'}setTimeout(()=>b.textContent='Copiar',1800)});
+</main><script src="/comum.js"></script><script>
 document.querySelector('.vid')?.addEventListener('click',e=>{const b=e.currentTarget;if(b.classList.contains('on'))return;const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.v+'?autoplay=1';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.title='Vídeo';const d=document.createElement('div');d.className='vid on';d.append(f);b.replaceWith(d)});
 </script><script type="module" src="/comparar.js"></script></body></html>

@@ -40,7 +40,9 @@ section{scroll-margin-top:18px}
 .observacao{font-size:14px;color:var(--muted-foreground);margin:10px 0 20px}
 @media(max-width:410px){.controle button{padding:8px;font-size:13px}}
 
-</style></head><body><main><nav class="voltar"><a class="topo" href="/#t-refracao">Todas as técnicas</a><a class="topo" href="/#cenas">Cenas</a></nav>
+</style><link rel="stylesheet" href="/guia.css"></head><body><main><nav class="principal" aria-label="Principal">
+  <a href="/">Biblioteca</a><a href="/#cenas">Cenas</a><a href="/glossario">Glossário</a><a href="/prompts">Prompts</a>
+</nav><nav class="voltar"><a class="topo" data-volta href="/#t-refracao">← Todas as técnicas</a><a class="topo" href="/prompts#refracao">Montar prompt →</a></nav>
 <h1>Refração na água</h1><p class="en">water refraction</p>
 <div class="g2"><div>
 <div class="prancha" data-id="refracao">
@@ -51,19 +53,22 @@ section{scroll-margin-top:18px}
   <span class="l">sem</span><span class="r">com</span></div>
   <div class="controle"><button type="button" data-corte="100">sem</button><button type="button" data-corte="50">Dividir</button><button type="button" data-corte="0">com</button><button type="button" class="tocar">Animar</button></div></div>
 <p class="observacao">Ilustração didática da biblioteca. O resultado no jogo depende da implementação.</p>
-<h2>Repare</h2><p>A faixa de pedras submersas ondula. A margem continua no lugar. No reflexo, o que aparece vem de cima da água.</p></div>
+<h2>Repare</h2><p>A faixa de pedras submersas ondula. A margem continua no lugar. No reflexo, o que aparece vem de cima da água.</p><section class="contexto"><h2>Termos desta técnica</h2>
+    <details><summary>Memória da imagem <span>Framebuffer · render target</span></summary><p>Agrupa destinos de desenho, como cor e profundidade. Um passe pode guardar a vista numa textura para o próximo passe ler.</p>
+    <a href="/glossario#framebuffer">Exemplo e teste no jogo</a></details><details><summary>Mapa de profundidade <span>Depth buffer · Z-buffer</span></summary><p>Guarda profundidades para decidir quais superfícies passam no teste de visibilidade. Em perspectiva, os números normalmente não representam metros diretamente.</p>
+    <a href="/glossario#profundidade">Exemplo e teste no jogo</a></details><details><summary>Reflexo conforme o ângulo <span>Fresnel effect</span></summary><p>Ao olhar de raspão para a água ou para uma vidraça, vemos uma parcela maior de luz refletida.</p>
+    <a href="/glossario#fresnel">Exemplo e teste no jogo</a></details></section></div>
 <div><h2 style="margin-top:0">Como funciona</h2><ol><li>Ao passar do ar para a água, a luz muda de direção. Cada pequena onda inclina a superfície de um jeito.</li><li>Como aproximação, desenhe o fundo sem a água e desloque o ponto onde você lê essa imagem.</li><li>Reduza o desvio nas bordas rasas. Se a amostra vier da frente da superfície, volte à posição original.</li></ol>
 <h2>Quando usar</h2><dl><dt>Use</dt><dd>Mostrar pedras ou peixes sob uma superfície ondulada.</dd><dt>Evite</dt><dd>Distorcer objetos que estão na frente do lago.</dd><dt>Peso</dt><dd>Médio no celular, em estimativa</dd><dt>Jogos</dt><dd>Mergulho, pesca</dd></dl><h2>Como aplicar</h2><p>No Three.js, guarde a vista do fundo e a profundidade num WebGLRenderTarget. Use a inclinação das ondas para desviar a leitura em ShaderMaterial. A imagem só contém o que a câmera viu. Compare o custo com uma textura pronta para o fundo.</p>
 <p>Compare com <a href="/t/reflexo">Reflexo na água</a> · <a href="/t/fluxo">Mapa de fluxo</a>.</p>
     <h2>Onde aparece</h2><p><a href="/cenas/cerejeiras#etapa-6">Vale das cerejeiras · Refração no lago</a> <span class="mu">29 s</span></p></div></div>
-<div class="g2"><div><h2>Como pedir para uma IA</h2><div class="ped"><p>Mostre o fundo do lago através das ondas com refração em espaço de tela. Use a profundidade para impedir que a margem entre no lago. Desligue reflexos e cáusticas na comparação.</p><button class="cop" type="button">Copiar</button></div>
+<div class="g2"><div><h2>Como pedir para uma IA</h2><nav class="acoes" aria-label="Personalizar prompt"><a href="/prompts#refracao">Adicionar</a><a href="/prompts#refracao&amp;modo=corrigir">Corrigir</a><a href="/prompts#refracao&amp;modo=otimizar">Otimizar</a></nav><div class="ped"><p>Mostre o fundo do lago através das ondas com refração em espaço de tela. Use a profundidade para impedir que a margem entre no lago. Desligue reflexos e cáusticas na comparação.</p><button class="cop" type="button">Copiar</button><div role="status"></div></div>
 <h2>Para ler</h2><p class="ref"><span class="mu">Livro</span><br><a href="https://pbr-book.org/4ed/Reflection_Models/Dielectric_BSDF" target="_blank" rel="noopener">PBRT 4, Dielectric BSDF</a><br>Acompanhe a divisão da luz entre reflexão e transmissão na fronteira entre materiais.</p><p class="ref"><span class="mu">Livro</span><br><a href="https://developer.nvidia.com/gpugems/gpugems2/part-ii-shading-lighting-and-shadows/chapter-19-generic-refraction-simulation" target="_blank" rel="noopener">GPU Gems 2, cap. 19</a><br>Compare o desvio de uma imagem do fundo com o caminho físico da luz.</p><p class="ref"><span class="mu">Documentação</span><br><a href="https://threejs.org/docs/pages/ShaderMaterial.html" target="_blank" rel="noopener">Three.js · ShaderMaterial</a><br>Passe tempo e mapas ao programa que move os vértices ou calcula a cor de cada ponto.</p><p class="ref"><span class="mu">Artigo</span><br><a href="https://catlikecoding.com/unity/tutorials/flow/looking-through-water/" target="_blank" rel="noopener">Catlike Coding · Looking Through Water</a><br>Inspecione os erros que aparecem quando o desvio do fundo captura a margem.</p></div>
 <div><h2>Para ver</h2><a class="filme" href="https://www.instagram.com/reel/DhSCD86tbrs/" target="_blank" rel="noopener">
     <img src="/img/colonizacao-com.jpg" alt="" loading="lazy">
     <span>Ver Reel de @twentyai.xyz ↗</span></a>
     <p class="cap">Vale das cerejeiras · Refração no lago · cerca de 29 s</p></div></div>
 <nav class="nav"><a href="/t/gramatica">Gramática de formas</a><a href="/t/carpas">Nado das carpas</a></nav>
-</main><script>
-for(const copiar of document.querySelectorAll('.cop'))copiar.addEventListener('click',async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(b.previousElementSibling.textContent);b.textContent='Copiado'}catch{b.textContent='Selecione o texto para copiar'}setTimeout(()=>b.textContent='Copiar',1800)});
+</main><script src="/comum.js"></script><script>
 document.querySelector('.vid')?.addEventListener('click',e=>{const b=e.currentTarget;if(b.classList.contains('on'))return;const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.v+'?autoplay=1';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.title='Vídeo';const d=document.createElement('div');d.className='vid on';d.append(f);b.replaceWith(d)});
 </script><script type="module" src="/comparar.js"></script></body></html>

@@ -40,7 +40,9 @@ section{scroll-margin-top:18px}
 .observacao{font-size:14px;color:var(--muted-foreground);margin:10px 0 20px}
 @media(max-width:410px){.controle button{padding:8px;font-size:13px}}
 
-</style></head><body><main><nav class="voltar"><a class="topo" href="/#t-triplanar">Todas as técnicas</a><a class="topo" href="/#cenas">Cenas</a></nav>
+</style><link rel="stylesheet" href="/guia.css"></head><body><main><nav class="principal" aria-label="Principal">
+  <a href="/">Biblioteca</a><a href="/#cenas">Cenas</a><a href="/glossario">Glossário</a><a href="/prompts">Prompts</a>
+</nav><nav class="voltar"><a class="topo" data-volta href="/#t-triplanar">← Todas as técnicas</a><a class="topo" href="/prompts#triplanar">Montar prompt →</a></nav>
 <h1>Projeção em três lados</h1><p class="en">triplanar mapping</p>
 <div class="g2"><div>
 <div class="prancha" data-id="triplanar">
@@ -51,14 +53,19 @@ section{scroll-margin-top:18px}
   <span class="l">sem</span><span class="r">com</span></div>
   <div class="controle"><button type="button" data-corte="100">sem</button><button type="button" data-corte="50">Dividir</button><button type="button" data-corte="0">com</button></div></div>
 
-<h2>Repare</h2><p>À esquerda a pedra escorre em riscos nas laterais. À direita os veios têm o mesmo tamanho em todos os lados.</p></div>
+<h2>Repare</h2><p>À esquerda a pedra escorre em riscos nas laterais. À direita os veios têm o mesmo tamanho em todos os lados.</p><section class="contexto"><h2>Termos desta técnica</h2>
+    <details><summary>Residência de texturas <span>Mipmap streaming</span></summary><p>Escolhe quais resoluções das texturas ficam na memória. O jogo pode carregar só uma versão pequena para um objeto distante.</p>
+    <a href="/glossario#mip-streaming">Exemplo e teste no jogo</a></details><details><summary>Coordenadas de textura <span>UV · texture coordinates</span></summary><p>U e V são dois eixos que indicam onde buscar uma cor na imagem. Costumam acompanhar a largura e a altura da textura.</p>
+    <a href="/glossario#uv">Exemplo e teste no jogo</a></details><details><summary>Versões menores da textura <span>Mipmaps · mipmapping</span></summary><p>Uma sequência de imagens reduzidas representa a mesma superfície quando ela ocupa poucos pixels.</p>
+    <a href="/glossario#mipmaps">Exemplo e teste no jogo</a></details><details><summary>Programa de fragmentos <span>Fragment shader · pixel shader</span></summary><p>Calcula a contribuição de uma parte da superfície para a imagem. Um pixel pode receber vários fragmentos.</p>
+    <a href="/glossario#fragmentos">Exemplo e teste no jogo</a></details><details><summary>Mapa de normais <span>Normal map</span></summary><p>Muda a direção que a luz considera em cada ponto. As saliências continuam dentro do contorno original.</p>
+    <a href="/glossario#normal">Exemplo e teste no jogo</a></details></section></div>
 <div><h2 style="margin-top:0">Como funciona</h2><ol><li>Projete a mesma textura no objeto por três direções: de cima, de frente e de lado.</li><li>Veja para onde cada ponto da superfície aponta.</li><li>Misture as três projeções, com mais peso para a que está de frente para aquele ponto.</li></ol>
 <h2>Quando usar</h2><dl><dt>Use</dt><dd>Penhasco, caverna e pedra gerados por código, onde a textura estica.</dd><dt>Evite</dt><dd>Objetos com textura própria bem encaixada: lê até 3 vezes mais imagens.</dd><dt>Peso</dt><dd>Médio no celular, em estimativa</dd><dt>Jogos</dt><dd>Cavernas, voxel, terreno que se escava</dd></dl></div></div>
-<div class="g2"><div><h2>Como pedir para uma IA</h2><div class="ped"><p>Use triplanar mapping na pedra, em coordenadas do mundo, com 2 metros por repetição. Deixe a transição entre os eixos firme (potência 4 a 8) e aplique também ao mapa de relevo.</p><button class="cop" type="button">Copiar</button></div>
+<div class="g2"><div><h2>Como pedir para uma IA</h2><nav class="acoes" aria-label="Personalizar prompt"><a href="/prompts#triplanar">Adicionar</a><a href="/prompts#triplanar&amp;modo=corrigir">Corrigir</a><a href="/prompts#triplanar&amp;modo=otimizar">Otimizar</a></nav><div class="ped"><p>Use triplanar mapping na pedra, em coordenadas do mundo, com 2 metros por repetição. Deixe a transição entre os eixos firme (potência 4 a 8) e aplique também ao mapa de relevo.</p><button class="cop" type="button">Copiar</button><div role="status"></div></div>
 <h2>Para ler</h2><p class="ref"><span class="mu">Catlike Coding</span><br><a href="https://catlikecoding.com/unity/tutorials/advanced-rendering/triplanar-mapping" target="_blank" rel="noopener">Triplanar Mapping</a></p></div>
 <div><h2>Para ver</h2><button class="vid" type="button" data-v="eZqd68YaY2U" aria-label="Tocar o vídeo Triplanar Effect in Unity URP (Shader Graph Tutorial)"><img src="https://i.ytimg.com/vi/eZqd68YaY2U/hqdefault.jpg" alt="" loading="lazy"></button><p class="cap"><a href="https://www.youtube.com/watch?v=eZqd68YaY2U" target="_blank" rel="noopener">Triplanar Effect in Unity URP (Shader Graph Tutorial)</a><br><span class="mu">Unity, 8:34, em inglês</span></p></div></div>
 <nav class="nav"><a href="/t/splat">Mistura de texturas</a><a href="/t/instancia">Instâncias</a></nav>
-</main><script>
-for(const copiar of document.querySelectorAll('.cop'))copiar.addEventListener('click',async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(b.previousElementSibling.textContent);b.textContent='Copiado'}catch{b.textContent='Selecione o texto para copiar'}setTimeout(()=>b.textContent='Copiar',1800)});
+</main><script src="/comum.js"></script><script>
 document.querySelector('.vid')?.addEventListener('click',e=>{const b=e.currentTarget;if(b.classList.contains('on'))return;const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.v+'?autoplay=1';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.title='Vídeo';const d=document.createElement('div');d.className='vid on';d.append(f);b.replaceWith(d)});
 </script><script type="module" src="/comparar.js"></script></body></html>

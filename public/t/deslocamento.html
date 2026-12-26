@@ -40,7 +40,9 @@ section{scroll-margin-top:18px}
 .observacao{font-size:14px;color:var(--muted-foreground);margin:10px 0 20px}
 @media(max-width:410px){.controle button{padding:8px;font-size:13px}}
 
-</style></head><body><main><nav class="voltar"><a class="topo" href="/#t-deslocamento">Todas as técnicas</a><a class="topo" href="/#cenas">Cenas</a></nav>
+</style><link rel="stylesheet" href="/guia.css"></head><body><main><nav class="principal" aria-label="Principal">
+  <a href="/">Biblioteca</a><a href="/#cenas">Cenas</a><a href="/glossario">Glossário</a><a href="/prompts">Prompts</a>
+</nav><nav class="voltar"><a class="topo" data-volta href="/#t-deslocamento">← Todas as técnicas</a><a class="topo" href="/prompts#deslocamento">Montar prompt →</a></nav>
 <h1>Deslocamento da superfície</h1><p class="en">displacement mapping</p>
 <div class="g2"><div>
 <div class="prancha" data-id="deslocamento">
@@ -57,19 +59,24 @@ section{scroll-margin-top:18px}
   <img class="sem" src="/img/asfalto-sem.jpg" width="960" height="800" alt="Relevo no asfalto, sem">
   <input type="range" min="0" max="100" value="32" step="0.5" aria-label="Comparar Relevo no asfalto"><i></i>
   <span class="l">sem</span><span class="r">com</span></div>
-  <div class="controle"><button type="button" data-corte="100">sem</button><button type="button" data-corte="50">Dividir</button><button type="button" data-corte="0">com</button></div></div></section></div>
+  <div class="controle"><button type="button" data-corte="100">sem</button><button type="button" data-corte="50">Dividir</button><button type="button" data-corte="0">com</button></div></div></section><section class="contexto"><h2>Termos desta técnica</h2>
+    <details><summary>Nível de detalhe <span>LOD · Level of Detail</span></summary><p>Troca a representação de um objeto conforme o tamanho que ele ocupa na tela.</p>
+    <a href="/glossario#lod">Exemplo e teste no jogo</a></details><details><summary>Programa de vértices <span>Vertex shader</span></summary><p>É a etapa que calcula a posição dos pontos da malha. Também pode passar cores e coordenadas para o desenho da superfície.</p>
+    <a href="/glossario#vertices">Exemplo e teste no jogo</a></details><details><summary>Mapa de normais <span>Normal map</span></summary><p>Muda a direção que a luz considera em cada ponto. As saliências continuam dentro do contorno original.</p>
+    <a href="/glossario#normal">Exemplo e teste no jogo</a></details><details><summary>Camadas de colisão <span>Collision layer · collision mask</span></summary><p>A camada identifica a qual grupo o corpo pertence. A máscara seleciona os grupos que ele procura na consulta de física.</p>
+    <a href="/glossario#colisao">Exemplo e teste no jogo</a></details><details><summary>Malha de navegação <span>NavMesh · Navigation Mesh</span></summary><p>Descreve a área em que o agente pode planejar uma rota. A passagem entre regiões conectadas orienta a busca de caminho.</p>
+    <a href="/glossario#navmesh">Exemplo e teste no jogo</a></details></section></div>
 <div><h2 style="margin-top:0">Como funciona</h2><ol><li>Guarde a altura em uma imagem. Defina o nível que representa a superfície original.</li><li>Divida a superfície em pontos próximos e empurre cada ponto para dentro ou para fora segundo a altura.</li><li>Confira a silhueta de lado. Uma fenda menor que o espaço entre os pontos pode sumir.</li></ol>
 <h2>Quando usar</h2><dl><dt>Use</dt><dd>Rochas vistas contra o céu e rachaduras em primeiro plano.</dd><dt>Evite</dt><dd>Superfície com poucos vértices para o tamanho das fendas.</dd><dt>Peso</dt><dd>Pesado no celular, em estimativa</dd><dt>Jogos</dt><dd>Escalada, exploração</dd></dl><h2>Como aplicar</h2><p>No Blender, subdivida o asfalto e use o modificador Displace com o mapa de rachaduras, ajustando Midlevel e Strength. No Three.js, use displacementMap, displacementScale e displacementBias em uma malha já densa. Recalcule as normais se deslocar os pontos na CPU. Colisões exigem ajuste próprio.</p>
 <p>Compare com <a href="/t/normal">Relevo pela luz</a> · <a href="/t/parallax">Relevo com profundidade</a>.</p>
     <h2>Onde aparece</h2><p><a href="/cenas/cabine#etapa-1">Cabine na estrada · Rachaduras no asfalto</a> <span class="mu">4,8 s</span></p><p><a href="/cenas/enseada#etapa-5">Enseada pirata · Falésias</a> <span class="mu">17 s</span></p><p><a href="/cenas/cachoeira#etapa-1">Cabana e cachoeira · Pedra irregular</a> <span class="mu">6 s</span></p></div></div>
-<div class="g2"><div><h2>Como pedir para uma IA</h2><div class="ped"><p>Desloque a rocha de verdade com um mapa de altura. Compare a silhueta em ângulo baixo com normal mapping e parallax. Preserve as emendas e use uma versão simplificada à distância.</p><button class="cop" type="button">Copiar</button></div>
+<div class="g2"><div><h2>Como pedir para uma IA</h2><nav class="acoes" aria-label="Personalizar prompt"><a href="/prompts#deslocamento">Adicionar</a><a href="/prompts#deslocamento&amp;modo=corrigir">Corrigir</a><a href="/prompts#deslocamento&amp;modo=otimizar">Otimizar</a></nav><div class="ped"><p>Desloque a rocha de verdade com um mapa de altura. Compare a silhueta em ângulo baixo com normal mapping e parallax. Preserve as emendas e use uma versão simplificada à distância.</p><button class="cop" type="button">Copiar</button><div role="status"></div></div>
 <h2>Para ler</h2><p class="ref"><span class="mu">Livro</span><br><a href="https://www.pbr-book.org/4ed/Shapes/Triangle_Meshes" target="_blank" rel="noopener">PBRT 4, Triangle Meshes</a><br>Localize os pontos, as direções da superfície e as coordenadas de textura na malha.</p><p class="ref"><span class="mu">Documentação</span><br><a href="https://threejs.org/docs/pages/MeshStandardMaterial.html" target="_blank" rel="noopener">Three.js · MeshStandardMaterial</a><br>Confira quais mapas alteram a geometria, a resposta à luz ou a emissão.</p><p class="ref"><span class="mu">Documentação</span><br><a href="https://docs.blender.org/manual/en/latest/modeling/modifiers/deform/displace.html" target="_blank" rel="noopener">Blender · Displace</a><br>Use Midlevel como altura de referência e Strength para controlar o deslocamento.</p><p class="ref"><span class="mu">Artigo</span><br><a href="https://catlikecoding.com/unity/tutorials/advanced-rendering/surface-displacement/" target="_blank" rel="noopener">Catlike Coding · Surface Displacement</a><br>Compare as silhuetas antes e depois de aumentar a quantidade de vértices.</p></div>
 <div><h2>Para ver</h2><a class="filme" href="https://www.instagram.com/reel/DhSbnuNoJoM/" target="_blank" rel="noopener">
     <img src="/img/foco-com.jpg" alt="" loading="lazy">
     <span>Ver Reel de @zonar_ai ↗</span></a>
     <p class="cap">Cabine na estrada · Rachaduras no asfalto · cerca de 4,8 s</p></div></div>
 <nav class="nav"><a href="/t/recorte">Folhas em planos recortados</a><a href="/t/desgaste">Pintura gasta e ferrugem</a></nav>
-</main><script>
-for(const copiar of document.querySelectorAll('.cop'))copiar.addEventListener('click',async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(b.previousElementSibling.textContent);b.textContent='Copiado'}catch{b.textContent='Selecione o texto para copiar'}setTimeout(()=>b.textContent='Copiar',1800)});
+</main><script src="/comum.js"></script><script>
 document.querySelector('.vid')?.addEventListener('click',e=>{const b=e.currentTarget;if(b.classList.contains('on'))return;const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.v+'?autoplay=1';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.title='Vídeo';const d=document.createElement('div');d.className='vid on';d.append(f);b.replaceWith(d)});
 </script><script type="module" src="/comparar.js"></script></body></html>

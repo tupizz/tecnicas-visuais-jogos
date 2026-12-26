@@ -40,7 +40,9 @@ section{scroll-margin-top:18px}
 .observacao{font-size:14px;color:var(--muted-foreground);margin:10px 0 20px}
 @media(max-width:410px){.controle button{padding:8px;font-size:13px}}
 
-</style></head><body><main><nav class="voltar"><a class="topo" href="/#t-gramatica">Todas as técnicas</a><a class="topo" href="/#cenas">Cenas</a></nav>
+</style><link rel="stylesheet" href="/guia.css"></head><body><main><nav class="principal" aria-label="Principal">
+  <a href="/">Biblioteca</a><a href="/#cenas">Cenas</a><a href="/glossario">Glossário</a><a href="/prompts">Prompts</a>
+</nav><nav class="voltar"><a class="topo" data-volta href="/#t-gramatica">← Todas as técnicas</a><a class="topo" href="/prompts#gramatica">Montar prompt →</a></nav>
 <h1>Gramática de formas</h1><p class="en">shape grammar · CGA</p>
 <div class="g2"><div>
 <div class="prancha" data-id="gramatica">
@@ -51,19 +53,22 @@ section{scroll-margin-top:18px}
   <span class="l">volume</span><span class="r">regras</span></div>
   <div class="controle"><button type="button" data-corte="100">volume</button><button type="button" data-corte="50">Dividir</button><button type="button" data-corte="0">regras</button></div></div>
 <p class="observacao">Ilustração didática da biblioteca. O resultado no jogo depende da implementação.</p>
-<h2>Repare</h2><p>O bloco inicial vira uma base, andares e telhados. Os pilares se repetem dentro do espaço reservado a cada andar.</p></div>
+<h2>Repare</h2><p>O bloco inicial vira uma base, andares e telhados. Os pilares se repetem dentro do espaço reservado a cada andar.</p><section class="contexto"><h2>Termos desta técnica</h2>
+    <details><summary>Agrupamento de desenhos <span>Batching</span></summary><p>Reúne desenhos compatíveis para reduzir o trabalho de preparar comandos. Uma forma é juntar malhas estáticas que usam o mesmo material.</p>
+    <a href="/glossario#batching">Exemplo e teste no jogo</a></details><details><summary>Escolha por vizinhança <span>WFC · Wave Function Collapse</span></summary><p>Cada casa do mapa começa com opções de peças. Uma escolha elimina possibilidades incompatíveis nas vizinhas, e a restrição se propaga.</p>
+    <a href="/glossario#wfc">Exemplo e teste no jogo</a></details><details><summary>Ramificação por regra <span>Recursion · branching</span></summary><p>Cada galho repete a regra em escala menor até atingir um limite. O número de pontas pode crescer depressa.</p>
+    <a href="/glossario#recursao">Exemplo e teste no jogo</a></details></section></div>
 <div><h2 style="margin-top:0">Como funciona</h2><ol><li>Dê um nome à forma inicial e defina quais partes podem substituí-la.</li><li>Divida o volume em faixas. Aplique a regra de pilares só à fachada e a de beiral só ao topo.</li><li>Marque as peças prontas para encerrar a divisão. Mude a largura da base e confira o encaixe nas pontas.</li></ol>
 <h2>Quando usar</h2><dl><dt>Use</dt><dd>Erguer variações de um templo mantendo proporções e encaixes.</dd><dt>Evite</dt><dd>Sortear cada peça solta. Pilares e beirais perdem o alinhamento.</dd><dt>Peso</dt><dd>Leve no celular, em estimativa</dd><dt>Jogos</dt><dd>Construção, cidade</dd></dl><h2>Como aplicar</h2><p>Em Three.js, represente cada parte com uma caixa local e uma função que gera as próximas caixas. Monte os grupos antes de desenhar e instancie peças iguais. O capítulo sobre plantas introduz reescrita de regras. Para arquitetura, veja o exemplo da Esri.</p>
 
     <h2>Onde aparece</h2><p><a href="/cenas/cerejeiras#etapa-2">Vale das cerejeiras · Estrutura do templo</a> <span class="mu">11 s</span></p></div></div>
-<div class="g2"><div><h2>Como pedir para uma IA</h2><div class="ped"><p>Divida o templo em base, dois pavimentos e cobertura. Reserve as quinas, repita vãos iguais no espaço restante e prolongue o beiral. Teste duas larguras e confira se as colunas permanecem alinhadas.</p><button class="cop" type="button">Copiar</button></div>
+<div class="g2"><div><h2>Como pedir para uma IA</h2><nav class="acoes" aria-label="Personalizar prompt"><a href="/prompts#gramatica">Adicionar</a><a href="/prompts#gramatica&amp;modo=corrigir">Corrigir</a><a href="/prompts#gramatica&amp;modo=otimizar">Otimizar</a></nav><div class="ped"><p>Divida o templo em base, dois pavimentos e cobertura. Reserve as quinas, repita vãos iguais no espaço restante e prolongue o beiral. Teste duas larguras e confira se as colunas permanecem alinhadas.</p><button class="cop" type="button">Copiar</button><div role="status"></div></div>
 <h2>Para ler</h2><p class="ref"><span class="mu">Livro</span><br><a href="https://algorithmicbotany.org/papers/abop/abop-ch1.pdf" target="_blank" rel="noopener">The Algorithmic Beauty of Plants, cap. 1</a><br>Siga as regras que substituem símbolos e transformam sequências em galhos. É o fundamento das gramáticas de crescimento.</p><p class="ref"><span class="mu">Documentação</span><br><a href="https://doc.arcgis.com/en/cityengine/latest/tutorials/tutorial-6-basic-shape-grammar.htm" target="_blank" rel="noopener">CityEngine · Tutorial 6</a><br>Acompanhe a divisão da fachada em componentes com regras CGA.</p><p class="ref"><span class="mu">Artigo</span><br><a href="https://doi.org/10.1145/1141911.1141931" target="_blank" rel="noopener">Müller e colegas · Procedural Modeling of Buildings</a><br>O resumo apresenta a gramática de formas CGA e a organização hierárquica dos edifícios.</p></div>
 <div><h2>Para ver</h2><a class="filme" href="https://www.instagram.com/reel/DhSCD86tbrs/" target="_blank" rel="noopener">
     <img src="/img/colonizacao-com.jpg" alt="" loading="lazy">
     <span>Ver Reel de @twentyai.xyz ↗</span></a>
     <p class="cap">Vale das cerejeiras · Estrutura do templo · cerca de 11 s</p></div></div>
 <nav class="nav"><a href="/t/fractal">Árvore por ramificação</a><a href="/t/refracao">Refração na água</a></nav>
-</main><script>
-for(const copiar of document.querySelectorAll('.cop'))copiar.addEventListener('click',async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(b.previousElementSibling.textContent);b.textContent='Copiado'}catch{b.textContent='Selecione o texto para copiar'}setTimeout(()=>b.textContent='Copiar',1800)});
+</main><script src="/comum.js"></script><script>
 document.querySelector('.vid')?.addEventListener('click',e=>{const b=e.currentTarget;if(b.classList.contains('on'))return;const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.v+'?autoplay=1';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.title='Vídeo';const d=document.createElement('div');d.className='vid on';d.append(f);b.replaceWith(d)});
 </script><script type="module" src="/comparar.js"></script></body></html>

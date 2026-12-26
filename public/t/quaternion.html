@@ -40,7 +40,9 @@ section{scroll-margin-top:18px}
 .observacao{font-size:14px;color:var(--muted-foreground);margin:10px 0 20px}
 @media(max-width:410px){.controle button{padding:8px;font-size:13px}}
 
-</style></head><body><main><nav class="voltar"><a class="topo" href="/#t-quaternion">Todas as técnicas</a><a class="topo" href="/#cenas">Cenas</a></nav>
+</style><link rel="stylesheet" href="/guia.css"></head><body><main><nav class="principal" aria-label="Principal">
+  <a href="/">Biblioteca</a><a href="/#cenas">Cenas</a><a href="/glossario">Glossário</a><a href="/prompts">Prompts</a>
+</nav><nav class="voltar"><a class="topo" data-volta href="/#t-quaternion">← Todas as técnicas</a><a class="topo" href="/prompts#quaternion">Montar prompt →</a></nav>
 <h1>Giro sem travar</h1><p class="en">quaternion rotation</p>
 <div class="g2"><div>
 <div class="prancha" data-id="quaternion">
@@ -51,14 +53,20 @@ section{scroll-margin-top:18px}
   <span class="l">sem</span><span class="r">com</span></div>
   <div class="controle"><button type="button" data-corte="100">sem</button><button type="button" data-corte="50">Dividir</button><button type="button" data-corte="0">com</button></div></div>
 
-<h2>Repare</h2><p>Os dois começam e terminam nos mesmos pontos. O da esquerda dá uma volta por cima; o da direita vai direto.</p></div>
+<h2>Repare</h2><p>Os dois começam e terminam nos mesmos pontos. O da esquerda dá uma volta por cima; o da direita vai direto.</p><section class="contexto"><h2>Termos desta técnica</h2>
+    <details><summary>Cadência dos quadros <span>Frame pacing</span></summary><p>Descreve a regularidade com que os quadros aparecem na tela. Intervalos desiguais fazem uma câmera suave parecer dar pequenos saltos.</p>
+    <a href="/glossario#cadencia">Exemplo e teste no jogo</a></details><details><summary>Rotação por quatérnio <span>Quaternion · SLERP, Spherical Linear Interpolation</span></summary><p>Um quatérnio de comprimento unitário representa uma orientação em 3D. A interpolação esférica permite viajar entre duas orientações pelo arco curto.</p>
+    <a href="/glossario#quaternion">Exemplo e teste no jogo</a></details><details><summary>Passo da simulação <span>Fixed timestep · delta time</span></summary><p>O passo é o intervalo de tempo que a simulação avança por atualização. Com passo fixo, um quadro pode conter nenhuma ou várias atualizações de física.</p>
+    <a href="/glossario#passo">Exemplo e teste no jogo</a></details><details><summary>Movimento entre passos <span>Physics interpolation</span></summary><p>Combina duas poses conhecidas para exibir posições intermediárias quando o desenho e a física rodam em ritmos diferentes.</p>
+    <a href="/glossario#interpolacao">Exemplo e teste no jogo</a></details><details><summary>Transição de animação <span>Animation transition rule</span></summary><p>Uma condição decide quando sair de uma animação e entrar em outra. A mistura controla como as poses se encontram.</p>
+    <a href="/glossario#transicao">Exemplo e teste no jogo</a></details><details><summary>Máquina de estados finitos <span>FSM · Finite State Machine</span></summary><p>Um personagem fica em um estado por vez nessa máquina. Eventos e condições determinam as transições permitidas.</p>
+    <a href="/glossario#fsm">Exemplo e teste no jogo</a></details></section></div>
 <div><h2 style="margin-top:0">Como funciona</h2><ol><li>Com três ângulos, dois eixos podem se alinhar. O avião perde um movimento e trava.</li><li>O quaternion guarda o giro inteiro em quatro números: em torno de que eixo e quanto.</li><li>Para ir de uma posição a outra, ele segue o caminho mais curto, em velocidade constante.</li></ol>
 <h2>Quando usar</h2><dl><dt>Use</dt><dd>Avião, nave, câmera livre, ossos de personagem.</dd><dt>Evite</dt><dd>Porta ou roda que só gira em um eixo: um ângulo basta.</dd><dt>Peso</dt><dd>Alivia no celular, em estimativa</dd><dt>Jogos</dt><dd>Voo, espaço, animação</dd></dl></div></div>
-<div class="g2"><div><h2>Como pedir para uma IA</h2><div class="ped"><p>Guarde a rotação do avião em quaternion. Aplique inclinação, giro e direção como giros pequenos no eixo do próprio avião a cada quadro, normalize e use slerp para suavizar a câmera. Não converta para ângulos no meio do cálculo.</p><button class="cop" type="button">Copiar</button></div>
+<div class="g2"><div><h2>Como pedir para uma IA</h2><nav class="acoes" aria-label="Personalizar prompt"><a href="/prompts#quaternion">Adicionar</a><a href="/prompts#quaternion&amp;modo=corrigir">Corrigir</a><a href="/prompts#quaternion&amp;modo=otimizar">Otimizar</a></nav><div class="ped"><p>Guarde a rotação do avião em quaternion. Aplique inclinação, giro e direção como giros pequenos no eixo do próprio avião a cada quadro, normalize e use slerp para suavizar a câmera. Não converta para ângulos no meio do cálculo.</p><button class="cop" type="button">Copiar</button><div role="status"></div></div>
 <h2>Para ler</h2><p class="ref"><span class="mu">Ben Eater e 3Blue1Brown</span><br><a href="https://eater.net/quaternions" target="_blank" rel="noopener">Visualizing quaternions, lição interativa</a></p></div>
 <div><h2>Para ver</h2><button class="vid" type="button" data-v="zjMuIxRvygQ" aria-label="Tocar o vídeo Quaternions and 3d rotation, explained interactively"><img src="https://i.ytimg.com/vi/zjMuIxRvygQ/hqdefault.jpg" alt="" loading="lazy"></button><p class="cap"><a href="https://www.youtube.com/watch?v=zjMuIxRvygQ" target="_blank" rel="noopener">Quaternions and 3d rotation, explained interactively</a><br><span class="mu">3Blue1Brown, 5:59, em inglês</span></p></div></div>
 <nav class="nav"><a href="/t/aa">Bordas limpas</a><a href="/t/raiz">Raízes na sombra</a></nav>
-</main><script>
-for(const copiar of document.querySelectorAll('.cop'))copiar.addEventListener('click',async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(b.previousElementSibling.textContent);b.textContent='Copiado'}catch{b.textContent='Selecione o texto para copiar'}setTimeout(()=>b.textContent='Copiar',1800)});
+</main><script src="/comum.js"></script><script>
 document.querySelector('.vid')?.addEventListener('click',e=>{const b=e.currentTarget;if(b.classList.contains('on'))return;const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.v+'?autoplay=1';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.title='Vídeo';const d=document.createElement('div');d.className='vid on';d.append(f);b.replaceWith(d)});
 </script><script type="module" src="/comparar.js"></script></body></html>

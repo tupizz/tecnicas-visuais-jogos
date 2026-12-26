@@ -12,19 +12,11 @@ h2{font-size:19px;margin:34px 0 10px;line-height:1.25}h2:first-child{margin-top:
 a{color:inherit;text-underline-offset:3px;text-decoration-color:var(--muted-foreground,#888)}
 table{width:100%;border-collapse:collapse}th{text-align:left;font-size:13px;font-weight:600;color:var(--muted-foreground,#666);padding:6px 12px 6px 0;border-bottom:1px solid var(--border,#ddd)}td{padding:10px 12px 10px 0;border-bottom:1px solid var(--border,#ddd);vertical-align:top}td:first-child{font-weight:600}
 .chip{display:inline-block;margin:0 5px 5px 0;padding:3px 9px;border-radius:7px;background:var(--secondary,#f0f0f0);color:var(--secondary-foreground,#171717);text-decoration:none;font-size:13.5px;font-weight:500}.chip:hover{background:var(--accent,#e5e5e5);color:var(--accent-foreground,#171717)}
-.f{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}.f label{padding:7px 12px;border:1px solid var(--border,#ddd);border-radius:8px;cursor:pointer;font-size:14px}.rd{position:absolute;opacity:0;pointer-events:none}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:26px 20px}.card{min-width:0;scroll-margin-top:12px}.card:target h3{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
 .mais{display:inline-block;margin-top:9px;font-weight:600;font-size:14.5px}h3 a{text-decoration:none}h3 a:hover{text-decoration:underline}.im{display:block;position:relative;border-radius:var(--radius,10px);overflow:hidden;aspect-ratio:12/5}.im img{width:100%;height:100%;display:block;object-fit:cover}.im span{position:absolute;bottom:6px;background:rgba(0,0,0,.72);color:#fff;font-size:12px;padding:1px 7px;border-radius:5px}.im .a{left:6px}.im .b{left:calc(50% + 6px)}
 .hd{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:9px 0 5px}h3{font-size:16px;margin:0;line-height:1.3}h3 small{display:block;font-weight:400;font-size:13px;color:var(--muted-foreground,#666)}
 .pe{flex:none;font-size:12.5px;font-weight:600;padding:2px 8px;border-radius:6px}.g{background:#d5efdc;color:#11512a}.y{background:#fbe9b5;color:#5f4300}.r{background:#f9d3cd;color:#7a1c10}
 dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14px}dt{color:var(--muted-foreground,#666)}dd{margin:0}
-#f-t:checked~.f label[for=f-t]{background:var(--primary,#171717);color:var(--primary-foreground,#fff);border-color:transparent}#f-t:focus-visible~.f label[for=f-t]{outline:2px solid var(--ring,#888);outline-offset:2px}
-#f-m:checked~.f label[for=f-m]{background:var(--primary,#171717);color:var(--primary-foreground,#fff);border-color:transparent}#f-m:focus-visible~.f label[for=f-m]{outline:2px solid var(--ring,#888);outline-offset:2px}#f-m:checked~.cards .card:not(.c-m){display:none}
-#f-p:checked~.f label[for=f-p]{background:var(--primary,#171717);color:var(--primary-foreground,#fff);border-color:transparent}#f-p:focus-visible~.f label[for=f-p]{outline:2px solid var(--ring,#888);outline-offset:2px}#f-p:checked~.cards .card:not(.c-p){display:none}
-#f-s:checked~.f label[for=f-s]{background:var(--primary,#171717);color:var(--primary-foreground,#fff);border-color:transparent}#f-s:focus-visible~.f label[for=f-s]{outline:2px solid var(--ring,#888);outline-offset:2px}#f-s:checked~.cards .card:not(.c-s){display:none}
-#f-l:checked~.f label[for=f-l]{background:var(--primary,#171717);color:var(--primary-foreground,#fff);border-color:transparent}#f-l:focus-visible~.f label[for=f-l]{outline:2px solid var(--ring,#888);outline-offset:2px}#f-l:checked~.cards .card:not(.c-l){display:none}
-#f-a:checked~.f label[for=f-a]{background:var(--primary,#171717);color:var(--primary-foreground,#fff);border-color:transparent}#f-a:focus-visible~.f label[for=f-a]{outline:2px solid var(--ring,#888);outline-offset:2px}#f-a:checked~.cards .card:not(.c-a){display:none}
-#f-f:checked~.f label[for=f-f]{background:var(--primary,#171717);color:var(--primary-foreground,#fff);border-color:transparent}#f-f:focus-visible~.f label[for=f-f]{outline:2px solid var(--ring,#888);outline-offset:2px}#f-f:checked~.cards .card:not(.c-f){display:none}
 @media(max-width:560px){.st thead{display:none}.st tr{display:block;padding:10px 0;border-bottom:1px solid var(--border,#ddd)}.st td{display:block;border:0;padding:0 0 5px}.st td[data-l]:before{content:attr(data-l) ": ";color:var(--muted-foreground,#666);font-size:13px}}
 .atalhos{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px;font-weight:600;flex-wrap:wrap}
 #cenas{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
@@ -56,8 +48,9 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
   .cena{padding-top:20px}
 }
 
-#limpar{border:0;background:none;color:inherit;text-decoration:underline;cursor:pointer;font:inherit}
-</style></head><body><main class="cena">
+</style><link rel="stylesheet" href="/guia.css"></head><body><main class="cena"><nav class="principal" aria-label="Principal">
+  <a href="/">Biblioteca</a><a href="/#cenas">Cenas</a><a href="/glossario">Glossário</a><a href="/prompts">Prompts</a>
+</nav>
     <nav class="atalhos"><a href="/#cenas">Todas as cenas</a><a href="/#tecnicas">Buscar técnica</a></nav>
     <h1>Cabana e cachoeira</h1>
     <p><a href="https://www.instagram.com/reel/DhPKVtHNrFF/" target="_blank" rel="noopener">Ver Reel de @twentyai.xyz ↗</a> · 11 etapas · Three.js</p>

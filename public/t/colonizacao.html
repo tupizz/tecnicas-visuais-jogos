@@ -40,7 +40,9 @@ section{scroll-margin-top:18px}
 .observacao{font-size:14px;color:var(--muted-foreground);margin:10px 0 20px}
 @media(max-width:410px){.controle button{padding:8px;font-size:13px}}
 
-</style></head><body><main><nav class="voltar"><a class="topo" href="/#t-colonizacao">Todas as técnicas</a><a class="topo" href="/#cenas">Cenas</a></nav>
+</style><link rel="stylesheet" href="/guia.css"></head><body><main><nav class="principal" aria-label="Principal">
+  <a href="/">Biblioteca</a><a href="/#cenas">Cenas</a><a href="/glossario">Glossário</a><a href="/prompts">Prompts</a>
+</nav><nav class="voltar"><a class="topo" data-volta href="/#t-colonizacao">← Todas as técnicas</a><a class="topo" href="/prompts#colonizacao">Montar prompt →</a></nav>
 <h1>Colonização espacial</h1><p class="en">space colonization algorithm</p>
 <div class="g2"><div>
 <div class="prancha" data-id="colonizacao">
@@ -51,19 +53,22 @@ section{scroll-margin-top:18px}
   <span class="l">pontos</span><span class="r">ramos</span></div>
   <div class="controle"><button type="button" data-corte="100">pontos</button><button type="button" data-corte="50">Dividir</button><button type="button" data-corte="0">ramos</button></div></div>
 <p class="observacao">Ilustração didática da biblioteca. O resultado no jogo depende da implementação.</p>
-<h2>Repare</h2><p>Os pontos claros marcam espaço disponível. Os ramos se dividem para alcançar os grupos espalhados pela copa.</p></div>
+<h2>Repare</h2><p>Os pontos claros marcam espaço disponível. Os ramos se dividem para alcançar os grupos espalhados pela copa.</p><section class="contexto"><h2>Termos desta técnica</h2>
+    <details><summary>Repetição por instâncias <span>GPU instancing</span></summary><p>O jogo fornece um modelo e uma lista de transformações. A placa repete a forma com posição, escala ou cor próprias.</p>
+    <a href="/glossario#instancing">Exemplo e teste no jogo</a></details><details><summary>Ramificação por regra <span>Recursion · branching</span></summary><p>Cada galho repete a regra em escala menor até atingir um limite. O número de pontas pode crescer depressa.</p>
+    <a href="/glossario#recursao">Exemplo e teste no jogo</a></details><details><summary>Pontos de atração <span>Space colonization</span></summary><p>Os pontos no volume da copa indicam o espaço ainda livre. Os galhos próximos crescem na direção deles e descartam os pontos alcançados.</p>
+    <a href="/glossario#atratores">Exemplo e teste no jogo</a></details></section></div>
 <div><h2 style="margin-top:0">Como funciona</h2><ol><li>Distribua pontos de atração no volume que a copa deve ocupar. Inclua alguns perto do tronco.</li><li>Cada ponto procura o nó mais próximo dentro de um alcance. Esse nó cresce um passo na direção média dos pontos que o escolheram.</li><li>Retire os pontos alcançados e repita até o crescimento parar. Na árvore fractal, quem decide a divisão é uma regra local de ramificação.</li></ol>
 <h2>Quando usar</h2><dl><dt>Use</dt><dd>Guiar uma copa até ocupar uma região desenhada.</dd><dt>Evite</dt><dd>Calcular a árvore inteira a cada quadro ou deixar pontos longe demais do tronco.</dd><dt>Peso</dt><dd>Leve no celular, em estimativa</dd><dt>Jogos</dt><dd>Jardins, floresta</dd></dl><h2>Como aplicar</h2><p>No Three.js, guarde nós e pais em listas e converta os caminhos em TubeGeometry. Limite as rodadas e gere a copa antes de jogar. Depois coloque flores com InstancedMesh. Os pontos são guias de crescimento e podem ser retirados da versão final.</p>
 <p>Compare com <a href="/t/fractal">Árvore por ramificação</a> · <a href="/t/instancia">Instâncias</a>.</p>
     <h2>Onde aparece</h2><p><a href="/cenas/cerejeiras#etapa-1">Vale das cerejeiras · Galhos e flores</a> <span class="mu">7 s</span></p></div></div>
-<div class="g2"><div><h2>Como pedir para uma IA</h2><div class="ped"><p>Defina uma copa larga por pontos de atração, atribua cada ponto ao nó vizinho mais próximo e cresça pela direção média. Remova os pontos alcançados, limite as rodadas e mostre o esqueleto antes de instanciar flores.</p><button class="cop" type="button">Copiar</button></div>
+<div class="g2"><div><h2>Como pedir para uma IA</h2><nav class="acoes" aria-label="Personalizar prompt"><a href="/prompts#colonizacao">Adicionar</a><a href="/prompts#colonizacao&amp;modo=corrigir">Corrigir</a><a href="/prompts#colonizacao&amp;modo=otimizar">Otimizar</a></nav><div class="ped"><p>Defina uma copa larga por pontos de atração, atribua cada ponto ao nó vizinho mais próximo e cresça pela direção média. Remova os pontos alcançados, limite as rodadas e mostre o esqueleto antes de instanciar flores.</p><button class="cop" type="button">Copiar</button><div role="status"></div></div>
 <h2>Para ler</h2><p class="ref"><span class="mu">Livro</span><br><a href="https://algorithmicbotany.org/papers/abop/abop-ch1.pdf" target="_blank" rel="noopener">The Algorithmic Beauty of Plants, cap. 1</a><br>Siga as regras que substituem símbolos e transformam sequências em galhos. É o fundamento das gramáticas de crescimento.</p><p class="ref"><span class="mu">Documentação</span><br><a href="https://threejs.org/docs/pages/TubeGeometry.html" target="_blank" rel="noopener">Three.js · TubeGeometry</a><br>Transforme o caminho de um galho em um tubo. A documentação trata da forma final.</p><p class="ref"><span class="mu">Artigo</span><br><a href="https://algorithmicbotany.org/papers/colonization.egwnp2007.html" target="_blank" rel="noopener">Runions, Lane e Prusinkiewicz · Modeling Trees with a Space Colonization Algorithm</a><br>Veja como os pontos disponíveis no espaço orientam a formação de uma copa.</p></div>
 <div><h2>Para ver</h2><a class="filme" href="https://www.instagram.com/reel/DhSCD86tbrs/" target="_blank" rel="noopener">
     <img src="/img/colonizacao-com.jpg" alt="" loading="lazy">
     <span>Ver Reel de @twentyai.xyz ↗</span></a>
     <p class="cap">Vale das cerejeiras · Galhos e flores · cerca de 7 s</p></div></div>
 <nav class="nav"><a href="/t/bioluz">Rastro bioluminescente</a><a href="/t/fractal">Árvore por ramificação</a></nav>
-</main><script>
-for(const copiar of document.querySelectorAll('.cop'))copiar.addEventListener('click',async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(b.previousElementSibling.textContent);b.textContent='Copiado'}catch{b.textContent='Selecione o texto para copiar'}setTimeout(()=>b.textContent='Copiar',1800)});
+</main><script src="/comum.js"></script><script>
 document.querySelector('.vid')?.addEventListener('click',e=>{const b=e.currentTarget;if(b.classList.contains('on'))return;const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.v+'?autoplay=1';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.title='Vídeo';const d=document.createElement('div');d.className='vid on';d.append(f);b.replaceWith(d)});
 </script><script type="module" src="/comparar.js"></script></body></html>

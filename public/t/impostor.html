@@ -40,7 +40,9 @@ section{scroll-margin-top:18px}
 .observacao{font-size:14px;color:var(--muted-foreground);margin:10px 0 20px}
 @media(max-width:410px){.controle button{padding:8px;font-size:13px}}
 
-</style></head><body><main><nav class="voltar"><a class="topo" href="/#t-impostor">Todas as técnicas</a><a class="topo" href="/#cenas">Cenas</a></nav>
+</style><link rel="stylesheet" href="/guia.css"></head><body><main><nav class="principal" aria-label="Principal">
+  <a href="/">Biblioteca</a><a href="/#cenas">Cenas</a><a href="/glossario">Glossário</a><a href="/prompts">Prompts</a>
+</nav><nav class="voltar"><a class="topo" data-volta href="/#t-impostor">← Todas as técnicas</a><a class="topo" href="/prompts#impostor">Montar prompt →</a></nav>
 <h1>Impostor</h1><p class="en">octahedral impostor</p>
 <div class="g2"><div>
 <div class="prancha" data-id="impostor">
@@ -51,14 +53,16 @@ section{scroll-margin-top:18px}
   <span class="l">sem</span><span class="r">com</span></div>
   <div class="controle"><button type="button" data-corte="100">sem</button><button type="button" data-corte="50">Dividir</button><button type="button" data-corte="0">com</button></div></div>
 
-<h2>Repare</h2><p>A árvore da direita são dois triângulos com uma foto. O contorno vermelho mostra o cartão.</p></div>
+<h2>Repare</h2><p>A árvore da direita são dois triângulos com uma foto. O contorno vermelho mostra o cartão.</p><section class="contexto"><h2>Termos desta técnica</h2>
+    <details><summary>Nível de detalhe <span>LOD · Level of Detail</span></summary><p>Troca a representação de um objeto conforme o tamanho que ele ocupa na tela.</p>
+    <a href="/glossario#lod">Exemplo e teste no jogo</a></details><details><summary>Recorte por transparência <span>Alpha test · alpha cutout</span></summary><p>Usa um limite para manter ou descartar cada fragmento. Uma folha pode ter contorno recortado sem misturar o fundo em cada ponto.</p>
+    <a href="/glossario#alfa">Exemplo e teste no jogo</a></details></section></div>
 <div><h2 style="margin-top:0">Como funciona</h2><ol><li>Fotografe o modelo de vários ângulos e guarde tudo em uma imagem só.</li><li>No lugar da árvore distante, desenhe um cartão virado para a câmera.</li><li>Mostre a foto do ângulo mais próximo e misture com as vizinhas para o giro ficar suave.</li></ol>
 <h2>Quando usar</h2><dl><dt>Use</dt><dd>Árvores e prédios bem distantes viram um cartão com foto.</dd><dt>Evite</dt><dd>Perto da câmera: dá para notar que é plano.</dd><dt>Peso</dt><dd>Alivia no celular, em estimativa</dd><dt>Jogos</dt><dd>Mundo aberto, floresta. <a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/impostor-baker-plugin-in-unreal-engine" target="_blank" rel="noopener">Fortnite</a>, sem Nanite</dd></dl></div></div>
-<div class="g2"><div><h2>Como pedir para uma IA</h2><div class="ped"><p>Gere impostores octaédricos das árvores, com 8 por 8 ângulos, cor e relevo. Troque o modelo pelo cartão quando a árvore ocupar menos de 10% da altura da tela, com transição suave.</p><button class="cop" type="button">Copiar</button></div>
+<div class="g2"><div><h2>Como pedir para uma IA</h2><nav class="acoes" aria-label="Personalizar prompt"><a href="/prompts#impostor">Adicionar</a><a href="/prompts#impostor&amp;modo=corrigir">Corrigir</a><a href="/prompts#impostor&amp;modo=otimizar">Otimizar</a></nav><div class="ped"><p>Gere impostores octaédricos das árvores, com 8 por 8 ângulos, cor e relevo. Troque o modelo pelo cartão quando a árvore ocupar menos de 10% da altura da tela, com transição suave.</p><button class="cop" type="button">Copiar</button><div role="status"></div></div>
 <h2>Para ler</h2><p class="ref"><span class="mu">Ryan Brucks</span><br><a href="https://shaderbits.com/blog/octahedral-impostors" target="_blank" rel="noopener">Octahedral Impostors</a></p></div>
 <div><h2>Para ver</h2><button class="vid" type="button" data-v="RuXo5HORZ2o" aria-label="Tocar o vídeo What are Impostors and How Do I Use Them?"><img src="https://i.ytimg.com/vi/RuXo5HORZ2o/hqdefault.jpg" alt="" loading="lazy"></button><p class="cap"><a href="https://www.youtube.com/watch?v=RuXo5HORZ2o" target="_blank" rel="noopener">What are Impostors and How Do I Use Them?</a><br><span class="mu">FinePointCGI, 17:52, em inglês</span></p></div></div>
 <nav class="nav"><a href="/t/culling">Descarte do que não se vê</a><a href="/t/interior">Interior falso</a></nav>
-</main><script>
-for(const copiar of document.querySelectorAll('.cop'))copiar.addEventListener('click',async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(b.previousElementSibling.textContent);b.textContent='Copiado'}catch{b.textContent='Selecione o texto para copiar'}setTimeout(()=>b.textContent='Copiar',1800)});
+</main><script src="/comum.js"></script><script>
 document.querySelector('.vid')?.addEventListener('click',e=>{const b=e.currentTarget;if(b.classList.contains('on'))return;const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.v+'?autoplay=1';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.title='Vídeo';const d=document.createElement('div');d.className='vid on';d.append(f);b.replaceWith(d)});
 </script><script type="module" src="/comparar.js"></script></body></html>

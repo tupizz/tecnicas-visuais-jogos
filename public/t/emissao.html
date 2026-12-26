@@ -40,7 +40,9 @@ section{scroll-margin-top:18px}
 .observacao{font-size:14px;color:var(--muted-foreground);margin:10px 0 20px}
 @media(max-width:410px){.controle button{padding:8px;font-size:13px}}
 
-</style></head><body><main><nav class="voltar"><a class="topo" href="/#t-emissao">Todas as técnicas</a><a class="topo" href="/#cenas">Cenas</a></nav>
+</style><link rel="stylesheet" href="/guia.css"></head><body><main><nav class="principal" aria-label="Principal">
+  <a href="/">Biblioteca</a><a href="/#cenas">Cenas</a><a href="/glossario">Glossário</a><a href="/prompts">Prompts</a>
+</nav><nav class="voltar"><a class="topo" data-volta href="/#t-emissao">← Todas as técnicas</a><a class="topo" href="/prompts#emissao">Montar prompt →</a></nav>
 <h1>Material emissivo</h1><p class="en">emissive material · self illumination</p>
 <div class="g2"><div>
 <div class="prancha" data-id="emissao">
@@ -51,19 +53,23 @@ section{scroll-margin-top:18px}
   <span class="l">sem</span><span class="r">com</span></div>
   <div class="controle"><button type="button" data-corte="100">sem</button><button type="button" data-corte="50">Dividir</button><button type="button" data-corte="0">com</button></div></div>
 <p class="observacao">Ilustração didática da biblioteca. O resultado no jogo depende da implementação.</p>
-<h2>Repare</h2><p>A área de papel clareia. O chão continua com a mesma luminosidade e a borda da lanterna fica definida.</p></div>
+<h2>Repare</h2><p>A área de papel clareia. O chão continua com a mesma luminosidade e a borda da lanterna fica definida.</p><section class="contexto"><h2>Termos desta técnica</h2>
+    <details><summary>Iluminação global <span>GI · Global Illumination</span></summary><p>Inclui a luz que encontra outras superfícies antes de chegar ao ponto observado.</p>
+    <a href="/glossario#gi">Exemplo e teste no jogo</a></details><details><summary>Espalhamento sob a superfície <span>SSS · Subsurface Scattering</span></summary><p>A luz entra no material, muda de direção e pode sair em outro ponto. Isso suaviza a passagem entre luz e sombra.</p>
+    <a href="/glossario#sss">Exemplo e teste no jogo</a></details><details><summary>Emissão de luz <span>Emissive material</span></summary><p>Faz a superfície aparecer acesa. A contribuição para a iluminação das paredes depende da técnica de luz indireta ou de uma luz separada.</p>
+    <a href="/glossario#emissao">Exemplo e teste no jogo</a></details><details><summary>Faixa dinâmica ampla <span>HDR · High Dynamic Range</span></summary><p>Guarda intensidades acima do branco comum enquanto a cena ainda está sendo calculada. Isso ajuda a distinguir uma lâmpada de uma parede branca.</p>
+    <a href="/glossario#hdr">Exemplo e teste no jogo</a></details></section></div>
 <div><h2 style="margin-top:0">Como funciona</h2><ol><li>Separe a área que deve parecer acesa com uma máscara. Deixe a armação fora dela.</li><li>Some a cor emitida à aparência dessa área, independentemente da luz que chega de fora.</li><li>Teste a parede vizinha. Para clareá-la, use uma luz ou um sistema de iluminação que leve em conta a emissão. Para espalhar o brilho pela imagem, use bloom.</li></ol>
 <h2>Quando usar</h2><dl><dt>Use</dt><dd>Fazer a lanterna aparecer mesmo sem luz externa.</dd><dt>Evite</dt><dd>Esperar que o material ilumine a parede em qualquer renderizador.</dd><dt>Peso</dt><dd>Leve no celular, em estimativa</dd><dt>Jogos</dt><dd>Cidade à noite, fantasia</dd></dl><h2>Como aplicar</h2><p>Em MeshStandardMaterial, escolha uma cor emissive diferente de preto, aplique emissiveMap e ajuste emissiveIntensity. No Three.js com renderização convencional, adicione uma PointLight ou grave a luz no cenário se o cais também precisar clarear. O custo indicado cobre só o material.</p>
 <p>Compare com <a href="/t/bloom">Brilho que vaza</a> · <a href="/t/bioluz">Rastro bioluminescente</a>.</p>
     <h2>Onde aparece</h2><p><a href="/cenas/enseada#etapa-14">Enseada pirata · Luzes do cais</a> <span class="mu">42 s</span></p><p><a href="/cenas/cerejeiras#etapa-4">Vale das cerejeiras · Lanterna de papel</a> <span class="mu">19 s</span></p><p><a href="/cenas/cachoeira#etapa-11">Cabana e cachoeira · Lanternas</a> <span class="mu">40 s</span></p></div></div>
-<div class="g2"><div><h2>Como pedir para uma IA</h2><div class="ped"><p>Acenda apenas o papel da lanterna com uma máscara emissiva. Deixe as ripas escuras e mostre primeiro o material sem halo. Permita ligar em separado a luz do entorno e o bloom.</p><button class="cop" type="button">Copiar</button></div>
+<div class="g2"><div><h2>Como pedir para uma IA</h2><nav class="acoes" aria-label="Personalizar prompt"><a href="/prompts#emissao">Adicionar</a><a href="/prompts#emissao&amp;modo=corrigir">Corrigir</a><a href="/prompts#emissao&amp;modo=otimizar">Otimizar</a></nav><div class="ped"><p>Acenda apenas o papel da lanterna com uma máscara emissiva. Deixe as ripas escuras e mostre primeiro o material sem halo. Permita ligar em separado a luz do entorno e o bloom.</p><button class="cop" type="button">Copiar</button><div role="status"></div></div>
 <h2>Para ler</h2><p class="ref"><span class="mu">Livro</span><br><a href="https://pbr-book.org/4ed/Light_Sources/Area_Lights" target="_blank" rel="noopener">PBRT 4, Area Lights</a><br>Entenda o papel do tamanho e da direção de uma superfície que emite luz.</p><p class="ref"><span class="mu">Documentação</span><br><a href="https://threejs.org/docs/pages/MeshStandardMaterial.html" target="_blank" rel="noopener">Three.js · MeshStandardMaterial</a><br>Confira quais mapas alteram a geometria, a resposta à luz ou a emissão.</p><p class="ref"><span class="mu">Documentação</span><br><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/using-the-emissive-material-input-in-unreal-engine" target="_blank" rel="noopener">Unreal · Emissive Material Input</a><br>Confira quando a emissão contribui para a iluminação do ambiente.</p><p class="ref"><span class="mu">Artigo</span><br><a href="https://catlikecoding.com/unity/tutorials/advanced-rendering/bloom/" target="_blank" rel="noopener">Catlike Coding · Bloom</a><br>Teste como a resolução e o corte dos pontos luminosos alteram o brilho.</p></div>
 <div><h2>Para ver</h2><a class="filme" href="https://www.instagram.com/reel/DhOL7zZJbC-/" target="_blank" rel="noopener">
     <img src="/img/bioluz-com.jpg" alt="" loading="lazy">
     <span>Ver Reel de @prompting.atlas ↗</span></a>
     <p class="cap">Enseada pirata · Luzes do cais · cerca de 42 s</p></div></div>
 <nav class="nav"><a href="/t/grao">Grão de filme</a><a href="/t/bioluz">Rastro bioluminescente</a></nav>
-</main><script>
-for(const copiar of document.querySelectorAll('.cop'))copiar.addEventListener('click',async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(b.previousElementSibling.textContent);b.textContent='Copiado'}catch{b.textContent='Selecione o texto para copiar'}setTimeout(()=>b.textContent='Copiar',1800)});
+</main><script src="/comum.js"></script><script>
 document.querySelector('.vid')?.addEventListener('click',e=>{const b=e.currentTarget;if(b.classList.contains('on'))return;const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.v+'?autoplay=1';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.title='Vídeo';const d=document.createElement('div');d.className='vid on';d.append(f);b.replaceWith(d)});
 </script><script type="module" src="/comparar.js"></script></body></html>

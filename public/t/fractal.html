@@ -40,7 +40,9 @@ section{scroll-margin-top:18px}
 .observacao{font-size:14px;color:var(--muted-foreground);margin:10px 0 20px}
 @media(max-width:410px){.controle button{padding:8px;font-size:13px}}
 
-</style></head><body><main><nav class="voltar"><a class="topo" href="/#t-fractal">Todas as técnicas</a><a class="topo" href="/#cenas">Cenas</a></nav>
+</style><link rel="stylesheet" href="/guia.css"></head><body><main><nav class="principal" aria-label="Principal">
+  <a href="/">Biblioteca</a><a href="/#cenas">Cenas</a><a href="/glossario">Glossário</a><a href="/prompts">Prompts</a>
+</nav><nav class="voltar"><a class="topo" data-volta href="/#t-fractal">← Todas as técnicas</a><a class="topo" href="/prompts#fractal">Montar prompt →</a></nav>
 <h1>Árvore por ramificação</h1><p class="en">recursive branching · fractal trees</p>
 <div class="g2"><div>
 <div class="prancha" data-id="fractal">
@@ -51,19 +53,22 @@ section{scroll-margin-top:18px}
   <span class="l">um nível</span><span class="r">vários níveis</span></div>
   <div class="controle"><button type="button" data-corte="100">um nível</button><button type="button" data-corte="50">Dividir</button><button type="button" data-corte="0">vários níveis</button></div></div>
 <p class="observacao">Ilustração didática da biblioteca. O resultado no jogo depende da implementação.</p>
-<h2>Repare</h2><p>A primeira bifurcação reaparece em tamanho menor nas pontas. Aqui o desenho parte do próprio galho.</p></div>
+<h2>Repare</h2><p>A primeira bifurcação reaparece em tamanho menor nas pontas. Aqui o desenho parte do próprio galho.</p><section class="contexto"><h2>Termos desta técnica</h2>
+    <details><summary>Nível de detalhe <span>LOD · Level of Detail</span></summary><p>Troca a representação de um objeto conforme o tamanho que ele ocupa na tela.</p>
+    <a href="/glossario#lod">Exemplo e teste no jogo</a></details><details><summary>Ramificação por regra <span>Recursion · branching</span></summary><p>Cada galho repete a regra em escala menor até atingir um limite. O número de pontas pode crescer depressa.</p>
+    <a href="/glossario#recursao">Exemplo e teste no jogo</a></details><details><summary>Pontos de atração <span>Space colonization</span></summary><p>Os pontos no volume da copa indicam o espaço ainda livre. Os galhos próximos crescem na direção deles e descartam os pontos alcançados.</p>
+    <a href="/glossario#atratores">Exemplo e teste no jogo</a></details></section></div>
 <div><h2 style="margin-top:0">Como funciona</h2><ol><li>Comece com um tronco e divida a ponta em dois ou mais ramos.</li><li>Faça cada filho mais fino e curto. Rode a direção a partir do galho de origem.</li><li>Repita a regra até o ramo ficar pequeno. A colonização espacial usa pontos externos para orientar esse crescimento.</li></ol>
 <h2>Quando usar</h2><dl><dt>Use</dt><dd>Gerar uma família de árvores de silhueta parecida.</dd><dt>Evite</dt><dd>Repetir o mesmo ângulo em todos os garfos ou deixar crescer sem limite.</dd><dt>Peso</dt><dd>Leve no celular, em estimativa</dd><dt>Jogos</dt><dd>Floresta, estratégia</dd></dl><h2>Como aplicar</h2><p>No Three.js, passe posição, direção, raio e profundidade a uma função que cria os segmentos filhos. Gere a estrutura uma vez e junte os segmentos de mesmo material. Duas pontas por ramo dobram a quantidade a cada nível. Reduza níveis à distância.</p>
 <p>Compare com <a href="/t/colonizacao">Colonização espacial</a>.</p>
     <h2>Onde aparece</h2><p><a href="/cenas/cachoeira#etapa-2">Cabana e cachoeira · Árvores fractais</a> <span class="mu">9 s</span></p></div></div>
-<div class="g2"><div><h2>Como pedir para uma IA</h2><div class="ped"><p>Construa um pinheiro por ramificação recursiva. Diminua o comprimento e a espessura a cada nível, varie o ângulo com uma semente fixa e pare em cinco níveis. Mostre o contorno sem folhas.</p><button class="cop" type="button">Copiar</button></div>
+<div class="g2"><div><h2>Como pedir para uma IA</h2><nav class="acoes" aria-label="Personalizar prompt"><a href="/prompts#fractal">Adicionar</a><a href="/prompts#fractal&amp;modo=corrigir">Corrigir</a><a href="/prompts#fractal&amp;modo=otimizar">Otimizar</a></nav><div class="ped"><p>Construa um pinheiro por ramificação recursiva. Diminua o comprimento e a espessura a cada nível, varie o ângulo com uma semente fixa e pare em cinco níveis. Mostre o contorno sem folhas.</p><button class="cop" type="button">Copiar</button><div role="status"></div></div>
 <h2>Para ler</h2><p class="ref"><span class="mu">Livro</span><br><a href="https://algorithmicbotany.org/papers/abop/abop-ch1.pdf" target="_blank" rel="noopener">The Algorithmic Beauty of Plants, cap. 1</a><br>Siga as regras que substituem símbolos e transformam sequências em galhos. É o fundamento das gramáticas de crescimento.</p><p class="ref"><span class="mu">Documentação</span><br><a href="https://threejs.org/docs/pages/TubeGeometry.html" target="_blank" rel="noopener">Three.js · TubeGeometry</a><br>Transforme o caminho de um galho em um tubo. A documentação trata da forma final.</p><p class="ref"><span class="mu">Artigo</span><br><a href="https://catlikecoding.com/unity/tutorials/basics/jobs/" target="_blank" rel="noopener">Catlike Coding · Jobs</a><br>Observe como as cópias menores formam níveis e como o número de peças cresce.</p></div>
 <div><h2>Para ver</h2><a class="filme" href="https://www.instagram.com/reel/DhPKVtHNrFF/" target="_blank" rel="noopener">
     <img src="/img/fluxo-com.jpg" alt="" loading="lazy">
     <span>Ver Reel de @twentyai.xyz ↗</span></a>
     <p class="cap">Cabana e cachoeira · Árvores fractais · cerca de 9 s</p></div></div>
 <nav class="nav"><a href="/t/colonizacao">Colonização espacial</a><a href="/t/gramatica">Gramática de formas</a></nav>
-</main><script>
-for(const copiar of document.querySelectorAll('.cop'))copiar.addEventListener('click',async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(b.previousElementSibling.textContent);b.textContent='Copiado'}catch{b.textContent='Selecione o texto para copiar'}setTimeout(()=>b.textContent='Copiar',1800)});
+</main><script src="/comum.js"></script><script>
 document.querySelector('.vid')?.addEventListener('click',e=>{const b=e.currentTarget;if(b.classList.contains('on'))return;const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.v+'?autoplay=1';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.title='Vídeo';const d=document.createElement('div');d.className='vid on';d.append(f);b.replaceWith(d)});
 </script><script type="module" src="/comparar.js"></script></body></html>

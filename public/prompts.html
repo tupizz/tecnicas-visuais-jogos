@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Montar um prompt · Técnicas visuais para jogos</title>
+<link rel="canonical" href="https://tecnicas-visuais-jogos.vercel.app/prompts">
+<style>
+:root{color-scheme:light dark;--background:#fff;--foreground:#171717;--muted-foreground:#5f6368;--border:#dcdee1;--secondary:#eff1f3;--secondary-foreground:#171717;--accent:#e0e4e8;--accent-foreground:#171717;--primary:#171717;--primary-foreground:#fff;--ring:#2563eb;--radius:10px}
+@media(prefers-color-scheme:dark){:root{--background:#131517;--foreground:#eceef0;--muted-foreground:#a2a8ae;--border:#2f3438;--secondary:#24282c;--secondary-foreground:#eceef0;--accent:#343a40;--accent-foreground:#fff;--primary:#eceef0;--primary-foreground:#131517;--ring:#7aa7ff}}
+main{max-width:1160px;margin:0 auto;padding:28px 18px 56px}h1{font-size:clamp(26px,6vw,38px);line-height:1.12;margin:0 0 26px;letter-spacing:-.02em;text-wrap:balance}footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--border)}
+*{box-sizing:border-box}html,body{margin:0}body{background:var(--background,#fff);color:var(--foreground,#171717);font:15px/1.45 var(--font-sans,system-ui,sans-serif)}
+h2{font-size:19px;margin:34px 0 10px;line-height:1.25}h2:first-child{margin-top:0}p{margin:0 0 12px}.mu{color:var(--muted-foreground,#666)}
+a{color:inherit;text-underline-offset:3px;text-decoration-color:var(--muted-foreground,#888)}
+table{width:100%;border-collapse:collapse}th{text-align:left;font-size:13px;font-weight:600;color:var(--muted-foreground,#666);padding:6px 12px 6px 0;border-bottom:1px solid var(--border,#ddd)}td{padding:10px 12px 10px 0;border-bottom:1px solid var(--border,#ddd);vertical-align:top}td:first-child{font-weight:600}
+.chip{display:inline-block;margin:0 5px 5px 0;padding:3px 9px;border-radius:7px;background:var(--secondary,#f0f0f0);color:var(--secondary-foreground,#171717);text-decoration:none;font-size:13.5px;font-weight:500}.chip:hover{background:var(--accent,#e5e5e5);color:var(--accent-foreground,#171717)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:26px 20px}.card{min-width:0;scroll-margin-top:12px}.card:target h3{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.mais{display:inline-block;margin-top:9px;font-weight:600;font-size:14.5px}h3 a{text-decoration:none}h3 a:hover{text-decoration:underline}.im{display:block;position:relative;border-radius:var(--radius,10px);overflow:hidden;aspect-ratio:12/5}.im img{width:100%;height:100%;display:block;object-fit:cover}.im span{position:absolute;bottom:6px;background:rgba(0,0,0,.72);color:#fff;font-size:12px;padding:1px 7px;border-radius:5px}.im .a{left:6px}.im .b{left:calc(50% + 6px)}
+.hd{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:9px 0 5px}h3{font-size:16px;margin:0;line-height:1.3}h3 small{display:block;font-weight:400;font-size:13px;color:var(--muted-foreground,#666)}
+.pe{flex:none;font-size:12.5px;font-weight:600;padding:2px 8px;border-radius:6px}.g{background:#d5efdc;color:#11512a}.y{background:#fbe9b5;color:#5f4300}.r{background:#f9d3cd;color:#7a1c10}
+dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14px}dt{color:var(--muted-foreground,#666)}dd{margin:0}
+@media(max-width:560px){.st thead{display:none}.st tr{display:block;padding:10px 0;border-bottom:1px solid var(--border,#ddd)}.st td{display:block;border:0;padding:0 0 5px}.st td[data-l]:before{content:attr(data-l) ": ";color:var(--muted-foreground,#666);font-size:13px}}
+.atalhos{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px;font-weight:600;flex-wrap:wrap}
+#cenas{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+#cenas a{text-decoration:none;display:block;line-height:1.25}
+#cenas a:hover strong{text-decoration:underline}
+#cenas img{width:100%;aspect-ratio:6/5;object-fit:cover;height:auto;display:block;border-radius:var(--radius)}
+#cenas strong{display:block;margin:9px 0 4px;text-wrap:balance}
+#cenas .mu,.etapas .mu{font-size:13px}
+#tecnicas{scroll-margin-top:18px}
+.busca{width:min(100%,520px);font:inherit;padding:11px 12px;border:1px solid var(--border);border-radius:8px;color:inherit;background:var(--background);margin:0 0 12px}
+[hidden]{display:none!important}
+.cena{max-width:924px;font-size:16px;line-height:1.48}
+.cena h1{margin-bottom:12px}
+.cena>p{max-width:660px}
+.cena>p.mu{font-size:14px}
+.etapas{padding:0;margin:24px 0 40px;list-style:none;border-bottom:1px solid var(--border)}
+.etapas li{display:grid;grid-template-columns:minmax(0,44%) minmax(0,1fr);gap:28px;align-items:center;padding:24px 0;scroll-margin-top:12px;border-top:1px solid var(--border)}
+.etapas li:target h2{text-decoration:underline;text-underline-offset:4px}
+.etapas h2{margin:4px 0 6px;font-size:21px}
+.etapas p{margin:0 0 6px}
+.etapas .link{font-size:15px;margin-right:15px;padding:6px 0;display:inline-block;font-weight:600}
+@media(max-width:700px){
+  #cenas{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}
+  #cenas a:last-child{grid-column:span 2;display:grid;grid-template-columns:calc(50% - 6px) 1fr;gap:4px 12px}
+  #cenas a:last-child img{grid-row:span 2;aspect-ratio:1.8;height:100%}
+  #cenas a:last-child strong{align-self:end;margin-top:0}
+  #cenas img{aspect-ratio:1.56;height:auto}
+  .etapas li{grid-template-columns:1fr;gap:12px}
+  .cena{padding-top:20px}
+}
+
+</style><link rel="stylesheet" href="/guia.css"></head><body><main class="prompts">
+<nav class="principal" aria-label="Principal">
+  <a href="/">Biblioteca</a><a href="/#cenas">Cenas</a><a href="/glossario">Glossário</a><a href="/prompts" aria-current="page">Prompts</a>
+</nav><a class="topo" data-volta href="/">← Biblioteca</a>
+<h1>Montar um prompt</h1>
+  <nav class="favoritos" aria-label="Exemplos de prompts"><a href="#vento" data-exemplo="vento"><img width="94" height="72" src="/img/vento-com.jpg" alt="">Vento no capim</a><a href="#piso" data-exemplo="piso"><img width="94" height="72" src="/img/decal-com.jpg" alt="">Piso piscando</a><a href="#floresta" data-exemplo="floresta"><img width="94" height="72" src="/img/instancia-com.jpg" alt="">Floresta travando</a></nav>
+  <div class="montagem">
+  <div class="escolhas">
+    <label>O que você quer mudar<select id="assunto"><optgroup label="Situações de jogo"><option value="piso">Piso piscando ao andar</option><option value="floresta">Travamento em floresta densa</option><option value="pulo">Salto com resposta consistente</option><option value="tiros">Disparos com marcas de impacto</option><option value="camera">Câmera que acompanha o jogador</option><option value="setores">Carregamento por setores</option><option value="patrulha">Guarda que investiga ruídos</option><option value="checkpoint">Salvar e retomar a partida</option></optgroup><optgroup label="Mundo"><option value="fractal">Árvore por ramificação</option><option value="wfc">Colapso de função de onda</option><option value="colonizacao">Colonização espacial</option><option value="dispersao">Distribuição de plantas</option><option value="erosao">Erosão hidráulica</option><option value="gramatica">Gramática de formas</option><option value="splat">Mistura de texturas</option><option value="carpas">Nado das carpas</option><option value="triplanar">Projeção em três lados</option><option value="vento">Rajadas no capim</option><option value="ruido">Ruído procedural</option></optgroup><optgroup label="Desempenho"><option value="culling">Descarte do que não se vê</option><option value="impostor">Impostor</option><option value="instancia">Instâncias</option><option value="interior">Interior falso</option><option value="clipmap">Malha em anéis</option><option value="lod">Níveis de detalhe</option></optgroup><optgroup label="Superfície"><option value="decal">Adesivos</option><option value="pbr">Aspereza e metal</option><option value="variacao">Cor por peça</option><option value="toon">Desenho animado</option><option value="deslocamento">Deslocamento da superfície</option><option value="recorte">Folhas em planos recortados</option><option value="sss">Luz que atravessa</option><option value="desgaste">Pintura gasta e ferrugem</option><option value="raiz">Raízes na sombra</option><option value="parallax">Relevo com profundidade</option><option value="normal">Relevo pela luz</option><option value="veios">Veios de madeira</option><option value="vidro">Vidro e reflexão angular</option></optgroup><optgroup label="Luz"><option value="fresnel">Luz de contorno</option><option value="ibl">Luz do ambiente</option><option value="gi">Luz que rebate</option><option value="emissao">Material emissivo</option><option value="gtao">Oclusão por horizontes</option><option value="pcss">Penumbra variável</option><option value="ao">Sombra das frestas</option><option value="sombra">Sombra suave do sol</option></optgroup><optgroup label="Água e ar"><option value="rayleigh">Azul da distância</option><option value="bruma">Bruma por distância</option><option value="nuvens">Camadas de nuvens</option><option value="causticas">Linhas de luz na água</option><option value="fluxo">Mapa de fluxo</option><option value="neblina">Neblina com volume</option><option value="particulas">Partículas</option><option value="raios">Raios de sol</option><option value="bioluz">Rastro bioluminescente</option><option value="reflexo">Reflexo na água</option><option value="refracao">Refração na água</option></optgroup><optgroup label="Acabamento"><option value="cor">Ajuste de cor</option><option value="aa">Bordas limpas</option><option value="bloom">Brilho que vaza</option><option value="blur">Desfoque uniforme</option><option value="quaternion">Giro sem travar</option><option value="grao">Grão de filme</option><option value="halation">Halo avermelhado</option><option value="foco">Profundidade de campo</option><option value="flare">Reflexos na lente</option><option value="aces">Tratamento de cor</option></optgroup></select></label>
+    <fieldset><legend>Objetivo</legend><div><label><input type="radio" name="modo" value="adicionar"><span>Adicionar</span></label><label><input type="radio" name="modo" value="corrigir"><span>Corrigir</span></label><label><input type="radio" name="modo" value="otimizar"><span>Otimizar</span></label></div></fieldset>
+    <div class="ambiente"><label>Engine<select id="engine"><option value="atual">Do projeto</option><option value="godot">Godot</option><option value="unity">Unity</option><option value="unreal">Unreal Engine</option><option value="three">Three.js</option></select></label>
+    <label>Plataforma<select id="plataforma"><option value="atual">Do projeto</option><option value="android">Android</option><option value="ios">iPhone e iPad</option><option value="web">Navegador</option><option value="pc">PC</option></select></label></div>
+    <label>Sua cena <small>Opcional, fica só nesta página</small><textarea id="cena" autocomplete="off" spellcheck="false" maxlength="500" rows="2" placeholder="Ex. Na subida entre a ponte e a torre"></textarea></label>
+    <a id="ver" href="/t/vento">Ver comparação</a>
+  </div>
+  <section class="previa"><div class="resultado"><h2>Pedido completo</h2><button class="cop" type="button" data-alvo="texto">Copiar prompt</button></div>
+    <div role="status"></div><p id="texto" tabindex="0"></p></section>
+  </div><noscript>Ative o JavaScript para montar o pedido. As fichas da biblioteca também têm prompts prontos.</noscript></main>
+<script src="/comum.js"></script><script type="module" src="/montar.js"></script></body></html>

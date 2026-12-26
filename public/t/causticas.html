@@ -40,7 +40,9 @@ section{scroll-margin-top:18px}
 .observacao{font-size:14px;color:var(--muted-foreground);margin:10px 0 20px}
 @media(max-width:410px){.controle button{padding:8px;font-size:13px}}
 
-</style></head><body><main><nav class="voltar"><a class="topo" href="/#t-causticas">Todas as técnicas</a><a class="topo" href="/#cenas">Cenas</a></nav>
+</style><link rel="stylesheet" href="/guia.css"></head><body><main><nav class="principal" aria-label="Principal">
+  <a href="/">Biblioteca</a><a href="/#cenas">Cenas</a><a href="/glossario">Glossário</a><a href="/prompts">Prompts</a>
+</nav><nav class="voltar"><a class="topo" data-volta href="/#t-causticas">← Todas as técnicas</a><a class="topo" href="/prompts#causticas">Montar prompt →</a></nav>
 <h1>Linhas de luz na água</h1><p class="en">caustics</p>
 <div class="g2"><div>
 <div class="prancha" data-id="causticas">
@@ -57,16 +59,17 @@ section{scroll-margin-top:18px}
   <img class="sem" src="/img/rede-sem.jpg" width="960" height="800" alt="Cáusticas no leito, sem">
   <input type="range" min="0" max="100" value="32" step="0.5" aria-label="Comparar Cáusticas no leito"><i></i>
   <span class="l">sem</span><span class="r">com</span></div>
-  <div class="controle"><button type="button" data-corte="100">sem</button><button type="button" data-corte="50">Dividir</button><button type="button" data-corte="0">com</button><button type="button" class="tocar">Animar</button></div></div></section></div>
+  <div class="controle"><button type="button" data-corte="100">sem</button><button type="button" data-corte="50">Dividir</button><button type="button" data-corte="0">com</button><button type="button" class="tocar">Animar</button></div></div></section><section class="contexto"><h2>Termos desta técnica</h2>
+    <details><summary>Campo de direções <span>Flow map</span></summary><p>Dois canais de uma textura dizem para onde deslocar a leitura de outra, como a da espuma.</p>
+    <a href="/glossario#fluxo">Exemplo e teste no jogo</a></details></section></div>
 <div><h2 style="margin-top:0">Como funciona</h2><ol><li>As ondas agem como lentes: juntam a luz em alguns pontos e a espalham em outros.</li><li>No jogo, quase sempre é uma textura de linhas claras projetada no fundo.</li><li>Mova duas cópias em direções diferentes e fique com o menor valor. A repetição fica menos evidente.</li></ol>
 <h2>Quando usar</h2><dl><dt>Use</dt><dd>Piscina, rio raso e fundo do mar claro.</dd><dt>Evite</dt><dd>Água funda, turva ou vista de longe.</dd><dt>Peso</dt><dd>Leve no celular, em estimativa</dd><dt>Jogos</dt><dd>Mergulho, ilha, aventura</dd></dl><h2>Como aplicar</h2><p>Na enseada e no lago, projete uma textura animada no leito usando a posição no mundo em ShaderMaterial. Atenue em água funda e fora do sol. Pare o peixe e mova a luz. Depois inverta o teste. O nado deforma o corpo, enquanto as cáusticas alteram a iluminação recebida. O artigo sobre água ajuda com profundidade e bordas.</p>
 <p>Compare com <a href="/t/carpas">Nado das carpas</a> · <a href="/t/refracao">Refração na água</a>.</p>
     <h2>Onde aparece</h2><p><a href="/cenas/enseada#etapa-11">Enseada pirata · Cáusticas</a> <span class="mu">34 s</span></p><p><a href="/cenas/cerejeiras#etapa-7">Vale das cerejeiras · Carpas e cáusticas</a> <span class="mu">32 s</span></p></div></div>
-<div class="g2"><div><h2>Como pedir para uma IA</h2><div class="ped"><p>Projete cáusticas no fundo a partir da direção do sol: duas camadas da mesma textura, em escalas e velocidades diferentes, combinadas pelo mínimo. Enfraqueça com a profundidade e apague onde houver sombra.</p><button class="cop" type="button">Copiar</button></div>
+<div class="g2"><div><h2>Como pedir para uma IA</h2><nav class="acoes" aria-label="Personalizar prompt"><a href="/prompts#causticas">Adicionar</a><a href="/prompts#causticas&amp;modo=corrigir">Corrigir</a><a href="/prompts#causticas&amp;modo=otimizar">Otimizar</a></nav><div class="ped"><p>Projete cáusticas no fundo a partir da direção do sol: duas camadas da mesma textura, em escalas e velocidades diferentes, combinadas pelo mínimo. Enfraqueça com a profundidade e apague onde houver sombra.</p><button class="cop" type="button">Copiar</button><div role="status"></div></div>
 <h2>Para ler</h2><p class="ref"><span class="mu">Livro</span><br><a href="https://developer.nvidia.com/gpugems/gpugems/part-i-natural-effects/chapter-2-rendering-water-caustics" target="_blank" rel="noopener">GPU Gems, cap. 2</a><br>Siga o caminho da luz entre a superfície ondulada e o fundo raso.</p><p class="ref"><span class="mu">Documentação</span><br><a href="https://threejs.org/docs/pages/ShaderMaterial.html" target="_blank" rel="noopener">Three.js · ShaderMaterial</a><br>Passe tempo e mapas ao programa que move os vértices ou calcula a cor de cada ponto.</p><p class="ref"><span class="mu">Artigo</span><br><a href="https://catlikecoding.com/unity/tutorials/flow/looking-through-water/" target="_blank" rel="noopener">Catlike Coding · Looking Through Water</a><br>Inspecione os erros que aparecem quando o desvio do fundo captura a margem.</p></div>
 <div><h2>Para ver</h2><button class="vid" type="button" data-v="DrDkpdxw170" aria-label="Tocar o vídeo A neat realtime water caustics technique"><img src="https://i.ytimg.com/vi/DrDkpdxw170/hqdefault.jpg" alt="" loading="lazy"></button><p class="cap"><a href="https://www.youtube.com/watch?v=DrDkpdxw170" target="_blank" rel="noopener">A neat realtime water caustics technique</a><br><span class="mu">Ghislain Girardot, 6:17, em inglês</span></p></div></div>
 <nav class="nav"><a href="/t/reflexo">Reflexo na água</a><a href="/t/neblina">Neblina com volume</a></nav>
-</main><script>
-for(const copiar of document.querySelectorAll('.cop'))copiar.addEventListener('click',async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(b.previousElementSibling.textContent);b.textContent='Copiado'}catch{b.textContent='Selecione o texto para copiar'}setTimeout(()=>b.textContent='Copiar',1800)});
+</main><script src="/comum.js"></script><script>
 document.querySelector('.vid')?.addEventListener('click',e=>{const b=e.currentTarget;if(b.classList.contains('on'))return;const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.v+'?autoplay=1';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.title='Vídeo';const d=document.createElement('div');d.className='vid on';d.append(f);b.replaceWith(d)});
 </script><script type="module" src="/comparar.js"></script></body></html>

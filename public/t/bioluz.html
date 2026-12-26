@@ -40,7 +40,9 @@ section{scroll-margin-top:18px}
 .observacao{font-size:14px;color:var(--muted-foreground);margin:10px 0 20px}
 @media(max-width:410px){.controle button{padding:8px;font-size:13px}}
 
-</style></head><body><main><nav class="voltar"><a class="topo" href="/#t-bioluz">Todas as técnicas</a><a class="topo" href="/#cenas">Cenas</a></nav>
+</style><link rel="stylesheet" href="/guia.css"></head><body><main><nav class="principal" aria-label="Principal">
+  <a href="/">Biblioteca</a><a href="/#cenas">Cenas</a><a href="/glossario">Glossário</a><a href="/prompts">Prompts</a>
+</nav><nav class="voltar"><a class="topo" data-volta href="/#t-bioluz">← Todas as técnicas</a><a class="topo" href="/prompts#bioluz">Montar prompt →</a></nav>
 <h1>Rastro bioluminescente</h1><p class="en">bioluminescence · emissive wake</p>
 <div class="g2"><div>
 <div class="prancha" data-id="bioluz">
@@ -51,19 +53,25 @@ section{scroll-margin-top:18px}
   <span class="l">sem</span><span class="r">com</span></div>
   <div class="controle"><button type="button" data-corte="100">sem</button><button type="button" data-corte="50">Dividir</button><button type="button" data-corte="0">com</button><button type="button" class="tocar">Animar</button></div></div>
 <p class="observacao">Ilustração didática da biblioteca. O resultado no jogo depende da implementação.</p>
-<h2>Repare</h2><p>Os pontos azuis nascem junto ao casco e apagam na esteira. O céu refletido continua escuro.</p></div>
+<h2>Repare</h2><p>Os pontos azuis nascem junto ao casco e apagam na esteira. O céu refletido continua escuro.</p><section class="contexto"><h2>Termos desta técnica</h2>
+    <details><summary>Redesenho do mesmo pixel <span>Overdraw</span></summary><p>Várias superfícies cobrem o mesmo ponto da tela. Camadas de fumaça transparente podem exigir o cálculo de todas as cores sobrepostas.</p>
+    <a href="/glossario#overdraw">Exemplo e teste no jogo</a></details><details><summary>Emissão de luz <span>Emissive material</span></summary><p>Faz a superfície aparecer acesa. A contribuição para a iluminação das paredes depende da técnica de luz indireta ou de uma luz separada.</p>
+    <a href="/glossario#emissao">Exemplo e teste no jogo</a></details><details><summary>Campo de direções <span>Flow map</span></summary><p>Dois canais de uma textura dizem para onde deslocar a leitura de outra, como a da espuma.</p>
+    <a href="/glossario#fluxo">Exemplo e teste no jogo</a></details><details><summary>Sistema de partículas <span>Particle system · emitter</span></summary><p>Um emissor cria elementos com duração, velocidade e aparência próprias. Ao fim da vida, cada elemento pode dar lugar a outro.</p>
+    <a href="/glossario#particulas">Exemplo e teste no jogo</a></details><details><summary>Ciclo do jogo <span>Game loop</span></summary><p>Lê comandos, avança o mundo e desenha o resultado. Física, animação e desenho podem ter ritmos próprios.</p>
+    <a href="/glossario#loop">Exemplo e teste no jogo</a></details><details><summary>Reserva de objetos <span>Object pooling · object pool</span></summary><p>Mantém objetos disponíveis para reutilizar sem criar e destruir uma cópia a cada evento.</p>
+    <a href="/glossario#pool">Exemplo e teste no jogo</a></details></section></div>
 <div><h2 style="margin-top:0">Como funciona</h2><ol><li>Use o encontro do casco com a água como origem. Marque os trechos em que surge espuma.</li><li>Dê uma idade a cada marca e deixe a corrente levá-la enquanto o brilho diminui.</li><li>Multiplique a emissão por essa máscara. É uma sugestão visual de água luminosa, sem simular organismos.</li></ol>
 <h2>Quando usar</h2><dl><dt>Use</dt><dd>Destacar as ondas junto a um casco à noite.</dd><dt>Evite</dt><dd>Acender a água inteira ou deixar o rastro rígido preso ao barco.</dd><dt>Peso</dt><dd>Médio no celular, em estimativa</dd><dt>Jogos</dt><dd>Navegação, fantasia</dd></dl><h2>Como aplicar</h2><p>No Three.js, solte pontos perto da linha de água e passe idade e intensidade a ShaderMaterial. Outra opção é guardar a trilha numa textura pequena. Pare de criar marcas quando o barco parar. O estudo da cachoeira ajuda com a espuma, não com a biologia.</p>
 <p>Compare com <a href="/t/emissao">Material emissivo</a> · <a href="/t/fluxo">Mapa de fluxo</a>.</p>
     <h2>Onde aparece</h2><p><a href="/cenas/enseada#etapa-15">Enseada pirata · Bioluminescência</a> <span class="mu">44 s</span></p></div></div>
-<div class="g2"><div><h2>Como pedir para uma IA</h2><div class="ped"><p>Crie um rastro azul-esverdeado só na espuma tocada pelo casco. Guarde as marcas no mundo, faça cada uma apagar com a idade e teste uma curva e uma parada. Mantenha o reflexo do céu igual.</p><button class="cop" type="button">Copiar</button></div>
+<div class="g2"><div><h2>Como pedir para uma IA</h2><nav class="acoes" aria-label="Personalizar prompt"><a href="/prompts#bioluz">Adicionar</a><a href="/prompts#bioluz&amp;modo=corrigir">Corrigir</a><a href="/prompts#bioluz&amp;modo=otimizar">Otimizar</a></nav><div class="ped"><p>Crie um rastro azul-esverdeado só na espuma tocada pelo casco. Guarde as marcas no mundo, faça cada uma apagar com a idade e teste uma curva e uma parada. Mantenha o reflexo do céu igual.</p><button class="cop" type="button">Copiar</button><div role="status"></div></div>
 <h2>Para ler</h2><p class="ref"><span class="mu">Livro</span><br><a href="https://developer.nvidia.com/gpugems/gpugems3/part-iv-image-effects/chapter-23-high-speed-screen-particles" target="_blank" rel="noopener">GPU Gems 3, cap. 23</a><br>Veja por que muitas camadas transparentes custam caro e quando usar uma imagem menor.</p><p class="ref"><span class="mu">Documentação</span><br><a href="https://threejs.org/docs/pages/Points.html" target="_blank" rel="noopener">Three.js · Points</a><br>Monte um conjunto de pontos a partir de posições e de um material compartilhado.</p><p class="ref"><span class="mu">Documentação</span><br><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/using-the-emissive-material-input-in-unreal-engine" target="_blank" rel="noopener">Unreal · Emissive Material Input</a><br>Confira quando a emissão contribui para a iluminação do ambiente.</p><p class="ref"><span class="mu">Artigo</span><br><a href="https://www.cyanilux.com/tutorials/waterfall-shader-breakdown/" target="_blank" rel="noopener">Cyanilux · Waterfall Shader Breakdown</a><br>Observe como separar a água que cai da espuma no impacto.</p></div>
 <div><h2>Para ver</h2><a class="filme" href="https://www.instagram.com/reel/DhOL7zZJbC-/" target="_blank" rel="noopener">
     <img src="/img/bioluz-com.jpg" alt="" loading="lazy">
     <span>Ver Reel de @prompting.atlas ↗</span></a>
     <p class="cap">Enseada pirata · Bioluminescência · cerca de 44 s</p></div></div>
 <nav class="nav"><a href="/t/emissao">Material emissivo</a><a href="/t/colonizacao">Colonização espacial</a></nav>
-</main><script>
-for(const copiar of document.querySelectorAll('.cop'))copiar.addEventListener('click',async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(b.previousElementSibling.textContent);b.textContent='Copiado'}catch{b.textContent='Selecione o texto para copiar'}setTimeout(()=>b.textContent='Copiar',1800)});
+</main><script src="/comum.js"></script><script>
 document.querySelector('.vid')?.addEventListener('click',e=>{const b=e.currentTarget;if(b.classList.contains('on'))return;const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.v+'?autoplay=1';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.title='Vídeo';const d=document.createElement('div');d.className='vid on';d.append(f);b.replaceWith(d)});
 </script><script type="module" src="/comparar.js"></script></body></html>

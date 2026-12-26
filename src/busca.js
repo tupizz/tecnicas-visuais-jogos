@@ -1,30 +1,182 @@
-const busca = document.querySelector('.busca');
-const filtros = [...document.querySelectorAll('[name=f]')];
-const normalizar = t => t.normalize('NFD').replace(/\p{Diacritic}/gu,'').toLowerCase().trim();
-const todas = [...document.querySelectorAll('.card')].map(el=>[el,normalizar(el.textContent+' '+el.dataset.busca)]);
-const contador = document.querySelector('#contador');
-
-function filtrar() {
-  const categoria = filtros.find(f=>f.checked).id.slice(2);
-  const termos = normalizar(busca.value).split(/\s+/);
-  let total=0;
-  for(const [el,conteudo] of todas) {
-    el.hidden=!termos.every(t=>conteudo.includes(t));
-    if(!el.hidden && (categoria==='t'||el.classList.contains('c-'+categoria)))total++;
+const um=s=>document.querySelector(s);
+const lista=s=>[...document.querySelectorAll(s)];
+const campo=um('.busca'), area=um('#area'), custo=um('#custo'), objetivo=um('#objetivo');
+const limpar=um('#limpar'), contador=um('#contador'), home=!!objetivo;
+const filtros=home?[objetivo,area,custo]:[area];
+const normalizar=s=>s.normalize('NFD').replace(/\p{Diacritic}/gu,'').toLowerCase()
+  .replace(/[^a-z0-9]+/g,' ').trim();
+const semPeso=new Set('a o as os um uma ao de da do das dos em no na nos nas por para com se que e ou como jogo meu minha quero esta fica adicionar implementar reduzir corrigir resolver otimizar mantendo'.split(' '));
+const sinonimos={
+  grama:'capim',raizes:'raiz',fixas:'fixa',presas:'fixa',
+  chao:'piso',pisca:'piscando',piscam:'piscando',tremendo:'treme',cintilando:'cintila',
+  travando:'trava',travamento:'trava',travamentos:'trava',engasga:'trava',lentidao:'lento',
+  mata:'floresta',bosque:'floresta',arvores:'arvore',shaders:'shader',vertices:'vertice',fragmentos:'fragmento',
+  chamadas:'chamada',calls:'call',mipmapping:'mipmaps',mipmap:'mipmaps',pular:'pulo',salto:'pulo'
+};
+function ajustar(t){
+  return normalizar(t).split(' ').map(p=>Object.hasOwn(sinonimos,p)?sinonimos[p]:p).join(' ');
+}
+function pontuar(termos,titulo,detalhe) {
+  if(!termos.length)return 1;
+  const juntos=termos.join(' ');
+  const palavras=titulo.split(' ');
+  if(titulo===juntos)return 120;
+  if((' '+titulo+' ').includes(' '+juntos+' '))return 95;
+  // Siglas curtas não devem encontrar sílabas dentro de palavras como “imagem”.
+  if(termos.length===1 && ['uv','gi','aa','ao','ms','cpu','gpu','lod','fps','ibl','taa'].includes(juntos)){
+    return detalhe.split(' ').includes(juntos)?30:0;
   }
-  contador.textContent = total===1?'1 técnica':total+' técnicas';
-  document.querySelector('#limpar').hidden=!busca.value && categoria==='t';
+  if(termos.every(x=>palavras.some(p=>p.startsWith(x))))return 80;
+  if(termos.every(x=>(titulo+' '+detalhe).includes(x)))return 30+termos.filter(x=>palavras.includes(x)).length;
+  return 0;
 }
-
-function limpar() {
-  busca.value='';
-  filtros[0].checked=true;
+const glossario=lista(home?'.acertos a':'.verbetes details').map(el=>({
+  el,id:el.dataset.termo||el.id,grupo:el.parentElement,titulo:ajustar(home?el.textContent:el.querySelector('summary').textContent),
+  detalhe:ajustar(el.dataset.chaves),
+  contexto:home?'':ajustar(el.querySelector('.conceito').textContent)
+}));
+const fichas=lista('.card').map(el=>({
+  el,id:el.id.slice(2),titulo:ajustar(el.querySelector('h3 a').textContent+' '+el.querySelector('small').textContent),
+  detalhe:ajustar(el.textContent+' '+el.dataset.busca)
+}));
+const exemplos=[
+  ['vento','Adicionar vento ao capim',['vento','capim','raiz','fixa','rajada','balanca'],['vento','raiz','variacao'],['deformacao','vertices','mascara']],
+  ['piso','Corrigir piso piscando',['piso','piscando','andar','treme','cintila','z','fighting','zfighting'],['aa','decal','parallax'],['z-fighting','aliasing','mipmaps']],
+  ['pulo','Adicionar salto',['pulo','pula','personagem','toque','altura','borda'],['deslocamento','quaternion'],['passo','colisao','loop']],
+  ['tiros','Adicionar marcas de impacto',['tiros','disparos','impacto','marcas','parede'],['decal','particulas'],['raio','pool']],
+  ['floresta','Otimizar floresta densa',['floresta','trava','densa','lento','pesada','arvore','fps'],['instancia','lod','culling','recorte','dispersao'],['perfil','instancing','lod']]
+];
+function exibir(hits,elementos,painel){
+  const visiveis=new Set(hits.map(h=>h.el));
+  for(const {el} of elementos)el.hidden=!visiveis.has(el);
+  if(painel)for(const [i,{el}] of hits.entries()){
+    if(painel.children[i]!==el)painel.insertBefore(el,painel.children[i]);
+  }
+}
+function pontos(termos,item,destaques){
+  // “ao” também é uma preposição portuguesa. Só a sigla isolada pede oclusão.
+  if(termos.length===1&&termos[0]==='ao')return ['ssao','gtao'].includes(item.id)?95:0;
+  const indice=destaques?.indexOf(item.id)??-1;
+  if(indice>=0)return 160-indice;
+  const nota=pontuar(termos,item.titulo,item.detalhe);
+  if(nota||!item.contexto||termos.every(t=>t.length<=3))return nota;
+  return termos.every(t=>item.contexto.split(' ').includes(t))?5:0;
+}
+function resultados(termos){
+  const exemplo=exemplos.find(([,,palavras])=>termos.length &&
+    termos.some(p=>palavras.slice(0,2).includes(p))&&termos.every(p=>palavras.includes(p)));
+  const [,,,prioridade,destaques]=exemplo||[];
+  const relevantes=glossario.map(t=>({...t,pontos:pontos(termos,t,destaques)}))
+    .filter(t=>t.pontos&&(home||!area.value||area.value===t.el.dataset.area))
+    .sort((a,b)=>b.pontos-a.pontos);
+  if(!home){
+    const painel=um('#correspondencias');
+    if(!termos.length&&painel.childElementCount){
+      for(const t of glossario)t.grupo.append(t.el);
+    }
+    exibir(relevantes,glossario,termos.length?painel:null);
+    for(const s of lista('.verbetes section'))s.hidden=!s.querySelector('details:not([hidden])');
+    return relevantes.length;
+  }
+  const ids=objetivo.selectedOptions[0].dataset.ids?.split(' ')||[];
+  const grupo=fichas.filter(({el,id})=>(!area.value||el.classList.contains('c-'+area.value))&&
+    (!custo.value||custo.value===el.dataset.custo)&&(!ids.length||ids.includes(id)));
+  const conexoes=new Map();
+  const acertos=[];
+  if(termos.length)for(const t of relevantes){
+    const ligadas=t.el.dataset.ids.split(' ').filter(id=>grupo.some(g=>g.id===id));
+    if(!ligadas.length)continue;
+    acertos.push(t);
+    for(const id of ligadas)if(!conexoes.has(id))conexoes.set(id,t.pontos/2);
+  }
+  const ordem=grupo.map(t=>{
+    const consulta=termos.join(' ');
+    const direto=consulta===t.id?120:consulta==='ao'?0:pontuar(termos,t.titulo,t.detalhe);
+    const pontos=prioridade ? (prioridade.includes(t.id)?130-prioridade.indexOf(t.id):direto) :
+      Math.max(direto,conexoes.get(t.id)||0);
+    return {...t,pontos};
+  }).filter(t=>t.pontos).sort((a,b)=>b.pontos-a.pontos||ids.indexOf(a.id)-ids.indexOf(b.id));
+  exibir(ordem,fichas,um('.cards'));
+  exibir(acertos.slice(0,3),glossario,um('.acertos'));
+  const primeiro=ordem[0];
+  const sugerido=exemplo?.[0]||(primeiro?.pontos>=80?primeiro.id:acertos[0]?.el.dataset.pedido)||primeiro?.id;
+  const convite=um('.convite');
+  convite.hidden=!sugerido||!ordem.length;
+  if(!convite.hidden){
+    convite.href='/prompts#'+sugerido;
+    convite.textContent='Montar prompt · '+(exemplo?.[1]||ordem[0].el.querySelector('h3 a').textContent)+' →';
+    if(!exemplo&&sugerido!==ordem[0].id)convite.textContent='Montar prompt · '+acertos[0].el.dataset.nome+' →';
+  }
+  um('.todos').hidden=!acertos.length;
+  um('.todos').href='/glossario#q='+encodeURIComponent(campo.value.trim());
+  um('#sugestoes').hidden=!termos.length||!ordem.length;
+  return ordem.length;
+}
+function filtrar(salvar=true) {
+  const valor=campo.value.trim();
+  const partes=ajustar(valor).split(' ').filter(Boolean);
+  const termos=partes.filter(p=>!semPeso.has(p));
+  const n=resultados(termos.length?termos:partes);
+  const params=new URLSearchParams();
+  if(valor)params.set('q',valor);
+  for(const f of filtros)if(f.value)params.set(f.id,f.value);
+  limpar.hidden=!params.size;
+  if(home){
+    um('#exemplos').hidden=!!params.size;
+    um('#explorar').hidden=!!params.size;
+  }
+  const item=home?'técnica':'termo';
+  contador.textContent=n?n+' '+item+(n>1?'s':''):'Sem resultados. Tente outro termo ou remova um filtro.';
+  if(salvar)history.replaceState({},'',location.pathname+(params.size?'#'+params:''));
+}
+function carregar(){
+  const chave=location.hash.slice(1);
+  const params=new URLSearchParams(chave);
+  campo.value=(params.get('q')||'').slice(0,150);
+  for(const f of filtros)f.value=[...f.options].some(o=>o.value===params.get(f.id))?params.get(f.id):'';
+  filtrar(false);
+  const alvo=document.getElementById(chave);
+  if(alvo?.matches('details'))alvo.open=true;
+  if(alvo?.matches('.card,details,#cenas,#situacoes,#tecnicas'))alvo.scrollIntoView();
+  if(history.state?.volta){
+    const {y,foco,abertos}=history.state.volta;
+    for(const id of abertos)document.getElementById(id).open=true;
+    document.getElementById(foco)?.querySelector('summary,a')?.focus({preventScroll:true});
+    scrollTo(0,y);
+  }
+}
+limpar.addEventListener('click',()=>{
+  for(const f of filtros)f.value='';
+  campo.value='';
   filtrar();
+  campo.focus();
+});
+campo.addEventListener('input',()=>filtrar());
+for(const f of filtros)f.addEventListener('change',()=>filtrar());
+document.addEventListener('keydown',e=>{
+  if(e.key==='/'&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!e.target.matches('input,select,textarea')){
+    e.preventDefault();
+    campo.focus();
+  }
+});
+document.addEventListener('click',e=>{
+  const link=e.target.closest('a');
+  if(!link||link.origin!==location.origin||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+  if(link.pathname===location.pathname&&link.hash){
+    e.preventDefault();
+    history.replaceState({},'',link.href);
+    abrirAncora(link.hash);
+    return;
+  }
+  const foco=link.closest('.card,details')?.id;
+  const abertos=lista('details[id][open]').map(d=>d.id);
+  history.replaceState({volta:{y:scrollY,foco,abertos}},'',location.href);
+});
+function abrirAncora(hash){
+  carregar();
+  if(hash.startsWith('#q='))campo.focus({preventScroll:true});
+  else document.getElementById(hash.slice(1))?.querySelector('summary,a')?.focus({preventScroll:true});
 }
-
-document.querySelector('#limpar').addEventListener('click',()=>{limpar();busca.focus()});
-document.addEventListener('click',event=>{if(event.target.closest('.chip'))limpar()});
-busca.addEventListener('input',filtrar);
-for(const filtro of filtros)filtro.addEventListener('change',filtrar);
-window.addEventListener('pageshow',filtrar);
-filtrar();
+window.addEventListener('hashchange',carregar);
+window.addEventListener('pageshow',e=>{if(e.persisted)carregar()});
+carregar();

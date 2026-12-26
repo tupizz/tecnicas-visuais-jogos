@@ -42,7 +42,7 @@ for (const [id] of TECNICAS) {
 }
 console.log(TECNICAS.length+' fichas, '+usados.size+' ligadas às cenas, '+cenas.length+' cenas.');
 
-const arquivos = ['index',...cenas.map(c=>'cenas/'+c.id),...TECNICAS.map(d=>'t/'+d[0])];
+const arquivos = ['index','glossario','prompts',...cenas.map(c=>'cenas/'+c.id),...TECNICAS.map(d=>'t/'+d[0])];
 const paginas = new Map(arquivos.map(rota=>[rota,page(rota)]));
 for (const [rota,html] of paginas) {
   const ancoras=[...html.matchAll(/\sid="([^"]+)"/g)].map(m=>m[1]);
@@ -50,11 +50,17 @@ for (const [rota,html] of paginas) {
   for(const [,link] of html.matchAll(/(?:href|src)="([^"]*)"/g)){
     if(!link.startsWith('/')&&!link.startsWith('#')) continue;
     const [arquivo,id]=link.split('#');
-    if(arquivo.endsWith('.jpg')||arquivo.endsWith('.js')) {
+    if(arquivo.endsWith('.jpg')||arquivo.endsWith('.js')||arquivo.endsWith('.css')) {
       assert(fs.statSync(new URL('../public'+arquivo,import.meta.url)).size>0,link);
       continue;
     }
     const alvo=paginas.get(arquivo?arquivo.slice(1)||'index':rota);
+    if(id && alvo===paginas.get('prompts')){
+      const [assunto,modo]=id.split('&amp;modo=');
+      assert(alvo.includes('value="'+assunto+'"')&&(!modo||alvo.includes('value="'+modo+'"')),link);
+      continue;
+    }
+    if(id?.startsWith('q=')&&alvo===home){assert(decodeURIComponent(id.slice(2)).length>0);continue}
     assert(alvo && (!id||alvo.includes('id="'+id+'"')),rota+' → '+link);
   }
 }

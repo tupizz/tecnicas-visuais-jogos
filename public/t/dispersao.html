@@ -40,7 +40,9 @@ section{scroll-margin-top:18px}
 .observacao{font-size:14px;color:var(--muted-foreground);margin:10px 0 20px}
 @media(max-width:410px){.controle button{padding:8px;font-size:13px}}
 
-</style></head><body><main><nav class="voltar"><a class="topo" href="/#t-dispersao">Todas as técnicas</a><a class="topo" href="/#cenas">Cenas</a></nav>
+</style><link rel="stylesheet" href="/guia.css"></head><body><main><nav class="principal" aria-label="Principal">
+  <a href="/">Biblioteca</a><a href="/#cenas">Cenas</a><a href="/glossario">Glossário</a><a href="/prompts">Prompts</a>
+</nav><nav class="voltar"><a class="topo" data-volta href="/#t-dispersao">← Todas as técnicas</a><a class="topo" href="/prompts#dispersao">Montar prompt →</a></nav>
 <h1>Distribuição de plantas</h1><p class="en">object scattering · Poisson disk</p>
 <div class="g2"><div>
 <div class="prancha" data-id="dispersao">
@@ -51,19 +53,26 @@ section{scroll-margin-top:18px}
   <span class="l">sem</span><span class="r">com</span></div>
   <div class="controle"><button type="button" data-corte="100">sem</button><button type="button" data-corte="50">Dividir</button><button type="button" data-corte="0">com</button></div></div>
 <p class="observacao">Ilustração didática da biblioteca. O resultado no jogo depende da implementação.</p>
-<h2>Repare</h2><p>A faixa de terra continua livre. Os tufos se juntam mais de um lado que do outro e deixam espaços para plantas maiores.</p></div>
+<h2>Repare</h2><p>A faixa de terra continua livre. Os tufos se juntam mais de um lado que do outro e deixam espaços para plantas maiores.</p><section class="contexto"><h2>Termos desta técnica</h2>
+    <details><summary>Processador <span>CPU · Central Processing Unit</span></summary><p>Executa a lógica do jogo e prepara instruções para desenhar cada quadro.</p>
+    <a href="/glossario#cpu">Exemplo e teste no jogo</a></details><details><summary>Chamada de desenho <span>Draw call</span></summary><p>É um comando para a placa desenhar geometria. Um objeto pode exigir mais de um comando se tiver vários materiais ou uma passagem para sombras.</p>
+    <a href="/glossario#draw-call">Exemplo e teste no jogo</a></details><details><summary>Repetição por instâncias <span>GPU instancing</span></summary><p>O jogo fornece um modelo e uma lista de transformações. A placa repete a forma com posição, escala ou cor próprias.</p>
+    <a href="/glossario#instancing">Exemplo e teste no jogo</a></details><details><summary>Semente de geração <span>Random seed</span></summary><p>Escolhe o ponto de partida da sequência de números pseudoaleatórios. Com o mesmo algoritmo, entradas e ordem de chamadas, dá para repetir um cenário.</p>
+    <a href="/glossario#semente">Exemplo e teste no jogo</a></details><details><summary>Pontos de atração <span>Space colonization</span></summary><p>Os pontos no volume da copa indicam o espaço ainda livre. Os galhos próximos crescem na direção deles e descartam os pontos alcançados.</p>
+    <a href="/glossario#atratores">Exemplo e teste no jogo</a></details><details><summary>Camadas de colisão <span>Collision layer · collision mask</span></summary><p>A camada identifica a qual grupo o corpo pertence. A máscara seleciona os grupos que ele procura na consulta de física.</p>
+    <a href="/glossario#colisao">Exemplo e teste no jogo</a></details><details><summary>Malha de navegação <span>NavMesh · Navigation Mesh</span></summary><p>Descreve a área em que o agente pode planejar uma rota. A passagem entre regiões conectadas orienta a busca de caminho.</p>
+    <a href="/glossario#navmesh">Exemplo e teste no jogo</a></details></section></div>
 <div><h2 style="margin-top:0">Como funciona</h2><ol><li>Pinte no terreno uma máscara, uma imagem em que as partes claras aceitam mais plantas.</li><li>Sorteie posições dentro dela e recuse as que ficarem perto demais de outra planta.</li><li>Só então escolha o modelo para cada ponto. Distribuir decide onde plantar. Instanciar reaproveita cada modelo.</li></ol>
 <h2>Quando usar</h2><dl><dt>Use</dt><dd>Preencher um acostamento preservando a pista livre.</dd><dt>Evite</dt><dd>Espalhar com densidade uniforme ou deixar os tufos se atravessarem.</dd><dt>Peso</dt><dd>Leve no celular, em estimativa</dd><dt>Jogos</dt><dd>Trilhas, fazenda</dd></dl><h2>Como aplicar</h2><p>Em Geometry Nodes no Blender, ligue Distribute Points on Faces em modo Poisson Disk a Instance on Points. Use Selection para retirar a pista e Density Factor para a máscara. Confira Distance Min na escala real da planta. Para celular, salve as posições e descarte grupos distantes.</p>
 <p>Compare com <a href="/t/instancia">Instâncias</a> · <a href="/t/variacao">Cor por peça</a>.</p>
     <h2>Onde aparece</h2><p><a href="/cenas/cabine#etapa-2">Cabine na estrada · Plantas na beira da pista</a> <span class="mu">6,8 s</span></p></div></div>
-<div class="g2"><div><h2>Como pedir para uma IA</h2><div class="ped"><p>Plante tufos por Poisson Disk apenas no acostamento. Deixe o asfalto fora da seleção, varie a densidade com uma máscara e reserve um raio por porte. Guarde a semente e desenhe as espécies repetidas com instâncias.</p><button class="cop" type="button">Copiar</button></div>
+<div class="g2"><div><h2>Como pedir para uma IA</h2><nav class="acoes" aria-label="Personalizar prompt"><a href="/prompts#dispersao">Adicionar</a><a href="/prompts#dispersao&amp;modo=corrigir">Corrigir</a><a href="/prompts#dispersao&amp;modo=otimizar">Otimizar</a></nav><div class="ped"><p>Plante tufos por Poisson Disk apenas no acostamento. Deixe o asfalto fora da seleção, varie a densidade com uma máscara e reserve um raio por porte. Guarde a semente e desenhe as espécies repetidas com instâncias.</p><button class="cop" type="button">Copiar</button><div role="status"></div></div>
 <h2>Para ler</h2><p class="ref"><span class="mu">Livro</span><br><a href="https://developer.nvidia.com/gpugems/gpugems/part-i-natural-effects/chapter-7-rendering-countless-blades-waving-grass" target="_blank" rel="noopener">GPU Gems, cap. 7</a><br>Compare placas de capim cruzadas e maneiras de mover só a parte de cima.</p><p class="ref"><span class="mu">Documentação</span><br><a href="https://docs.blender.org/manual/en/latest/modeling/geometry_nodes/point/distribute_points_on_faces.html" target="_blank" rel="noopener">Blender · Distribute Points on Faces</a><br>Use a densidade e a distância mínima para controlar o plantio.</p><p class="ref"><span class="mu">Documentação</span><br><a href="https://threejs.org/docs/pages/InstancedMesh.html" target="_blank" rel="noopener">Three.js · InstancedMesh</a><br>Consulte setMatrixAt e setColorAt para posicionar e colorir cada cópia.</p><p class="ref"><span class="mu">Artigo</span><br><a href="https://www.cyanilux.com/tutorials/gpu-instanced-grass-breakdown/" target="_blank" rel="noopener">Cyanilux · GPU Instanced Grass Breakdown</a><br>Siga a distribuição do capim, as variações por posição e o vento no material.</p></div>
 <div><h2>Para ver</h2><a class="filme" href="https://www.instagram.com/reel/DhSbnuNoJoM/" target="_blank" rel="noopener">
     <img src="/img/foco-com.jpg" alt="" loading="lazy">
     <span>Ver Reel de @zonar_ai ↗</span></a>
     <p class="cap">Cabine na estrada · Plantas na beira da pista · cerca de 6,8 s</p></div></div>
 <nav class="nav"><a href="/t/vento">Rajadas no capim</a><a href="/t/recorte">Folhas em planos recortados</a></nav>
-</main><script>
-for(const copiar of document.querySelectorAll('.cop'))copiar.addEventListener('click',async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(b.previousElementSibling.textContent);b.textContent='Copiado'}catch{b.textContent='Selecione o texto para copiar'}setTimeout(()=>b.textContent='Copiar',1800)});
+</main><script src="/comum.js"></script><script>
 document.querySelector('.vid')?.addEventListener('click',e=>{const b=e.currentTarget;if(b.classList.contains('on'))return;const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.v+'?autoplay=1';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.title='Vídeo';const d=document.createElement('div');d.className='vid on';d.append(f);b.replaceWith(d)});
 </script><script type="module" src="/comparar.js"></script></body></html>

@@ -40,7 +40,9 @@ section{scroll-margin-top:18px}
 .observacao{font-size:14px;color:var(--muted-foreground);margin:10px 0 20px}
 @media(max-width:410px){.controle button{padding:8px;font-size:13px}}
 
-</style></head><body><main><nav class="voltar"><a class="topo" href="/#t-gi">Todas as técnicas</a><a class="topo" href="/#cenas">Cenas</a></nav>
+</style><link rel="stylesheet" href="/guia.css"></head><body><main><nav class="principal" aria-label="Principal">
+  <a href="/">Biblioteca</a><a href="/#cenas">Cenas</a><a href="/glossario">Glossário</a><a href="/prompts">Prompts</a>
+</nav><nav class="voltar"><a class="topo" data-volta href="/#t-gi">← Todas as técnicas</a><a class="topo" href="/prompts#gi">Montar prompt →</a></nav>
 <h1>Luz que rebate</h1><p class="en">global illumination</p>
 <div class="g2"><div>
 <div class="prancha" data-id="gi">
@@ -51,14 +53,15 @@ section{scroll-margin-top:18px}
   <span class="l">sem</span><span class="r">com</span></div>
   <div class="controle"><button type="button" data-corte="100">sem</button><button type="button" data-corte="50">Dividir</button><button type="button" data-corte="0">com</button></div></div>
 
-<h2>Repare</h2><p>À esquerda, o que a lâmpada não alcança fica preto. À direita, há um tom avermelhado perto da parede vermelha.</p></div>
+<h2>Repare</h2><p>À esquerda, o que a lâmpada não alcança fica preto. À direita, há um tom avermelhado perto da parede vermelha.</p><section class="contexto"><h2>Termos desta técnica</h2>
+    <details><summary>Iluminação global <span>GI · Global Illumination</span></summary><p>Inclui a luz que encontra outras superfícies antes de chegar ao ponto observado.</p>
+    <a href="/glossario#gi">Exemplo e teste no jogo</a></details></section></div>
 <div><h2 style="margin-top:0">Como funciona</h2><ol><li>A luz direta sai da lâmpada e bate na parede.</li><li>Parte dela volta com a cor da parede e ilumina o que está perto.</li><li>Se nada se move, calcule antes e grave em uma textura. Se a luz muda, use um método ao vivo, que custa bem mais.</li></ol>
 <h2>Quando usar</h2><dl><dt>Use</dt><dd>Interiores e becos. Gravada em textura fica leve; ao vivo, pesada.</dd><dt>Evite</dt><dd>Gravada, não serve se o sol anda ou se a parede quebra.</dd><dt>Peso</dt><dd>Pesado no celular, em estimativa</dd><dt>Jogos</dt><dd>Interior, parkour, terror. Gravada: <a href="https://www.slideshare.net/slideshow/henrikgdc09-compat/3128065" target="_blank" rel="noopener">Mirror's Edge</a></dd></dl></div></div>
-<div class="g2"><div><h2>Como pedir para uma IA</h2><div class="ped"><p>Asse a luz do quarto em lightmaps com 3 rebatidas e 20 pontos por metro. Use light probes para os objetos que se movem. A lâmpada principal continua ao vivo, só para as sombras do personagem.</p><button class="cop" type="button">Copiar</button></div>
+<div class="g2"><div><h2>Como pedir para uma IA</h2><nav class="acoes" aria-label="Personalizar prompt"><a href="/prompts#gi">Adicionar</a><a href="/prompts#gi&amp;modo=corrigir">Corrigir</a><a href="/prompts#gi&amp;modo=otimizar">Otimizar</a></nav><div class="ped"><p>Asse a luz do quarto em lightmaps com 3 rebatidas e 20 pontos por metro. Use light probes para os objetos que se movem. A lâmpada principal continua ao vivo, só para as sombras do personagem.</p><button class="cop" type="button">Copiar</button><div role="status"></div></div>
 <h2>Para ler</h2><p class="ref"><span class="mu">NVIDIA</span><br><a href="https://developer.nvidia.com/blog/rtx-global-illumination-part-i/" target="_blank" rel="noopener">RTX Global Illumination Part I</a></p></div>
 <div><h2>Para ver</h2><button class="vid" type="button" data-v="yEkryaaAsBU" aria-label="Tocar o vídeo Tech Focus: Global Illumination"><img src="https://i.ytimg.com/vi/yEkryaaAsBU/hqdefault.jpg" alt="" loading="lazy"></button><p class="cap"><a href="https://www.youtube.com/watch?v=yEkryaaAsBU" target="_blank" rel="noopener">Tech Focus: Global Illumination</a><br><span class="mu">Digital Foundry, 35:10, em inglês</span></p></div></div>
 <nav class="nav"><a href="/t/ibl">Luz do ambiente</a><a href="/t/ao">Sombra das frestas</a></nav>
-</main><script>
-for(const copiar of document.querySelectorAll('.cop'))copiar.addEventListener('click',async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(b.previousElementSibling.textContent);b.textContent='Copiado'}catch{b.textContent='Selecione o texto para copiar'}setTimeout(()=>b.textContent='Copiar',1800)});
+</main><script src="/comum.js"></script><script>
 document.querySelector('.vid')?.addEventListener('click',e=>{const b=e.currentTarget;if(b.classList.contains('on'))return;const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.v+'?autoplay=1';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.title='Vídeo';const d=document.createElement('div');d.className='vid on';d.append(f);b.replaceWith(d)});
 </script><script type="module" src="/comparar.js"></script></body></html>

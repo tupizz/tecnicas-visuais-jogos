@@ -1,3 +1,4 @@
+import { cabecalho } from './guia.js';
 import { cenas, tempo, reelURL, ocorrencias } from './cenas.js';
 import { ids } from './content.js';
 import { fontes } from './fontes.js';
@@ -96,7 +97,7 @@ export function paginaCena(c,estilo) {
     <meta name="description" content="${c.intro}"><link rel="canonical" href="${canon}">
     <meta property="og:title" content="${c.nome}"><meta property="og:url" content="${canon}">
     <meta property="og:image" content="${url}/img/${c.capa}-com.jpg">
-    <style>${estilo}</style></head><body><main class="cena">
+    <style>${estilo}</style><link rel="stylesheet" href="/guia.css"></head><body><main class="cena">${cabecalho()}
     <nav class="atalhos"><a href="/#cenas">Todas as cenas</a><a href="/#tecnicas">Buscar técnica</a></nav>
     <h1>${c.nome}</h1>
     <p><a href="${reelURL(c)}" ${externo}>Ver Reel de @${c.autor} ↗</a> · ${c.etapas.length} etapas${c.engine?' · '+c.engine:''}</p>

@@ -40,7 +40,9 @@ section{scroll-margin-top:18px}
 .observacao{font-size:14px;color:var(--muted-foreground);margin:10px 0 20px}
 @media(max-width:410px){.controle button{padding:8px;font-size:13px}}
 
-</style></head><body><main><nav class="voltar"><a class="topo" href="/#t-erosao">Todas as técnicas</a><a class="topo" href="/#cenas">Cenas</a></nav>
+</style><link rel="stylesheet" href="/guia.css"></head><body><main><nav class="principal" aria-label="Principal">
+  <a href="/">Biblioteca</a><a href="/#cenas">Cenas</a><a href="/glossario">Glossário</a><a href="/prompts">Prompts</a>
+</nav><nav class="voltar"><a class="topo" data-volta href="/#t-erosao">← Todas as técnicas</a><a class="topo" href="/prompts#erosao">Montar prompt →</a></nav>
 <h1>Erosão hidráulica</h1><p class="en">hydraulic erosion</p>
 <div class="g2"><div>
 <div class="prancha" data-id="erosao">
@@ -51,14 +53,15 @@ section{scroll-margin-top:18px}
   <span class="l">sem</span><span class="r">com</span></div>
   <div class="controle"><button type="button" data-corte="100">sem</button><button type="button" data-corte="50">Dividir</button><button type="button" data-corte="0">com</button></div></div>
 
-<h2>Repare</h2><p>Os sulcos descem e se juntam, como a água faria. Morro de ruído puro não tem esse desenho.</p></div>
+<h2>Repare</h2><p>Os sulcos descem e se juntam, como a água faria. Morro de ruído puro não tem esse desenho.</p><section class="contexto"><h2>Termos desta técnica</h2>
+    <details><summary>Semente de geração <span>Random seed</span></summary><p>Escolhe o ponto de partida da sequência de números pseudoaleatórios. Com o mesmo algoritmo, entradas e ordem de chamadas, dá para repetir um cenário.</p>
+    <a href="/glossario#semente">Exemplo e teste no jogo</a></details></section></div>
 <div><h2 style="margin-top:0">Como funciona</h2><ol><li>Comece com um terreno simples, feito de ruído.</li><li>Solte milhares de gotas virtuais. Cada uma desce pelo lado mais inclinado e ganha velocidade.</li><li>Gota rápida arranca terra; gota lenta deposita. Depois de muitas gotas, surgem vales, cristas e leques de terra.</li></ol>
 <h2>Quando usar</h2><dl><dt>Use</dt><dd>Montanhas vistas de longe ou exploradas a pé.</dd><dt>Evite</dt><dd>Terreno plano, ou refeito a cada quadro. Calcule uma vez e guarde.</dd><dt>Peso</dt><dd>Leve no celular, em estimativa</dd><dt>Jogos</dt><dd>Mundo aberto, voo, estratégia</dd></dl></div></div>
-<div class="g2"><div><h2>Como pedir para uma IA</h2><div class="ped"><p>Crie um mapa de altura de 512 por 512 com ruído e aplique erosão hidráulica por gotas: 70 mil gotas, com inércia, capacidade de carga, erosão, deposição e evaporação ajustáveis. Calcule uma vez, na criação do mundo, e guarde o resultado.</p><button class="cop" type="button">Copiar</button></div>
+<div class="g2"><div><h2>Como pedir para uma IA</h2><nav class="acoes" aria-label="Personalizar prompt"><a href="/prompts#erosao">Adicionar</a><a href="/prompts#erosao&amp;modo=corrigir">Corrigir</a><a href="/prompts#erosao&amp;modo=otimizar">Otimizar</a></nav><div class="ped"><p>Crie um mapa de altura de 512 por 512 com ruído e aplique erosão hidráulica por gotas: 70 mil gotas, com inércia, capacidade de carga, erosão, deposição e evaporação ajustáveis. Calcule uma vez, na criação do mundo, e guarde o resultado.</p><button class="cop" type="button">Copiar</button><div role="status"></div></div>
 <h2>Para ler</h2><p class="ref"><span class="mu">Job Talle</span><br><a href="https://jobtalle.com/simulating_hydraulic_erosion.html" target="_blank" rel="noopener">Simulating hydraulic erosion</a></p></div>
 <div><h2>Para ver</h2><button class="vid" type="button" data-v="eaXk97ujbPQ" aria-label="Tocar o vídeo Coding Adventure: Hydraulic Erosion"><img src="https://i.ytimg.com/vi/eaXk97ujbPQ/hqdefault.jpg" alt="" loading="lazy"></button><p class="cap"><a href="https://www.youtube.com/watch?v=eaXk97ujbPQ" target="_blank" rel="noopener">Coding Adventure: Hydraulic Erosion</a><br><span class="mu">Sebastian Lague, 5:19, em inglês</span></p></div></div>
 <nav class="nav"><a href="/t/ruido">Ruído procedural</a><a href="/t/wfc">Colapso de função de onda</a></nav>
-</main><script>
-for(const copiar of document.querySelectorAll('.cop'))copiar.addEventListener('click',async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(b.previousElementSibling.textContent);b.textContent='Copiado'}catch{b.textContent='Selecione o texto para copiar'}setTimeout(()=>b.textContent='Copiar',1800)});
+</main><script src="/comum.js"></script><script>
 document.querySelector('.vid')?.addEventListener('click',e=>{const b=e.currentTarget;if(b.classList.contains('on'))return;const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.v+'?autoplay=1';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.title='Vídeo';const d=document.createElement('div');d.className='vid on';d.append(f);b.replaceWith(d)});
 </script><script type="module" src="/comparar.js"></script></body></html>

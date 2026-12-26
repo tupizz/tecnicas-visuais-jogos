@@ -40,7 +40,9 @@ section{scroll-margin-top:18px}
 .observacao{font-size:14px;color:var(--muted-foreground);margin:10px 0 20px}
 @media(max-width:410px){.controle button{padding:8px;font-size:13px}}
 
-</style></head><body><main><nav class="voltar"><a class="topo" href="/#t-cor">Todas as técnicas</a><a class="topo" href="/#cenas">Cenas</a></nav>
+</style><link rel="stylesheet" href="/guia.css"></head><body><main><nav class="principal" aria-label="Principal">
+  <a href="/">Biblioteca</a><a href="/#cenas">Cenas</a><a href="/glossario">Glossário</a><a href="/prompts">Prompts</a>
+</nav><nav class="voltar"><a class="topo" data-volta href="/#t-cor">← Todas as técnicas</a><a class="topo" href="/prompts#cor">Montar prompt →</a></nav>
 <h1>Ajuste de cor</h1><p class="en">color grading · LUT</p>
 <div class="g2"><div>
 <div class="prancha" data-id="cor">
@@ -51,19 +53,21 @@ section{scroll-margin-top:18px}
   <span class="l">sem</span><span class="r">com</span></div>
   <div class="controle"><button type="button" data-corte="100">sem</button><button type="button" data-corte="50">Dividir</button><button type="button" data-corte="0">com</button></div></div>
 <p class="observacao">Ilustração didática da biblioteca. O resultado no jogo depende da implementação.</p>
-<h2>Repare</h2><p>A madeira ganha calor e a sombra puxa para o azul. Compare o tom do poste com o céu e confira se os dois continuam distintos.</p></div>
+<h2>Repare</h2><p>A madeira ganha calor e a sombra puxa para o azul. Compare o tom do poste com o céu e confira se os dois continuam distintos.</p><section class="contexto"><h2>Termos desta técnica</h2>
+    <details><summary>Conversão de tons <span>Tone mapping · ACES, Academy Color Encoding System</span></summary><p>Comprime a luminosidade da cena para o que a tela consegue mostrar. Uma curva inspirada em ACES cobre só parte desse sistema de cor.</p>
+    <a href="/glossario#tom">Exemplo e teste no jogo</a></details><details><summary>Tabela de conversão de cores <span>LUT · Look-Up Table</span></summary><p>Guarda cores de saída para um conjunto de cores de entrada. O jogo consulta a tabela e interpola as vizinhas.</p>
+    <a href="/glossario#lut">Exemplo e teste no jogo</a></details></section></div>
 <div><h2 style="margin-top:0">Como funciona</h2><ol><li>Acerte a exposição primeiro. Separe o que precisa continuar neutro.</li><li>Ajuste a relação entre as cores das sombras e as dos realces. Confira o efeito nos tons de pele e nos sinais do jogo.</li><li>Guarde a transformação em uma tabela de cores, ou LUT, se ela for se repetir. A curva de tons resolve outro problema, encaixar a luminosidade na tela.</li></ol>
 <h2>Quando usar</h2><dl><dt>Use</dt><dd>Unificar os tons de cenas gravadas em momentos diferentes.</dd><dt>Evite</dt><dd>Aplicar a mesma tabela em imagens preparadas para espaços de cor diferentes.</dd><dt>Peso</dt><dd>Leve no celular, em estimativa</dd><dt>Jogos</dt><dd>Aventura, cinema</dd></dl><h2>Como aplicar</h2><p>No Blender, teste Color Balance no compositor e confira a transformação de visualização escolhida. No Three.js, combine LUTPass e a transformação de saída na ordem esperada pela tabela. Evite converter a imagem para sRGB duas vezes.</p>
 <p>Compare com <a href="/t/aces">Tratamento de cor</a> · <a href="/t/grao">Grão de filme</a>.</p>
     <h2>Onde aparece</h2><p><a href="/cenas/cabine#etapa-16">Cabine na estrada · Tratamento de cor</a> <span class="mu">23,3 a 24,4 s</span></p><p><a href="/cenas/cerejeiras#etapa-9">Vale das cerejeiras · Acabamento cinematográfico</a> <span class="mu">39 s</span></p></div></div>
-<div class="g2"><div><h2>Como pedir para uma IA</h2><div class="ped"><p>Faça uma versão de fim de tarde com realces quentes e sombras frias. Preserve as áreas neutras e o contraste do telefone. Compare com a imagem sem ajuste usando a mesma curva de tons.</p><button class="cop" type="button">Copiar</button></div>
+<div class="g2"><div><h2>Como pedir para uma IA</h2><nav class="acoes" aria-label="Personalizar prompt"><a href="/prompts#cor">Adicionar</a><a href="/prompts#cor&amp;modo=corrigir">Corrigir</a><a href="/prompts#cor&amp;modo=otimizar">Otimizar</a></nav><div class="ped"><p>Faça uma versão de fim de tarde com realces quentes e sombras frias. Preserve as áreas neutras e o contraste do telefone. Compare com a imagem sem ajuste usando a mesma curva de tons.</p><button class="cop" type="button">Copiar</button><div role="status"></div></div>
 <h2>Para ler</h2><p class="ref"><span class="mu">Livro</span><br><a href="https://developer.nvidia.com/gpugems/gpugems2/part-iii-high-quality-rendering/chapter-24-using-lookup-tables-accelerate-color" target="_blank" rel="noopener">GPU Gems 2, cap. 24</a><br>Veja como guardar uma transformação de cor numa tabela de consulta (LUT).</p><p class="ref"><span class="mu">Documentação</span><br><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/post-process-effects-in-unreal-engine" target="_blank" rel="noopener">Unreal · Post Process Effects</a><br>Localize os controles de lente, exposição, cor e granulação.</p><p class="ref"><span class="mu">Documentação</span><br><a href="https://threejs.org/docs/pages/LUTPass.html" target="_blank" rel="noopener">Three.js · LUTPass</a><br>Controle quanto da transformação de cor entra na imagem pelo parâmetro intensity.</p><p class="ref"><span class="mu">Artigo</span><br><a href="https://catlikecoding.com/unity/tutorials/custom-srp/color-grading/" target="_blank" rel="noopener">Catlike Coding · Color Grading</a><br>Separe balanço de branco, contraste e curva de tons ao montar a tabela de cor.</p></div>
 <div><h2>Para ver</h2><a class="filme" href="https://www.instagram.com/reel/DhSbnuNoJoM/" target="_blank" rel="noopener">
     <img src="/img/foco-com.jpg" alt="" loading="lazy">
     <span>Ver Reel de @zonar_ai ↗</span></a>
     <p class="cap">Cabine na estrada · Tratamento de cor · cerca de 23,3 a 24,4 s</p></div></div>
 <nav class="nav"><a href="/t/flare">Reflexos na lente</a><a href="/t/grao">Grão de filme</a></nav>
-</main><script>
-for(const copiar of document.querySelectorAll('.cop'))copiar.addEventListener('click',async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(b.previousElementSibling.textContent);b.textContent='Copiado'}catch{b.textContent='Selecione o texto para copiar'}setTimeout(()=>b.textContent='Copiar',1800)});
+</main><script src="/comum.js"></script><script>
 document.querySelector('.vid')?.addEventListener('click',e=>{const b=e.currentTarget;if(b.classList.contains('on'))return;const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.v+'?autoplay=1';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.title='Vídeo';const d=document.createElement('div');d.className='vid on';d.append(f);b.replaceWith(d)});
 </script><script type="module" src="/comparar.js"></script></body></html>

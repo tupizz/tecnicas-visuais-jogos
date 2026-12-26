@@ -40,7 +40,9 @@ section{scroll-margin-top:18px}
 .observacao{font-size:14px;color:var(--muted-foreground);margin:10px 0 20px}
 @media(max-width:410px){.controle button{padding:8px;font-size:13px}}
 
-</style></head><body><main><nav class="voltar"><a class="topo" href="/#t-foco">Todas as técnicas</a><a class="topo" href="/#cenas">Cenas</a></nav>
+</style><link rel="stylesheet" href="/guia.css"></head><body><main><nav class="principal" aria-label="Principal">
+  <a href="/">Biblioteca</a><a href="/#cenas">Cenas</a><a href="/glossario">Glossário</a><a href="/prompts">Prompts</a>
+</nav><nav class="voltar"><a class="topo" data-volta href="/#t-foco">← Todas as técnicas</a><a class="topo" href="/prompts#foco">Montar prompt →</a></nav>
 <h1>Profundidade de campo</h1><p class="en">depth of field · DOF</p>
 <div class="g2"><div>
 <div class="prancha" data-id="foco">
@@ -51,19 +53,21 @@ section{scroll-margin-top:18px}
   <span class="l">sem</span><span class="r">com</span></div>
   <div class="controle"><button type="button" data-corte="100">sem</button><button type="button" data-corte="50">Dividir</button><button type="button" data-corte="0">com</button></div></div>
 <p class="observacao">Ilustração didática da biblioteca. O resultado no jogo depende da implementação.</p>
-<h2>Repare</h2><p>A borda do telefone continua nítida quando as árvores do fundo se desfazem. Compare com o desfoque uniforme.</p></div>
+<h2>Repare</h2><p>A borda do telefone continua nítida quando as árvores do fundo se desfazem. Compare com o desfoque uniforme.</p><section class="contexto"><h2>Termos desta técnica</h2>
+    <details><summary>Mapa de profundidade <span>Depth buffer · Z-buffer</span></summary><p>Guarda profundidades para decidir quais superfícies passam no teste de visibilidade. Em perspectiva, os números normalmente não representam metros diretamente.</p>
+    <a href="/glossario#profundidade">Exemplo e teste no jogo</a></details><details><summary>Profundidade de campo <span>DOF · Depth of Field</span></summary><p>A distância ao plano de foco determina quanto cada região perde nitidez. No desfoque uniforme, a distância não participa.</p>
+    <a href="/glossario#dof">Exemplo e teste no jogo</a></details></section></div>
 <div><h2 style="margin-top:0">Como funciona</h2><ol><li>Escolha a distância que deve ficar nítida.</li><li>Quanto mais um ponto se afasta da faixa de foco, maior pode ficar o círculo que ele forma na imagem.</li><li>Teste os cabos finos contra o céu. Vazamentos do fundo nas bordas denunciam um filtro por profundidade mal ajustado.</li></ol>
 <h2>Quando usar</h2><dl><dt>Use</dt><dd>Destacar o telefone de uma estrada movimentada.</dd><dt>Evite</dt><dd>Desfocar o caminho enquanto a pessoa precisa dirigir.</dd><dt>Peso</dt><dd>Médio no celular, em estimativa</dd><dt>Jogos</dt><dd>Fotografia, narrativa</dd></dl><h2>Como aplicar</h2><p>Na câmera do Blender, ative Depth of Field, defina o telefone como Focus Object e reduza o F-Stop aos poucos. Em tempo real, prefira reservar o efeito para cenas dirigidas. A comparação separa apenas duas camadas.</p>
 <p>Compare com <a href="/t/blur">Desfoque uniforme</a>.</p>
     <h2>Onde aparece</h2><p><a href="/cenas/cabine#etapa-10">Cabine na estrada · Profundidade de campo</a> <span class="mu">20,8 s</span></p></div></div>
-<div class="g2"><div><h2>Como pedir para uma IA</h2><div class="ped"><p>Trave o foco no telefone e abra a lente até a estrada perder detalhe. Preserve o contorno do fone e confira se as luzes distantes não vazam na frente dele. Mantenha o enquadramento.</p><button class="cop" type="button">Copiar</button></div>
+<div class="g2"><div><h2>Como pedir para uma IA</h2><nav class="acoes" aria-label="Personalizar prompt"><a href="/prompts#foco">Adicionar</a><a href="/prompts#foco&amp;modo=corrigir">Corrigir</a><a href="/prompts#foco&amp;modo=otimizar">Otimizar</a></nav><div class="ped"><p>Trave o foco no telefone e abra a lente até a estrada perder detalhe. Preserve o contorno do fone e confira se as luzes distantes não vazam na frente dele. Mantenha o enquadramento.</p><button class="cop" type="button">Copiar</button><div role="status"></div></div>
 <h2>Para ler</h2><p class="ref"><span class="mu">Livro</span><br><a href="https://pbr-book.org/4ed/Cameras_and_Film/Projective_Camera_Models" target="_blank" rel="noopener">PBRT 4, Projective Camera Models</a><br>Use a projeção e o modelo de lente fina como base para entender a câmera.</p><p class="ref"><span class="mu">Livro</span><br><a href="https://developer.nvidia.com/gpugems/gpugems/part-iv-image-processing/chapter-23-depth-field-survey-techniques" target="_blank" rel="noopener">GPU Gems, cap. 23</a><br>Compare o desfoque por profundidade com a simulação de uma lente.</p><p class="ref"><span class="mu">Documentação</span><br><a href="https://docs.blender.org/manual/en/latest/render/cameras.html" target="_blank" rel="noopener">Blender · Cameras</a><br>Localize o objeto de foco e compare a profundidade de campo em duas aberturas.</p><p class="ref"><span class="mu">Artigo</span><br><a href="https://bartwronski.com/2014/12/09/designing-a-next-generation-post-effects-pipeline/" target="_blank" rel="noopener">B. Wroński · Designing a next-generation post-effects pipeline</a><br>Entenda por que a ordem das operações de câmera interfere na imagem final.</p></div>
 <div><h2>Para ver</h2><a class="filme" href="https://www.instagram.com/reel/DhSbnuNoJoM/" target="_blank" rel="noopener">
     <img src="/img/foco-com.jpg" alt="" loading="lazy">
     <span>Ver Reel de @zonar_ai ↗</span></a>
     <p class="cap">Cabine na estrada · Profundidade de campo · cerca de 20,8 s</p></div></div>
 <nav class="nav"><a href="/t/bruma">Bruma por distância</a><a href="/t/blur">Desfoque uniforme</a></nav>
-</main><script>
-for(const copiar of document.querySelectorAll('.cop'))copiar.addEventListener('click',async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(b.previousElementSibling.textContent);b.textContent='Copiado'}catch{b.textContent='Selecione o texto para copiar'}setTimeout(()=>b.textContent='Copiar',1800)});
+</main><script src="/comum.js"></script><script>
 document.querySelector('.vid')?.addEventListener('click',e=>{const b=e.currentTarget;if(b.classList.contains('on'))return;const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.v+'?autoplay=1';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.title='Vídeo';const d=document.createElement('div');d.className='vid on';d.append(f);b.replaceWith(d)});
 </script><script type="module" src="/comparar.js"></script></body></html>

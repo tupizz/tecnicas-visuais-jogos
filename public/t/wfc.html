@@ -40,7 +40,9 @@ section{scroll-margin-top:18px}
 .observacao{font-size:14px;color:var(--muted-foreground);margin:10px 0 20px}
 @media(max-width:410px){.controle button{padding:8px;font-size:13px}}
 
-</style></head><body><main><nav class="voltar"><a class="topo" href="/#t-wfc">Todas as técnicas</a><a class="topo" href="/#cenas">Cenas</a></nav>
+</style><link rel="stylesheet" href="/guia.css"></head><body><main><nav class="principal" aria-label="Principal">
+  <a href="/">Biblioteca</a><a href="/#cenas">Cenas</a><a href="/glossario">Glossário</a><a href="/prompts">Prompts</a>
+</nav><nav class="voltar"><a class="topo" data-volta href="/#t-wfc">← Todas as técnicas</a><a class="topo" href="/prompts#wfc">Montar prompt →</a></nav>
 <h1>Colapso de função de onda</h1><p class="en">wave function collapse</p>
 <div class="g2"><div>
 <div class="prancha" data-id="wfc">
@@ -51,14 +53,19 @@ section{scroll-margin-top:18px}
   <span class="l">sem</span><span class="r">com</span></div>
   <div class="controle"><button type="button" data-corte="100">sem</button><button type="button" data-corte="50">Dividir</button><button type="button" data-corte="0">com</button></div></div>
 
-<h2>Repare</h2><p>À esquerda as ruas morrem no meio do nada. À direita toda rua continua na peça ao lado.</p></div>
+<h2>Repare</h2><p>À esquerda as ruas morrem no meio do nada. À direita toda rua continua na peça ao lado.</p><section class="contexto"><h2>Termos desta técnica</h2>
+    <details><summary>Processador <span>CPU · Central Processing Unit</span></summary><p>Executa a lógica do jogo e prepara instruções para desenhar cada quadro.</p>
+    <a href="/glossario#cpu">Exemplo e teste no jogo</a></details><details><summary>Semente de geração <span>Random seed</span></summary><p>Escolhe o ponto de partida da sequência de números pseudoaleatórios. Com o mesmo algoritmo, entradas e ordem de chamadas, dá para repetir um cenário.</p>
+    <a href="/glossario#semente">Exemplo e teste no jogo</a></details><details><summary>Escolha por vizinhança <span>WFC · Wave Function Collapse</span></summary><p>Cada casa do mapa começa com opções de peças. Uma escolha elimina possibilidades incompatíveis nas vizinhas, e a restrição se propaga.</p>
+    <a href="/glossario#wfc">Exemplo e teste no jogo</a></details><details><summary>Malha de navegação <span>NavMesh · Navigation Mesh</span></summary><p>Descreve a área em que o agente pode planejar uma rota. A passagem entre regiões conectadas orienta a busca de caminho.</p>
+    <a href="/glossario#navmesh">Exemplo e teste no jogo</a></details><details><summary>Ponto de retorno <span>Checkpoint · save state</span></summary><p>Registra o estado necessário para retomar a partida, como região, posição segura e portas que já abriram.</p>
+    <a href="/glossario#checkpoint">Exemplo e teste no jogo</a></details></section></div>
 <div><h2 style="margin-top:0">Como funciona</h2><ol><li>Defina as peças e quais lados combinam: rua com rua, grama com grama.</li><li>No começo, cada casa do tabuleiro pode ser qualquer peça. Escolha a casa com menos opções e sorteie uma.</li><li>Corte das vizinhas as peças que não encaixam mais e repita. Se uma casa ficar sem opção, volte atrás ou recomece.</li></ol>
 <h2>Quando usar</h2><dl><dt>Use</dt><dd>Cidades, vilas e masmorras montadas com peças que precisam encaixar.</dd><dt>Evite</dt><dd>Quando o lugar tem de ser igual a um real, ou contar uma história exata.</dd><dt>Peso</dt><dd>Leve no celular, em estimativa</dd><dt>Jogos</dt><dd>Construção, estratégia, roguelike. <a href="https://en.wikipedia.org/wiki/Model_synthesis" target="_blank" rel="noopener">Townscaper, Bad North, Caves of Qud</a></dd></dl></div></div>
-<div class="g2"><div><h2>Como pedir para uma IA</h2><div class="ped"><p>Monte um bairro de 20 por 20 com wave function collapse. Peças: reta, curva, T, cruzamento, fim de rua e lote. Cada lado tem um tipo (rua ou grama), e só tipos iguais se tocam. Se houver contradição, recomece com outra semente.</p><button class="cop" type="button">Copiar</button></div>
+<div class="g2"><div><h2>Como pedir para uma IA</h2><nav class="acoes" aria-label="Personalizar prompt"><a href="/prompts#wfc">Adicionar</a><a href="/prompts#wfc&amp;modo=corrigir">Corrigir</a><a href="/prompts#wfc&amp;modo=otimizar">Otimizar</a></nav><div class="ped"><p>Monte um bairro de 20 por 20 com wave function collapse. Peças: reta, curva, T, cruzamento, fim de rua e lote. Cada lado tem um tipo (rua ou grama), e só tipos iguais se tocam. Se houver contradição, recomece com outra semente.</p><button class="cop" type="button">Copiar</button><div role="status"></div></div>
 <h2>Para ler</h2><p class="ref"><span class="mu">Boris the Brave</span><br><a href="https://www.boristhebrave.com/2020/04/13/wave-function-collapse-explained/" target="_blank" rel="noopener">Wave Function Collapse Explained</a></p></div>
 <div><h2>Para ver</h2><button class="vid" type="button" data-v="2SuvO4Gi7uY" aria-label="Tocar o vídeo Superpositions, Sudoku, the Wave Function Collapse algorithm"><img src="https://i.ytimg.com/vi/2SuvO4Gi7uY/hqdefault.jpg" alt="" loading="lazy"></button><p class="cap"><a href="https://www.youtube.com/watch?v=2SuvO4Gi7uY" target="_blank" rel="noopener">Superpositions, Sudoku, the Wave Function Collapse algorithm</a><br><span class="mu">Martin Donald, 14:28, em inglês</span></p></div></div>
 <nav class="nav"><a href="/t/erosao">Erosão hidráulica</a><a href="/t/splat">Mistura de texturas</a></nav>
-</main><script>
-for(const copiar of document.querySelectorAll('.cop'))copiar.addEventListener('click',async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(b.previousElementSibling.textContent);b.textContent='Copiado'}catch{b.textContent='Selecione o texto para copiar'}setTimeout(()=>b.textContent='Copiar',1800)});
+</main><script src="/comum.js"></script><script>
 document.querySelector('.vid')?.addEventListener('click',e=>{const b=e.currentTarget;if(b.classList.contains('on'))return;const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.v+'?autoplay=1';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.title='Vídeo';const d=document.createElement('div');d.className='vid on';d.append(f);b.replaceWith(d)});
 </script><script type="module" src="/comparar.js"></script></body></html>

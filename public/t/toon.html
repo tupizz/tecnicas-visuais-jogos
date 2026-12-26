@@ -40,7 +40,9 @@ section{scroll-margin-top:18px}
 .observacao{font-size:14px;color:var(--muted-foreground);margin:10px 0 20px}
 @media(max-width:410px){.controle button{padding:8px;font-size:13px}}
 
-</style></head><body><main><nav class="voltar"><a class="topo" href="/#t-toon">Todas as técnicas</a><a class="topo" href="/#cenas">Cenas</a></nav>
+</style><link rel="stylesheet" href="/guia.css"></head><body><main><nav class="principal" aria-label="Principal">
+  <a href="/">Biblioteca</a><a href="/#cenas">Cenas</a><a href="/glossario">Glossário</a><a href="/prompts">Prompts</a>
+</nav><nav class="voltar"><a class="topo" data-volta href="/#t-toon">← Todas as técnicas</a><a class="topo" href="/prompts#toon">Montar prompt →</a></nav>
 <h1>Desenho animado</h1><p class="en">cel shading + contorno</p>
 <div class="g2"><div>
 <div class="prancha" data-id="toon">
@@ -51,14 +53,15 @@ section{scroll-margin-top:18px}
   <span class="l">sem</span><span class="r">com</span></div>
   <div class="controle"><button type="button" data-corte="100">sem</button><button type="button" data-corte="50">Dividir</button><button type="button" data-corte="0">com</button></div></div>
 
-<h2>Repare</h2><p>A sombra tem borda seca, e a linha preta separa o boneco do fundo mesmo em tela pequena.</p></div>
+<h2>Repare</h2><p>A sombra tem borda seca, e a linha preta separa o boneco do fundo mesmo em tela pequena.</p><section class="contexto"><h2>Termos desta técnica</h2>
+    <details><summary>Programa de fragmentos <span>Fragment shader · pixel shader</span></summary><p>Calcula a contribuição de uma parte da superfície para a imagem. Um pixel pode receber vários fragmentos.</p>
+    <a href="/glossario#fragmentos">Exemplo e teste no jogo</a></details></section></div>
 <div><h2 style="margin-top:0">Como funciona</h2><ol><li>Calcule a luz normalmente.</li><li>Em vez de um degradê, use poucos degraus: claro, meio e sombra.</li><li>Desenhe o contorno. Um jeito comum é repetir o modelo um pouco maior, em preto e virado do avesso.</li></ol>
 <h2>Quando usar</h2><dl><dt>Use</dt><dd>Estilo próprio, leitura rápida em tela pequena, envelhece bem.</dd><dt>Evite</dt><dd>Quando a meta é parecer foto.</dd><dt>Peso</dt><dd>Leve no celular, em estimativa</dd><dt>Jogos</dt><dd>Luta, aventura. <a href="https://gdcvault.com/play/1022031/" target="_blank" rel="noopener">Guilty Gear Xrd</a></dd></dl></div></div>
-<div class="g2"><div><h2>Como pedir para uma IA</h2><div class="ped"><p>Faça cel shading com 3 tons por cor. A sombra deve ser uma cor mais fria, não preta. Contorno de 2 a 3 pixels, constante na tela, e um brilho seco só no metal.</p><button class="cop" type="button">Copiar</button></div>
+<div class="g2"><div><h2>Como pedir para uma IA</h2><nav class="acoes" aria-label="Personalizar prompt"><a href="/prompts#toon">Adicionar</a><a href="/prompts#toon&amp;modo=corrigir">Corrigir</a><a href="/prompts#toon&amp;modo=otimizar">Otimizar</a></nav><div class="ped"><p>Faça cel shading com 3 tons por cor. A sombra deve ser uma cor mais fria, não preta. Contorno de 2 a 3 pixels, constante na tela, e um brilho seco só no metal.</p><button class="cop" type="button">Copiar</button><div role="status"></div></div>
 <h2>Para ler</h2><p class="ref"><span class="mu">Roystan</span><br><a href="https://roystan.net/articles/toon-shader/" target="_blank" rel="noopener">Toon Shader</a></p></div>
 <div><h2>Para ver</h2><button class="vid" type="button" data-v="GGTTHOpUQDE" aria-label="Tocar o vídeo How we built the toon shading"><img src="https://i.ytimg.com/vi/GGTTHOpUQDE/hqdefault.jpg" alt="" loading="lazy"></button><p class="cap"><a href="https://www.youtube.com/watch?v=GGTTHOpUQDE" target="_blank" rel="noopener">How we built the toon shading</a><br><span class="mu">Unity, 10:08, em inglês</span></p></div></div>
 <nav class="nav"><a href="/t/sss">Luz que atravessa</a><a href="/t/ibl">Luz do ambiente</a></nav>
-</main><script>
-for(const copiar of document.querySelectorAll('.cop'))copiar.addEventListener('click',async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(b.previousElementSibling.textContent);b.textContent='Copiado'}catch{b.textContent='Selecione o texto para copiar'}setTimeout(()=>b.textContent='Copiar',1800)});
+</main><script src="/comum.js"></script><script>
 document.querySelector('.vid')?.addEventListener('click',e=>{const b=e.currentTarget;if(b.classList.contains('on'))return;const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.v+'?autoplay=1';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.title='Vídeo';const d=document.createElement('div');d.className='vid on';d.append(f);b.replaceWith(d)});
 </script><script type="module" src="/comparar.js"></script></body></html>

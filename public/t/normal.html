@@ -40,7 +40,9 @@ section{scroll-margin-top:18px}
 .observacao{font-size:14px;color:var(--muted-foreground);margin:10px 0 20px}
 @media(max-width:410px){.controle button{padding:8px;font-size:13px}}
 
-</style></head><body><main><nav class="voltar"><a class="topo" href="/#t-normal">Todas as técnicas</a><a class="topo" href="/#cenas">Cenas</a></nav>
+</style><link rel="stylesheet" href="/guia.css"></head><body><main><nav class="principal" aria-label="Principal">
+  <a href="/">Biblioteca</a><a href="/#cenas">Cenas</a><a href="/glossario">Glossário</a><a href="/prompts">Prompts</a>
+</nav><nav class="voltar"><a class="topo" data-volta href="/#t-normal">← Todas as técnicas</a><a class="topo" href="/prompts#normal">Montar prompt →</a></nav>
 <h1>Relevo pela luz</h1><p class="en">normal mapping</p>
 <div class="g2"><div>
 <div class="prancha" data-id="normal">
@@ -51,16 +53,17 @@ section{scroll-margin-top:18px}
   <span class="l">sem</span><span class="r">com</span></div>
   <div class="controle"><button type="button" data-corte="100">sem</button><button type="button" data-corte="50">Dividir</button><button type="button" data-corte="0">com</button></div></div>
 <p class="observacao">Ilustração didática da biblioteca. O resultado no jogo depende da implementação.</p>
-<h2>Repare</h2><p>A borda de cima dos tijolos pega luz e a de baixo escurece. A parede continua plana.</p></div>
+<h2>Repare</h2><p>A borda de cima dos tijolos pega luz e a de baixo escurece. A parede continua plana.</p><section class="contexto"><h2>Termos desta técnica</h2>
+    <details><summary>Mapa de normais <span>Normal map</span></summary><p>Muda a direção que a luz considera em cada ponto. As saliências continuam dentro do contorno original.</p>
+    <a href="/glossario#normal">Exemplo e teste no jogo</a></details></section></div>
 <div><h2 style="margin-top:0">Como funciona</h2><ol><li>Cada pixel de uma imagem especial guarda uma direção, não uma cor. Por isso ela costuma ser azulada.</li><li>O shader usa essa direção no lugar da direção real da superfície plana.</li><li>A luz clareia um lado da junta e escurece o outro. O olho entende como relevo.</li></ol>
 <h2>Quando usar</h2><dl><dt>Use</dt><dd>Reboco, tijolo, madeira, tecido. É o primeiro passo do realismo.</dd><dt>Evite</dt><dd>Relevo fundo visto de lado: o contorno continua plano.</dd><dt>Peso</dt><dd>Leve no celular, em estimativa</dd><dt>Jogos</dt><dd>Praticamente todo jogo 3D realista</dd></dl><h2>Como aplicar</h2><p>Na rocha, compare o contorno contra o céu. O normalMap de MeshStandardMaterial altera a orientação usada na luz. O parallax também desloca a leitura da textura. Para mudar a borda da pedra, mova os vértices com displacementMap. Se o sulco parecer saltado, confira a orientação do canal verde.</p>
 <p>Compare com <a href="/t/deslocamento">Deslocamento da superfície</a> · <a href="/t/parallax">Relevo com profundidade</a>.</p>
     <h2>Onde aparece</h2><p><a href="/cenas/cachoeira#etapa-1">Cabana e cachoeira · Pedra irregular</a> <span class="mu">6 s</span></p></div></div>
-<div class="g2"><div><h2>Como pedir para uma IA</h2><div class="ped"><p>Adicione normal map ao tijolo, com juntas de 1 cm de fundo e textura fina na face. Confira se o relevo não está invertido: com luz vindo de cima, a borda de cima do tijolo deve ficar clara.</p><button class="cop" type="button">Copiar</button></div>
+<div class="g2"><div><h2>Como pedir para uma IA</h2><nav class="acoes" aria-label="Personalizar prompt"><a href="/prompts#normal">Adicionar</a><a href="/prompts#normal&amp;modo=corrigir">Corrigir</a><a href="/prompts#normal&amp;modo=otimizar">Otimizar</a></nav><div class="ped"><p>Adicione normal map ao tijolo, com juntas de 1 cm de fundo e textura fina na face. Confira se o relevo não está invertido: com luz vindo de cima, a borda de cima do tijolo deve ficar clara.</p><button class="cop" type="button">Copiar</button><div role="status"></div></div>
 <h2>Para ler</h2><p class="ref"><span class="mu">Livro</span><br><a href="https://pbr-book.org/4ed/Textures_and_Materials/Texture_Interface_and_Basic_Textures" target="_blank" rel="noopener">PBRT 4, Texture Interface and Basic Textures</a><br>Veja como localizar pontos de uma textura e misturar duas entradas com um peso.</p><p class="ref"><span class="mu">Documentação</span><br><a href="https://threejs.org/docs/pages/MeshStandardMaterial.html" target="_blank" rel="noopener">Three.js · MeshStandardMaterial</a><br>Confira quais mapas alteram a geometria, a resposta à luz ou a emissão.</p><p class="ref"><span class="mu">Artigo</span><br><a href="https://catlikecoding.com/unity/tutorials/advanced-rendering/surface-displacement/" target="_blank" rel="noopener">Catlike Coding · Surface Displacement</a><br>Compare as silhuetas antes e depois de aumentar a quantidade de vértices.</p><p class="ref"><span class="mu">LearnOpenGL</span><br><a href="https://learnopengl.com/Advanced-Lighting/Normal-Mapping" target="_blank" rel="noopener">Normal Mapping</a></p></div>
 <div><h2>Para ver</h2><button class="vid" type="button" data-v="6_-NNKc4lrk" aria-label="Tocar o vídeo Shader Fundamentals: Normal Mapping"><img src="https://i.ytimg.com/vi/6_-NNKc4lrk/hqdefault.jpg" alt="" loading="lazy"></button><p class="cap"><a href="https://www.youtube.com/watch?v=6_-NNKc4lrk" target="_blank" rel="noopener">Shader Fundamentals: Normal Mapping</a><br><span class="mu">Dan Game Dev, 10:13, em inglês</span></p></div></div>
 <nav class="nav"><a href="/t/interior">Interior falso</a><a href="/t/parallax">Relevo com profundidade</a></nav>
-</main><script>
-for(const copiar of document.querySelectorAll('.cop'))copiar.addEventListener('click',async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(b.previousElementSibling.textContent);b.textContent='Copiado'}catch{b.textContent='Selecione o texto para copiar'}setTimeout(()=>b.textContent='Copiar',1800)});
+</main><script src="/comum.js"></script><script>
 document.querySelector('.vid')?.addEventListener('click',e=>{const b=e.currentTarget;if(b.classList.contains('on'))return;const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.v+'?autoplay=1';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.title='Vídeo';const d=document.createElement('div');d.className='vid on';d.append(f);b.replaceWith(d)});
 </script><script type="module" src="/comparar.js"></script></body></html>

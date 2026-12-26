@@ -40,7 +40,9 @@ section{scroll-margin-top:18px}
 .observacao{font-size:14px;color:var(--muted-foreground);margin:10px 0 20px}
 @media(max-width:410px){.controle button{padding:8px;font-size:13px}}
 
-</style></head><body><main><nav class="voltar"><a class="topo" href="/#t-blur">Todas as técnicas</a><a class="topo" href="/#cenas">Cenas</a></nav>
+</style><link rel="stylesheet" href="/guia.css"></head><body><main><nav class="principal" aria-label="Principal">
+  <a href="/">Biblioteca</a><a href="/#cenas">Cenas</a><a href="/glossario">Glossário</a><a href="/prompts">Prompts</a>
+</nav><nav class="voltar"><a class="topo" data-volta href="/#t-blur">← Todas as técnicas</a><a class="topo" href="/prompts#blur">Montar prompt →</a></nav>
 <h1>Desfoque uniforme</h1><p class="en">blur · image filtering</p>
 <div class="g2"><div>
 <div class="prancha" data-id="blur">
@@ -51,19 +53,22 @@ section{scroll-margin-top:18px}
   <span class="l">sem</span><span class="r">com</span></div>
   <div class="controle"><button type="button" data-corte="100">sem</button><button type="button" data-corte="50">Dividir</button><button type="button" data-corte="0">com</button></div></div>
 <p class="observacao">Ilustração didática da biblioteca. O resultado no jogo depende da implementação.</p>
-<h2>Repare</h2><p>O telefone e a estrada perdem nitidez juntos. Esta é uma escolha para a comparação. O Reel identifica apenas desfoque.</p></div>
+<h2>Repare</h2><p>O telefone e a estrada perdem nitidez juntos. Esta é uma escolha para a comparação. O Reel identifica apenas desfoque.</p><section class="contexto"><h2>Termos desta técnica</h2>
+    <details><summary>Taxa de preenchimento <span>Fill rate</span></summary><p>É a capacidade de processar ou gravar pixels por unidade de tempo. Cobrir uma tela maior pode esgotá-la mesmo com pouca geometria.</p>
+    <a href="/glossario#fill-rate">Exemplo e teste no jogo</a></details><details><summary>Memória da imagem <span>Framebuffer · render target</span></summary><p>Agrupa destinos de desenho, como cor e profundidade. Um passe pode guardar a vista numa textura para o próximo passe ler.</p>
+    <a href="/glossario#framebuffer">Exemplo e teste no jogo</a></details><details><summary>Profundidade de campo <span>DOF · Depth of Field</span></summary><p>A distância ao plano de foco determina quanto cada região perde nitidez. No desfoque uniforme, a distância não participa.</p>
+    <a href="/glossario#dof">Exemplo e teste no jogo</a></details></section></div>
 <div><h2 style="margin-top:0">Como funciona</h2><ol><li>Para cada ponto da imagem, recolha as cores vizinhas.</li><li>Dê mais peso às cores próximas e faça uma média. Aumentar o raio apaga detalhes maiores.</li><li>Compare uma letra e uma nuvem. A borda da letra costuma acusar o excesso primeiro.</li></ol>
 <h2>Quando usar</h2><dl><dt>Use</dt><dd>Suavizar uma imagem de fundo ou uma camada de efeito.</dd><dt>Evite</dt><dd>Aplicar depois da interface ou supor que todo blur depende de movimento.</dd><dt>Peso</dt><dd>Médio no celular, em estimativa</dd><dt>Jogos</dt><dd>Menus, transições</dd></dl><h2>Como aplicar</h2><p>Como exercício, no compositor do Blender adicione Blur com filtro Gaussian e o mesmo alcance em X e Y. Em tempo real, separe o filtro em uma passagem horizontal e outra vertical. Teste resolução menor para fundos muito desfocados.</p>
 <p>Compare com <a href="/t/foco">Profundidade de campo</a>.</p>
     <h2>Onde aparece</h2><p><a href="/cenas/cabine#etapa-14">Cabine na estrada · Desfoque</a> <span class="mu">23,3 a 24,4 s</span></p></div></div>
-<div class="g2"><div><h2>Como pedir para uma IA</h2><div class="ped"><p>Mostre uma versão com desfoque gaussiano uniforme e outra limpa. Mantenha a mesma abertura e exposição. Aplique o filtro antes da interface e permita regular o raio.</p><button class="cop" type="button">Copiar</button></div>
+<div class="g2"><div><h2>Como pedir para uma IA</h2><nav class="acoes" aria-label="Personalizar prompt"><a href="/prompts#blur">Adicionar</a><a href="/prompts#blur&amp;modo=corrigir">Corrigir</a><a href="/prompts#blur&amp;modo=otimizar">Otimizar</a></nav><div class="ped"><p>Mostre uma versão com desfoque gaussiano uniforme e outra limpa. Mantenha a mesma abertura e exposição. Aplique o filtro antes da interface e permita regular o raio.</p><button class="cop" type="button">Copiar</button><div role="status"></div></div>
 <h2>Para ler</h2><p class="ref"><span class="mu">Livro</span><br><a href="https://developer.nvidia.com/gpugems/gpugems/part-iv-image-processing/chapter-21-real-time-glow" target="_blank" rel="noopener">GPU Gems, cap. 21</a><br>Aprenda a separar, borrar e recombinar o brilho. É a base do filtro digital.</p><p class="ref"><span class="mu">Documentação</span><br><a href="https://docs.blender.org/manual/en/latest/compositing/types/filter/blur/blur.html" target="_blank" rel="noopener">Blender · Blur</a><br>Observe como o filtro e as dimensões horizontal e vertical mudam o desfoque.</p><p class="ref"><span class="mu">Artigo</span><br><a href="https://catlikecoding.com/unity/tutorials/advanced-rendering/bloom/" target="_blank" rel="noopener">Catlike Coding · Bloom</a><br>Teste como a resolução e o corte dos pontos luminosos alteram o brilho.</p></div>
 <div><h2>Para ver</h2><a class="filme" href="https://www.instagram.com/reel/DhSbnuNoJoM/" target="_blank" rel="noopener">
     <img src="/img/foco-com.jpg" alt="" loading="lazy">
     <span>Ver Reel de @zonar_ai ↗</span></a>
     <p class="cap">Cabine na estrada · Desfoque · cerca de 23,3 a 24,4 s</p></div></div>
 <nav class="nav"><a href="/t/foco">Profundidade de campo</a><a href="/t/halation">Halo avermelhado</a></nav>
-</main><script>
-for(const copiar of document.querySelectorAll('.cop'))copiar.addEventListener('click',async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(b.previousElementSibling.textContent);b.textContent='Copiado'}catch{b.textContent='Selecione o texto para copiar'}setTimeout(()=>b.textContent='Copiar',1800)});
+</main><script src="/comum.js"></script><script>
 document.querySelector('.vid')?.addEventListener('click',e=>{const b=e.currentTarget;if(b.classList.contains('on'))return;const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.v+'?autoplay=1';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.title='Vídeo';const d=document.createElement('div');d.className='vid on';d.append(f);b.replaceWith(d)});
 </script><script type="module" src="/comparar.js"></script></body></html>

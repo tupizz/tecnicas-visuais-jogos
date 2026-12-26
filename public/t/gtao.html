@@ -40,7 +40,9 @@ section{scroll-margin-top:18px}
 .observacao{font-size:14px;color:var(--muted-foreground);margin:10px 0 20px}
 @media(max-width:410px){.controle button{padding:8px;font-size:13px}}
 
-</style></head><body><main><nav class="voltar"><a class="topo" href="/#t-gtao">Todas as técnicas</a><a class="topo" href="/#cenas">Cenas</a></nav>
+</style><link rel="stylesheet" href="/guia.css"></head><body><main><nav class="principal" aria-label="Principal">
+  <a href="/">Biblioteca</a><a href="/#cenas">Cenas</a><a href="/glossario">Glossário</a><a href="/prompts">Prompts</a>
+</nav><nav class="voltar"><a class="topo" data-volta href="/#t-gtao">← Todas as técnicas</a><a class="topo" href="/prompts#gtao">Montar prompt →</a></nav>
 <h1>Oclusão por horizontes</h1><p class="en">ground-truth ambient occlusion · GTAO</p>
 <div class="g2"><div>
 <div class="prancha" data-id="gtao">
@@ -51,19 +53,23 @@ section{scroll-margin-top:18px}
   <span class="l">sem oclusão</span><span class="r">com oclusão</span></div>
   <div class="controle"><button type="button" data-corte="100">sem oclusão</button><button type="button" data-corte="50">Dividir</button><button type="button" data-corte="0">com oclusão</button></div></div>
 <p class="observacao">Ilustração didática da biblioteca. O resultado no jogo depende da implementação.</p>
-<h2>Repare</h2><p>Olhe nas frestas e no pé dos blocos. A mancha acompanha o encontro das superfícies. O desenho indica onde procurar o efeito, sem calcular GTAO.</p></div>
+<h2>Repare</h2><p>Olhe nas frestas e no pé dos blocos. A mancha acompanha o encontro das superfícies. O desenho indica onde procurar o efeito, sem calcular GTAO.</p><section class="contexto"><h2>Termos desta técnica</h2>
+    <details><summary>Processador gráfico <span>GPU · Graphics Processing Unit</span></summary><p>Processa em paralelo a geometria, a luz e as cores que formam a imagem.</p>
+    <a href="/glossario#gpu">Exemplo e teste no jogo</a></details><details><summary>Mapa de profundidade <span>Depth buffer · Z-buffer</span></summary><p>Guarda profundidades para decidir quais superfícies passam no teste de visibilidade. Em perspectiva, os números normalmente não representam metros diretamente.</p>
+    <a href="/glossario#profundidade">Exemplo e teste no jogo</a></details><details><summary>Oclusão na imagem <span>SSAO · Screen Space Ambient Occlusion</span></summary><p>Estima quanto da luz ambiente a vizinhança bloqueia a partir de pontos próximos na imagem e de suas profundidades.</p>
+    <a href="/glossario#ssao">Exemplo e teste no jogo</a></details><details><summary>Oclusão por horizontes <span>GTAO · Ground-Truth Ambient Occlusion</span></summary><p>Estima a abertura em torno de um ponto procurando obstáculos em cortes da imagem. Continua limitada pelo que a câmera vê.</p>
+    <a href="/glossario#gtao">Exemplo e teste no jogo</a></details></section></div>
 <div><h2 style="margin-top:0">Como funciona</h2><ol><li>Use a profundidade da cena e a orientação da superfície para estimar quanto do ambiente ela consegue ver.</li><li>Em vários cortes ao redor do ponto, procure os ângulos em que a vizinhança esconde o horizonte. Integre a parte visível levando em conta a inclinação local.</li><li>Uma SSAO simples conta amostras bloqueadas. O GTAO estima a integral a partir desses horizontes. Ambos perdem o que a câmera não vê. Uma textura gravada conserva detalhes estáticos, mas ignora objetos novos.</li></ol>
 <h2>Quando usar</h2><dl><dt>Use</dt><dd>Acentuar o contato de peças móveis com o cenário.</dd><dt>Evite</dt><dd>Usar raio grande em grades finas ou escurecer o sol direto.</dd><dt>Peso</dt><dd>Pesado no celular, em estimativa</dd><dt>Jogos</dt><dd>Interiores, arquitetura</dd></dl><h2>Como aplicar</h2><p>No Three.js com WebGPU, alimente o nó GTAO com profundidade, normais e câmera. Examine a oclusão sozinha antes de aplicá-la à luz indireta. Ajuste raio, espessura e amostras em volta de objetos finos. No celular, experimente primeiro uma textura gravada.</p>
 <p>Compare com <a href="/t/ao">Sombra das frestas</a>.</p>
     <h2>Onde aparece</h2><p><a href="/cenas/cachoeira#etapa-6">Cabana e cachoeira · Oclusão GTAO</a> <span class="mu">23 s</span></p></div></div>
-<div class="g2"><div><h2>Como pedir para uma IA</h2><div class="ped"><p>Compare oclusão desligada, SSAO e GTAO com a mesma luz e escala. Mostre a contribuição indireta isolada e gire a câmera perto de uma grade para achar halos e perda de contato nas bordas da tela.</p><button class="cop" type="button">Copiar</button></div>
+<div class="g2"><div><h2>Como pedir para uma IA</h2><nav class="acoes" aria-label="Personalizar prompt"><a href="/prompts#gtao">Adicionar</a><a href="/prompts#gtao&amp;modo=corrigir">Corrigir</a><a href="/prompts#gtao&amp;modo=otimizar">Otimizar</a></nav><div class="ped"><p>Compare oclusão desligada, SSAO e GTAO com a mesma luz e escala. Mostre a contribuição indireta isolada e gire a câmera perto de uma grade para achar halos e perda de contato nas bordas da tela.</p><button class="cop" type="button">Copiar</button><div role="status"></div></div>
 <h2>Para ler</h2><p class="ref"><span class="mu">Livro</span><br><a href="https://developer.nvidia.com/gpugems/gpugems2/part-ii-shading-lighting-and-shadows/chapter-14-dynamic-ambient-occlusion-and" target="_blank" rel="noopener">GPU Gems 2, cap. 14</a><br>Compare a oclusão calculada na superfície do modelo com a estimada na tela.</p><p class="ref"><span class="mu">Documentação</span><br><a href="https://threejs.org/docs/pages/GTAONode.html" target="_blank" rel="noopener">Three.js · GTAONode</a><br>Consulte o nó de oclusão para WebGPU e ajuste seu raio e número de amostras.</p><p class="ref"><span class="mu">Artigo</span><br><a href="https://github.com/GameTechDev/XeGTAO#readme" target="_blank" rel="noopener">Intel · XeGTAO</a><br>Leia como a implementação estima o horizonte e filtra o ruído sem perder detalhes.</p></div>
 <div><h2>Para ver</h2><a class="filme" href="https://www.instagram.com/reel/DhPKVtHNrFF/" target="_blank" rel="noopener">
     <img src="/img/fluxo-com.jpg" alt="" loading="lazy">
     <span>Ver Reel de @twentyai.xyz ↗</span></a>
     <p class="cap">Cabana e cachoeira · Oclusão GTAO · cerca de 23 s</p></div></div>
 <nav class="nav"><a href="/t/pcss">Penumbra variável</a><a href="/t/fluxo">Mapa de fluxo</a></nav>
-</main><script>
-for(const copiar of document.querySelectorAll('.cop'))copiar.addEventListener('click',async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(b.previousElementSibling.textContent);b.textContent='Copiado'}catch{b.textContent='Selecione o texto para copiar'}setTimeout(()=>b.textContent='Copiar',1800)});
+</main><script src="/comum.js"></script><script>
 document.querySelector('.vid')?.addEventListener('click',e=>{const b=e.currentTarget;if(b.classList.contains('on'))return;const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.v+'?autoplay=1';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.title='Vídeo';const d=document.createElement('div');d.className='vid on';d.append(f);b.replaceWith(d)});
 </script><script type="module" src="/comparar.js"></script></body></html>

@@ -72,7 +72,7 @@ termo('tempo','cadencia','Cadência dos quadros','Frame pacing',
   'Descreve a regularidade com que os quadros aparecem na tela. Intervalos desiguais fazem uma câmera suave parecer dar pequenos saltos.',
   'Gire a câmera a uma velocidade constante e registre os intervalos de apresentação junto com o tempo gasto para produzir cada quadro.',
   'Compare a distribuição e os picos. A média de FPS pode esconder uma pausa longa ou uma fila de imagens prontas.',
-  'quaternion lod clipmap','ritmo','stutter engasga da trancos microtravadas movimento aos pulos','camera');
+  'quaternion lod clipmap','ritmo','stutter engasga da trancos microtravadas movimento irregular','camera');
 termo('tempo','perfil','Análise de desempenho','Profiling · profiler',
   'Mede onde o jogo gasta tempo e memória durante uma ação concreta.',
   'Grave o mesmo caminho pelo bosque antes e depois de mudar a vegetação. Separe a primeira visita das seguintes, quando os arquivos já estão em memória.',
@@ -168,12 +168,12 @@ termo('imagem','taa','Suavização temporal','TAA · Temporal Anti-Aliasing',
   'Combina amostras do quadro atual com o histórico de imagens anteriores para estabilizar detalhes finos.',
   'Experimente nas folhas que cintilam ao caminhar. Confira se o movimento dos galhos também chega ao cálculo que reaproveita o histórico.',
   'Procure um rastro atrás de objetos rápidos e nas bordas recém-reveladas. Compare em movimento, com a mesma resolução.',
-  'aa vento carpas','serrilha','ghosting rastro imagem fantasma borrão','piso');
+  'aa vento carpas','serrilha','aa ghosting rastro imagem fantasma borrão','piso');
 termo('imagem','msaa','Suavização por múltiplas amostras','MSAA · Multisample Anti-Aliasing',
   'Amostra a cobertura de uma borda em vários pontos do pixel. Ajuda principalmente no contorno dos triângulos.',
   'Compare o corrimão modelado com um fio pintado numa textura. Os dois podem reagir de forma diferente ao mesmo ajuste.',
   'Observe a memória dos alvos de desenho e as bordas das folhas recortadas. O filtro pode deixar a textura interna intacta.',
-  'aa recorte','serrilha','anti aliasing serrinha borda denteada');
+  'aa recorte','serrilha','aa anti aliasing serrinha borda denteada');
 termo('imagem','alfa','Recorte por transparência','Alpha test · alpha cutout',
   'Usa um limite para manter ou descartar cada fragmento. Uma folha pode ter contorno recortado sem misturar o fundo em cada ponto.',
   'Deixe passar o céu entre os folíolos da palmeira e aplique o mesmo recorte na sombra.',
@@ -214,12 +214,12 @@ termo('material','ssao','Oclusão na imagem','SSAO · Screen Space Ambient Occlu
   'Estima quanto da luz ambiente a vizinhança bloqueia a partir de pontos próximos na imagem e de suas profundidades.',
   'Escureça o contato entre caixas e piso. Para uma sensação de peso, mantenha as faces abertas claras.',
   'Leve a caixa até a borda da tela. A contribuição de um vizinho pode sumir quando ele sai de vista.',
-  'ao gtao raiz','ssao','sombra de contato parece que flutua ambient occlusion');
+  'ao gtao raiz','ssao','ao sombra de contato parece que flutua ambient occlusion');
 termo('material','gtao','Oclusão por horizontes','GTAO · Ground-Truth Ambient Occlusion',
   'Estima a abertura em torno de um ponto procurando obstáculos em cortes da imagem. Continua limitada pelo que a câmera vê.',
   'Compare o encontro de duas paredes com o SSAO atual. Mantenha a escala das frestas igual e varie a quantidade de direções amostradas.',
   'Inspecione ruído em movimento, manchas atrás de objetos finos e tempo de GPU. Um filtro forte pode apagar os contatos que você queria.',
-  'gtao ao','intel','sombra em frestas oclusao ambiente');
+  'gtao ao','intel','ao sombra em frestas oclusao ambiente');
 termo('material','pcf','Filtragem de sombra','PCF · Percentage-Closer Filtering',
   'Compara a profundidade do ponto com várias amostras do mapa de sombras e calcula a fração iluminada.',
   'Use uma área de busca fixa para suavizar os degraus na sombra de uma grade.',

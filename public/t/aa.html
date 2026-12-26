@@ -40,7 +40,9 @@ section{scroll-margin-top:18px}
 .observacao{font-size:14px;color:var(--muted-foreground);margin:10px 0 20px}
 @media(max-width:410px){.controle button{padding:8px;font-size:13px}}
 
-</style></head><body><main><nav class="voltar"><a class="topo" href="/#t-aa">Todas as técnicas</a><a class="topo" href="/#cenas">Cenas</a></nav>
+</style><link rel="stylesheet" href="/guia.css"></head><body><main><nav class="principal" aria-label="Principal">
+  <a href="/">Biblioteca</a><a href="/#cenas">Cenas</a><a href="/glossario">Glossário</a><a href="/prompts">Prompts</a>
+</nav><nav class="voltar"><a class="topo" data-volta href="/#t-aa">← Todas as técnicas</a><a class="topo" href="/prompts#aa">Montar prompt →</a></nav>
 <h1>Bordas limpas</h1><p class="en">anti-aliasing, MSAA, TAA</p>
 <div class="g2"><div>
 <div class="prancha" data-id="aa">
@@ -51,14 +53,19 @@ section{scroll-margin-top:18px}
   <span class="l">sem</span><span class="r">com</span></div>
   <div class="controle"><button type="button" data-corte="100">sem</button><button type="button" data-corte="50">Dividir</button><button type="button" data-corte="0">com</button></div></div>
 
-<h2>Repare</h2><p>Os fios somem em pedaços à esquerda. À direita são contínuos. O exemplo está exagerado para ficar visível.</p></div>
+<h2>Repare</h2><p>Os fios somem em pedaços à esquerda. À direita são contínuos. O exemplo está exagerado para ficar visível.</p><section class="contexto"><h2>Termos desta técnica</h2>
+    <details><summary>Versões menores da textura <span>Mipmaps · mipmapping</span></summary><p>Uma sequência de imagens reduzidas representa a mesma superfície quando ela ocupa poucos pixels.</p>
+    <a href="/glossario#mipmaps">Exemplo e teste no jogo</a></details><details><summary>Superfícies em disputa <span>Z-fighting</span></summary><p>Duas faces quase no mesmo plano se alternam na imagem porque o teste de profundidade não consegue separá-las de modo estável.</p>
+    <a href="/glossario#z-fighting">Exemplo e teste no jogo</a></details><details><summary>Cintilação no movimento <span>Temporal aliasing</span></summary><p>Um detalhe menor que um pixel pode aparecer em um quadro e desaparecer no seguinte quando a câmera muda de posição.</p>
+    <a href="/glossario#aliasing">Exemplo e teste no jogo</a></details><details><summary>Suavização temporal <span>TAA · Temporal Anti-Aliasing</span></summary><p>Combina amostras do quadro atual com o histórico de imagens anteriores para estabilizar detalhes finos.</p>
+    <a href="/glossario#taa">Exemplo e teste no jogo</a></details><details><summary>Suavização por múltiplas amostras <span>MSAA · Multisample Anti-Aliasing</span></summary><p>Amostra a cobertura de uma borda em vários pontos do pixel. Ajuda principalmente no contorno dos triângulos.</p>
+    <a href="/glossario#msaa">Exemplo e teste no jogo</a></details></section></div>
 <div><h2 style="margin-top:0">Como funciona</h2><ol><li>Cada pixel escolhe uma cor só. Uma linha fina passa por meio pixel e vira degrau.</li><li>MSAA testa vários pontos por pixel nas bordas dos objetos e tira a média.</li><li>TAA muda um pouco o ponto a cada quadro e mistura com os anteriores. Resolve mais casos, mas pode deixar rastro.</li></ol>
 <h2>Quando usar</h2><dl><dt>Use</dt><dd>Fios, grades, telhas e folhas que tremem ao andar.</dd><dt>Evite</dt><dd>TAA pode borrar movimento rápido. No celular, MSAA costuma ser boa troca.</dd><dt>Peso</dt><dd>Leve no celular, em estimativa</dd><dt>Jogos</dt><dd>Todo jogo 3D. TAA: <a href="https://www.adriancourreges.com/blog/2016/09/09/doom-2016-graphics-study/" target="_blank" rel="noopener">DOOM (2016)</a></dd></dl></div></div>
-<div class="g2"><div><h2>Como pedir para uma IA</h2><div class="ped"><p>Ative MSAA 4x. Nas folhas e grades, use alpha to coverage. Gere mipmaps e filtro anisotrópico 8x nas texturas do chão. Confira com a câmera andando devagar, porque o problema aparece no movimento.</p><button class="cop" type="button">Copiar</button></div>
+<div class="g2"><div><h2>Como pedir para uma IA</h2><nav class="acoes" aria-label="Personalizar prompt"><a href="/prompts#aa">Adicionar</a><a href="/prompts#aa&amp;modo=corrigir">Corrigir</a><a href="/prompts#aa&amp;modo=otimizar">Otimizar</a></nav><div class="ped"><p>Ative MSAA 4x. Nas folhas e grades, use alpha to coverage. Gere mipmaps e filtro anisotrópico 8x nas texturas do chão. Confira com a câmera andando devagar, porque o problema aparece no movimento.</p><button class="cop" type="button">Copiar</button><div role="status"></div></div>
 <h2>Para ler</h2><p class="ref"><span class="mu">LearnOpenGL</span><br><a href="https://learnopengl.com/Advanced-OpenGL/Anti-Aliasing" target="_blank" rel="noopener">Anti Aliasing</a></p></div>
 <div><h2>Para ver</h2><button class="vid" type="button" data-v="WG8w9Yg5B3g" aria-label="Tocar o vídeo Tech Focus: TAA, Blessing Or Curse?"><img src="https://i.ytimg.com/vi/WG8w9Yg5B3g/hqdefault.jpg" alt="" loading="lazy"></button><p class="cap"><a href="https://www.youtube.com/watch?v=WG8w9Yg5B3g" target="_blank" rel="noopener">Tech Focus: TAA, Blessing Or Curse?</a><br><span class="mu">Digital Foundry, 28:04, em inglês</span></p></div></div>
 <nav class="nav"><a href="/t/aces">Tratamento de cor</a><a href="/t/quaternion">Giro sem travar</a></nav>
-</main><script>
-for(const copiar of document.querySelectorAll('.cop'))copiar.addEventListener('click',async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(b.previousElementSibling.textContent);b.textContent='Copiado'}catch{b.textContent='Selecione o texto para copiar'}setTimeout(()=>b.textContent='Copiar',1800)});
+</main><script src="/comum.js"></script><script>
 document.querySelector('.vid')?.addEventListener('click',e=>{const b=e.currentTarget;if(b.classList.contains('on'))return;const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.v+'?autoplay=1';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.title='Vídeo';const d=document.createElement('div');d.className='vid on';d.append(f);b.replaceWith(d)});
 </script><script type="module" src="/comparar.js"></script></body></html>

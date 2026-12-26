@@ -40,7 +40,9 @@ section{scroll-margin-top:18px}
 .observacao{font-size:14px;color:var(--muted-foreground);margin:10px 0 20px}
 @media(max-width:410px){.controle button{padding:8px;font-size:13px}}
 
-</style></head><body><main><nav class="voltar"><a class="topo" href="/#t-grao">Todas as técnicas</a><a class="topo" href="/#cenas">Cenas</a></nav>
+</style><link rel="stylesheet" href="/guia.css"></head><body><main><nav class="principal" aria-label="Principal">
+  <a href="/">Biblioteca</a><a href="/#cenas">Cenas</a><a href="/glossario">Glossário</a><a href="/prompts">Prompts</a>
+</nav><nav class="voltar"><a class="topo" data-volta href="/#t-grao">← Todas as técnicas</a><a class="topo" href="/prompts#grao">Montar prompt →</a></nav>
 <h1>Grão de filme</h1><p class="en">film grain</p>
 <div class="g2"><div>
 <div class="prancha" data-id="grao">
@@ -51,19 +53,21 @@ section{scroll-margin-top:18px}
   <span class="l">sem</span><span class="r">com</span></div>
   <div class="controle"><button type="button" data-corte="100">sem</button><button type="button" data-corte="50">Dividir</button><button type="button" data-corte="0">com</button><button type="button" class="tocar">Animar</button></div></div>
 <p class="observacao">Ilustração didática da biblioteca. O resultado no jogo depende da implementação.</p>
-<h2>Repare</h2><p>Observe uma faixa lisa do céu. Os pontos mudam de lugar entre os quadros, sem deslocar as bordas da cabine.</p></div>
+<h2>Repare</h2><p>Observe uma faixa lisa do céu. Os pontos mudam de lugar entre os quadros, sem deslocar as bordas da cabine.</p><section class="contexto"><h2>Termos desta técnica</h2>
+    <details><summary>Cintilação no movimento <span>Temporal aliasing</span></summary><p>Um detalhe menor que um pixel pode aparecer em um quadro e desaparecer no seguinte quando a câmera muda de posição.</p>
+    <a href="/glossario#aliasing">Exemplo e teste no jogo</a></details><details><summary>Tabela de conversão de cores <span>LUT · Look-Up Table</span></summary><p>Guarda cores de saída para um conjunto de cores de entrada. O jogo consulta a tabela e interpola as vizinhas.</p>
+    <a href="/glossario#lut">Exemplo e teste no jogo</a></details></section></div>
 <div><h2 style="margin-top:0">Como funciona</h2><ol><li>Na película, a estrutura do material fotossensível deixa uma textura visível.</li><li>Para sugerir esse resultado, sobreponha uma variação fina de luminosidade. Ajuste a intensidade conforme a região da imagem.</li><li>Troque o padrão ao longo do tempo. Se ele ficar preso à tela, lembra sujeira no monitor.</li></ol>
 <h2>Quando usar</h2><dl><dt>Use</dt><dd>Unir uma composição com elementos muito lisos.</dd><dt>Evite</dt><dd>Ruído forte sobre texto pequeno. A compressão de vídeo pode borrar o quadro.</dd><dt>Peso</dt><dd>Leve no celular, em estimativa</dd><dt>Jogos</dt><dd>Cinema, terror</dd></dl><h2>Como aplicar</h2><p>No Unreal, regule Film Grain Intensity em Post Process e compare sombras e realces. Para celular, experimente uma textura de ruído pequena com deslocamentos por quadro. A ilustração amplia o ruído digital para mostrar a diferença. O capítulo cobre a etapa de cor que o antecede.</p>
 
     <h2>Onde aparece</h2><p><a href="/cenas/cabine#etapa-17">Cabine na estrada · Grão de filme</a> <span class="mu">23,3 a 24,4 s</span></p></div></div>
-<div class="g2"><div><h2>Como pedir para uma IA</h2><div class="ped"><p>Acrescente grão monocromático fino à cena já tratada, antes de desenhar a interface. Varie a amostra no tempo e reduza o peso nos brancos. Inclua uma pausa e uma chave para comparar o céu.</p><button class="cop" type="button">Copiar</button></div>
+<div class="g2"><div><h2>Como pedir para uma IA</h2><nav class="acoes" aria-label="Personalizar prompt"><a href="/prompts#grao">Adicionar</a><a href="/prompts#grao&amp;modo=corrigir">Corrigir</a><a href="/prompts#grao&amp;modo=otimizar">Otimizar</a></nav><div class="ped"><p>Acrescente grão monocromático fino à cena já tratada, antes de desenhar a interface. Varie a amostra no tempo e reduza o peso nos brancos. Inclua uma pausa e uma chave para comparar o céu.</p><button class="cop" type="button">Copiar</button><div role="status"></div></div>
 <h2>Para ler</h2><p class="ref"><span class="mu">Livro</span><br><a href="https://developer.nvidia.com/gpugems/gpugems2/part-iii-high-quality-rendering/chapter-24-using-lookup-tables-accelerate-color" target="_blank" rel="noopener">GPU Gems 2, cap. 24</a><br>Veja como guardar uma transformação de cor numa tabela de consulta (LUT).</p><p class="ref"><span class="mu">Documentação</span><br><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/post-process-effects-in-unreal-engine" target="_blank" rel="noopener">Unreal · Post Process Effects</a><br>Localize os controles de lente, exposição, cor e granulação.</p><p class="ref"><span class="mu">Artigo</span><br><a href="https://alasdairnewson.github.io/research/film-grain/" target="_blank" rel="noopener">Newson e colegas · Film Grain Rendering</a><br>Compare uma simulação dos grãos de prata com ruído digital adicionado à imagem.</p></div>
 <div><h2>Para ver</h2><a class="filme" href="https://www.instagram.com/reel/DhSbnuNoJoM/" target="_blank" rel="noopener">
     <img src="/img/foco-com.jpg" alt="" loading="lazy">
     <span>Ver Reel de @zonar_ai ↗</span></a>
     <p class="cap">Cabine na estrada · Grão de filme · cerca de 23,3 a 24,4 s</p></div></div>
 <nav class="nav"><a href="/t/cor">Ajuste de cor</a><a href="/t/emissao">Material emissivo</a></nav>
-</main><script>
-for(const copiar of document.querySelectorAll('.cop'))copiar.addEventListener('click',async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(b.previousElementSibling.textContent);b.textContent='Copiado'}catch{b.textContent='Selecione o texto para copiar'}setTimeout(()=>b.textContent='Copiar',1800)});
+</main><script src="/comum.js"></script><script>
 document.querySelector('.vid')?.addEventListener('click',e=>{const b=e.currentTarget;if(b.classList.contains('on'))return;const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.v+'?autoplay=1';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.title='Vídeo';const d=document.createElement('div');d.className='vid on';d.append(f);b.replaceWith(d)});
 </script><script type="module" src="/comparar.js"></script></body></html>
