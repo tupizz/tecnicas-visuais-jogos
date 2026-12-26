@@ -20,6 +20,10 @@ O botão de sol ou lua alterna o tema e guarda a preferência no navegador.
 O [editor de prompts](https://tecnicas-visuais-jogos.vercel.app/prompts#vento) oferece pedidos para adicionar, corrigir ou otimizar uma técnica no projeto atual.
 Também dá para pedir recursos de jogo como [uma patrulha](https://tecnicas-visuais-jogos.vercel.app/prompts#patrulha) ou [um ponto de retorno](https://tecnicas-visuais-jogos.vercel.app/prompts#checkpoint).
 
+O [guia Matsynth](https://tecnicas-visuais-jogos.vercel.app/matsynth) compara casca, piso e chuva com duas sementes.
+As [receitas e instruções de geração](render/matsynth/README.md) ficam separadas da aplicação.
+O visualizador lê mapas prontos e aproxima a iluminação localmente.
+
 O fragmento do endereço guarda a busca e os filtros ou as opções do pedido.
 O campo livre da cena entra só na prévia e na cópia, sem gravação local ou envio a um serviço de IA.
 Se a cópia automática falhar, o texto fica selecionado para a cópia manual.
@@ -77,6 +81,7 @@ Se o módulo estiver fora do projeto, indique o caminho do arquivo de entrada em
 ```sh
 node test/navegador.mjs https://tecnicas-visuais-jogos.vercel.app ../evidencias
 node test/laboratorio.mjs https://tecnicas-visuais-jogos.vercel.app ../evidencias
+node test/matsynth.mjs https://tecnicas-visuais-jogos.vercel.app ../evidencias
 ```
 
 O primeiro teste percorre as cinco cenas, confere os controles e a área de transferência e grava as telas e o resultado em JSON.
@@ -89,6 +94,8 @@ O segundo teste visita os 61 links diretos, altera cada desenho e compara a imag
 Ele registra em JSON as leituras, as entradas usadas e o resultado de cada comparação.
 As quatro pranchas mostram os pares para a revisão visual.
 O teste também confere navegação, temas, pausa e descarte da cena fora da tela.
+
+O terceiro confere as seis amostras do guia, luz, mapas, escala, busca, temas, pedidos por engine e recuperação de uma falha de rede simulada.
 
 ## Limites
 
