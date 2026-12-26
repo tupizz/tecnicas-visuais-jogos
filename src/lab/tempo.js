@@ -15,9 +15,9 @@ function lotes({robo,caixa,texto,borda,linha},itens,selecionado,agrupar){
   return chamadas;
 }
 function setores({caixa,forma,pinheiro,linha,borda,texto},x,tech){
-  const r=sorteio(1);let n=0;
+  let n=0;
   for(let i=0;i<7;i++){
-    const vis=abs(x-i)<2,ini=10+100*i;
+    const vis=abs(x-i)<2,ini=10+100*i,r=sorteio(1+i*223);
     if(vis)n++;
     caixa(ini,40,96,275,vis?'#264f49':'#1a222a');
     for(let j=0;j<12;j++){
@@ -74,7 +74,7 @@ export const tempo={
     }),
   cadencia:estudo('Os dois robôs chegam juntos. Aumente a irregularidade para ver o segundo segurar a pose e saltar à frente. Os traços marcam as entregas.', ['Irregularidade',56,92,'%'],
     ({grade,robo,linha,texto},a,b,m,t)=>{
-      grade();const f=(.305+t/4)%1;
+      grade();const f=min(1,(.305+t/4)%1.12);
       for(let j=0;j<2;j++){
         const y=98+j*161,col=j?ambar:verde;
         texto(j?'Irregular':'Regular',40,y-45,col);let pos=0;
@@ -126,13 +126,17 @@ export const tempo={
     ({c,ponto,caixa,texto},a,b,heat)=>{
       const pts=Array.from({length:7},(_,i)=>[360+(i-3)*(100-a)*.98,180+sin(i*3.8)*(100-a)*.84]);
       let pico=0;
+      const mapa=['','#21506a','#278579','#63bf7b','#d8d956','#ffa33c','#ec6848','#fa3358'];
       for(let y=0;y<360;y+=5)for(let x=0;x<720;x+=5){
         const k=pts.filter(([u,v])=>(x-u)**2+(y-v)**2<78**2).length;
         pico=max(pico,k);
-        if(heat&&k)caixa(x,y,5,5,['','#21506a','#278579','#63bf7b','#d8d956','#ffa33c','#ec6848','#fa3358'][k]);
+        if(heat&&k)caixa(x,y,5,5,mapa[k]);
       }
       if(!heat)pts.forEach(([x,y],i)=>ponto(x,y,78,paleta[i%4]+'88'));
-      else for(let i=1;i<=7;i++)texto(i,260+i*26,330,i>=pico?ambar:gelo);
+      else for(let i=1;i<=7;i++){
+        const x=360+(i-4)*56;
+        caixa(x-26,278,52,9,mapa[i]);texto(i,x,320,i===pico?ambar:gelo,25,'center');
+      }
       return [pico,'camadas no pico','Amostras em uma grade de 5 em 5'];
     },{modo:'Mapa de calor'}),
   'fill-rate':estudo('Dobre a largura e a altura do desenho. Conte os pontos a preencher por quadro. Aumentar a resolução pesa nos dois eixos.', ['Largura',96,240,'px',32,16],

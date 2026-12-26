@@ -97,7 +97,7 @@ export const jogo={
       d.texto(['','Patrulha','Perseguição','Perseguição','Retorno','Patrulha'][a],360,58,gelo,29,'center');
       return [abs(g-x),'distância ao alvo','Alcance de 260 unidades'];
     },{acao:'Avançar'}),
-  navmesh:estudo('Mude a abertura na barreira. O robô procura a menor sequência de regiões livres até a bandeira. Veja por onde ainda é possível passar.', ['Passagem na linha',2,7,'',1],
+  navmesh:estudo('Mude a abertura na barreira. O robô procura a menor sequência de regiões livres até a bandeira. Veja por onde ainda é possível passar.', ['Passagem na linha',4,7,'',1],
     ({caixa,borda,linha,robo,forma,ponto},a,b,m)=>{
       const {bloqueios,rota}=caminho(a),xy=i=>[118+44*(i%12),48+44*floor(i/12)];
       for(let i=0;i<84;i++){

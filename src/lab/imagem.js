@@ -49,9 +49,10 @@ export const imagem={
         const u=p(i,j),v=p(i+1,j),w=p(i+1,j+1),z=p(i,j+1);
         if(!fio)forma('hsl(174 50% '+(24+27*(v[1]-u[1])/43+3*j)+'%)',...u,...v,...w,...z);
         for(const q of [u,v,w])linha(...z,...q,gelo,1.6);
-        linha(...u,...v,gelo,1.6);linha(...v,...w,gelo,1.6);ponto(...u,3.7,ambar);
+        linha(...u,...v,gelo,1.6);linha(...v,...w,gelo,1.6);
       }
-      return [91,'vértices','144 triângulos · contagem fixa'];
+      for(let j=0;j<=6;j++)for(let i=0;i<=12;i++)ponto(...p(i,j),3.7,ambar);
+      return [a,'cm de elevação','91 vértices e 144 triângulos'];
     },{modo:'Só malha'}),
   fragmentos:estudo('Aumente a frequência da cor dentro do triângulo. Os três vértices ficam onde estão.', ['Faixas',5,18,'',1],
     ({c,grade,forma,caixa,ponto},a)=>{

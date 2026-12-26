@@ -55,7 +55,7 @@ export const mundo={
       grade();
       // Bits N, L, S, O. Domínios das peças permitidas e propagação de restrições.
       const pecas=[3,6,12,9,5,10],w=6,h=3;
-      const cel=Array.from({length:w*h},(_,i)=>i===7||i===8?[5,10]:pecas);
+      const cel=Array.from({length:w*h},(_,i)=>i===7?[5,10,3]:i===8?[5,10]:pecas);
       cel[6]=[ [0,10,5,3][a] ];
       let mudou=true;
       while(mudou){
@@ -75,7 +75,7 @@ export const mundo={
           for(let j=0;j<4;j++)if((1<<j)&p)linha(u,v,u+sin(j*PI/2)*(op.length===1?50:12),v-cos(j*PI/2)*(op.length===1?50:12),i===6?verde:gelo,op.length===1?13:5);
         });
       });
-      return [cel.reduce((s,o)=>s+6-o.length,0),'opções excluídas','A primeira peça fica em verde'];
+      return [cel.reduce((s,o)=>s+6-o.length,0),'opções excluídas',['','Saídas para os lados','Saídas para cima e para baixo','Curva para cima e à direita'][a]];
     }),
   atratores:estudo('Desloque a nuvem de pontos. Cada extremidade cresce na direção média dos pontos próximos que ainda estão livres.', ['Centro da copa',41,79,'%',21],
     ({grade,linha,ponto,oval},a)=>{
