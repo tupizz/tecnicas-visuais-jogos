@@ -1,0 +1,15 @@
+matsynth 1
+name casca
+scan casca
+engine bark
+seed 17
+size_m 1
+crit_width 142
+knots 5
+lean 0.3
+depth_max 0.009
+col_face 0.25 0.104 0.048
+col_inner 0.54 0.27 0.097
+col_edge 0.46 0.27 0.124
+col_furrow 0.054 0.024 0.018
+col_wood 0.41 0.26 0.127

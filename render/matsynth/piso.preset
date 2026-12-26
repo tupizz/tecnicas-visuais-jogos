@@ -1,0 +1,19 @@
+matsynth 1
+name piso
+scan piso
+engine masonry
+seed 17
+size_m 2
+bond ashlar
+courses 8
+aspect 1.65
+irregular 0.24
+joint_w 4.5
+corner 22
+chip 0.7
+wet 0
+stone0 0.098 0.129 0.165
+stone1 0.256 0.229 0.192
+stone2 0.42 0.375 0.292
+mortar 0.057 0.065 0.072
+plaster_col 0.68 0.61 0.49
