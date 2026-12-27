@@ -1,6 +1,6 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Reflexos na lente (lens flare · ghosts): como funciona</title>
-<meta name="description" content="Parte da luz reflete entre as superfícies da lente e chega à imagem por outros caminhos."><link rel="canonical" href="https://tecnicas-visuais-jogos.vercel.app/t/flare">
-<meta property="og:title" content="Reflexos na lente: como funciona"><meta property="og:description" content="Sol baixo ou farol em uma câmera que pede reflexos de lente."><meta property="og:image" content="https://tecnicas-visuais-jogos.vercel.app/img/flare.jpg"><meta property="og:url" content="https://tecnicas-visuais-jogos.vercel.app/t/flare"><meta name="twitter:card" content="summary_large_image">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lens reflections (lens flare · ghosts): how it works</title>
+<meta name="description" content="Part of the light reflects between the lens surfaces and reaches the image by other paths."><link rel="canonical" href="https://tecnicas-visuais-jogos.vercel.app/t/flare"><link rel="alternate" hreflang="en" href="https://tecnicas-visuais-jogos.vercel.app/t/flare"><link rel="alternate" hreflang="pt-BR" href="https://tecnicas-visuais-jogos.vercel.app/pt/t/flare"><link rel="alternate" hreflang="x-default" href="https://tecnicas-visuais-jogos.vercel.app/t/flare">
+<meta property="og:title" content="Lens reflections: how it works"><meta property="og:description" content="A low sun or a headlight in a camera that calls for lens reflections."><meta property="og:image" content="https://tecnicas-visuais-jogos.vercel.app/img/flare.jpg"><meta property="og:url" content="https://tecnicas-visuais-jogos.vercel.app/t/flare"><meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="pt_BR"><meta name="twitter:card" content="summary_large_image">
 <style>
 :root{color-scheme:light dark;--background:#fff;--foreground:#171717;--muted-foreground:#5f6368;--border:#dcdee1;--secondary:#eff1f3;--secondary-foreground:#171717;--accent:#e0e4e8;--accent-foreground:#171717;--primary:#171717;--primary-foreground:#fff;--ring:#2563eb;--radius:10px}
 @media(prefers-color-scheme:dark){:root{--background:#131517;--foreground:#eceef0;--muted-foreground:#a2a8ae;--border:#2f3438;--secondary:#24282c;--secondary-foreground:#eceef0;--accent:#343a40;--accent-foreground:#fff;--primary:#eceef0;--primary-foreground:#131517;--ring:#7aa7ff}}
@@ -40,38 +40,39 @@ section{scroll-margin-top:18px}
 .observacao{font-size:14px;color:var(--muted-foreground);margin:10px 0 20px}
 @media(max-width:410px){.controle button{padding:8px;font-size:13px}}
 
-</style><link rel="stylesheet" href="/guia.css"><script src="/tema.js"></script></head><body><main><nav class="principal" aria-label="Principal">
-  <a href="/"><svg width="27" height="27" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2 26 9v11l-12 6-12-6V9zm0 24V15L2 9m12 6 12-6M8 6l12 6v6"/></svg>Biblioteca</a><a href="/#cenas">Cenas</a><a href="/glossario">Glossário</a><a href="/prompts">Prompts</a>
-<button type="button" data-tema aria-label="Ativar tema claro" title="Ativar tema claro">
+</style><link rel="stylesheet" href="/guia.css"><script src="/tema.js"></script></head><body><main><nav class="principal" aria-label="Main">
+  <a href="/"><svg width="27" height="27" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2 26 9v11l-12 6-12-6V9zm0 24V15L2 9m12 6 12-6M8 6l12 6v6"/></svg>Library</a><a href="/#cenas">Scenes</a><a href="/glossario">Glossary</a><a href="/prompts">Prompts</a>
+<a class="idioma" data-idioma="pt" href="/pt/t/flare" hreflang="pt-BR" title="Ver em português" aria-label="PT, ver em português" lang="pt-BR">PT</a>
+<button type="button" data-tema aria-label="Use light theme" title="Use light theme">
   <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
     <g><circle cx="12" cy="12" r="4"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/></g>
     <path d="M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12Z"/>
   </svg></button>
-</nav><nav class="voltar"><a class="topo" data-volta href="/#t-flare">← Todas as técnicas</a><a class="topo" href="/prompts#flare">Montar prompt →</a></nav>
-<h1>Reflexos na lente</h1><p class="en">lens flare · ghosts</p>
+</nav><nav class="voltar"><a class="topo" data-volta href="/#t-flare">← All techniques</a><a class="topo" href="/prompts#flare">Build a prompt →</a></nav>
+<h1>Lens reflections</h1><p class="en">lens flare · ghosts</p>
 <div class="g2"><div>
 <div class="prancha" data-id="flare">
   <div class="cmp">
-  <img src="/img/flare-com.jpg" width="960" height="800" alt="Reflexos na lente, com">
-  <img class="sem" src="/img/flare-sem.jpg" width="960" height="800" alt="Reflexos na lente, sem">
-  <input type="range" min="0" max="100" value="0" step="0.5" aria-label="Comparar Reflexos na lente"><i></i>
-  <span class="l">sem</span><span class="r">com</span></div>
-  <div class="controle"><button type="button" data-corte="100">sem</button><button type="button" data-corte="50">Dividir</button><button type="button" data-corte="0">com</button></div></div>
-<p class="observacao">Ilustração didática da biblioteca. O resultado no jogo depende da implementação.</p>
-<h2>Repare</h2><p>Trace uma reta da lâmpada ao centro. Os discos coloridos aparecem ao longo dessa direção, separados da fonte.</p><section class="contexto"><h2>Termos desta técnica</h2>
-    <details><summary>Faixa dinâmica ampla <span>HDR · High Dynamic Range</span></summary><p>Guarda intensidades acima do branco comum enquanto a cena ainda está sendo calculada. Isso ajuda a distinguir uma lâmpada de uma parede branca.</p>
-    <a href="/glossario#hdr">Exemplo e teste no jogo</a></details></section></div>
-<div><h2 style="margin-top:0">Como funciona</h2><ol><li>Parte da luz reflete entre as superfícies da lente e chega à imagem por outros caminhos.</li><li>Na imitação digital, localize a fonte forte e distribua cópias fracas ao longo do eixo que passa pelo centro do quadro.</li><li>Varie tamanho e cor. Diminua as cópias quando a fonte sair do quadro ou ficar coberta.</li></ol>
-<h2>Quando usar</h2><dl><dt>Use</dt><dd>Sol baixo ou farol em uma câmera que pede reflexos de lente.</dd><dt>Evite</dt><dd>Manter os reflexos quando a fonte se esconde atrás da parede.</dd><dt>Peso</dt><dd>Médio no celular, em estimativa</dd><dt>Jogos</dt><dd>Corrida, fotografia</dd></dl><h2>Como aplicar</h2><p>No compositor do Blender, selecione Ghosts no nó Glare. Ajuste o limiar antes do número de reflexos. No jogo, comece com poucos discos translúcidos e confira se eles encobrem o alvo.</p>
-<p>Compare com <a href="/t/bloom">Brilho que vaza</a> · <a href="/t/halation">Halo avermelhado</a>.</p>
-    <h2>Onde aparece</h2><p><a href="/cenas/cabine#etapa-13">Cabine na estrada · Lens flare</a> <span class="mu">22,8 s</span></p></div></div>
-<div class="g2"><div><h2>Como pedir para uma IA</h2><nav class="acoes" aria-label="Personalizar prompt"><a href="/prompts#flare">Adicionar</a><a href="/prompts#flare&amp;modo=corrigir">Corrigir</a><a href="/prompts#flare&amp;modo=otimizar">Otimizar</a></nav><div class="ped"><p>Crie reflexos internos discretos alinhados entre a lâmpada e o centro do quadro. Faça a intensidade seguir a visibilidade da fonte e teste com uma coluna passando na frente. Desative o halo difuso.</p><button class="cop" type="button">Copiar</button><div role="status"></div></div>
-<h2>Para ler</h2><p class="ref"><span class="mu">Livro</span><br><a href="https://pbr-book.org/4ed/Cameras_and_Film/Projective_Camera_Models" target="_blank" rel="noopener">PBRT 4, Projective Camera Models</a><br>Use a projeção e o modelo de lente fina como base para entender a câmera.</p><p class="ref"><span class="mu">Documentação</span><br><a href="https://docs.blender.org/manual/en/latest/compositing/types/filter/glare.html" target="_blank" rel="noopener">Blender · Glare</a><br>Compare as cópias da fonte no modo Ghosts com o halo de Fog Glow.</p><p class="ref"><span class="mu">Artigo</span><br><a href="https://john-chapman.github.io/2017/11/05/pseudo-lens-flare.html" target="_blank" rel="noopener">John Chapman · Screen Space Lens Flare</a><br>Acompanhe a distribuição dos reflexos internos em relação ao centro da tela.</p></div>
-<div><h2>Para ver</h2><a class="filme" href="https://www.instagram.com/reel/DhSbnuNoJoM/" target="_blank" rel="noopener">
+  <img src="/img/flare-com.jpg" width="960" height="800" alt="Lens reflections, with">
+  <img class="sem" src="/img/flare-sem.jpg" width="960" height="800" alt="Lens reflections, without">
+  <input type="range" min="0" max="100" value="0" step="0.5" aria-label="Compare Lens reflections"><i></i>
+  <span class="l">without</span><span class="r">with</span></div>
+  <div class="controle"><button type="button" data-corte="100">without</button><button type="button" data-corte="50">Split</button><button type="button" data-corte="0">with</button></div></div>
+<p class="observacao">Teaching illustration from this library. The result in a game depends on the implementation.</p>
+<h2>What to notice</h2><p>Draw a line from the lamp to the center. The colored discs appear along that direction, separate from the source.</p><section class="contexto"><h2>Terms for this technique</h2>
+    <details><summary>Wide brightness range <span>HDR · High Dynamic Range</span></summary><p>It keeps intensities above ordinary white while the scene is still being computed. That helps tell a lamp from a white wall.</p>
+    <a href="/glossario#hdr">Example and in-game test</a></details></section></div>
+<div><h2 style="margin-top:0">How it works</h2><ol><li>Part of the light reflects between the lens surfaces and reaches the image by other paths.</li><li>In the digital imitation, locate the strong source and distribute faint copies along the axis through the center of the frame.</li><li>Vary size and color. Reduce the copies when the source leaves the frame or gets covered.</li></ol>
+<h2>When to use it</h2><dl><dt>Use</dt><dd>A low sun or a headlight in a camera that calls for lens reflections.</dd><dt>Avoid</dt><dd>Keeping the reflections when the source hides behind a wall.</dd><dt>Weight</dt><dd>Medium on phones, estimated</dd><dt>Games</dt><dd>Racing, photography</dd></dl><h2>How to apply it</h2><p>In the Blender compositor, select Ghosts in the Glare node. Adjust the threshold before the number of reflections. In the game, start with a few translucent discs and check whether they cover the target.</p>
+<p>Compare with <a href="/t/bloom">Glow that spills over</a> · <a href="/t/halation">Reddish halo</a>.</p>
+    <h2>Where it appears</h2><p><a href="/cenas/cabine#etapa-13">Roadside phone booth · Lens flare</a> <span class="mu">22.8 s</span></p></div></div>
+<div class="g2"><div><h2>How to ask an AI for it</h2><nav class="acoes" aria-label="Customize the prompt"><a href="/prompts#flare">Add</a><a href="/prompts#flare&amp;modo=corrigir">Fix</a><a href="/prompts#flare&amp;modo=otimizar">Optimize</a></nav><div class="ped"><p>Create discreet internal reflections aligned between the lamp and the center of the frame. Make the intensity follow the visibility of the source and test it with a column passing in front. Turn off the diffuse halo.</p><button class="cop" type="button">Copy</button><div role="status"></div></div>
+<h2>To read</h2><p class="ref"><span class="mu">Book, in English</span><br><a href="https://pbr-book.org/4ed/Cameras_and_Film/Projective_Camera_Models" target="_blank" rel="noopener">PBRT 4, Projective Camera Models</a><br>Use the projection and the thin lens model as a basis for understanding the camera.</p><p class="ref"><span class="mu">Documentation, in English</span><br><a href="https://docs.blender.org/manual/en/latest/compositing/types/filter/glare.html" target="_blank" rel="noopener">Blender · Glare</a><br>Compare the copies of the source in Ghosts mode with the Fog Glow halo.</p><p class="ref"><span class="mu">Article, in English</span><br><a href="https://john-chapman.github.io/2017/11/05/pseudo-lens-flare.html" target="_blank" rel="noopener">John Chapman · Screen Space Lens Flare</a><br>Follow how the internal reflections are distributed relative to the center of the screen.</p></div>
+<div><h2>To watch</h2><a class="filme" href="https://www.instagram.com/reel/DhSbnuNoJoM/" target="_blank" rel="noopener">
     <img src="/img/foco-com.jpg" alt="" loading="lazy">
-    <span>Ver Reel de @zonar_ai ↗</span></a>
-    <p class="cap">Cabine na estrada · Lens flare · cerca de 22,8 s</p></div></div>
-<nav class="nav"><a href="/t/halation">Halo avermelhado</a><a href="/t/cor">Ajuste de cor</a></nav>
+    <span>Watch the Reel by @zonar_ai ↗</span></a>
+    <p class="cap">Roadside phone booth · Lens flare · around 22.8 s</p></div></div>
+<nav class="nav"><a href="/t/halation">Reddish halo</a><a href="/t/cor">Color adjustment</a></nav>
 </main><script src="/comum.js"></script><script>
-document.querySelector('.vid')?.addEventListener('click',e=>{const b=e.currentTarget;if(b.classList.contains('on'))return;const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.v+'?autoplay=1';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.title='Vídeo';const d=document.createElement('div');d.className='vid on';d.append(f);b.replaceWith(d)});
+document.querySelector('.vid')?.addEventListener('click',e=>{const b=e.currentTarget;if(b.classList.contains('on'))return;const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.v+'?autoplay=1';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.title='Video';const d=document.createElement('div');d.className='vid on';d.append(f);b.replaceWith(d)});
 </script><script type="module" src="/comparar.js"></script></body></html>

@@ -1,4 +1,5 @@
 // Visualizador independente para mapas já preparados. A CLI não roda no navegador.
+const l=(en,br)=>document.documentElement.lang==='pt-BR'?br:en;
 const painel=document.querySelector('#amostra');
 const um=s=>painel.querySelector(s);
 const tela=um('canvas');
@@ -10,13 +11,13 @@ const reduzir=matchMedia('(prefers-reduced-motion: reduce)');
 const inicio={tipo:'piso',seed:'17',mapa:'final',escala:'1'};
 const estado={...inicio};
 const controles=[...painel.querySelectorAll('button[data-chave]')];
-const nomes={piso:'Piso seco',chuva:'Piso molhado',casca:'Casca'};
+const nomes={piso:l('Dry floor','Piso seco'),chuva:l('Wet floor','Piso molhado'),casca:l('Bark','Casca')};
 const mapas={
-  final:'Gire a luz. A normal muda a direção do brilho e a rugosidade controla a largura do reflexo.',
-  diff:'Cor base em sRGB. As manchas que ficam paradas sob a luz já estão na cor.',
-  nor_gl:'Normal OpenGL. Vermelho marca a inclinação em X e verde em Y. Azul aponta para fora.',
-  rough:'Rugosidade. As partes escuras concentram o reflexo. Compare o piso seco com o molhado.',
-  disp:'Altura relativa. Branco é o ponto mais alto desta amostra. Cada receita tem sua própria escala.'
+  final:l('Turn the light. The normal changes the direction of the highlight and the roughness controls how wide the reflection is.','Gire a luz. A normal muda a direção do brilho e a rugosidade controla a largura do reflexo.'),
+  diff:l('Base color in sRGB. The patches that stay still under the light are already in the color.','Cor base em sRGB. As manchas que ficam paradas sob a luz já estão na cor.'),
+  nor_gl:l('OpenGL normal. Red marks the slope along X and green along Y. Blue points outward.','Normal OpenGL. Vermelho marca a inclinação em X e verde em Y. Azul aponta para fora.'),
+  rough:l('Roughness. The dark parts concentrate the reflection. Compare the dry floor with the wet one.','Rugosidade. As partes escuras concentram o reflexo. Compare o piso seco com o molhado.'),
+  disp:l('Relative height. White is the highest point of this sample. Each recipe has its own scale.','Altura relativa. Branco é o ponto mais alto desta amostra. Cada receita tem sua própria escala.')
 };
 const lado=512;
 const base=document.createElement('canvas');
@@ -95,14 +96,14 @@ function pintar(){
   }
   um('#graus').textContent=luz.value+'°';
   um('#direcao').style.transform='rotate(-'+luz.value+'deg)';
-  tela.setAttribute('aria-label',nomes[estado.tipo]+', semente '+estado.seed+'. '+mapas[estado.mapa]);
+  tela.setAttribute('aria-label',nomes[estado.tipo]+l(', seed ',', semente ')+estado.seed+'. '+mapas[estado.mapa]);
 }
 function atualizar(){
   const final=estado.mapa==='final';
   for(const b of controles)b.setAttribute('aria-pressed',estado[b.dataset.chave]===b.value);
-  um('#largura').textContent=(Number(estado.escala)*(estado.tipo==='casca'?1:2)).toLocaleString('pt-BR')+' m';
+  um('#largura').textContent=(Number(estado.escala)*(estado.tipo==='casca'?1:2)).toLocaleString(l('en-US','pt-BR'))+' m';
   um('#repare').textContent=mapas[estado.mapa];
-  play.textContent=rodando?'Pausar':'Girar luz';
+  play.textContent=rodando?l('Pause','Pausar'):l('Turn light','Girar luz');
   play.disabled=luz.disabled=!final;
   um('#graus').textContent=luz.value+'°';
   um('#orientacao').hidden=!final;
@@ -133,7 +134,7 @@ async function baixar(){
   um('#tentar').hidden=true;
   tela.removeAttribute('aria-busy');
   if(pronto()){status.textContent='';pintar();return}
-  status.textContent='Carregando mapas…';
+  status.textContent=l('Loading maps…','Carregando mapas…');
   ctx.clearRect(0,0,lado,lado);
   tela.setAttribute('aria-busy','true');
   try{
@@ -151,7 +152,7 @@ async function baixar(){
     pintar();status.textContent='';
   }catch{
     if(!signal.aborted){
-      status.textContent='Falha ao carregar os mapas.';
+      status.textContent=l('The maps could not be loaded.','Falha ao carregar os mapas.');
       um('#tentar').hidden=false;
     }
   }finally{if(!signal.aborted)tela.removeAttribute('aria-busy')}

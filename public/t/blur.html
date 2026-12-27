@@ -1,6 +1,6 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Desfoque uniforme (blur · image filtering): como funciona</title>
-<meta name="description" content="Para cada ponto da imagem, recolha as cores vizinhas."><link rel="canonical" href="https://tecnicas-visuais-jogos.vercel.app/t/blur">
-<meta property="og:title" content="Desfoque uniforme: como funciona"><meta property="og:description" content="Suavizar uma imagem de fundo ou uma camada de efeito."><meta property="og:image" content="https://tecnicas-visuais-jogos.vercel.app/img/blur.jpg"><meta property="og:url" content="https://tecnicas-visuais-jogos.vercel.app/t/blur"><meta name="twitter:card" content="summary_large_image">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Uniform blur (image filtering): how it works</title>
+<meta name="description" content="For each point in the image, gather the neighboring colors."><link rel="canonical" href="https://tecnicas-visuais-jogos.vercel.app/t/blur"><link rel="alternate" hreflang="en" href="https://tecnicas-visuais-jogos.vercel.app/t/blur"><link rel="alternate" hreflang="pt-BR" href="https://tecnicas-visuais-jogos.vercel.app/pt/t/blur"><link rel="alternate" hreflang="x-default" href="https://tecnicas-visuais-jogos.vercel.app/t/blur">
+<meta property="og:title" content="Uniform blur: how it works"><meta property="og:description" content="Softening a background image or an effect layer."><meta property="og:image" content="https://tecnicas-visuais-jogos.vercel.app/img/blur.jpg"><meta property="og:url" content="https://tecnicas-visuais-jogos.vercel.app/t/blur"><meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="pt_BR"><meta name="twitter:card" content="summary_large_image">
 <style>
 :root{color-scheme:light dark;--background:#fff;--foreground:#171717;--muted-foreground:#5f6368;--border:#dcdee1;--secondary:#eff1f3;--secondary-foreground:#171717;--accent:#e0e4e8;--accent-foreground:#171717;--primary:#171717;--primary-foreground:#fff;--ring:#2563eb;--radius:10px}
 @media(prefers-color-scheme:dark){:root{--background:#131517;--foreground:#eceef0;--muted-foreground:#a2a8ae;--border:#2f3438;--secondary:#24282c;--secondary-foreground:#eceef0;--accent:#343a40;--accent-foreground:#fff;--primary:#eceef0;--primary-foreground:#131517;--ring:#7aa7ff}}
@@ -40,40 +40,41 @@ section{scroll-margin-top:18px}
 .observacao{font-size:14px;color:var(--muted-foreground);margin:10px 0 20px}
 @media(max-width:410px){.controle button{padding:8px;font-size:13px}}
 
-</style><link rel="stylesheet" href="/guia.css"><script src="/tema.js"></script></head><body><main><nav class="principal" aria-label="Principal">
-  <a href="/"><svg width="27" height="27" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2 26 9v11l-12 6-12-6V9zm0 24V15L2 9m12 6 12-6M8 6l12 6v6"/></svg>Biblioteca</a><a href="/#cenas">Cenas</a><a href="/glossario">Glossário</a><a href="/prompts">Prompts</a>
-<button type="button" data-tema aria-label="Ativar tema claro" title="Ativar tema claro">
+</style><link rel="stylesheet" href="/guia.css"><script src="/tema.js"></script></head><body><main><nav class="principal" aria-label="Main">
+  <a href="/"><svg width="27" height="27" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2 26 9v11l-12 6-12-6V9zm0 24V15L2 9m12 6 12-6M8 6l12 6v6"/></svg>Library</a><a href="/#cenas">Scenes</a><a href="/glossario">Glossary</a><a href="/prompts">Prompts</a>
+<a class="idioma" data-idioma="pt" href="/pt/t/blur" hreflang="pt-BR" title="Ver em português" aria-label="PT, ver em português" lang="pt-BR">PT</a>
+<button type="button" data-tema aria-label="Use light theme" title="Use light theme">
   <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
     <g><circle cx="12" cy="12" r="4"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/></g>
     <path d="M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12Z"/>
   </svg></button>
-</nav><nav class="voltar"><a class="topo" data-volta href="/#t-blur">← Todas as técnicas</a><a class="topo" href="/prompts#blur">Montar prompt →</a></nav>
-<h1>Desfoque uniforme</h1><p class="en">blur · image filtering</p>
+</nav><nav class="voltar"><a class="topo" data-volta href="/#t-blur">← All techniques</a><a class="topo" href="/prompts#blur">Build a prompt →</a></nav>
+<h1>Uniform blur</h1><p class="en">image filtering</p>
 <div class="g2"><div>
 <div class="prancha" data-id="blur">
   <div class="cmp">
-  <img src="/img/blur-com.jpg" width="960" height="800" alt="Desfoque uniforme, com">
-  <img class="sem" src="/img/blur-sem.jpg" width="960" height="800" alt="Desfoque uniforme, sem">
-  <input type="range" min="0" max="100" value="32" step="0.5" aria-label="Comparar Desfoque uniforme"><i></i>
-  <span class="l">sem</span><span class="r">com</span></div>
-  <div class="controle"><button type="button" data-corte="100">sem</button><button type="button" data-corte="50">Dividir</button><button type="button" data-corte="0">com</button></div></div>
-<p class="observacao">Ilustração didática da biblioteca. O resultado no jogo depende da implementação.</p>
-<h2>Repare</h2><p>O telefone e a estrada perdem nitidez juntos. Esta é uma escolha para a comparação. O Reel identifica apenas desfoque.</p><section class="contexto"><h2>Termos desta técnica</h2>
-    <details><summary>Taxa de preenchimento <span>Fill rate</span></summary><p>É a capacidade de processar ou gravar pixels por unidade de tempo. Cobrir uma tela maior pode esgotá-la mesmo com pouca geometria.</p>
-    <a href="/glossario#fill-rate">Exemplo e teste no jogo</a></details><details><summary>Memória da imagem <span>Framebuffer · render target</span></summary><p>Agrupa destinos de desenho, como cor e profundidade. Um passe pode guardar a vista numa textura para o próximo passe ler.</p>
-    <a href="/glossario#framebuffer">Exemplo e teste no jogo</a></details><details><summary>Profundidade de campo <span>DOF · Depth of Field</span></summary><p>A distância ao plano de foco determina quanto cada região perde nitidez. No desfoque uniforme, a distância não participa.</p>
-    <a href="/glossario#dof">Exemplo e teste no jogo</a></details></section></div>
-<div><h2 style="margin-top:0">Como funciona</h2><ol><li>Para cada ponto da imagem, recolha as cores vizinhas.</li><li>Dê mais peso às cores próximas e faça uma média. Aumentar o raio apaga detalhes maiores.</li><li>Compare uma letra e uma nuvem. A borda da letra costuma acusar o excesso primeiro.</li></ol>
-<h2>Quando usar</h2><dl><dt>Use</dt><dd>Suavizar uma imagem de fundo ou uma camada de efeito.</dd><dt>Evite</dt><dd>Aplicar depois da interface ou supor que todo blur depende de movimento.</dd><dt>Peso</dt><dd>Médio no celular, em estimativa</dd><dt>Jogos</dt><dd>Menus, transições</dd></dl><h2>Como aplicar</h2><p>Como exercício, no compositor do Blender adicione Blur com filtro Gaussian e o mesmo alcance em X e Y. Em tempo real, separe o filtro em uma passagem horizontal e outra vertical. Teste resolução menor para fundos muito desfocados.</p>
-<p>Compare com <a href="/t/foco">Profundidade de campo</a>.</p>
-    <h2>Onde aparece</h2><p><a href="/cenas/cabine#etapa-14">Cabine na estrada · Desfoque</a> <span class="mu">23,3 a 24,4 s</span></p></div></div>
-<div class="g2"><div><h2>Como pedir para uma IA</h2><nav class="acoes" aria-label="Personalizar prompt"><a href="/prompts#blur">Adicionar</a><a href="/prompts#blur&amp;modo=corrigir">Corrigir</a><a href="/prompts#blur&amp;modo=otimizar">Otimizar</a></nav><div class="ped"><p>Mostre uma versão com desfoque gaussiano uniforme e outra limpa. Mantenha a mesma abertura e exposição. Aplique o filtro antes da interface e permita regular o raio.</p><button class="cop" type="button">Copiar</button><div role="status"></div></div>
-<h2>Para ler</h2><p class="ref"><span class="mu">Livro</span><br><a href="https://developer.nvidia.com/gpugems/gpugems/part-iv-image-processing/chapter-21-real-time-glow" target="_blank" rel="noopener">GPU Gems, cap. 21</a><br>Aprenda a separar, borrar e recombinar o brilho. É a base do filtro digital.</p><p class="ref"><span class="mu">Documentação</span><br><a href="https://docs.blender.org/manual/en/latest/compositing/types/filter/blur/blur.html" target="_blank" rel="noopener">Blender · Blur</a><br>Observe como o filtro e as dimensões horizontal e vertical mudam o desfoque.</p><p class="ref"><span class="mu">Artigo</span><br><a href="https://catlikecoding.com/unity/tutorials/advanced-rendering/bloom/" target="_blank" rel="noopener">Catlike Coding · Bloom</a><br>Teste como a resolução e o corte dos pontos luminosos alteram o brilho.</p></div>
-<div><h2>Para ver</h2><a class="filme" href="https://www.instagram.com/reel/DhSbnuNoJoM/" target="_blank" rel="noopener">
+  <img src="/img/blur-com.jpg" width="960" height="800" alt="Uniform blur, with">
+  <img class="sem" src="/img/blur-sem.jpg" width="960" height="800" alt="Uniform blur, without">
+  <input type="range" min="0" max="100" value="32" step="0.5" aria-label="Compare Uniform blur"><i></i>
+  <span class="l">without</span><span class="r">with</span></div>
+  <div class="controle"><button type="button" data-corte="100">without</button><button type="button" data-corte="50">Split</button><button type="button" data-corte="0">with</button></div></div>
+<p class="observacao">Teaching illustration from this library. The result in a game depends on the implementation.</p>
+<h2>What to notice</h2><p>The phone and the road lose sharpness together. This is a choice made for the comparison. The Reel only identifies it as blur.</p><section class="contexto"><h2>Terms for this technique</h2>
+    <details><summary>Pixel throughput <span>Fill rate</span></summary><p>It is the capacity to process or write pixels per unit of time. Covering a larger screen can exhaust it even with little geometry.</p>
+    <a href="/glossario#fill-rate">Example and in-game test</a></details><details><summary>Image memory <span>Framebuffer · render target</span></summary><p>It groups drawing destinations, such as color and depth. A pass can store the view in a texture for the next pass to read.</p>
+    <a href="/glossario#framebuffer">Example and in-game test</a></details><details><summary>Depth of field <span>DOF · focus distance</span></summary><p>The distance to the focus plane determines how much sharpness each area loses. In a uniform blur, distance plays no part.</p>
+    <a href="/glossario#dof">Example and in-game test</a></details></section></div>
+<div><h2 style="margin-top:0">How it works</h2><ol><li>For each point in the image, gather the neighboring colors.</li><li>Give more weight to nearby colors and take an average. A larger radius erases larger details.</li><li>Compare a letter and a cloud. The edge of the letter usually shows the excess first.</li></ol>
+<h2>When to use it</h2><dl><dt>Use</dt><dd>Softening a background image or an effect layer.</dd><dt>Avoid</dt><dd>Applying it after the interface, or assuming every blur depends on motion.</dd><dt>Weight</dt><dd>Medium on phones, estimated</dd><dt>Games</dt><dd>Menus, transitions</dd></dl><h2>How to apply it</h2><p>As an exercise, add Blur in the Blender compositor with the Gaussian filter and the same reach in X and Y. In real time, split the filter into a horizontal pass and a vertical one. Try a lower resolution for very blurred backgrounds.</p>
+<p>Compare with <a href="/t/foco">Depth of field</a>.</p>
+    <h2>Where it appears</h2><p><a href="/cenas/cabine#etapa-14">Roadside phone booth · Blur</a> <span class="mu">23.3 to 24.4 s</span></p></div></div>
+<div class="g2"><div><h2>How to ask an AI for it</h2><nav class="acoes" aria-label="Customize the prompt"><a href="/prompts#blur">Add</a><a href="/prompts#blur&amp;modo=corrigir">Fix</a><a href="/prompts#blur&amp;modo=otimizar">Optimize</a></nav><div class="ped"><p>Show one version with uniform Gaussian blur and a clean one. Keep the same aperture and exposure. Apply the filter before the interface and make the radius adjustable.</p><button class="cop" type="button">Copy</button><div role="status"></div></div>
+<h2>To read</h2><p class="ref"><span class="mu">Book, in English</span><br><a href="https://developer.nvidia.com/gpugems/gpugems/part-iv-image-processing/chapter-21-real-time-glow" target="_blank" rel="noopener">GPU Gems, ch. 21</a><br>Learn to separate, blur and recombine the glow. It is the basis of the digital filter.</p><p class="ref"><span class="mu">Documentation, in English</span><br><a href="https://docs.blender.org/manual/en/latest/compositing/types/filter/blur/blur.html" target="_blank" rel="noopener">Blender · Blur</a><br>Notice how the filter and the horizontal and vertical sizes change the blur.</p><p class="ref"><span class="mu">Article, in English</span><br><a href="https://catlikecoding.com/unity/tutorials/advanced-rendering/bloom/" target="_blank" rel="noopener">Catlike Coding · Bloom</a><br>Test how the resolution and the cutoff for bright points change the glow.</p></div>
+<div><h2>To watch</h2><a class="filme" href="https://www.instagram.com/reel/DhSbnuNoJoM/" target="_blank" rel="noopener">
     <img src="/img/foco-com.jpg" alt="" loading="lazy">
-    <span>Ver Reel de @zonar_ai ↗</span></a>
-    <p class="cap">Cabine na estrada · Desfoque · cerca de 23,3 a 24,4 s</p></div></div>
-<nav class="nav"><a href="/t/foco">Profundidade de campo</a><a href="/t/halation">Halo avermelhado</a></nav>
+    <span>Watch the Reel by @zonar_ai ↗</span></a>
+    <p class="cap">Roadside phone booth · Blur · around 23.3 to 24.4 s</p></div></div>
+<nav class="nav"><a href="/t/foco">Depth of field</a><a href="/t/halation">Reddish halo</a></nav>
 </main><script src="/comum.js"></script><script>
-document.querySelector('.vid')?.addEventListener('click',e=>{const b=e.currentTarget;if(b.classList.contains('on'))return;const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.v+'?autoplay=1';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.title='Vídeo';const d=document.createElement('div');d.className='vid on';d.append(f);b.replaceWith(d)});
+document.querySelector('.vid')?.addEventListener('click',e=>{const b=e.currentTarget;if(b.classList.contains('on'))return;const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.v+'?autoplay=1';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.title='Video';const d=document.createElement('div');d.className='vid on';d.append(f);b.replaceWith(d)});
 </script><script type="module" src="/comparar.js"></script></body></html>

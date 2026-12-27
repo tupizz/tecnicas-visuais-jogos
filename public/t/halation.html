@@ -1,6 +1,6 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Halo avermelhado (film halation): como funciona</title>
-<meta name="description" content="Em alguns filmes, a luz intensa atravessa camadas da película, reflete e volta a expor uma região próxima."><link rel="canonical" href="https://tecnicas-visuais-jogos.vercel.app/t/halation">
-<meta property="og:title" content="Halo avermelhado: como funciona"><meta property="og:description" content="Contornos de contraluz em uma imagem com aspecto de película."><meta property="og:image" content="https://tecnicas-visuais-jogos.vercel.app/img/halation.jpg"><meta property="og:url" content="https://tecnicas-visuais-jogos.vercel.app/t/halation"><meta name="twitter:card" content="summary_large_image">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Reddish halo (film halation): how it works</title>
+<meta name="description" content="In some films, intense light crosses the layers of the stock, reflects and exposes a nearby area again."><link rel="canonical" href="https://tecnicas-visuais-jogos.vercel.app/t/halation"><link rel="alternate" hreflang="en" href="https://tecnicas-visuais-jogos.vercel.app/t/halation"><link rel="alternate" hreflang="pt-BR" href="https://tecnicas-visuais-jogos.vercel.app/pt/t/halation"><link rel="alternate" hreflang="x-default" href="https://tecnicas-visuais-jogos.vercel.app/t/halation">
+<meta property="og:title" content="Reddish halo: how it works"><meta property="og:description" content="Backlit outlines in an image that should look like film."><meta property="og:image" content="https://tecnicas-visuais-jogos.vercel.app/img/halation.jpg"><meta property="og:url" content="https://tecnicas-visuais-jogos.vercel.app/t/halation"><meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="pt_BR"><meta name="twitter:card" content="summary_large_image">
 <style>
 :root{color-scheme:light dark;--background:#fff;--foreground:#171717;--muted-foreground:#5f6368;--border:#dcdee1;--secondary:#eff1f3;--secondary-foreground:#171717;--accent:#e0e4e8;--accent-foreground:#171717;--primary:#171717;--primary-foreground:#fff;--ring:#2563eb;--radius:10px}
 @media(prefers-color-scheme:dark){:root{--background:#131517;--foreground:#eceef0;--muted-foreground:#a2a8ae;--border:#2f3438;--secondary:#24282c;--secondary-foreground:#eceef0;--accent:#343a40;--accent-foreground:#fff;--primary:#eceef0;--primary-foreground:#131517;--ring:#7aa7ff}}
@@ -40,38 +40,39 @@ section{scroll-margin-top:18px}
 .observacao{font-size:14px;color:var(--muted-foreground);margin:10px 0 20px}
 @media(max-width:410px){.controle button{padding:8px;font-size:13px}}
 
-</style><link rel="stylesheet" href="/guia.css"><script src="/tema.js"></script></head><body><main><nav class="principal" aria-label="Principal">
-  <a href="/"><svg width="27" height="27" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2 26 9v11l-12 6-12-6V9zm0 24V15L2 9m12 6 12-6M8 6l12 6v6"/></svg>Biblioteca</a><a href="/#cenas">Cenas</a><a href="/glossario">Glossário</a><a href="/prompts">Prompts</a>
-<button type="button" data-tema aria-label="Ativar tema claro" title="Ativar tema claro">
+</style><link rel="stylesheet" href="/guia.css"><script src="/tema.js"></script></head><body><main><nav class="principal" aria-label="Main">
+  <a href="/"><svg width="27" height="27" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2 26 9v11l-12 6-12-6V9zm0 24V15L2 9m12 6 12-6M8 6l12 6v6"/></svg>Library</a><a href="/#cenas">Scenes</a><a href="/glossario">Glossary</a><a href="/prompts">Prompts</a>
+<a class="idioma" data-idioma="pt" href="/pt/t/halation" hreflang="pt-BR" title="Ver em português" aria-label="PT, ver em português" lang="pt-BR">PT</a>
+<button type="button" data-tema aria-label="Use light theme" title="Use light theme">
   <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
     <g><circle cx="12" cy="12" r="4"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/></g>
     <path d="M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12Z"/>
   </svg></button>
-</nav><nav class="voltar"><a class="topo" data-volta href="/#t-halation">← Todas as técnicas</a><a class="topo" href="/prompts#halation">Montar prompt →</a></nav>
-<h1>Halo avermelhado</h1><p class="en">film halation</p>
+</nav><nav class="voltar"><a class="topo" data-volta href="/#t-halation">← All techniques</a><a class="topo" href="/prompts#halation">Build a prompt →</a></nav>
+<h1>Reddish halo</h1><p class="en">film halation</p>
 <div class="g2"><div>
 <div class="prancha" data-id="halation">
   <div class="cmp">
-  <img src="/img/halation-com.jpg" width="960" height="800" alt="Halo avermelhado, com">
-  <img class="sem" src="/img/halation-sem.jpg" width="960" height="800" alt="Halo avermelhado, sem">
-  <input type="range" min="0" max="100" value="32" step="0.5" aria-label="Comparar Halo avermelhado"><i></i>
-  <span class="l">sem</span><span class="r">com</span></div>
-  <div class="controle"><button type="button" data-corte="100">sem</button><button type="button" data-corte="50">Dividir</button><button type="button" data-corte="0">com</button></div></div>
-<p class="observacao">Ilustração didática da biblioteca. O resultado no jogo depende da implementação.</p>
-<h2>Repare</h2><p>Procure a faixa quente bem rente à lâmpada. O bloom se estende mais pelo fundo e o flare pode surgir longe da luz.</p><section class="contexto"><h2>Termos desta técnica</h2>
-    <details><summary>Faixa dinâmica ampla <span>HDR · High Dynamic Range</span></summary><p>Guarda intensidades acima do branco comum enquanto a cena ainda está sendo calculada. Isso ajuda a distinguir uma lâmpada de uma parede branca.</p>
-    <a href="/glossario#hdr">Exemplo e teste no jogo</a></details></section></div>
-<div><h2 style="margin-top:0">Como funciona</h2><ol><li>Em alguns filmes, a luz intensa atravessa camadas da película, reflete e volta a expor uma região próxima.</li><li>Para imitar a borda, separe realces que encostam em áreas escuras e faça uma cópia suavizada.</li><li>Retire o miolo da cópia e misture uma parcela quente na transição. A cor e a largura dependem do filme que se quer lembrar.</li></ol>
-<h2>Quando usar</h2><dl><dt>Use</dt><dd>Contornos de contraluz em uma imagem com aspecto de película.</dd><dt>Evite</dt><dd>Pintar uma linha vermelha em cada objeto ou cobrir os meios-tons.</dd><dt>Peso</dt><dd>Médio no celular, em estimativa</dd><dt>Jogos</dt><dd>Cinema, suspense</dd></dl><h2>Como aplicar</h2><p>No compositor do Blender, combine uma máscara de luminância com Blur e Subtract. Pinte o resíduo de vermelho alaranjado e some pouco a pouco. A referência de GPU Gems explica o filtro de brilho. A origem na película está no artigo da Dehancer.</p>
-<p>Compare com <a href="/t/bloom">Brilho que vaza</a> · <a href="/t/flare">Reflexos na lente</a>.</p>
-    <h2>Onde aparece</h2><p><a href="/cenas/cabine#etapa-12">Cabine na estrada · Halation</a> <span class="mu">22,8 s</span></p></div></div>
-<div class="g2"><div><h2>Como pedir para uma IA</h2><nav class="acoes" aria-label="Personalizar prompt"><a href="/prompts#halation">Adicionar</a><a href="/prompts#halation&amp;modo=corrigir">Corrigir</a><a href="/prompts#halation&amp;modo=otimizar">Otimizar</a></nav><div class="ped"><p>Simule halation nas bordas dos pontos mais claros sobre fundo escuro. Subtraia o núcleo da máscara borrada, aqueça o resíduo e preserve o branco da lâmpada. Desligue bloom e flare durante o teste.</p><button class="cop" type="button">Copiar</button><div role="status"></div></div>
-<h2>Para ler</h2><p class="ref"><span class="mu">Livro</span><br><a href="https://developer.nvidia.com/gpugems/gpugems/part-iv-image-processing/chapter-21-real-time-glow" target="_blank" rel="noopener">GPU Gems, cap. 21</a><br>Aprenda a separar, borrar e recombinar o brilho. É a base do filtro digital.</p><p class="ref"><span class="mu">Documentação</span><br><a href="https://docs.blender.org/manual/en/latest/compositing/types/filter/blur/blur.html" target="_blank" rel="noopener">Blender · Blur</a><br>Observe como o filtro e as dimensões horizontal e vertical mudam o desfoque.</p><p class="ref"><span class="mu">Artigo</span><br><a href="https://www.dehancer.com/learn/articles/halation-in-dehancer" target="_blank" rel="noopener">Dehancer · Halation</a><br>O fabricante relaciona a borda avermelhada à reflexão dentro da película.</p></div>
-<div><h2>Para ver</h2><a class="filme" href="https://www.instagram.com/reel/DhSbnuNoJoM/" target="_blank" rel="noopener">
+  <img src="/img/halation-com.jpg" width="960" height="800" alt="Reddish halo, with">
+  <img class="sem" src="/img/halation-sem.jpg" width="960" height="800" alt="Reddish halo, without">
+  <input type="range" min="0" max="100" value="32" step="0.5" aria-label="Compare Reddish halo"><i></i>
+  <span class="l">without</span><span class="r">with</span></div>
+  <div class="controle"><button type="button" data-corte="100">without</button><button type="button" data-corte="50">Split</button><button type="button" data-corte="0">with</button></div></div>
+<p class="observacao">Teaching illustration from this library. The result in a game depends on the implementation.</p>
+<h2>What to notice</h2><p>Look for the warm band right next to the lamp. Bloom reaches farther into the background and flare can appear away from the light.</p><section class="contexto"><h2>Terms for this technique</h2>
+    <details><summary>Wide brightness range <span>HDR · High Dynamic Range</span></summary><p>It keeps intensities above ordinary white while the scene is still being computed. That helps tell a lamp from a white wall.</p>
+    <a href="/glossario#hdr">Example and in-game test</a></details></section></div>
+<div><h2 style="margin-top:0">How it works</h2><ol><li>In some films, intense light crosses the layers of the stock, reflects and exposes a nearby area again.</li><li>To imitate the edge, isolate highlights that touch dark areas and make a softened copy.</li><li>Remove the core of the copy and blend a warm portion into the transition. The color and width depend on the film stock you want to evoke.</li></ol>
+<h2>When to use it</h2><dl><dt>Use</dt><dd>Backlit outlines in an image that should look like film.</dd><dt>Avoid</dt><dd>Painting a red line on every object or covering the midtones.</dd><dt>Weight</dt><dd>Medium on phones, estimated</dd><dt>Games</dt><dd>Cinema, suspense</dd></dl><h2>How to apply it</h2><p>In the Blender compositor, combine a luminance mask with Blur and Subtract. Tint the residue orange-red and add it little by little. The GPU Gems reference explains the glow filter. The origin in film is covered in the Dehancer article.</p>
+<p>Compare with <a href="/t/bloom">Glow that spills over</a> · <a href="/t/flare">Lens reflections</a>.</p>
+    <h2>Where it appears</h2><p><a href="/cenas/cabine#etapa-12">Roadside phone booth · Halation</a> <span class="mu">22.8 s</span></p></div></div>
+<div class="g2"><div><h2>How to ask an AI for it</h2><nav class="acoes" aria-label="Customize the prompt"><a href="/prompts#halation">Add</a><a href="/prompts#halation&amp;modo=corrigir">Fix</a><a href="/prompts#halation&amp;modo=otimizar">Optimize</a></nav><div class="ped"><p>Simulate halation at the edges of the brightest points over a dark background. Subtract the core from the blurred mask, warm up the residue and preserve the white of the lamp. Turn off bloom and flare during the test.</p><button class="cop" type="button">Copy</button><div role="status"></div></div>
+<h2>To read</h2><p class="ref"><span class="mu">Book, in English</span><br><a href="https://developer.nvidia.com/gpugems/gpugems/part-iv-image-processing/chapter-21-real-time-glow" target="_blank" rel="noopener">GPU Gems, ch. 21</a><br>Learn to separate, blur and recombine the glow. It is the basis of the digital filter.</p><p class="ref"><span class="mu">Documentation, in English</span><br><a href="https://docs.blender.org/manual/en/latest/compositing/types/filter/blur/blur.html" target="_blank" rel="noopener">Blender · Blur</a><br>Notice how the filter and the horizontal and vertical sizes change the blur.</p><p class="ref"><span class="mu">Article, in English</span><br><a href="https://www.dehancer.com/learn/articles/halation-in-dehancer" target="_blank" rel="noopener">Dehancer · Halation</a><br>The manufacturer relates the reddish edge to reflection inside the film.</p></div>
+<div><h2>To watch</h2><a class="filme" href="https://www.instagram.com/reel/DhSbnuNoJoM/" target="_blank" rel="noopener">
     <img src="/img/foco-com.jpg" alt="" loading="lazy">
-    <span>Ver Reel de @zonar_ai ↗</span></a>
-    <p class="cap">Cabine na estrada · Halation · cerca de 22,8 s</p></div></div>
-<nav class="nav"><a href="/t/blur">Desfoque uniforme</a><a href="/t/flare">Reflexos na lente</a></nav>
+    <span>Watch the Reel by @zonar_ai ↗</span></a>
+    <p class="cap">Roadside phone booth · Halation · around 22.8 s</p></div></div>
+<nav class="nav"><a href="/t/blur">Uniform blur</a><a href="/t/flare">Lens reflections</a></nav>
 </main><script src="/comum.js"></script><script>
-document.querySelector('.vid')?.addEventListener('click',e=>{const b=e.currentTarget;if(b.classList.contains('on'))return;const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.v+'?autoplay=1';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.title='Vídeo';const d=document.createElement('div');d.className='vid on';d.append(f);b.replaceWith(d)});
+document.querySelector('.vid')?.addEventListener('click',e=>{const b=e.currentTarget;if(b.classList.contains('on'))return;const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.v+'?autoplay=1';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.title='Video';const d=document.createElement('div');d.className='vid on';d.append(f);b.replaceWith(d)});
 </script><script type="module" src="/comparar.js"></script></body></html>

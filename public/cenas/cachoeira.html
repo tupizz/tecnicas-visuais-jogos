@@ -1,7 +1,7 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>Cabana e cachoeira · Técnicas visuais para jogos</title>
-    <meta name="description" content="Na água, fixe os olhos na cabana invertida. Depois acompanhe a espuma que contorna as pedras. Cada pista vem de um efeito diferente."><link rel="canonical" href="https://tecnicas-visuais-jogos.vercel.app/cenas/cachoeira">
-    <meta property="og:title" content="Cabana e cachoeira"><meta property="og:url" content="https://tecnicas-visuais-jogos.vercel.app/cenas/cachoeira">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Cabin and waterfall · Visual techniques for games</title>
+    <meta name="description" content="In the water, fix your eyes on the inverted cabin. Then follow the foam around the rocks. Each clue comes from a different effect."><link rel="canonical" href="https://tecnicas-visuais-jogos.vercel.app/cenas/cachoeira"><link rel="alternate" hreflang="en" href="https://tecnicas-visuais-jogos.vercel.app/cenas/cachoeira"><link rel="alternate" hreflang="pt-BR" href="https://tecnicas-visuais-jogos.vercel.app/pt/cenas/cachoeira"><link rel="alternate" hreflang="x-default" href="https://tecnicas-visuais-jogos.vercel.app/cenas/cachoeira">
+    <meta property="og:title" content="Cabin and waterfall"><meta property="og:url" content="https://tecnicas-visuais-jogos.vercel.app/cenas/cachoeira"><meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="pt_BR">
     <meta property="og:image" content="https://tecnicas-visuais-jogos.vercel.app/img/fluxo-com.jpg">
     <style>
 :root{color-scheme:light dark;--background:#fff;--foreground:#171717;--muted-foreground:#5f6368;--border:#dcdee1;--secondary:#eff1f3;--secondary-foreground:#171717;--accent:#e0e4e8;--accent-foreground:#171717;--primary:#171717;--primary-foreground:#fff;--ring:#2563eb;--radius:10px}
@@ -48,55 +48,56 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
   .cena{padding-top:20px}
 }
 
-</style><link rel="stylesheet" href="/guia.css"><script src="/tema.js"></script></head><body><main class="cena"><nav class="principal" aria-label="Principal">
-  <a href="/"><svg width="27" height="27" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2 26 9v11l-12 6-12-6V9zm0 24V15L2 9m12 6 12-6M8 6l12 6v6"/></svg>Biblioteca</a><a href="/#cenas" aria-current="page">Cenas</a><a href="/glossario">Glossário</a><a href="/prompts">Prompts</a>
-<button type="button" data-tema aria-label="Ativar tema claro" title="Ativar tema claro">
+</style><link rel="stylesheet" href="/guia.css"><script src="/tema.js"></script></head><body><main class="cena"><nav class="principal" aria-label="Main">
+  <a href="/"><svg width="27" height="27" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2 26 9v11l-12 6-12-6V9zm0 24V15L2 9m12 6 12-6M8 6l12 6v6"/></svg>Library</a><a href="/#cenas" aria-current="page">Scenes</a><a href="/glossario">Glossary</a><a href="/prompts">Prompts</a>
+<a class="idioma" data-idioma="pt" href="/pt/cenas/cachoeira" hreflang="pt-BR" title="Ver em português" aria-label="PT, ver em português" lang="pt-BR">PT</a>
+<button type="button" data-tema aria-label="Use light theme" title="Use light theme">
   <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
     <g><circle cx="12" cy="12" r="4"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/></g>
     <path d="M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12Z"/>
   </svg></button>
 </nav>
-    <nav class="atalhos"><a href="/#cenas">Todas as cenas</a><a href="/#tecnicas">Buscar técnica</a></nav>
-    <h1>Cabana e cachoeira</h1>
-    <p><a href="https://www.instagram.com/reel/DhPKVtHNrFF/" target="_blank" rel="noopener">Ver Reel de @twentyai.xyz ↗</a> · 11 etapas · Three.js</p>
-    <p>Na água, fixe os olhos na cabana invertida. Depois acompanhe a espuma que contorna as pedras. Cada pista vem de um efeito diferente.</p><p class="mu">Os tempos são aproximados. As ilustrações e as sugestões de implementação são da biblioteca.</p>
+    <nav class="atalhos"><a href="/#cenas">All scenes</a><a href="/#tecnicas">Find a technique</a></nav>
+    <h1>Cabin and waterfall</h1>
+    <p><a href="https://www.instagram.com/reel/DhPKVtHNrFF/" target="_blank" rel="noopener">Watch the Reel by @twentyai.xyz ↗</a> · 11 steps · Three.js</p>
+    <p>In the water, fix your eyes on the inverted cabin. Then follow the foam around the rocks. Each clue comes from a different effect.</p><p class="mu">Times are approximate. The illustrations and the implementation suggestions belong to this library.</p>
     <ol class="etapas"><li id="etapa-1">
-    <a href="/t/deslocamento" class="im"><img src="/img/deslocamento.jpg" width="960" height="400" loading="lazy" alt="Deslocamento da superfície, sem à esquerda e com à direita"><span class="a">sem</span><span class="b">com</span></a>
-    <div><span class="mu">Etapa 1 · 6 s</span><h2>Pedra irregular</h2><p>O deslocamento altera o perfil da rocha.</p>
-    <a class="link" href="/t/deslocamento">Deslocamento da superfície ↗</a><a class="link" href="/t/normal">Relevo pela luz ↗</a><a class="link" href="/t/parallax">Relevo com profundidade ↗</a></div></li><li id="etapa-2">
-    <a href="/t/fractal" class="im"><img src="/img/fractal.jpg" width="960" height="400" loading="lazy" alt="Árvore por ramificação, um nível à esquerda e vários níveis à direita"><span class="a">um nível</span><span class="b">vários níveis</span></a>
-    <div><span class="mu">Etapa 2 · 9 s</span><h2>Árvores fractais</h2><p>As pontas voltam a se dividir em galhos menores.</p>
-    <a class="link" href="/t/fractal">Árvore por ramificação ↗</a></div></li><li id="etapa-3">
-    <a href="/t/recorte" class="im"><img src="/img/recorte.jpg" width="960" height="400" loading="lazy" alt="Folhas em planos recortados, sem à esquerda e com à direita"><span class="a">sem</span><span class="b">com</span></a>
-    <div><span class="mu">Etapa 3 · 12 s</span><h2>Recorte das folhas</h2><p>O alfa deixa o céu aparecer entre as folhas.</p>
-    <a class="link" href="/t/recorte">Folhas em planos recortados ↗</a></div></li><li id="etapa-4">
-    <a href="/t/ruido" class="im"><img src="/img/ruido.jpg" width="960" height="400" loading="lazy" alt="Ruído procedural, sem à esquerda e com à direita"><span class="a">sem</span><span class="b">com</span></a>
-    <div><span class="mu">Etapa 4 · 15 s</span><h2>Texturas procedurais</h2><p>Padrões calculados dão detalhe às superfícies.</p>
-    <a class="link" href="/t/ruido">Ruído procedural ↗</a></div></li><li id="etapa-5">
-    <a href="/t/pcss" class="im"><img src="/img/pcss.jpg" width="960" height="400" loading="lazy" alt="Penumbra variável, filtro fixo à esquerda e PCSS à direita"><span class="a">filtro fixo</span><span class="b">PCSS</span></a>
-    <div><span class="mu">Etapa 5 · 19 s</span><h2>Sombras PCSS</h2><p>A penumbra se alarga conforme aumenta a distância entre o obstáculo e a superfície que recebe a sombra.</p>
-    <a class="link" href="/t/pcss">Penumbra variável ↗</a><a class="link" href="/t/sombra">Sombra suave do sol ↗</a></div></li><li id="etapa-6">
-    <a href="/t/gtao" class="im"><img src="/img/gtao.jpg" width="960" height="400" loading="lazy" alt="Oclusão por horizontes, sem oclusão à esquerda e com oclusão à direita"><span class="a">sem oclusão</span><span class="b">com oclusão</span></a>
-    <div><span class="mu">Etapa 6 · 23 s</span><h2>Oclusão GTAO</h2><p>Os cantos e pontos de apoio ganham sombra de contato.</p>
-    <a class="link" href="/t/gtao">Oclusão por horizontes ↗</a><a class="link" href="/t/ao">Sombra das frestas ↗</a></div></li><li id="etapa-7">
-    <a href="/t/reflexo#espelho" class="im"><img src="/img/espelho.jpg" width="960" height="400" loading="lazy" alt="Reflexo da cabana, sem à esquerda e com à direita"><span class="a">sem</span><span class="b">com</span></a>
-    <div><span class="mu">Etapa 7 · 26 s</span><h2>Reflexão planar</h2><p>A cabana aparece de cabeça para baixo na superfície.</p>
-    <a class="link" href="/t/reflexo#espelho">Reflexo na água ↗</a></div></li><li id="etapa-8">
-    <a href="/t/fluxo" class="im"><img src="/img/fluxo.jpg" width="960" height="400" loading="lazy" alt="Mapa de fluxo, fluxo reto à esquerda e mapa de fluxo à direita"><span class="a">fluxo reto</span><span class="b">mapa de fluxo</span></a>
-    <div><span class="mu">Etapa 8 · 29 s</span><h2>Mapa de fluxo</h2><p>A corrente orienta as pequenas ondas e leva a espuma pelo rio.</p>
-    <a class="link" href="/t/fluxo">Mapa de fluxo ↗</a></div></li><li id="etapa-9">
-    <a href="/t/particulas#respingos" class="im"><img src="/img/respingos.jpg" width="960" height="400" loading="lazy" alt="Gotas e névoa, sem à esquerda e com à direita"><span class="a">sem</span><span class="b">com</span></a>
-    <div><span class="mu">Etapa 9 · 32 s</span><h2>Névoa e respingos</h2><p>Gotas sobem e voltam à água. A névoa fina demora mais para desaparecer.</p>
-    <a class="link" href="/t/particulas#respingos">Partículas ↗</a></div></li><li id="etapa-10">
-    <a href="/t/neblina" class="im"><img src="/img/neblina.jpg" width="960" height="400" loading="lazy" alt="Neblina com volume, sem à esquerda e com à direita"><span class="a">sem</span><span class="b">com</span></a>
-    <div><span class="mu">Etapa 10 · 36 s</span><h2>Luz volumétrica</h2><p>Feixes ficam visíveis no ar úmido.</p>
-    <a class="link" href="/t/neblina">Neblina com volume ↗</a><a class="link" href="/t/raios">Raios de sol ↗</a></div></li><li id="etapa-11">
-    <a href="/t/bloom#halo" class="im"><img src="/img/halo.jpg" width="960" height="400" loading="lazy" alt="Bloom na lâmpada, sem à esquerda e com à direita"><span class="a">sem</span><span class="b">com</span></a>
-    <div><span class="mu">Etapa 11 · 40 s</span><h2>Lanternas</h2><p>A emissão clareia a lanterna. O bloom espalha o brilho na imagem.</p>
-    <a class="link" href="/t/emissao">Material emissivo ↗</a><a class="link" href="/t/bloom#halo">Brilho que vaza ↗</a></div></li></ol>
-    <h2>Explorar cenas</h2><nav id="cenas" aria-label="Cenas"><a href="/cenas/encosta"><img src="/img/vento-com.jpg" alt="" width="960" height="800">
-   <strong>Grama na encosta</strong><span class="mu">3 etapas</span></a><a href="/cenas/cabine"><img src="/img/foco-com.jpg" alt="" width="960" height="800">
-   <strong>Cabine na estrada</strong><span class="mu">17 etapas</span></a><a href="/cenas/enseada"><img src="/img/bioluz-com.jpg" alt="" width="960" height="800">
-   <strong>Enseada pirata</strong><span class="mu">15 etapas</span></a><a href="/cenas/cerejeiras"><img src="/img/colonizacao-com.jpg" alt="" width="960" height="800">
-   <strong>Vale das cerejeiras</strong><span class="mu">9 etapas</span></a><a href="/cenas/cachoeira"><img src="/img/fluxo-com.jpg" alt="" width="960" height="800">
-   <strong>Cabana e cachoeira</strong><span class="mu">11 etapas</span></a></nav></main></body></html>
+    <a href="/t/deslocamento" class="im"><img src="/img/deslocamento.jpg" width="960" height="400" loading="lazy" alt="Surface displacement, without on the left and with on the right"><span class="a">without</span><span class="b">with</span></a>
+    <div><span class="mu">Step 1 · 6 s</span><h2>Uneven rock</h2><p>Displacement changes the profile of the rock.</p>
+    <a class="link" href="/t/deslocamento">Surface displacement ↗</a><a class="link" href="/t/normal">Relief from light ↗</a><a class="link" href="/t/parallax">Relief with depth ↗</a></div></li><li id="etapa-2">
+    <a href="/t/fractal" class="im"><img src="/img/fractal.jpg" width="960" height="400" loading="lazy" alt="Branching tree, one level on the left and many levels on the right"><span class="a">one level</span><span class="b">many levels</span></a>
+    <div><span class="mu">Step 2 · 9 s</span><h2>Fractal trees</h2><p>The tips split again into smaller branches.</p>
+    <a class="link" href="/t/fractal">Branching tree ↗</a></div></li><li id="etapa-3">
+    <a href="/t/recorte" class="im"><img src="/img/recorte.jpg" width="960" height="400" loading="lazy" alt="Leaves on cutout cards, without on the left and with on the right"><span class="a">without</span><span class="b">with</span></a>
+    <div><span class="mu">Step 3 · 12 s</span><h2>Leaf cutout</h2><p>Alpha lets the sky show between the leaves.</p>
+    <a class="link" href="/t/recorte">Leaves on cutout cards ↗</a></div></li><li id="etapa-4">
+    <a href="/t/ruido" class="im"><img src="/img/ruido.jpg" width="960" height="400" loading="lazy" alt="Procedural noise, without on the left and with on the right"><span class="a">without</span><span class="b">with</span></a>
+    <div><span class="mu">Step 4 · 15 s</span><h2>Procedural textures</h2><p>Computed patterns add detail to the surfaces.</p>
+    <a class="link" href="/t/ruido">Procedural noise ↗</a></div></li><li id="etapa-5">
+    <a href="/t/pcss" class="im"><img src="/img/pcss.jpg" width="960" height="400" loading="lazy" alt="Variable penumbra, fixed filter on the left and PCSS on the right"><span class="a">fixed filter</span><span class="b">PCSS</span></a>
+    <div><span class="mu">Step 5 · 19 s</span><h2>PCSS shadows</h2><p>The penumbra widens as the distance grows between the blocker and the surface that receives the shadow.</p>
+    <a class="link" href="/t/pcss">Variable penumbra ↗</a><a class="link" href="/t/sombra">Soft sun shadows ↗</a></div></li><li id="etapa-6">
+    <a href="/t/gtao" class="im"><img src="/img/gtao.jpg" width="960" height="400" loading="lazy" alt="Horizon-based occlusion, no occlusion on the left and with occlusion on the right"><span class="a">no occlusion</span><span class="b">with occlusion</span></a>
+    <div><span class="mu">Step 6 · 23 s</span><h2>GTAO occlusion</h2><p>Corners and points of support gain contact shadows.</p>
+    <a class="link" href="/t/gtao">Horizon-based occlusion ↗</a><a class="link" href="/t/ao">Crevice shadows ↗</a></div></li><li id="etapa-7">
+    <a href="/t/reflexo#espelho" class="im"><img src="/img/espelho.jpg" width="960" height="400" loading="lazy" alt="Cabin reflection, without on the left and with on the right"><span class="a">without</span><span class="b">with</span></a>
+    <div><span class="mu">Step 7 · 26 s</span><h2>Planar reflection</h2><p>The cabin appears upside down on the surface.</p>
+    <a class="link" href="/t/reflexo#espelho">Water reflection ↗</a></div></li><li id="etapa-8">
+    <a href="/t/fluxo" class="im"><img src="/img/fluxo.jpg" width="960" height="400" loading="lazy" alt="Flow map, straight flow on the left and flow map on the right"><span class="a">straight flow</span><span class="b">flow map</span></a>
+    <div><span class="mu">Step 8 · 29 s</span><h2>Flow map</h2><p>The current guides the small waves and carries the foam along the river.</p>
+    <a class="link" href="/t/fluxo">Flow map ↗</a></div></li><li id="etapa-9">
+    <a href="/t/particulas#respingos" class="im"><img src="/img/respingos.jpg" width="960" height="400" loading="lazy" alt="Drops and mist, without on the left and with on the right"><span class="a">without</span><span class="b">with</span></a>
+    <div><span class="mu">Step 9 · 32 s</span><h2>Mist and spray</h2><p>Drops rise and fall back into the water. The fine mist takes longer to disappear.</p>
+    <a class="link" href="/t/particulas#respingos">Particles ↗</a></div></li><li id="etapa-10">
+    <a href="/t/neblina" class="im"><img src="/img/neblina.jpg" width="960" height="400" loading="lazy" alt="Fog with volume, without on the left and with on the right"><span class="a">without</span><span class="b">with</span></a>
+    <div><span class="mu">Step 10 · 36 s</span><h2>Volumetric light</h2><p>Beams become visible in the damp air.</p>
+    <a class="link" href="/t/neblina">Fog with volume ↗</a><a class="link" href="/t/raios">Sun rays ↗</a></div></li><li id="etapa-11">
+    <a href="/t/bloom#halo" class="im"><img src="/img/halo.jpg" width="960" height="400" loading="lazy" alt="Bloom on the lamp, without on the left and with on the right"><span class="a">without</span><span class="b">with</span></a>
+    <div><span class="mu">Step 11 · 40 s</span><h2>Lanterns</h2><p>Emission brightens the lantern. Bloom spreads the glow across the image.</p>
+    <a class="link" href="/t/emissao">Emissive material ↗</a><a class="link" href="/t/bloom#halo">Glow that spills over ↗</a></div></li></ol>
+    <h2>Explore scenes</h2><nav id="cenas" aria-label="Scenes"><a href="/cenas/encosta"><img src="/img/vento-com.jpg" alt="" width="960" height="800">
+   <strong>Hillside grass</strong><span class="mu">3 steps</span></a><a href="/cenas/cabine"><img src="/img/foco-com.jpg" alt="" width="960" height="800">
+   <strong>Roadside phone booth</strong><span class="mu">17 steps</span></a><a href="/cenas/enseada"><img src="/img/bioluz-com.jpg" alt="" width="960" height="800">
+   <strong>Pirate cove</strong><span class="mu">15 steps</span></a><a href="/cenas/cerejeiras"><img src="/img/colonizacao-com.jpg" alt="" width="960" height="800">
+   <strong>Cherry blossom valley</strong><span class="mu">9 steps</span></a><a href="/cenas/cachoeira"><img src="/img/fluxo-com.jpg" alt="" width="960" height="800">
+   <strong>Cabin and waterfall</strong><span class="mu">11 steps</span></a></nav></main></body></html>

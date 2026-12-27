@@ -1,7 +1,7 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>Grama na encosta · Técnicas visuais para jogos</title>
-    <meta name="description" content="Siga uma folha do chão à ponta. Depois acompanhe a rajada por toda a encosta."><link rel="canonical" href="https://tecnicas-visuais-jogos.vercel.app/cenas/encosta">
-    <meta property="og:title" content="Grama na encosta"><meta property="og:url" content="https://tecnicas-visuais-jogos.vercel.app/cenas/encosta">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Hillside grass · Visual techniques for games</title>
+    <meta name="description" content="Follow one blade from the ground to its tip. Then follow the gust across the whole hillside."><link rel="canonical" href="https://tecnicas-visuais-jogos.vercel.app/cenas/encosta"><link rel="alternate" hreflang="en" href="https://tecnicas-visuais-jogos.vercel.app/cenas/encosta"><link rel="alternate" hreflang="pt-BR" href="https://tecnicas-visuais-jogos.vercel.app/pt/cenas/encosta"><link rel="alternate" hreflang="x-default" href="https://tecnicas-visuais-jogos.vercel.app/cenas/encosta">
+    <meta property="og:title" content="Hillside grass"><meta property="og:url" content="https://tecnicas-visuais-jogos.vercel.app/cenas/encosta"><meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="pt_BR">
     <meta property="og:image" content="https://tecnicas-visuais-jogos.vercel.app/img/vento-com.jpg">
     <style>
 :root{color-scheme:light dark;--background:#fff;--foreground:#171717;--muted-foreground:#5f6368;--border:#dcdee1;--secondary:#eff1f3;--secondary-foreground:#171717;--accent:#e0e4e8;--accent-foreground:#171717;--primary:#171717;--primary-foreground:#fff;--ring:#2563eb;--radius:10px}
@@ -48,31 +48,32 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
   .cena{padding-top:20px}
 }
 
-</style><link rel="stylesheet" href="/guia.css"><script src="/tema.js"></script></head><body><main class="cena"><nav class="principal" aria-label="Principal">
-  <a href="/"><svg width="27" height="27" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2 26 9v11l-12 6-12-6V9zm0 24V15L2 9m12 6 12-6M8 6l12 6v6"/></svg>Biblioteca</a><a href="/#cenas" aria-current="page">Cenas</a><a href="/glossario">Glossário</a><a href="/prompts">Prompts</a>
-<button type="button" data-tema aria-label="Ativar tema claro" title="Ativar tema claro">
+</style><link rel="stylesheet" href="/guia.css"><script src="/tema.js"></script></head><body><main class="cena"><nav class="principal" aria-label="Main">
+  <a href="/"><svg width="27" height="27" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2 26 9v11l-12 6-12-6V9zm0 24V15L2 9m12 6 12-6M8 6l12 6v6"/></svg>Library</a><a href="/#cenas" aria-current="page">Scenes</a><a href="/glossario">Glossary</a><a href="/prompts">Prompts</a>
+<a class="idioma" data-idioma="pt" href="/pt/cenas/encosta" hreflang="pt-BR" title="Ver em português" aria-label="PT, ver em português" lang="pt-BR">PT</a>
+<button type="button" data-tema aria-label="Use light theme" title="Use light theme">
   <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
     <g><circle cx="12" cy="12" r="4"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/></g>
     <path d="M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12Z"/>
   </svg></button>
 </nav>
-    <nav class="atalhos"><a href="/#cenas">Todas as cenas</a><a href="/#tecnicas">Buscar técnica</a></nav>
-    <h1>Grama na encosta</h1>
-    <p><a href="https://www.instagram.com/reel/DhX48lMB1t9/" target="_blank" rel="noopener">Ver Reel de @bnayadev ↗</a> · 3 etapas</p>
-    <p>Siga uma folha do chão à ponta. Depois acompanhe a rajada por toda a encosta.</p><p class="mu">Os tempos são aproximados. As ilustrações e as sugestões de implementação são da biblioteca.</p>
+    <nav class="atalhos"><a href="/#cenas">All scenes</a><a href="/#tecnicas">Find a technique</a></nav>
+    <h1>Hillside grass</h1>
+    <p><a href="https://www.instagram.com/reel/DhX48lMB1t9/" target="_blank" rel="noopener">Watch the Reel by @bnayadev ↗</a> · 3 steps</p>
+    <p>Follow one blade from the ground to its tip. Then follow the gust across the whole hillside.</p><p class="mu">Times are approximate. The illustrations and the implementation suggestions belong to this library.</p>
     <ol class="etapas"><li id="etapa-1">
-    <a href="/t/raiz" class="im"><img src="/img/raiz.jpg" width="960" height="400" loading="lazy" alt="Raízes na sombra, sem à esquerda e com à direita"><span class="a">sem</span><span class="b">com</span></a>
-    <div><span class="mu">Etapa 1 · 3 s</span><h2>Raízes e terreno</h2><p>O verde escurece junto ao chão. A terra entre os tufos acompanha esse tom.</p>
-    <a class="link" href="/t/raiz">Raízes na sombra ↗</a></div></li><li id="etapa-2">
-    <a href="/t/variacao" class="im"><img src="/img/variacao.jpg" width="960" height="400" loading="lazy" alt="Cor por peça, sem à esquerda e com à direita"><span class="a">sem</span><span class="b">com</span></a>
-    <div><span class="mu">Etapa 2 · 6 s</span><h2>Tons e folhas secas</h2><p>Manchas de verde se misturam a algumas folhas cor de palha.</p>
-    <a class="link" href="/t/variacao">Cor por peça ↗</a></div></li><li id="etapa-3">
-    <a href="/t/vento" class="im"><img src="/img/vento.jpg" width="960" height="400" loading="lazy" alt="Rajadas no capim, sem vento à esquerda e rajada à direita"><span class="a">sem vento</span><span class="b">rajada</span></a>
-    <div><span class="mu">Etapa 3 · 9 s</span><h2>Vento em ondas</h2><p>Um trecho se dobra enquanto o seguinte ainda está de pé.</p>
-    <a class="link" href="/t/vento">Rajadas no capim ↗</a></div></li></ol>
-    <h2>Explorar cenas</h2><nav id="cenas" aria-label="Cenas"><a href="/cenas/encosta"><img src="/img/vento-com.jpg" alt="" width="960" height="800">
-   <strong>Grama na encosta</strong><span class="mu">3 etapas</span></a><a href="/cenas/cabine"><img src="/img/foco-com.jpg" alt="" width="960" height="800">
-   <strong>Cabine na estrada</strong><span class="mu">17 etapas</span></a><a href="/cenas/enseada"><img src="/img/bioluz-com.jpg" alt="" width="960" height="800">
-   <strong>Enseada pirata</strong><span class="mu">15 etapas</span></a><a href="/cenas/cerejeiras"><img src="/img/colonizacao-com.jpg" alt="" width="960" height="800">
-   <strong>Vale das cerejeiras</strong><span class="mu">9 etapas</span></a><a href="/cenas/cachoeira"><img src="/img/fluxo-com.jpg" alt="" width="960" height="800">
-   <strong>Cabana e cachoeira</strong><span class="mu">11 etapas</span></a></nav></main></body></html>
+    <a href="/t/raiz" class="im"><img src="/img/raiz.jpg" width="960" height="400" loading="lazy" alt="Shaded grass roots, without on the left and with on the right"><span class="a">without</span><span class="b">with</span></a>
+    <div><span class="mu">Step 1 · 3 s</span><h2>Roots and terrain</h2><p>The green darkens near the ground. The soil between the clumps picks up that tone.</p>
+    <a class="link" href="/t/raiz">Shaded grass roots ↗</a></div></li><li id="etapa-2">
+    <a href="/t/variacao" class="im"><img src="/img/variacao.jpg" width="960" height="400" loading="lazy" alt="Color per piece, without on the left and with on the right"><span class="a">without</span><span class="b">with</span></a>
+    <div><span class="mu">Step 2 · 6 s</span><h2>Tones and dry leaves</h2><p>Patches of green mix with a few straw-colored blades.</p>
+    <a class="link" href="/t/variacao">Color per piece ↗</a></div></li><li id="etapa-3">
+    <a href="/t/vento" class="im"><img src="/img/vento.jpg" width="960" height="400" loading="lazy" alt="Wind gusts in the grass, no wind on the left and gust on the right"><span class="a">no wind</span><span class="b">gust</span></a>
+    <div><span class="mu">Step 3 · 9 s</span><h2>Wind in waves</h2><p>One stretch bends while the next one is still upright.</p>
+    <a class="link" href="/t/vento">Wind gusts in the grass ↗</a></div></li></ol>
+    <h2>Explore scenes</h2><nav id="cenas" aria-label="Scenes"><a href="/cenas/encosta"><img src="/img/vento-com.jpg" alt="" width="960" height="800">
+   <strong>Hillside grass</strong><span class="mu">3 steps</span></a><a href="/cenas/cabine"><img src="/img/foco-com.jpg" alt="" width="960" height="800">
+   <strong>Roadside phone booth</strong><span class="mu">17 steps</span></a><a href="/cenas/enseada"><img src="/img/bioluz-com.jpg" alt="" width="960" height="800">
+   <strong>Pirate cove</strong><span class="mu">15 steps</span></a><a href="/cenas/cerejeiras"><img src="/img/colonizacao-com.jpg" alt="" width="960" height="800">
+   <strong>Cherry blossom valley</strong><span class="mu">9 steps</span></a><a href="/cenas/cachoeira"><img src="/img/fluxo-com.jpg" alt="" width="960" height="800">
+   <strong>Cabin and waterfall</strong><span class="mu">11 steps</span></a></nav></main></body></html>

@@ -1,6 +1,6 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Luz que rebate (global illumination): como funciona</title>
-<meta name="description" content="A luz direta sai da lâmpada e bate na parede."><link rel="canonical" href="https://tecnicas-visuais-jogos.vercel.app/t/gi">
-<meta property="og:title" content="Luz que rebate: como funciona"><meta property="og:description" content="Interiores e becos. Gravada em textura fica leve; ao vivo, pesada."><meta property="og:image" content="https://tecnicas-visuais-jogos.vercel.app/img/gi.jpg"><meta property="og:url" content="https://tecnicas-visuais-jogos.vercel.app/t/gi"><meta name="twitter:card" content="summary_large_image">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bounced light (global illumination): how it works</title>
+<meta name="description" content="Direct light leaves the lamp and hits the wall."><link rel="canonical" href="https://tecnicas-visuais-jogos.vercel.app/t/gi"><link rel="alternate" hreflang="en" href="https://tecnicas-visuais-jogos.vercel.app/t/gi"><link rel="alternate" hreflang="pt-BR" href="https://tecnicas-visuais-jogos.vercel.app/pt/t/gi"><link rel="alternate" hreflang="x-default" href="https://tecnicas-visuais-jogos.vercel.app/t/gi">
+<meta property="og:title" content="Bounced light: how it works"><meta property="og:description" content="Interiors and alleys. Baked into a texture it is light; live, it is heavy."><meta property="og:image" content="https://tecnicas-visuais-jogos.vercel.app/img/gi.jpg"><meta property="og:url" content="https://tecnicas-visuais-jogos.vercel.app/t/gi"><meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="pt_BR"><meta name="twitter:card" content="summary_large_image">
 <style>
 :root{color-scheme:light dark;--background:#fff;--foreground:#171717;--muted-foreground:#5f6368;--border:#dcdee1;--secondary:#eff1f3;--secondary-foreground:#171717;--accent:#e0e4e8;--accent-foreground:#171717;--primary:#171717;--primary-foreground:#fff;--ring:#2563eb;--radius:10px}
 @media(prefers-color-scheme:dark){:root{--background:#131517;--foreground:#eceef0;--muted-foreground:#a2a8ae;--border:#2f3438;--secondary:#24282c;--secondary-foreground:#eceef0;--accent:#343a40;--accent-foreground:#fff;--primary:#eceef0;--primary-foreground:#131517;--ring:#7aa7ff}}
@@ -40,33 +40,34 @@ section{scroll-margin-top:18px}
 .observacao{font-size:14px;color:var(--muted-foreground);margin:10px 0 20px}
 @media(max-width:410px){.controle button{padding:8px;font-size:13px}}
 
-</style><link rel="stylesheet" href="/guia.css"><script src="/tema.js"></script></head><body><main><nav class="principal" aria-label="Principal">
-  <a href="/"><svg width="27" height="27" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2 26 9v11l-12 6-12-6V9zm0 24V15L2 9m12 6 12-6M8 6l12 6v6"/></svg>Biblioteca</a><a href="/#cenas">Cenas</a><a href="/glossario">Glossário</a><a href="/prompts">Prompts</a>
-<button type="button" data-tema aria-label="Ativar tema claro" title="Ativar tema claro">
+</style><link rel="stylesheet" href="/guia.css"><script src="/tema.js"></script></head><body><main><nav class="principal" aria-label="Main">
+  <a href="/"><svg width="27" height="27" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2 26 9v11l-12 6-12-6V9zm0 24V15L2 9m12 6 12-6M8 6l12 6v6"/></svg>Library</a><a href="/#cenas">Scenes</a><a href="/glossario">Glossary</a><a href="/prompts">Prompts</a>
+<a class="idioma" data-idioma="pt" href="/pt/t/gi" hreflang="pt-BR" title="Ver em português" aria-label="PT, ver em português" lang="pt-BR">PT</a>
+<button type="button" data-tema aria-label="Use light theme" title="Use light theme">
   <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
     <g><circle cx="12" cy="12" r="4"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/></g>
     <path d="M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12Z"/>
   </svg></button>
-</nav><nav class="voltar"><a class="topo" data-volta href="/#t-gi">← Todas as técnicas</a><a class="topo" href="/prompts#gi">Montar prompt →</a></nav>
-<h1>Luz que rebate</h1><p class="en">global illumination</p>
+</nav><nav class="voltar"><a class="topo" data-volta href="/#t-gi">← All techniques</a><a class="topo" href="/prompts#gi">Build a prompt →</a></nav>
+<h1>Bounced light</h1><p class="en">global illumination</p>
 <div class="g2"><div>
 <div class="prancha" data-id="gi">
   <div class="cmp">
-  <img src="/img/gi-com.jpg" width="960" height="800" alt="Luz que rebate, com">
-  <img class="sem" src="/img/gi-sem.jpg" width="960" height="800" alt="Luz que rebate, sem">
-  <input type="range" min="0" max="100" value="32" step="0.5" aria-label="Comparar Luz que rebate"><i></i>
-  <span class="l">sem</span><span class="r">com</span></div>
-  <div class="controle"><button type="button" data-corte="100">sem</button><button type="button" data-corte="50">Dividir</button><button type="button" data-corte="0">com</button></div></div>
+  <img src="/img/gi-com.jpg" width="960" height="800" alt="Bounced light, with">
+  <img class="sem" src="/img/gi-sem.jpg" width="960" height="800" alt="Bounced light, without">
+  <input type="range" min="0" max="100" value="32" step="0.5" aria-label="Compare Bounced light"><i></i>
+  <span class="l">without</span><span class="r">with</span></div>
+  <div class="controle"><button type="button" data-corte="100">without</button><button type="button" data-corte="50">Split</button><button type="button" data-corte="0">with</button></div></div>
 
-<h2>Repare</h2><p>À esquerda, o que a lâmpada não alcança fica preto. À direita, há um tom avermelhado perto da parede vermelha.</p><section class="contexto"><h2>Termos desta técnica</h2>
-    <details><summary>Iluminação global <span>GI · Global Illumination</span></summary><p>Inclui a luz que encontra outras superfícies antes de chegar ao ponto observado.</p>
-    <a href="/glossario#gi">Exemplo e teste no jogo</a></details></section></div>
-<div><h2 style="margin-top:0">Como funciona</h2><ol><li>A luz direta sai da lâmpada e bate na parede.</li><li>Parte dela volta com a cor da parede e ilumina o que está perto.</li><li>Se nada se move, calcule antes e grave em uma textura. Se a luz muda, use um método ao vivo, que custa bem mais.</li></ol>
-<h2>Quando usar</h2><dl><dt>Use</dt><dd>Interiores e becos. Gravada em textura fica leve; ao vivo, pesada.</dd><dt>Evite</dt><dd>Gravada, não serve se o sol anda ou se a parede quebra.</dd><dt>Peso</dt><dd>Pesado no celular, em estimativa</dd><dt>Jogos</dt><dd>Interior, parkour, terror. Gravada: <a href="https://www.slideshare.net/slideshow/henrikgdc09-compat/3128065" target="_blank" rel="noopener">Mirror's Edge</a></dd></dl></div></div>
-<div class="g2"><div><h2>Como pedir para uma IA</h2><nav class="acoes" aria-label="Personalizar prompt"><a href="/prompts#gi">Adicionar</a><a href="/prompts#gi&amp;modo=corrigir">Corrigir</a><a href="/prompts#gi&amp;modo=otimizar">Otimizar</a></nav><div class="ped"><p>Asse a luz do quarto em lightmaps com 3 rebatidas e 20 pontos por metro. Use light probes para os objetos que se movem. A lâmpada principal continua ao vivo, só para as sombras do personagem.</p><button class="cop" type="button">Copiar</button><div role="status"></div></div>
-<h2>Para ler</h2><p class="ref"><span class="mu">NVIDIA</span><br><a href="https://developer.nvidia.com/blog/rtx-global-illumination-part-i/" target="_blank" rel="noopener">RTX Global Illumination Part I</a></p></div>
-<div><h2>Para ver</h2><button class="vid" type="button" data-v="yEkryaaAsBU" aria-label="Tocar o vídeo Tech Focus: Global Illumination"><img src="https://i.ytimg.com/vi/yEkryaaAsBU/hqdefault.jpg" alt="" loading="lazy"></button><p class="cap"><a href="https://www.youtube.com/watch?v=yEkryaaAsBU" target="_blank" rel="noopener">Tech Focus: Global Illumination</a><br><span class="mu">Digital Foundry, 35:10, em inglês</span></p></div></div>
-<nav class="nav"><a href="/t/ibl">Luz do ambiente</a><a href="/t/ao">Sombra das frestas</a></nav>
+<h2>What to notice</h2><p>On the left, whatever the lamp does not reach is black. On the right, there is a reddish tone near the red wall.</p><section class="contexto"><h2>Terms for this technique</h2>
+    <details><summary>Bounced light <span>GI · Global Illumination</span></summary><p>It includes the light that meets other surfaces before reaching the observed point.</p>
+    <a href="/glossario#gi">Example and in-game test</a></details></section></div>
+<div><h2 style="margin-top:0">How it works</h2><ol><li>Direct light leaves the lamp and hits the wall.</li><li>Part of it comes back with the color of the wall and lights what is nearby.</li><li>If nothing moves, compute it in advance and bake it into a texture. If the light changes, use a live method, which costs a lot more.</li></ol>
+<h2>When to use it</h2><dl><dt>Use</dt><dd>Interiors and alleys. Baked into a texture it is light; live, it is heavy.</dd><dt>Avoid</dt><dd>The baked version does not work if the sun moves or a wall can break.</dd><dt>Weight</dt><dd>Heavy on phones, estimated</dd><dt>Games</dt><dd>Interiors, parkour, horror. Baked: <a href="https://www.slideshare.net/slideshow/henrikgdc09-compat/3128065" target="_blank" rel="noopener">Mirror's Edge</a></dd></dl></div></div>
+<div class="g2"><div><h2>How to ask an AI for it</h2><nav class="acoes" aria-label="Customize the prompt"><a href="/prompts#gi">Add</a><a href="/prompts#gi&amp;modo=corrigir">Fix</a><a href="/prompts#gi&amp;modo=otimizar">Optimize</a></nav><div class="ped"><p>Bake the light of the room into lightmaps with 3 bounces and 20 texels per meter. Use light probes for the objects that move. The main lamp stays live, only for the shadows of the character.</p><button class="cop" type="button">Copy</button><div role="status"></div></div>
+<h2>To read</h2><p class="ref"><span class="mu">NVIDIA, in English</span><br><a href="https://developer.nvidia.com/blog/rtx-global-illumination-part-i/" target="_blank" rel="noopener">RTX Global Illumination Part I</a></p></div>
+<div><h2>To watch</h2><button class="vid" type="button" data-v="yEkryaaAsBU" aria-label="Play the video Tech Focus: Global Illumination"><img src="https://i.ytimg.com/vi/yEkryaaAsBU/hqdefault.jpg" alt="" loading="lazy"></button><p class="cap"><a href="https://www.youtube.com/watch?v=yEkryaaAsBU" target="_blank" rel="noopener">Tech Focus: Global Illumination</a><br><span class="mu">Digital Foundry, 35:10, in English</span></p></div></div>
+<nav class="nav"><a href="/t/ibl">Light from the surroundings</a><a href="/t/ao">Crevice shadows</a></nav>
 </main><script src="/comum.js"></script><script>
-document.querySelector('.vid')?.addEventListener('click',e=>{const b=e.currentTarget;if(b.classList.contains('on'))return;const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.v+'?autoplay=1';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.title='Vídeo';const d=document.createElement('div');d.className='vid on';d.append(f);b.replaceWith(d)});
+document.querySelector('.vid')?.addEventListener('click',e=>{const b=e.currentTarget;if(b.classList.contains('on'))return;const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.v+'?autoplay=1';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.title='Video';const d=document.createElement('div');d.className='vid on';d.append(f);b.replaceWith(d)});
 </script><script type="module" src="/comparar.js"></script></body></html>

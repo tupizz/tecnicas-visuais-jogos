@@ -1,6 +1,6 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Camadas de nuvens (cloud layers · volumetric clouds): como funciona</title>
-<meta name="description" content="Escolha onde o vapor se concentra. Comece pela forma grande e retire pedaços pequenos nas bordas."><link rel="canonical" href="https://tecnicas-visuais-jogos.vercel.app/t/nuvens">
-<meta property="og:title" content="Camadas de nuvens: como funciona"><meta property="og:description" content="Céu aberto com massas de luz e sombra."><meta property="og:image" content="https://tecnicas-visuais-jogos.vercel.app/img/nuvens.jpg"><meta property="og:url" content="https://tecnicas-visuais-jogos.vercel.app/t/nuvens"><meta name="twitter:card" content="summary_large_image">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cloud layers (volumetric clouds): how it works</title>
+<meta name="description" content="Choose where the vapor gathers. Start with the large shape and take small pieces off the edges."><link rel="canonical" href="https://tecnicas-visuais-jogos.vercel.app/t/nuvens"><link rel="alternate" hreflang="en" href="https://tecnicas-visuais-jogos.vercel.app/t/nuvens"><link rel="alternate" hreflang="pt-BR" href="https://tecnicas-visuais-jogos.vercel.app/pt/t/nuvens"><link rel="alternate" hreflang="x-default" href="https://tecnicas-visuais-jogos.vercel.app/t/nuvens">
+<meta property="og:title" content="Cloud layers: how it works"><meta property="og:description" content="Open sky with masses of light and shadow."><meta property="og:image" content="https://tecnicas-visuais-jogos.vercel.app/img/nuvens.jpg"><meta property="og:url" content="https://tecnicas-visuais-jogos.vercel.app/t/nuvens"><meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="pt_BR"><meta name="twitter:card" content="summary_large_image">
 <style>
 :root{color-scheme:light dark;--background:#fff;--foreground:#171717;--muted-foreground:#5f6368;--border:#dcdee1;--secondary:#eff1f3;--secondary-foreground:#171717;--accent:#e0e4e8;--accent-foreground:#171717;--primary:#171717;--primary-foreground:#fff;--ring:#2563eb;--radius:10px}
 @media(prefers-color-scheme:dark){:root{--background:#131517;--foreground:#eceef0;--muted-foreground:#a2a8ae;--border:#2f3438;--secondary:#24282c;--secondary-foreground:#eceef0;--accent:#343a40;--accent-foreground:#fff;--primary:#eceef0;--primary-foreground:#131517;--ring:#7aa7ff}}
@@ -40,39 +40,40 @@ section{scroll-margin-top:18px}
 .observacao{font-size:14px;color:var(--muted-foreground);margin:10px 0 20px}
 @media(max-width:410px){.controle button{padding:8px;font-size:13px}}
 
-</style><link rel="stylesheet" href="/guia.css"><script src="/tema.js"></script></head><body><main><nav class="principal" aria-label="Principal">
-  <a href="/"><svg width="27" height="27" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2 26 9v11l-12 6-12-6V9zm0 24V15L2 9m12 6 12-6M8 6l12 6v6"/></svg>Biblioteca</a><a href="/#cenas">Cenas</a><a href="/glossario">Glossário</a><a href="/prompts">Prompts</a>
-<button type="button" data-tema aria-label="Ativar tema claro" title="Ativar tema claro">
+</style><link rel="stylesheet" href="/guia.css"><script src="/tema.js"></script></head><body><main><nav class="principal" aria-label="Main">
+  <a href="/"><svg width="27" height="27" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2 26 9v11l-12 6-12-6V9zm0 24V15L2 9m12 6 12-6M8 6l12 6v6"/></svg>Library</a><a href="/#cenas">Scenes</a><a href="/glossario">Glossary</a><a href="/prompts">Prompts</a>
+<a class="idioma" data-idioma="pt" href="/pt/t/nuvens" hreflang="pt-BR" title="Ver em português" aria-label="PT, ver em português" lang="pt-BR">PT</a>
+<button type="button" data-tema aria-label="Use light theme" title="Use light theme">
   <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
     <g><circle cx="12" cy="12" r="4"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/></g>
     <path d="M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12Z"/>
   </svg></button>
-</nav><nav class="voltar"><a class="topo" data-volta href="/#t-nuvens">← Todas as técnicas</a><a class="topo" href="/prompts#nuvens">Montar prompt →</a></nav>
-<h1>Camadas de nuvens</h1><p class="en">cloud layers · volumetric clouds</p>
+</nav><nav class="voltar"><a class="topo" data-volta href="/#t-nuvens">← All techniques</a><a class="topo" href="/prompts#nuvens">Build a prompt →</a></nav>
+<h1>Cloud layers</h1><p class="en">volumetric clouds</p>
 <div class="g2"><div>
 <div class="prancha" data-id="nuvens">
   <div class="cmp">
-  <img src="/img/nuvens-com.jpg" width="960" height="800" alt="Camadas de nuvens, com">
-  <img class="sem" src="/img/nuvens-sem.jpg" width="960" height="800" alt="Camadas de nuvens, sem">
-  <input type="range" min="0" max="100" value="32" step="0.5" aria-label="Comparar Camadas de nuvens"><i></i>
-  <span class="l">sem</span><span class="r">com</span></div>
-  <div class="controle"><button type="button" data-corte="100">sem</button><button type="button" data-corte="50">Dividir</button><button type="button" data-corte="0">com</button></div></div>
-<p class="observacao">Ilustração didática da biblioteca. O resultado no jogo depende da implementação.</p>
-<h2>Repare</h2><p>O topo das nuvens recebe mais luz. Entre as massas aparecem trechos de céu limpo.</p><section class="contexto"><h2>Termos desta técnica</h2>
-    <details><summary>Conversão de tons <span>Tone mapping · ACES, Academy Color Encoding System</span></summary><p>Comprime a luminosidade da cena para o que a tela consegue mostrar. Uma curva inspirada em ACES cobre só parte desse sistema de cor.</p>
-    <a href="/glossario#tom">Exemplo e teste no jogo</a></details><details><summary>Espalhamento no ar <span>Volume scattering</span></summary><p>Gotículas e partículas desviam parte da luz para a câmera e parte para fora da linha de visão.</p>
-    <a href="/glossario#volume">Exemplo e teste no jogo</a></details></section></div>
-<div><h2 style="margin-top:0">Como funciona</h2><ol><li>Escolha onde o vapor se concentra. Comece pela forma grande e retire pedaços pequenos nas bordas.</li><li>Numa nuvem com volume, percorra trechos do ar até a câmera e estime quanta luz do sol chega a cada trecho.</li><li>Para uma vista distante, pinte luz e sombra em camadas recortadas. A ilustração usa esse atalho.</li></ol>
-<h2>Quando usar</h2><dl><dt>Use</dt><dd>Céu aberto com massas de luz e sombra.</dd><dt>Evite</dt><dd>Calcular um volume inteiro para uma janela pequena no fundo da cena.</dd><dt>Peso</dt><dd>Pesado no celular, em estimativa</dd><dt>Jogos</dt><dd>Voo, mundo aberto</dd></dl><h2>Como aplicar</h2><p>No Blender, ligue um ruído tridimensional a uma rampa de contraste e use o resultado na densidade de Principled Volume dentro de um volume estreito. No Unreal, compare as amostras de Volumetric Cloud com um céu pronto. A estimativa de custo aqui vale para a versão volumétrica.</p>
+  <img src="/img/nuvens-com.jpg" width="960" height="800" alt="Cloud layers, with">
+  <img class="sem" src="/img/nuvens-sem.jpg" width="960" height="800" alt="Cloud layers, without">
+  <input type="range" min="0" max="100" value="32" step="0.5" aria-label="Compare Cloud layers"><i></i>
+  <span class="l">without</span><span class="r">with</span></div>
+  <div class="controle"><button type="button" data-corte="100">without</button><button type="button" data-corte="50">Split</button><button type="button" data-corte="0">with</button></div></div>
+<p class="observacao">Teaching illustration from this library. The result in a game depends on the implementation.</p>
+<h2>What to notice</h2><p>The top of the clouds receives more light. Between the masses there are stretches of clear sky.</p><section class="contexto"><h2>Terms for this technique</h2>
+    <details><summary>Tone conversion <span>Tone mapping · ACES, Academy Color Encoding System</span></summary><p>It compresses the brightness of the scene into what the screen can show. A curve inspired by ACES covers only part of that color system.</p>
+    <a href="/glossario#tom">Example and in-game test</a></details><details><summary>Scattering in the air <span>Volume scattering</span></summary><p>Droplets and particles send part of the light toward the camera and part out of the line of sight.</p>
+    <a href="/glossario#volume">Example and in-game test</a></details></section></div>
+<div><h2 style="margin-top:0">How it works</h2><ol><li>Choose where the vapor gathers. Start with the large shape and take small pieces off the edges.</li><li>In a cloud with volume, step through the air toward the camera and estimate how much sunlight reaches each stretch.</li><li>For a distant view, paint light and shadow on cutout layers. The illustration uses this shortcut.</li></ol>
+<h2>When to use it</h2><dl><dt>Use</dt><dd>Open sky with masses of light and shadow.</dd><dt>Avoid</dt><dd>Computing a full volume for a small window at the back of the scene.</dd><dt>Weight</dt><dd>Heavy on phones, estimated</dd><dt>Games</dt><dd>Flight, open world</dd></dl><h2>How to apply it</h2><p>In Blender, connect three-dimensional noise to a contrast ramp and use the result as the density of Principled Volume inside a thin volume. In Unreal, compare the Volumetric Cloud samples with a premade sky. The cost estimate here applies to the volumetric version.</p>
 
-    <h2>Onde aparece</h2><p><a href="/cenas/cabine#etapa-8">Cabine na estrada · Nuvens</a> <span class="mu">16,8 s</span></p></div></div>
-<div class="g2"><div><h2>Como pedir para uma IA</h2><nav class="acoes" aria-label="Personalizar prompt"><a href="/prompts#nuvens">Adicionar</a><a href="/prompts#nuvens&amp;modo=corrigir">Corrigir</a><a href="/prompts#nuvens&amp;modo=otimizar">Otimizar</a></nav><div class="ped"><p>Modele nuvens em uma faixa de altitude com uma máscara de cobertura e ruído menor nas bordas. Deixe vãos de céu e ilumine o topo. Prepare uma versão distante com camadas pintadas.</p><button class="cop" type="button">Copiar</button><div role="status"></div></div>
-<h2>Para ler</h2><p class="ref"><span class="mu">Livro</span><br><a href="https://pbr-book.org/4ed/Volume_Scattering/Volume_Scattering_Processes" target="_blank" rel="noopener">PBRT 4, Volume Scattering Processes</a><br>Entenda quanto da luz o meio absorve e quanto ele desvia para outra direção.</p><p class="ref"><span class="mu">Documentação</span><br><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/volumetric-cloud-component-in-unreal-engine" target="_blank" rel="noopener">Unreal · Volumetric Cloud Component</a><br>Compare a camada de nuvens com seu sombreamento e ajuste as amostras.</p><p class="ref"><span class="mu">Artigo</span><br><a href="https://www.guerrilla-games.com/read/nubis-authoring-real-time-volumetric-cloudscapes-with-the-decima-engine" target="_blank" rel="noopener">Guerrilla · Nubis</a><br>Conheça o estudo de formas das nuvens e as ferramentas de autoria para o céu de Horizon Zero Dawn.</p></div>
-<div><h2>Para ver</h2><a class="filme" href="https://www.instagram.com/reel/DhSbnuNoJoM/" target="_blank" rel="noopener">
+    <h2>Where it appears</h2><p><a href="/cenas/cabine#etapa-8">Roadside phone booth · Clouds</a> <span class="mu">16.8 s</span></p></div></div>
+<div class="g2"><div><h2>How to ask an AI for it</h2><nav class="acoes" aria-label="Customize the prompt"><a href="/prompts#nuvens">Add</a><a href="/prompts#nuvens&amp;modo=corrigir">Fix</a><a href="/prompts#nuvens&amp;modo=otimizar">Optimize</a></nav><div class="ped"><p>Model clouds in an altitude band with a coverage mask and smaller noise at the edges. Leave gaps of sky and light the top. Prepare a distant version with painted layers.</p><button class="cop" type="button">Copy</button><div role="status"></div></div>
+<h2>To read</h2><p class="ref"><span class="mu">Book, in English</span><br><a href="https://pbr-book.org/4ed/Volume_Scattering/Volume_Scattering_Processes" target="_blank" rel="noopener">PBRT 4, Volume Scattering Processes</a><br>Understand how much light the medium absorbs and how much it sends in another direction.</p><p class="ref"><span class="mu">Documentation, in English</span><br><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/volumetric-cloud-component-in-unreal-engine" target="_blank" rel="noopener">Unreal · Volumetric Cloud Component</a><br>Compare the cloud layer with its shading and adjust the samples.</p><p class="ref"><span class="mu">Article, in English</span><br><a href="https://www.guerrilla-games.com/read/nubis-authoring-real-time-volumetric-cloudscapes-with-the-decima-engine" target="_blank" rel="noopener">Guerrilla · Nubis</a><br>See the study of cloud shapes and the authoring tools for the sky of Horizon Zero Dawn.</p></div>
+<div><h2>To watch</h2><a class="filme" href="https://www.instagram.com/reel/DhSbnuNoJoM/" target="_blank" rel="noopener">
     <img src="/img/foco-com.jpg" alt="" loading="lazy">
-    <span>Ver Reel de @zonar_ai ↗</span></a>
-    <p class="cap">Cabine na estrada · Nuvens · cerca de 16,8 s</p></div></div>
-<nav class="nav"><a href="/t/veios">Veios de madeira</a><a href="/t/bruma">Bruma por distância</a></nav>
+    <span>Watch the Reel by @zonar_ai ↗</span></a>
+    <p class="cap">Roadside phone booth · Clouds · around 16.8 s</p></div></div>
+<nav class="nav"><a href="/t/veios">Wood grain</a><a href="/t/bruma">Distance haze</a></nav>
 </main><script src="/comum.js"></script><script>
-document.querySelector('.vid')?.addEventListener('click',e=>{const b=e.currentTarget;if(b.classList.contains('on'))return;const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.v+'?autoplay=1';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.title='Vídeo';const d=document.createElement('div');d.className='vid on';d.append(f);b.replaceWith(d)});
+document.querySelector('.vid')?.addEventListener('click',e=>{const b=e.currentTarget;if(b.classList.contains('on'))return;const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.v+'?autoplay=1';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.title='Video';const d=document.createElement('div');d.className='vid on';d.append(f);b.replaceWith(d)});
 </script><script type="module" src="/comparar.js"></script></body></html>

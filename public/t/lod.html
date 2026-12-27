@@ -1,6 +1,6 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Níveis de detalhe (LOD): como funciona</title>
-<meta name="description" content="Faça versões do mesmo objeto: completa, média e simples."><link rel="canonical" href="https://tecnicas-visuais-jogos.vercel.app/t/lod">
-<meta property="og:title" content="Níveis de detalhe: como funciona"><meta property="og:description" content="Objetos vistos de perto e também de longe."><meta property="og:image" content="https://tecnicas-visuais-jogos.vercel.app/img/lod.jpg"><meta property="og:url" content="https://tecnicas-visuais-jogos.vercel.app/t/lod"><meta name="twitter:card" content="summary_large_image">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Levels of detail (LOD): how it works</title>
+<meta name="description" content="Make versions of the same object: full, medium and simple."><link rel="canonical" href="https://tecnicas-visuais-jogos.vercel.app/t/lod"><link rel="alternate" hreflang="en" href="https://tecnicas-visuais-jogos.vercel.app/t/lod"><link rel="alternate" hreflang="pt-BR" href="https://tecnicas-visuais-jogos.vercel.app/pt/t/lod"><link rel="alternate" hreflang="x-default" href="https://tecnicas-visuais-jogos.vercel.app/t/lod">
+<meta property="og:title" content="Levels of detail: how it works"><meta property="og:description" content="Objects seen both up close and far away."><meta property="og:image" content="https://tecnicas-visuais-jogos.vercel.app/img/lod.jpg"><meta property="og:url" content="https://tecnicas-visuais-jogos.vercel.app/t/lod"><meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="pt_BR"><meta name="twitter:card" content="summary_large_image">
 <style>
 :root{color-scheme:light dark;--background:#fff;--foreground:#171717;--muted-foreground:#5f6368;--border:#dcdee1;--secondary:#eff1f3;--secondary-foreground:#171717;--accent:#e0e4e8;--accent-foreground:#171717;--primary:#171717;--primary-foreground:#fff;--ring:#2563eb;--radius:10px}
 @media(prefers-color-scheme:dark){:root{--background:#131517;--foreground:#eceef0;--muted-foreground:#a2a8ae;--border:#2f3438;--secondary:#24282c;--secondary-foreground:#eceef0;--accent:#343a40;--accent-foreground:#fff;--primary:#eceef0;--primary-foreground:#131517;--ring:#7aa7ff}}
@@ -40,37 +40,38 @@ section{scroll-margin-top:18px}
 .observacao{font-size:14px;color:var(--muted-foreground);margin:10px 0 20px}
 @media(max-width:410px){.controle button{padding:8px;font-size:13px}}
 
-</style><link rel="stylesheet" href="/guia.css"><script src="/tema.js"></script></head><body><main><nav class="principal" aria-label="Principal">
-  <a href="/"><svg width="27" height="27" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2 26 9v11l-12 6-12-6V9zm0 24V15L2 9m12 6 12-6M8 6l12 6v6"/></svg>Biblioteca</a><a href="/#cenas">Cenas</a><a href="/glossario">Glossário</a><a href="/prompts">Prompts</a>
-<button type="button" data-tema aria-label="Ativar tema claro" title="Ativar tema claro">
+</style><link rel="stylesheet" href="/guia.css"><script src="/tema.js"></script></head><body><main><nav class="principal" aria-label="Main">
+  <a href="/"><svg width="27" height="27" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2 26 9v11l-12 6-12-6V9zm0 24V15L2 9m12 6 12-6M8 6l12 6v6"/></svg>Library</a><a href="/#cenas">Scenes</a><a href="/glossario">Glossary</a><a href="/prompts">Prompts</a>
+<a class="idioma" data-idioma="pt" href="/pt/t/lod" hreflang="pt-BR" title="Ver em português" aria-label="PT, ver em português" lang="pt-BR">PT</a>
+<button type="button" data-tema aria-label="Use light theme" title="Use light theme">
   <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
     <g><circle cx="12" cy="12" r="4"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/></g>
     <path d="M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12Z"/>
   </svg></button>
-</nav><nav class="voltar"><a class="topo" data-volta href="/#t-lod">← Todas as técnicas</a><a class="topo" href="/prompts#lod">Montar prompt →</a></nav>
-<h1>Níveis de detalhe</h1><p class="en">LOD</p>
+</nav><nav class="voltar"><a class="topo" data-volta href="/#t-lod">← All techniques</a><a class="topo" href="/prompts#lod">Build a prompt →</a></nav>
+<h1>Levels of detail</h1><p class="en">LOD</p>
 <div class="g2"><div>
 <div class="prancha" data-id="lod">
   <div class="cmp">
-  <img src="/img/lod-com.jpg" width="960" height="800" alt="Níveis de detalhe, com">
-  <img class="sem" src="/img/lod-sem.jpg" width="960" height="800" alt="Níveis de detalhe, sem">
-  <input type="range" min="0" max="100" value="32" step="0.5" aria-label="Comparar Níveis de detalhe"><i></i>
-  <span class="l">sem</span><span class="r">com</span></div>
-  <div class="controle"><button type="button" data-corte="100">sem</button><button type="button" data-corte="50">Dividir</button><button type="button" data-corte="0">com</button></div></div>
+  <img src="/img/lod-com.jpg" width="960" height="800" alt="Levels of detail, with">
+  <img class="sem" src="/img/lod-sem.jpg" width="960" height="800" alt="Levels of detail, without">
+  <input type="range" min="0" max="100" value="32" step="0.5" aria-label="Compare Levels of detail"><i></i>
+  <span class="l">without</span><span class="r">with</span></div>
+  <div class="controle"><button type="button" data-corte="100">without</button><button type="button" data-corte="50">Split</button><button type="button" data-corte="0">with</button></div></div>
 
-<h2>Repare</h2><p>A bola do fundo tem poucos lados. No tamanho em que ela aparece no jogo, quase ninguém nota.</p><section class="contexto"><h2>Termos desta técnica</h2>
-    <details><summary>Orçamento de quadro <span>Frame budget · FPS, frames per second</span></summary><p>É o tempo disponível para produzir cada imagem na cadência desejada. A 60 quadros por segundo, 1.000 ÷ 60 dá cerca de 16,7 ms por quadro.</p>
-    <a href="/glossario#orcamento">Exemplo e teste no jogo</a></details><details><summary>Cadência dos quadros <span>Frame pacing</span></summary><p>Descreve a regularidade com que os quadros aparecem na tela. Intervalos desiguais fazem uma câmera suave parecer dar pequenos saltos.</p>
-    <a href="/glossario#cadencia">Exemplo e teste no jogo</a></details><details><summary>Análise de desempenho <span>Profiling · profiler</span></summary><p>Mede onde o jogo gasta tempo e memória durante uma ação concreta.</p>
-    <a href="/glossario#perfil">Exemplo e teste no jogo</a></details><details><summary>Nível de detalhe <span>LOD · Level of Detail</span></summary><p>Troca a representação de um objeto conforme o tamanho que ele ocupa na tela.</p>
-    <a href="/glossario#lod">Exemplo e teste no jogo</a></details><details><summary>Carregamento sob demanda <span>Asset streaming</span></summary><p>Traz recursos para a memória conforme o jogo se aproxima de onde eles serão usados.</p>
-    <a href="/glossario#streaming">Exemplo e teste no jogo</a></details></section></div>
-<div><h2 style="margin-top:0">Como funciona</h2><ol><li>Faça versões do mesmo objeto: completa, média e simples.</li><li>Meça o tamanho que ele ocupa na tela, ou a distância até a câmera.</li><li>Troque a versão quando ele ficar pequeno. Uma folga entre ida e volta evita que fique piscando na fronteira.</li></ol>
-<h2>Quando usar</h2><dl><dt>Use</dt><dd>Objetos vistos de perto e também de longe.</dd><dt>Evite</dt><dd>Cena pequena com câmera fixa. Cuide da troca, que pode "pular" na tela.</dd><dt>Peso</dt><dd>Alivia no celular, em estimativa</dd><dt>Jogos</dt><dd>Mundo aberto, corrida. <a href="https://adriancourreges.com/blog/2015/11/02/gta-v-graphics-study-part-2" target="_blank" rel="noopener">GTA V</a></dd></dl></div></div>
-<div class="g2"><div><h2>Como pedir para uma IA</h2><nav class="acoes" aria-label="Personalizar prompt"><a href="/prompts#lod">Adicionar</a><a href="/prompts#lod&amp;modo=corrigir">Corrigir</a><a href="/prompts#lod&amp;modo=otimizar">Otimizar</a></nav><div class="ped"><p>Crie 3 níveis de detalhe por objeto: 100%, 40% e 10% dos triângulos. Troque pelo tamanho na tela, com 10% de folga entre ida e volta e uma transição curta para não pular.</p><button class="cop" type="button">Copiar</button><div role="status"></div></div>
-<h2>Para ler</h2><p class="ref"><span class="mu">Wikipedia</span><br><a href="https://en.wikipedia.org/wiki/Level_of_detail_(computer_graphics)" target="_blank" rel="noopener">Level of detail</a></p></div>
-<div><h2>Para ver</h2><button class="vid" type="button" data-v="mIkIMgEVnX0" aria-label="Tocar o vídeo What is LOD? (Level of Detail & LOD Groups)"><img src="https://i.ytimg.com/vi/mIkIMgEVnX0/hqdefault.jpg" alt="" loading="lazy"></button><p class="cap"><a href="https://www.youtube.com/watch?v=mIkIMgEVnX0" target="_blank" rel="noopener">What is LOD? (Level of Detail & LOD Groups)</a><br><span class="mu">Game Dev Academy, 2:32, em inglês</span></p></div></div>
-<nav class="nav"><a href="/t/instancia">Instâncias</a><a href="/t/clipmap">Malha em anéis</a></nav>
+<h2>What to notice</h2><p>The ball in the back has few sides. At the size it appears in the game, almost nobody notices.</p><section class="contexto"><h2>Terms for this technique</h2>
+    <details><summary>Frame budget <span>FPS, frames per second</span></summary><p>It is the time available to produce each image at the desired rate. At 60 frames per second, 1,000 ÷ 60 gives about 16.7 ms per frame.</p>
+    <a href="/glossario#orcamento">Example and in-game test</a></details><details><summary>Even frame delivery <span>Frame pacing</span></summary><p>It describes how regularly frames appear on screen. Uneven intervals make a smooth camera seem to take small jumps.</p>
+    <a href="/glossario#cadencia">Example and in-game test</a></details><details><summary>Performance analysis <span>Profiling · profiler</span></summary><p>It measures where the game spends time and memory during a specific action.</p>
+    <a href="/glossario#perfil">Example and in-game test</a></details><details><summary>Level of detail <span>LOD</span></summary><p>It swaps the representation of an object according to the size it takes up on screen.</p>
+    <a href="/glossario#lod">Example and in-game test</a></details><details><summary>Loading on demand <span>Asset streaming</span></summary><p>It brings assets into memory as the game gets closer to where they will be used.</p>
+    <a href="/glossario#streaming">Example and in-game test</a></details></section></div>
+<div><h2 style="margin-top:0">How it works</h2><ol><li>Make versions of the same object: full, medium and simple.</li><li>Measure the size it takes up on screen, or its distance to the camera.</li><li>Switch versions when it gets small. A margin between the way in and the way out keeps it from flickering at the boundary.</li></ol>
+<h2>When to use it</h2><dl><dt>Use</dt><dd>Objects seen both up close and far away.</dd><dt>Avoid</dt><dd>A small scene with a fixed camera. Watch the switch, which can "pop" on screen.</dd><dt>Weight</dt><dd>Saves on phones, estimated</dd><dt>Games</dt><dd>Open world, racing. <a href="https://adriancourreges.com/blog/2015/11/02/gta-v-graphics-study-part-2" target="_blank" rel="noopener">GTA V</a></dd></dl></div></div>
+<div class="g2"><div><h2>How to ask an AI for it</h2><nav class="acoes" aria-label="Customize the prompt"><a href="/prompts#lod">Add</a><a href="/prompts#lod&amp;modo=corrigir">Fix</a><a href="/prompts#lod&amp;modo=otimizar">Optimize</a></nav><div class="ped"><p>Create 3 levels of detail per object: 100%, 40% and 10% of the triangles. Switch by size on screen, with a 10% margin between the way in and the way out and a short transition so it does not pop.</p><button class="cop" type="button">Copy</button><div role="status"></div></div>
+<h2>To read</h2><p class="ref"><span class="mu">Wikipedia, in English</span><br><a href="https://en.wikipedia.org/wiki/Level_of_detail_(computer_graphics)" target="_blank" rel="noopener">Level of detail</a></p></div>
+<div><h2>To watch</h2><button class="vid" type="button" data-v="mIkIMgEVnX0" aria-label="Play the video What is LOD? (Level of Detail & LOD Groups)"><img src="https://i.ytimg.com/vi/mIkIMgEVnX0/hqdefault.jpg" alt="" loading="lazy"></button><p class="cap"><a href="https://www.youtube.com/watch?v=mIkIMgEVnX0" target="_blank" rel="noopener">What is LOD? (Level of Detail & LOD Groups)</a><br><span class="mu">Game Dev Academy, 2:32, in English</span></p></div></div>
+<nav class="nav"><a href="/t/instancia">Instanced copies</a><a href="/t/clipmap">Ringed terrain mesh</a></nav>
 </main><script src="/comum.js"></script><script>
-document.querySelector('.vid')?.addEventListener('click',e=>{const b=e.currentTarget;if(b.classList.contains('on'))return;const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.v+'?autoplay=1';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.title='Vídeo';const d=document.createElement('div');d.className='vid on';d.append(f);b.replaceWith(d)});
+document.querySelector('.vid')?.addEventListener('click',e=>{const b=e.currentTarget;if(b.classList.contains('on'))return;const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.v+'?autoplay=1';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.title='Video';const d=document.createElement('div');d.className='vid on';d.append(f);b.replaceWith(d)});
 </script><script type="module" src="/comparar.js"></script></body></html>

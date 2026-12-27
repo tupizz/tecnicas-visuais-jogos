@@ -1,6 +1,6 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bruma por distância (distance fog · haze): como funciona</title>
-<meta name="description" content="Escolha a cor do ar junto ao horizonte."><link rel="canonical" href="https://tecnicas-visuais-jogos.vercel.app/t/bruma">
-<meta property="og:title" content="Bruma por distância: como funciona"><meta property="og:description" content="Separar montanhas e clarear a estrada perto do horizonte."><meta property="og:image" content="https://tecnicas-visuais-jogos.vercel.app/img/bruma.jpg"><meta property="og:url" content="https://tecnicas-visuais-jogos.vercel.app/t/bruma"><meta name="twitter:card" content="summary_large_image">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Distance haze (distance fog): how it works</title>
+<meta name="description" content="Choose the color of the air near the horizon."><link rel="canonical" href="https://tecnicas-visuais-jogos.vercel.app/t/bruma"><link rel="alternate" hreflang="en" href="https://tecnicas-visuais-jogos.vercel.app/t/bruma"><link rel="alternate" hreflang="pt-BR" href="https://tecnicas-visuais-jogos.vercel.app/pt/t/bruma"><link rel="alternate" hreflang="x-default" href="https://tecnicas-visuais-jogos.vercel.app/t/bruma">
+<meta property="og:title" content="Distance haze: how it works"><meta property="og:description" content="Separating mountains and lightening the road near the horizon."><meta property="og:image" content="https://tecnicas-visuais-jogos.vercel.app/img/bruma.jpg"><meta property="og:url" content="https://tecnicas-visuais-jogos.vercel.app/t/bruma"><meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="pt_BR"><meta name="twitter:card" content="summary_large_image">
 <style>
 :root{color-scheme:light dark;--background:#fff;--foreground:#171717;--muted-foreground:#5f6368;--border:#dcdee1;--secondary:#eff1f3;--secondary-foreground:#171717;--accent:#e0e4e8;--accent-foreground:#171717;--primary:#171717;--primary-foreground:#fff;--ring:#2563eb;--radius:10px}
 @media(prefers-color-scheme:dark){:root{--background:#131517;--foreground:#eceef0;--muted-foreground:#a2a8ae;--border:#2f3438;--secondary:#24282c;--secondary-foreground:#eceef0;--accent:#343a40;--accent-foreground:#fff;--primary:#eceef0;--primary-foreground:#131517;--ring:#7aa7ff}}
@@ -40,38 +40,39 @@ section{scroll-margin-top:18px}
 .observacao{font-size:14px;color:var(--muted-foreground);margin:10px 0 20px}
 @media(max-width:410px){.controle button{padding:8px;font-size:13px}}
 
-</style><link rel="stylesheet" href="/guia.css"><script src="/tema.js"></script></head><body><main><nav class="principal" aria-label="Principal">
-  <a href="/"><svg width="27" height="27" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2 26 9v11l-12 6-12-6V9zm0 24V15L2 9m12 6 12-6M8 6l12 6v6"/></svg>Biblioteca</a><a href="/#cenas">Cenas</a><a href="/glossario">Glossário</a><a href="/prompts">Prompts</a>
-<button type="button" data-tema aria-label="Ativar tema claro" title="Ativar tema claro">
+</style><link rel="stylesheet" href="/guia.css"><script src="/tema.js"></script></head><body><main><nav class="principal" aria-label="Main">
+  <a href="/"><svg width="27" height="27" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2 26 9v11l-12 6-12-6V9zm0 24V15L2 9m12 6 12-6M8 6l12 6v6"/></svg>Library</a><a href="/#cenas">Scenes</a><a href="/glossario">Glossary</a><a href="/prompts">Prompts</a>
+<a class="idioma" data-idioma="pt" href="/pt/t/bruma" hreflang="pt-BR" title="Ver em português" aria-label="PT, ver em português" lang="pt-BR">PT</a>
+<button type="button" data-tema aria-label="Use light theme" title="Use light theme">
   <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
     <g><circle cx="12" cy="12" r="4"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/></g>
     <path d="M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12Z"/>
   </svg></button>
-</nav><nav class="voltar"><a class="topo" data-volta href="/#t-bruma">← Todas as técnicas</a><a class="topo" href="/prompts#bruma">Montar prompt →</a></nav>
-<h1>Bruma por distância</h1><p class="en">distance fog · haze</p>
+</nav><nav class="voltar"><a class="topo" data-volta href="/#t-bruma">← All techniques</a><a class="topo" href="/prompts#bruma">Build a prompt →</a></nav>
+<h1>Distance haze</h1><p class="en">distance fog</p>
 <div class="g2"><div>
 <div class="prancha" data-id="bruma">
   <div class="cmp">
-  <img src="/img/bruma-com.jpg" width="960" height="800" alt="Bruma por distância, com">
-  <img class="sem" src="/img/bruma-sem.jpg" width="960" height="800" alt="Bruma por distância, sem">
-  <input type="range" min="0" max="100" value="32" step="0.5" aria-label="Comparar Bruma por distância"><i></i>
-  <span class="l">sem</span><span class="r">com</span></div>
-  <div class="controle"><button type="button" data-corte="100">sem</button><button type="button" data-corte="50">Dividir</button><button type="button" data-corte="0">com</button></div></div>
-<p class="observacao">Ilustração didática da biblioteca. O resultado no jogo depende da implementação.</p>
-<h2>Repare</h2><p>A cerca próxima mantém os tons escuros. As montanhas distantes se aproximam da cor do céu.</p><section class="contexto"><h2>Termos desta técnica</h2>
-    <details><summary>Espalhamento no ar <span>Volume scattering</span></summary><p>Gotículas e partículas desviam parte da luz para a câmera e parte para fora da linha de visão.</p>
-    <a href="/glossario#volume">Exemplo e teste no jogo</a></details></section></div>
-<div><h2 style="margin-top:0">Como funciona</h2><ol><li>Escolha a cor do ar junto ao horizonte.</li><li>Use a distância à câmera para aumentar a mistura dessa cor com a paisagem.</li><li>Deixe uma faixa próxima livre de névoa. Aumente a distância final se o horizonte desaparecer.</li></ol>
-<h2>Quando usar</h2><dl><dt>Use</dt><dd>Separar montanhas e clarear a estrada perto do horizonte.</dd><dt>Evite</dt><dd>Usar a mesma névoa em todos os planos ou tentar desenhar feixes com ela.</dd><dt>Peso</dt><dd>Leve no celular, em estimativa</dd><dt>Jogos</dt><dd>Estrada, trilha</dd></dl><h2>Como aplicar</h2><p>No Blender, habilite o passe Mist e use o resultado como fator de Mix no compositor. No Three.js, defina Fog com a cor do horizonte e distâncias near e far. A mistura por distância custa pouco, mas não calcula sombras dentro do ar.</p>
-<p>Compare com <a href="/t/neblina">Neblina com volume</a> · <a href="/t/rayleigh">Azul da distância</a>.</p>
-    <h2>Onde aparece</h2><p><a href="/cenas/cabine#etapa-9">Cabine na estrada · Bruma no horizonte</a> <span class="mu">18,8 s</span></p></div></div>
-<div class="g2"><div><h2>Como pedir para uma IA</h2><nav class="acoes" aria-label="Personalizar prompt"><a href="/prompts#bruma">Adicionar</a><a href="/prompts#bruma&amp;modo=corrigir">Corrigir</a><a href="/prompts#bruma&amp;modo=otimizar">Otimizar</a></nav><div class="ped"><p>Separe três planos de montanhas com bruma pela distância à câmera. Preserve o primeiro plano e aproxime o último do céu sem apagar a linha do horizonte. Compare com a bruma desligada.</p><button class="cop" type="button">Copiar</button><div role="status"></div></div>
-<h2>Para ler</h2><p class="ref"><span class="mu">Livro</span><br><a href="https://developer.nvidia.com/gpugems/gpugems2/part-ii-shading-lighting-and-shadows/chapter-16-accurate-atmospheric-scattering" target="_blank" rel="noopener">GPU Gems 2, cap. 16</a><br>Relacione o comprimento do caminho pelo ar às cores do céu e do horizonte.</p><p class="ref"><span class="mu">Documentação</span><br><a href="https://threejs.org/docs/pages/Fog.html" target="_blank" rel="noopener">Three.js · Fog</a><br>Escolha as distâncias em que começa e termina a mistura com a cor do ar.</p><p class="ref"><span class="mu">Artigo</span><br><a href="https://catlikecoding.com/unity/tutorials/flow/looking-through-water/" target="_blank" rel="noopener">Catlike Coding · Looking Through Water</a><br>Inspecione os erros que aparecem quando o desvio do fundo captura a margem.</p></div>
-<div><h2>Para ver</h2><a class="filme" href="https://www.instagram.com/reel/DhSbnuNoJoM/" target="_blank" rel="noopener">
+  <img src="/img/bruma-com.jpg" width="960" height="800" alt="Distance haze, with">
+  <img class="sem" src="/img/bruma-sem.jpg" width="960" height="800" alt="Distance haze, without">
+  <input type="range" min="0" max="100" value="32" step="0.5" aria-label="Compare Distance haze"><i></i>
+  <span class="l">without</span><span class="r">with</span></div>
+  <div class="controle"><button type="button" data-corte="100">without</button><button type="button" data-corte="50">Split</button><button type="button" data-corte="0">with</button></div></div>
+<p class="observacao">Teaching illustration from this library. The result in a game depends on the implementation.</p>
+<h2>What to notice</h2><p>The nearby fence keeps its dark tones. The distant mountains get closer to the color of the sky.</p><section class="contexto"><h2>Terms for this technique</h2>
+    <details><summary>Scattering in the air <span>Volume scattering</span></summary><p>Droplets and particles send part of the light toward the camera and part out of the line of sight.</p>
+    <a href="/glossario#volume">Example and in-game test</a></details></section></div>
+<div><h2 style="margin-top:0">How it works</h2><ol><li>Choose the color of the air near the horizon.</li><li>Use the distance to the camera to increase the blend of that color with the landscape.</li><li>Leave a nearby band free of fog. Increase the end distance if the horizon disappears.</li></ol>
+<h2>When to use it</h2><dl><dt>Use</dt><dd>Separating mountains and lightening the road near the horizon.</dd><dt>Avoid</dt><dd>Using the same fog on every plane or trying to draw light beams with it.</dd><dt>Weight</dt><dd>Light on phones, estimated</dd><dt>Games</dt><dd>Road, trail</dd></dl><h2>How to apply it</h2><p>In Blender, enable the Mist pass and use the result as the Mix factor in the compositor. In Three.js, set Fog with the horizon color and the near and far distances. Blending by distance is cheap, but it does not compute shadows within the air.</p>
+<p>Compare with <a href="/t/neblina">Fog with volume</a> · <a href="/t/rayleigh">The blue of distance</a>.</p>
+    <h2>Where it appears</h2><p><a href="/cenas/cabine#etapa-9">Roadside phone booth · Haze on the horizon</a> <span class="mu">18.8 s</span></p></div></div>
+<div class="g2"><div><h2>How to ask an AI for it</h2><nav class="acoes" aria-label="Customize the prompt"><a href="/prompts#bruma">Add</a><a href="/prompts#bruma&amp;modo=corrigir">Fix</a><a href="/prompts#bruma&amp;modo=otimizar">Optimize</a></nav><div class="ped"><p>Separate three planes of mountains with haze based on the distance to the camera. Preserve the foreground and bring the last plane close to the sky without erasing the horizon line. Compare it with the haze turned off.</p><button class="cop" type="button">Copy</button><div role="status"></div></div>
+<h2>To read</h2><p class="ref"><span class="mu">Book, in English</span><br><a href="https://developer.nvidia.com/gpugems/gpugems2/part-ii-shading-lighting-and-shadows/chapter-16-accurate-atmospheric-scattering" target="_blank" rel="noopener">GPU Gems 2, ch. 16</a><br>Relate the length of the path through the air to the colors of the sky and the horizon.</p><p class="ref"><span class="mu">Documentation, in English</span><br><a href="https://threejs.org/docs/pages/Fog.html" target="_blank" rel="noopener">Three.js · Fog</a><br>Choose the distances where the blend with the color of the air begins and ends.</p><p class="ref"><span class="mu">Article, in English</span><br><a href="https://catlikecoding.com/unity/tutorials/flow/looking-through-water/" target="_blank" rel="noopener">Catlike Coding · Looking Through Water</a><br>Inspect the errors that appear when the shifted background picks up the shore.</p></div>
+<div><h2>To watch</h2><a class="filme" href="https://www.instagram.com/reel/DhSbnuNoJoM/" target="_blank" rel="noopener">
     <img src="/img/foco-com.jpg" alt="" loading="lazy">
-    <span>Ver Reel de @zonar_ai ↗</span></a>
-    <p class="cap">Cabine na estrada · Bruma no horizonte · cerca de 18,8 s</p></div></div>
-<nav class="nav"><a href="/t/nuvens">Camadas de nuvens</a><a href="/t/foco">Profundidade de campo</a></nav>
+    <span>Watch the Reel by @zonar_ai ↗</span></a>
+    <p class="cap">Roadside phone booth · Haze on the horizon · around 18.8 s</p></div></div>
+<nav class="nav"><a href="/t/nuvens">Cloud layers</a><a href="/t/foco">Depth of field</a></nav>
 </main><script src="/comum.js"></script><script>
-document.querySelector('.vid')?.addEventListener('click',e=>{const b=e.currentTarget;if(b.classList.contains('on'))return;const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.v+'?autoplay=1';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.title='Vídeo';const d=document.createElement('div');d.className='vid on';d.append(f);b.replaceWith(d)});
+document.querySelector('.vid')?.addEventListener('click',e=>{const b=e.currentTarget;if(b.classList.contains('on'))return;const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.v+'?autoplay=1';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.title='Video';const d=document.createElement('div');d.className='vid on';d.append(f);b.replaceWith(d)});
 </script><script type="module" src="/comparar.js"></script></body></html>

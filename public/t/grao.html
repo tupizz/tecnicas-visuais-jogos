@@ -1,6 +1,6 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Grão de filme (film grain): como funciona</title>
-<meta name="description" content="Na película, a estrutura do material fotossensível deixa uma textura visível."><link rel="canonical" href="https://tecnicas-visuais-jogos.vercel.app/t/grao">
-<meta property="og:title" content="Grão de filme: como funciona"><meta property="og:description" content="Unir uma composição com elementos muito lisos."><meta property="og:image" content="https://tecnicas-visuais-jogos.vercel.app/img/grao.jpg"><meta property="og:url" content="https://tecnicas-visuais-jogos.vercel.app/t/grao"><meta name="twitter:card" content="summary_large_image">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Film grain (animated noise): how it works</title>
+<meta name="description" content="On film, the structure of the light-sensitive material leaves a visible texture."><link rel="canonical" href="https://tecnicas-visuais-jogos.vercel.app/t/grao"><link rel="alternate" hreflang="en" href="https://tecnicas-visuais-jogos.vercel.app/t/grao"><link rel="alternate" hreflang="pt-BR" href="https://tecnicas-visuais-jogos.vercel.app/pt/t/grao"><link rel="alternate" hreflang="x-default" href="https://tecnicas-visuais-jogos.vercel.app/t/grao">
+<meta property="og:title" content="Film grain: how it works"><meta property="og:description" content="Tying together a composition with very smooth elements."><meta property="og:image" content="https://tecnicas-visuais-jogos.vercel.app/img/grao.jpg"><meta property="og:url" content="https://tecnicas-visuais-jogos.vercel.app/t/grao"><meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="pt_BR"><meta name="twitter:card" content="summary_large_image">
 <style>
 :root{color-scheme:light dark;--background:#fff;--foreground:#171717;--muted-foreground:#5f6368;--border:#dcdee1;--secondary:#eff1f3;--secondary-foreground:#171717;--accent:#e0e4e8;--accent-foreground:#171717;--primary:#171717;--primary-foreground:#fff;--ring:#2563eb;--radius:10px}
 @media(prefers-color-scheme:dark){:root{--background:#131517;--foreground:#eceef0;--muted-foreground:#a2a8ae;--border:#2f3438;--secondary:#24282c;--secondary-foreground:#eceef0;--accent:#343a40;--accent-foreground:#fff;--primary:#eceef0;--primary-foreground:#131517;--ring:#7aa7ff}}
@@ -40,39 +40,40 @@ section{scroll-margin-top:18px}
 .observacao{font-size:14px;color:var(--muted-foreground);margin:10px 0 20px}
 @media(max-width:410px){.controle button{padding:8px;font-size:13px}}
 
-</style><link rel="stylesheet" href="/guia.css"><script src="/tema.js"></script></head><body><main><nav class="principal" aria-label="Principal">
-  <a href="/"><svg width="27" height="27" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2 26 9v11l-12 6-12-6V9zm0 24V15L2 9m12 6 12-6M8 6l12 6v6"/></svg>Biblioteca</a><a href="/#cenas">Cenas</a><a href="/glossario">Glossário</a><a href="/prompts">Prompts</a>
-<button type="button" data-tema aria-label="Ativar tema claro" title="Ativar tema claro">
+</style><link rel="stylesheet" href="/guia.css"><script src="/tema.js"></script></head><body><main><nav class="principal" aria-label="Main">
+  <a href="/"><svg width="27" height="27" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2 26 9v11l-12 6-12-6V9zm0 24V15L2 9m12 6 12-6M8 6l12 6v6"/></svg>Library</a><a href="/#cenas">Scenes</a><a href="/glossario">Glossary</a><a href="/prompts">Prompts</a>
+<a class="idioma" data-idioma="pt" href="/pt/t/grao" hreflang="pt-BR" title="Ver em português" aria-label="PT, ver em português" lang="pt-BR">PT</a>
+<button type="button" data-tema aria-label="Use light theme" title="Use light theme">
   <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
     <g><circle cx="12" cy="12" r="4"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/></g>
     <path d="M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12Z"/>
   </svg></button>
-</nav><nav class="voltar"><a class="topo" data-volta href="/#t-grao">← Todas as técnicas</a><a class="topo" href="/prompts#grao">Montar prompt →</a></nav>
-<h1>Grão de filme</h1><p class="en">film grain</p>
+</nav><nav class="voltar"><a class="topo" data-volta href="/#t-grao">← All techniques</a><a class="topo" href="/prompts#grao">Build a prompt →</a></nav>
+<h1>Film grain</h1><p class="en">animated noise</p>
 <div class="g2"><div>
 <div class="prancha" data-id="grao">
   <div class="cmp">
-  <img src="/img/grao-com.jpg" width="960" height="800" alt="Grão de filme, com">
-  <img class="sem" src="/img/grao-sem.jpg" width="960" height="800" alt="Grão de filme, sem">
-  <input type="range" min="0" max="100" value="32" step="0.5" aria-label="Comparar Grão de filme"><i></i>
-  <span class="l">sem</span><span class="r">com</span></div>
-  <div class="controle"><button type="button" data-corte="100">sem</button><button type="button" data-corte="50">Dividir</button><button type="button" data-corte="0">com</button><button type="button" class="tocar">Animar</button></div></div>
-<p class="observacao">Ilustração didática da biblioteca. O resultado no jogo depende da implementação.</p>
-<h2>Repare</h2><p>Observe uma faixa lisa do céu. Os pontos mudam de lugar entre os quadros, sem deslocar as bordas da cabine.</p><section class="contexto"><h2>Termos desta técnica</h2>
-    <details><summary>Cintilação no movimento <span>Temporal aliasing</span></summary><p>Um detalhe menor que um pixel pode aparecer em um quadro e desaparecer no seguinte quando a câmera muda de posição.</p>
-    <a href="/glossario#aliasing">Exemplo e teste no jogo</a></details><details><summary>Tabela de conversão de cores <span>LUT · Look-Up Table</span></summary><p>Guarda cores de saída para um conjunto de cores de entrada. O jogo consulta a tabela e interpola as vizinhas.</p>
-    <a href="/glossario#lut">Exemplo e teste no jogo</a></details></section></div>
-<div><h2 style="margin-top:0">Como funciona</h2><ol><li>Na película, a estrutura do material fotossensível deixa uma textura visível.</li><li>Para sugerir esse resultado, sobreponha uma variação fina de luminosidade. Ajuste a intensidade conforme a região da imagem.</li><li>Troque o padrão ao longo do tempo. Se ele ficar preso à tela, lembra sujeira no monitor.</li></ol>
-<h2>Quando usar</h2><dl><dt>Use</dt><dd>Unir uma composição com elementos muito lisos.</dd><dt>Evite</dt><dd>Ruído forte sobre texto pequeno. A compressão de vídeo pode borrar o quadro.</dd><dt>Peso</dt><dd>Leve no celular, em estimativa</dd><dt>Jogos</dt><dd>Cinema, terror</dd></dl><h2>Como aplicar</h2><p>No Unreal, regule Film Grain Intensity em Post Process e compare sombras e realces. Para celular, experimente uma textura de ruído pequena com deslocamentos por quadro. A ilustração amplia o ruído digital para mostrar a diferença. O capítulo cobre a etapa de cor que o antecede.</p>
+  <img src="/img/grao-com.jpg" width="960" height="800" alt="Film grain, with">
+  <img class="sem" src="/img/grao-sem.jpg" width="960" height="800" alt="Film grain, without">
+  <input type="range" min="0" max="100" value="32" step="0.5" aria-label="Compare Film grain"><i></i>
+  <span class="l">without</span><span class="r">with</span></div>
+  <div class="controle"><button type="button" data-corte="100">without</button><button type="button" data-corte="50">Split</button><button type="button" data-corte="0">with</button><button type="button" class="tocar">Animate</button></div></div>
+<p class="observacao">Teaching illustration from this library. The result in a game depends on the implementation.</p>
+<h2>What to notice</h2><p>Watch a smooth strip of sky. The dots move between frames without shifting the edges of the booth.</p><section class="contexto"><h2>Terms for this technique</h2>
+    <details><summary>Shimmer in motion <span>Temporal aliasing</span></summary><p>A detail smaller than a pixel can appear in one frame and disappear in the next when the camera changes position.</p>
+    <a href="/glossario#aliasing">Example and in-game test</a></details><details><summary>Color conversion table <span>LUT · Look-Up Table</span></summary><p>It stores output colors for a set of input colors. The game looks up the table and interpolates between neighbors.</p>
+    <a href="/glossario#lut">Example and in-game test</a></details></section></div>
+<div><h2 style="margin-top:0">How it works</h2><ol><li>On film, the structure of the light-sensitive material leaves a visible texture.</li><li>To suggest that result, overlay a fine variation in brightness. Adjust the intensity according to the area of the image.</li><li>Change the pattern over time. If it stays stuck to the screen, it looks like dirt on the monitor.</li></ol>
+<h2>When to use it</h2><dl><dt>Use</dt><dd>Tying together a composition with very smooth elements.</dd><dt>Avoid</dt><dd>Strong noise over small text. Video compression can smear the frame.</dd><dt>Weight</dt><dd>Light on phones, estimated</dd><dt>Games</dt><dd>Cinema, horror</dd></dl><h2>How to apply it</h2><p>In Unreal, set Film Grain Intensity in Post Process and compare shadows and highlights. For phones, try a small noise texture with a different offset per frame. The illustration enlarges digital noise to show the difference. The chapter covers the color step that comes before it.</p>
 
-    <h2>Onde aparece</h2><p><a href="/cenas/cabine#etapa-17">Cabine na estrada · Grão de filme</a> <span class="mu">23,3 a 24,4 s</span></p></div></div>
-<div class="g2"><div><h2>Como pedir para uma IA</h2><nav class="acoes" aria-label="Personalizar prompt"><a href="/prompts#grao">Adicionar</a><a href="/prompts#grao&amp;modo=corrigir">Corrigir</a><a href="/prompts#grao&amp;modo=otimizar">Otimizar</a></nav><div class="ped"><p>Acrescente grão monocromático fino à cena já tratada, antes de desenhar a interface. Varie a amostra no tempo e reduza o peso nos brancos. Inclua uma pausa e uma chave para comparar o céu.</p><button class="cop" type="button">Copiar</button><div role="status"></div></div>
-<h2>Para ler</h2><p class="ref"><span class="mu">Livro</span><br><a href="https://developer.nvidia.com/gpugems/gpugems2/part-iii-high-quality-rendering/chapter-24-using-lookup-tables-accelerate-color" target="_blank" rel="noopener">GPU Gems 2, cap. 24</a><br>Veja como guardar uma transformação de cor numa tabela de consulta (LUT).</p><p class="ref"><span class="mu">Documentação</span><br><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/post-process-effects-in-unreal-engine" target="_blank" rel="noopener">Unreal · Post Process Effects</a><br>Localize os controles de lente, exposição, cor e granulação.</p><p class="ref"><span class="mu">Artigo</span><br><a href="https://alasdairnewson.github.io/research/film-grain/" target="_blank" rel="noopener">Newson e colegas · Film Grain Rendering</a><br>Compare uma simulação dos grãos de prata com ruído digital adicionado à imagem.</p></div>
-<div><h2>Para ver</h2><a class="filme" href="https://www.instagram.com/reel/DhSbnuNoJoM/" target="_blank" rel="noopener">
+    <h2>Where it appears</h2><p><a href="/cenas/cabine#etapa-17">Roadside phone booth · Film grain</a> <span class="mu">23.3 to 24.4 s</span></p></div></div>
+<div class="g2"><div><h2>How to ask an AI for it</h2><nav class="acoes" aria-label="Customize the prompt"><a href="/prompts#grao">Add</a><a href="/prompts#grao&amp;modo=corrigir">Fix</a><a href="/prompts#grao&amp;modo=otimizar">Optimize</a></nav><div class="ped"><p>Add fine monochrome grain to the graded scene, before drawing the interface. Vary the sample over time and reduce its weight in the whites. Include a pause and a switch to compare the sky.</p><button class="cop" type="button">Copy</button><div role="status"></div></div>
+<h2>To read</h2><p class="ref"><span class="mu">Book, in English</span><br><a href="https://developer.nvidia.com/gpugems/gpugems2/part-iii-high-quality-rendering/chapter-24-using-lookup-tables-accelerate-color" target="_blank" rel="noopener">GPU Gems 2, ch. 24</a><br>See how to store a color transformation in a lookup table (LUT).</p><p class="ref"><span class="mu">Documentation, in English</span><br><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/post-process-effects-in-unreal-engine" target="_blank" rel="noopener">Unreal · Post Process Effects</a><br>Find the lens, exposure, color and grain controls.</p><p class="ref"><span class="mu">Article, in English</span><br><a href="https://alasdairnewson.github.io/research/film-grain/" target="_blank" rel="noopener">Newson et al. · Film Grain Rendering</a><br>Compare a simulation of silver grains with digital noise added to the image.</p></div>
+<div><h2>To watch</h2><a class="filme" href="https://www.instagram.com/reel/DhSbnuNoJoM/" target="_blank" rel="noopener">
     <img src="/img/foco-com.jpg" alt="" loading="lazy">
-    <span>Ver Reel de @zonar_ai ↗</span></a>
-    <p class="cap">Cabine na estrada · Grão de filme · cerca de 23,3 a 24,4 s</p></div></div>
-<nav class="nav"><a href="/t/cor">Ajuste de cor</a><a href="/t/emissao">Material emissivo</a></nav>
+    <span>Watch the Reel by @zonar_ai ↗</span></a>
+    <p class="cap">Roadside phone booth · Film grain · around 23.3 to 24.4 s</p></div></div>
+<nav class="nav"><a href="/t/cor">Color adjustment</a><a href="/t/emissao">Emissive material</a></nav>
 </main><script src="/comum.js"></script><script>
-document.querySelector('.vid')?.addEventListener('click',e=>{const b=e.currentTarget;if(b.classList.contains('on'))return;const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.v+'?autoplay=1';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.title='Vídeo';const d=document.createElement('div');d.className='vid on';d.append(f);b.replaceWith(d)});
+document.querySelector('.vid')?.addEventListener('click',e=>{const b=e.currentTarget;if(b.classList.contains('on'))return;const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.v+'?autoplay=1';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.title='Video';const d=document.createElement('div');d.className='vid on';d.append(f);b.replaceWith(d)});
 </script><script type="module" src="/comparar.js"></script></body></html>

@@ -1,6 +1,6 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Gramática de formas (shape grammar · CGA): como funciona</title>
-<meta name="description" content="Dê um nome à forma inicial e defina quais partes podem substituí-la."><link rel="canonical" href="https://tecnicas-visuais-jogos.vercel.app/t/gramatica">
-<meta property="og:title" content="Gramática de formas: como funciona"><meta property="og:description" content="Erguer variações de um templo mantendo proporções e encaixes."><meta property="og:image" content="https://tecnicas-visuais-jogos.vercel.app/img/gramatica.jpg"><meta property="og:url" content="https://tecnicas-visuais-jogos.vercel.app/t/gramatica"><meta name="twitter:card" content="summary_large_image">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Shape grammar (CGA rules): how it works</title>
+<meta name="description" content="Give the initial shape a name and define which parts can replace it."><link rel="canonical" href="https://tecnicas-visuais-jogos.vercel.app/t/gramatica"><link rel="alternate" hreflang="en" href="https://tecnicas-visuais-jogos.vercel.app/t/gramatica"><link rel="alternate" hreflang="pt-BR" href="https://tecnicas-visuais-jogos.vercel.app/pt/t/gramatica"><link rel="alternate" hreflang="x-default" href="https://tecnicas-visuais-jogos.vercel.app/t/gramatica">
+<meta property="og:title" content="Shape grammar: how it works"><meta property="og:description" content="Raising variations of a temple while keeping its proportions and joints."><meta property="og:image" content="https://tecnicas-visuais-jogos.vercel.app/img/gramatica.jpg"><meta property="og:url" content="https://tecnicas-visuais-jogos.vercel.app/t/gramatica"><meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="pt_BR"><meta name="twitter:card" content="summary_large_image">
 <style>
 :root{color-scheme:light dark;--background:#fff;--foreground:#171717;--muted-foreground:#5f6368;--border:#dcdee1;--secondary:#eff1f3;--secondary-foreground:#171717;--accent:#e0e4e8;--accent-foreground:#171717;--primary:#171717;--primary-foreground:#fff;--ring:#2563eb;--radius:10px}
 @media(prefers-color-scheme:dark){:root{--background:#131517;--foreground:#eceef0;--muted-foreground:#a2a8ae;--border:#2f3438;--secondary:#24282c;--secondary-foreground:#eceef0;--accent:#343a40;--accent-foreground:#fff;--primary:#eceef0;--primary-foreground:#131517;--ring:#7aa7ff}}
@@ -40,40 +40,41 @@ section{scroll-margin-top:18px}
 .observacao{font-size:14px;color:var(--muted-foreground);margin:10px 0 20px}
 @media(max-width:410px){.controle button{padding:8px;font-size:13px}}
 
-</style><link rel="stylesheet" href="/guia.css"><script src="/tema.js"></script></head><body><main><nav class="principal" aria-label="Principal">
-  <a href="/"><svg width="27" height="27" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2 26 9v11l-12 6-12-6V9zm0 24V15L2 9m12 6 12-6M8 6l12 6v6"/></svg>Biblioteca</a><a href="/#cenas">Cenas</a><a href="/glossario">Glossário</a><a href="/prompts">Prompts</a>
-<button type="button" data-tema aria-label="Ativar tema claro" title="Ativar tema claro">
+</style><link rel="stylesheet" href="/guia.css"><script src="/tema.js"></script></head><body><main><nav class="principal" aria-label="Main">
+  <a href="/"><svg width="27" height="27" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2 26 9v11l-12 6-12-6V9zm0 24V15L2 9m12 6 12-6M8 6l12 6v6"/></svg>Library</a><a href="/#cenas">Scenes</a><a href="/glossario">Glossary</a><a href="/prompts">Prompts</a>
+<a class="idioma" data-idioma="pt" href="/pt/t/gramatica" hreflang="pt-BR" title="Ver em português" aria-label="PT, ver em português" lang="pt-BR">PT</a>
+<button type="button" data-tema aria-label="Use light theme" title="Use light theme">
   <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
     <g><circle cx="12" cy="12" r="4"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/></g>
     <path d="M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12Z"/>
   </svg></button>
-</nav><nav class="voltar"><a class="topo" data-volta href="/#t-gramatica">← Todas as técnicas</a><a class="topo" href="/prompts#gramatica">Montar prompt →</a></nav>
-<h1>Gramática de formas</h1><p class="en">shape grammar · CGA</p>
+</nav><nav class="voltar"><a class="topo" data-volta href="/#t-gramatica">← All techniques</a><a class="topo" href="/prompts#gramatica">Build a prompt →</a></nav>
+<h1>Shape grammar</h1><p class="en">CGA rules</p>
 <div class="g2"><div>
 <div class="prancha" data-id="gramatica">
   <div class="cmp">
-  <img src="/img/gramatica-com.jpg" width="960" height="800" alt="Gramática de formas, regras">
-  <img class="sem" src="/img/gramatica-sem.jpg" width="960" height="800" alt="Gramática de formas, volume">
-  <input type="range" min="0" max="100" value="32" step="0.5" aria-label="Comparar Gramática de formas"><i></i>
-  <span class="l">volume</span><span class="r">regras</span></div>
-  <div class="controle"><button type="button" data-corte="100">volume</button><button type="button" data-corte="50">Dividir</button><button type="button" data-corte="0">regras</button></div></div>
-<p class="observacao">Ilustração didática da biblioteca. O resultado no jogo depende da implementação.</p>
-<h2>Repare</h2><p>O bloco inicial vira uma base, andares e telhados. Os pilares se repetem dentro do espaço reservado a cada andar.</p><section class="contexto"><h2>Termos desta técnica</h2>
-    <details><summary>Agrupamento de desenhos <span>Batching</span></summary><p>Reúne desenhos compatíveis para reduzir o trabalho de preparar comandos. Uma forma é juntar malhas estáticas que usam o mesmo material.</p>
-    <a href="/glossario#batching">Exemplo e teste no jogo</a></details><details><summary>Escolha por vizinhança <span>WFC · Wave Function Collapse</span></summary><p>Cada casa do mapa começa com opções de peças. Uma escolha elimina possibilidades incompatíveis nas vizinhas, e a restrição se propaga.</p>
-    <a href="/glossario#wfc">Exemplo e teste no jogo</a></details><details><summary>Ramificação por regra <span>Recursion · branching</span></summary><p>Cada galho repete a regra em escala menor até atingir um limite. O número de pontas pode crescer depressa.</p>
-    <a href="/glossario#recursao">Exemplo e teste no jogo</a></details></section></div>
-<div><h2 style="margin-top:0">Como funciona</h2><ol><li>Dê um nome à forma inicial e defina quais partes podem substituí-la.</li><li>Divida o volume em faixas. Aplique a regra de pilares só à fachada e a de beiral só ao topo.</li><li>Marque as peças prontas para encerrar a divisão. Mude a largura da base e confira o encaixe nas pontas.</li></ol>
-<h2>Quando usar</h2><dl><dt>Use</dt><dd>Erguer variações de um templo mantendo proporções e encaixes.</dd><dt>Evite</dt><dd>Sortear cada peça solta. Pilares e beirais perdem o alinhamento.</dd><dt>Peso</dt><dd>Leve no celular, em estimativa</dd><dt>Jogos</dt><dd>Construção, cidade</dd></dl><h2>Como aplicar</h2><p>Em Three.js, represente cada parte com uma caixa local e uma função que gera as próximas caixas. Monte os grupos antes de desenhar e instancie peças iguais. O capítulo sobre plantas introduz reescrita de regras. Para arquitetura, veja o exemplo da Esri.</p>
+  <img src="/img/gramatica-com.jpg" width="960" height="800" alt="Shape grammar, rules">
+  <img class="sem" src="/img/gramatica-sem.jpg" width="960" height="800" alt="Shape grammar, volume">
+  <input type="range" min="0" max="100" value="32" step="0.5" aria-label="Compare Shape grammar"><i></i>
+  <span class="l">volume</span><span class="r">rules</span></div>
+  <div class="controle"><button type="button" data-corte="100">volume</button><button type="button" data-corte="50">Split</button><button type="button" data-corte="0">rules</button></div></div>
+<p class="observacao">Teaching illustration from this library. The result in a game depends on the implementation.</p>
+<h2>What to notice</h2><p>The initial block becomes a base, floors and roofs. The pillars repeat within the space reserved for each floor.</p><section class="contexto"><h2>Terms for this technique</h2>
+    <details><summary>Grouped draws <span>Batching</span></summary><p>It gathers compatible draws to reduce the work of preparing commands. One way is to merge static meshes that use the same material.</p>
+    <a href="/glossario#batching">Example and in-game test</a></details><details><summary>Choice by neighborhood <span>WFC · Wave Function Collapse</span></summary><p>Each cell of the map starts with several tile options. One choice removes incompatible possibilities from its neighbors, and the constraint spreads.</p>
+    <a href="/glossario#wfc">Example and in-game test</a></details><details><summary>Rule-based branching <span>Recursion · branching</span></summary><p>Each branch repeats the rule at a smaller scale until it reaches a limit. The number of tips can grow quickly.</p>
+    <a href="/glossario#recursao">Example and in-game test</a></details></section></div>
+<div><h2 style="margin-top:0">How it works</h2><ol><li>Give the initial shape a name and define which parts can replace it.</li><li>Divide the volume into bands. Apply the pillar rule only to the facade and the eaves rule only to the top.</li><li>Mark finished pieces to end the division. Change the width of the base and check the fit at the ends.</li></ol>
+<h2>When to use it</h2><dl><dt>Use</dt><dd>Raising variations of a temple while keeping its proportions and joints.</dd><dt>Avoid</dt><dd>Picking every loose piece at random. Pillars and eaves lose their alignment.</dd><dt>Weight</dt><dd>Light on phones, estimated</dd><dt>Games</dt><dd>Building, city</dd></dl><h2>How to apply it</h2><p>In Three.js, represent each part with a local box and a function that generates the next boxes. Assemble the groups before drawing and instance equal pieces. The chapter on plants introduces rule rewriting. For architecture, see the Esri example.</p>
 
-    <h2>Onde aparece</h2><p><a href="/cenas/cerejeiras#etapa-2">Vale das cerejeiras · Estrutura do templo</a> <span class="mu">11 s</span></p></div></div>
-<div class="g2"><div><h2>Como pedir para uma IA</h2><nav class="acoes" aria-label="Personalizar prompt"><a href="/prompts#gramatica">Adicionar</a><a href="/prompts#gramatica&amp;modo=corrigir">Corrigir</a><a href="/prompts#gramatica&amp;modo=otimizar">Otimizar</a></nav><div class="ped"><p>Divida o templo em base, dois pavimentos e cobertura. Reserve as quinas, repita vãos iguais no espaço restante e prolongue o beiral. Teste duas larguras e confira se as colunas permanecem alinhadas.</p><button class="cop" type="button">Copiar</button><div role="status"></div></div>
-<h2>Para ler</h2><p class="ref"><span class="mu">Livro</span><br><a href="https://algorithmicbotany.org/papers/abop/abop-ch1.pdf" target="_blank" rel="noopener">The Algorithmic Beauty of Plants, cap. 1</a><br>Siga as regras que substituem símbolos e transformam sequências em galhos. É o fundamento das gramáticas de crescimento.</p><p class="ref"><span class="mu">Documentação</span><br><a href="https://doc.arcgis.com/en/cityengine/latest/tutorials/tutorial-6-basic-shape-grammar.htm" target="_blank" rel="noopener">CityEngine · Tutorial 6</a><br>Acompanhe a divisão da fachada em componentes com regras CGA.</p><p class="ref"><span class="mu">Artigo</span><br><a href="https://doi.org/10.1145/1141911.1141931" target="_blank" rel="noopener">Müller e colegas · Procedural Modeling of Buildings</a><br>O resumo apresenta a gramática de formas CGA e a organização hierárquica dos edifícios.</p></div>
-<div><h2>Para ver</h2><a class="filme" href="https://www.instagram.com/reel/DhSCD86tbrs/" target="_blank" rel="noopener">
+    <h2>Where it appears</h2><p><a href="/cenas/cerejeiras#etapa-2">Cherry blossom valley · Temple structure</a> <span class="mu">11 s</span></p></div></div>
+<div class="g2"><div><h2>How to ask an AI for it</h2><nav class="acoes" aria-label="Customize the prompt"><a href="/prompts#gramatica">Add</a><a href="/prompts#gramatica&amp;modo=corrigir">Fix</a><a href="/prompts#gramatica&amp;modo=otimizar">Optimize</a></nav><div class="ped"><p>Divide the temple into a base, two floors and a roof. Reserve the corners, repeat equal bays in the remaining space and extend the eaves. Test two widths and check that the columns stay aligned.</p><button class="cop" type="button">Copy</button><div role="status"></div></div>
+<h2>To read</h2><p class="ref"><span class="mu">Book, in English</span><br><a href="https://algorithmicbotany.org/papers/abop/abop-ch1.pdf" target="_blank" rel="noopener">The Algorithmic Beauty of Plants, ch. 1</a><br>Follow the rules that replace symbols and turn sequences into branches. It is the foundation of growth grammars.</p><p class="ref"><span class="mu">Documentation, in English</span><br><a href="https://doc.arcgis.com/en/cityengine/latest/tutorials/tutorial-6-basic-shape-grammar.htm" target="_blank" rel="noopener">CityEngine · Tutorial 6</a><br>Follow how the facade is split into components with CGA rules.</p><p class="ref"><span class="mu">Article, in English</span><br><a href="https://doi.org/10.1145/1141911.1141931" target="_blank" rel="noopener">Müller et al. · Procedural Modeling of Buildings</a><br>The abstract introduces the CGA shape grammar and the hierarchical organization of the buildings.</p></div>
+<div><h2>To watch</h2><a class="filme" href="https://www.instagram.com/reel/DhSCD86tbrs/" target="_blank" rel="noopener">
     <img src="/img/colonizacao-com.jpg" alt="" loading="lazy">
-    <span>Ver Reel de @twentyai.xyz ↗</span></a>
-    <p class="cap">Vale das cerejeiras · Estrutura do templo · cerca de 11 s</p></div></div>
-<nav class="nav"><a href="/t/fractal">Árvore por ramificação</a><a href="/t/refracao">Refração na água</a></nav>
+    <span>Watch the Reel by @twentyai.xyz ↗</span></a>
+    <p class="cap">Cherry blossom valley · Temple structure · around 11 s</p></div></div>
+<nav class="nav"><a href="/t/fractal">Branching tree</a><a href="/t/refracao">Water refraction</a></nav>
 </main><script src="/comum.js"></script><script>
-document.querySelector('.vid')?.addEventListener('click',e=>{const b=e.currentTarget;if(b.classList.contains('on'))return;const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.v+'?autoplay=1';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.title='Vídeo';const d=document.createElement('div');d.className='vid on';d.append(f);b.replaceWith(d)});
+document.querySelector('.vid')?.addEventListener('click',e=>{const b=e.currentTarget;if(b.classList.contains('on'))return;const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.v+'?autoplay=1';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.title='Video';const d=document.createElement('div');d.className='vid on';d.append(f);b.replaceWith(d)});
 </script><script type="module" src="/comparar.js"></script></body></html>

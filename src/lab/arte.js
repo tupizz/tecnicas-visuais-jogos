@@ -3,14 +3,16 @@ export const {sin,cos,PI,abs,floor,round,sqrt,max,min,hypot}=Math;
 export const verde='#33f79d',gelo='#cae9f3',ambar='#ffbe68',rosa='#ff7789',azul='#70b7ff';
 export const grau=PI/180;
 export const limitar=(x,a=0,b=1)=>min(b,max(a,x));
-export const decimal=n=>Number(n.toFixed(2)).toLocaleString('pt-BR');
+export const pt=globalThis.document?.documentElement.lang==='pt-BR';
+export const l=(en,br)=>pt?br:en;
+export const decimal=n=>Number(n.toFixed(2)).toLocaleString(l('en-US','pt-BR'));
 export function sorteio(seed=23){
   return ()=>((seed=(Math.imul(1664525,seed)+1013904223)>>>0)/4294967296);
 }
 export function estudo(dica,eixo,desenhar,opcoes={}){
   return {dica,eixo,desenhar,...opcoes};
 }
-export function ferramentas(c){
+export function ferramentas(c,traduzir=t=>t){
   const caixa=(x,y,w,h,cor)=>{c.fillStyle=cor;c.fillRect(x,y,w,h)};
   const borda=(x,y,w,h,cor=gelo,t=2)=>{c.strokeStyle=cor;c.lineWidth=t;c.strokeRect(x,y,w,h)};
   const oval=(x,y,w,h,cor,rad=0)=>{
@@ -32,7 +34,7 @@ export function ferramentas(c){
   }
   function texto(txt,x,y,cor=gelo,t=24,alinhamento='left'){
     c.font='600 '+t+'px ui-monospace, Menlo, monospace';
-    c.fillStyle=cor;c.textAlign=alinhamento;c.fillText(txt,x,y);
+    c.fillStyle=cor;c.textAlign=alinhamento;c.fillText(traduzir(txt),x,y);
   }
   function grad(y,h,...cores){
     const g=c.createLinearGradient(0,y,0,y+h);

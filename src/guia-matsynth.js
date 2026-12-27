@@ -1,12 +1,13 @@
 import fs from 'node:fs';
 import { pagina } from './guia.js';
+import { l } from './textos.js';
 
-const versao='5a34614fb7f1a9ef6c55a04848bae5c9c2a77e18';
-const receita=nome=>fs.readFileSync(new URL('../render/matsynth/'+nome+'.preset',import.meta.url),'utf8').trim();
-const link=(url,nome)=>`<a href="${url}" target="_blank" rel="noopener">${nome} ↗</a>`;
-const codigo=(arq,nome)=>link('https://github.com/xirtus/Matsynth/blob/'+versao+'/'+arq,nome);
-const bloco=(texto,nome)=>`<div class="ped"><pre>${texto}</pre><button type="button" class="cop" data-codigo>Copiar ${nome}</button><span role="status"></span></div>`;
-const botoes=(chave,rotulo,opcoes)=>`<div class="opcoes" role="group" aria-label="${rotulo}">${opcoes.map(([v,t],i)=>`<button type="button" data-chave="${chave}" value="${v}" aria-pressed="${!i}">${t}</button>`).join('')}</div>`;
+export const versao='5a34614fb7f1a9ef6c55a04848bae5c9c2a77e18';
+export const receita=nome=>fs.readFileSync(new URL('../render/matsynth/'+nome+'.preset',import.meta.url),'utf8').trim();
+export const link=(url,nome)=>`<a href="${url}" target="_blank" rel="noopener">${nome} ↗</a>`;
+export const codigo=(arq,nome)=>link('https://github.com/xirtus/Matsynth/blob/'+versao+'/'+arq,nome);
+export const bloco=(texto,nome)=>`<div class="ped"><pre>${texto}</pre><button type="button" class="cop" data-codigo>${l('Copy','Copiar')} ${nome}</button><span role="status"></span></div>`;
+export const botoes=(chave,rotulo,opcoes)=>`<div class="opcoes" role="group" aria-label="${rotulo}">${opcoes.map(([v,t],i)=>`<button type="button" data-chave="${chave}" value="${v}" aria-pressed="${!i}">${t}</button>`).join('')}</div>`;
 
 const motores=[
   ['unreal','Unreal Engine',`<p>Importe a cor com sRGB e conecte a Base Color. Em ${link('https://dev.epicgames.com/documentation/unreal-engine/texture-asset-editor-in-unreal-engine','Texture Asset Editor')}, use Normalmap e marque Flip Green Channel para converter a normal +Y do Matsynth para a convenção DirectX. Confira se a importação já fez a conversão.</p>

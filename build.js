@@ -1,18 +1,28 @@
-import { matsynth } from './src/guia-matsynth.js';
+import { execFileSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+import {
+  idioma, l, lang, cenas, oficina, exercicios, extras, DETALHES, TECNICAS, SITUACOES, GENEROS, EXTRAS, PESOS, ids,
+  outraFicha, outrosUsos
+} from './src/textos.js';
 import { acoes, cabecalho, descoberta, destaque, editor, glossario, termosDaFicha, voltar } from './src/guia.js';
-import { cenas } from './src/cenas.js';
-import { oficina, exercicios } from './src/oficina.js';
-import { extras } from './src/ilustracoes.js';
 import { aprofundar, busca, galeria, leituras, miniatura, outras, paginaCena, prancha, videoCena } from './src/paginas.js';
 import fs from 'node:fs';
-import { DETALHES } from './src/details.js';
-import { TECNICAS, SITUACOES, GENEROS, EXTRAS, PESOS, ids } from './src/content.js';
+
+// One run per language. English goes to public/ and Portuguese to public/pt/.
+if (!process.env.IDIOMA) {
+  for (const IDIOMA of ['en','pt']) {
+    execFileSync(process.execPath,[fileURLToPath(import.meta.url)],{env:{...process.env,IDIOMA},stdio:'inherit'});
+  }
+  process.exit();
+}
+const { matsynth } = await import(l('./src/en/','./src/')+'guia-matsynth.js');
+const titulo = l('Visual techniques for games','Técnicas visuais para jogos');
 
 const fonte = nome => fs.readFileSync(new URL('src/'+nome,import.meta.url),'utf8');
 const chips=s=>s.split(' ').map(k=>`<a class="chip" href="#t-${k}">${ids[k][2]}</a>`).join('');
-const html=`<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Técnicas visuais para jogos</title>
-<meta name="description" content="${TECNICAS.length} técnicas gráficas para jogos, com imagem sem e com: quando usar, quando evitar e quanto pesa no celular.">
-<meta property="og:title" content="Técnicas visuais para jogos"><meta property="og:description" content="${TECNICAS.length} técnicas com imagem sem e com: quando usar, quando evitar e quanto pesa."><meta property="og:image" content="https://tecnicas-visuais-jogos.vercel.app/og.jpg"><meta property="og:url" content="https://tecnicas-visuais-jogos.vercel.app"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
+const html=`<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${titulo}</title>
+<meta name="description" content="${TECNICAS.length} ${l('graphics techniques for games, with images without and with each one: when to use it, when to avoid it and how much it costs on phones.','técnicas gráficas para jogos, com imagem sem e com: quando usar, quando evitar e quanto pesa no celular.')}">
+<meta property="og:title" content="${titulo}"><meta property="og:description" content="${TECNICAS.length} ${l('techniques, with images without and with each one: when to use it, when to avoid it and how much it costs.','técnicas com imagem sem e com: quando usar, quando evitar e quanto pesa.')}"><meta property="og:image" content="https://tecnicas-visuais-jogos.vercel.app/og.jpg"><meta property="og:url" content="https://tecnicas-visuais-jogos.vercel.app"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://tecnicas-visuais-jogos.vercel.app"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23e58430' d='M0 0h16v32H0z'/%3E%3Cpath fill='%23285a7a' d='M16 0h16v32H16z'/%3E%3C/svg%3E">
 <style>
 :root{color-scheme:light dark;--background:#fff;--foreground:#171717;--muted-foreground:#5f6368;--border:#dcdee1;--secondary:#eff1f3;--secondary-foreground:#171717;--accent:#e0e4e8;--accent-foreground:#171717;--primary:#171717;--primary-foreground:#fff;--ring:#2563eb;--radius:10px}
@@ -32,35 +42,35 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
 ${fonte('cenas.css')}
 </style><link rel="stylesheet" href="/guia.css"><script src="/tema.js"></script></head><body><main class="biblioteca">
 ${cabecalho('/')}
-<h1>Técnicas visuais para jogos</h1>
+<h1>${titulo}</h1>
 ${descoberta}
-<section id="explorar">${destaque}<h2>Explorar por cena</h2>
+<section id="explorar">${destaque}<h2>${l('Explore by scene','Explorar por cena')}</h2>
 ${galeria}</section>
-<div class="resultado" id="lista"><h2 id="contador" role="status">${TECNICAS.length} técnicas</h2>
-<p class="mu">Estimativa no celular · “Alivia” pode poupar recursos.</p></div>
-<div class="cards">${TECNICAS.map(d=>`<article class="card c-${d[1]}" id="t-${d[0]}" data-custo="${d[6]}" data-busca="${busca(d[0])}"><a class="im" href="/t/${d[0]}" aria-label="Como funciona: ${d[2]}">${miniatura(d[0],d[2])}</a><div class="hd"><h3><a href="/t/${d[0]}">${d[2]}</a><small>${d[3]}</small></h3><span class="pe ${PESOS[d[6]][1]}">${PESOS[d[6]][0]}</span></div><dl><dt>Use</dt><dd>${d[4]}</dd><dt>Evite</dt><dd>${d[5]}</dd><dt>Jogos</dt><dd>${d[7]}</dd></dl><a class="mais" href="/t/${d[0]}">Como funciona</a><a class="atalho-prompt" href="/prompts#${d[0]}">Prompt</a></article>`).join('')}</div>
+<div class="resultado" id="lista"><h2 id="contador" role="status">${TECNICAS.length} ${l('techniques','técnicas')}</h2>
+<p class="mu">${l('Estimated on phones · “Saves” can free up resources.','Estimativa no celular · “Alivia” pode poupar recursos.')}</p></div>
+<div class="cards">${TECNICAS.map(d=>`<article class="card c-${d[1]}" id="t-${d[0]}" data-custo="${d[6]}" data-busca="${busca(d[0])} ${outrosUsos(d[0])}" data-outro="${outraFicha(d[0])}"><a class="im" href="/t/${d[0]}" aria-label="${l('How it works','Como funciona')}: ${d[2]}">${miniatura(d[0],d[2])}</a><div class="hd"><h3><a href="/t/${d[0]}">${d[2]}</a><small>${d[3]}</small></h3><span class="pe ${PESOS[d[6]][1]}">${PESOS[d[6]][0]}</span></div><dl><dt>Use</dt><dd>${d[4]}</dd><dt>${l('Avoid','Evite')}</dt><dd>${d[5]}</dd><dt>${l('Games','Jogos')}</dt><dd>${d[7]}</dd></dl><a class="mais" href="/t/${d[0]}">${l('How it works','Como funciona')}</a><a class="atalho-prompt" href="/prompts#${d[0]}">Prompt</a></article>`).join('')}</div>
 <div class="cartas">
-<details id="situacoes"><summary>Qual usar em cada situação</summary>
-<table class="st"><thead><tr><th style="width:27%">O problema</th><th>Use</th><th style="width:30%">Não resolve</th></tr></thead><tbody>${SITUACOES.map(s=>`<tr><td>${s[0]}</td><td>${chips(s[1])}</td><td data-l="Não resolve" class="mu">${s[2]}</td></tr>`).join('')}</tbody></table></details>
-<details><summary>Qual usar em cada tipo de jogo</summary>
-<table class="st"><thead><tr><th style="width:27%">Jogo</th><th>Comece por</th><th style="width:30%">Depois, se couber</th></tr></thead><tbody>${GENEROS.map(s=>`<tr><td>${s[0]}</td><td>${chips(s[1])}</td><td data-l="Depois">${chips(s[2])}</td></tr>`).join('')}</tbody></table></details>
-<details><summary>Desempenho que não aparece na imagem</summary>
-<table class="st"><thead><tr><th style="width:32%">Técnica</th><th>Quando usar</th><th style="width:18%">Fonte</th></tr></thead><tbody>${EXTRAS.map(s=>`<tr><td>${s[0]}</td><td>${s[1]}</td><td data-l="Fonte">${s[2]}</td></tr>`).join('')}</tbody></table></details></div>
-<footer class="mu"><p>As imagens são ilustrações geradas por código, não capturas dos jogos. Algumas simulam o resultado da técnica em vez de rodar o método completo. O peso é estimativa: meça no seu jogo.</p>
-<p>A ideia partiu de dois vídeos de <a href="https://www.instagram.com/ali.builds.things/" target="_blank" rel="noopener">@ali.builds.things</a>. <a href="https://github.com/tupizz/tecnicas-visuais-jogos">Código e shaders no GitHub</a>, licença MIT.</p></footer>
+<details id="situacoes"><summary>${l('Which one to use in each situation','Qual usar em cada situação')}</summary>
+<table class="st"><thead><tr><th style="width:27%">${l('The problem','O problema')}</th><th>Use</th><th style="width:30%">${l('Does not solve','Não resolve')}</th></tr></thead><tbody>${SITUACOES.map(s=>`<tr><td>${s[0]}</td><td>${chips(s[1])}</td><td data-l="${l('Does not solve','Não resolve')}" class="mu">${s[2]}</td></tr>`).join('')}</tbody></table></details>
+<details><summary>${l('Which one to use in each type of game','Qual usar em cada tipo de jogo')}</summary>
+<table class="st"><thead><tr><th style="width:27%">${l('Game','Jogo')}</th><th>${l('Start with','Comece por')}</th><th style="width:30%">${l('Then, if it fits','Depois, se couber')}</th></tr></thead><tbody>${GENEROS.map(s=>`<tr><td>${s[0]}</td><td>${chips(s[1])}</td><td data-l="${l('Then','Depois')}">${chips(s[2])}</td></tr>`).join('')}</tbody></table></details>
+<details><summary>${l('Performance you cannot see in the image','Desempenho que não aparece na imagem')}</summary>
+<table class="st"><thead><tr><th style="width:32%">${l('Technique','Técnica')}</th><th>${l('When to use it','Quando usar')}</th><th style="width:18%">${l('Source','Fonte')}</th></tr></thead><tbody>${EXTRAS.map(s=>`<tr><td>${s[0]}</td><td>${s[1]}</td><td data-l="${l('Source','Fonte')}">${s[2]}</td></tr>`).join('')}</tbody></table></details></div>
+<footer class="mu"><p>${l('The images are illustrations generated by code, not screenshots of the games. Some simulate the result of the technique instead of running the full method. The cost is an estimate: measure it in your game.','As imagens são ilustrações geradas por código, não capturas dos jogos. Algumas simulam o resultado da técnica em vez de rodar o método completo. O peso é estimativa: meça no seu jogo.')}</p>
+<p>${l('The idea came from two videos by','A ideia partiu de dois vídeos de')} <a href="https://www.instagram.com/ali.builds.things/" target="_blank" rel="noopener">@ali.builds.things</a>. <a href="https://github.com/tupizz/tecnicas-visuais-jogos">${l('Code and shaders on GitHub','Código e shaders no GitHub')}</a>, ${l('MIT license','licença MIT')}.</p></footer>
 </main><script type="module" src="/busca.js"></script></body></html>`;
 
 const base = html.slice(html.indexOf('<style>') + 7, html.indexOf('main{max-width'));
 const url = 'https://tecnicas-visuais-jogos.vercel.app';
 const fora = 'target="_blank" rel="noopener"';
-const pedido = texto => '<div class="ped"><p>'+texto+'</p><button class="cop" type="button">Copiar</button><div role="status"></div></div>';
+const pedido = texto => '<div class="ped"><p>'+texto+'</p><button class="cop" type="button">'+l('Copy','Copiar')+'</button><div role="status"></div></div>';
 const pagina = (d, i) => {
   const [id, cat, nome, en, use, evite, peso, jogos] = d, x = DETALHES[id] || oficina[id];
   const [vid, vt, va, vd] = x.video || [];
   const ant = TECNICAS[(i + TECNICAS.length - 1) % TECNICAS.length], prox = TECNICAS[(i + 1) % TECNICAS.length];
-  return `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${nome} (${en}): como funciona</title>
+  return `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${nome} (${en}): ${l('how it works','como funciona')}</title>
 <meta name="description" content="${x.passos[0].replace(/"/g, '&quot;')}"><link rel="canonical" href="${url}/t/${id}">
-<meta property="og:title" content="${nome}: como funciona"><meta property="og:description" content="${use.replace(/"/g, '&quot;')}"><meta property="og:image" content="${url}/img/${id}.jpg"><meta property="og:url" content="${url}/t/${id}"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="${nome}: ${l('how it works','como funciona')}"><meta property="og:description" content="${use.replace(/"/g, '&quot;')}"><meta property="og:image" content="${url}/img/${id}.jpg"><meta property="og:url" content="${url}/t/${id}"><meta name="twitter:card" content="summary_large_image">
 <style>${base}
 *{box-sizing:border-box}body{margin:0;background:var(--background);color:var(--foreground);font:16.5px/1.5 var(--font-sans,system-ui,sans-serif)}p{margin:0 0 12px}a{color:inherit;text-underline-offset:3px;text-decoration-color:var(--muted-foreground)}.mu{color:var(--muted-foreground);font-size:15px}
 main{max-width:1060px;margin:0 auto;padding:20px 18px 56px}.topo{display:inline-block;padding:6px 0;margin-bottom:10px}
@@ -76,45 +86,65 @@ dl{margin:0;display:grid;grid-template-columns:58px 1fr;gap:8px 10px}dt{color:va
 .cap{margin:8px 0 0}.nav{display:flex;justify-content:space-between;gap:20px;margin-top:40px;padding-top:18px;border-top:1px solid var(--border);font-weight:600}.nav a:last-child{text-align:right}
 @media(min-width:860px){.g2{grid-template-columns:1fr 1fr}}
 ${fonte('ficha.css')}
-</style><link rel="stylesheet" href="/guia.css"><script src="/tema.js"></script></head><body><main>${cabecalho()}<nav class="voltar">${voltar('/#t-'+id,'Todas as técnicas')}<a class="topo" href="/prompts#${id}">Montar prompt →</a></nav>
+</style><link rel="stylesheet" href="/guia.css"><script src="/tema.js"></script></head><body><main>${cabecalho()}<nav class="voltar">${voltar('/#t-'+id,l('All techniques','Todas as técnicas'))}<a class="topo" href="/prompts#${id}">${l('Build a prompt','Montar prompt')} →</a></nav>
 <h1>${nome}</h1><p class="en">${en}</p>
 <div class="g2"><div>
 ${prancha(id,nome)}
-${oficina[id]?'<p class="observacao">Ilustração didática da biblioteca. O resultado no jogo depende da implementação.</p>':''}
-<h2>Repare</h2><p>${x.repare}</p>${outras(id)}${termosDaFicha(id)}</div>
-<div><h2 style="margin-top:0">Como funciona</h2><ol>${x.passos.map(p => `<li>${p}</li>`).join('')}</ol>
-<h2>Quando usar</h2><dl><dt>Use</dt><dd>${use}</dd><dt>Evite</dt><dd>${evite}</dd><dt>Peso</dt><dd>${PESOS[peso][0]} no celular, em estimativa</dd><dt>Jogos</dt><dd>${jogos}</dd></dl>${aprofundar(id)}</div></div>
-<div class="g2"><div><h2>Como pedir para uma IA</h2>${acoes(id)}${pedido(x.pedido)}${exercicios[id]?'<h2>Exercício da cena</h2>'+pedido(exercicios[id]):''}
-<h2>Para ler</h2>${leituras(id,x.leitura)}</div>
-<div><h2>Para ver</h2>${vid?`<button class="vid" type="button" data-v="${vid}" aria-label="Tocar o vídeo ${vt.replace(/"/g, '&quot;')}"><img src="https://i.ytimg.com/vi/${vid}/hqdefault.jpg" alt="" loading="lazy"></button><p class="cap"><a href="https://www.youtube.com/watch?v=${vid}" ${fora}>${vt}</a><br><span class="mu">${va}, ${vd}, em inglês</span></p>`:videoCena(id)}</div></div>
+${oficina[id]?'<p class="observacao">'+l('Teaching illustration from this library. The result in a game depends on the implementation.','Ilustração didática da biblioteca. O resultado no jogo depende da implementação.')+'</p>':''}
+<h2>${l('What to notice','Repare')}</h2><p>${x.repare}</p>${outras(id)}${termosDaFicha(id)}</div>
+<div><h2 style="margin-top:0">${l('How it works','Como funciona')}</h2><ol>${x.passos.map(p => `<li>${p}</li>`).join('')}</ol>
+<h2>${l('When to use it','Quando usar')}</h2><dl><dt>Use</dt><dd>${use}</dd><dt>${l('Avoid','Evite')}</dt><dd>${evite}</dd><dt>${l('Weight','Peso')}</dt><dd>${PESOS[peso][0]} ${l('on phones, estimated','no celular, em estimativa')}</dd><dt>${l('Games','Jogos')}</dt><dd>${jogos}</dd></dl>${aprofundar(id)}</div></div>
+<div class="g2"><div><h2>${l('How to ask an AI for it','Como pedir para uma IA')}</h2>${acoes(id)}${pedido(x.pedido)}${exercicios[id]?'<h2>'+l('Scene exercise','Exercício da cena')+'</h2>'+pedido(exercicios[id]):''}
+<h2>${l('To read','Para ler')}</h2>${leituras(id,x.leitura)}</div>
+<div><h2>${l('To watch','Para ver')}</h2>${vid?`<button class="vid" type="button" data-v="${vid}" aria-label="${l('Play the video','Tocar o vídeo')} ${vt.replace(/"/g, '&quot;')}"><img src="https://i.ytimg.com/vi/${vid}/hqdefault.jpg" alt="" loading="lazy"></button><p class="cap"><a href="https://www.youtube.com/watch?v=${vid}" ${fora}>${vt}</a><br><span class="mu">${va}, ${vd}, ${l('in English','em inglês')}</span></p>`:videoCena(id)}</div></div>
 <nav class="nav"><a href="/t/${ant[0]}">${ant[2]}</a><a href="/t/${prox[0]}">${prox[2]}</a></nav>
 </main><script src="/comum.js"></script><script>
-document.querySelector('.vid')?.addEventListener('click',e=>{const b=e.currentTarget;if(b.classList.contains('on'))return;const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.v+'?autoplay=1';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.title='Vídeo';const d=document.createElement('div');d.className='vid on';d.append(f);b.replaceWith(d)});
+document.querySelector('.vid')?.addEventListener('click',e=>{const b=e.currentTarget;if(b.classList.contains('on'))return;const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.v+'?autoplay=1';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.title='${l('Video','Vídeo')}';const d=document.createElement('div');d.className='vid on';d.append(f);b.replaceWith(d)});
 </script><script type="module" src="/comparar.js"></script></body></html>`;
 };
 
 const existe = f => { if (!fs.existsSync(new URL(`public/img/${f}.jpg`, import.meta.url))) throw new Error(`Falta a imagem ${f}.jpg`); };
-fs.mkdirSync(new URL('public/t/', import.meta.url), { recursive: true });
+// Templates use the default addresses. The Portuguese copy gets its own links, canonical and counterpart.
+const pasta = new URL('public/'+l('','pt/'),import.meta.url);
+function publicar(rota, conteudo) {
+  const caminho = rota === 'index' ? '' : '/'+rota;
+  const en = url+caminho, pt = url+'/pt'+(caminho||'/');
+  let saida = conteudo.replaceAll('{{outra}}',l('/pt','')+(caminho||'/'))
+    .replace(/<link rel="canonical" href="[^"]+">/,`<link rel="canonical" href="${l(en,pt)}"><link rel="alternate" hreflang="en" href="${en}"><link rel="alternate" hreflang="pt-BR" href="${pt}"><link rel="alternate" hreflang="x-default" href="${en}">`)
+    .replace(/<meta property="og:url" content="[^"]+">/,`<meta property="og:url" content="${l(en,pt)}"><meta property="og:locale" content="${l('en_US','pt_BR')}"><meta property="og:locale:alternate" content="${l('pt_BR','en_US')}">`);
+  if (idioma === 'pt') {
+    saida = saida.replace(/<a ([^>]*?)href="\/(?!pt\b)([^"]*)"/g,(tudo,antes,resto) =>
+      antes.includes('data-idioma') ? tudo : `<a ${antes}href="/pt/${resto}"`);
+  }
+  const arquivo = new URL(rota+'.html',pasta);
+  fs.mkdirSync(new URL('.',arquivo),{recursive:true});
+  fs.writeFileSync(arquivo,saida);
+}
+
 TECNICAS.forEach((d, i) => {
   if (!DETALHES[d[0]] && !oficina[d[0]]?.passos) throw new Error(`Falta a explicação de ${d[0]} em src/details.js`);
   for (const lado of ['', '-sem', '-com']) existe(d[0] + lado);
-  fs.writeFileSync(new URL(`public/t/${d[0]}.html`, import.meta.url), pagina(d, i));
+  publicar('t/'+d[0],pagina(d, i));
 });
-fs.writeFileSync(new URL('public/index.html', import.meta.url), html);
+publicar('index',html);
 for(const k of Object.keys(extras)) for(const lado of ['', '-sem', '-com']) existe(k+lado);
 const estilo=html.slice(html.indexOf('<style>') + 7,html.indexOf('</style>'));
 for(const [rota,gerar] of Object.entries({glossario,prompts:editor,matsynth})) {
-  fs.writeFileSync(new URL('public/'+rota+'.html',import.meta.url),gerar(estilo));
+  publicar(rota,gerar(estilo));
 }
-fs.mkdirSync(new URL('public/cenas/',import.meta.url),{recursive:true});
 for(const cena of cenas) {
-  fs.writeFileSync(new URL('public/cenas/'+cena.id+'.html',import.meta.url), paginaCena(cena,estilo));
+  publicar('cenas/'+cena.id,paginaCena(cena,estilo));
 }
-for(const arq of ['comparar.js','ilustracoes.js','comum.js','busca.js','montar.js','roteiros.js','guia.css','tema.js','matsynth.css','matsynth.js']) {
+// The editor and its scripts have one copy per language. The other files are shared.
+fs.writeFileSync(new URL('montar.js',pasta),fonte('montar.js'));
+fs.writeFileSync(new URL('roteiros.js',pasta),fonte(l('en/','')+'roteiros.js'));
+if(idioma==='en'){
+for(const arq of ['comparar.js','ilustracoes.js','comum.js','busca.js','guia.css','tema.js','matsynth.css','matsynth.js']) {
   fs.writeFileSync(new URL('public/'+arq,import.meta.url),fonte(arq));
 }
 fs.mkdirSync(new URL('public/lab/',import.meta.url),{recursive:true});
 for(const arq of fs.readdirSync(new URL('src/lab/',import.meta.url)).filter(n=>n.endsWith('.js'))){
   fs.writeFileSync(new URL('public/lab/'+arq,import.meta.url),fonte('lab/'+arq));
 }
-console.log(`${TECNICAS.length} técnicas, ${cenas.length} cenas, Matsynth, glossário e editor de prompts em public/`);
+}
+console.log(`${idioma}: ${TECNICAS.length} techniques, ${cenas.length} scenes, Matsynth, glossary and prompt editor in public/${l('','pt/')}`);

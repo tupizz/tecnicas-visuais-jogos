@@ -1,5 +1,7 @@
 import { compor, situacoes, modos, engines, plataformas, roteiros } from './roteiros.js';
 
+const pt=document.documentElement.lang==='pt-BR', raiz=pt?'/pt':'';
+const l=(en,br)=>pt?br:en;
 const el=id=>document.getElementById(id);
 const assunto=el('assunto'), cena=el('cena'), engine=el('engine'), plataforma=el('plataforma');
 const botoes=[...document.querySelectorAll('[name=modo]')];
@@ -16,8 +18,8 @@ function atualizar() {
   const hash='#'+id+(opcoes.size?'&'+opcoes:'');
   if(location.hash!==hash)history.replaceState(history.state,'',hash);
   el('texto').textContent=compor(id,modo,engine.value,plataforma.value,cena.value);
-  el('ver').href=id==='matsynth'?'/matsynth':'/t/'+(situacoes[id]?.[1]||id);
-  el('ver').textContent=id==='matsynth'?'Testar materiais no Matsynth':situacoes[id]?'Ver comparação relacionada':'Ver comparação e fontes';
+  el('ver').href=id==='matsynth'?raiz+'/matsynth':raiz+'/t/'+(situacoes[id]?.[1]||id);
+  el('ver').textContent=id==='matsynth'?l('Test materials in Matsynth','Testar materiais no Matsynth'):situacoes[id]?l('See related comparison','Ver comparação relacionada'):l('See comparison and sources','Ver comparação e fontes');
   document.querySelector('.previa [role=status]').textContent='';
   for(const a of document.querySelectorAll('[data-exemplo]')){
     a.setAttribute('aria-current',a.dataset.exemplo===id?'true':'false');

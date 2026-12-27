@@ -1,6 +1,6 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Profundidade de campo (depth of field · DOF): como funciona</title>
-<meta name="description" content="Escolha a distância que deve ficar nítida."><link rel="canonical" href="https://tecnicas-visuais-jogos.vercel.app/t/foco">
-<meta property="og:title" content="Profundidade de campo: como funciona"><meta property="og:description" content="Destacar o telefone de uma estrada movimentada."><meta property="og:image" content="https://tecnicas-visuais-jogos.vercel.app/img/foco.jpg"><meta property="og:url" content="https://tecnicas-visuais-jogos.vercel.app/t/foco"><meta name="twitter:card" content="summary_large_image">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Depth of field (DOF · focus distance): how it works</title>
+<meta name="description" content="Choose the distance that should be sharp."><link rel="canonical" href="https://tecnicas-visuais-jogos.vercel.app/t/foco"><link rel="alternate" hreflang="en" href="https://tecnicas-visuais-jogos.vercel.app/t/foco"><link rel="alternate" hreflang="pt-BR" href="https://tecnicas-visuais-jogos.vercel.app/pt/t/foco"><link rel="alternate" hreflang="x-default" href="https://tecnicas-visuais-jogos.vercel.app/t/foco">
+<meta property="og:title" content="Depth of field: how it works"><meta property="og:description" content="Making the phone stand out from a busy road."><meta property="og:image" content="https://tecnicas-visuais-jogos.vercel.app/img/foco.jpg"><meta property="og:url" content="https://tecnicas-visuais-jogos.vercel.app/t/foco"><meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="pt_BR"><meta name="twitter:card" content="summary_large_image">
 <style>
 :root{color-scheme:light dark;--background:#fff;--foreground:#171717;--muted-foreground:#5f6368;--border:#dcdee1;--secondary:#eff1f3;--secondary-foreground:#171717;--accent:#e0e4e8;--accent-foreground:#171717;--primary:#171717;--primary-foreground:#fff;--ring:#2563eb;--radius:10px}
 @media(prefers-color-scheme:dark){:root{--background:#131517;--foreground:#eceef0;--muted-foreground:#a2a8ae;--border:#2f3438;--secondary:#24282c;--secondary-foreground:#eceef0;--accent:#343a40;--accent-foreground:#fff;--primary:#eceef0;--primary-foreground:#131517;--ring:#7aa7ff}}
@@ -40,39 +40,40 @@ section{scroll-margin-top:18px}
 .observacao{font-size:14px;color:var(--muted-foreground);margin:10px 0 20px}
 @media(max-width:410px){.controle button{padding:8px;font-size:13px}}
 
-</style><link rel="stylesheet" href="/guia.css"><script src="/tema.js"></script></head><body><main><nav class="principal" aria-label="Principal">
-  <a href="/"><svg width="27" height="27" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2 26 9v11l-12 6-12-6V9zm0 24V15L2 9m12 6 12-6M8 6l12 6v6"/></svg>Biblioteca</a><a href="/#cenas">Cenas</a><a href="/glossario">Glossário</a><a href="/prompts">Prompts</a>
-<button type="button" data-tema aria-label="Ativar tema claro" title="Ativar tema claro">
+</style><link rel="stylesheet" href="/guia.css"><script src="/tema.js"></script></head><body><main><nav class="principal" aria-label="Main">
+  <a href="/"><svg width="27" height="27" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2 26 9v11l-12 6-12-6V9zm0 24V15L2 9m12 6 12-6M8 6l12 6v6"/></svg>Library</a><a href="/#cenas">Scenes</a><a href="/glossario">Glossary</a><a href="/prompts">Prompts</a>
+<a class="idioma" data-idioma="pt" href="/pt/t/foco" hreflang="pt-BR" title="Ver em português" aria-label="PT, ver em português" lang="pt-BR">PT</a>
+<button type="button" data-tema aria-label="Use light theme" title="Use light theme">
   <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
     <g><circle cx="12" cy="12" r="4"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/></g>
     <path d="M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12Z"/>
   </svg></button>
-</nav><nav class="voltar"><a class="topo" data-volta href="/#t-foco">← Todas as técnicas</a><a class="topo" href="/prompts#foco">Montar prompt →</a></nav>
-<h1>Profundidade de campo</h1><p class="en">depth of field · DOF</p>
+</nav><nav class="voltar"><a class="topo" data-volta href="/#t-foco">← All techniques</a><a class="topo" href="/prompts#foco">Build a prompt →</a></nav>
+<h1>Depth of field</h1><p class="en">DOF · focus distance</p>
 <div class="g2"><div>
 <div class="prancha" data-id="foco">
   <div class="cmp">
-  <img src="/img/foco-com.jpg" width="960" height="800" alt="Profundidade de campo, com">
-  <img class="sem" src="/img/foco-sem.jpg" width="960" height="800" alt="Profundidade de campo, sem">
-  <input type="range" min="0" max="100" value="32" step="0.5" aria-label="Comparar Profundidade de campo"><i></i>
-  <span class="l">sem</span><span class="r">com</span></div>
-  <div class="controle"><button type="button" data-corte="100">sem</button><button type="button" data-corte="50">Dividir</button><button type="button" data-corte="0">com</button></div></div>
-<p class="observacao">Ilustração didática da biblioteca. O resultado no jogo depende da implementação.</p>
-<h2>Repare</h2><p>A borda do telefone continua nítida quando as árvores do fundo se desfazem. Compare com o desfoque uniforme.</p><section class="contexto"><h2>Termos desta técnica</h2>
-    <details><summary>Mapa de profundidade <span>Depth buffer · Z-buffer</span></summary><p>Guarda profundidades para decidir quais superfícies passam no teste de visibilidade. Em perspectiva, os números normalmente não representam metros diretamente.</p>
-    <a href="/glossario#profundidade">Exemplo e teste no jogo</a></details><details><summary>Profundidade de campo <span>DOF · Depth of Field</span></summary><p>A distância ao plano de foco determina quanto cada região perde nitidez. No desfoque uniforme, a distância não participa.</p>
-    <a href="/glossario#dof">Exemplo e teste no jogo</a></details></section></div>
-<div><h2 style="margin-top:0">Como funciona</h2><ol><li>Escolha a distância que deve ficar nítida.</li><li>Quanto mais um ponto se afasta da faixa de foco, maior pode ficar o círculo que ele forma na imagem.</li><li>Teste os cabos finos contra o céu. Vazamentos do fundo nas bordas denunciam um filtro por profundidade mal ajustado.</li></ol>
-<h2>Quando usar</h2><dl><dt>Use</dt><dd>Destacar o telefone de uma estrada movimentada.</dd><dt>Evite</dt><dd>Desfocar o caminho enquanto a pessoa precisa dirigir.</dd><dt>Peso</dt><dd>Médio no celular, em estimativa</dd><dt>Jogos</dt><dd>Fotografia, narrativa</dd></dl><h2>Como aplicar</h2><p>Na câmera do Blender, ative Depth of Field, defina o telefone como Focus Object e reduza o F-Stop aos poucos. Em tempo real, prefira reservar o efeito para cenas dirigidas. A comparação separa apenas duas camadas.</p>
-<p>Compare com <a href="/t/blur">Desfoque uniforme</a>.</p>
-    <h2>Onde aparece</h2><p><a href="/cenas/cabine#etapa-10">Cabine na estrada · Profundidade de campo</a> <span class="mu">20,8 s</span></p></div></div>
-<div class="g2"><div><h2>Como pedir para uma IA</h2><nav class="acoes" aria-label="Personalizar prompt"><a href="/prompts#foco">Adicionar</a><a href="/prompts#foco&amp;modo=corrigir">Corrigir</a><a href="/prompts#foco&amp;modo=otimizar">Otimizar</a></nav><div class="ped"><p>Trave o foco no telefone e abra a lente até a estrada perder detalhe. Preserve o contorno do fone e confira se as luzes distantes não vazam na frente dele. Mantenha o enquadramento.</p><button class="cop" type="button">Copiar</button><div role="status"></div></div>
-<h2>Para ler</h2><p class="ref"><span class="mu">Livro</span><br><a href="https://pbr-book.org/4ed/Cameras_and_Film/Projective_Camera_Models" target="_blank" rel="noopener">PBRT 4, Projective Camera Models</a><br>Use a projeção e o modelo de lente fina como base para entender a câmera.</p><p class="ref"><span class="mu">Livro</span><br><a href="https://developer.nvidia.com/gpugems/gpugems/part-iv-image-processing/chapter-23-depth-field-survey-techniques" target="_blank" rel="noopener">GPU Gems, cap. 23</a><br>Compare o desfoque por profundidade com a simulação de uma lente.</p><p class="ref"><span class="mu">Documentação</span><br><a href="https://docs.blender.org/manual/en/latest/render/cameras.html" target="_blank" rel="noopener">Blender · Cameras</a><br>Localize o objeto de foco e compare a profundidade de campo em duas aberturas.</p><p class="ref"><span class="mu">Artigo</span><br><a href="https://bartwronski.com/2014/12/09/designing-a-next-generation-post-effects-pipeline/" target="_blank" rel="noopener">B. Wroński · Designing a next-generation post-effects pipeline</a><br>Entenda por que a ordem das operações de câmera interfere na imagem final.</p></div>
-<div><h2>Para ver</h2><a class="filme" href="https://www.instagram.com/reel/DhSbnuNoJoM/" target="_blank" rel="noopener">
+  <img src="/img/foco-com.jpg" width="960" height="800" alt="Depth of field, with">
+  <img class="sem" src="/img/foco-sem.jpg" width="960" height="800" alt="Depth of field, without">
+  <input type="range" min="0" max="100" value="32" step="0.5" aria-label="Compare Depth of field"><i></i>
+  <span class="l">without</span><span class="r">with</span></div>
+  <div class="controle"><button type="button" data-corte="100">without</button><button type="button" data-corte="50">Split</button><button type="button" data-corte="0">with</button></div></div>
+<p class="observacao">Teaching illustration from this library. The result in a game depends on the implementation.</p>
+<h2>What to notice</h2><p>The edge of the phone stays sharp while the trees in the background dissolve. Compare it with the uniform blur.</p><section class="contexto"><h2>Terms for this technique</h2>
+    <details><summary>Depth map <span>Depth buffer · Z-buffer</span></summary><p>It stores depths to decide which surfaces pass the visibility test. In perspective, the numbers usually do not represent meters directly.</p>
+    <a href="/glossario#profundidade">Example and in-game test</a></details><details><summary>Depth of field <span>DOF · focus distance</span></summary><p>The distance to the focus plane determines how much sharpness each area loses. In a uniform blur, distance plays no part.</p>
+    <a href="/glossario#dof">Example and in-game test</a></details></section></div>
+<div><h2 style="margin-top:0">How it works</h2><ol><li>Choose the distance that should be sharp.</li><li>The farther a point is from the focus range, the larger the circle it can form in the image.</li><li>Test the thin cables against the sky. Background color leaking onto the edges reveals a poorly tuned depth filter.</li></ol>
+<h2>When to use it</h2><dl><dt>Use</dt><dd>Making the phone stand out from a busy road.</dd><dt>Avoid</dt><dd>Blurring the road while the player needs to drive.</dd><dt>Weight</dt><dd>Medium on phones, estimated</dd><dt>Games</dt><dd>Photography, narrative</dd></dl><h2>How to apply it</h2><p>On the Blender camera, turn on Depth of Field, set the phone as the Focus Object and lower the F-Stop gradually. In real time, prefer to keep the effect for directed scenes. The comparison separates only two layers.</p>
+<p>Compare with <a href="/t/blur">Uniform blur</a>.</p>
+    <h2>Where it appears</h2><p><a href="/cenas/cabine#etapa-10">Roadside phone booth · Depth of field</a> <span class="mu">20.8 s</span></p></div></div>
+<div class="g2"><div><h2>How to ask an AI for it</h2><nav class="acoes" aria-label="Customize the prompt"><a href="/prompts#foco">Add</a><a href="/prompts#foco&amp;modo=corrigir">Fix</a><a href="/prompts#foco&amp;modo=otimizar">Optimize</a></nav><div class="ped"><p>Lock the focus on the phone and open the lens until the road loses detail. Preserve the outline of the handset and check that the distant lights do not leak in front of it. Keep the framing.</p><button class="cop" type="button">Copy</button><div role="status"></div></div>
+<h2>To read</h2><p class="ref"><span class="mu">Book, in English</span><br><a href="https://pbr-book.org/4ed/Cameras_and_Film/Projective_Camera_Models" target="_blank" rel="noopener">PBRT 4, Projective Camera Models</a><br>Use the projection and the thin lens model as a basis for understanding the camera.</p><p class="ref"><span class="mu">Book, in English</span><br><a href="https://developer.nvidia.com/gpugems/gpugems/part-iv-image-processing/chapter-23-depth-field-survey-techniques" target="_blank" rel="noopener">GPU Gems, ch. 23</a><br>Compare depth-based blur with the simulation of a lens.</p><p class="ref"><span class="mu">Documentation, in English</span><br><a href="https://docs.blender.org/manual/en/latest/render/cameras.html" target="_blank" rel="noopener">Blender · Cameras</a><br>Find the focus object and compare the depth of field at two apertures.</p><p class="ref"><span class="mu">Article, in English</span><br><a href="https://bartwronski.com/2014/12/09/designing-a-next-generation-post-effects-pipeline/" target="_blank" rel="noopener">B. Wroński · Designing a next-generation post-effects pipeline</a><br>Understand why the order of camera operations affects the final image.</p></div>
+<div><h2>To watch</h2><a class="filme" href="https://www.instagram.com/reel/DhSbnuNoJoM/" target="_blank" rel="noopener">
     <img src="/img/foco-com.jpg" alt="" loading="lazy">
-    <span>Ver Reel de @zonar_ai ↗</span></a>
-    <p class="cap">Cabine na estrada · Profundidade de campo · cerca de 20,8 s</p></div></div>
-<nav class="nav"><a href="/t/bruma">Bruma por distância</a><a href="/t/blur">Desfoque uniforme</a></nav>
+    <span>Watch the Reel by @zonar_ai ↗</span></a>
+    <p class="cap">Roadside phone booth · Depth of field · around 20.8 s</p></div></div>
+<nav class="nav"><a href="/t/bruma">Distance haze</a><a href="/t/blur">Uniform blur</a></nav>
 </main><script src="/comum.js"></script><script>
-document.querySelector('.vid')?.addEventListener('click',e=>{const b=e.currentTarget;if(b.classList.contains('on'))return;const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.v+'?autoplay=1';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.title='Vídeo';const d=document.createElement('div');d.className='vid on';d.append(f);b.replaceWith(d)});
+document.querySelector('.vid')?.addEventListener('click',e=>{const b=e.currentTarget;if(b.classList.contains('on'))return;const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.v+'?autoplay=1';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.title='Video';const d=document.createElement('div');d.className='vid on';d.append(f);b.replaceWith(d)});
 </script><script type="module" src="/comparar.js"></script></body></html>

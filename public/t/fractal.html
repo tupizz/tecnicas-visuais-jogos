@@ -1,6 +1,6 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Árvore por ramificação (recursive branching · fractal trees): como funciona</title>
-<meta name="description" content="Comece com um tronco e divida a ponta em dois ou mais ramos."><link rel="canonical" href="https://tecnicas-visuais-jogos.vercel.app/t/fractal">
-<meta property="og:title" content="Árvore por ramificação: como funciona"><meta property="og:description" content="Gerar uma família de árvores de silhueta parecida."><meta property="og:image" content="https://tecnicas-visuais-jogos.vercel.app/img/fractal.jpg"><meta property="og:url" content="https://tecnicas-visuais-jogos.vercel.app/t/fractal"><meta name="twitter:card" content="summary_large_image">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Branching tree (recursive branching · fractal trees): how it works</title>
+<meta name="description" content="Start with a trunk and split the tip into two or more branches."><link rel="canonical" href="https://tecnicas-visuais-jogos.vercel.app/t/fractal"><link rel="alternate" hreflang="en" href="https://tecnicas-visuais-jogos.vercel.app/t/fractal"><link rel="alternate" hreflang="pt-BR" href="https://tecnicas-visuais-jogos.vercel.app/pt/t/fractal"><link rel="alternate" hreflang="x-default" href="https://tecnicas-visuais-jogos.vercel.app/t/fractal">
+<meta property="og:title" content="Branching tree: how it works"><meta property="og:description" content="Generating a family of trees with a similar silhouette."><meta property="og:image" content="https://tecnicas-visuais-jogos.vercel.app/img/fractal.jpg"><meta property="og:url" content="https://tecnicas-visuais-jogos.vercel.app/t/fractal"><meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="pt_BR"><meta name="twitter:card" content="summary_large_image">
 <style>
 :root{color-scheme:light dark;--background:#fff;--foreground:#171717;--muted-foreground:#5f6368;--border:#dcdee1;--secondary:#eff1f3;--secondary-foreground:#171717;--accent:#e0e4e8;--accent-foreground:#171717;--primary:#171717;--primary-foreground:#fff;--ring:#2563eb;--radius:10px}
 @media(prefers-color-scheme:dark){:root{--background:#131517;--foreground:#eceef0;--muted-foreground:#a2a8ae;--border:#2f3438;--secondary:#24282c;--secondary-foreground:#eceef0;--accent:#343a40;--accent-foreground:#fff;--primary:#eceef0;--primary-foreground:#131517;--ring:#7aa7ff}}
@@ -40,40 +40,41 @@ section{scroll-margin-top:18px}
 .observacao{font-size:14px;color:var(--muted-foreground);margin:10px 0 20px}
 @media(max-width:410px){.controle button{padding:8px;font-size:13px}}
 
-</style><link rel="stylesheet" href="/guia.css"><script src="/tema.js"></script></head><body><main><nav class="principal" aria-label="Principal">
-  <a href="/"><svg width="27" height="27" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2 26 9v11l-12 6-12-6V9zm0 24V15L2 9m12 6 12-6M8 6l12 6v6"/></svg>Biblioteca</a><a href="/#cenas">Cenas</a><a href="/glossario">Glossário</a><a href="/prompts">Prompts</a>
-<button type="button" data-tema aria-label="Ativar tema claro" title="Ativar tema claro">
+</style><link rel="stylesheet" href="/guia.css"><script src="/tema.js"></script></head><body><main><nav class="principal" aria-label="Main">
+  <a href="/"><svg width="27" height="27" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2 26 9v11l-12 6-12-6V9zm0 24V15L2 9m12 6 12-6M8 6l12 6v6"/></svg>Library</a><a href="/#cenas">Scenes</a><a href="/glossario">Glossary</a><a href="/prompts">Prompts</a>
+<a class="idioma" data-idioma="pt" href="/pt/t/fractal" hreflang="pt-BR" title="Ver em português" aria-label="PT, ver em português" lang="pt-BR">PT</a>
+<button type="button" data-tema aria-label="Use light theme" title="Use light theme">
   <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
     <g><circle cx="12" cy="12" r="4"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/></g>
     <path d="M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12Z"/>
   </svg></button>
-</nav><nav class="voltar"><a class="topo" data-volta href="/#t-fractal">← Todas as técnicas</a><a class="topo" href="/prompts#fractal">Montar prompt →</a></nav>
-<h1>Árvore por ramificação</h1><p class="en">recursive branching · fractal trees</p>
+</nav><nav class="voltar"><a class="topo" data-volta href="/#t-fractal">← All techniques</a><a class="topo" href="/prompts#fractal">Build a prompt →</a></nav>
+<h1>Branching tree</h1><p class="en">recursive branching · fractal trees</p>
 <div class="g2"><div>
 <div class="prancha" data-id="fractal">
   <div class="cmp">
-  <img src="/img/fractal-com.jpg" width="960" height="800" alt="Árvore por ramificação, vários níveis">
-  <img class="sem" src="/img/fractal-sem.jpg" width="960" height="800" alt="Árvore por ramificação, um nível">
-  <input type="range" min="0" max="100" value="32" step="0.5" aria-label="Comparar Árvore por ramificação"><i></i>
-  <span class="l">um nível</span><span class="r">vários níveis</span></div>
-  <div class="controle"><button type="button" data-corte="100">um nível</button><button type="button" data-corte="50">Dividir</button><button type="button" data-corte="0">vários níveis</button></div></div>
-<p class="observacao">Ilustração didática da biblioteca. O resultado no jogo depende da implementação.</p>
-<h2>Repare</h2><p>A primeira bifurcação reaparece em tamanho menor nas pontas. Aqui o desenho parte do próprio galho.</p><section class="contexto"><h2>Termos desta técnica</h2>
-    <details><summary>Nível de detalhe <span>LOD · Level of Detail</span></summary><p>Troca a representação de um objeto conforme o tamanho que ele ocupa na tela.</p>
-    <a href="/glossario#lod">Exemplo e teste no jogo</a></details><details><summary>Ramificação por regra <span>Recursion · branching</span></summary><p>Cada galho repete a regra em escala menor até atingir um limite. O número de pontas pode crescer depressa.</p>
-    <a href="/glossario#recursao">Exemplo e teste no jogo</a></details><details><summary>Pontos de atração <span>Space colonization</span></summary><p>Os pontos no volume da copa indicam o espaço ainda livre. Os galhos próximos crescem na direção deles e descartam os pontos alcançados.</p>
-    <a href="/glossario#atratores">Exemplo e teste no jogo</a></details></section></div>
-<div><h2 style="margin-top:0">Como funciona</h2><ol><li>Comece com um tronco e divida a ponta em dois ou mais ramos.</li><li>Faça cada filho mais fino e curto. Rode a direção a partir do galho de origem.</li><li>Repita a regra até o ramo ficar pequeno. A colonização espacial usa pontos externos para orientar esse crescimento.</li></ol>
-<h2>Quando usar</h2><dl><dt>Use</dt><dd>Gerar uma família de árvores de silhueta parecida.</dd><dt>Evite</dt><dd>Repetir o mesmo ângulo em todos os garfos ou deixar crescer sem limite.</dd><dt>Peso</dt><dd>Leve no celular, em estimativa</dd><dt>Jogos</dt><dd>Floresta, estratégia</dd></dl><h2>Como aplicar</h2><p>No Three.js, passe posição, direção, raio e profundidade a uma função que cria os segmentos filhos. Gere a estrutura uma vez e junte os segmentos de mesmo material. Duas pontas por ramo dobram a quantidade a cada nível. Reduza níveis à distância.</p>
-<p>Compare com <a href="/t/colonizacao">Colonização espacial</a>.</p>
-    <h2>Onde aparece</h2><p><a href="/cenas/cachoeira#etapa-2">Cabana e cachoeira · Árvores fractais</a> <span class="mu">9 s</span></p></div></div>
-<div class="g2"><div><h2>Como pedir para uma IA</h2><nav class="acoes" aria-label="Personalizar prompt"><a href="/prompts#fractal">Adicionar</a><a href="/prompts#fractal&amp;modo=corrigir">Corrigir</a><a href="/prompts#fractal&amp;modo=otimizar">Otimizar</a></nav><div class="ped"><p>Construa um pinheiro por ramificação recursiva. Diminua o comprimento e a espessura a cada nível, varie o ângulo com uma semente fixa e pare em cinco níveis. Mostre o contorno sem folhas.</p><button class="cop" type="button">Copiar</button><div role="status"></div></div>
-<h2>Para ler</h2><p class="ref"><span class="mu">Livro</span><br><a href="https://algorithmicbotany.org/papers/abop/abop-ch1.pdf" target="_blank" rel="noopener">The Algorithmic Beauty of Plants, cap. 1</a><br>Siga as regras que substituem símbolos e transformam sequências em galhos. É o fundamento das gramáticas de crescimento.</p><p class="ref"><span class="mu">Documentação</span><br><a href="https://threejs.org/docs/pages/TubeGeometry.html" target="_blank" rel="noopener">Three.js · TubeGeometry</a><br>Transforme o caminho de um galho em um tubo. A documentação trata da forma final.</p><p class="ref"><span class="mu">Artigo</span><br><a href="https://catlikecoding.com/unity/tutorials/basics/jobs/" target="_blank" rel="noopener">Catlike Coding · Jobs</a><br>Observe como as cópias menores formam níveis e como o número de peças cresce.</p></div>
-<div><h2>Para ver</h2><a class="filme" href="https://www.instagram.com/reel/DhPKVtHNrFF/" target="_blank" rel="noopener">
+  <img src="/img/fractal-com.jpg" width="960" height="800" alt="Branching tree, many levels">
+  <img class="sem" src="/img/fractal-sem.jpg" width="960" height="800" alt="Branching tree, one level">
+  <input type="range" min="0" max="100" value="32" step="0.5" aria-label="Compare Branching tree"><i></i>
+  <span class="l">one level</span><span class="r">many levels</span></div>
+  <div class="controle"><button type="button" data-corte="100">one level</button><button type="button" data-corte="50">Split</button><button type="button" data-corte="0">many levels</button></div></div>
+<p class="observacao">Teaching illustration from this library. The result in a game depends on the implementation.</p>
+<h2>What to notice</h2><p>The first fork appears again at a smaller size in the tips. Here the drawing starts from the branch itself.</p><section class="contexto"><h2>Terms for this technique</h2>
+    <details><summary>Level of detail <span>LOD</span></summary><p>It swaps the representation of an object according to the size it takes up on screen.</p>
+    <a href="/glossario#lod">Example and in-game test</a></details><details><summary>Rule-based branching <span>Recursion · branching</span></summary><p>Each branch repeats the rule at a smaller scale until it reaches a limit. The number of tips can grow quickly.</p>
+    <a href="/glossario#recursao">Example and in-game test</a></details><details><summary>Attraction points <span>Space colonization</span></summary><p>The points in the volume of the treetop show the space still free. Nearby branches grow toward them and discard the points they reach.</p>
+    <a href="/glossario#atratores">Example and in-game test</a></details></section></div>
+<div><h2 style="margin-top:0">How it works</h2><ol><li>Start with a trunk and split the tip into two or more branches.</li><li>Make each child thinner and shorter. Rotate its direction starting from the parent branch.</li><li>Repeat the rule until the branch is small. Space colonization uses external points to guide this growth.</li></ol>
+<h2>When to use it</h2><dl><dt>Use</dt><dd>Generating a family of trees with a similar silhouette.</dd><dt>Avoid</dt><dd>Repeating the same angle at every fork or letting it grow without a limit.</dd><dt>Weight</dt><dd>Light on phones, estimated</dd><dt>Games</dt><dd>Forest, strategy</dd></dl><h2>How to apply it</h2><p>In Three.js, pass position, direction, radius and depth to a function that creates the child segments. Generate the structure once and merge the segments that share a material. Two tips per branch double the count at each level. Reduce the levels at a distance.</p>
+<p>Compare with <a href="/t/colonizacao">Space colonization</a>.</p>
+    <h2>Where it appears</h2><p><a href="/cenas/cachoeira#etapa-2">Cabin and waterfall · Fractal trees</a> <span class="mu">9 s</span></p></div></div>
+<div class="g2"><div><h2>How to ask an AI for it</h2><nav class="acoes" aria-label="Customize the prompt"><a href="/prompts#fractal">Add</a><a href="/prompts#fractal&amp;modo=corrigir">Fix</a><a href="/prompts#fractal&amp;modo=otimizar">Optimize</a></nav><div class="ped"><p>Build a pine tree with recursive branching. Reduce the length and thickness at each level, vary the angle with a fixed seed and stop at five levels. Show the outline without leaves.</p><button class="cop" type="button">Copy</button><div role="status"></div></div>
+<h2>To read</h2><p class="ref"><span class="mu">Book, in English</span><br><a href="https://algorithmicbotany.org/papers/abop/abop-ch1.pdf" target="_blank" rel="noopener">The Algorithmic Beauty of Plants, ch. 1</a><br>Follow the rules that replace symbols and turn sequences into branches. It is the foundation of growth grammars.</p><p class="ref"><span class="mu">Documentation, in English</span><br><a href="https://threejs.org/docs/pages/TubeGeometry.html" target="_blank" rel="noopener">Three.js · TubeGeometry</a><br>Turn the path of a branch into a tube. The documentation covers the final shape.</p><p class="ref"><span class="mu">Article, in English</span><br><a href="https://catlikecoding.com/unity/tutorials/basics/jobs/" target="_blank" rel="noopener">Catlike Coding · Jobs</a><br>Notice how the smaller copies form levels and how the number of pieces grows.</p></div>
+<div><h2>To watch</h2><a class="filme" href="https://www.instagram.com/reel/DhPKVtHNrFF/" target="_blank" rel="noopener">
     <img src="/img/fluxo-com.jpg" alt="" loading="lazy">
-    <span>Ver Reel de @twentyai.xyz ↗</span></a>
-    <p class="cap">Cabana e cachoeira · Árvores fractais · cerca de 9 s</p></div></div>
-<nav class="nav"><a href="/t/colonizacao">Colonização espacial</a><a href="/t/gramatica">Gramática de formas</a></nav>
+    <span>Watch the Reel by @twentyai.xyz ↗</span></a>
+    <p class="cap">Cabin and waterfall · Fractal trees · around 9 s</p></div></div>
+<nav class="nav"><a href="/t/colonizacao">Space colonization</a><a href="/t/gramatica">Shape grammar</a></nav>
 </main><script src="/comum.js"></script><script>
-document.querySelector('.vid')?.addEventListener('click',e=>{const b=e.currentTarget;if(b.classList.contains('on'))return;const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.v+'?autoplay=1';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.title='Vídeo';const d=document.createElement('div');d.className='vid on';d.append(f);b.replaceWith(d)});
+document.querySelector('.vid')?.addEventListener('click',e=>{const b=e.currentTarget;if(b.classList.contains('on'))return;const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.v+'?autoplay=1';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.title='Video';const d=document.createElement('div');d.className='vid on';d.append(f);b.replaceWith(d)});
 </script><script type="module" src="/comparar.js"></script></body></html>

@@ -1,401 +1,402 @@
-// Cada roteiro inclui o resultado, três intervenções, o que preservar e um teste em jogo.
-export const modos={adicionar:'Adicionar',corrigir:'Corrigir',otimizar:'Otimizar'};
-export const plataformas={atual:'Plataforma do projeto',android:'Android',ios:'iPhone e iPad',web:'Navegador',pc:'PC'};
-export const engines={atual:'Engine do projeto',godot:'Godot',unity:'Unity',unreal:'Unreal Engine',three:'Three.js'};
+// Each script has a goal, three interventions, what to preserve and a test inside the game.
+// Same keys as ../roteiros.js. The browser loads only the file for the current language.
+export const modos={adicionar:'Add',corrigir:'Fix',otimizar:'Optimize'};
+export const plataformas={atual:'Project platform',android:'Android',ios:'iPhone and iPad',web:'Browser',pc:'PC'};
+export const engines={atual:'Project engine',godot:'Godot',unity:'Unity',unreal:'Unreal Engine',three:'Three.js'};
 export const situacoes={
-  piso:['Piso piscando ao andar','decal','corrigir'],
-  floresta:['Travamento em floresta densa','instancia','otimizar'],
-  pulo:['Salto com resposta consistente','deslocamento'],
-  tiros:['Disparos com marcas de impacto','decal'],
-  camera:['Câmera que acompanha o jogador','quaternion'],
-  setores:['Carregamento por setores','clipmap'],
-  patrulha:['Guarda que investiga ruídos','culling'],
-  matsynth:['Materiais do Matsynth','pbr'],
-  checkpoint:['Salvar e retomar a partida','wfc']
+  piso:['Floor flickering as you walk','decal','corrigir'],
+  floresta:['Stuttering in a dense forest','instancia','otimizar'],
+  pulo:['Jump with a consistent response','deslocamento'],
+  tiros:['Shots that leave impact marks','decal'],
+  camera:['Camera that follows the player','quaternion'],
+  setores:['Loading by sectors','clipmap'],
+  patrulha:['Guard that investigates noises','culling'],
+  matsynth:['Matsynth materials','pbr'],
+  checkpoint:['Saving and resuming the game','wfc']
 };
 export const roteiros={};
 function plano(id,grupo,alvo,adicionar,corrigir,otimizar,preservar,teste){
   roteiros[id]={grupo,alvo,adicionar,corrigir,otimizar,preservar,teste};
 }
 
-plano('ruido','mapa','colinas contínuas entre trechos do mapa',
-  'Combine ruído de baixa frequência para o vale com uma camada menor para as cristas.',
-  'Reproduza o degrau na divisa e confira se ambos os lados consultam a mesma posição global e semente.',
-  'Meça o tempo de geração por trecho e remova as frequências menores que o espaçamento da malha.',
-  'a posição das trilhas','gere dois vizinhos em ordem inversa e compare as bordas');
-plano('erosao','mapa','sulcos que convergem na encosta',
-  'Acumule o escoamento em um mapa de alturas, retire sedimentos na descida e deposite onde a corrente perde força.',
-  'Se aparecerem crateras, registre uma passagem da água e limite a remoção pela diferença de altura local.',
-  'Compare o tempo de preparo em duas resoluções e grave o relevo pronto quando o terreno for fixo.',
-  'as passagens e o leito do rio','siga um sulco até a saída e atravesse a margem com a colisão ligada');
-plano('wfc','mapa','salas conectadas com portas alinhadas',
-  'Defina encaixes permitidos, propague restrições e reserve uma rota entre entrada e saída.',
-  'Guarde a semente da sala sem opções e volte à última escolha válida com limite de tentativas.',
-  'Conte retrocessos e pré-calcule vizinhos válidos por peça e orientação.',
-  'as chaves e a ordem de progressão','valide a rota em vários mapas e repita a primeira semente com falha');
-plano('splat','material','musgo nas fendas e pedra nas faces abertas',
-  'Misture as camadas com uma máscara de cavidades e quebre a transição com ruído fino.',
-  'Isole os canais da máscara e normalize os pesos se aparecerem faixas pretas na mistura.',
-  'Conte leituras de textura e compare uma versão distante com camadas já combinadas.',
-  'a escala do veio da pedra','aproxime a câmera da divisa e confira se o musgo acompanha a fenda');
-plano('triplanar','material','textura sem esticar nas faces verticais',
-  'Projete pelos três eixos e pese cada vista pela direção da superfície.',
-  'Confira sinais e orientação de cada eixo se a rocha mostrar uma costura nas diagonais.',
-  'Compare o tempo da mistura tripla com uma projeção simples nas áreas quase planas.',
-  'o tamanho dos grãos em metros','contorne a pedra e compare chão, quina e parede');
-plano('instancia','objetos','muitas cópias de uma árvore com variação de porte',
-  'Compartilhe a malha e o material por grupo e guarde posição, escala e cor por cópia.',
-  'Se o lote desaparecer ao girar, desenhe os limites do conjunto e inclua a extensão das copas.',
-  'Compare chamadas de desenho com tempo de GPU em grupos por setor e em um lote único.',
-  'os troncos sólidos e a disposição atual','atravesse uma clareira olhando para trás e confira a contagem de árvores visíveis');
-plano('lod','objetos','silhueta estável ao se afastar das árvores',
-  'Escolha versões simplificadas pelo tamanho projetado da copa e alinhe os pivôs.',
-  'Trate a oscilação entre dois níveis com limiares diferentes na ida e na volta.',
-  'Meça triângulos e tempo de quadro por distância antes de antecipar a troca dos modelos.',
-  'a colisão e a largura da copa','avance e recue devagar na distância exata da troca');
-plano('clipmap','mapa','terreno detalhado ao redor do jogador',
-  'Organize malhas em anéis de espaçamento crescente e conecte as bordas entre resoluções.',
-  'Se aparecerem fendas, alinhe o centro à grade e confira a amostragem na junção dos anéis.',
-  'Meça a transferência de alturas ao andar e atualize só as faixas que entraram em vista.',
-  'a posição global das árvores','atravesse uma fronteira em diagonal e depois teste um teleporte');
-plano('culling','objetos','objetos visíveis durante a passagem por uma porta',
-  'Descarte volumes fora do campo de visão e teste a oclusão por paredes opacas grandes.',
-  'Isole o sumiço prematuro desligando cada descarte e reveja limites de modelos animados.',
-  'Compare o tempo de consulta na CPU e o de desenho na GPU com a porta aberta e fechada.',
-  'a lógica dos inimigos fora da tela','espie pelas duas quinas e confira a volta de cada objeto');
-plano('impostor','objetos','árvores distantes com a silhueta das próximas',
-  'Capture a copa de vários ângulos e escolha a vista mais próxima para o plano distante.',
-  'Se a copa girar aos saltos, confira o pivô, a ordem das vistas e a transição de ângulos.',
-  'Compare memória da folha de imagens e área transparente desenhada ao reduzir vistas ou margens.',
-  'a altura e a sombra percebidas','ande em círculo na transição do modelo para o plano');
-plano('interior','material','profundidade aparente atrás das janelas',
-  'Intercepte a direção de visão com um cômodo virtual por janela e use a face atingida para ler o interior.',
-  'Se o quarto deslizar, recalcule a direção no espaço da fachada e confira os limites de cada janela.',
-  'Compare o custo do quarto virtual com uma textura plana nas janelas de poucos pixels.',
-  'as molduras e os vãos reais','passe de lado pela fachada e veja a parede lateral entrar em vista');
-plano('normal','material','poros que respondem à luz na pedra',
-  'Leia as normais como dados e transforme as direções para o espaço usado pela iluminação.',
-  'Ilumine de lado para distinguir canal verde invertido de tangentes erradas numa costura.',
-  'Compare memória e brilho em movimento ao reduzir o mapa usado nos objetos distantes.',
-  'a silhueta da pedra','gire uma luz rasante e observe os dois lados da emenda');
-plano('parallax','material','profundidade aparente entre os tijolos',
-  'Desloque a leitura da textura pela altura e direção da câmera no espaço da superfície.',
-  'Se o rejunte saltar para fora, confira o sentido da altura e limite o desvio em vista rasante.',
-  'Varie a quantidade de passos pela distância e compare o tempo de GPU na parede em perspectiva.',
-  'as bordas da parede','caminhe junto ao muro e observe o fundo do rejunte');
-plano('decal','material','marcas de impacto coladas à parede certa',
-  'Projete a marca orientada pela normal do contato e limite o volume à parede atingida.',
-  'Ao ver a marca atravessar a quina, isole receptores e reduza a profundidade da projeção.',
-  'Conte marcas ativas e recicle as mais antigas fora da vista antes de reduzir a duração das recentes.',
-  'a cor do material ao redor','atinja uma quina fina e examine o verso');
-plano('pbr','material','ouro polido ao lado de madeira fosca',
-  'Separe cor, aspereza e metalicidade e ofereça ao ouro um ambiente para refletir.',
-  'Se o ouro ficar preto, confira primeiro o ambiente e depois a leitura linear dos mapas de propriedades.',
-  'Compare a memória e as leituras ao reunir mapas de dados compatíveis em canais distintos.',
-  'a exposição da câmera','gire os dois objetos sob o mesmo céu e compare o reflexo');
-plano('sss','material','luz suave na borda fina da orelha',
-  'Use espessura para limitar quanto da contraluz atravessa o tecido.',
-  'Se o rosto parecer cera, confira a escala da dispersão e retire o efeito de olhos e cabelo.',
-  'Compare o tempo de GPU do detalhe próximo com uma transmissão simples no personagem distante.',
-  'o contraste dos olhos','passe a luz de trás para a frente e observe nariz e orelhas');
-plano('toon','material','faixas de sombra legíveis no personagem',
-  'Converta a luz difusa em faixas e reserve um valor distinto para a sombra principal.',
-  'Se a faixa piscar na bochecha, examine as normais e suavize só o limite de troca.',
-  'Compare o custo de uma rampa pequena com o cálculo de múltiplos limiares por luz.',
-  'a paleta e a expressão','gire o rosto lentamente e confira a leitura em miniatura');
-plano('ibl','luz','reflexos do céu coerentes no metal',
-  'Prepare o ambiente para luz difusa e reflexos com diferentes asperezas.',
-  'Se o brilho vier do lado errado, alinhe rotação e exposição da captura com o céu visível.',
-  'Meça memória e custo de atualização ao reduzir a resolução de capturas distantes.',
-  'a direção da luz do sol','compare uma esfera polida e uma fosca sob duas rotações do céu');
-plano('gi','luz','luz rebatida da parede colorida no chão',
-  'Use a iluminação indireta disponível no projeto e separe geometria fixa de personagens móveis.',
-  'Isole vazamentos no canto conferindo espessura da parede e posição das amostras indiretas.',
-  'Compare tempo de GPU e memória ao gravar a parte estática da luz em vez de recalculá-la.',
-  'a leitura da sombra direta','apague a luz e confira o que continua gravado no canto');
-plano('ao','luz','contato visível entre caixas e piso',
-  'Atenue a luz ambiente junto aos encontros das superfícies com raio compatível com a caixa.',
-  'Procure uma segunda aplicação de oclusão se as frestas ficarem pretas mesmo sob luz direta.',
-  'Compare tempo de GPU e definição do contato com a oclusão em resolução menor.',
-  'a claridade das faces abertas','eleve a caixa e veja a sombra de contato diminuir');
-plano('sombra','luz','borda suave na sombra da grade',
-  'Filtre comparações de profundidade vizinhas no mapa de sombras com raio fixo.',
-  'Se a sombra se soltar do chão, ajuste o viés pela escala da cena e confira manchas na superfície.',
-  'Compare custo e serrilhado ao limitar a distância das sombras detalhadas.',
-  'o contato dos pés com o solo','ande rente à grade e observe o desenho das barras no chão');
-plano('fresnel','material','reflexo mais forte nos ângulos rasantes',
-  'Module a parcela refletida pela orientação da superfície em relação à câmera.',
-  'Se o contorno ocupar a face inteira, confira o espaço e o sentido das direções de visão e normal.',
-  'Compare o custo do cálculo angular com o das leituras de reflexão antes de simplificar o material.',
-  'a cor vista de frente','incline a câmera até quase tocar a superfície');
-plano('reflexo','luz','reflexo da cabana alinhado à margem',
-  'Espelhe a câmera no plano da água e recorte a geometria que ficou do lado indevido.',
-  'Se aparecer o fundo acima da margem, confira o plano de corte com as ondulações desligadas.',
-  'Meça o segundo desenho da cena e retire objetos pequenos da captura antes de reduzir sua resolução.',
-  'a transparência e a corrente do rio','deslize a câmera paralela à margem e acompanhe a base refletida');
-plano('causticas','material','redes de luz móveis no fundo do lago',
-  'Projete o padrão animado sobre as pedras submersas e atenue com a profundidade.',
-  'Se as linhas seguirem a câmera ou o peixe, ancore a projeção ao lago e isole os receptores.',
-  'Compare o custo do padrão animado com uma sequência curta pré-calculada na mesma área.',
-  'o nado das carpas','pause os peixes e confira se a luz continua a cruzar o fundo');
-plano('neblina','luz','névoa com profundidade no bosque',
-  'Distribua densidade junto ao chão e integre luz e atenuação ao longo da visão.',
-  'Se houver faixas no ar, isole o espaçamento das amostras e o reaproveitamento de quadros anteriores.',
-  'Compare custo e definição ao encurtar o volume detalhado e usar bruma ao longe.',
-  'a silhueta dos inimigos','caminhe da clareira até a parte fechada olhando contra o sol');
-plano('raios','luz','fachos de sol pelas frestas do telhado',
-  'Use a abertura entre as tábuas para limitar a luz espalhada no ar.',
-  'Se o feixe atravessar a madeira, confira as sombras do volume e o recorte dos obstáculos.',
-  'Compare o tempo do passe em duas resoluções e observe quanto os feixes estreitos perdem.',
-  'a exposição do interior','tampe uma fresta e observe se só aquele feixe desaparece');
-plano('rayleigh','luz','montanhas azuladas à distância',
-  'Varie a dispersão atmosférica com o caminho da luz e a altura solar.',
-  'Se o primeiro plano azular, separe a contribuição do ar da correção global de cor e confira a unidade de distância.',
-  'Compare o cálculo por pixel com uma tabela de consulta e meça o custo de atualizar o céu.',
-  'as cores do personagem','compare dois morros a distâncias diferentes ao meio-dia e ao pôr do sol');
-plano('particulas','objetos','pétalas que caem e giram em ritmos variados',
-  'Distribua nascimentos na copa e varie rotação, duração e velocidade de queda por partícula.',
-  'Se o conjunto sumir na borda da tela, confira os limites do emissor até a última pétala tocar o chão.',
-  'Meça a área transparente sobreposta e reduza margens vazias antes de cortar a quantidade.',
-  'os feixes de sol e o vento atual','olhe de baixo da copa e atravesse a queda de pétalas');
-plano('bloom','tela','brilho difuso ao redor da lanterna',
-  'Separe altas intensidades e espalhe a luz em escalas progressivas antes da saída para a tela.',
-  'Se a parede branca também brilhar, confira a exposição e o ponto em que os valores foram limitados.',
-  'Meça o custo por nível de desfoque e remova o que pouco altera o halo.',
-  'os contornos do texto e a cor da lâmpada','desligue só o brilho e confirme que o núcleo continua aceso');
-plano('aces','tela','detalhes na janela clara e no interior escuro',
-  'Aplique a conversão de tons disponível uma única vez na saída da cena em faixa ampla.',
-  'Se a cena perder contraste, confira conversões duplicadas e a ordem de exposição e saída.',
-  'Verifique passes redundantes de saída e compare tempo e cor após combinar os compatíveis.',
-  'as cores da interface','compare uma escala de cinza e a moldura da janela com exposição travada');
-plano('aa','tela','bordas estáveis na cerca durante a caminhada',
-  'Isole contornos de malha e detalhes de textura antes de escolher a suavização disponível.',
-  'Se a cerca deixar rastro, inspecione os vetores de movimento e descarte o histórico inválido em cortes de câmera.',
-  'Compare os modos disponíveis na mesma resolução e registre tempo de GPU e memória dos alvos.',
-  'a nitidez da mira','atravesse a cerca lateralmente e pare de repente');
-plano('quaternion','logica','giro curto e contínuo ao virar a mira',
-  'Interpole orientações unitárias no arco curto e controle o avanço por tempo decorrido.',
-  'Isole o salto na passagem por zero grau e confira a ordem das rotações locais e globais.',
-  'Registre o custo das atualizações em grupo e pule o recálculo de alvos parados já alinhados.',
-  'a sensibilidade da mira','mire de 359 para 1 grau e teste também uma volta completa');
+plano('ruido','mapa','continuous hills between map chunks',
+  'Combine low-frequency noise for the valley with a smaller layer for the ridges.',
+  'Reproduce the step at the border and check that both sides read the same global position and seed.',
+  'Measure the generation time per chunk and remove the frequencies smaller than the mesh spacing.',
+  'the position of the trails','generate two neighbors in reverse order and compare the edges');
+plano('erosao','mapa','grooves that converge on the hillside',
+  'Accumulate the runoff in a height map, remove sediment on the way down and deposit it where the current loses strength.',
+  'If craters appear, record one pass of the water and limit the removal by the local height difference.',
+  'Compare the preparation time at two resolutions and store the finished relief when the terrain is fixed.',
+  'the passages and the riverbed','follow a groove to its outlet and cross the bank with collision turned on');
+plano('wfc','mapa','connected rooms with aligned doors',
+  'Define the allowed connections, propagate constraints and reserve a route between entrance and exit.',
+  'Save the seed of the room that ran out of options and go back to the last valid choice with a limit on attempts.',
+  'Count the backtracks and precompute valid neighbors per tile and orientation.',
+  'the keys and the order of progression','validate the route on several maps and repeat the first seed that failed');
+plano('splat','material','moss in the cracks and rock on the open faces',
+  'Blend the layers with a cavity mask and break up the transition with fine noise.',
+  'Isolate the mask channels and normalize the weights if black bands appear in the blend.',
+  'Count the texture reads and compare a distant version with layers already combined.',
+  'the scale of the rock veins','bring the camera close to the border and check that the moss follows the crack');
+plano('triplanar','material','a texture that does not stretch on vertical faces',
+  'Project along the three axes and weight each view by the direction of the surface.',
+  'Check the signs and orientation of each axis if the rock shows a seam on the diagonals.',
+  'Compare the time of the triple blend with a simple projection in the almost flat areas.',
+  'the grain size in meters','walk around the rock and compare ground, corner and wall');
+plano('instancia','objetos','many copies of a tree with variation in size',
+  'Share the mesh and the material per group and store position, scale and color per copy.',
+  'If the batch disappears when you turn, draw the bounds of the set and include the extent of the treetops.',
+  'Compare draw calls with GPU time using groups per sector and a single batch.',
+  'the solid trunks and the current layout','cross a clearing looking back and check the count of visible trees');
+plano('lod','objetos','a stable silhouette as you move away from the trees',
+  'Choose simplified versions by the projected size of the treetop and align the pivots.',
+  'Handle the oscillation between two levels with different thresholds on the way in and on the way out.',
+  'Measure triangles and frame time by distance before switching models earlier.',
+  'the collision and the width of the treetop','move forward and back slowly at the exact switching distance');
+plano('clipmap','mapa','detailed terrain around the player',
+  'Arrange meshes in rings of increasing spacing and connect the edges between resolutions.',
+  'If gaps appear, snap the center to the grid and check the sampling where the rings meet.',
+  'Measure the height transfer while walking and update only the strips that came into view.',
+  'the global position of the trees','cross a boundary diagonally and then test a teleport');
+plano('culling','objetos','objects that stay visible as you go through a door',
+  'Discard volumes outside the field of view and test occlusion by large opaque walls.',
+  'Isolate the early disappearance by turning off each kind of culling and review the bounds of animated models.',
+  'Compare the CPU query time and the GPU drawing time with the door open and closed.',
+  'the logic of enemies off screen','peek around both corners and check that every object comes back');
+plano('impostor','objetos','distant trees with the silhouette of the nearby ones',
+  'Capture the treetop from several angles and choose the closest view for the distant card.',
+  'If the treetop turns in jumps, check the pivot, the order of the views and the transition between angles.',
+  'Compare the memory of the image sheet and the transparent area drawn when you reduce views or margins.',
+  'the perceived height and shadow','walk in a circle at the transition from model to card');
+plano('interior','material','apparent depth behind the windows',
+  'Intersect the view direction with one virtual room per window and use the face it hits to read the interior.',
+  'If the room slides, recompute the direction in facade space and check the bounds of each window.',
+  'Compare the cost of the virtual room with a flat texture on windows that cover few pixels.',
+  'the frames and the real openings','walk sideways along the facade and see the side wall come into view');
+plano('normal','material','pores in the rock that respond to light',
+  'Read the normals as data and transform the directions to the space used by the lighting.',
+  'Light it from the side to tell an inverted green channel from wrong tangents at a seam.',
+  'Compare memory and shimmer in motion when you reduce the map used on distant objects.',
+  'the silhouette of the rock','turn a grazing light and look at both sides of the seam');
+plano('parallax','material','apparent depth between the bricks',
+  'Shift the texture read by the height and the camera direction in surface space.',
+  'If the grout sticks out, check the direction of the height and limit the shift at grazing angles.',
+  'Vary the number of steps by distance and compare the GPU time on the wall in perspective.',
+  'the edges of the wall','walk along the wall and look at the bottom of the grout');
+plano('decal','material','impact marks attached to the right wall',
+  'Project the mark oriented by the contact normal and limit the volume to the wall that was hit.',
+  'If the mark crosses the corner, isolate the receivers and reduce the projection depth.',
+  'Count the active marks and recycle the oldest ones out of view before shortening the life of the recent ones.',
+  'the color of the surrounding material','hit a thin corner and examine the back');
+plano('pbr','material','polished gold next to matte wood',
+  'Separate color, roughness and metalness and give the gold an environment to reflect.',
+  'If the gold turns black, check the environment first and then the linear read of the property maps.',
+  'Compare the memory and the reads when you pack compatible data maps into separate channels.',
+  'the camera exposure','turn both objects under the same sky and compare the reflection');
+plano('sss','material','soft light on the thin edge of the ear',
+  'Use thickness to limit how much of the backlight passes through the tissue.',
+  'If the face looks like wax, check the scattering scale and remove the effect from the eyes and hair.',
+  'Compare the GPU time of the close-up detail with a simple transmission on the distant character.',
+  'the contrast of the eyes','move the light from back to front and watch the nose and ears');
+plano('toon','material','readable shadow bands on the character',
+  'Convert diffuse light into bands and reserve a distinct value for the main shadow.',
+  'If the band flickers on the cheek, examine the normals and smooth only the switching threshold.',
+  'Compare the cost of a small ramp with computing several thresholds per light.',
+  'the palette and the expression','turn the face slowly and check how it reads at thumbnail size');
+plano('ibl','luz','sky reflections that make sense on the metal',
+  'Prepare the environment for diffuse light and for reflections at different roughness values.',
+  'If the highlight comes from the wrong side, align the rotation and exposure of the capture with the visible sky.',
+  'Measure memory and update cost when you reduce the resolution of distant captures.',
+  'the direction of the sunlight','compare a polished sphere and a matte one under two sky rotations');
+plano('gi','luz','light bounced from the colored wall onto the floor',
+  'Use the indirect lighting available in the project and separate fixed geometry from moving characters.',
+  'Isolate leaks in the corner by checking the wall thickness and the position of the indirect samples.',
+  'Compare GPU time and memory when you bake the static part of the light instead of recomputing it.',
+  'how the direct shadow reads','turn off the light and check what stays baked in the corner');
+plano('ao','luz','visible contact between boxes and floor',
+  'Dim the ambient light where surfaces meet, with a radius that suits the box.',
+  'Look for a second application of occlusion if the gaps turn black even under direct light.',
+  'Compare GPU time and contact definition with occlusion at a lower resolution.',
+  'the brightness of the open faces','raise the box and watch the contact shadow shrink');
+plano('sombra','luz','a soft edge on the shadow of the railing',
+  'Filter neighboring depth comparisons in the shadow map with a fixed radius.',
+  'If the shadow detaches from the ground, adjust the bias to the scale of the scene and check for blotches on the surface.',
+  'Compare cost and jagged edges when you limit the distance of the detailed shadows.',
+  'the contact between the feet and the ground','walk close to the railing and watch the pattern of the bars on the ground');
+plano('fresnel','material','a stronger reflection at grazing angles',
+  'Modulate the reflected share by the orientation of the surface relative to the camera.',
+  'If the outline takes over the whole face, check the space and direction of the view and normal vectors.',
+  'Compare the cost of the angle calculation with that of the reflection reads before simplifying the material.',
+  'the color seen head on','tilt the camera until it almost touches the surface');
+plano('reflexo','luz','a cabin reflection aligned with the shore',
+  'Mirror the camera on the water plane and clip the geometry left on the wrong side.',
+  'If the bottom appears above the shore, check the clipping plane with the ripples turned off.',
+  'Measure the second draw of the scene and remove small objects from the capture before lowering its resolution.',
+  'the transparency and the river current','slide the camera parallel to the shore and follow the reflected base');
+plano('causticas','material','moving nets of light on the bottom of the lake',
+  'Project the animated pattern onto the underwater rocks and dim it with depth.',
+  'If the lines follow the camera or the fish, anchor the projection to the lake and isolate the receivers.',
+  'Compare the cost of the animated pattern with a short precomputed sequence over the same area.',
+  'the swimming of the koi','pause the fish and check that the light keeps crossing the bottom');
+plano('neblina','luz','fog with depth in the woods',
+  'Distribute density near the ground and integrate light and attenuation along the view.',
+  'If there is banding in the air, isolate the sample spacing and the reuse of previous frames.',
+  'Compare cost and definition when you shorten the detailed volume and use haze far away.',
+  'the silhouette of the enemies','walk from the clearing to the dense part looking toward the sun');
+plano('raios','luz','sunbeams through the gaps in the roof',
+  'Use the opening between the boards to limit the light scattered in the air.',
+  'If the beam passes through the wood, check the volume shadows and the clipping of the obstacles.',
+  'Compare the time of the pass at two resolutions and see how much the narrow beams lose.',
+  'the exposure of the interior','cover one gap and see whether only that beam disappears');
+plano('rayleigh','luz','mountains that turn blue with distance',
+  'Vary the atmospheric scattering with the path of the light and the height of the sun.',
+  'If the foreground turns blue, separate the contribution of the air from the global color correction and check the distance unit.',
+  'Compare the per-pixel calculation with a lookup table and measure the cost of updating the sky.',
+  'the colors of the character','compare two hills at different distances at noon and at sunset');
+plano('particulas','objetos','petals that fall and spin at varied rhythms',
+  'Distribute spawns in the treetop and vary rotation, duration and falling speed per particle.',
+  'If the set vanishes at the edge of the screen, check the emitter bounds until the last petal touches the ground.',
+  'Measure the overlapping transparent area and reduce empty margins before cutting the amount.',
+  'the sunbeams and the current wind','look up from under the treetop and walk through the falling petals');
+plano('bloom','tela','a diffuse glow around the lantern',
+  'Isolate high intensities and spread the light at progressive scales before the output to the screen.',
+  'If the white wall glows too, check the exposure and the point where the values were clamped.',
+  'Measure the cost per blur level and remove what barely changes the halo.',
+  'the text outlines and the color of the lamp','turn off only the glow and confirm that the core stays lit');
+plano('aces','tela','detail in both the bright window and the dark interior',
+  'Apply the available tone conversion only once, at the output of the high dynamic range scene.',
+  'If the scene loses contrast, look for duplicate conversions and check the order of exposure and output.',
+  'Look for redundant output passes and compare time and color after combining the compatible ones.',
+  'the interface colors','compare a grayscale ramp and the window frame with the exposure locked');
+plano('aa','tela','stable edges on the fence while walking',
+  'Isolate mesh outlines and texture detail before choosing the available smoothing.',
+  'If the fence leaves a trail, inspect the motion vectors and discard invalid history on camera cuts.',
+  'Compare the available modes at the same resolution and record GPU time and target memory.',
+  'the sharpness of the crosshair','move sideways past the fence and stop suddenly');
+plano('quaternion','logica','a short, continuous turn when aiming',
+  'Interpolate unit orientations along the short arc and control the progress by elapsed time.',
+  'Isolate the jump when crossing zero degrees and check the order of local and global rotations.',
+  'Record the cost of the grouped updates and skip recomputing targets that are still and already aligned.',
+  'the aiming sensitivity','aim from 359 to 1 degree and test a full turn as well');
 
-plano('raiz','material','base do capim integrada à encosta',
-  'Escureça o pé de cada folha com um peso de altura e aproxime a cor do solo da base.',
-  'Se a ponta escurecer, visualize o peso na malha e inverta a faixa somente onde necessário.',
-  'Compare o custo da textura de altura com pesos gravados nos vértices da folha.',
-  'a cor das pontas e o vento','examine a junção com o terreno de frente e de cima');
-plano('variacao','material','telhas e folhas com tons próximos, sem repetição óbvia',
-  'Derive uma variação estável por peça e reserve os tons secos para pequenos grupos.',
-  'Se a cor piscar, troque o índice transitório por uma chave persistente da peça.',
-  'Compare chamadas de desenho antes e depois de passar cor por instância no material compartilhado.',
-  'a paleta e a leitura das formas','afaste a câmera e volte à mesma peça depois de recarregar o setor');
-plano('vento','material','rajadas que atravessam o capim com as raízes fixas',
-  'Dê peso zero à base e aumente até a ponta. Use a posição da touceira no mundo para atrasar a onda ao longo da encosta.',
-  'Se o pé escorregar, pinte o peso em cinza e confira o deslocamento na base. Se tudo balançar junto, revise a fase por posição.',
-  'Meça o custo por vértice no trecho mais denso e simplifique as oscilações distantes mantendo a onda principal.',
-  'a posição das raízes, a cor e as sombras','pause na inclinação máxima e siga a rajada de uma touceira à seguinte');
-plano('dispersao','mapa','moitas concentradas fora da estrada',
-  'Escolha posições com uma máscara de densidade, distância mínima e limite de inclinação. Separe essa escolha do desenho das cópias.',
-  'Se nascerem plantas na pista, confira o espaço da máscara e a folga em torno das bordas.',
-  'Meça o tempo para escolher pontos por setor e reutilize posições quando a superfície não mudar.',
-  'a trilha livre e a semente','percorra a estrada nas duas direções e recarregue uma curva');
-plano('recorte','material','folhas com céu visível entre as pontas',
-  'Descarte os fragmentos fora da folha pelo canal alfa e aplique o mesmo recorte à sombra.',
-  'Se a folha sumir de longe, inspecione a cobertura nos níveis menores da textura e o limite de corte.',
-  'Meça a sobreposição na copa e corte áreas vazias do plano antes de diminuir o número de folhas.',
-  'a sombra vazada e o verso das folhas','olhe contra o céu e recue até a última troca de detalhe');
-plano('deslocamento','material','rachaduras que mudam o perfil da pedra',
-  'Distribua vértices nas fendas e desloque pela altura na direção da normal. Recalcule a iluminação da nova forma.',
-  'Se a pedra rachar na junção, confira amostras e posições nas bordas compartilhadas.',
-  'Compare triângulos e tempo de GPU com relevo real perto e mapa de normais longe.',
-  'o encaixe das pedras e a área caminhável','observe a silhueta de lado e teste a colisão com o jogador');
-plano('desgaste','material','pintura lascada com material exposto nas quinas',
-  'Pese o desgaste por contato e umidade e revele a madeira ou o metal da base com sua própria aspereza.',
-  'Se a ferrugem brilhar como metal polido, visualize a máscara de metalicidade e separe óxido de metal nu.',
-  'Compare o custo das camadas dinâmicas com uma máscara gravada nas peças imóveis.',
-  'a tinta nas áreas protegidas','gire uma luz sobre uma lasca e observe a borda da tinta');
-plano('vidro','material','telefone visível pelo vidro com reflexo lateral',
-  'Combine transmissão e reflexão pelo ângulo de visão e trate a ordem de desenho das placas.',
-  'Se o aparelho desaparecer atrás de duas placas, isole cada camada e confira profundidade e ordem das transparências.',
-  'Compare o custo das camadas sobrepostas com uma aproximação simples para vitrines distantes.',
-  'a leitura do teclado e as molduras','olhe de frente e de raspão pelas duas laterais');
-plano('veios','material','veios contínuos no sentido da tábua',
-  'Deforme faixas alongadas com ruído suave nas coordenadas locais de cada peça.',
-  'Se a madeira escorregar, confira a projeção durante a rotação e fixe o padrão ao objeto.',
-  'Compare o cálculo do ruído com uma textura pré-gerada e meça a memória adicional.',
-  'a orientação do corte e os nós','gire uma tábua e aproxime a câmera de uma emenda');
-plano('nuvens','luz','nuvens com áreas de sombra e bordas claras',
-  'Modele massas grandes antes dos detalhes e module a luz pela espessura atravessada.',
-  'Se o céu ferver, congele o vento e isole as mudanças de amostragem entre quadros.',
-  'Compare custo e estabilidade com menos amostras nos trechos quase vazios do céu.',
-  'o horizonte e a direção do sol','acompanhe uma borda de nuvem ao girar a câmera');
-plano('bruma','luz','separação entre morros próximos e distantes',
-  'Aproxime a cor do cenário distante da cor do horizonte conforme a distância de visão.',
-  'Se o primeiro plano ficar leitoso, confira a escala da distância e a soma com a névoa local.',
-  'Meça o custo de uma faixa de bruma simples no lugar do volume distante.',
-  'o contraste do personagem próximo','enquadre três encostas e avance até a segunda');
-plano('foco','tela','telefone nítido diante da estrada desfocada',
-  'Fixe a distância de foco no aparelho e module o desfoque pela distância a esse plano.',
-  'Se o fundo vazar pelo fio, separe as amostras próximas e distantes na borda do objeto.',
-  'Meça o passe reduzindo o raio máximo antes de baixar a resolução das áreas desfocadas.',
-  'a legenda e o visor do aparelho','aproxime a câmera e confira a transição no contorno do fone');
-plano('blur','tela','fundo suavizado ao abrir o inventário',
-  'Desfoque uma captura da cena antes de compor os itens do menu.',
-  'Se o texto borrar, confira a ordem das camadas. Se a borda escurecer, revise a leitura fora da imagem.',
-  'Meça a diferença entre dois passes por eixo e um filtro bidimensional com largura equivalente.',
-  'a nitidez dos ícones e a pausa atual','abra e feche o inventário em movimento e compare os cantos da tela');
-plano('halation','tela','borda quente e estreita junto às áreas claras',
-  'Isole as altas luzes e devolva uma pequena parcela avermelhada às bordas de alto contraste.',
-  'Se todo o quadro avermelhar, veja a máscara sem o brilho difuso e restrinja a faixa ao contorno.',
-  'Compare tempo e largura do halo ao compartilhar a extração das altas luzes com o bloom.',
-  'os pretos afastados da fonte','alterne o efeito numa placa branca sobre fundo escuro');
-plano('flare','tela','reflexos de lente alinhados com o sol',
-  'Disponha imagens secundárias no eixo entre fonte e centro da tela e module pela visibilidade da fonte.',
-  'Se o reflexo aparecer através da parede, confira a oclusão e a transição ao sair da tela.',
-  'Compare o custo de poucos reflexos localizados com a busca de pontos claros na tela inteira.',
-  'a leitura da mira','passe o sol atrás de um poste e depois para fora do enquadramento');
-plano('cor','tela','fim de tarde quente com sombras ainda legíveis',
-  'Com exposição fixa, ajuste primeiro o contraste e depois as cores de luz e sombra separadamente.',
-  'Se o rosto ficar laranja, confira a entrada da tabela de cor com uma tabela neutra e revise a saturação.',
-  'Meça o custo de aplicar várias correções ou uma tabela combinada e compare gradientes.',
-  'a sinalização de perigo e as cores do menu','compare pele, céu e sombra com a correção ligada e desligada');
-plano('grao','tela','grão discreto nas áreas lisas da imagem',
-  'Varie o grão em coordenadas de tela e controle a força pela luminosidade antes de compor a interface.',
-  'Se surgir uma trama repetida, examine o tamanho do padrão e a mudança entre quadros.',
-  'Compare o custo do ruído calculado com uma pequena textura e confira a repetição em tela cheia.',
-  'a legibilidade dos textos','pause sobre um céu em degradê e volte a mover a câmera');
-plano('emissao','luz','lanterna acesa com luz visível no piso',
-  'Faça o papel emitir e teste a contribuição indireta antes de acrescentar uma luz local para o chão.',
-  'Se só o papel acender, desligue o bloom e confira quais fontes realmente iluminam o piso.',
-  'Meça o custo das luzes próximas e mantenha apenas o material aceso nas lanternas distantes quando a diferença for imperceptível.',
-  'a exposição e os detalhes do papel','desligue a lanterna e compare o chão sem mudar a câmera');
-plano('bioluz','material','rastro luminoso que se apaga atrás do casco',
-  'Registre a passagem do casco na superfície e reduza aos poucos a emissão nos pontos antigos.',
-  'Se a faixa acompanhar o barco inteira, grave as posições no mundo e reinicie o rastro no teleporte.',
-  'Meça memória e tempo ao limitar a área atualizada à vizinhança da embarcação.',
-  'o reflexo da água e o controle do barco','faça uma curva, pare e espere o último trecho apagar');
-plano('colonizacao','mapa','galhos que preenchem a copa sem tapar a janela',
-  'Distribua pontos de atração no volume permitido e estenda galhos próximos até consumir os pontos alcançados.',
-  'Se o tronco parar cedo, mostre pontos sem vizinho e confira o raio de atração antes de criar mais galhos.',
-  'Conte consultas de proximidade e compare o tempo da busca completa com uma divisão espacial dos pontos.',
-  'o vão da janela e a base do tronco','olhe pela janela após gerar a copa com sementes distintas');
-plano('fractal','mapa','árvore com bifurcações cada vez mais finas',
-  'Repita a regra de divisão com comprimento e espessura decrescentes e imponha uma profundidade máxima.',
-  'Se os filhos se soltarem, visualize a ponta do ramo pai e confira a transformação local de cada bifurcação.',
-  'Conte ramos por nível e pare de subdividir quando o detalhe projetado deixar de aparecer.',
-  'as primeiras bifurcações e a silhueta','compare a árvore de perto e do outro lado do rio');
-plano('gramatica','mapa','fachada que aceita larguras variadas',
-  'Divida a fachada em base, andares e cobertura. Preencha módulos inteiros e distribua a sobra nas margens.',
-  'Se uma janela cortar o canto, mostre os limites de cada módulo e reserve largura mínima para a coluna.',
-  'Meça o tempo de reconstrução e gere de novo só os módulos afetados pela edição.',
-  'a porta utilizável e o alinhamento das telhas','aplique a regra a uma fachada estreita e outra com largura ímpar');
-plano('refracao','material','pedras vistas através das ondulações do lago',
-  'Desvie a leitura da cena submersa pela inclinação da superfície e limite o desvio junto à margem.',
-  'Se o personagem da margem vazar para dentro da água, compare profundidades antes de aceitar a amostra desviada.',
-  'Meça o custo da cópia de cor e reutilize uma captura compatível já disponível.',
-  'o reflexo do céu e a silhueta da margem','aponte a câmera para baixo e siga uma pedra até a borda');
-plano('carpas','material','carpas com cauda flexível e cabeça estável',
-  'Separe o caminho do peixe da onda que cresce em direção à cauda. Varie a fase por peixe.',
-  'Se a cabeça oscilar demais, mostre o peso ao longo do corpo e confira a orientação local da malha.',
-  'Compare o tempo de atualização por peixe com deformação das cópias no processador gráfico.',
-  'as cáusticas e o trajeto pelo lago','pause a luz do fundo e acompanhe uma curva do cardume');
-plano('pcss','luz','sombra firme no contato e suave longe do poste',
-  'Estime a distância ao bloqueador e use essa distância para variar o raio do filtro de sombra.',
-  'Se a faixa suave ficar constante, mostre o bloqueador encontrado e confira as unidades da profundidade.',
-  'Compare a busca de bloqueadores com o filtro fixo e limite as amostras onde a penumbra for pequena.',
-  'a direção do sol e a sombra dos fios','compare a base e a ponta da sombra sob a mesma luz');
-plano('gtao','luz','contato suave nas frestas entre pedras',
-  'Estime horizontes em direções da imagem a partir da profundidade e limite o raio à escala das pedras.',
-  'Se a silhueta ganhar uma faixa escura, verifique os saltos de profundidade e o filtro nas bordas.',
-  'Compare tempo, ruído e rastros com menos direções de busca e mantenha a mesma escala de contato.',
-  'as áreas expostas à luz direta','desloque a câmera devagar até a fresta sair de vista');
-plano('fluxo','material','espuma que contorna a rocha e segue rio abaixo',
-  'Leia as duas componentes de direção do mapa de fluxo e alterne duas fases de deslocamento para evitar estirar a espuma.',
-  'Se a corrente voltar aos saltos, aplique uma grade de teste e confira o ponto neutro do mapa e a mistura entre fases.',
-  'Compare o custo da leitura dupla com uma corrente simples nos trechos distantes.',
-  'o reflexo e a geometria da margem','isole a espuma e acompanhe dois ciclos completos junto à pedra');
+plano('raiz','material','the base of the grass blended into the hillside',
+  'Darken the foot of each blade with a height weight and bring the soil color closer to the base.',
+  'If the tip darkens, view the weight on the mesh and invert the range only where needed.',
+  'Compare the cost of the height texture with weights stored in the blade vertices.',
+  'the color of the tips and the wind','examine the joint with the terrain from the front and from above');
+plano('variacao','material','roof tiles and leaves with close tones and no obvious repetition',
+  'Derive a stable variation per piece and reserve the dry tones for small groups.',
+  'If the color flickers, replace the transient index with a persistent key for the piece.',
+  'Compare draw calls before and after passing color per instance in the shared material.',
+  'the palette and how the shapes read','move the camera away and return to the same piece after reloading the sector');
+plano('vento','material','gusts that cross the grass while the roots stay fixed',
+  'Give the base zero weight and increase it up to the tip. Use the position of the clump in the world to delay the wave along the hillside.',
+  'If the foot slips, paint the weight in gray and check the displacement at the base. If everything sways together, review the phase by position.',
+  'Measure the cost per vertex in the densest stretch and simplify distant oscillations while keeping the main wave.',
+  'the position of the roots, the color and the shadows','pause at the maximum bend and follow the gust from one clump to the next');
+plano('dispersao','mapa','bushes gathered off the road',
+  'Choose positions with a density mask, a minimum distance and a slope limit. Separate that choice from the drawing of the copies.',
+  'If plants grow on the road, check the space of the mask and the margin around the edges.',
+  'Measure the time to choose points per sector and reuse positions when the surface does not change.',
+  'the clear trail and the seed','travel the road in both directions and reload a bend');
+plano('recorte','material','leaves with sky visible between the tips',
+  'Discard the fragments outside the leaf using the alpha channel and apply the same cutout to the shadow.',
+  'If the leaf vanishes from afar, inspect the coverage in the smaller texture levels and the cutoff threshold.',
+  'Measure the overlap in the treetop and trim empty areas of the card before reducing the number of leaves.',
+  'the pierced shadow and the back of the leaves','look at it against the sky and move back to the last change of detail');
+plano('deslocamento','material','cracks that change the profile of the rock',
+  'Distribute vertices in the cracks and displace by height along the normal. Recompute the lighting of the new shape.',
+  'If the rock splits at the joint, check the samples and positions on the shared edges.',
+  'Compare triangles and GPU time with real relief up close and a normal map far away.',
+  'the fit of the rocks and the walkable area','look at the silhouette from the side and test the collision with the player');
+plano('desgaste','material','chipped paint with exposed material at the corners',
+  'Weight the wear by contact and moisture and reveal the wood or metal underneath with its own roughness.',
+  'If the rust shines like polished metal, view the metalness mask and separate oxide from bare metal.',
+  'Compare the cost of the dynamic layers with a baked mask on pieces that do not move.',
+  'the paint in the protected areas','turn a light over a chip and look at the edge of the paint');
+plano('vidro','material','a phone visible through the glass with a side reflection',
+  'Combine transmission and reflection by viewing angle and handle the draw order of the panes.',
+  'If the phone disappears behind two panes, isolate each layer and check the depth and order of the transparent surfaces.',
+  'Compare the cost of the overlapping layers with a simple approximation for distant shop windows.',
+  'how the keypad reads and the frames','look at it head on and at a grazing angle from both sides');
+plano('veios','material','continuous grain along the plank',
+  'Deform elongated bands with smooth noise in the local coordinates of each piece.',
+  'If the wood slides, check the projection during rotation and fix the pattern to the object.',
+  'Compare computing the noise with a pregenerated texture and measure the extra memory.',
+  'the direction of the cut and the knots','turn a plank and bring the camera close to a joint');
+plano('nuvens','luz','clouds with shaded areas and bright edges',
+  'Model large masses before the details and modulate the light by the thickness it crosses.',
+  'If the sky boils, freeze the wind and isolate the sampling changes between frames.',
+  'Compare cost and stability with fewer samples in the almost empty stretches of sky.',
+  'the horizon and the direction of the sun','follow a cloud edge as you turn the camera');
+plano('bruma','luz','separation between near and distant hills',
+  'Bring the color of the distant scenery closer to the horizon color according to the viewing distance.',
+  'If the foreground looks milky, check the distance scale and the sum with the local fog.',
+  'Measure the cost of a simple band of haze in place of the distant volume.',
+  'the contrast of the nearby character','frame three hillsides and move forward to the second one');
+plano('foco','tela','a sharp phone in front of the blurred road',
+  'Fix the focus distance on the phone and modulate the blur by the distance to that plane.',
+  'If the background leaks onto the cord, separate the near and far samples at the edge of the object.',
+  'Measure the pass while reducing the maximum radius before lowering the resolution of the blurred areas.',
+  'the subtitles and the phone display','bring the camera closer and check the transition at the outline of the handset');
+plano('blur','tela','a softened background when the inventory opens',
+  'Blur a capture of the scene before drawing the menu items.',
+  'If the text blurs, check the order of the layers. If the edge darkens, review the reads outside the image.',
+  'Measure the difference between two passes, one per axis, and a two-dimensional filter of equivalent width.',
+  'the sharpness of the icons and the current pause','open and close the inventory while moving and compare the corners of the screen');
+plano('halation','tela','a warm, narrow edge next to the bright areas',
+  'Isolate the highlights and return a small reddish portion to the high-contrast edges.',
+  'If the whole frame turns red, look at the mask without the diffuse glow and restrict the band to the outline.',
+  'Compare time and halo width when the highlight extraction is shared with bloom.',
+  'the blacks far from the source','toggle the effect on a white sign over a dark background');
+plano('flare','tela','lens reflections aligned with the sun',
+  'Place secondary images on the axis between the source and the center of the screen and modulate them by the visibility of the source.',
+  'If the reflection shows through the wall, check the occlusion and the transition as it leaves the screen.',
+  'Compare the cost of a few localized reflections with searching for bright points across the whole screen.',
+  'how the crosshair reads','move the sun behind a pole and then out of the frame');
+plano('cor','tela','a warm late afternoon with shadows you can still read',
+  'With a fixed exposure, adjust the contrast first and then the light and shadow colors separately.',
+  'If the face turns orange, check the color table input with a neutral table and review the saturation.',
+  'Measure the cost of applying several corrections or one combined table and compare gradients.',
+  'the danger signs and the menu colors','compare skin, sky and shadow with the correction on and off');
+plano('grao','tela','subtle grain in the smooth areas of the image',
+  'Vary the grain in screen coordinates and control its strength by brightness before drawing the interface.',
+  'If a repeated weave appears, examine the size of the pattern and how it changes between frames.',
+  'Compare the cost of computed noise with a small texture and check the repetition in full screen.',
+  'the legibility of the text','pause on a gradient sky and move the camera again');
+plano('emissao','luz','a lit lantern with visible light on the floor',
+  'Make the paper emit and test the indirect contribution before adding a local light for the floor.',
+  'If only the paper lights up, turn off bloom and check which sources actually light the floor.',
+  'Measure the cost of the nearby lights and keep only the lit material on distant lanterns when the difference cannot be noticed.',
+  'the exposure and the details of the paper','turn off the lantern and compare the floor without moving the camera');
+plano('bioluz','material','a glowing trail that fades behind the hull',
+  'Record the passage of the hull on the surface and gradually reduce the emission at the older points.',
+  'If the band follows the whole boat, store the positions in world space and reset the trail on teleport.',
+  'Measure memory and time when you limit the updated area to the surroundings of the boat.',
+  'the reflection of the water and the boat controls','make a turn, stop and wait for the last stretch to fade');
+plano('colonizacao','mapa','branches that fill the treetop without covering the window',
+  'Distribute attraction points in the allowed volume and extend nearby branches until the points they reach are used up.',
+  'If the trunk stops early, show the points without a neighbor and check the attraction radius before creating more branches.',
+  'Count the proximity queries and compare the time of the full search with a spatial division of the points.',
+  'the window opening and the base of the trunk','look through the window after generating the treetop with different seeds');
+plano('fractal','mapa','a tree with forks that get thinner and thinner',
+  'Repeat the splitting rule with decreasing length and thickness and impose a maximum depth.',
+  'If the children come loose, view the tip of the parent branch and check the local transform of each fork.',
+  'Count the branches per level and stop subdividing when the projected detail no longer shows.',
+  'the first forks and the silhouette','compare the tree up close and from the other side of the river');
+plano('gramatica','mapa','a facade that accepts different widths',
+  'Divide the facade into base, floors and roof. Fill it with whole modules and distribute the leftover space at the margins.',
+  'If a window cuts into the corner, show the bounds of each module and reserve a minimum width for the column.',
+  'Measure the rebuild time and regenerate only the modules affected by the edit.',
+  'the usable door and the alignment of the roof tiles','apply the rule to a narrow facade and to another with an odd width');
+plano('refracao','material','rocks seen through the ripples of the lake',
+  'Shift the read of the underwater scene by the slope of the surface and limit the shift near the shore.',
+  'If the character on the shore leaks into the water, compare depths before accepting the shifted sample.',
+  'Measure the cost of the color copy and reuse a compatible capture that is already available.',
+  'the sky reflection and the silhouette of the shore','point the camera down and follow a rock to the edge');
+plano('carpas','material','koi with a flexible tail and a stable head',
+  'Separate the path of the fish from the wave that grows toward the tail. Vary the phase per fish.',
+  'If the head swings too much, show the weight along the body and check the local orientation of the mesh.',
+  'Compare the update time per fish with deforming the copies on the graphics processor.',
+  'the caustics and the path through the lake','pause the light on the bottom and follow the school through a turn');
+plano('pcss','luz','a shadow that is firm at the contact and soft far from the pole',
+  'Estimate the distance to the blocker and use it to vary the radius of the shadow filter.',
+  'If the soft band stays constant, show the blocker that was found and check the depth units.',
+  'Compare the blocker search with the fixed filter and limit the samples where the penumbra is small.',
+  'the direction of the sun and the shadow of the wires','compare the base and the tip of the shadow under the same light');
+plano('gtao','luz','soft contact in the gaps between rocks',
+  'Estimate horizons along image directions from the depth and limit the radius to the scale of the rocks.',
+  'If the silhouette gets a dark band, check the depth jumps and the filter at the edges.',
+  'Compare time, noise and trails with fewer search directions and keep the same contact scale.',
+  'the areas exposed to direct light','move the camera slowly until the gap goes out of view');
+plano('fluxo','material','foam that goes around the rock and continues downriver',
+  'Read the two direction components of the flow map and alternate two shift phases to avoid stretching the foam.',
+  'If the current returns in jumps, apply a test grid and check the neutral point of the map and the blend between phases.',
+  'Compare the cost of the double read with a simple current in the distant stretches.',
+  'the reflection and the geometry of the shore','isolate the foam and follow two full cycles next to the rock');
 
-plano('matsynth','material','um piso do Matsynth com juntas fundas e reflexos de chuva nos pontos baixos',
-  'Prepare fora do jogo dois conjuntos de 2 m, semente 17, wet 0 e 0.75. Troque seco e molhado juntos em cor, normal e rugosidade. Registre a receita e a revisão. Mantenha a escala das UV.',
-  'Congele a câmera e alterne cor, normal e rugosidade. Compare com a altura antes de corrigir juntas salientes, reflexo fosco na água ou emenda visível. Confira se os três mapas usam a mesma semente e repetição.',
-  'Compare 512 e 256 px por placa com mips e compressão do alvo. Separe tempo de geração, bytes transferidos, pico de memória e custo de desenho. Carregue a variante molhada sob demanda sem travar a primeira troca. Descarte a altura se não for amostrada.',
-  'a colisão, o contorno do piso e a iluminação de referência',
-  'gire a luz e atravesse quatro placas a 0,5, 2 e 8 m. Procure cintilação, saltos nas juntas e pedras que mudam de lugar ao chover');
+plano('matsynth','material','a Matsynth floor with deep joints and rain reflections at the low points',
+  'Prepare two 2 m sets outside the game, seed 17, wet 0 and 0.75. Switch dry and wet together in color, normal and roughness. Record the recipe and the revision. Keep the UV scale.',
+  'Freeze the camera and switch between color, normal and roughness. Compare them with the height before fixing raised joints, a matte reflection on the water or a visible seam. Check that the three maps use the same seed and repeat.',
+  'Compare 512 and 256 px per tile with mips and the target compression. Separate generation time, bytes transferred, peak memory and drawing cost. Load the wet variant on demand without freezing the first switch. Drop the height map if it is not sampled.',
+  'the collision, the outline of the floor and the reference lighting',
+  'turn the light and cross four tiles at 0.5, 2 and 8 m. Look for shimmer, jumps at the joints and stones that change place when it rains');
 const canais={
-  atual:'Use albedo em sRGB, dados lineares e normal tangente OpenGL +Y adaptada ao motor. Pedra tem metalicidade zero.',
-  three:'No MeshStandardMaterial use map em SRGBColorSpace, normalMap +Y e roughnessMap (G) sem conversão de cor. Use roughness 1 e metalness 0.',
-  unreal:'Ligue Base Color em sRGB, Roughness linear e Metallic 0. Importe nor_gl como Normalmap e inverta o verde uma única vez para DirectX.',
-  unity:'Se usar URP Lit com Metallic Alpha, use Base Map em sRGB, Normal Map +Y e máscara linear com R zero e A igual a 1 menos a rugosidade. Confira o pipeline antes de empacotar.',
-  godot:'Em StandardMaterial3D use Albedo em sRGB, Normal Map +Y, Roughness linear e Metallic zero. No ORMMaterial3D, reserve G para rugosidade e B para metalicidade.'
+  atual:'Use albedo in sRGB, linear data and an OpenGL +Y tangent normal adapted to the engine. Stone has zero metalness.',
+  three:'In MeshStandardMaterial, use map in SRGBColorSpace, normalMap +Y and roughnessMap (G) without color conversion. Use roughness 1 and metalness 0.',
+  unreal:'Connect Base Color in sRGB, linear Roughness and Metallic 0. Import nor_gl as Normalmap and invert the green only once for DirectX.',
+  unity:'If you use URP Lit with Metallic Alpha, use Base Map in sRGB, Normal Map +Y and a linear mask with R zero and A equal to 1 minus the roughness. Check the pipeline before packing.',
+  godot:'In StandardMaterial3D, use Albedo in sRGB, Normal Map +Y, linear Roughness and Metallic zero. In ORMMaterial3D, reserve G for roughness and B for metalness.'
 };
-plano('piso','material','piso estável, sem piscar ao andar',
-  'Prepare uma faixa de teste com piso, marca pintada e textura detalhada. Inclua controles de diagnóstico removíveis para cada camada.',
-  'Oculte a marca e procure superfícies sobrepostas (z-fighting). Se a cintilação persistir, teste cor lisa e compare mipmaps e filtragem de longe. Corrija a causa isolada antes de mudar a câmera.',
-  'Compare o custo de integrar a marca ao material com o de desenhá-la por cima. Verifique a memória dos mipmaps e a estabilidade em movimento.',
-  'as marcações, a altura da colisão e o alcance da câmera','grave a mesma caminhada em vista rasante, de perto e de longe, e pare sobre a marca');
-plano('floresta','objetos','travessia da floresta densa sem travamentos',
-  'Crie uma faixa de floresta por setores com distribuição repetível, instâncias de árvores e níveis de detalhe por distância.',
-  'Separe o pico na primeira entrada da lentidão contínua. Isole carregamento, colisões, sombras e folhas transparentes uma variável por vez.',
-  'Compare CPU e GPU ao repetir a trilha. Se o custo estiver nas chamadas de desenho, agrupe cópias por setor. Se estiver nos pixels, reduza sobreposição de folhas. Se só a entrada travar, investigue carregamento e preparo de materiais.',
-  'a densidade aparente, a trilha livre e as colisões dos troncos','percorra a mata após abrir o jogo e depois com os recursos já carregados, incluindo uma virada rápida');
-plano('pulo','logica','salto que responde ao toque perto da borda',
-  'Registre o toque até o próximo passo de física, aceite uma janela curta após deixar o chão e consuma o comando uma única vez.',
-  'Registre contato, toque e impulso por passo. Corrija comandos perdidos ou reaplicados durante a queda.',
-  'Meça consultas de chão por passo e reutilize contatos válidos da física sem perder o instante de aterrissagem.',
-  'a altura do salto, as plataformas móveis e os controles atuais','salte antes e depois da borda com duas taxas de desenho e confirme que segurar o comando não repete o salto');
-plano('tiros','logica','tiros rápidos que deixam uma marca por impacto',
-  'Consulte o segmento percorrido entre dois passos, ignore o atirador e reaproveite os objetos de impacto com uma reserva limitada.',
-  'Registre alvo e passo de cada acerto. Evite dano duplo e limpe o estado anterior ao reciclar um disparo.',
-  'Meça alocações durante rajadas e dimensione a reserva pelo pico observado. Quando ela acabar, descarte só o efeito cosmético.',
-  'o dano, a cadência e a equipe de quem disparou','atire contra uma parede fina, esgote a reserva e confira os acertos mesmo sem marcas livres');
-plano('camera','logica','câmera que segue o jogador sem trancos',
-  'Siga a pose interpolada e suavize a rotação pelo tempo decorrido. Reinicie o acompanhamento ao teleportar.',
-  'Compare o instante da física e o da câmera e procure uma segunda atualização que sobrescreva a pose interpolada.',
-  'Meça consultas de obstrução e atualizações repetidas por quadro antes de reduzir a frequência.',
-  'o controle manual e a distância em relação às paredes','corra em zigue-zague, atravesse uma porta e reapareça no ponto salvo');
-plano('setores','mapa','entrada no próximo setor sem congelar a partida',
-  'Antecipe a carga dos vizinhos e ative cada trecho quando malhas e colisões estiverem prontas. Cancele ou descarte resultados obsoletos.',
-  'Marque o início da leitura, a criação de objetos e o envio à GPU para localizar o pico na travessia.',
-  'Meça a memória máxima e o tempo de ativação. Distribua a criação em quadros e libere setores distantes sem uso.',
-  'o progresso e os recursos compartilhados','atravesse uma fronteira, volte antes de a carga terminar e tente de novo com leitura lenta');
-plano('patrulha','logica','guarda que investiga o ruído e volta à ronda',
-  'Crie estados de ronda, investigação e retorno. Projete o alvo na área caminhável e use uma consulta de visão antes da perseguição.',
-  'Registre as transições e trate a pista inacessível com retorno a um ponto válido, sem recalcular a rota a cada quadro.',
-  'Meça rotas e consultas por guarda. Distribua verificações distantes sem atrasar o alerta de quem está perto.',
-  'os obstáculos, o alcance de percepção e a prioridade da perseguição','faça ruído atrás de uma parede, atravesse a ponte e saia de vista');
-plano('checkpoint','logica','retorno seguro ao último ponto salvo',
-  'Grave versão, região, posição válida e mudanças persistentes. Valide a nova gravação antes de substituir a anterior.',
-  'Se o jogador cair ao carregar, espere a colisão do setor e valide o ponto de retorno. Trate arquivo inválido sem sobrescrever o original.',
-  'Meça tamanho e tempo de gravação e registre só as mudanças necessárias para reconstruir o setor.',
-  'as partidas antigas e os itens já coletados','salve após abrir um baú, reinicie e carregue duas vezes. Simule falha só numa cópia de teste');
+plano('piso','material','a stable floor that does not flicker as you walk',
+  'Prepare a test strip with floor, painted mark and detailed texture. Include removable diagnostic controls for each layer.',
+  'Hide the mark and look for overlapping surfaces (z-fighting). If the shimmer persists, try a flat color and compare mipmaps and filtering from afar. Fix the isolated cause before changing the camera.',
+  'Compare the cost of building the mark into the material with drawing it on top. Check the mipmap memory and the stability in motion.',
+  'the markings, the collision height and the camera range','record the same walk at a grazing view, up close and from afar, and stop on the mark');
+plano('floresta','objetos','a walk through the dense forest without stutters',
+  'Create a strip of forest by sectors with repeatable scattering, tree instances and levels of detail by distance.',
+  'Separate the spike on first entry from continuous slowness. Isolate loading, collisions, shadows and transparent leaves one variable at a time.',
+  'Compare CPU and GPU while repeating the trail. If the cost is in the draw calls, group copies by sector. If it is in the pixels, reduce leaf overlap. If only the entry stutters, look into loading and material preparation.',
+  'the apparent density, the clear trail and the trunk collisions','cross the woods right after opening the game and again with the assets already loaded, including a quick turn');
+plano('pulo','logica','a jump that responds to input near the edge',
+  'Keep the input until the next physics step, accept a short window after leaving the ground and consume the command only once.',
+  'Record contact, input and impulse per step. Fix commands that are lost or applied again during the fall.',
+  'Measure the ground queries per step and reuse valid physics contacts without missing the moment of landing.',
+  'the jump height, the moving platforms and the current controls','jump before and after the edge at two drawing rates and confirm that holding the command does not repeat the jump');
+plano('tiros','logica','fast shots that leave one mark per impact',
+  'Query the segment traveled between two steps, ignore the shooter and reuse the impact objects with a limited reserve.',
+  'Record the target and step of each hit. Avoid double damage and clear the previous state when recycling a shot.',
+  'Measure allocations during bursts and size the reserve by the observed peak. When it runs out, drop only the cosmetic effect.',
+  'the damage, the fire rate and the team of the shooter','shoot at a thin wall, exhaust the reserve and check the hits even without free marks');
+plano('camera','logica','a camera that follows the player without jerks',
+  'Follow the interpolated pose and smooth the rotation by elapsed time. Reset the tracking on teleport.',
+  'Compare the physics moment with the camera moment and look for a second update that overwrites the interpolated pose.',
+  'Measure obstruction queries and repeated updates per frame before lowering the frequency.',
+  'manual control and the distance from walls','run in a zigzag, go through a door and respawn at the saved point');
+plano('setores','mapa','entry into the next sector without freezing the game',
+  'Load the neighbors ahead of time and activate each chunk when its meshes and collisions are ready. Cancel or discard outdated results.',
+  'Mark the start of the read, the creation of objects and the upload to the GPU to find the spike during the crossing.',
+  'Measure peak memory and activation time. Spread the creation over frames and release distant sectors that are not in use.',
+  'the progress and the shared assets','cross a boundary, go back before loading ends and try again with a slow read');
+plano('patrulha','logica','a guard who investigates the noise and returns to the patrol',
+  'Create patrol, investigation and return states. Project the target onto the walkable area and use a sight query before the chase.',
+  'Record the transitions and handle an unreachable clue by returning to a valid point, without recomputing the route every frame.',
+  'Measure routes and queries per guard. Spread out distant checks without delaying the alert of the guards nearby.',
+  'the obstacles, the perception range and the priority of the chase','make a noise behind a wall, cross the bridge and get out of sight');
+plano('checkpoint','logica','a safe return to the last saved point',
+  'Store version, region, valid position and persistent changes. Validate the new save before replacing the previous one.',
+  'If the player falls when loading, wait for the sector collision and validate the return point. Handle an invalid file without overwriting the original.',
+  'Measure the size and time of the save and record only the changes needed to rebuild the sector.',
+  'old saves and the items already collected','save after opening a chest, restart and load twice. Simulate a failure only on a test copy');
 
-// Ordem das orientações por motor: mundo, objetos, superfície, luz, imagem e jogabilidade.
+// Guidance per engine, in this order: world, objects, surface, light, image and gameplay.
 const ferramentas={
-  atual:['o gerador de cenário','o sistema de desenho de objetos','os materiais','a configuração de luz','a cadeia de efeitos da câmera','os componentes da simulação'],
-  godot:['as cenas e os recursos do terreno','os nós da cena e o monitor de renderização','os materiais e shaders da malha','o ambiente e as luzes no editor','o ambiente da câmera e o renderizador ativo','os nós e sinais da cena, separando física de desenho'],
-  unity:['os prefabs e os dados do mapa','os renderizadores e o Frame Debugger','os materiais do pipeline de renderização ativo','as luzes e os dados de iluminação da cena','os passes de câmera do pipeline ativo','os componentes e a ordem de atualização de física e imagem'],
-  unreal:['os atores do nível e as regras de geração','os componentes de malha e as estatísticas de desenho','o grafo do material e suas instâncias','as luzes do nível e o modo de iluminação','o volume de pós-processamento e a câmera','os componentes e eventos do ator em Blueprint ou C++'],
-  three:['a geração de geometria e o grafo da cena','o grafo da cena e as estatísticas do renderizador','o material da malha e o renderizador escolhido','as luzes e o ambiente da cena','a cadeia de passes e a conversão de saída','o laço de animação e a camada de lógica ou física do projeto']
+  atual:['the scenery generator','the object drawing system','the materials','the light setup','the camera effects chain','the simulation components'],
+  godot:['the terrain scenes and resources','the scene nodes and the rendering monitor','the mesh materials and shaders','the environment and lights in the editor','the camera environment and the active renderer','the scene nodes and signals, separating physics from drawing'],
+  unity:['the prefabs and the map data','the renderers and the Frame Debugger','the materials of the active render pipeline','the lights and lighting data of the scene','the camera passes of the active pipeline','the components and the update order of physics and image'],
+  unreal:['the level actors and the generation rules','the mesh components and the drawing statistics','the material graph and its instances','the level lights and the lighting mode','the post-process volume and the camera','the actor components and events in Blueprint or C++'],
+  three:['the geometry generation and the scene graph','the scene graph and the renderer statistics','the mesh material and the chosen renderer','the lights and environment of the scene','the chain of passes and the output conversion','the animation loop and the logic or physics layer of the project']
 };
 const conferir={
-  atual:'Teste no equipamento de destino.',
-  android:'Use um aparelho Android e confira a estabilidade depois de aquecer.',
-  ios:'Confira o toque e o tempo de quadro em aparelho iOS ou iPadOS.',
-  web:'Use a resolução real da página e confira também após alternar de aba.',
-  pc:'Fixe a resolução e o perfil gráfico no PC durante a comparação.'
+  atual:'Test on the target hardware.',
+  android:'Use an Android device and check the stability after it warms up.',
+  ios:'Check touch and frame time on an iOS or iPadOS device.',
+  web:'Use the real resolution of the page and check again after switching tabs.',
+  pc:'Fix the resolution and the graphics profile on the PC during the comparison.'
 };
 export function compor(id,modo,engine,plataforma,cena=''){
   const r=roteiros[id];
   const onde=ferramentas[engine][['mapa','objetos','material','luz','tela','logica'].indexOf(r.grupo)];
-  const acao={adicionar:'Implemente',corrigir:'Reproduza o defeito antes de corrigir. Quero',otimizar:'Otimize para obter'}[modo];
+  const acao={adicionar:'Implement',corrigir:'Reproduce the defect before fixing it. I want',otimizar:'Optimize to get'}[modo];
   const prova=modo==='otimizar'
-    ? 'Compare antes e depois no mesmo percurso e aparelho. Relate mediana e percentil 95 do tempo por quadro em ms e o que piorou.'
-    : modo==='corrigir'?'Mostre o que causava o erro e deixe um teste que falhava antes e passa depois.'
-    : 'Mostre como ativar e desativar a mudança para comparar na mesma cena.';
+    ? 'Compare before and after on the same path and device. Report the median and the 95th percentile of the frame time in ms, and what got worse.'
+    : modo==='corrigir'?'Show what caused the error and leave a test that failed before and passes after.'
+    : 'Show how to turn the change on and off to compare it in the same scene.';
   return [
-    acao+' '+r.alvo+' no projeto existente. '+(cena.trim()?'Aplique aqui: '+cena.trim():'Use a cena atual.'),
-    engines[engine]+' · '+plataformas[plataforma]+'. Confirme a versão e examine '+onde+' antes de editar. Reaproveite a estrutura existente.',
+    acao+' '+r.alvo+' in the existing project. '+(cena.trim()?'Apply it here: '+cena.trim():'Use the current scene.'),
+    engines[engine]+' · '+plataformas[plataforma]+'. Confirm the version and examine '+onde+' before editing. Reuse the existing structure.',
     r[modo]+(id==='matsynth'?' '+canais[engine]:'')+' Preserve '+r.preservar+'.',
-    'Para verificar, '+r.teste+'. '+conferir[plataforma]+' '+prova+' Se não puder medir, indique como medir e identifique as estimativas.'
+    'To verify, '+r.teste+'. '+conferir[plataforma]+' '+prova+' If you cannot measure, say how to measure and mark the estimates.'
   ].join('\n\n');
 }

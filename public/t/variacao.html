@@ -1,6 +1,6 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cor por peça (per-instance color variation): como funciona</title>
-<meta name="description" content="Escolha uma paleta curta. Reserve o tom mais seco para poucas folhas."><link rel="canonical" href="https://tecnicas-visuais-jogos.vercel.app/t/variacao">
-<meta property="og:title" content="Cor por peça: como funciona"><meta property="og:description" content="Telhas repetidas, manchas verdes e folhas secas."><meta property="og:image" content="https://tecnicas-visuais-jogos.vercel.app/img/variacao.jpg"><meta property="og:url" content="https://tecnicas-visuais-jogos.vercel.app/t/variacao"><meta name="twitter:card" content="summary_large_image">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Color per piece (per-instance color variation): how it works</title>
+<meta name="description" content="Choose a short palette. Reserve the driest tone for a few leaves."><link rel="canonical" href="https://tecnicas-visuais-jogos.vercel.app/t/variacao"><link rel="alternate" hreflang="en" href="https://tecnicas-visuais-jogos.vercel.app/t/variacao"><link rel="alternate" hreflang="pt-BR" href="https://tecnicas-visuais-jogos.vercel.app/pt/t/variacao"><link rel="alternate" hreflang="x-default" href="https://tecnicas-visuais-jogos.vercel.app/t/variacao">
+<meta property="og:title" content="Color per piece: how it works"><meta property="og:description" content="Repeated roof tiles, patches of green and dry leaves."><meta property="og:image" content="https://tecnicas-visuais-jogos.vercel.app/img/variacao.jpg"><meta property="og:url" content="https://tecnicas-visuais-jogos.vercel.app/t/variacao"><meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="pt_BR"><meta name="twitter:card" content="summary_large_image">
 <style>
 :root{color-scheme:light dark;--background:#fff;--foreground:#171717;--muted-foreground:#5f6368;--border:#dcdee1;--secondary:#eff1f3;--secondary-foreground:#171717;--accent:#e0e4e8;--accent-foreground:#171717;--primary:#171717;--primary-foreground:#fff;--ring:#2563eb;--radius:10px}
 @media(prefers-color-scheme:dark){:root{--background:#131517;--foreground:#eceef0;--muted-foreground:#a2a8ae;--border:#2f3438;--secondary:#24282c;--secondary-foreground:#eceef0;--accent:#343a40;--accent-foreground:#fff;--primary:#eceef0;--primary-foreground:#131517;--ring:#7aa7ff}}
@@ -40,48 +40,49 @@ section{scroll-margin-top:18px}
 .observacao{font-size:14px;color:var(--muted-foreground);margin:10px 0 20px}
 @media(max-width:410px){.controle button{padding:8px;font-size:13px}}
 
-</style><link rel="stylesheet" href="/guia.css"><script src="/tema.js"></script></head><body><main><nav class="principal" aria-label="Principal">
-  <a href="/"><svg width="27" height="27" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2 26 9v11l-12 6-12-6V9zm0 24V15L2 9m12 6 12-6M8 6l12 6v6"/></svg>Biblioteca</a><a href="/#cenas">Cenas</a><a href="/glossario">Glossário</a><a href="/prompts">Prompts</a>
-<button type="button" data-tema aria-label="Ativar tema claro" title="Ativar tema claro">
+</style><link rel="stylesheet" href="/guia.css"><script src="/tema.js"></script></head><body><main><nav class="principal" aria-label="Main">
+  <a href="/"><svg width="27" height="27" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2 26 9v11l-12 6-12-6V9zm0 24V15L2 9m12 6 12-6M8 6l12 6v6"/></svg>Library</a><a href="/#cenas">Scenes</a><a href="/glossario">Glossary</a><a href="/prompts">Prompts</a>
+<a class="idioma" data-idioma="pt" href="/pt/t/variacao" hreflang="pt-BR" title="Ver em português" aria-label="PT, ver em português" lang="pt-BR">PT</a>
+<button type="button" data-tema aria-label="Use light theme" title="Use light theme">
   <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
     <g><circle cx="12" cy="12" r="4"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/></g>
     <path d="M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12Z"/>
   </svg></button>
-</nav><nav class="voltar"><a class="topo" data-volta href="/#t-variacao">← Todas as técnicas</a><a class="topo" href="/prompts#variacao">Montar prompt →</a></nav>
-<h1>Cor por peça</h1><p class="en">per-instance color variation</p>
+</nav><nav class="voltar"><a class="topo" data-volta href="/#t-variacao">← All techniques</a><a class="topo" href="/prompts#variacao">Build a prompt →</a></nav>
+<h1>Color per piece</h1><p class="en">per-instance color variation</p>
 <div class="g2"><div>
 <div class="prancha" data-id="variacao">
   <div class="cmp">
-  <img src="/img/variacao-com.jpg" width="960" height="800" alt="Cor por peça, com">
-  <img class="sem" src="/img/variacao-sem.jpg" width="960" height="800" alt="Cor por peça, sem">
-  <input type="range" min="0" max="100" value="32" step="0.5" aria-label="Comparar Cor por peça"><i></i>
-  <span class="l">sem</span><span class="r">com</span></div>
-  <div class="controle"><button type="button" data-corte="100">sem</button><button type="button" data-corte="50">Dividir</button><button type="button" data-corte="0">com</button></div></div>
-<p class="observacao">Ilustração didática da biblioteca. O resultado no jogo depende da implementação.</p>
-<h2>Repare</h2><p>As áreas mais amarelas juntam várias folhas. No telhado, cada peça conserva o tom do começo ao fim.</p><section id="telhas"><h2>Cor por telha</h2><div class="prancha" data-id="telhas">
+  <img src="/img/variacao-com.jpg" width="960" height="800" alt="Color per piece, with">
+  <img class="sem" src="/img/variacao-sem.jpg" width="960" height="800" alt="Color per piece, without">
+  <input type="range" min="0" max="100" value="32" step="0.5" aria-label="Compare Color per piece"><i></i>
+  <span class="l">without</span><span class="r">with</span></div>
+  <div class="controle"><button type="button" data-corte="100">without</button><button type="button" data-corte="50">Split</button><button type="button" data-corte="0">with</button></div></div>
+<p class="observacao">Teaching illustration from this library. The result in a game depends on the implementation.</p>
+<h2>What to notice</h2><p>The yellower areas group several blades together. On the roof, each tile keeps its tone from start to finish.</p><section id="telhas"><h2>Color per roof tile</h2><div class="prancha" data-id="telhas">
   <div class="cmp">
-  <img src="/img/telhas-com.jpg" width="960" height="800" alt="Cor por telha, com">
-  <img class="sem" src="/img/telhas-sem.jpg" width="960" height="800" alt="Cor por telha, sem">
-  <input type="range" min="0" max="100" value="32" step="0.5" aria-label="Comparar Cor por telha"><i></i>
-  <span class="l">sem</span><span class="r">com</span></div>
-  <div class="controle"><button type="button" data-corte="100">sem</button><button type="button" data-corte="50">Dividir</button><button type="button" data-corte="0">com</button></div></div></section><section class="contexto"><h2>Termos desta técnica</h2>
-    <details><summary>Repetição por instâncias <span>GPU instancing</span></summary><p>O jogo fornece um modelo e uma lista de transformações. A placa repete a forma com posição, escala ou cor próprias.</p>
-    <a href="/glossario#instancing">Exemplo e teste no jogo</a></details><details><summary>Materiais com base física <span>PBR · Physically Based Rendering</span></summary><p>A luz que o material devolve depende de propriedades da superfície. A cor da tinta fica separada da iluminação que cai sobre ela.</p>
-    <a href="/glossario#pbr">Exemplo e teste no jogo</a></details><details><summary>Aspereza e metalicidade <span>Roughness · metalness</span></summary><p>A aspereza alarga e suaviza o reflexo. A metalicidade indica onde a superfície exposta se comporta como metal.</p>
-    <a href="/glossario#aspereza">Exemplo e teste no jogo</a></details><details><summary>Máscara de mistura <span>Blend mask</span></summary><p>Um valor por ponto define quanto entra de cada camada. Entre o preto e o branco cabem transições.</p>
-    <a href="/glossario#mascara">Exemplo e teste no jogo</a></details><details><summary>Semente de geração <span>Random seed</span></summary><p>Escolhe o ponto de partida da sequência de números pseudoaleatórios. Com o mesmo algoritmo, entradas e ordem de chamadas, dá para repetir um cenário.</p>
-    <a href="/glossario#semente">Exemplo e teste no jogo</a></details></section></div>
-<div><h2 style="margin-top:0">Como funciona</h2><ol><li>Escolha uma paleta curta. Reserve o tom mais seco para poucas folhas.</li><li>Use a posição no terreno para colorir manchas grandes. Dentro de cada mancha, varie um pouco cada peça.</li><li>Guarde o tom com a peça. Ao mover a câmera, confira se a mesma folha continua amarela.</li></ol>
-<h2>Quando usar</h2><dl><dt>Use</dt><dd>Telhas repetidas, manchas verdes e folhas secas.</dd><dt>Evite</dt><dd>Sortear uma nova cor a cada quadro. A superfície vai piscar.</dd><dt>Peso</dt><dd>Leve no celular, em estimativa</dd><dt>Jogos</dt><dd>Vilas, paisagem</dd></dl><h2>Como aplicar</h2><p>Em InstancedMesh, use setColorAt em cada cópia e marque instanceColor.needsUpdate ao terminar. A cor multiplica a do material. Comece com uma base clara para ter espaço para variar. Nas folhas secas, misture também um modelo curvado.</p>
-<p>Compare com <a href="/t/instancia">Instâncias</a> · <a href="/t/dispersao">Distribuição de plantas</a>.</p>
-    <h2>Onde aparece</h2><p><a href="/cenas/encosta#etapa-2">Grama na encosta · Tons e folhas secas</a> <span class="mu">6 s</span></p><p><a href="/cenas/enseada#etapa-2">Enseada pirata · Cor das telhas</a> <span class="mu">9 s</span></p></div></div>
-<div class="g2"><div><h2>Como pedir para uma IA</h2><nav class="acoes" aria-label="Personalizar prompt"><a href="/prompts#variacao">Adicionar</a><a href="/prompts#variacao&amp;modo=corrigir">Corrigir</a><a href="/prompts#variacao&amp;modo=otimizar">Otimizar</a></nav><div class="ped"><p>Dê a cada telha um tom de barro estável pelo índice da instância. Para o campo, misture variação por posição com folhas secas esparsas. Preserve o desenho do telhado e a posição dos tufos durante a comparação.</p><button class="cop" type="button">Copiar</button><div role="status"></div></div>
-<h2>Para ler</h2><p class="ref"><span class="mu">Livro</span><br><a href="https://pbr-book.org/4ed/Textures_and_Materials/Texture_Interface_and_Basic_Textures" target="_blank" rel="noopener">PBRT 4, Texture Interface and Basic Textures</a><br>Veja como localizar pontos de uma textura e misturar duas entradas com um peso.</p><p class="ref"><span class="mu">Documentação</span><br><a href="https://threejs.org/docs/pages/InstancedMesh.html" target="_blank" rel="noopener">Three.js · InstancedMesh</a><br>Consulte setMatrixAt e setColorAt para posicionar e colorir cada cópia.</p><p class="ref"><span class="mu">Artigo</span><br><a href="https://www.cyanilux.com/tutorials/gpu-instanced-grass-breakdown/" target="_blank" rel="noopener">Cyanilux · GPU Instanced Grass Breakdown</a><br>Siga a distribuição do capim, as variações por posição e o vento no material.</p></div>
-<div><h2>Para ver</h2><a class="filme" href="https://www.instagram.com/reel/DhX48lMB1t9/" target="_blank" rel="noopener">
+  <img src="/img/telhas-com.jpg" width="960" height="800" alt="Color per roof tile, with">
+  <img class="sem" src="/img/telhas-sem.jpg" width="960" height="800" alt="Color per roof tile, without">
+  <input type="range" min="0" max="100" value="32" step="0.5" aria-label="Compare Color per roof tile"><i></i>
+  <span class="l">without</span><span class="r">with</span></div>
+  <div class="controle"><button type="button" data-corte="100">without</button><button type="button" data-corte="50">Split</button><button type="button" data-corte="0">with</button></div></div></section><section class="contexto"><h2>Terms for this technique</h2>
+    <details><summary>Instanced copies <span>GPU instancing</span></summary><p>The game provides one model and a list of transforms. The card repeats the shape, each copy with its own position, scale or color.</p>
+    <a href="/glossario#instancing">Example and in-game test</a></details><details><summary>Physically based materials <span>PBR · Physically Based Rendering</span></summary><p>The light a material returns depends on the properties of its surface. The paint color is kept separate from the light that falls on it.</p>
+    <a href="/glossario#pbr">Example and in-game test</a></details><details><summary>Roughness and metalness <span>Roughness map · metalness map</span></summary><p>Roughness widens and softens the reflection. Metalness says where the exposed surface behaves as metal.</p>
+    <a href="/glossario#aspereza">Example and in-game test</a></details><details><summary>Layer mask <span>Blend mask</span></summary><p>One value per point defines how much of each layer goes in. Between black and white there is room for transitions.</p>
+    <a href="/glossario#mascara">Example and in-game test</a></details><details><summary>Generation seed <span>Random seed</span></summary><p>It chooses the starting point of the pseudorandom number sequence. With the same algorithm, inputs and call order, a setting can be repeated.</p>
+    <a href="/glossario#semente">Example and in-game test</a></details></section></div>
+<div><h2 style="margin-top:0">How it works</h2><ol><li>Choose a short palette. Reserve the driest tone for a few leaves.</li><li>Use the position on the terrain to color large patches. Within each patch, vary each piece a little.</li><li>Store the tone with the piece. As you move the camera, check that the same leaf stays yellow.</li></ol>
+<h2>When to use it</h2><dl><dt>Use</dt><dd>Repeated roof tiles, patches of green and dry leaves.</dd><dt>Avoid</dt><dd>Picking a new color every frame. The surface will flicker.</dd><dt>Weight</dt><dd>Light on phones, estimated</dd><dt>Games</dt><dd>Villages, landscape</dd></dl><h2>How to apply it</h2><p>In InstancedMesh, call setColorAt for each copy and set instanceColor.needsUpdate when you finish. The color multiplies the material color. Start with a light base so there is room to vary. For dry leaves, mix in a curled model as well.</p>
+<p>Compare with <a href="/t/instancia">Instanced copies</a> · <a href="/t/dispersao">Plant scattering</a>.</p>
+    <h2>Where it appears</h2><p><a href="/cenas/encosta#etapa-2">Hillside grass · Tones and dry leaves</a> <span class="mu">6 s</span></p><p><a href="/cenas/enseada#etapa-2">Pirate cove · Roof tile color</a> <span class="mu">9 s</span></p></div></div>
+<div class="g2"><div><h2>How to ask an AI for it</h2><nav class="acoes" aria-label="Customize the prompt"><a href="/prompts#variacao">Add</a><a href="/prompts#variacao&amp;modo=corrigir">Fix</a><a href="/prompts#variacao&amp;modo=otimizar">Optimize</a></nav><div class="ped"><p>Give each roof tile a stable clay tone from its instance index. For the field, combine variation by position with sparse dry leaves. Preserve the roof pattern and the position of the clumps during the comparison.</p><button class="cop" type="button">Copy</button><div role="status"></div></div>
+<h2>To read</h2><p class="ref"><span class="mu">Book, in English</span><br><a href="https://pbr-book.org/4ed/Textures_and_Materials/Texture_Interface_and_Basic_Textures" target="_blank" rel="noopener">PBRT 4, Texture Interface and Basic Textures</a><br>See how to locate points on a texture and blend two inputs with a weight.</p><p class="ref"><span class="mu">Documentation, in English</span><br><a href="https://threejs.org/docs/pages/InstancedMesh.html" target="_blank" rel="noopener">Three.js · InstancedMesh</a><br>Look up setMatrixAt and setColorAt to position and color each copy.</p><p class="ref"><span class="mu">Article, in English</span><br><a href="https://www.cyanilux.com/tutorials/gpu-instanced-grass-breakdown/" target="_blank" rel="noopener">Cyanilux · GPU Instanced Grass Breakdown</a><br>Follow the grass distribution, the variation by position and the wind in the material.</p></div>
+<div><h2>To watch</h2><a class="filme" href="https://www.instagram.com/reel/DhX48lMB1t9/" target="_blank" rel="noopener">
     <img src="/img/vento-com.jpg" alt="" loading="lazy">
-    <span>Ver Reel de @bnayadev ↗</span></a>
-    <p class="cap">Grama na encosta · Tons e folhas secas · cerca de 6 s</p></div></div>
-<nav class="nav"><a href="/t/raiz">Raízes na sombra</a><a href="/t/vento">Rajadas no capim</a></nav>
+    <span>Watch the Reel by @bnayadev ↗</span></a>
+    <p class="cap">Hillside grass · Tones and dry leaves · around 6 s</p></div></div>
+<nav class="nav"><a href="/t/raiz">Shaded grass roots</a><a href="/t/vento">Wind gusts in the grass</a></nav>
 </main><script src="/comum.js"></script><script>
-document.querySelector('.vid')?.addEventListener('click',e=>{const b=e.currentTarget;if(b.classList.contains('on'))return;const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.v+'?autoplay=1';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.title='Vídeo';const d=document.createElement('div');d.className='vid on';d.append(f);b.replaceWith(d)});
+document.querySelector('.vid')?.addEventListener('click',e=>{const b=e.currentTarget;if(b.classList.contains('on'))return;const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.v+'?autoplay=1';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.title='Video';const d=document.createElement('div');d.className='vid on';d.append(f);b.replaceWith(d)});
 </script><script type="module" src="/comparar.js"></script></body></html>

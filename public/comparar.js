@@ -1,5 +1,6 @@
 import { desenhar } from './ilustracoes.js';
 
+const l = (en,br) => document.documentElement.lang==='pt-BR'?br:en;
 const reduzir = matchMedia('(prefers-reduced-motion: reduce)');
 for (const box of document.querySelectorAll('.prancha')) {
   const range = box.querySelector('input');
@@ -45,7 +46,7 @@ for (const box of document.querySelectorAll('.prancha')) {
   function atualizar() {
     cancelAnimationFrame(quadro);
     ultimo=undefined;
-    play.textContent=ativo?'Pausar':'Animar';
+    play.textContent=ativo?l('Pause','Pausar'):l('Animate','Animar');
     if (visivel && ativo && !document.hidden) quadro=requestAnimationFrame(animar);
   }
   const observer=new IntersectionObserver(([entry])=>{

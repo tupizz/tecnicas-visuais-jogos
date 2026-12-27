@@ -1,5 +1,7 @@
 import {listar} from './lab/indice.js';
 import {observar} from './lab/painel.js';
+const pt=document.documentElement.lang==='pt-BR', raiz=pt?'/pt':'';
+const l=(en,br)=>pt?br:en;
 const um=s=>document.querySelector(s);
 const lista=s=>[...document.querySelectorAll(s)];
 const campo=um('.busca'), area=um('#area'), custo=um('#custo'), objetivo=um('#objetivo');
@@ -7,16 +9,25 @@ const limpar=um('#limpar'), contador=um('#contador'), home=!!objetivo;
 const filtros=home?[objetivo,area,custo]:[area];
 const normalizar=s=>s.normalize('NFD').replace(/\p{Diacritic}/gu,'').toLowerCase()
   .replace(/[^a-z0-9]+/g,' ').trim();
-const semPeso=new Set('a o as os um uma ao de da do das dos em no na nos nas por para com se que e ou como jogo meu minha quero esta fica adicionar implementar reduzir corrigir resolver otimizar mantendo'.split(' '));
+const semPeso=new Set('a o as os um uma ao de da do das dos em no na nos nas por para com se que e ou como jogo meu minha quero esta fica adicionar implementar reduzir corrigir resolver otimizar mantendo the an of in on to for with my i is are and or it its when while how game want add fix reduce optimize keep keeping'.split(' '));
 const sinonimos={
   grama:'capim',raizes:'raiz',fixas:'fixa',presas:'fixa',
   chao:'piso',pisca:'piscando',piscam:'piscando',tremendo:'treme',cintilando:'cintila',
   travando:'trava',travamento:'trava',travamentos:'trava',engasga:'trava',lentidao:'lento',
   mata:'floresta',bosque:'floresta',arvores:'arvore',shaders:'shader',vertices:'vertice',fragmentos:'fragmento',
-  chamadas:'chamada',calls:'call',mipmapping:'mipmaps',mipmap:'mipmaps',pular:'pulo',salto:'pulo'
+  chamadas:'chamada',calls:'call',mipmapping:'mipmaps',mipmap:'mipmaps',pular:'pulo',salto:'pulo',
+  windy:'wind',flickers:'flicker',flickering:'flicker',shimmers:'shimmer',shimmering:'shimmer',ground:'floor',floors:'floor',
+  stutters:'stutter',stuttering:'stutter',lag:'stutter',lags:'stutter',laggy:'stutter',freezes:'stutter',freezing:'stutter',
+  forests:'forest',woods:'forest',trees:'tree',roots:'root',leaves:'leaf',rocks:'rock',clouds:'cloud',shadows:'shadow',
+  reflections:'reflection',textures:'texture',particles:'particle',edges:'edge',objects:'object',blurry:'blur',blurred:'blur',
+  jumps:'jump',jumping:'jump',bullets:'bullet',shots:'shot',shooting:'shot',walking:'walk'
 };
 function ajustar(t){
   return normalizar(t).split(' ').map(p=>Object.hasOwn(sinonimos,p)?sinonimos[p]:p).join(' ');
+}
+// Cada item pode ser achado pelo nome nas duas línguas.
+function nota(termos,{titulo,outro,detalhe}){
+  return Math.max(pontuar(termos,titulo,detalhe),pontuar(termos,outro,detalhe));
 }
 function pontuar(termos,titulo,detalhe) {
   if(!termos.length)return 1;
@@ -34,21 +45,32 @@ function pontuar(termos,titulo,detalhe) {
 }
 const glossario=lista(home?'.acertos a':'.verbetes details').map(el=>({
   el,id:el.dataset.termo||el.id,grupo:el.parentElement,titulo:ajustar(home?el.textContent:el.querySelector('summary').textContent),
-  detalhe:ajustar(el.dataset.chaves),
+  outro:ajustar(el.dataset.outro),detalhe:ajustar(el.dataset.chaves),
   contexto:home?'':ajustar(el.querySelector('.conceito').textContent)
 }));
 const fichas=lista('.card').map(el=>({
   el,id:el.id.slice(2),titulo:ajustar(el.querySelector('h3 a').textContent+' '+el.querySelector('small').textContent),
-  detalhe:ajustar(el.textContent+' '+el.dataset.busca)
+  outro:ajustar(el.dataset.outro),detalhe:ajustar(el.textContent+' '+el.dataset.busca+' '+el.dataset.outro)
 }));
 const exemplos=[
-  ['matsynth','Materiais do Matsynth',['matsynth','mat','synth','material','materiais','piso','casca'],['pbr','normal','parallax','deslocamento','veios','ruido','desgaste','splat'],['pbr','normal','aspereza','mascara','semente','uv','mipmaps']],
-  ['vento','Adicionar vento ao capim',['vento','capim','raiz','fixa','rajada','balanca'],['vento','raiz','variacao'],['deformacao','vertices','mascara']],
-  ['piso','Corrigir piso piscando',['piso','piscando','andar','treme','cintila','z','fighting','zfighting'],['aa','decal','parallax'],['z-fighting','aliasing','mipmaps']],
-  ['pulo','Adicionar salto',['pulo','pula','personagem','toque','altura','borda'],['deslocamento','quaternion'],['passo','colisao','loop']],
-  ['tiros','Adicionar marcas de impacto',['tiros','disparos','impacto','marcas','parede'],['decal','particulas'],['raio','pool']],
-  ['floresta','Otimizar floresta densa',['floresta','trava','densa','lento','pesada','arvore','fps'],['instancia','lod','culling','recorte','dispersao'],['perfil','instancing','lod']]
+  ['matsynth',l('Matsynth materials','Materiais do Matsynth'),['matsynth','mat','synth','material','materiais','piso','casca','materials','floor','bark'],['pbr','normal','parallax','deslocamento','veios','ruido','desgaste','splat'],['pbr','normal','aspereza','mascara','semente','uv','mipmaps']],
+  ['vento',l('Add wind to the grass','Adicionar vento ao capim'),['vento','capim','raiz','fixa','rajada','balanca'],['vento','raiz','variacao'],['deformacao','vertices','mascara']],
+  ['piso',l('Fix a flickering floor','Corrigir piso piscando'),['piso','piscando','andar','treme','cintila','z','fighting','zfighting'],['aa','decal','parallax'],['z-fighting','aliasing','mipmaps']],
+  ['pulo',l('Add a jump','Adicionar salto'),['pulo','pula','personagem','toque','altura','borda'],['deslocamento','quaternion'],['passo','colisao','loop']],
+  ['tiros',l('Add impact marks','Adicionar marcas de impacto'),['tiros','disparos','impacto','marcas','parede'],['decal','particulas'],['raio','pool']],
+  ['floresta',l('Optimize a dense forest','Otimizar floresta densa'),['floresta','trava','densa','lento','pesada','arvore','fps'],['instancia','lod','culling','recorte','dispersao'],['perfil','instancing','lod']]
 ];
+// As mesmas situações em inglês. As duas primeiras palavras identificam cada uma.
+for(const [id,...palavras] of [
+  ['vento','wind','grass','root','fixed','gust','sway'],
+  ['piso','floor','flicker','walk','shimmer','shake','z','fighting'],
+  ['pulo','jump','leap','character','touch','height','edge'],
+  ['tiros','bullet','shot','impact','mark','marks','wall'],
+  ['floresta','forest','stutter','dense','slow','heavy','tree','fps']
+]){
+  const [,nome,,prioridade,destaques]=exemplos.find(e=>e[0]===id);
+  exemplos.push([id,nome,palavras,prioridade,destaques]);
+}
 function exibir(hits,elementos,painel){
   const visiveis=new Set(hits.map(h=>h.el));
   for(const {el} of elementos)el.hidden=!visiveis.has(el);
@@ -61,8 +83,8 @@ function pontos(termos,item,destaques){
   if(termos.length===1&&termos[0]==='ao')return ['ssao','gtao'].includes(item.id)?95:0;
   const indice=destaques?.indexOf(item.id)??-1;
   if(indice>=0)return 160-indice;
-  const nota=pontuar(termos,item.titulo,item.detalhe);
-  if(nota||!item.contexto||termos.every(t=>t.length<=3))return nota;
+  const valor=nota(termos,item);
+  if(valor||!item.contexto||termos.every(t=>t.length<=3))return valor;
   return termos.every(t=>item.contexto.split(' ').includes(t))?5:0;
 }
 function resultados(termos,inicio){
@@ -95,7 +117,7 @@ function resultados(termos,inicio){
   }
   const ordem=grupo.map(t=>{
     const consulta=termos.join(' ');
-    const direto=consulta===t.id?120:consulta==='ao'?0:pontuar(termos,t.titulo,t.detalhe);
+    const direto=consulta===t.id?120:consulta==='ao'?0:nota(termos,t);
     const pontos=prioridade ? (prioridade.includes(t.id)?130-prioridade.indexOf(t.id):direto) :
       Math.max(direto,conexoes.get(t.id)||0);
     return {...t,pontos};
@@ -107,12 +129,12 @@ function resultados(termos,inicio){
   const convite=um('.convite');
   convite.hidden=!sugerido||!ordem.length;
   if(!convite.hidden){
-    convite.href='/prompts#'+sugerido;
-    convite.textContent='Montar prompt · '+(exemplo?.[1]||ordem[0].el.querySelector('h3 a').textContent)+' →';
-    if(!exemplo&&sugerido!==ordem[0].id)convite.textContent='Montar prompt · '+acertos[0].el.dataset.nome+' →';
+    convite.href=raiz+'/prompts#'+sugerido;
+    convite.textContent=l('Build a prompt','Montar prompt')+' · '+(exemplo?.[1]||ordem[0].el.querySelector('h3 a').textContent)+' →';
+    if(!exemplo&&sugerido!==ordem[0].id)convite.textContent=l('Build a prompt','Montar prompt')+' · '+acertos[0].el.dataset.nome+' →';
   }
   um('.todos').hidden=!acertos.length;
-  um('.todos').href='/glossario#q='+encodeURIComponent(campo.value.trim());
+  um('.todos').href=raiz+'/glossario#q='+encodeURIComponent(campo.value.trim());
   um('#sugestoes').hidden=!termos.length||!ordem.length;
   return ordem.length;
 }
@@ -131,8 +153,8 @@ function filtrar(salvar=true) {
     um('#explorar').hidden=!!params.size;
     observar(params.size?null:um('.laboratorio'));
   }
-  const item=home?'técnica':'termo';
-  contador.textContent=n?n+' '+item+(n>1?'s':''):'Sem resultados. Tente outro termo ou remova um filtro.';
+  const item=home?l('technique','técnica'):l('term','termo');
+  contador.textContent=n?n+' '+item+(n>1?'s':''):l('No results. Try another term or remove a filter.','Sem resultados. Tente outro termo ou remova um filtro.');
   if(salvar)history.replaceState({passos:history.state?.passos||0},'',location.pathname+(params.size?'#'+params:''));
 }
 function carregar(){

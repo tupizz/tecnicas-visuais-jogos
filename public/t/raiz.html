@@ -1,6 +1,6 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Raízes na sombra (grass root shading · vertex colors): como funciona</title>
-<meta name="description" content="Pinte a base de uma folha com o tom da terra à sombra e reserve o tom mais claro para a ponta."><link rel="canonical" href="https://tecnicas-visuais-jogos.vercel.app/t/raiz">
-<meta property="og:title" content="Raízes na sombra: como funciona"><meta property="og:description" content="Tufos de capim separados do chão por uma linha clara."><meta property="og:image" content="https://tecnicas-visuais-jogos.vercel.app/img/raiz.jpg"><meta property="og:url" content="https://tecnicas-visuais-jogos.vercel.app/t/raiz"><meta name="twitter:card" content="summary_large_image">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Shaded grass roots (grass root shading · vertex colors): how it works</title>
+<meta name="description" content="Paint the base of a blade with the tone of shaded soil and keep the lightest tone for the tip."><link rel="canonical" href="https://tecnicas-visuais-jogos.vercel.app/t/raiz"><link rel="alternate" hreflang="en" href="https://tecnicas-visuais-jogos.vercel.app/t/raiz"><link rel="alternate" hreflang="pt-BR" href="https://tecnicas-visuais-jogos.vercel.app/pt/t/raiz"><link rel="alternate" hreflang="x-default" href="https://tecnicas-visuais-jogos.vercel.app/t/raiz">
+<meta property="og:title" content="Shaded grass roots: how it works"><meta property="og:description" content="Grass clumps separated from the ground by a light line."><meta property="og:image" content="https://tecnicas-visuais-jogos.vercel.app/img/raiz.jpg"><meta property="og:url" content="https://tecnicas-visuais-jogos.vercel.app/t/raiz"><meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="pt_BR"><meta name="twitter:card" content="summary_large_image">
 <style>
 :root{color-scheme:light dark;--background:#fff;--foreground:#171717;--muted-foreground:#5f6368;--border:#dcdee1;--secondary:#eff1f3;--secondary-foreground:#171717;--accent:#e0e4e8;--accent-foreground:#171717;--primary:#171717;--primary-foreground:#fff;--ring:#2563eb;--radius:10px}
 @media(prefers-color-scheme:dark){:root{--background:#131517;--foreground:#eceef0;--muted-foreground:#a2a8ae;--border:#2f3438;--secondary:#24282c;--secondary-foreground:#eceef0;--accent:#343a40;--accent-foreground:#fff;--primary:#eceef0;--primary-foreground:#131517;--ring:#7aa7ff}}
@@ -40,41 +40,42 @@ section{scroll-margin-top:18px}
 .observacao{font-size:14px;color:var(--muted-foreground);margin:10px 0 20px}
 @media(max-width:410px){.controle button{padding:8px;font-size:13px}}
 
-</style><link rel="stylesheet" href="/guia.css"><script src="/tema.js"></script></head><body><main><nav class="principal" aria-label="Principal">
-  <a href="/"><svg width="27" height="27" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2 26 9v11l-12 6-12-6V9zm0 24V15L2 9m12 6 12-6M8 6l12 6v6"/></svg>Biblioteca</a><a href="/#cenas">Cenas</a><a href="/glossario">Glossário</a><a href="/prompts">Prompts</a>
-<button type="button" data-tema aria-label="Ativar tema claro" title="Ativar tema claro">
+</style><link rel="stylesheet" href="/guia.css"><script src="/tema.js"></script></head><body><main><nav class="principal" aria-label="Main">
+  <a href="/"><svg width="27" height="27" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2 26 9v11l-12 6-12-6V9zm0 24V15L2 9m12 6 12-6M8 6l12 6v6"/></svg>Library</a><a href="/#cenas">Scenes</a><a href="/glossario">Glossary</a><a href="/prompts">Prompts</a>
+<a class="idioma" data-idioma="pt" href="/pt/t/raiz" hreflang="pt-BR" title="Ver em português" aria-label="PT, ver em português" lang="pt-BR">PT</a>
+<button type="button" data-tema aria-label="Use light theme" title="Use light theme">
   <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
     <g><circle cx="12" cy="12" r="4"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/></g>
     <path d="M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12Z"/>
   </svg></button>
-</nav><nav class="voltar"><a class="topo" data-volta href="/#t-raiz">← Todas as técnicas</a><a class="topo" href="/prompts#raiz">Montar prompt →</a></nav>
-<h1>Raízes na sombra</h1><p class="en">grass root shading · vertex colors</p>
+</nav><nav class="voltar"><a class="topo" data-volta href="/#t-raiz">← All techniques</a><a class="topo" href="/prompts#raiz">Build a prompt →</a></nav>
+<h1>Shaded grass roots</h1><p class="en">grass root shading · vertex colors</p>
 <div class="g2"><div>
 <div class="prancha" data-id="raiz">
   <div class="cmp">
-  <img src="/img/raiz-com.jpg" width="960" height="800" alt="Raízes na sombra, com">
-  <img class="sem" src="/img/raiz-sem.jpg" width="960" height="800" alt="Raízes na sombra, sem">
-  <input type="range" min="0" max="100" value="32" step="0.5" aria-label="Comparar Raízes na sombra"><i></i>
-  <span class="l">sem</span><span class="r">com</span></div>
-  <div class="controle"><button type="button" data-corte="100">sem</button><button type="button" data-corte="50">Dividir</button><button type="button" data-corte="0">com</button></div></div>
-<p class="observacao">Ilustração didática da biblioteca. O resultado no jogo depende da implementação.</p>
-<h2>Repare</h2><p>Olhe entre as folhas. Onde elas se juntam, o verde escuro quase se confunde com o terreno.</p><section class="contexto"><h2>Termos desta técnica</h2>
-    <details><summary>Programa de vértices <span>Vertex shader</span></summary><p>É a etapa que calcula a posição dos pontos da malha. Também pode passar cores e coordenadas para o desenho da superfície.</p>
-    <a href="/glossario#vertices">Exemplo e teste no jogo</a></details><details><summary>Máscara de mistura <span>Blend mask</span></summary><p>Um valor por ponto define quanto entra de cada camada. Entre o preto e o branco cabem transições.</p>
-    <a href="/glossario#mascara">Exemplo e teste no jogo</a></details><details><summary>Oclusão na imagem <span>SSAO · Screen Space Ambient Occlusion</span></summary><p>Estima quanto da luz ambiente a vizinhança bloqueia a partir de pontos próximos na imagem e de suas profundidades.</p>
-    <a href="/glossario#ssao">Exemplo e teste no jogo</a></details><details><summary>Animação dos vértices <span>Vertex animation</span></summary><p>Deforma pontos da malha a cada quadro. Pesos diferentes ao longo do corpo controlam onde a animação faz mais força.</p>
-    <a href="/glossario#deformacao">Exemplo e teste no jogo</a></details></section></div>
-<div><h2 style="margin-top:0">Como funciona</h2><ol><li>Pinte a base de uma folha com o tom da terra à sombra e reserve o tom mais claro para a ponta.</li><li>Faça uma transição curta entre as duas cores. A nova folha já nasce com essa sombra pintada.</li><li>Leve parte do verde da base ao solo. Abra clareiras para conferir se a terra ainda parece terra.</li></ol>
-<h2>Quando usar</h2><dl><dt>Use</dt><dd>Tufos de capim separados do chão por uma linha clara.</dd><dt>Evite</dt><dd>Pintar a base de preto. O solo ainda recebe luz do céu.</dd><dt>Peso</dt><dd>Leve no celular, em estimativa</dd><dt>Jogos</dt><dd>Campo aberto, fazenda</dd></dl><h2>Como aplicar</h2><p>No Three.js, grave o degradê no atributo color da geometria e ative vertexColors no material. Ele acompanha a folha mesmo sem uma luz móvel. Em capim ralo, reduza o escurecimento, pois ali o sol alcança o chão.</p>
-<p>Compare com <a href="/t/variacao">Cor por peça</a> · <a href="/t/vento">Rajadas no capim</a>.</p>
-    <h2>Onde aparece</h2><p><a href="/cenas/encosta#etapa-1">Grama na encosta · Raízes e terreno</a> <span class="mu">3 s</span></p></div></div>
-<div class="g2"><div><h2>Como pedir para uma IA</h2><nav class="acoes" aria-label="Personalizar prompt"><a href="/prompts#raiz">Adicionar</a><a href="/prompts#raiz&amp;modo=corrigir">Corrigir</a><a href="/prompts#raiz&amp;modo=otimizar">Otimizar</a></nav><div class="ped"><p>Aproxime a cor da base do capim da cor do solo. Concentre a transição no terço inferior com cores nos vértices. Preserve as pontas e compare uma clareira com um tufo fechado.</p><button class="cop" type="button">Copiar</button><div role="status"></div></div>
-<h2>Para ler</h2><p class="ref"><span class="mu">Livro</span><br><a href="https://developer.nvidia.com/gpugems/gpugems3/part-iii-rendering/chapter-16-vegetation-procedural-animation-and-shading-crysis" target="_blank" rel="noopener">GPU Gems 3, cap. 16</a><br>Veja como a vegetação de Crysis usa cores nos vértices para controlar rigidez e luz.</p><p class="ref"><span class="mu">Documentação</span><br><a href="https://threejs.org/docs/pages/MeshStandardMaterial.html" target="_blank" rel="noopener">Three.js · MeshStandardMaterial</a><br>Confira quais mapas alteram a geometria, a resposta à luz ou a emissão.</p><p class="ref"><span class="mu">Artigo</span><br><a href="https://www.cyanilux.com/tutorials/gpu-instanced-grass-breakdown/" target="_blank" rel="noopener">Cyanilux · GPU Instanced Grass Breakdown</a><br>Siga a distribuição do capim, as variações por posição e o vento no material.</p></div>
-<div><h2>Para ver</h2><a class="filme" href="https://www.instagram.com/reel/DhX48lMB1t9/" target="_blank" rel="noopener">
+  <img src="/img/raiz-com.jpg" width="960" height="800" alt="Shaded grass roots, with">
+  <img class="sem" src="/img/raiz-sem.jpg" width="960" height="800" alt="Shaded grass roots, without">
+  <input type="range" min="0" max="100" value="32" step="0.5" aria-label="Compare Shaded grass roots"><i></i>
+  <span class="l">without</span><span class="r">with</span></div>
+  <div class="controle"><button type="button" data-corte="100">without</button><button type="button" data-corte="50">Split</button><button type="button" data-corte="0">with</button></div></div>
+<p class="observacao">Teaching illustration from this library. The result in a game depends on the implementation.</p>
+<h2>What to notice</h2><p>Look between the blades. Where they meet, the dark green almost blends with the terrain.</p><section class="contexto"><h2>Terms for this technique</h2>
+    <details><summary>Vertex program <span>Vertex shader</span></summary><p>It is the stage that computes the position of the mesh points. It can also pass colors and coordinates on to the drawing of the surface.</p>
+    <a href="/glossario#vertices">Example and in-game test</a></details><details><summary>Layer mask <span>Blend mask</span></summary><p>One value per point defines how much of each layer goes in. Between black and white there is room for transitions.</p>
+    <a href="/glossario#mascara">Example and in-game test</a></details><details><summary>Occlusion in the image <span>SSAO · Screen Space Ambient Occlusion</span></summary><p>It estimates how much ambient light the neighborhood blocks from nearby points in the image and their depths.</p>
+    <a href="/glossario#ssao">Example and in-game test</a></details><details><summary>Moving the vertices <span>Vertex animation</span></summary><p>It deforms points of the mesh every frame. Different weights along the body control where the animation pulls harder.</p>
+    <a href="/glossario#deformacao">Example and in-game test</a></details></section></div>
+<div><h2 style="margin-top:0">How it works</h2><ol><li>Paint the base of a blade with the tone of shaded soil and keep the lightest tone for the tip.</li><li>Make a short transition between the two colors. Every new blade is born with that shadow painted in.</li><li>Bring some of the base green to the soil. Open clearings to check that the soil still looks like soil.</li></ol>
+<h2>When to use it</h2><dl><dt>Use</dt><dd>Grass clumps separated from the ground by a light line.</dd><dt>Avoid</dt><dd>Painting the base black. The soil still receives light from the sky.</dd><dt>Weight</dt><dd>Light on phones, estimated</dd><dt>Games</dt><dd>Open field, farm</dd></dl><h2>How to apply it</h2><p>In Three.js, store the gradient in the color attribute of the geometry and turn on vertexColors in the material. It stays with the blade even without a moving light. In sparse grass, reduce the darkening, because the sun reaches the ground there.</p>
+<p>Compare with <a href="/t/variacao">Color per piece</a> · <a href="/t/vento">Wind gusts in the grass</a>.</p>
+    <h2>Where it appears</h2><p><a href="/cenas/encosta#etapa-1">Hillside grass · Roots and terrain</a> <span class="mu">3 s</span></p></div></div>
+<div class="g2"><div><h2>How to ask an AI for it</h2><nav class="acoes" aria-label="Customize the prompt"><a href="/prompts#raiz">Add</a><a href="/prompts#raiz&amp;modo=corrigir">Fix</a><a href="/prompts#raiz&amp;modo=otimizar">Optimize</a></nav><div class="ped"><p>Bring the color at the base of the grass closer to the color of the soil. Keep the transition in the lower third using vertex colors. Preserve the tips and compare a clearing with a dense clump.</p><button class="cop" type="button">Copy</button><div role="status"></div></div>
+<h2>To read</h2><p class="ref"><span class="mu">Book, in English</span><br><a href="https://developer.nvidia.com/gpugems/gpugems3/part-iii-rendering/chapter-16-vegetation-procedural-animation-and-shading-crysis" target="_blank" rel="noopener">GPU Gems 3, ch. 16</a><br>See how the vegetation in Crysis uses vertex colors to control stiffness and light.</p><p class="ref"><span class="mu">Documentation, in English</span><br><a href="https://threejs.org/docs/pages/MeshStandardMaterial.html" target="_blank" rel="noopener">Three.js · MeshStandardMaterial</a><br>Check which maps change the geometry, the response to light or the emission.</p><p class="ref"><span class="mu">Article, in English</span><br><a href="https://www.cyanilux.com/tutorials/gpu-instanced-grass-breakdown/" target="_blank" rel="noopener">Cyanilux · GPU Instanced Grass Breakdown</a><br>Follow the grass distribution, the variation by position and the wind in the material.</p></div>
+<div><h2>To watch</h2><a class="filme" href="https://www.instagram.com/reel/DhX48lMB1t9/" target="_blank" rel="noopener">
     <img src="/img/vento-com.jpg" alt="" loading="lazy">
-    <span>Ver Reel de @bnayadev ↗</span></a>
-    <p class="cap">Grama na encosta · Raízes e terreno · cerca de 3 s</p></div></div>
-<nav class="nav"><a href="/t/quaternion">Giro sem travar</a><a href="/t/variacao">Cor por peça</a></nav>
+    <span>Watch the Reel by @bnayadev ↗</span></a>
+    <p class="cap">Hillside grass · Roots and terrain · around 3 s</p></div></div>
+<nav class="nav"><a href="/t/quaternion">Rotation without gimbal lock</a><a href="/t/variacao">Color per piece</a></nav>
 </main><script src="/comum.js"></script><script>
-document.querySelector('.vid')?.addEventListener('click',e=>{const b=e.currentTarget;if(b.classList.contains('on'))return;const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.v+'?autoplay=1';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.title='Vídeo';const d=document.createElement('div');d.className='vid on';d.append(f);b.replaceWith(d)});
+document.querySelector('.vid')?.addEventListener('click',e=>{const b=e.currentTarget;if(b.classList.contains('on'))return;const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.v+'?autoplay=1';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.title='Video';const d=document.createElement('div');d.className='vid on';d.append(f);b.replaceWith(d)});
 </script><script type="module" src="/comparar.js"></script></body></html>

@@ -79,7 +79,7 @@
 }
 #amostra [aria-pressed=true]{text-decoration:underline;text-underline-offset:4px}
 @media(max-width:370px){
-  .opcoes[aria-label="Mapa"]{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
-  .opcoes[aria-label="Mapa"] button{grid-column:span 2}
-  .opcoes[aria-label="Mapa"] button:nth-child(n+4){grid-column:span 3}
+  .opcoes:is([aria-label="Mapa"],[aria-label="Map"]){display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+  .opcoes:is([aria-label="Mapa"],[aria-label="Map"]) button{grid-column:span 2}
+  .opcoes:is([aria-label="Mapa"],[aria-label="Map"]) button:nth-child(n+4){grid-column:span 3}
 }

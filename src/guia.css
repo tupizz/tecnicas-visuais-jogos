@@ -165,6 +165,7 @@ body{font-family:var(--font-sans);line-height:1.5}
 .principal a[aria-current]:not(:first-child):before{content:'[';margin-right:.3em}
 .principal a[aria-current]:not(:first-child):after{content:']';margin-left:.3em}
 .principal a[aria-current]:first-child svg{color:var(--link)}
+.idioma{justify-content:center;min-width:32px}
 button[data-tema]{display:grid;place-items:center;min-width:42px;height:42px;background:transparent;border:1px solid var(--border)}
 button[data-tema] svg>path,html[data-tema=claro] button[data-tema] g{display:none}
 html[data-tema=claro] button[data-tema] svg>path{display:block}
@@ -209,7 +210,7 @@ h2,.card h3,.biblioteca h2,.prompts h2,.glossario h2{font-weight:540}
 #explorar .faixa h2{margin:0;font-size:19px}
 .faixa a{font-size:14px;text-decoration:none;color:var(--link);padding:12px 0}
 .faixa a:hover{text-decoration:underline}
-@media(min-width:701px){.faixa h2:after{content:"[ Simulação didática ]";margin-left:16px;color:var(--muted-foreground);font:12px var(--mono)}}
+@media(min-width:701px){.faixa h2:after{content:"[ Teaching simulation ]";margin-left:16px;color:var(--muted-foreground);font:12px var(--mono)}:lang(pt-BR) .faixa h2:after{content:"[ Simulação didática ]"}}
 .laboratorio{background:var(--secondary);display:grid;align-items:center;min-width:0}
 .visual{width:100%;aspect-ratio:2;background:#0b131c;overflow:hidden}
 .visual canvas{width:100%;height:auto;display:block}
@@ -278,7 +279,8 @@ h2,.card h3,.biblioteca h2,.prompts h2,.glossario h2{font-weight:540}
   .verbetes [open] summary strong{font-size:21px;letter-spacing:-.03em}
 }
 @media(max-width:700px){
-  .principal{gap:clamp(9px,3.6vw,20px);margin-bottom:9px;font-size:13px}
+  .principal{gap:clamp(8px,2.3vw,20px);margin-bottom:9px;font-size:13px}
+  .idioma{min-width:26px}
   .principal a:first-child{font-size:16px;gap:4px}
   .principal svg{width:20px}
   .principal a[aria-current]:not(:first-child):before,.principal a[aria-current]:not(:first-child):after{display:none}

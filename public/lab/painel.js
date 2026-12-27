@@ -1,11 +1,11 @@
-import {ferramentas,decimal} from './arte.js';
+import {ferramentas,decimal,pt,l} from './arte.js';
 
 const carregar={
   tempo:()=>import('./tempo.js'), imagem:()=>import('./imagem.js'),
   material:()=>import('./material.js'), mundo:()=>import('./mundo.js'), jogo:()=>import('./jogo.js')
 };
 const reduzir=matchMedia('(prefers-reduced-motion: reduce)');
-function montar(el,modelo){
+function montar(el,modelo,ingles){
   const {eixo,extra,dica,acao,modo,animado,nomes,desenhar}=modelo;
   const eixos=[eixo,extra].filter(Boolean);
   const valores=eixos.map(x=>x[1]);
@@ -15,9 +15,9 @@ function montar(el,modelo){
     <div class="eixo">
       <label for="ajuste-${el.dataset.estudo}-${i}">${nome}<span></span></label>
       <div class="regua">
-        <button type="button" data-passo="-1" aria-label="Diminuir ${nome.toLowerCase()}">−</button>
+        <button type="button" data-passo="-1" aria-label="${l('Decrease','Diminuir')} ${nome.toLowerCase()}">−</button>
         <input type="range" id="ajuste-${el.dataset.estudo}-${i}" min="${min}" max="${fim}" step="${passo}" value="${inicio}">
-        <button type="button" data-passo="1" aria-label="Aumentar ${nome.toLowerCase()}">+</button>
+        <button type="button" data-passo="1" aria-label="${l('Increase','Aumentar')} ${nome.toLowerCase()}">+</button>
       </div>
     </div>`).join('');
   el.innerHTML=`<div class="visual"></div><div class="comandos">
@@ -28,7 +28,7 @@ function montar(el,modelo){
       ${acao?'<button type="button" data-avancar>'+acao+'</button>':''}
       ${animado?'<button type="button" data-animar></button>':''}
       ${modo?'<button type="button" data-modo>'+modo+'</button>':''}
-      <button type="button" data-repor aria-label="Reiniciar exemplo">Reiniciar</button>
+      <button type="button" data-repor aria-label="${l('Reset example','Reiniciar exemplo')}">${l('Reset','Reiniciar')}</button>
     </div></div>`;
   const um=s=>el.querySelector(s);
   const entradas=[...el.querySelectorAll('input')];
@@ -36,7 +36,8 @@ function montar(el,modelo){
   function pintar(atualizar=true){
     if(!ctx)return;
     ctx.save();ctx.fillStyle='#0b131c';ctx.fillRect(0,0,720,360);
-    const leituras=desenhar(arte,valores[0],valores[1],tecnico,tempo);
+    const lidas=desenhar(arte,valores[0],valores[1],tecnico,tempo);
+    const leituras=ingles?ingles.leitura(lidas):lidas;
     ctx.restore();
     if(atualizar){
       leituras.forEach((valor,k)=>legenda.children[k].textContent=valor);
@@ -54,7 +55,7 @@ function montar(el,modelo){
       input.nextElementSibling.disabled=valores[i]===max;
     });
     if(opcao)opcao.setAttribute('aria-pressed',tecnico);
-    if(play)play.textContent=rodando?'Pausar':'Animar';
+    if(play)play.textContent=rodando?l('Pause','Pausar'):l('Animate','Animar');
     pintar();
   }
   function reproduzir(instante){
@@ -92,7 +93,7 @@ function montar(el,modelo){
       if(ctx)return;
       canvas=document.createElement('canvas');canvas.width=720;canvas.height=360;
       canvas.setAttribute('role','img');um('.visual').append(canvas);
-      ctx=canvas.getContext('2d',{alpha:false,willReadFrequently:['pbr','aspereza','normal','ibl','lut'].includes(el.dataset.estudo)});arte=ferramentas(ctx);
+      ctx=canvas.getContext('2d',{alpha:false,willReadFrequently:['pbr','aspereza','normal','ibl','lut'].includes(el.dataset.estudo)});arte=ferramentas(ctx,ingles?.frase);
       animar(rodando);
     },
     liberar(){
@@ -119,14 +120,17 @@ async function sincronizar(item){
   if(!item.visivel||document.hidden){paineis.get(el)?.liberar();return}
   if(!paineis.has(el)){
     const area=el.dataset.grupo;
-    let dados;
-    try{dados=await carregar[area]()}
+    let dados,ingles;
+    try{[dados,ingles]=await Promise.all([carregar[area](),pt?null:import('./en.js')])}
     catch{
-      if(ativo===item)el.textContent='Não foi possível abrir o exemplo. Recarregue a página para tentar de novo.';
+      if(ativo===item)el.textContent=l('The example could not be opened. Reload the page to try again.','Não foi possível abrir o exemplo. Recarregue a página para tentar de novo.');
       return;
     }
     if(item!==ativo||!item.visivel||document.hidden)return;
-    if(!paineis.has(el))paineis.set(el,montar(el,dados[area][el.dataset.estudo]));
+    if(!paineis.has(el)){
+      const id=el.dataset.estudo,modelo=dados[area][id];
+      paineis.set(el,montar(el,ingles?ingles.estudo(id,modelo):modelo,ingles));
+    }
   }
   paineis.get(el).ativar();
 }

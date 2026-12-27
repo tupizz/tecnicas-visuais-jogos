@@ -1,6 +1,6 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Erosão hidráulica (hydraulic erosion): como funciona</title>
-<meta name="description" content="Comece com um terreno simples, feito de ruído."><link rel="canonical" href="https://tecnicas-visuais-jogos.vercel.app/t/erosao">
-<meta property="og:title" content="Erosão hidráulica: como funciona"><meta property="og:description" content="Montanhas vistas de longe ou exploradas a pé."><meta property="og:image" content="https://tecnicas-visuais-jogos.vercel.app/img/erosao.jpg"><meta property="og:url" content="https://tecnicas-visuais-jogos.vercel.app/t/erosao"><meta name="twitter:card" content="summary_large_image">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hydraulic erosion (droplet simulation): how it works</title>
+<meta name="description" content="Start with a simple terrain made of noise."><link rel="canonical" href="https://tecnicas-visuais-jogos.vercel.app/t/erosao"><link rel="alternate" hreflang="en" href="https://tecnicas-visuais-jogos.vercel.app/t/erosao"><link rel="alternate" hreflang="pt-BR" href="https://tecnicas-visuais-jogos.vercel.app/pt/t/erosao"><link rel="alternate" hreflang="x-default" href="https://tecnicas-visuais-jogos.vercel.app/t/erosao">
+<meta property="og:title" content="Hydraulic erosion: how it works"><meta property="og:description" content="Mountains seen from afar or explored on foot."><meta property="og:image" content="https://tecnicas-visuais-jogos.vercel.app/img/erosao.jpg"><meta property="og:url" content="https://tecnicas-visuais-jogos.vercel.app/t/erosao"><meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="pt_BR"><meta name="twitter:card" content="summary_large_image">
 <style>
 :root{color-scheme:light dark;--background:#fff;--foreground:#171717;--muted-foreground:#5f6368;--border:#dcdee1;--secondary:#eff1f3;--secondary-foreground:#171717;--accent:#e0e4e8;--accent-foreground:#171717;--primary:#171717;--primary-foreground:#fff;--ring:#2563eb;--radius:10px}
 @media(prefers-color-scheme:dark){:root{--background:#131517;--foreground:#eceef0;--muted-foreground:#a2a8ae;--border:#2f3438;--secondary:#24282c;--secondary-foreground:#eceef0;--accent:#343a40;--accent-foreground:#fff;--primary:#eceef0;--primary-foreground:#131517;--ring:#7aa7ff}}
@@ -40,33 +40,34 @@ section{scroll-margin-top:18px}
 .observacao{font-size:14px;color:var(--muted-foreground);margin:10px 0 20px}
 @media(max-width:410px){.controle button{padding:8px;font-size:13px}}
 
-</style><link rel="stylesheet" href="/guia.css"><script src="/tema.js"></script></head><body><main><nav class="principal" aria-label="Principal">
-  <a href="/"><svg width="27" height="27" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2 26 9v11l-12 6-12-6V9zm0 24V15L2 9m12 6 12-6M8 6l12 6v6"/></svg>Biblioteca</a><a href="/#cenas">Cenas</a><a href="/glossario">Glossário</a><a href="/prompts">Prompts</a>
-<button type="button" data-tema aria-label="Ativar tema claro" title="Ativar tema claro">
+</style><link rel="stylesheet" href="/guia.css"><script src="/tema.js"></script></head><body><main><nav class="principal" aria-label="Main">
+  <a href="/"><svg width="27" height="27" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2 26 9v11l-12 6-12-6V9zm0 24V15L2 9m12 6 12-6M8 6l12 6v6"/></svg>Library</a><a href="/#cenas">Scenes</a><a href="/glossario">Glossary</a><a href="/prompts">Prompts</a>
+<a class="idioma" data-idioma="pt" href="/pt/t/erosao" hreflang="pt-BR" title="Ver em português" aria-label="PT, ver em português" lang="pt-BR">PT</a>
+<button type="button" data-tema aria-label="Use light theme" title="Use light theme">
   <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
     <g><circle cx="12" cy="12" r="4"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/></g>
     <path d="M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12Z"/>
   </svg></button>
-</nav><nav class="voltar"><a class="topo" data-volta href="/#t-erosao">← Todas as técnicas</a><a class="topo" href="/prompts#erosao">Montar prompt →</a></nav>
-<h1>Erosão hidráulica</h1><p class="en">hydraulic erosion</p>
+</nav><nav class="voltar"><a class="topo" data-volta href="/#t-erosao">← All techniques</a><a class="topo" href="/prompts#erosao">Build a prompt →</a></nav>
+<h1>Hydraulic erosion</h1><p class="en">droplet simulation</p>
 <div class="g2"><div>
 <div class="prancha" data-id="erosao">
   <div class="cmp">
-  <img src="/img/erosao-com.jpg" width="960" height="800" alt="Erosão hidráulica, com">
-  <img class="sem" src="/img/erosao-sem.jpg" width="960" height="800" alt="Erosão hidráulica, sem">
-  <input type="range" min="0" max="100" value="32" step="0.5" aria-label="Comparar Erosão hidráulica"><i></i>
-  <span class="l">sem</span><span class="r">com</span></div>
-  <div class="controle"><button type="button" data-corte="100">sem</button><button type="button" data-corte="50">Dividir</button><button type="button" data-corte="0">com</button></div></div>
+  <img src="/img/erosao-com.jpg" width="960" height="800" alt="Hydraulic erosion, with">
+  <img class="sem" src="/img/erosao-sem.jpg" width="960" height="800" alt="Hydraulic erosion, without">
+  <input type="range" min="0" max="100" value="32" step="0.5" aria-label="Compare Hydraulic erosion"><i></i>
+  <span class="l">without</span><span class="r">with</span></div>
+  <div class="controle"><button type="button" data-corte="100">without</button><button type="button" data-corte="50">Split</button><button type="button" data-corte="0">with</button></div></div>
 
-<h2>Repare</h2><p>Os sulcos descem e se juntam, como a água faria. Morro de ruído puro não tem esse desenho.</p><section class="contexto"><h2>Termos desta técnica</h2>
-    <details><summary>Semente de geração <span>Random seed</span></summary><p>Escolhe o ponto de partida da sequência de números pseudoaleatórios. Com o mesmo algoritmo, entradas e ordem de chamadas, dá para repetir um cenário.</p>
-    <a href="/glossario#semente">Exemplo e teste no jogo</a></details></section></div>
-<div><h2 style="margin-top:0">Como funciona</h2><ol><li>Comece com um terreno simples, feito de ruído.</li><li>Solte milhares de gotas virtuais. Cada uma desce pelo lado mais inclinado e ganha velocidade.</li><li>Gota rápida arranca terra; gota lenta deposita. Depois de muitas gotas, surgem vales, cristas e leques de terra.</li></ol>
-<h2>Quando usar</h2><dl><dt>Use</dt><dd>Montanhas vistas de longe ou exploradas a pé.</dd><dt>Evite</dt><dd>Terreno plano, ou refeito a cada quadro. Calcule uma vez e guarde.</dd><dt>Peso</dt><dd>Leve no celular, em estimativa</dd><dt>Jogos</dt><dd>Mundo aberto, voo, estratégia</dd></dl></div></div>
-<div class="g2"><div><h2>Como pedir para uma IA</h2><nav class="acoes" aria-label="Personalizar prompt"><a href="/prompts#erosao">Adicionar</a><a href="/prompts#erosao&amp;modo=corrigir">Corrigir</a><a href="/prompts#erosao&amp;modo=otimizar">Otimizar</a></nav><div class="ped"><p>Crie um mapa de altura de 512 por 512 com ruído e aplique erosão hidráulica por gotas: 70 mil gotas, com inércia, capacidade de carga, erosão, deposição e evaporação ajustáveis. Calcule uma vez, na criação do mundo, e guarde o resultado.</p><button class="cop" type="button">Copiar</button><div role="status"></div></div>
-<h2>Para ler</h2><p class="ref"><span class="mu">Job Talle</span><br><a href="https://jobtalle.com/simulating_hydraulic_erosion.html" target="_blank" rel="noopener">Simulating hydraulic erosion</a></p></div>
-<div><h2>Para ver</h2><button class="vid" type="button" data-v="eaXk97ujbPQ" aria-label="Tocar o vídeo Coding Adventure: Hydraulic Erosion"><img src="https://i.ytimg.com/vi/eaXk97ujbPQ/hqdefault.jpg" alt="" loading="lazy"></button><p class="cap"><a href="https://www.youtube.com/watch?v=eaXk97ujbPQ" target="_blank" rel="noopener">Coding Adventure: Hydraulic Erosion</a><br><span class="mu">Sebastian Lague, 5:19, em inglês</span></p></div></div>
-<nav class="nav"><a href="/t/ruido">Ruído procedural</a><a href="/t/wfc">Colapso de função de onda</a></nav>
+<h2>What to notice</h2><p>The grooves run down and join, as water would carve them. A hill made only of noise does not have this pattern.</p><section class="contexto"><h2>Terms for this technique</h2>
+    <details><summary>Generation seed <span>Random seed</span></summary><p>It chooses the starting point of the pseudorandom number sequence. With the same algorithm, inputs and call order, a setting can be repeated.</p>
+    <a href="/glossario#semente">Example and in-game test</a></details></section></div>
+<div><h2 style="margin-top:0">How it works</h2><ol><li>Start with a simple terrain made of noise.</li><li>Release thousands of virtual drops. Each one follows the steepest side down and gains speed.</li><li>A fast drop tears soil away and a slow drop deposits it. After many drops, valleys, ridges and fans of soil appear.</li></ol>
+<h2>When to use it</h2><dl><dt>Use</dt><dd>Mountains seen from afar or explored on foot.</dd><dt>Avoid</dt><dd>Flat terrain, or terrain rebuilt every frame. Compute it once and keep the result.</dd><dt>Weight</dt><dd>Light on phones, estimated</dd><dt>Games</dt><dd>Open world, flight, strategy</dd></dl></div></div>
+<div class="g2"><div><h2>How to ask an AI for it</h2><nav class="acoes" aria-label="Customize the prompt"><a href="/prompts#erosao">Add</a><a href="/prompts#erosao&amp;modo=corrigir">Fix</a><a href="/prompts#erosao&amp;modo=otimizar">Optimize</a></nav><div class="ped"><p>Create a 512 by 512 height map with noise and apply droplet-based hydraulic erosion: 70 thousand drops, with adjustable inertia, carrying capacity, erosion, deposition and evaporation. Compute it once, when the world is created, and store the result.</p><button class="cop" type="button">Copy</button><div role="status"></div></div>
+<h2>To read</h2><p class="ref"><span class="mu">Job Talle, in English</span><br><a href="https://jobtalle.com/simulating_hydraulic_erosion.html" target="_blank" rel="noopener">Simulating hydraulic erosion</a></p></div>
+<div><h2>To watch</h2><button class="vid" type="button" data-v="eaXk97ujbPQ" aria-label="Play the video Coding Adventure: Hydraulic Erosion"><img src="https://i.ytimg.com/vi/eaXk97ujbPQ/hqdefault.jpg" alt="" loading="lazy"></button><p class="cap"><a href="https://www.youtube.com/watch?v=eaXk97ujbPQ" target="_blank" rel="noopener">Coding Adventure: Hydraulic Erosion</a><br><span class="mu">Sebastian Lague, 5:19, in English</span></p></div></div>
+<nav class="nav"><a href="/t/ruido">Procedural noise</a><a href="/t/wfc">Wave function collapse</a></nav>
 </main><script src="/comum.js"></script><script>
-document.querySelector('.vid')?.addEventListener('click',e=>{const b=e.currentTarget;if(b.classList.contains('on'))return;const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.v+'?autoplay=1';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.title='Vídeo';const d=document.createElement('div');d.className='vid on';d.append(f);b.replaceWith(d)});
+document.querySelector('.vid')?.addEventListener('click',e=>{const b=e.currentTarget;if(b.classList.contains('on'))return;const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.v+'?autoplay=1';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.title='Video';const d=document.createElement('div');d.className='vid on';d.append(f);b.replaceWith(d)});
 </script><script type="module" src="/comparar.js"></script></body></html>
