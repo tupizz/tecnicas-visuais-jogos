@@ -6,7 +6,7 @@ import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
 
 const base=process.argv[2];
-assert(base,'Informe a pasta com os resultados do Matsynth.');
+assert(base,'Pass the folder with the Matsynth results.');
 const destino=new URL('../../public/materiais/',import.meta.url);
 const saida=new Map();
 for(const tipo of ['piso','chuva','casca']){
@@ -24,8 +24,8 @@ for(const tipo of ['piso','chuva','casca']){
       assert.equal(dados.readUInt32BE(16),512);
       assert.equal(dados.readUInt32BE(20),512);
       assert.equal(dados[24],mapa==='disp'?16:8);
-      if(seed==='17')assert(dados.equals(ler(id+'b')),id+' precisa ser reproduzível');
-      else assert(!dados.equals(ler(tipo+'-17')),id+' precisa variar');
+      if(seed==='17')assert(dados.equals(ler(id+'b')),id+' must be reproducible');
+      else assert(!dados.equals(ler(tipo+'-17')),id+' must vary');
       saida.set(id+'-'+mapa+'.png',dados);
     }
   }

@@ -1,11 +1,11 @@
-<canvas id=c></canvas><p id=s>Desenhando...</p><script type=module>
+<canvas id=c></canvas><p id=s>Drawing...</p><script type=module>
 import {pranchas} from '/render/pranchas.js';
 import {COMMON as C,TILES as T} from "/src/shaders.js";
 (async()=>{
 const only=new URLSearchParams(location.search).get('only');
 await pranchas(only);
 if (only && !only.split(',').some(k=>Object.hasOwn(T,k))) {
-  document.getElementById('s').textContent='Pronto: ilustrações salvas';
+  document.getElementById('s').textContent='Done: illustrations saved';
   return;
 }
 const W=960,HH=400,c=document.getElementById('c');c.width=W;c.height=HH;const gl=c.getContext('webgl',{preserveDrawingBuffer:true});
@@ -20,4 +20,4 @@ gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw gl.getProgr
 // Cartão com as duas metades, depois uma imagem grande de cada lado.
 for(const [nome,w,h,modo] of [[k,960,400,-1],[k+'-sem',960,800,0],[k+'-com',960,800,1]]){c.width=w;c.height=h;gl.viewport(0,0,w,h);gl.uniform2f(gl.getUniformLocation(p,'S'),modo<0?w:w*2,h);gl.uniform1f(gl.getUniformLocation(p,'MODO'),modo);gl.drawArrays(gl.TRIANGLES,0,3);
 const b=await new Promise(r=>c.toBlob(r,'image/jpeg',modo<0?.88:.84));await fetch('/save/'+nome,{method:'POST',body:b});}}catch(e){log.push(k+': '+e)}}
-await fetch('/done',{method:'POST',body:log.join('\n')||'ok'});document.getElementById('s').textContent=log.length?log.join(' | '):'Pronto: imagens salvas em public/img'})()</script>
+await fetch('/done',{method:'POST',body:log.join('\n')||'ok'});document.getElementById('s').textContent=log.length?log.join(' | '):'Done: images saved to public/img'})()</script>

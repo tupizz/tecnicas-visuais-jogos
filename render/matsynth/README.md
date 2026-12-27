@@ -1,19 +1,20 @@
-# Mapas do guia Matsynth
+# Maps for the Matsynth guide
 
-Os PNGs em `public/materiais/` são resultados gerados para esta biblioteca com [xirtus/Matsynth](https://github.com/xirtus/Matsynth/tree/5a34614fb7f1a9ef6c55a04848bae5c9c2a77e18).
-As receitas desta pasta são próprias e usam cores em luz linear.
-Não entram fotos, presets de terceiros nem código do gerador no visualizador.
-A licença do [programa é MPL 2.0](https://github.com/xirtus/Matsynth/blob/5a34614fb7f1a9ef6c55a04848bae5c9c2a77e18/LICENSE).
-O repositório de origem não declara uma licença específica para as saídas.
-Consulte a licença de cada amostra antes de usar outros dados.
+The PNGs in `public/materiais/` were generated for this library with [xirtus/Matsynth](https://github.com/xirtus/Matsynth/tree/5a34614fb7f1a9ef6c55a04848bae5c9c2a77e18).
+The recipes in this folder are original and use colors in linear light.
+In the file names, `piso` means floor, `chuva` means rain and `casca` means bark.
+The viewer contains no photos, third-party presets or generator code.
+The [program is licensed under MPL 2.0](https://github.com/xirtus/Matsynth/blob/5a34614fb7f1a9ef6c55a04848bae5c9c2a77e18/LICENSE).
+The source repository does not state a specific license for the outputs.
+Check the license of each sample before using other data.
 
-## Reproduzir em uma pasta vazia
+## Reproduce them in an empty folder
 
-Use a revisão acima em uma pasta externa, com Cargo e Rust 1.95 ou mais recente.
-Confira o código e as dependências antes de compilar.
-A partir da raiz desta biblioteca, indique em MATSYNTH o caminho absoluto para o checkout externo.
-O procedimento abaixo usa Bash e compara os mapas de duas sementes.
-A repetição 17b usa o mesmo arquivo de receita com um argumento extra para conferir que a semente de `preset` vem do arquivo.
+Use the revision above in a folder outside this project, with Cargo and Rust 1.95 or newer.
+Check the code and the dependencies before compiling.
+From the root of this library, set MATSYNTH to the absolute path of that checkout.
+The procedure below uses Bash and compares the maps of two seeds.
+The 17b run uses the same recipe file with an extra argument, to check that the `preset` seed comes from the file.
 
 ```bash
 set -eu
@@ -36,6 +37,6 @@ done
 node render/matsynth/importar.mjs "$pasta"
 ```
 
-O importador valida tamanho, profundidade e equivalência na repetição antes de copiar os 24 arquivos.
-A execução normal de `node build.js` apenas usa os mapas já incluídos.
-Diferenças de arquitetura, compilador ou codificador podem mudar os bytes entre ambientes.
+The importer checks size, bit depth and equality between the repeated runs before copying the 24 files.
+A normal `node build.js` only uses the maps already included.
+A different architecture, compiler or encoder can change the bytes.

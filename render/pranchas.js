@@ -4,7 +4,7 @@ import { desenhar, extras } from '/src/ilustracoes.js';
 async function salvar(canvas, nome) {
   const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/jpeg', .92));
   if (!blob || !(await fetch('/save/'+nome, { method: 'POST', body: blob })).ok) {
-    throw new Error('Erro ao salvar '+nome);
+    throw new Error('Could not save '+nome);
   }
 }
 
