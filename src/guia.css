@@ -306,7 +306,7 @@ h2,.card h3,.biblioteca h2,.prompts h2,.glossario h2{font-weight:540}
 @media(max-width:389px){
   .principal a:first-child{font-size:0}
   .principal a:first-child svg{display:block;width:25px}
-  .principal{font-size:13px;gap:12px}
+  .principal{font-size:13px;gap:9px}
   .comandos{padding:12px}
   .funcoes button{font-size:12px}
   #exemplos a{font-size:10.5px;letter-spacing:-.05em}
