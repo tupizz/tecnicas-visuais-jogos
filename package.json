@@ -1,7 +1,7 @@
 {
   "name": "tecnicas-visuais-jogos",
   "version": "1.0.0",
-  "description": "Guia visual de técnicas gráficas para jogos, com comparações e estudos de cena",
+  "description": "Visual guide to graphics techniques for games, with comparisons and scene studies",
   "type": "module",
   "license": "MIT",
   "scripts": {

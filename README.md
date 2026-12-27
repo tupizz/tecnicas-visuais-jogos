@@ -1,115 +1,170 @@
-# Técnicas visuais para jogos
+# Visual techniques for games
 
-![Quatro técnicas, sem e com](public/og.jpg)
+![Four techniques, without and with each one](public/og.jpg)
 
-Guia de 59 técnicas gráficas para jogos.
-Cinco cenas ligam os efeitos observados em cada vídeo a comparações originais.
-Uma etapa pode reunir várias técnicas e uma técnica pode aparecer em mais de uma cena.
-Cada ficha explica quando usar, quando evitar e o que observar na comparação.
-A página de cada técnica tem comparação de arrastar, explicação em passos, um pedido pronto para IA, um vídeo e uma leitura.
+A guide to 59 graphics techniques for games, in English and Brazilian Portuguese.
+Each technique has an image without it and another with it, so you can see what it changes before you spend time building it.
 
-[Abrir a biblioteca](https://tecnicas-visuais-jogos.vercel.app)
+[Open the library](https://tecnicas-visuais-jogos.vercel.app) · [Em português](https://tecnicas-visuais-jogos.vercel.app/pt/)
 
-A busca aceita nomes, siglas e sintomas como [piso piscando](https://tecnicas-visuais-jogos.vercel.app/#q=piso+piscando).
-Pressione `/` para ir à busca.
-Cada um dos 61 termos do [glossário](https://tecnicas-visuais-jogos.vercel.app/glossario) traz um experimento, uma explicação, um teste e uma fonte.
-Experimente [abrir os galhos da árvore](https://tecnicas-visuais-jogos.vercel.app/glossario#recursao), [mover a luz sobre os materiais](https://tecnicas-visuais-jogos.vercel.app/glossario#pbr) ou [mudar a rota do robô](https://tecnicas-visuais-jogos.vercel.app/glossario#navmesh).
-Use as setas do teclado ou os botões de menos e mais para ajustar um valor.
-Reiniciar repõe a cena e pausa o movimento.
-O botão de sol ou lua alterna o tema e guarda a preferência no navegador.
-O [editor de prompts](https://tecnicas-visuais-jogos.vercel.app/prompts#vento) oferece pedidos para adicionar, corrigir ou otimizar uma técnica no projeto atual.
-Também dá para pedir recursos de jogo como [uma patrulha](https://tecnicas-visuais-jogos.vercel.app/prompts#patrulha) ou [um ponto de retorno](https://tecnicas-visuais-jogos.vercel.app/prompts#checkpoint).
+## What you can do
 
-O [guia Matsynth](https://tecnicas-visuais-jogos.vercel.app/matsynth) compara casca, piso e chuva com duas sementes.
-As [receitas e instruções de geração](render/matsynth/README.md) ficam separadas da aplicação.
-O visualizador lê mapas prontos e aproxima a iluminação localmente.
+- **Find a technique by name, acronym or symptom.**
+  Search for [flickering floor](https://tecnicas-visuais-jogos.vercel.app/#q=flickering+floor) and the library suggests what to check.
+  The search understands English and Portuguese on both versions of the site.
+  Press `/` to jump to it.
+- **Compare.**
+  Every technique page has a draggable comparison, what to notice, how it works in three steps, when to use it, when to avoid it, a prompt for an AI, something to watch and something to read.
+- **Follow a scene.**
+  Five scenes break a short video down into steps and link each step to its techniques.
+- **Try the 61 terms of the [glossary](https://tecnicas-visuais-jogos.vercel.app/glossario).**
+  Each one has an interactive experiment, an explanation, a test to run in your game and a source.
+  You can [open the branches of a tree](https://tecnicas-visuais-jogos.vercel.app/glossario#recursao), [move the light over three materials](https://tecnicas-visuais-jogos.vercel.app/glossario#pbr) or [change a robot's route](https://tecnicas-visuais-jogos.vercel.app/glossario#navmesh).
+- **Build a prompt.**
+  The [prompt editor](https://tecnicas-visuais-jogos.vercel.app/prompts#vento) writes a request to add, fix or optimize a technique in the project you already have.
+  It also covers game features such as [a patrol](https://tecnicas-visuais-jogos.vercel.app/prompts#patrulha) or [a checkpoint](https://tecnicas-visuais-jogos.vercel.app/prompts#checkpoint).
+- **Test materials.**
+  The [Matsynth guide](https://tecnicas-visuais-jogos.vercel.app/matsynth) compares bark, a dry floor and a wet floor with two seeds.
+  The viewer reads maps made ahead of time and approximates the lighting in the browser.
 
-O fragmento do endereço guarda a busca e os filtros ou as opções do pedido.
-O campo livre da cena entra só na prévia e na cópia, sem gravação local ou envio a um serviço de IA.
-Se a cópia automática falhar, o texto fica selecionado para a cópia manual.
+## Language
 
-## O que há aqui
+The site opens in English.
+The PT button in the header opens the same page in Portuguese, under `/pt/`, and the EN button comes back.
+`?lang=pt` and `?lang=en` work on any address.
+The choice is remembered in the browser.
 
-- `src/engenharia.js` liga termos, fontes e fichas.
-- `src/lab/` contém os desenhos em Canvas, separados pelas cinco áreas do glossário.
-  O painel carrega o módulo da área quando o exemplo entra na tela e libera o canvas quando ele sai.
-  Para incluir um exemplo, use o identificador do verbete como chave no módulo correspondente.
-- `src/roteiros.js` monta pedidos com ações, restrições e verificações específicas.
-- `src/guia.js` e `src/guia.css` organizam as páginas.
-- `src/busca.js`, `src/montar.js` e `src/comum.js` tratam a busca, o editor, o retorno e a cópia.
-- `src/content.js`: textos, situações, gêneros e fontes.
-- `src/details.js` guarda a explicação, o pedido para IA, o vídeo e a leitura das fichas originais.
-- `src/shaders.js` guarda os shaders GLSL das 32 técnicas originais. A variável `ON` vale 0 na metade "sem" e 1 na metade "com".
-- `build.js`: gera a capa, as fichas em `public/t/`, as cenas em `public/cenas/` e os módulos do comparador.
-- `src/cenas.js` registra os trechos dos Reels e as fichas de cada etapa.
-- `src/oficina.js` reúne as fichas novas, os exercícios e os complementos das antigas.
-- `src/fontes.js` indica que parte de cada referência ajuda com a técnica.
-- `src/ilustracoes.js` usa o mesmo desenho para a imagem parada e para os quadros animados.
-- `render/` salva as imagens feitas por shaders ou por Canvas.
+Page addresses and anchors keep their original Portuguese names, such as `/t/vento` (wind) and `/glossario#semente` (seed), so links shared before the translation still open the same page.
 
-O gerador usa apenas Node 20.11 ou mais novo.
+## Privacy
 
-## Mudar um texto
+The address fragment holds the search, the filters and the prompt options.
+What you type about your scene appears only in the preview and in the copied text.
+It is not stored or sent to an AI service.
+Language and theme are the only preferences saved in the browser.
+If automatic copying fails, the text stays selected so you can copy it by hand.
+
+## Run it
+
+You need Node 20.11 or newer.
+There are no dependencies to install.
 
 ```bash
 npm run build
-node test/acervo.mjs
-node test/engenharia.mjs
+node test/servidor.mjs
 ```
 
-## Mudar ou criar uma imagem
+Open http://localhost:8790.
+Set `PORT` to use another port.
+
+The pages in `public/` are generated and committed.
+Change the sources in `src/` and build again instead of editing them.
+
+## How it is organized
+
+The code, the file names and the comments are mostly in Portuguese.
+This is what each part does.
+
+| Path | What it holds |
+| --- | --- |
+| `build.js` | Generates the pages. It runs once per language: English in `public/`, Portuguese in `public/pt/`. |
+| `src/content.js`, `src/details.js`, `src/oficina.js` | The 59 techniques in Portuguese: names, uses, steps, prompts and exercises. |
+| `src/engenharia.js` | The glossary terms, linked to techniques and sources. |
+| `src/roteiros.js` | The prompts, with specific actions, constraints and checks. |
+| `src/cenas.js`, `src/fontes.js` | The steps of each scene and what each reference is useful for. |
+| `src/en/` | The English text, in files with the same names. Links and ids come from the originals. |
+| `src/textos.js` | Picks the language for the build. |
+| `src/guia.js`, `src/paginas.js`, `src/guia-matsynth.js` | Page templates. |
+| `src/busca.js`, `src/montar.js`, `src/comum.js`, `src/tema.js` | Search, prompt editor, back links, copying, language and theme in the browser. |
+| `src/lab/` | The glossary experiments, drawn on Canvas and split into five areas. `en.js` translates their text. |
+| `src/shaders.js` | GLSL shaders for the original 32 techniques. `ON` is 0 on the "without" half and 1 on the "with" half. |
+| `src/ilustracoes.js` | Canvas drawings for the newer techniques, used for the still image and for the animation. |
+| `render/` | Local tools that save the images. [Matsynth recipes and instructions](render/matsynth/README.md) are there too. |
+| `test/` | The checks described below. |
+
+### Add a technique
+
+1. Write the technique and its sources in Portuguese, create the illustration and link the technique to the step where it appears.
+2. Link at least one term to it in `src/engenharia.js` and add a script with three actions to `src/roteiros.js`.
+3. Add the English text to the files with the same names in `src/en/`.
+   The build stops if a technique or a term has no English text.
+4. For a new glossary experiment, use the id of the term as the key in the right module of `src/lab/` and translate its text in `src/lab/en.js`.
+
+### Create or change an image
 
 ```bash
 npm run render
 ```
 
-Abra http://localhost:8791 e espere a mensagem "Pronto".
-As imagens vão para `public/img`.
+Open http://localhost:8791 and wait for the "Done" message.
+The images go to `public/img`.
+Opening the page overwrites the images there.
 
-Para atualizar uma ilustração isolada, abra `http://localhost:8791/?only=vento`.
-Use `?only=oficina` para atualizar só as comparações das cinco cenas.
-Ao acrescentar uma técnica, registre a ficha e as fontes, crie a ilustração e ligue a ficha à etapa em que aparece.
-Ligue pelo menos um termo à ficha em `src/engenharia.js` e inclua um roteiro com três ações em `src/roteiros.js`.
-As páginas e os módulos em `public/` saem do gerador.
+To update a single illustration, open `http://localhost:8791/?only=vento`.
+Use `?only=oficina` to update only the comparisons of the five scenes.
 
-## Verificar no navegador
+## Test it
 
-Com Brave e playwright-core disponíveis, execute o teste abaixo contra um servidor com URLs sem extensão.
-Defina `BRAVE` com o executável do navegador.
-Se o módulo estiver fora do projeto, indique o caminho do arquivo de entrada em `PLAYWRIGHT_CORE`.
+Run these after a build.
+`IDIOMA=pt` checks the Portuguese pages.
 
-```sh
-node test/navegador.mjs https://tecnicas-visuais-jogos.vercel.app ../evidencias
-node test/laboratorio.mjs https://tecnicas-visuais-jogos.vercel.app ../evidencias
-node test/matsynth.mjs https://tecnicas-visuais-jogos.vercel.app ../evidencias
+```bash
+node test/acervo.mjs
+node test/engenharia.mjs
+IDIOMA=pt node test/acervo.mjs
+IDIOMA=pt node test/engenharia.mjs
+node test/ingles.mjs
 ```
 
-O primeiro teste percorre as cinco cenas, confere os controles e a área de transferência e grava as telas e o resultado em JSON.
-Também verifica o retorno à busca com posição e filtros, os atalhos por teclado e a prévia adaptada ao projeto.
-Ele simula as dimensões de celular, o toque, a preferência por movimento reduzido e a recusa de acesso à área de transferência.
-Os casos de cópia bem-sucedida usam a área de transferência do navegador.
-A reprodução dos vídeos depende do serviço de origem.
+They check the links in both directions, the sources, the prompts and the text of every page.
+`ingles.mjs` looks for leftover Portuguese on the English pages and draws every experiment to check its translation.
 
-O segundo teste visita os 61 links diretos, altera cada desenho e compara a imagem após o reinício com a original.
-Ele registra em JSON as leituras, as entradas usadas e o resultado de cada comparação.
-As quatro pranchas mostram os pares para a revisão visual.
-O teste também confere navegação, temas, pausa e descarte da cena fora da tela.
+The browser tests need Brave and `playwright-core`, which are not part of the project.
+Set `BRAVE` to the browser executable.
+If the module is outside the project, set `PLAYWRIGHT_CORE` to the path of its entry file.
+Keep the evidence folder outside `public/`.
 
-O terceiro confere as seis amostras do guia, luz, mapas, escala, busca, temas, pedidos por engine e recuperação de uma falha de rede simulada.
+```bash
+node test/navegador.mjs http://localhost:8790 ../evidence
+node test/laboratorio.mjs http://localhost:8790 ../evidence
+node test/matsynth.mjs http://localhost:8790 ../evidence
+node test/idioma.mjs http://localhost:8790 ../evidence
+```
 
-## Limites
+- `navegador.mjs` goes through the five scenes, the search, the filters, the keyboard, the prompt editor and the clipboard.
+- `laboratorio.mjs` opens the 61 terms, changes each drawing and checks that Reset brings the first image back.
+- `matsynth.mjs` checks the six samples, the light, the maps, the scale, the prompts per engine and the recovery from a simulated network failure.
+- `idioma.mjs` checks the language button, `?lang=`, the remembered choice, old addresses and the layout at four widths in both languages.
 
-- As imagens são ilustrações, não capturas dos jogos citados. Algumas simulam o resultado da técnica em vez de rodar o método completo. A de erosão, por exemplo, usa ruído, não gotas de água.
-- Os tempos e custos exibidos nos experimentos ilustram modelos didáticos.
-  O peso no celular é estimativa. Meça no seu jogo.
+The first three also accept `IDIOMA=pt`.
+Each one saves screenshots and a JSON file with the results.
+The tests emulate phone sizes, touch and the reduced motion preference.
+Video playback depends on the original service and is not tested.
 
-## Crédito
+## What is ready
 
-A ideia partiu de dois vídeos de [@ali.builds.things](https://www.instagram.com/ali.builds.things/) sobre nomes técnicos que ajudam a pedir gráficos melhores para uma IA.
+The 59 techniques, the 61 terms, the five scenes, the prompt editor and the Matsynth guide are complete in both languages.
 
-As páginas das cenas trazem o crédito e o link direto para cada Reel.
-As demonstrações e as sugestões de implementação são próprias.
+## Limits
 
-## Licença
+- The images are illustrations, not screenshots of the games mentioned.
+  Some simulate the result of a technique instead of running the full method.
+  The erosion image, for example, uses noise instead of water droplets.
+- The times and costs shown in the experiments illustrate teaching models.
+  The cost on phones is an estimate.
+  Measure it in your own game.
+- Third-party videos and readings keep their original titles.
+  The site says which language they are in.
+
+## Sources and credit
+
+The idea came from two videos by [@ali.builds.things](https://www.instagram.com/ali.builds.things/) about technical names that help you ask an AI for better graphics.
+Each scene page credits its Reel and links to it.
+Each technique page lists the books, documentation and articles it relies on.
+The demonstrations and the implementation suggestions were made for this library.
+
+The material maps were generated with [xirtus/Matsynth](https://github.com/xirtus/Matsynth), licensed under MPL 2.0, from recipes written for this project.
+
+## License
 
 [MIT](LICENSE)
