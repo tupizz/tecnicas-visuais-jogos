@@ -3,8 +3,10 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {execFileSync} from 'node:child_process';
 const {chromium}=await import(process.env.PLAYWRIGHT_CORE||'playwright-core');
-const [base,pasta]=process.argv.slice(2);
-assert(base&&pasta,'Informe URL e pasta de evidências.');
+import {l} from '../src/textos.js';
+const [site,pasta]=process.argv.slice(2);
+assert(site&&pasta,'Informe URL e pasta de evidências.');
+const raiz=l('','/pt'),base=site+raiz;
 fs.mkdirSync(pasta,{recursive:true});
 const browser=await chromium.launch({executablePath:process.env.BRAVE,headless:true});
 const rel={base,data:new Date(),versao:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),
@@ -12,11 +14,11 @@ const rel={base,data:new Date(),versao:execFileSync('git',['rev-parse','HEAD'],{
 const foto=(p,n)=>p.screenshot({path:pasta+'/mat-'+n+'.png'});
 const ir=(p,path)=>p.goto(base+path,{waitUntil:'domcontentloaded'});
 async function abrir(width){
-  const p=await browser.newPage({viewport:{width,height:width===320?680:884},hasTouch:width<900,isMobile:width<900,reducedMotion:'reduce'});
+  const p=await browser.newPage({locale:l('en-US','pt-BR'),viewport:{width,height:width===320?680:884},hasTouch:width<900,isMobile:width<900,reducedMotion:'reduce'});
   p.setDefaultTimeout(16000);
   p.on('pageerror',e=>rel.erros.push(e.message));
-  p.on('response',r=>{if(r.url().startsWith(base)&&r.status()>=400)rel.erros.push(r.url())});
-  await p.context().grantPermissions(['clipboard-read','clipboard-write'],{origin:base});
+  p.on('response',r=>{if(r.url().startsWith(site)&&r.status()>=400)rel.erros.push(r.url())});
+  await p.context().grantPermissions(['clipboard-read','clipboard-write'],{origin:new URL(site).origin});
   return p;
 }
 const semCorte=async p=>assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),p.url());
@@ -47,7 +49,7 @@ async function desktop(){
   await ir(p,'/');
   await p.locator('.busca:enabled').fill('Matsynth');
   assert.equal(await p.locator('.card:visible').count(),8);
-  assert.equal(await p.locator('.convite').getAttribute('href'),'/prompts#matsynth');
+  assert.equal(await p.locator('.convite').getAttribute('href'),raiz+'/prompts#matsynth');
   assert(!await p.evaluate(()=>performance.getEntriesByType('resource').some(r=>/materiais|matsynth/.test(r.name))));
   await foto(p,'busca');
   await p.locator('.guia-mat').click();
@@ -82,7 +84,7 @@ async function desktop(){
     await p.locator('#luz').fill('135');
   }
   assert.equal(new Set(resultados).size,30,'Seis materiais e cinco visualizações por material');
-  for(const [escala,metros] of [['0.5','0,5 m'],['2','2 m'],['4','4 m']]){
+  for(const [escala,metros] of [['0.5',l('0.5 m','0,5 m')],['2','2 m'],['4','4 m']]){
     await selecionar(p,'escala',escala);
     assert.equal(await p.locator('#largura').innerText(),metros);
     assert.notEqual(await registrar(p,'casca-'+escala),rel.imagens['casca-17']);
@@ -97,7 +99,7 @@ async function desktop(){
   assert.equal(await registrar(p,'reinicio',false),inicial);
   await p.click('#girar');
   await p.click('[href="#gerar"]');
-  await p.waitForFunction(()=>document.querySelector('#girar').textContent==='Girar luz');
+  await p.waitForFunction(()=>document.querySelector('#girar').textContent===(document.documentElement.lang==='en'?'Turn light':'Girar luz'));
   await p.locator('.ped .cop').first().click();
   assert.match(await p.evaluate(()=>navigator.clipboard.readText()),/5a34614fb7f1a9ef6c55a04848bae5c9c2a77e18/);
   await p.locator('[data-volta]').click();
@@ -105,7 +107,7 @@ async function desktop(){
   await p.locator('#t-pbr h3 a').click();
   await p.locator('.contexto .guia-mat').click();
   await p.waitForURL(base+'/matsynth');
-  await p.locator('.principal [href="/glossario"]').click();
+  await p.locator('.principal [href="'+raiz+'/glossario"]').click();
   await p.locator('.busca:enabled').fill('mat synth');
   await p.locator('.resultado .guia-mat').waitFor();
   assert.equal(await p.locator('.indice a:visible').count(),7);
@@ -147,7 +149,7 @@ async function celular(width){
     await p.selectOption('#plataforma','android');
     for(const [engine,canal] of [['unity','Metallic Alpha'],['godot','ORMMaterial3D'],['unreal','DirectX'],['three','roughnessMap']]){
       await p.selectOption('#engine',engine);
-      for(const [modo,trecho] of [['adicionar','wet 0'],['corrigir','juntas salientes'],['otimizar','pico de memória']]){
+      for(const [modo,trecho] of [['adicionar','wet 0'],['corrigir',l('raised joints','juntas salientes')],['otimizar',l('peak memory','pico de memória')]]){
         await p.locator('label').filter({has:p.locator('[name=modo][value='+modo+']')}).tap();
         const texto=await p.locator('#texto').textContent();
         assert([canal,trecho,'Android','Matsynth'].every(t=>texto.includes(t)));
@@ -155,7 +157,7 @@ async function celular(width){
       }
     }
     await p.tap('.cop');
-    await p.getByText('Prompt copiado.',{exact:true}).waitFor();
+    await p.getByText(l('Prompt copied.','Prompt copiado.'),{exact:true}).waitFor();
     assert.equal(await p.evaluate(()=>navigator.clipboard.readText()),await p.locator('#texto').textContent());
     await foto(p,'prompt');
     await p.tap('#ver');

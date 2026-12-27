@@ -2,10 +2,11 @@
 import fs from 'node:fs';
 import {execFileSync} from 'node:child_process';
 import assert from 'node:assert/strict';
-import {termos} from '../src/engenharia.js';
+import {l,termos} from '../src/textos.js';
 const {chromium}=await import(process.env.PLAYWRIGHT_CORE||'playwright-core');
-const [base,pasta]=process.argv.slice(2);
-assert(base&&pasta,'Informe URL e pasta de evidências.');
+const [site,pasta]=process.argv.slice(2);
+assert(site&&pasta,'Informe URL e pasta de evidências.');
+const raiz=l('','/pt'),base=site+raiz;
 fs.mkdirSync(pasta,{recursive:true});
 const browser=await chromium.launch({executablePath:process.env.BRAVE,headless:true});
 const rel={base,data:new Date(),versao:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),
@@ -14,9 +15,9 @@ const tela=async(p,n)=>p.screenshot({path:pasta+'/'+n+'.png'});
 const url=id=>base+'/glossario#'+id;
 const aguardar=async(p,id)=>p.waitForSelector('[data-estudo="'+id+'"] canvas',{state:'visible'});
 async function abrir(w){
-  const p=await browser.newPage({viewport:{width:w,height:w>900?940:844},hasTouch:w<900,isMobile:w<900,reducedMotion:'reduce'});
+  const p=await browser.newPage({locale:l('en-US','pt-BR'),viewport:{width:w,height:w>900?940:844},hasTouch:w<900,isMobile:w<900,reducedMotion:'reduce'});
   p.on('pageerror',e=>rel.erros.push(e.message));
-  p.on('response',r=>{if(r.url().startsWith(base)&&r.status()>=400)rel.erros.push(r.url())});
+  p.on('response',r=>{if(r.url().startsWith(site)&&r.status()>=400)rel.erros.push(r.url())});
   p.setDefaultTimeout(9500);
   return p;
 }
@@ -87,7 +88,7 @@ try{
   await p.goto(url('fluxo'));
   await aguardar(p,'fluxo');
   const animar=p.locator('#fluxo [data-animar]');
-  assert.equal(await animar.textContent(),'Animar');
+  assert.equal(await animar.textContent(),l('Animate','Animar'));
   await animar.tap();
   const canvas=p.locator('canvas');
   const estado=()=>canvas.evaluate(e=>e.toDataURL());
@@ -120,7 +121,7 @@ try{
   await d.goto(url('navmesh'));await aguardar(d,'navmesh');
   await d.locator('#navmesh [data-modo]').click();await tela(d,'caminho');
   await d.goto(base+'/#q=vento');
-  await d.locator('.principal a[href="/glossario"]').click();
+  await d.locator('.principal a[href="'+raiz+'/glossario"]').click();
   await d.locator('[data-indice="cpu"]').click();
   await aguardar(d,'cpu');
   await d.locator('[data-volta]').click();

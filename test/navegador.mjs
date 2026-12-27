@@ -3,12 +3,12 @@ import { descobrir } from './caminhos.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { execFileSync } from 'node:child_process';
-import { cenas, reelURL } from '../src/cenas.js';
-import { animados } from '../src/ilustracoes.js';
+import { l, cenas, reelURL, animados } from '../src/textos.js';
 
 const { chromium }=await import(process.env.PLAYWRIGHT_CORE || 'playwright-core');
-const [base, pasta]=process.argv.slice(2);
-if(!base||!pasta)throw new Error('Informe a URL e uma pasta de evidências fora de public.');
+const [site, pasta]=process.argv.slice(2);
+const raiz=l('','/pt'), base=site+raiz;
+if(!site||!pasta)throw new Error('Informe a URL e uma pasta de evidências fora de public.');
 fs.mkdirSync(pasta,{recursive:true});
 const browser=await chromium.launch({executablePath:process.env.BRAVE,headless:true});
 const falhas=[];
@@ -31,12 +31,12 @@ async function registrarComparacao(p,id) {
   }
 }
 async function pagina(mobile) {
-  const p=await browser.newPage({viewport:mobile?{width:390,height:844}:{width:1280,height:900},
+  const p=await browser.newPage({locale:l('en-US','pt-BR'),viewport:mobile?{width:390,height:844}:{width:1280,height:900},
     isMobile:mobile,hasTouch:mobile,colorScheme:mobile?'light':'dark',reducedMotion:'reduce'});
-  await p.context().grantPermissions(['clipboard-read','clipboard-write'],{origin:base});
+  await p.context().grantPermissions(['clipboard-read','clipboard-write'],{origin:new URL(site).origin});
   p.setDefaultTimeout(12000);
   p.on('pageerror',e=>falhas.push(e.message));
-  p.on('response',r=>{if(r.url().startsWith(base)&&r.status()>=400)falhas.push(r.url())});
+  p.on('response',r=>{if(r.url().startsWith(site)&&r.status()>=400)falhas.push(r.url())});
   return p;
 }
 async function comparar(p,id) {
@@ -66,7 +66,7 @@ async function movimento(p,id) {
   const box=p.locator('[data-id="'+id+'"]');
   await box.scrollIntoViewIfNeeded();
   const botao=box.locator('.tocar');
-  assert.equal(await botao.textContent(),'Animar');
+  assert.equal(await botao.textContent(),l('Animate','Animar'));
   assert.equal(await box.locator('canvas').count(),0);
   await botao.click();
   const tela=box.locator('canvas').first();
@@ -89,8 +89,8 @@ try {
   await tamanho(p);
   await captura(p,'capa');
   assert.equal(await p.locator('.card').count(),59);
-  await descobrir(p,base,evidencias,captura);
-  await p.fill('.busca','carpas');
+  await descobrir(p,site,evidencias,captura);
+  await p.fill('.busca',l('koi','carpas'));
   assert(await p.locator('#t-carpas').isVisible());
   await p.selectOption('#area','f');
   assert.equal(await p.locator('.card:visible').count(),0);
@@ -106,7 +106,7 @@ try {
   const escolhas=['vento','foco','bioluz','carpas','fluxo'];
   for(const [i,c] of cenas.entries()){
     const id=escolhas[i],rota='/cenas/'+c.id;
-    await p.locator('#cenas a[href="'+rota+'"]').click();
+    await p.locator('#cenas a[href="'+raiz+rota+'"]').click();
     await p.waitForURL(base+rota);
     assert.equal(await p.locator('.etapas li').count(),c.etapas.length);
     assert.equal(await p.locator('h1').textContent(),c.nome);
@@ -115,7 +115,7 @@ try {
     await p.locator('.etapas img').first().evaluate(el=>el.decode());
     await captura(p,c.id);
     const etapa=c.etapas.findIndex(t=>t[3].split(' ').includes(id))+1;
-    await p.locator('#etapa-'+etapa+' a.link[href="/t/'+id+'"]').click();
+    await p.locator('#etapa-'+etapa+' a.link[href="'+raiz+'/t/'+id+'"]').click();
     await p.waitForURL(base+'/t/'+id);
     await tamanho(p);
     await comparar(p,id);
@@ -125,7 +125,7 @@ try {
     await registrarComparacao(p,id);
     await copiar(p);
     const destino=rota+'#etapa-'+etapa;
-    await p.locator('a[href="'+destino+'"]').click();
+    await p.locator('a[href="'+raiz+destino+'"]').click();
     await p.waitForURL(base+destino);
     assert.equal(await p.locator(':target').getAttribute('id'),'etapa-'+etapa);
     await p.locator('.atalhos a').first().click();
@@ -161,27 +161,27 @@ try {
     assert.equal(await desktop.locator('.card:visible').count(),count,area);
   }
   await desktop.selectOption('#area','');
-  await desktop.locator('.principal [href="/glossario"]').click();
+  await desktop.locator('.principal [href="'+raiz+'/glossario"]').click();
   await desktop.fill('.busca','PCSS');
   const linha=desktop.locator('[data-indice="pcss"]');
   await linha.focus();
   await desktop.keyboard.press('Enter');
   assert(await desktop.locator('#pcss .conceito').isVisible());
   await captura(desktop,'glossario-escuro');
-  await desktop.locator('#pcss a[href="/prompts#pcss"]').click();
+  await desktop.locator('#pcss a[href="'+raiz+'/prompts#pcss"]').click();
   await desktop.selectOption('#engine','three');
   await desktop.selectOption('#plataforma','web');
   await desktop.locator('[value=adicionar]').focus();
   await desktop.keyboard.press('ArrowRight');
   await desktop.locator('.cop').click();
   const copiado=await desktop.evaluate(()=>navigator.clipboard.readText());
-  assert(copiado.includes('Three.js')&&copiado.includes('Navegador')&&copiado.includes('bloqueador encontrado'));
+  assert(copiado.includes('Three.js')&&copiado.includes(l('Browser','Navegador'))&&copiado.includes(l('blocker that was found','bloqueador encontrado')));
   await captura(desktop,'prompt-escuro');
   await ir(desktop,'/');
-  await desktop.fill('.busca','vento');
+  await desktop.fill('.busca',l('wind','vento'));
   await desktop.locator('#t-vento .mais').click();
   await desktop.waitForSelector('canvas');
-  assert.equal(await desktop.locator('.tocar').textContent(),'Pausar');
+  assert.equal(await desktop.locator('.tocar').textContent(),l('Pause','Pausar'));
   await desktop.locator('.tocar').click();
   const rect=await desktop.locator('.cmp').boundingBox();
   await desktop.mouse.move(rect.x+rect.width*.32,rect.y+50);
