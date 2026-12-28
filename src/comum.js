@@ -11,6 +11,8 @@ if(retorno && origem && history.length>1) {
   const url = new URL(origem);
   if(url.origin===location.origin && pagina(url)!==pagina(location)) {
     retorno.href=url.href;
+    const todos=document.querySelector('.todos-problemas');
+    if(todos&&pagina(url)==='/design'&&!url.hash)todos.remove();
     retorno.textContent='← '+(pagina(url)==='/'?l('Back to the library','Voltar à biblioteca'):
       pagina(url)==='/glossario'?l('Back to the glossary','Voltar ao glossário'):pagina(url)==='/prompts'?l('Back to the prompt','Voltar ao prompt'):
       pagina(url).startsWith('/design')?l('Back to game design','Voltar ao design de jogos'):

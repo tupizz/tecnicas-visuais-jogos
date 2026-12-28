@@ -59,5 +59,101 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
     <path d="M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12Z"/>
   </svg></button>
 </nav><a class="topo" data-volta href="/">← Library</a><a class="topo todos-problemas" href="/design">All problems ↗</a>
-<h1>I keep missing the landing</h1><p class="resumo">Separate steering, jump timing and room to land.</p></main>
+<h1>I keep missing the landing</h1><p class="resumo">Separate steering, jump timing and room to land.</p>
+      <div class="caderno">
+        <nav aria-label="On this page">
+
+          <a href="#eixo">Check what reaches the steering code</a><a href="#freio">Plot press, hold and release</a><a href="#margem">Measure usable room</a><a href="#vetor">Draw heading and velocity separately</a><a href="#salto">Test both edges of a jump</a><a href="#destino">Show the exit before locking the path</a><a href="#piso">Give depth a reference on the floor</a><a href="#terreno">Tune the turn before scoring it</a>
+          <a href="/design#capitulos">Find a chapter ↗</a>
+        </nav>
+        <div><article id="eixo">
+    <h2><a href="#eixo">Check what reaches the steering code</a></h2>
+    <div class="origem"><a href="/design#sellers-6">Sellers 6</a> <a href="/design#swink-5">Swink 5</a> <a href="/design#swink-6">Swink 6</a></div>
+    <div class="trecho"><h3>From the reading</h3><p data-parte="ideia">A key, a thumb on glass and a stick expose different ranges, combinations and precision.</p></div>
+    <div class="trecho"><h3>Try it</h3><p data-parte="fazer">Log the raw stick vector at rest and through a slow circle. For length r and dead zone d below 1, output zero if r ≤ d. Otherwise multiply the unit direction by min(1, (r − d)/(1 − d)). Map touch displacement to the same range and log key press duration separately.</p></div>
+    <div class="trecho"><h3>Check</h3><p data-parte="teste">With d = 0.2, a 0.1 drift should disappear and 0.6 should yield 0.5. Try a slight turn while braking on all three devices. Compare the first correction distance and missed combinations.</p></div>
+    <div class="trecho"><h3>Watch for</h3><p data-parte="limite">A larger zone can erase intentional fine movement. A digital key cannot report half pressure.</p></div>
+    <aside aria-label="Related work"><p><a href="https://docs.godotengine.org/en/stable/tutorials/inputs/controllers_gamepads_joysticks.html">Godot ↗</a> · The controller guide explains drift and the circular dead zone in get_vector.</p></aside>
+    <div class="recursos"><a href="/glossario#quaternion">Quaternion rotation ↗</a></div>
+    <p class="proxima">Next question → <a href="/design/controle#freio">Plot press, hold and release</a></p>
+  </article>
+<article id="freio">
+    <h2><a href="#freio">Plot press, hold and release</a></h2>
+    <div class="origem"><a href="/design#sellers-5">Sellers 5</a> <a href="/design#swink-7">Swink 7</a></div>
+    <div class="trecho"><h3>From the reading</h3><p data-parte="ideia">The first visible response, the time to reach top speed and the last stretch of braking can each change the impression of weight.</p></div>
+    <div class="trecho"><h3>Try it</h3><p data-parte="fazer">On the track, hold 750 ms. At 16 m/s² the first half second covers 2 m. The next quarter at 8 m/s adds 2 m. For steady braking b, add v²/(2b). With b = 8, A needs 4 more metres.</p></div>
+    <div class="trecho"><h3>Check</h3><p data-parte="teste">Move the wall to 16 m and lower B to 4 m/s². Expect 12 m total. In your game, plot speed on ground and in air. Compare one held second with five short taps in that second.</p></div>
+    <div class="trecho"><h3>Watch for</h3><p data-parte="limite">A fresh impulse on each tap can reward button mashing. A wall can hide the true stopping distance.</p></div>
+
+    <div class="recursos"><a href="/design/atraso#ensaio">Braking track ↗</a><a href="/glossario#passo">Simulation step ↗</a></div>
+    <p class="proxima">Next question → <a href="/design/controle#margem">Measure usable room</a></p>
+  </article>
+<article id="margem">
+    <h2><a href="#margem">Measure usable room</a></h2>
+    <div class="origem"><a href="/design#swink-7">Swink 7</a> <a href="/design#swink-8">Swink 8</a></div>
+    <div class="trecho"><h3>From the reading</h3><p data-parte="ideia">Speed gains meaning from scale, clearances and contact rules.</p></div>
+    <div class="trecho"><h3>Try it</h3><p data-parte="fazer">Measure from the front of the collision shape to the wall. At 8 m/s with 8 m/s² braking, 3 m of clearance leaves a 1 m shortfall. Widen the lane before changing the controller.</p></div>
+    <div class="trecho"><h3>Check</h3><p data-parte="teste">Replay a grazing hit. Keep the lane fixed this time. Compare stopping completely with removing only the inward normal velocity. Count contacts and measure time to recover direction.</p></div>
+    <div class="trecho"><h3>Watch for</h3><p data-parte="limite">Sliding can skip the cost of a bad turn. A wider painted road helps only if the collision boundary follows.</p></div>
+
+    <div class="recursos"><a href="/glossario#colisao">Collision layers ↗</a><a href="/design/atraso#ensaio">Braking track ↗</a></div>
+    <p class="proxima">Next question → <a href="/design/impacto#contato">Attach the cue to confirmed contact</a></p>
+  </article>
+<article id="vetor">
+    <h2><a href="#vetor">Draw heading and velocity separately</a></h2>
+    <div class="origem"><a href="/design#swink-7">Swink 7</a> <a href="/design#swink-12">Swink 12</a></div>
+    <div class="trecho"><h3>From the reading</h3><p data-parte="ideia">The Asteroids study invites a question about inertia. How far can a body drift while facing its target?</p></div>
+    <div class="trecho"><h3>Try it</h3><p data-parte="fazer">Give a probe an eastward speed of 4 m/s. Turn its nose north and add 2 m/s² of thrust for one second. Draw the nose and the velocity vector with different tips.</p></div>
+    <div class="trecho"><h3>Check</h3><p data-parte="teste">Without drag, expect velocity (4, 2) m/s. Try direct steering at the same speed limit in the same arena. Compare how early players begin to countersteer.</p></div>
+    <div class="trecho"><h3>Watch for</h3><p data-parte="limite">Turning to face home can keep carrying you away. A direction arrow alone may teach the wrong braking rule.</p></div>
+
+    <div class="recursos"><a href="/glossario#quaternion">Quaternion rotation ↗</a></div>
+    <p class="proxima">Next question → <a href="/design/controle#terreno">Tune the turn before scoring it</a></p>
+  </article>
+<article id="salto">
+    <h2><a href="#salto">Test both edges of a jump</a></h2>
+    <div class="origem"><a href="/design#swink-4">Swink 4</a> <a href="/design#swink-8">Swink 8</a> <a href="/design#swink-13">Swink 13</a></div>
+    <div class="trecho"><h3>From the reading</h3><p data-parte="ideia">The Super Mario Brothers study separates gesture length from the space available to land.</p></div>
+    <div class="trecho"><h3>Try it</h3><p data-parte="fazer">Launch a bead with fixed upward speed. On early release, halve only its remaining upward speed. Test stronger downward gravity separately. Mark the legal landing interval for the centre of the bead after subtracting its radius at both edges.</p></div>
+    <div class="trecho"><h3>Check</h3><p data-parte="teste">Compare 60 and 240 ms holds on two widths. Then try a six-tick grace window after leaving and a separate six-tick queue before landing. Test at ticks 5, 6 and 7 with an inclusive boundary. Consume once and clear on respawn.</p></div>
+    <div class="trecho"><h3>Watch for</h3><p data-parte="limite">These windows change legal actions and can open shortcuts. A trail changes what the player can see.</p></div>
+    <aside aria-label="Related work"><p><a href="https://maddythorson.medium.com/celeste-forgiveness-31e4a40399f1">Maddy Thorson · Celeste ↗</a> · In Celeste a jump can still start just after leaving a ledge. Pressing and holding just before landing can trigger it on landing.</p></aside>
+    <div class="recursos"><a href="/prompts#pulo">Prompt · Jump ↗</a><a href="/glossario#colisao">Collision layers ↗</a></div>
+    <p class="proxima">Next question → <a href="/design/controle#piso">Give depth a reference on the floor</a></p>
+  </article>
+<article id="destino">
+    <h2><a href="#destino">Show the exit before locking the path</a></h2>
+    <div class="origem"><a href="/design#swink-4">Swink 4</a> <a href="/design#swink-14">Swink 14</a></div>
+    <div class="trecho"><h3>From the reading</h3><p data-parte="ideia">The Bionic Commando study makes a directed path worth testing even when the player cannot steer halfway through.</p></div>
+    <div class="trecho"><h3>Try it</h3><p data-parte="fazer">Build a one-way rail with preview, ride and release states. During preview let the camera frame the landing. Sweep the full body along each segment and mark the first blocked segment. Define whether a moving obstruction stops the ride or returns it to the start.</p></div>
+    <div class="trecho"><h3>Check</h3><p data-parte="teste">Place a beam just outside the initial view. Ask where the ride ends before the player commits. Compare prediction errors with the preview on and off.</p></div>
+    <div class="trecho"><h3>Watch for</h3><p data-parte="limite">A ray through the centre can clear a beam that clips a shoulder. Moving the camera too soon may hide the starting hazard.</p></div>
+
+    <div class="recursos"><a href="/glossario#fsm">Finite state machine ↗</a><a href="/glossario#raio">Ray query ↗</a></div>
+    <p class="proxima">Next question → <a href="/design/atraso#fila">Give a command one owner</a></p>
+  </article>
+<article id="piso">
+    <h2><a href="#piso">Give depth a reference on the floor</a></h2>
+    <div class="origem"><a href="/design#swink-8">Swink 8</a> <a href="/design#swink-15">Swink 15</a></div>
+    <div class="trecho"><h3>From the reading</h3><p data-parte="ideia">The Super Mario 64 study links camera-relative direction to judging a landing in depth.</p></div>
+    <div class="trecho"><h3>Try it</h3><p data-parte="fazer">Project camera forward onto the floor, normalize it and combine it with camera right for steering. Keep the last valid horizontal heading when looking straight down. Cast down from the body for a position marker independent of light direction.</p></div>
+    <div class="trecho"><h3>Check</h3><p data-parte="teste">Rotate the camera a quarter turn. Keep the pad width and jump fixed. Record landing error in centimetres with and without the marker. Move the light and check that the cast shadow moves while the marker stays under the body.</p></div>
+    <div class="trecho"><h3>Watch for</h3><p data-parte="limite">A marker shows current projection, not the future landing. Hide it over a gap and test stacked floors.</p></div>
+
+    <div class="recursos"><a href="/t/sombra">Soft sun shadows ↗</a><a href="/t/pcss">Variable penumbra ↗</a><a href="/glossario#raio">Ray query ↗</a></div>
+    <p class="proxima">Next question → <a href="/design/impacto#peso">Change the finish, keep the mass</a></p>
+  </article>
+<article id="terreno">
+    <h2><a href="#terreno">Tune the turn before scoring it</a></h2>
+    <div class="origem"><a href="/design#sellers-12">Sellers 12</a> <a href="/design#swink-1">Swink 1</a> <a href="/design#swink-16">Swink 16</a></div>
+    <div class="trecho"><h3>From the reading</h3><p data-parte="ideia">The Raptor Safari study puts the pleasure of a manoeuvre before its reward.</p></div>
+    <div class="trecho"><h3>Try it</h3><p data-parte="fazer">Try a sled on a tight loop. On contact, damp lateral speed with v = v × exp(−c × dt), dt in seconds and c in inverse seconds. Compare c = 1 and 8 with the same throttle. Test suspension damping over a bump separately.</p></div>
+    <div class="trecho"><h3>Check</h3><p data-parte="teste">Mark the widest drift on loose and grippy surfaces. Ask for another lap before scoring. Then award points for a clean exit and see if the chosen line changes.</p></div>
+    <div class="trecho"><h3>Watch for</h3><p data-parte="limite">Too much grip can erase the manoeuvre. A glossy map in Matsynth changes the pictured surface only. Set physical grip separately.</p></div>
+
+    <div class="recursos"><a href="/matsynth">Matsynth ↗</a><a href="/t/desgaste">Worn paint and rust ↗</a></div>
+    <p class="proxima">Next question → <a href="/design/teste#diagnostico">Turn “heavy” into a testable claim</a></p>
+  </article></div>
+      </div>
+      <footer><a href="/design">← Game design and engineering</a></footer></main>
 <script src="/comum.js"></script></body></html>

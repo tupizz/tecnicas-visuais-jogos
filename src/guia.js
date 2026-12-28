@@ -3,6 +3,8 @@ import {
   situacoes, modos, engines, plataformas, outroTermo
 } from './textos.js';
 
+import { relacionadas } from './design/leitura.js';
+
 const opcoes = lista => Object.entries(lista).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
 const nome = id => situacoes[id]?.[0] || ids[id][2];
 const favoritos = [['vento',l('Windy grass','Vento no capim')],['piso',l('Flickering floor','Piso piscando')],['floresta',l('Stuttering forest','Floresta travando')]];
@@ -43,7 +45,7 @@ export const descoberta = `<section id="tecnicas" aria-label="${l('Search the li
 </section>`;
 export function termosDaFicha(id) {
   const lista=termos.filter(t=>t.fichas.includes(id));
-  return `<section class="contexto"><h2>${l('Terms for this technique','Termos desta técnica')}</h2>${fichasMat.has(id)?guiaMat:""}
+  return `<section class="contexto">${relacionadas('t/'+id)}<h2>${l('Terms for this technique','Termos desta técnica')}</h2>${fichasMat.has(id)?guiaMat:""}
     ${lista.map(t=>`<details><summary>${t.pt} <span>${t.en}</span></summary><p>${t.definicao}</p>
     <a href="/glossario#${t.id}">${l('Example and in-game test','Exemplo e teste no jogo')}</a></details>`).join('')}</section>`;
 }
@@ -81,7 +83,7 @@ function verbete(t) {
     <div class="descricao"><span class="tipo">[ ${l('Teaching simulation','Simulação didática')} ]</span>
     ${experimento(t.id,t.area)}
     <div class="conceito"><p>${t.definicao}</p><h3>${l('In the game','No jogo')}</h3><p>${t.exemplo}</p><h3>${l('How to check','Como conferir')}</h3><p>${t.teste}</p>
-    <p class="links">${t.fichas.map(comparar).join(' ')}</p>
+    <p class="links">${[t.fichas.map(comparar).join(' '),relacionadas('glossario#'+t.id)].filter(Boolean).join(' ')}</p>
     ${termosMat.has(t.id)?guiaMat:''}<p>${prompt(id,l('Build a prompt','Montar prompt')+' · '+nome(id))}</p>
     <div class="referencia"><a href="${url}" target="_blank" rel="noopener">${fonte} ↗</a><span class="mu">${l('In English','Em inglês')}</span><a href="#${t.id}">${l('Link to this term','Link deste termo')}</a></div></div></div></details>`;
 }

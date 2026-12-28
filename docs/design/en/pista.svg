@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="270" viewBox="0 0 960 270" font-family="monospace" font-size="22">
+  <title>The same press, two braking strengths</title>
+  <rect width="960" height="270" rx="8" fill="#101c30"/>
+  <g fill="#ffffff">
+    <text x="72" y="43">Start</text>
+    <text x="360" y="43" text-anchor="middle">Release at 750 ms</text>
+    <text x="720" y="43">Wall</text>
+    <path d="M360 55V212M720 55V212" stroke="#e1edff" stroke-width="2"/>
+    <text x="72" y="247">0 m</text>
+    <text x="360" y="247" text-anchor="middle">4 m</text>
+    <text x="720" y="247" text-anchor="middle">9 m</text>
+  </g>
+  <g transform="translate(0 82)">
+    <text x="22" y="18" fill="#ffce87" font-size="25">A</text>
+    <path d="M72 10H720" stroke="#43556c" stroke-width="26"/>
+    <path d="M72 10H360" stroke="#ffce87" stroke-width="9"/>
+    <path d="M360 10H648" stroke="#ffce87" stroke-dasharray="7 5" stroke-width="9"/>
+    <circle cx="648" cy="10" r="13" fill="#ffce87" stroke="#101c30" stroke-width="4"/>
+    <text x="750" y="18" fill="#ffce87">Stop · 8 m</text>
+    <text x="386" y="51" fill="#e1edff">Brake · 8 m/s²</text>
+  </g>
+  <g transform="translate(0 160)">
+    <text x="22" y="18" fill="#51f7bd" font-size="25">B</text>
+    <path d="M72 10H720" stroke="#43556c" stroke-width="26"/>
+    <path d="M72 10H360" stroke="#51f7bd" stroke-width="9"/>
+    <path d="M360 10H720" stroke="#51f7bd" stroke-dasharray="7 5" stroke-width="9"/>
+    <circle cx="720" cy="10" r="13" fill="#51f7bd" stroke="#101c30" stroke-width="4"/>
+    <text x="750" y="18" fill="#51f7bd">Hit · 9 m</text>
+    <text x="386" y="51" fill="#e1edff">Brake · 6 m/s²</text>
+  </g>
+</svg>

@@ -151,9 +151,14 @@ function filtrar(salvar=true) {
   if(home){
     const guia=um('.entrada');
     let achados=0;
+    const consulta=ajustar(valor).replace(/\b(chapter|ch|capitulo|cap) /,'');
     for(const link of guia.querySelectorAll('[data-chaves]')){
       const palavras=ajustar(link.dataset.chaves+' '+link.dataset.nome).split(' ');
-      const bate=partes.length&&termos.length&&termos.every(t=>palavras.some(p=>p.startsWith(t)));
+      const capitulos=link.dataset.indice.split('|');
+      const capitulo=capitulos.find(c=>c.split('#')[0]===consulta);
+      link.setAttribute('href',link.getAttribute('href').split('#')[0]+(capitulo?'#'+capitulo.split('#')[1]:''));
+      const livro=capitulos.some(c=>c.split(' ')[0]===consulta);
+      const bate=capitulo||livro||termos.length&&termos.every(t=>palavras.some(p=>p.startsWith(t)));
       link.hidden=params.size?!bate:!link.dataset.lab;
       link.textContent=params.size?link.dataset.nome:link.dataset.curto;
       if(bate)achados++;

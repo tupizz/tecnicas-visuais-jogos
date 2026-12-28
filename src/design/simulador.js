@@ -16,11 +16,13 @@ const svg=arte=>`<svg viewBox="0 0 600 240" width="600" height="240" xmlns="http
 const texto=(x,y,s,cor='#ffffff')=>`<text x="${x}" y="${y}" fill="${cor}">${s}</text>`;
 const a='#ffce87', b='#51f7bd';
 function tabela(titulo,colunas,linhas){
+  const deslocamento=historico.firstElementChild?.scrollLeft||0;
   historico.innerHTML=`<div tabindex="0" role="region" aria-label="${titulo}"><table>
     <caption>${titulo}</caption>
     <thead><tr>${colunas.map(c=>`<th scope="col">${c}</th>`).join('')}</tr></thead>
     <tbody>${linhas.map(([primeiro,...resto])=>`<tr><th scope="row">${primeiro}</th>${resto.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody>
     </table></div>`;
+  historico.firstElementChild.scrollLeft=deslocamento;
 }
 
 function oficina(opcoes){
@@ -54,10 +56,10 @@ function premios({intervalo:n,sequencia:k}){
     `<path stroke="#8191a5" d="M15 202H585"/><path stroke="#48546b" d="M15 52H585M15 127H585"/>
     <rect x="${14+(k-1)*36}" y="42" width="35" height="195" fill="none" stroke="#fff"/>`+
     dados.map(([i,u,v])=>barra(i*36-18,u,a)+barra(i*36-4,v,b)+texto(i*36-11,228,i)).join(''));
-  medidas.innerHTML=valor(l('A · First ','A · Início ')+k,pct(Number(k<n)))+
-    valor(l('B · First ','B · Início ')+k,pct(inicio))+
-    valor(l('A · Anywhere','A · Em 16'),pct(Number(k<n)))+
-    valor(l('B · Anywhere','B · Em 16'),pct(qualquer));
+  medidas.innerHTML=valor(l('A · First ','A · Primeiras ')+k,pct(Number(k<n)))+
+    valor(l('B · First ','B · Primeiras ')+k,pct(inicio))+
+    valor(l('A · Anywhere','A · Em qualquer ponto'),pct(Number(k<n)))+
+    valor(l('B · Anywhere','B · Em qualquer ponto'),pct(qualquer));
   tabela(l('Still waiting for the first prize','Ainda sem o primeiro prêmio'),[l('Attempts','Tentativas'),'A','B'],
     dados.map(([i,u,v])=>[i,pct(u),pct(v)]));
 }
@@ -91,7 +93,7 @@ function garagem(){
     <path stroke="white" stroke-width="2" stroke-dasharray="3 5" d="M306 55V207"/>
     <path fill="white" d="M297 46h18l-9 10z"/>
     <path class="barreira" stroke="#ff996f" stroke-width="9" d="M9 64V201"/>
-    ${repetir(9,i=>texto(x(i*2)-6,228,i*2))}${texto(580,228,'m')}`);
+    ${repetir(9,i=>texto(x(i*2)-6,228,i*2))}${texto(586,228,'m')}`);
   const carros=figura.querySelectorAll('.veiculo');
   const marcas=figura.querySelectorAll('.marca');
   const barreira=figura.querySelector('.barreira');
@@ -111,7 +113,7 @@ function garagem(){
   }
   function resultado(){
     medidas.innerHTML=modelos.map((m,i)=>valor((i?'B':'A')+' · '+(m.contato?l('Contact','Contato'):l('Stop','Parada')),
-      num(m.fim)+' m · '+num(m.tempo,0)+' ms')).join('');
+      num(m.fim)+' m <small>'+num(m.tempo,0)+' ms</small>')).join('');
   }
   function cancelar(){
     cancelAnimationFrame(quadro);

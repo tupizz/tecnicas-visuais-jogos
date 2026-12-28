@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Design e engenharia de jogos · Técnicas visuais para jogos</title>
-
+<link rel="modulepreload" href="/design/indice.js">
 
 <link rel="canonical" href="https://tecnicas-visuais-jogos.vercel.app/pt/design"><link rel="alternate" hreflang="en" href="https://tecnicas-visuais-jogos.vercel.app/design"><link rel="alternate" hreflang="pt-BR" href="https://tecnicas-visuais-jogos.vercel.app/pt/design"><link rel="alternate" hreflang="x-default" href="https://tecnicas-visuais-jogos.vercel.app/design">
 <style>
@@ -59,11 +59,70 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
     <path d="M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12Z"/>
   </svg></button>
 </nav><a class="topo" data-volta href="/pt/">← Biblioteca</a>
-<h1>Design e engenharia de jogos</h1><nav class="percursos" aria-label="Problemas"><a href="/pt/design/atraso">
-    <span>01</span><strong>O comando demora a responder</strong><span>Repita um gesto. Quando o jogo o reconheceu? Quando o mundo mudou?</span><b aria-hidden="true">↗</b></a><a href="/pt/design/controle">
-    <span>02</span><strong>Eu erro a curva ou o pouso</strong><span>Separe direção, tempo de salto e espaço para pousar.</span><b aria-hidden="true">↗</b></a><a href="/pt/design/impacto">
-    <span>03</span><strong>O impacto parece fraco</strong><span>Mantenha a colisão e varie o sinal, o material ou o custo.</span><b aria-hidden="true">↗</b></a><a href="/pt/design/economia">
-    <span>04</span><strong>A economia trava ou dispara</strong><span>Acompanhe uma compra ao longo de doze turnos de produção e gastos.</span><b aria-hidden="true">↗</b></a><a href="/pt/design/sorte">
-    <span>05</span><strong>A média esconde uma espera longa</strong><span>Compare um prêmio regular e um aleatório com a mesma frequência média.</span><b aria-hidden="true">↗</b></a><a href="/pt/design/teste">
-    <span>06</span><strong>Qual versão funciona melhor?</strong><span>Transforme um palpite num teste que a equipe possa repetir.</span><b aria-hidden="true">↗</b></a></nav></main>
-<script src="/comum.js"></script></body></html>
+<h1>Design e engenharia de jogos</h1><nav class="livros" aria-label="Por livro">
+    <a href="#capitulos">Buscar um capítulo ↓</a>
+    <a href="#sellers">Michael Sellers · 12</a><a href="#swink">Steve Swink · 19</a>
+  </nav>
+  <nav class="percursos" aria-label="Por problema"><a href="/pt/design/atraso">
+    <svg width="68" height="52" viewBox="0 0 68 52" aria-hidden="true"><path d="M4 24h20m8 0h32M4 37h35m8 0h17M24 18v12m15 1v12" stroke="currentColor" stroke-width="2.5" fill="none"/></svg>
+    <strong>O comando demora a responder</strong><span>Repita um gesto. Quando o jogo o reconheceu? Quando o mundo mudou?</span><b aria-hidden="true">↗</b></a><a href="/pt/design/controle">
+    <svg width="68" height="52" viewBox="0 0 68 52" aria-hidden="true"><path d="M4 38Q30 -19 54 34M42 37h23M4 38h11M48 30l6 4 1-7" stroke="currentColor" stroke-width="2.5" fill="none"/></svg>
+    <strong>Eu erro a curva ou o pouso</strong><span>Separe direção, tempo de salto e espaço para pousar.</span><b aria-hidden="true">↗</b></a><a href="/pt/design/impacto">
+    <svg width="68" height="52" viewBox="0 0 68 52" aria-hidden="true"><path d="M6 27h23m-7-7 7 7-7 7M42 8v38m-5-32-6-7m6 33-6 6m19-26 9-9m-9 23 9 9" stroke="currentColor" stroke-width="2.5" fill="none"/></svg>
+    <strong>O impacto parece fraco</strong><span>Mantenha a colisão e varie o sinal, o material ou o custo.</span><b aria-hidden="true">↗</b></a><a href="/pt/design/economia">
+    <svg width="68" height="52" viewBox="0 0 68 52" aria-hidden="true"><path d="M5 39h57M5 31l11-7 11 8 11-12 10 4L62 6m-10 0h10v10" stroke="currentColor" stroke-width="2.5" fill="none"/></svg>
+    <strong>A economia trava ou dispara</strong><span>Acompanhe uma compra ao longo de doze turnos de produção e gastos.</span><b aria-hidden="true">↗</b></a><a href="/pt/design/sorte">
+    <svg width="68" height="52" viewBox="0 0 68 52" aria-hidden="true"><path d="M6 39V8m9 31V14m9 25V20m9 19V24m9 15V28m9 11v-8m9 8v-5" stroke="currentColor" stroke-width="2.5" fill="none"/></svg>
+    <strong>A média esconde uma espera longa</strong><span>Compare um prêmio regular e um aleatório com a mesma frequência média.</span><b aria-hidden="true">↗</b></a><a href="/pt/design/teste">
+    <svg width="68" height="52" viewBox="0 0 68 52" aria-hidden="true"><path d="M5 26h14l15-15h23m-6-6 6 6-6 6M19 26l15 15h23m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2.5" fill="none"/></svg>
+    <strong>Qual versão funciona melhor?</strong><span>Transforme um palpite num teste que a equipe possa repetir.</span><b aria-hidden="true">↗</b></a></nav>
+  <section id="capitulos">
+    <h2>Buscar um capítulo</h2>
+    <p class="mu">As perguntas, experiências e medidas de referência são propostas do guia. Os números indicam capítulos das primeiras edições. Para Game Feel, seguimos o índice impresso no Google Livros. A ficha da editora traz outra divisão.</p>
+    <div class="procurar" hidden>
+      <input type="search" maxlength="120" autocomplete="off" aria-label="Buscar um capítulo" placeholder="Tente Swink 13 ou pouso">
+      <button type="button">Limpar</button>
+    </div>
+    <p role="status"></p>
+    <section class="livro" id="sellers">
+    <h3>Michael Sellers</h3>
+    <p><a href="https://www.pearson.com/en-us/subject-catalog/p/advanced-game-design-a-systems-approach/P200000009594" lang="en">Advanced Game Design: A Systems Approach</a> · Addison-Wesley, primeira edição</p>
+    <ol><li id="sellers-1" data-chaves="Michael Sellers 1 Compare partidas com uma unidade de diferença">
+        <a href="/pt/design/economia#limiar"><b>1</b><span lang="en">Foundations of Systems</span><strong>Uma unidade a mais muda a partida inteira?</strong></a></li><li id="sellers-2" data-chaves="Michael Sellers 2 Feche um turno antes de mexer no preço">
+        <a href="/pt/design/economia#saldo"><b>2</b><span lang="en">Defining Systems</span><strong>Para onde foi o estoque que sumiu?</strong></a></li><li id="sellers-3" data-chaves="Michael Sellers 3 Siga um toque até a próxima decisão">
+        <a href="/pt/design/atraso#previsao"><b>3</b><span lang="en">Foundations of Games and Game Design</span><strong>Dá para prever o efeito do comando?</strong></a></li><li id="sellers-4" data-chaves="Michael Sellers 4 Tire a escolha do meio da curva">
+        <a href="/pt/design/atraso#pausa"><b>4</b><span lang="en">Interactivity and Fun</span><strong>Fazer a curva atrapalha a escolha da compra?</strong></a></li><li id="sellers-5" data-chaves="Michael Sellers 5 Transforme “pesado” numa hipótese verificável">
+        <a href="/pt/design/teste#diagnostico"><b>5</b><span lang="en">Working as a Systemic Game Designer</span><strong>Vale ajustar o carro ou mudar o objetivo?</strong></a></li><li id="sellers-6" data-chaves="Michael Sellers 6 Encontre o movimento que cabe no polegar">
+        <a href="/pt/design/teste#alcance"><b>6</b><span lang="en">Designing the Whole Experience</span><strong>Que ações cabem sob um polegar?</strong></a></li><li id="sellers-7" data-chaves="Michael Sellers 7 Procure o caminho de volta à causa">
+        <a href="/pt/design/economia#ciclos"><b>7</b><span lang="en">Creating Game Loops</span><strong>Que compra ajuda a pagar a próxima?</strong></a></li><li id="sellers-8" data-chaves="Michael Sellers 8 Defina quem consome o comando">
+        <a href="/pt/design/atraso#fila"><b>8</b><span lang="en">Defining Game Parts</span><strong>Um comando pode disparar duas vezes?</strong></a></li><li id="sellers-9" data-chaves="Michael Sellers 9 Conte as sequências que alguém pode enfrentar">
+        <a href="/pt/design/sorte#serie"><b>9</b><span lang="en">Game Balance Methods</span><strong>Qual a chance de passar várias rodadas sem ganhar?</strong></a></li><li id="sellers-10" data-chaves="Michael Sellers 10 Calcule o custo da próxima escolha">
+        <a href="/pt/design/sorte#preco"><b>10</b><span lang="en">Game Balance Practice</span><strong>Quando a melhoria se paga?</strong></a></li><li id="sellers-11" data-chaves="Michael Sellers 11 Entregue à equipe um comportamento verificável">
+        <a href="/pt/design/teste#contrato"><b>11</b><span lang="en">Working as a Team</span><strong>Quem confere se o sinal acompanha a colisão?</strong></a></li><li id="sellers-12" data-chaves="Michael Sellers 12 Observe a primeira tentativa antes de ensinar">
+        <a href="/pt/design/teste#tentativa"><b>12</b><span lang="en">Making Your Game Real</span><strong>O que nos faria abandonar este protótipo?</strong></a></li></ol>
+  </section><section class="livro" id="swink">
+    <h3>Steve Swink</h3>
+    <p><a href="https://www.routledge.com/Game-Feel/Swink/p/book/9780123743282" lang="en">Game Feel: A Game Designer’s Guide to Virtual Sensation</a> · CRC Press, primeira edição, 2008 · <a href="https://books.google.com/books/about/Game_Feel.html?id=3oFjDwAAQBAJ">Índice impresso</a></p>
+    <ol><li id="swink-1" data-chaves="Steve Swink 1 Encontre o movimento que cabe no polegar">
+        <a href="/pt/design/teste#alcance"><b>1</b><span lang="en">Defining Game Feel</span><strong>Dá vontade de dirigir de novo com a pista vazia?</strong></a></li><li id="swink-2" data-chaves="Steve Swink 2 Separe o tempo da simulação e o da imagem">
+        <a href="/pt/design/atraso#passo"><b>2</b><span lang="en">Game Feel and Human Perception</span><strong>O atraso veio do quadro ou da correção?</strong></a></li><li id="swink-3" data-chaves="Steve Swink 3 Siga um toque até a próxima decisão">
+        <a href="/pt/design/atraso#previsao"><b>3</b><span lang="en">The Game Feel Model of Interactivity</span><strong>Em que ponto a ação se perdeu?</strong></a></li><li id="swink-4" data-chaves="Steve Swink 4 Defina quem consome o comando">
+        <a href="/pt/design/atraso#fila"><b>4</b><span lang="en">Mechanics of Game Feel</span><strong>Em que fase ainda dá para cancelar?</strong></a></li><li id="swink-5" data-chaves="Steve Swink 5 Transforme “pesado” numa hipótese verificável">
+        <a href="/pt/design/teste#diagnostico"><b>5</b><span lang="en">Beyond Intuition: Metrics for Game Feel</span><strong>O que medir quando a direção parece pesada?</strong></a></li><li id="swink-6" data-chaves="Steve Swink 6 Confira o que chega à direção">
+        <a href="/pt/design/controle#eixo"><b>6</b><span lang="en">Input Metrics</span><strong>Quanto do gesto pequeno passa pela zona morta?</strong></a></li><li id="swink-7" data-chaves="Steve Swink 7 Desenhe o toque, a sustentação e a soltura">
+        <a href="/pt/design/controle#freio"><b>7</b><span lang="en">Response Metrics</span><strong>O que muda na hora de soltar?</strong></a></li><li id="swink-8" data-chaves="Steve Swink 8 Meça o espaço útil">
+        <a href="/pt/design/controle#margem"><b>8</b><span lang="en">Context Metrics</span><strong>Quanto espaço sobra na curva?</strong></a></li><li id="swink-9" data-chaves="Steve Swink 9 Vincule o sinal ao contato confirmado">
+        <a href="/pt/design/impacto#contato"><b>9</b><span lang="en">Polish Metrics</span><strong>O sinal veio junto com o contato?</strong></a></li><li id="swink-10" data-chaves="Steve Swink 10 Troque a superfície e mantenha a massa">
+        <a href="/pt/design/impacto#peso"><b>10</b><span lang="en">Metaphor Metrics</span><strong>O acabamento faz o mesmo corpo parecer mais pesado?</strong></a></li><li id="swink-11" data-chaves="Steve Swink 11 Mude o custo da mesma batida">
+        <a href="/pt/design/impacto#risco"><b>11</b><span lang="en">Rules Metrics</span><strong>Uma penalidade muda o caminho?</strong></a></li><li id="swink-12" data-chaves="Steve Swink 12 Desenhe rumo e velocidade em separado">
+        <a href="/pt/design/controle#vetor"><b>12</b><span lang="en">Asteroids</span><strong>Para onde o corpo se move de fato?</strong></a></li><li id="swink-13" data-chaves="Steve Swink 13 Teste as duas bordas do salto">
+        <a href="/pt/design/controle#salto"><b>13</b><span lang="en">Super Mario Brothers</span><strong>Como o toque curto afeta o pouso?</strong></a></li><li id="swink-14" data-chaves="Steve Swink 14 Mostre a saída antes de fixar o caminho">
+        <a href="/pt/design/controle#destino"><b>14</b><span lang="en">Bionic Commando</span><strong>Dá para ver a saída antes de se comprometer?</strong></a></li><li id="swink-15" data-chaves="Steve Swink 15 Dê uma referência de profundidade no chão">
+        <a href="/pt/design/controle#piso"><b>15</b><span lang="en">Super Mario 64</span><strong>Uma marca no chão ajuda a perceber a profundidade?</strong></a></li><li id="swink-16" data-chaves="Steve Swink 16 Ajuste a curva antes de dar pontos">
+        <a href="/pt/design/controle#terreno"><b>16</b><span lang="en">Raptor Safari</span><strong>A mesma curva funciona em terreno solto?</strong></a></li><li id="swink-17" data-chaves="Steve Swink 17 Vincule o sinal ao contato confirmado">
+        <a href="/pt/design/impacto#contato"><b>17</b><span lang="en">Principles of Game Feel</span><strong>Iniciantes e veteranos entendem o mesmo sinal?</strong></a></li><li id="swink-18" data-chaves="Steve Swink 18 Faça do ajuste o desafio">
+        <a href="/pt/design/teste#alvo"><b>18</b><span lang="en">Games I Want to Make</span><strong>Regular o freio pode virar o desafio?</strong></a></li><li id="swink-19" data-chaves="Steve Swink 19 Confira o custo de um gesto mais fino">
+        <a href="/pt/design/teste#gesto"><b>19</b><span lang="en">The Future of Game Feel</span><strong>Um gesto mais preciso compensa o esforço?</strong></a></li></ol>
+  </section>
+  </section></main>
+<script src="/comum.js"></script><script type="module" src="/design/indice.js"></script></body></html>

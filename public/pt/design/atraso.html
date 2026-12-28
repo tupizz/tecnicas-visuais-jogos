@@ -79,5 +79,57 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
       </div>
     </form>
     <div class="historico"></div>
-  </section></main>
+  </section>
+      <div class="caderno">
+        <nav aria-label="Nesta página">
+          <a href="#ensaio">↑ Pista de frenagem</a>
+          <a href="#previsao">Siga um toque até a próxima decisão</a><a href="#fila">Defina quem consome o comando</a><a href="#passo">Separe o tempo da simulação e o da imagem</a><a href="#pausa">Tire a escolha do meio da curva</a>
+          <a href="/pt/design#capitulos">Buscar um capítulo ↗</a>
+        </nav>
+        <div><article id="previsao">
+    <h2><a href="#previsao">Siga um toque até a próxima decisão</a></h2>
+    <div class="origem"><a href="/pt/design#sellers-3">Sellers 3</a> <a href="/pt/design#sellers-7">Sellers 7</a> <a href="/pt/design#swink-3">Swink 3</a> <a href="/pt/design#swink-17">Swink 17</a></div>
+    <div class="trecho"><h3>Da leitura</h3><p data-parte="ideia">Uma regra visível permite prever o próximo passo. A correção pode atrasar em qualquer trecho entre a intenção e a percepção.</p></div>
+    <div class="trecho"><h3>Experimente</h3><p data-parte="fazer">Pergunte onde o carro deve parar antes da primeira volta. Para cada toque, registre evento do dispositivo, aceite, primeira mudança de velocidade, sinal visível, contato e próxima escolha disponível. Use um relógio e um identificador por comando. Pergunte quando a pessoa decidiu frear de novo.</p></div>
+    <div class="trecho"><h3>Confira</h3><p data-parte="teste">Use 750 ms de gesto. Some 200 ms a B. As duas bordas do gesto se deslocam, então B ainda bate aos 9 m, agora em 1.950 ms. Se a resposta inicial vem logo e a escolha demora, confira a recuperação ou o prazo da recompensa.</p></div>
+    <div class="trecho"><h3>Atenção</h3><p data-parte="limite">Os tempos são simulados. O JavaScript não observa o botão físico nem o pixel aceso. Para estimar a latência de ponta a ponta, filme os dois juntos em alta velocidade e informe o intervalo entre quadros.</p></div>
+
+    <div class="recursos"><a href="/pt/glossario#loop">Ciclo do jogo ↗</a><a href="/pt/glossario#cadencia">Cadência dos quadros ↗</a></div>
+    <p class="proxima">Próxima pergunta → <a href="/pt/design/atraso#fila">Defina quem consome o comando</a></p>
+  </article>
+<article id="fila">
+    <h2><a href="#fila">Defina quem consome o comando</a></h2>
+    <div class="origem"><a href="/pt/design#sellers-8">Sellers 8</a> <a href="/pt/design#swink-4">Swink 4</a> <a href="/pt/design#swink-17">Swink 17</a></div>
+    <div class="trecho"><h3>Da leitura</h3><p data-parte="ideia">Um verbo pode ter preparo, execução e recuperação. Cada fase precisa de uma regra para a entrada seguinte.</p></div>
+    <div class="trecho"><h3>Experimente</h3><p data-parte="fazer">Experimente um lançador de mola. Em repouso, aceite um novo toque e acenda a trava. Durante 120 ms de preparo, deixe mirar e cancelar. No disparo, consuma o identificador uma vez e emita um impulso. Nos 200 ms de recuperação, guarde só o primeiro toque novo. Mostre um ponto de espera e limpe a fila ao cancelar ou perder o foco.</p></div>
+    <div class="trecho"><h3>Confira</h3><p data-parte="teste">Guarde as durações numa só configuração. Execute três passos em um quadro, mantenha a tecla e conte impulsos por identificador. Cancele aos 119 ms e espere zero. Aos 120 ms, dê prioridade ao disparo em caso de empate e espere um impulso.</p></div>
+    <div class="trecho"><h3>Atenção</h3><p data-parte="limite">Uma fila longa pode disparar depois que a pessoa muda de ideia. A trava acesa só confirma o recebimento.</p></div>
+
+    <div class="recursos"><a href="/pt/glossario#fsm">Máquina de estados finitos ↗</a><a href="/pt/prompts#pulo">Prompt · Salto ↗</a></div>
+    <p class="proxima">Próxima pergunta → <a href="/pt/design/atraso#passo">Separe o tempo da simulação e o da imagem</a></p>
+  </article>
+<article id="passo">
+    <h2><a href="#passo">Separe o tempo da simulação e o da imagem</a></h2>
+    <div class="origem"><a href="/pt/design#sellers-8">Sellers 8</a> <a href="/pt/design#swink-2">Swink 2</a> <a href="/pt/design#swink-3">Swink 3</a></div>
+    <div class="trecho"><h3>Da leitura</h3><p data-parte="ideia">Quadros irregulares podem dar a sensação de direção lenta. Uma correção humana também leva tempo. Estimativas históricas de percepção não definem a meta de latência deste jogo.</p></div>
+    <div class="trecho"><h3>Experimente</h3><p data-parte="fazer">Num mundo em tempo real, acumule o tempo dos quadros em segundos. Enquanto restar pelo menos h = 1/60 s, avance um passo e desconte h. Consuma cada mudança de entrada no primeiro passo elegível pelo horário. Desenhe entre as duas últimas poses usando resto / h. Nesta pista, uma fórmula dá a posição diretamente no instante da exibição.</p></div>
+    <div class="trecho"><h3>Confira</h3><p data-parte="teste">Repita a entrada a 30 e 120 Hz. Compare os passos de contato e depois os quadros com e sem interpolação. Registre o custo de recuperar uma pausa de 100 ms.</p></div>
+    <div class="trecho"><h3>Atenção</h3><p data-parte="limite">Se só couberem quatro passos por quadro, uma pausa de 100 ms deixa cerca de dois passos pendentes. Carregue a dívida ou desacelere a simulação de propósito e registre o tempo descartado. Extrapolar pode atravessar uma parede.</p></div>
+    <aside aria-label="Outras fontes"><p><a href="https://gafferongames.com/post/fix_your_timestep/">Glenn Fiedler ↗</a> · O passo fixo pode consumir o tempo acumulado. Recuperar o atraso pode sobrecarregar o quadro.</p><p><a href="https://docs.godotengine.org/en/stable/tutorials/physics/interpolation/physics_interpolation_introduction.html">Godot ↗</a> · Desenhar entre o estado anterior e o atual mostra o mundo de um passo atrás.</p></aside>
+    <div class="recursos"><a href="/pt/glossario#passo">Passo da simulação ↗</a><a href="/pt/glossario#interpolacao">Movimento entre passos ↗</a><a href="/pt/glossario#orcamento">Orçamento de quadro ↗</a></div>
+    <p class="proxima">Próxima pergunta → <a href="/pt/design/controle#freio">Desenhe o toque, a sustentação e a soltura</a></p>
+  </article>
+<article id="pausa">
+    <h2><a href="#pausa">Tire a escolha do meio da curva</a></h2>
+    <div class="origem"><a href="/pt/design#sellers-3">Sellers 3</a> <a href="/pt/design#sellers-4">Sellers 4</a> <a href="/pt/design#swink-11">Swink 11</a></div>
+    <div class="trecho"><h3>Da leitura</h3><p data-parte="ideia">Corrigir a direção e escolher uma compra disputam a atenção em escalas de tempo diferentes.</p></div>
+    <div class="trecho"><h3>Experimente</h3><p data-parte="fazer">Ofereça uma melhoria de freio ou um escudo extra na curva. Depois faça a mesma oferta numa parada. Congele o relógio do mundo e o vencimento da oferta juntos. Mantenha preços, saldo e a curva seguinte.</p></div>
+    <div class="trecho"><h3>Confira</h3><p data-parte="teste">Alterne a ordem entre jogadores. Registre erros, tempo de escolha e se a pessoa explica o que abriu mão de comprar. Se a lembrança muda com o mesmo tempo de resposta, investigue a atenção.</p></div>
+    <div class="trecho"><h3>Atenção</h3><p data-parte="limite">A pausa pode tirar uma pressão desejada. Num mundo compartilhado, experimente uma área protegida para evitar parar todos.</p></div>
+
+    <div class="recursos"><a href="/pt/glossario#transicao">Transição de animação ↗</a></div>
+    <p class="proxima">Próxima pergunta → <a href="/pt/design/sorte#preco">Calcule o custo da próxima escolha</a></p>
+  </article></div>
+      </div>
+      <footer><a href="/pt/design">← Design e engenharia de jogos</a></footer></main>
 <script src="/comum.js"></script><script type="module" src="/design/simulador.js"></script></body></html>
