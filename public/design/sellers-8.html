@@ -69,7 +69,8 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
       <a class="obra" href="/design#sellers-8">Michael Sellers · Chapter 8 · <span lang="en">Defining Game Parts</span></a>
       <h2>From the chapter</h2><p data-leitura="ideia">To define a game part, Sellers asks what it needs to remember, which values it can take and what can change them. A jump button shows the difference between requesting an action and being able to perform it. Someone pressing just before landing may expect to jump as soon as their feet touch down.</p>
       <p class="aplicacao">Save the time of the press and check whether it still counts on landing. Clear the request after takeoff. Holding can then extend a jump without starting a second one. Choose how early a press can count and try one just outside that window.</p>
-
+      <div class="demo" id="jogar" data-demo="sellers-8" hidden></div>
+    <script type="module" src="/design/jogar/sellers-8.js"></script>
       <h2>Worked example</h2><p data-leitura="exemplo">In our landing test, a press at tick 100 is valid for six more ticks at 60 Hz, or 100 ms. A landing at 106 accepts it. At 107 it expires. Holding the button changes the lift on that jump. Treating each held tick as a new request would also launch the next jump.</p>
 
 

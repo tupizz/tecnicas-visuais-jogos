@@ -11,6 +11,13 @@ lab('sellers-12',{
   goal:t('Um barco resgata um passageiro. Você tem dois dias para decidir se cria mais vinte rotas. Escolha até duas tarefas de um dia. Toque de novo para trocar.',
     'A boat rescues a passenger. You have two days to decide whether to build twenty more routes. Pick up to two one-day tasks. Tap again to remove one.'),
   initial:{plan:[],full:false},buttons:choices,
+  controls({plan},button){
+    for(const [key,name] of choices){
+      const on=plan.includes(key);
+      button(key).setAttribute('aria-pressed',on);
+      button(key).textContent=(on?'✓ ':'')+name;
+    }
+  },
   change(s,key){
     const idx=s.plan.indexOf(key);
     s.full=idx<0&&s.plan.length===2;
@@ -31,7 +38,7 @@ lab('sellers-12',{
       copy?t('O tempo da nova rota ajuda a estimar o trabalho das outras.','Use the new route’s build time to estimate the workload.'):t('O custo de repetir a curva segue em aberto.','The cost of another bend is unknown.'),
       art&&test?t('Compare se avistam o passageiro nas duas versões.','Compare whether players spot the passenger in both versions.'):art?t('A arte pronta não comprova que alguém viu o passageiro.','Finished art alone cannot show that anyone saw the passenger.'):t('Falta conferir se a arte final deixa o passageiro à vista.','The passenger’s visibility in the finished art remains untested.')
     ];
-    return [picture,(full?t('Retire uma tarefa para liberar um dia. ','Remove a task to free a day. '):'')+
+    return [picture,(full?t('Toque em uma tarefa marcada com ✓ para liberar um dia. Depois escolha a outra. ','Tap a task marked ✓ to free a day. Then choose the other one. '):'')+
       plan.length+t('/2 dias. ','/2 days. ')+proof.join(' ').trim()];
   }
 });

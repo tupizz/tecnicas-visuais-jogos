@@ -46,3 +46,6 @@
   .demo .actions{gap:6px}
 }
 .leitura p.aplicacao{margin-top:14px}
+.demo[data-demo=sellers-12] button[data-act]:not([aria-pressed=true]){background:var(--secondary);color:var(--foreground);border-color:var(--campo)}
+.demo[data-demo=sellers-6] .actions:first-of-type,[data-demo=sellers-6] [data-act=layout]{flex-basis:100%}
+.demo[data-demo=sellers-6] .hold{margin-right:auto}

@@ -2,7 +2,7 @@ import {mount,btn,t,reset} from './ui.js';
 import {scene} from './cena.js';
 
 // Keep controls mounted through every redraw, including pointer capture and reset.
-export function lab(id,{goal,initial,buttons=[],ranges=[],view,change,bind,duration,hold}){
+export function lab(id,{goal,initial,buttons=[],ranges=[],view,change,bind,duration,hold,controls}){
   mount(id,root=>{
     const fresh=()=>structuredClone(initial);
     let state=fresh(),frame=0;
@@ -25,6 +25,7 @@ export function lab(id,{goal,initial,buttons=[],ranges=[],view,change,bind,durat
         input.setAttribute('aria-valuetext',text);
         input.nextElementSibling.textContent=text;
       }
+      controls?.(state,button);
       const start=performance.now(),ms=animate&&!reduced.matches?duration?.(state)||0:0;
       const [final,why]=view(state,1);
       status.textContent=why;

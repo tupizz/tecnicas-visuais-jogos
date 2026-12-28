@@ -75,3 +75,10 @@ test('Salto livre. Soltar na subida reduz o impulso, soltar no topo não o alter
   }
   assert.equal(salto(1100).x,salto(600).x);
 });
+
+test('A machine cannot fund itself on the round it is bought',()=>{
+  const shop={inicial:6,producao:4,saida:4,investir:true,demora:0};
+  assert.equal(economia({...shop,custo:7}).at(-1).maquinas,0);
+  const discounted=economia({...shop,custo:4});
+  assert.deepEqual(discounted.slice(0,3).map(r=>[r.maquinas,r.saldo]),[[0,2],[1,0],[2,0]]);
+});

@@ -18,7 +18,7 @@ export function paginaEstudo(e,estilo,figura){
       <a class="obra" href="/design#${e.id}">${livro.autor} · ${l('Chapter','Capítulo')} ${e.numero} · <span lang="en">${e.nome}</span></a>
       ${trecho(e,'ideia')}
       <p class="aplicacao">${e.aplicacao}</p>
-      ${['sellers-1','sellers-2','sellers-12','swink-13'].includes(e.id)?experiencia(e.id,true):''}
+      ${e.livro.id==='sellers'||['swink-8','swink-9','swink-13'].includes(e.id)?experiencia(e.id,true):''}
       ${trecho(e,'exemplo')}
       ${figura}
       ${e.tabela?tabela(e.tabela):''}
