@@ -51,7 +51,7 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
 
 </style><link rel="stylesheet" href="/guia.css"><link rel="stylesheet" href="/design/guia.css"><script src="/tema.js"></script><link rel="stylesheet" href="/biblioteca.css"></head><body><main class="design">
 <nav class="principal" aria-label="Main">
-  <a href="/" class="marca"><svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true">
+  <a href="/" class="marca-site"><svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true">
   <path fill="#55eaa9" d="M2 12 20 2l18 10-18 10z"/><path fill="#21996a" d="M2 15l16.5 9v14L2 29Z"/>
   <path fill="#3bc68e" d="m38 15-16.5 9v14L38 29Z"/><path fill="#14352c" d="m10 12 10-5 10 5-10 5Z"/></svg>
   <span>Game Development Library</span></a>
@@ -63,7 +63,7 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
     <g><circle cx="12" cy="12" r="4"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/></g>
     <path d="M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12Z"/>
   </svg></button>
-</nav><a class="topo" data-volta href="/">← Library</a><a class="topo todos-problemas" href="/design">All problems ↗</a>
+</nav><div class="retorno"><a class="topo" data-volta href="/">← Library</a><a class="topo todos-problemas" href="/design">All problems ↗</a></div>
 <h1>The economy stalls or runs away</h1><p class="resumo">Follow a purchase through twelve turns of production and spending.</p><section id="ensaio" data-ensaio="economia" aria-labelledby="titulo-ensaio">
     <h2 id="titulo-ensaio">The workshop</h2>
     <noscript>Enable JavaScript for the controls or follow the worked example below.</noscript>
@@ -73,17 +73,19 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
         <div class="medidas" role="status" aria-atomic="true"></div>
 
 
-        <p>Each turn, collect production and meet demand. A machine costs 6 units and adds 2 per turn starting next turn plus the wait. Discard any stock over 40 after buying. Unmet demand expires.</p>
+
       </div>
-      <div class="ajuste"><p>Can the workshop cover demand? Compare saving (A) with your buying rule (B).</p><label for="inicial">Starting stock<output for="inicial">8</output></label>
+      <div class="ajuste">
+        <div class="tarefa"><p>Can the workshop cover demand? Compare saving (A) with your buying rule (B).</p><button type="button" id="zerar">Reset</button></div>
+        <label for="inicial">Starting stock<output for="inicial">8</output></label>
     <input id="inicial" type="range" min="0" max="40" value="8" step="1" data-unidade=""><label for="producao">Base production per turn<output for="producao">4</output></label>
     <input id="producao" type="range" min="0" max="8" value="4" step="1" data-unidade=""><label for="saida">Demand per turn<output for="saida">4</output></label>
     <input id="saida" type="range" min="0" max="8" value="4" step="1" data-unidade=""><label class="opcao"><input id="investir" type="checkbox" checked>B buys one machine when it can</label><label for="demora">Full turns to wait<output for="demora">0</output></label>
     <input id="demora" type="range" min="0" max="3" value="0" step="1" data-unidade="">
-        <div class="botoes"><button type="button" id="zerar">Reset</button></div>
       </div>
     </form>
-    <div class="historico"></div>
+    <p class="regra">Each turn, collect production and meet demand. A machine costs 6 units and adds 2 per turn starting next turn plus the wait. Discard any stock over 40 after buying. Unmet demand expires.</p>
+    <details class="registros"><summary>See the numbers</summary><div class="historico"></div></details>
   </section>
       <div class="caderno">
         <nav aria-label="On this page">
@@ -94,6 +96,7 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
         <div><article id="limiar">
     <h2><a href="#limiar">Run two starts one unit apart</a></h2>
     <div class="origem"><a href="/design#sellers-1">Sellers 1</a> <a href="/design#sellers-5">Sellers 5</a></div>
+
     <div class="trecho"><h3>From the reading</h3><p data-parte="ideia">A small initial difference can change which interactions become possible.</p></div>
     <div class="trecho"><h3>Try it</h3><p data-parte="fazer">In the workshop keep production and demand at 4, turn on buying and set the wait to zero. Start B with 5 units, then 6. Compare the first three closing balances.</p></div>
     <div class="trecho"><h3>Check</h3><p data-parte="teste">The first run stays at 5. The second goes 0, 2, 4 because it can buy immediately. Turn buying off. Now both stay at their starting values. Ask which run a player would choose before revealing the table.</p></div>
@@ -105,6 +108,7 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
 <article id="saldo">
     <h2><a href="#saldo">Reconcile a turn before tuning prices</a></h2>
     <div class="origem"><a href="/design#sellers-2">Sellers 2</a> <a href="/design#sellers-8">Sellers 8</a> <a href="/design#swink-3">Swink 3</a> <a href="/design#swink-9">Swink 9</a></div>
+
     <div class="trecho"><h3>From the reading</h3><p data-parte="ideia">A stock is measured in units. Production and demand are rates per turn. The accounting boundary determines what can go missing.</p></div>
     <div class="trecho"><h3>Try it</h3><p data-parte="fazer">Count stock inside the workshop. End = start + production − demand served − purchase − overflow. Track unmet demand separately. At 8 + 4 − 4 − 6 − 0, B closes with 2. Show the pending machine and its first productive turn before asking for another purchase.</p></div>
     <div class="trecho"><h3>Check</h3><p data-parte="teste">Start at zero with no production and demand 4. Expect 48 unmet units after 12 turns. Then start at 40 with production 4, zero demand and buying off. Expect 48 discarded. Ask for both predictions before showing totals.</p></div>
@@ -116,6 +120,7 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
 <article id="ciclos">
     <h2><a href="#ciclos">Find the path back to the cause</a></h2>
     <div class="origem"><a href="/design#sellers-2">Sellers 2</a> <a href="/design#sellers-7">Sellers 7</a> <a href="/design#swink-11">Swink 11</a></div>
+
     <div class="trecho"><h3>From the reading</h3><p data-parte="ideia">Distinguish changes inside the world, the player’s revised prediction, their next action and the designer’s next revision. Each cycle answers a different question from the engine update loop.</p></div>
     <div class="trecho"><h3>Try it</h3><p data-parte="fazer">Use the workshop. Machines → more output → enough stock to buy → more machines is reinforcement. A constant surplus yields a straight line until the cap. For balancing feedback, try a separate paper rule that orders only the shortfall below a target of 8.</p></div>
     <div class="trecho"><h3>Check</h3><p data-parte="teste">On paper, start at 4 and spend 2 each turn after deliveries. Order after spending. Compare delivery next turn with delivery two turns later. Ignoring pending orders can double an adjustment. Log the peaks and dips. In the workshop, change only the machine wait and locate the first changed balance.</p></div>

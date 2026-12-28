@@ -51,7 +51,7 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
 
 </style><link rel="stylesheet" href="/guia.css"><link rel="stylesheet" href="/design/guia.css"><script src="/tema.js"></script><link rel="stylesheet" href="/biblioteca.css"></head><body><main class="design">
 <nav class="principal" aria-label="Principal">
-  <a href="/pt/" class="marca"><svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true">
+  <a href="/pt/" class="marca-site"><svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true">
   <path fill="#55eaa9" d="M2 12 20 2l18 10-18 10z"/><path fill="#21996a" d="M2 15l16.5 9v14L2 29Z"/>
   <path fill="#3bc68e" d="m38 15-16.5 9v14L38 29Z"/><path fill="#14352c" d="m10 12 10-5 10 5-10 5Z"/></svg>
   <span>Biblioteca de Desenvolvimento de Jogos</span></a>
@@ -63,7 +63,7 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
     <g><circle cx="12" cy="12" r="4"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/></g>
     <path d="M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12Z"/>
   </svg></button>
-</nav><a class="topo" data-volta href="/pt/">← Biblioteca</a><a class="topo todos-problemas" href="/pt/design">Todos os problemas ↗</a>
+</nav><div class="retorno"><a class="topo" data-volta href="/pt/">← Biblioteca</a><a class="topo todos-problemas" href="/pt/design">Problemas ↗</a></div>
 <h1>O impacto parece fraco</h1><p class="resumo">Mantenha a colisão e varie o sinal, o material ou o custo.</p>
       <div class="caderno">
         <nav aria-label="Nesta página">
@@ -74,6 +74,7 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
         <div><article id="contato">
     <h2><a href="#contato">Vincule o sinal ao contato confirmado</a></h2>
     <div class="origem"><a href="/pt/design#sellers-8">Sellers 8</a> <a href="/pt/design#swink-8">Swink 8</a> <a href="/pt/design#swink-9">Swink 9</a> <a href="/pt/design#swink-17">Swink 17</a></div>
+
     <div class="trecho"><h3>Da leitura</h3><p data-parte="ideia">Sinais de impacto ajudam a julgar material e força. Durante um preparo longo, o jogo pode reconhecer o toque antes de resolver a ação.</p></div>
     <div class="trecho"><h3>Experimente</h3><p data-parte="fazer">Emita um evento no início do contato com identificador, passo, ponto, velocidade normal e dano. Use esse evento para uma marca, um som ou vibração opcional. Dê ao preparo um sinal discreto próprio. Ofereça uma alternativa estática ao tremor de câmera.</p></div>
     <div class="trecho"><h3>Confira</h3><p data-parte="teste">Repita a pista inicial sem a marca. B ainda chega a 9 m. Peça a um iniciante que identifique a batida e a um veterano que preveja um toque de raspão. Compare as contagens no contato contínuo e após nova aproximação. Tente um retorno mais suave numa superfície nova. O movimento parece natural e ainda respeita o ritmo que os veteranos aprenderam?</p></div>
@@ -85,6 +86,7 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
 <article id="peso">
     <h2><a href="#peso">Troque a superfície e mantenha a massa</a></h2>
     <div class="origem"><a href="/pt/design#sellers-3">Sellers 3</a> <a href="/pt/design#swink-10">Swink 10</a></div>
+
     <div class="trecho"><h3>Da leitura</h3><p data-parte="ideia">Associações visuais podem criar expectativas antes do primeiro comando.</p></div>
     <div class="trecho"><h3>Experimente</h3><p data-parte="fazer">Mostre o mesmo bloco com acabamento poroso e polido, em ordem alternada. Fixe tamanho, massa, atrito, câmera e som. Antes do empurrão, pergunte qual irá mais longe.</p></div>
     <div class="trecho"><h3>Confira</h3><p data-parte="teste">Repita o impulso. Sobreponha as trajetórias e compare a previsão de distância com o peso relatado após o empurrão. Confira a forma de colisão se os trajetos divergirem.</p></div>
@@ -96,6 +98,7 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
 <article id="risco">
     <h2><a href="#risco">Mude o custo da mesma batida</a></h2>
     <div class="origem"><a href="/pt/design#sellers-7">Sellers 7</a> <a href="/pt/design#swink-9">Swink 9</a> <a href="/pt/design#swink-11">Swink 11</a></div>
+
     <div class="trecho"><h3>Da leitura</h3><p data-parte="ideia">A meta e a resistência do corpo definem o que está em risco numa batida.</p></div>
     <div class="trecho"><h3>Experimente</h3><p data-parte="fazer">Dê três lacres a um entregador. Na rota curta, uma batida custa zero lacres em A e um em B. Perder os três invalida a entrega. Fixe o desvio, a trajetória, o recuo e o som.</p></div>
     <div class="trecho"><h3>Confira</h3><p data-parte="teste">Repita uma batida para conferir trajetos iguais e inventários diferentes. Depois libere a direção. Peça uma previsão de rota com três lacres e com um. Compare os desvios reais.</p></div>

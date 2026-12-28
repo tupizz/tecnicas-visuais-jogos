@@ -51,7 +51,7 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
 
 </style><link rel="stylesheet" href="/guia.css"><link rel="stylesheet" href="/design/guia.css"><script src="/tema.js"></script><link rel="stylesheet" href="/biblioteca.css"></head><body><main class="design">
 <nav class="principal" aria-label="Principal">
-  <a href="/pt/" class="marca"><svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true">
+  <a href="/pt/" class="marca-site"><svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true">
   <path fill="#55eaa9" d="M2 12 20 2l18 10-18 10z"/><path fill="#21996a" d="M2 15l16.5 9v14L2 29Z"/>
   <path fill="#3bc68e" d="m38 15-16.5 9v14L38 29Z"/><path fill="#14352c" d="m10 12 10-5 10 5-10 5Z"/></svg>
   <span>Biblioteca de Desenvolvimento de Jogos</span></a>
@@ -63,7 +63,7 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
     <g><circle cx="12" cy="12" r="4"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/></g>
     <path d="M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12Z"/>
   </svg></button>
-</nav><a class="topo" data-volta href="/pt/">← Biblioteca</a><a class="topo todos-problemas" href="/pt/design">Todos os problemas ↗</a>
+</nav><div class="retorno"><a class="topo" data-volta href="/pt/">← Biblioteca</a><a class="topo todos-problemas" href="/pt/design">Problemas ↗</a></div>
 <h1>O comando demora a responder</h1><p class="resumo">Repita um gesto. Quando o jogo o reconheceu? Quando o mundo mudou?</p><section id="ensaio" data-ensaio="pista" aria-labelledby="titulo-ensaio">
     <h2 id="titulo-ensaio">Pare em 8 m</h2>
     <noscript>Ative o JavaScript para usar os controles ou siga o exemplo abaixo.</noscript>
@@ -74,16 +74,18 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
         <div class="botoes"><button type="button" id="segurar">Segure para acelerar</button><button type="button" id="repetir">Repetir</button></div>
         <label for="gesto">Gesto nas duas pistas<output for="gesto">750 ms</output></label>
     <input id="gesto" type="range" min="0" max="1500" value="750" step="1" data-unidade=" ms">
-        <p>A freia a 8 m/s² sem atraso. As duas pistas aceleram a 16 m/s² até 8 m/s. Segure por até 1.500 ms ou ajuste a duração abaixo.</p>
+
       </div>
-      <div class="ajuste"><p>Segure para acelerar e solte para frear. Ajuste só B para acertar o alvo.</p><label for="freio">B · Freio<output for="freio">6 m/s²</output></label>
+      <div class="ajuste">
+        <div class="tarefa"><p>Segure para acelerar e solte para frear. Ajuste só B para acertar o alvo.</p><button type="button" id="zerar">Reiniciar</button></div>
+        <label for="freio">B · Freio<output for="freio">6 m/s²</output></label>
     <input id="freio" type="range" min="2" max="16" value="6" step="1" data-unidade=" m/s²"><label for="atraso">B · Atraso do comando<output for="atraso">0 ms</output></label>
     <input id="atraso" type="range" min="0" max="400" value="0" step="50" data-unidade=" ms"><label for="parede">Parede nas duas pistas<output for="parede">9 m</output></label>
     <input id="parede" type="range" min="4" max="16" value="9" step="1" data-unidade=" m"><label class="opcao"><input id="sinal" type="checkbox" checked>Mostrar marca de contato</label>
-        <div class="botoes"><button type="button" id="zerar">Restaurar</button></div>
       </div>
     </form>
-    <div class="historico"></div>
+    <p class="regra">A freia a 8 m/s² sem atraso. As duas pistas aceleram a 16 m/s² até 8 m/s. Segure por até 1.500 ms ou ajuste a duração abaixo.</p>
+    <details class="registros"><summary>Ver os dados</summary><div class="historico"></div></details>
   </section>
       <div class="caderno">
         <nav aria-label="Nesta página">
@@ -94,6 +96,7 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
         <div><article id="previsao">
     <h2><a href="#previsao">Siga um toque até a próxima decisão</a></h2>
     <div class="origem"><a href="/pt/design#sellers-3">Sellers 3</a> <a href="/pt/design#sellers-7">Sellers 7</a> <a href="/pt/design#swink-3">Swink 3</a> <a href="/pt/design#swink-17">Swink 17</a></div>
+
     <div class="trecho"><h3>Da leitura</h3><p data-parte="ideia">Uma regra visível permite prever o próximo passo. A correção pode atrasar em qualquer trecho entre a intenção e a percepção.</p></div>
     <div class="trecho"><h3>Experimente</h3><p data-parte="fazer">Pergunte onde o carro deve parar antes da primeira volta. Para cada toque, registre evento do dispositivo, aceite, primeira mudança de velocidade, sinal visível, contato e próxima escolha disponível. Use um relógio e um identificador por comando. Pergunte quando a pessoa decidiu frear de novo.</p></div>
     <div class="trecho"><h3>Confira</h3><p data-parte="teste">Use 750 ms de gesto. Some 200 ms a B. As duas bordas do gesto se deslocam, então B ainda bate aos 9 m, agora em 1.950 ms. Se a resposta inicial vem logo e a escolha demora, confira a recuperação ou o prazo da recompensa.</p></div>
@@ -105,6 +108,7 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
 <article id="fila">
     <h2><a href="#fila">Defina quem consome o comando</a></h2>
     <div class="origem"><a href="/pt/design#sellers-8">Sellers 8</a> <a href="/pt/design#swink-4">Swink 4</a> <a href="/pt/design#swink-17">Swink 17</a></div>
+
     <div class="trecho"><h3>Da leitura</h3><p data-parte="ideia">Um verbo pode ter preparo, execução e recuperação. Cada fase precisa de uma regra para a entrada seguinte.</p></div>
     <div class="trecho"><h3>Experimente</h3><p data-parte="fazer">Experimente um lançador de mola. Em repouso, aceite um novo toque e acenda a trava. Durante 120 ms de preparo, deixe mirar e cancelar. No disparo, consuma o identificador uma vez e emita um impulso. Nos 200 ms de recuperação, guarde só o primeiro toque novo. Mostre um ponto de espera e limpe a fila ao cancelar ou perder o foco.</p></div>
     <div class="trecho"><h3>Confira</h3><p data-parte="teste">Guarde as durações numa só configuração. Execute três passos em um quadro, mantenha a tecla e conte impulsos por identificador. Cancele aos 119 ms e espere zero. Aos 120 ms, dê prioridade ao disparo em caso de empate e espere um impulso.</p></div>
@@ -116,6 +120,7 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
 <article id="passo">
     <h2><a href="#passo">Separe o tempo da simulação e o da imagem</a></h2>
     <div class="origem"><a href="/pt/design#sellers-8">Sellers 8</a> <a href="/pt/design#swink-2">Swink 2</a> <a href="/pt/design#swink-3">Swink 3</a></div>
+
     <div class="trecho"><h3>Da leitura</h3><p data-parte="ideia">Quadros irregulares podem dar a sensação de direção lenta. Uma correção humana também leva tempo. Estimativas históricas de percepção não definem a meta de latência deste jogo.</p></div>
     <div class="trecho"><h3>Experimente</h3><p data-parte="fazer">Num mundo em tempo real, acumule o tempo dos quadros em segundos. Enquanto restar pelo menos h = 1/60 s, avance um passo e desconte h. Consuma cada mudança de entrada no primeiro passo elegível pelo horário. Desenhe entre as duas últimas poses usando resto / h. Nesta pista, uma fórmula dá a posição diretamente no instante da exibição.</p></div>
     <div class="trecho"><h3>Confira</h3><p data-parte="teste">Repita a entrada a 30 e 120 Hz. Compare os passos de contato e depois os quadros com e sem interpolação. Registre o custo de recuperar uma pausa de 100 ms.</p></div>
@@ -127,6 +132,7 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
 <article id="pausa">
     <h2><a href="#pausa">Tire a escolha do meio da curva</a></h2>
     <div class="origem"><a href="/pt/design#sellers-3">Sellers 3</a> <a href="/pt/design#sellers-4">Sellers 4</a> <a href="/pt/design#swink-11">Swink 11</a></div>
+
     <div class="trecho"><h3>Da leitura</h3><p data-parte="ideia">Corrigir a direção e escolher uma compra disputam a atenção em escalas de tempo diferentes.</p></div>
     <div class="trecho"><h3>Experimente</h3><p data-parte="fazer">Ofereça uma melhoria de freio ou um escudo extra na curva. Depois faça a mesma oferta numa parada. Congele o relógio do mundo e o vencimento da oferta juntos. Mantenha preços, saldo e a curva seguinte.</p></div>
     <div class="trecho"><h3>Confira</h3><p data-parte="teste">Alterne a ordem entre jogadores. Registre erros, tempo de escolha e se a pessoa explica o que abriu mão de comprar. Se a lembrança muda com o mesmo tempo de resposta, investigue a atenção.</p></div>

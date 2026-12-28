@@ -51,7 +51,7 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
 
 </style><link rel="stylesheet" href="/guia.css"><link rel="stylesheet" href="/design/guia.css"><script src="/tema.js"></script><link rel="stylesheet" href="/biblioteca.css"></head><body><main class="design">
 <nav class="principal" aria-label="Principal">
-  <a href="/pt/" class="marca"><svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true">
+  <a href="/pt/" class="marca-site"><svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true">
   <path fill="#55eaa9" d="M2 12 20 2l18 10-18 10z"/><path fill="#21996a" d="M2 15l16.5 9v14L2 29Z"/>
   <path fill="#3bc68e" d="m38 15-16.5 9v14L38 29Z"/><path fill="#14352c" d="m10 12 10-5 10 5-10 5Z"/></svg>
   <span>Biblioteca de Desenvolvimento de Jogos</span></a>
@@ -63,7 +63,7 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
     <g><circle cx="12" cy="12" r="4"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/></g>
     <path d="M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12Z"/>
   </svg></button>
-</nav><a class="topo" data-volta href="/pt/">← Biblioteca</a><a class="topo todos-problemas" href="/pt/design">Todos os problemas ↗</a>
+</nav><div class="retorno"><a class="topo" data-volta href="/pt/">← Biblioteca</a><a class="topo todos-problemas" href="/pt/design">Problemas ↗</a></div>
 <h1>A economia trava ou dispara</h1><p class="resumo">Acompanhe uma compra ao longo de doze turnos de produção e gastos.</p><section id="ensaio" data-ensaio="economia" aria-labelledby="titulo-ensaio">
     <h2 id="titulo-ensaio">A oficina</h2>
     <noscript>Ative o JavaScript para usar os controles ou siga o exemplo abaixo.</noscript>
@@ -73,17 +73,19 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
         <div class="medidas" role="status" aria-atomic="true"></div>
 
 
-        <p>A cada turno, receba a produção e atenda à demanda. Cada máquina custa 6 unidades e soma 2 por turno a partir do próximo turno mais a espera. Descarte o que passar de 40 após a compra. A demanda pendente expira.</p>
+
       </div>
-      <div class="ajuste"><p>A oficina dá conta da demanda? Compare a poupança (A) com sua regra de compra (B).</p><label for="inicial">Estoque inicial<output for="inicial">8</output></label>
+      <div class="ajuste">
+        <div class="tarefa"><p>A oficina dá conta da demanda? Compare a poupança (A) com sua regra de compra (B).</p><button type="button" id="zerar">Reiniciar</button></div>
+        <label for="inicial">Estoque inicial<output for="inicial">8</output></label>
     <input id="inicial" type="range" min="0" max="40" value="8" step="1" data-unidade=""><label for="producao">Produção base por turno<output for="producao">4</output></label>
     <input id="producao" type="range" min="0" max="8" value="4" step="1" data-unidade=""><label for="saida">Demanda por turno<output for="saida">4</output></label>
     <input id="saida" type="range" min="0" max="8" value="4" step="1" data-unidade=""><label class="opcao"><input id="investir" type="checkbox" checked>B compra uma máquina se puder</label><label for="demora">Turnos inteiros de espera<output for="demora">0</output></label>
     <input id="demora" type="range" min="0" max="3" value="0" step="1" data-unidade="">
-        <div class="botoes"><button type="button" id="zerar">Restaurar</button></div>
       </div>
     </form>
-    <div class="historico"></div>
+    <p class="regra">A cada turno, receba a produção e atenda à demanda. Cada máquina custa 6 unidades e soma 2 por turno a partir do próximo turno mais a espera. Descarte o que passar de 40 após a compra. A demanda pendente expira.</p>
+    <details class="registros"><summary>Ver os dados</summary><div class="historico"></div></details>
   </section>
       <div class="caderno">
         <nav aria-label="Nesta página">
@@ -94,6 +96,7 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
         <div><article id="limiar">
     <h2><a href="#limiar">Compare partidas com uma unidade de diferença</a></h2>
     <div class="origem"><a href="/pt/design#sellers-1">Sellers 1</a> <a href="/pt/design#sellers-5">Sellers 5</a></div>
+
     <div class="trecho"><h3>Da leitura</h3><p data-parte="ideia">Uma pequena diferença inicial pode mudar quais interações se tornam possíveis.</p></div>
     <div class="trecho"><h3>Experimente</h3><p data-parte="fazer">Na oficina, mantenha produção e demanda em 4, ligue as compras e zere a espera. Comece B com 5 unidades e depois com 6. Compare os três primeiros saldos finais.</p></div>
     <div class="trecho"><h3>Confira</h3><p data-parte="teste">A primeira fica em 5. A segunda passa por 0, 2 e 4 porque já pode comprar. Desligue as compras. Agora cada uma conserva o saldo inicial. Pergunte qual partida a pessoa escolheria antes de revelar a tabela.</p></div>
@@ -105,6 +108,7 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
 <article id="saldo">
     <h2><a href="#saldo">Feche um turno antes de mexer no preço</a></h2>
     <div class="origem"><a href="/pt/design#sellers-2">Sellers 2</a> <a href="/pt/design#sellers-8">Sellers 8</a> <a href="/pt/design#swink-3">Swink 3</a> <a href="/pt/design#swink-9">Swink 9</a></div>
+
     <div class="trecho"><h3>Da leitura</h3><p data-parte="ideia">O estoque se mede em unidades. Produção e demanda são taxas por turno. O limite do sistema define quais perdas precisam aparecer.</p></div>
     <div class="trecho"><h3>Experimente</h3><p data-parte="fazer">Conte o estoque dentro da oficina. Final = início + produção − demanda atendida − compra − excesso. Registre a falta em separado. Com 8 + 4 − 4 − 6 − 0, B fecha em 2. Mostre a máquina pendente e o primeiro turno em que produz antes de oferecer nova compra.</p></div>
     <div class="trecho"><h3>Confira</h3><p data-parte="teste">Comece sem estoque nem produção e com demanda 4. Espere 48 unidades em falta após 12 turnos. Depois comece com 40, produção 4, demanda zero e compras desligadas. Espere 48 descartadas. Peça as duas previsões antes de mostrar os totais.</p></div>
@@ -116,6 +120,7 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
 <article id="ciclos">
     <h2><a href="#ciclos">Procure o caminho de volta à causa</a></h2>
     <div class="origem"><a href="/pt/design#sellers-2">Sellers 2</a> <a href="/pt/design#sellers-7">Sellers 7</a> <a href="/pt/design#swink-11">Swink 11</a></div>
+
     <div class="trecho"><h3>Da leitura</h3><p data-parte="ideia">Distinga a mudança no mundo, a revisão da previsão do jogador, a ação seguinte e a próxima revisão do projeto. Cada ciclo responde a uma pergunta diferente da rotina de atualização do motor.</p></div>
     <div class="trecho"><h3>Experimente</h3><p data-parte="fazer">Use a oficina. Máquinas → mais produção → saldo para comprar → mais máquinas é um reforço. Sobra constante gera uma reta até o teto. Para testar equilíbrio, use no papel outra regra que encomenda apenas o que falta para chegar a 8.</p></div>
     <div class="trecho"><h3>Confira</h3><p data-parte="teste">No papel, comece com 4 e gaste 2 por turno após as entregas. Encomende depois do gasto. Compare receber no turno seguinte e dois turnos depois. Ignorar pedidos pendentes pode duplicar uma correção. Anote picos e quedas. Na oficina, mude só a espera da máquina e ache o primeiro saldo diferente.</p></div>

@@ -160,10 +160,11 @@ Mark the legal landing interval for the centre of the bead after subtracting its
 
 **Check**
 
-Compare 60 and 240 ms holds on two widths.
-Then try a six-tick grace window after leaving and a separate six-tick queue before landing.
-Test at ticks 5, 6 and 7 with an inclusive boundary.
-Consume once and clear on respawn.
+Compare 60 and 240 ms presses on two platform widths.
+Then allow a jump for up to six simulation ticks after leaving the edge.
+In a separate test, buffer a jump for up to six ticks before landing.
+Check ticks 5, 6 and 7 in both tests.
+Include tick 6, consume the press once and clear any pending input on respawn.
 
 **Watch for**
 

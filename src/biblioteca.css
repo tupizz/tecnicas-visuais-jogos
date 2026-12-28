@@ -24,9 +24,9 @@ main h3{font-weight:600}
 body .principal{position:fixed;inset:0 auto 0 0;z-index:10;width:var(--rail);height:100dvh;overflow-y:auto;
   padding:28px 16px 18px;background:var(--panel);border:0;border-right:1px solid var(--border);
   display:flex;flex-wrap:wrap;align-content:flex-start;align-items:center;gap:0;font:500 15px/1.3 var(--font-sans);letter-spacing:-.015em}
-.principal a{display:flex;min-height:44px;text-decoration:none}
-.principal .marca:first-child{align-items:center;margin-right:auto;font:640 16px/1.17 var(--font-sans);letter-spacing:-.035em;padding:0 8px;gap:11px}
-.principal .marca svg{width:36px;flex:none;display:block}
+.principal a{color:inherit;display:flex;min-height:44px;text-decoration:none}
+.principal .marca-site:first-child{align-items:center;margin-right:auto;font:640 16px/1.17 var(--font-sans);letter-spacing:-.035em;padding:0 8px;gap:11px}
+.principal .marca-site svg{width:36px;flex:none;display:block}
 .principal button,.principal .idioma{border:0;border-radius:8px;background:none;min-width:44px;height:44px;margin:0;display:grid;place-items:center}
 .principal .idioma{font-weight:590}
 .principal button:hover,.principal a:hover{color:var(--link)}
@@ -72,6 +72,8 @@ body .principal{position:fixed;inset:0 auto 0 0;z-index:10;width:var(--rail);hei
 .arte.impacto,.linhas .arte.impacto:first-child{background:#482a27}
 .arte.teste,.linhas .arte.teste:first-child{background:#442032}
 .arte.sorte,.linhas .arte.sorte:first-child{background:#332550}
+.linhas article a>img.amostra{width:108px;height:54px;object-fit:contain;background:#0b131c}
+.linhas article[data-kind="term"] small{color:var(--muted-foreground)}
 .linhas article a>svg:first-child:not(.arte){padding:16px;color:var(--link);background:var(--tint)}
 .linhas article a>small,.cards article small{display:block;font-size:13px;color:var(--muted-foreground);margin-top:6px;line-height:1.4}
 .cards article p{margin:0}
@@ -82,6 +84,7 @@ body .principal{position:fixed;inset:0 auto 0 0;z-index:10;width:var(--rail);hei
 .linhas article:first-child h3{font-size:20px}
 .linhas article:first-child small{color:var(--link)}
 #inicio[hidden]~footer{display:none}
+#visual,#engenharia,#laboratorio{scroll-margin-top:100vh}
 img.arte{object-fit:cover}
 #ativos:not(:has([data-remove])){display:flex;margin:0;justify-content:flex-end}
 #ativos:not(:has([data-remove])) #limpar{margin-top:4px}
@@ -119,8 +122,8 @@ img.arte{object-fit:cover}
   body main,main.biblioteca{padding-top:0}
   body main .principal{display:flex;position:relative;inset:auto;width:100%;height:auto;min-height:68px;overflow:visible;
     padding:8px 0;margin:0 0 22px;background:var(--background);border:0;border-bottom:1px solid var(--border)}
-  .principal .marca:first-child{padding:0;max-width:min(230px,100% - 132px);font-size:15px;gap:8px}
-  .principal .marca:first-child svg{width:32px}
+  .principal .marca-site:first-child{padding:0;max-width:min(230px,100% - 132px);font-size:15px;gap:8px}
+  .principal .marca-site:first-child svg{width:32px}
   .principal button[aria-controls=menu]{display:grid;order:4}
   .principal button[data-tema]{min-width:44px;margin:0}
   #menu{order:5;margin:8px 0;padding-bottom:6px;border:0}
@@ -151,6 +154,7 @@ img.arte{object-fit:cover}
   .pesquisa kbd{display:none}
   .pesquisa svg{width:19px}
   .linhas article:only-child h3{font-size:19px}
+  .linhas article a>img.amostra{width:86px;height:48px}
   .linhas article .im{width:84px;aspect-ratio:1.45}
   #ativos #limpar{margin-left:0}
 }
@@ -159,6 +163,53 @@ img.arte{object-fit:cover}
 }
 @media(max-width:360px){
   body main,main.biblioteca{padding-inline:14px}
-  .principal .marca:first-child{font-size:13px;gap:5px}
-  .principal .marca:first-child svg{width:26px}
+  .principal .marca-site:first-child{font-size:13px;gap:5px}
+  .principal .marca-site:first-child svg{width:26px}
+}
+
+/* Detail views share the same type hierarchy and control heights. */
+.topo,.atalhos a,.acoes a,.controle button,.escolhas fieldset,.escolhas legend,.previa .cop,.ped .cop,
+.regua,.funcoes,.eixo label,.links a,.contexto a,.verbetes .referencia a,.guia-mat{font:520 14px/1.4 var(--font-sans);letter-spacing:-.01em}
+.topo,.atalhos a,.acoes a,.controle button,.regua button,.funcoes button,.links a,.contexto a,.guia-mat,.escolhas span{min-height:44px}
+.regua button,.funcoes button{min-width:44px;border-radius:8px}
+.tecnica .voltar,.cena .atalhos{margin-bottom:18px;border-bottom:1px solid var(--border)}
+.tecnica h1{margin-bottom:6px}
+.tecnica .en{color:var(--muted-foreground);font-size:16px;margin-bottom:26px}
+.tecnica .g2{gap:28px clamp(28px,4vw,58px)}
+.tecnica .g2 p,.tecnica .g2 li,.cena>p,.etapas p{line-height:1.6}
+.tecnica .prancha{margin-bottom:18px}
+.tecnica .controle button{flex:auto}
+.tecnica .g2+.g2{margin-top:32px;border-top:1px solid var(--border)}
+.tecnica .g2 a:not(.filme),.cena .etapas .link{color:var(--link);text-decoration:none}
+.tecnica .g2 a:hover,.cena .etapas .link:hover{text-decoration:underline}
+.tecnica .contexto details{padding:2px 0}
+.cena .etapas h2{letter-spacing:-.025em;font-weight:620}
+.cena .etapas li:target{border-color:var(--link)}
+.cena .etapas li:target h2{text-decoration:none}
+.laboratorio,#amostra{border-radius:12px;overflow:hidden}
+.verbetes summary strong{font-weight:620}
+.verbetes summary span,.bancada .indice span{font-family:var(--font-sans)}
+.verbetes .conceito{margin-top:20px;line-height:1.62}
+.verbetes .conceito h3{font-size:17px;font-weight:620}
+.conceito .referencia{border-top:1px solid var(--border);margin-top:12px;padding-top:8px}
+.bancada .indice a{border-radius:0 8px 8px 0}
+.glossario .indice a strong{font-weight:550}
+.prompts .previa{background:var(--panel);border-radius:12px}
+.prompts .escolhas fieldset label span:before,.prompts .escolhas fieldset label span:after{content:none}
+.prompts .escolhas input:checked+span{background:var(--tint);color:var(--link)}
+.prompts .favoritos a{border:0;background:var(--panel)}
+.prompts .favoritos a[aria-current=true]{box-shadow:0 0 0 2px var(--link)}
+.escolhas .ambiente{gap:8px}
+#amostra .opcoes button,.matsynth .linha,.matsynth .atalhos a,.matsynth .cop{font:500 14px/1.35 var(--font-sans)}
+@media(max-width:760px){
+  .tecnica .g2{gap:24px}
+  .tecnica .voltar,.cena .atalhos{margin-bottom:14px}
+  .tecnica .topo,.cena .topo,.cena .atalhos a,.tecnica .controle button{font-size:13px}
+  .tecnica .controle button{padding:8px}
+  .tecnica .en{margin-bottom:18px}
+  .tecnica .g2+.g2{margin-top:12px}
+  .glossario .resultado{flex-wrap:wrap}
+  .glossario .laboratorio .comandos{padding:14px}
+  .matsynth .atalhos a{font-size:13px}
+  #amostra .opcoes button{font-size:13px}
 }

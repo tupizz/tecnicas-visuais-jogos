@@ -4,14 +4,7 @@
 .design h2{font-size:clamp(22px,3vw,30px);letter-spacing:-.03em;font-weight:550}
 .design :is(h2,h3,article,section){scroll-margin-top:24px}
 .design a{color:var(--link)}
-.design .principal a{color:inherit}
-.design .principal a:hover{color:var(--link)}
-.percursos a{display:grid;grid-template-columns:80px 1fr 1fr 26px;align-items:center;gap:18px;padding:18px 6px;border-top:1px solid var(--border);text-decoration:none}
-.percursos a:hover{background:var(--secondary)}
-.percursos strong{font-size:clamp(20px,2vw,24px);font-weight:500;line-height:1.2;letter-spacing:-.03em;color:var(--foreground)}
 .design caption{font:15px var(--mono)}
-.percursos a span:nth-child(3){color:var(--muted-foreground);max-width:43ch}
-.percursos b{font-size:20px}
 #ensaio{border:1px solid var(--border);background:var(--panel);margin-bottom:38px}
 #ensaio h2{margin:0;padding:14px 20px;font-size:21px;border-bottom:1px solid var(--border)}
 #ensaio form:not([hidden]){display:grid;grid-template-columns:minmax(0,1.9fr) minmax(315px,1fr)}
@@ -19,7 +12,6 @@
 .painel{padding:0 20px 16px;background:var(--secondary)}
 .ajuste{padding:20px;align-self:center}
 .ajuste p{font-size:16px}
-.painel p{font-size:14px;color:var(--muted-foreground);margin:12px 0 0}
 .figura{margin:0 -20px;background:#101c30}
 .figura svg{display:block;width:100%;height:auto;font:19px var(--mono)}
 .medidas{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0;min-height:60px}
@@ -44,15 +36,11 @@
 .design td:last-child{font-weight:600;color:var(--link)}
 @media(max-width:790px){
   #ensaio form:not([hidden]){display:block}
-  .percursos a{grid-template-columns:38px 1fr 18px;gap:8px 12px;padding:16px 0}
-  .percursos a span:nth-child(3){grid-area:2/2}
-  .percursos b{grid-area:1/3}
   .medidas{gap:9px}
   .medidas strong{font-size:16px}
   .ajuste,.painel{padding:14px}
   .figura{margin:-14px -14px 0}
   .botoes button{flex:auto}
-  .painel p{font-size:13px}
   #ensaio label{font-size:13px}
   #ensaio{margin-inline:-6px}
   #ensaio h2{padding:10px 14px}
@@ -60,7 +48,6 @@
 .design .todos-problemas{margin-right:16px}
 .design [data-volta]{margin-right:18px}
 .design .topo{min-height:44px}
-.design .principal+ .topo{max-width:100%}
 .medidas small{font-size:15px;white-space:nowrap;color:var(--foreground)}
 @media(max-width:480px){.medidas small{display:block}}
 
@@ -76,12 +63,11 @@
 .livro h3{margin-top:36px;font-size:24px;margin-bottom:8px}
 .livro ol{list-style:none;padding:0}
 .livro li{scroll-margin:20px}
-.livro li a{display:grid;grid-template-columns:36px 1fr 1.15fr;align-items:center;column-gap:16px;min-height:58px;border-top:1px solid var(--border);text-decoration:none;padding:8px 10px}
 .livro b{font:15px var(--mono)}
 .livro span{color:var(--foreground)}
 .livro strong{font-weight:500}
 .livro li:target a,.livro li a:hover{background:var(--accent)}
-.livro li:target a,.caderno article:target h2{box-shadow:-3px 0 var(--link);padding-left:14px}
+.livro li:target,.caderno article:target h2{box-shadow:-3px 0 var(--link);padding-left:14px}
 .caderno{display:grid;grid-template-columns:minmax(220px,1fr) minmax(0,3fr);gap:5%;margin-top:32px}
 .caderno nav{position:sticky;top:20px;align-self:start;max-height:calc(100vh - 40px);overflow-y:auto}
 .caderno nav a{display:flex;align-items:center;color:var(--foreground);min-height:46px;padding:10px 4px;border-top:1px solid var(--border);text-decoration:none}
@@ -100,12 +86,9 @@
 .recursos{margin-top:12px}
 .proxima{margin:0}
 @media(max-width:790px){
-  .percursos svg{width:36px;height:30px}
-  .percursos a span:nth-child(3){max-width:none}
   .livros{gap:0 14px}
   .livros a{font-size:13px}
   .livros a:first-child{flex-basis:100%}
-  .livro li a{grid-template-columns:24px 1fr;gap:4px 10px;padding:12px 4px}
   .livro strong{grid-column:2}
   .caderno{display:block}
   .caderno nav{position:static;max-height:none;margin-bottom:22px}
@@ -113,4 +96,78 @@
   .trecho h3{margin-bottom:6px}
   .trecho p{font-size:16px}
   .caderno article{padding-block:18px 26px}
+}
+
+/* Chapter questions link to their field tests. Only chapters with a matching model have a second link. */
+.design .retorno{position:sticky;top:0;z-index:5;background:var(--background);border-bottom:1px solid var(--border);margin-bottom:22px}
+.design .retorno .topo{font:510 14px/1.3 var(--font-sans);margin-bottom:0}
+.design :is(#capitulos,.livro,.livro li,.caderno article,#ensaio){scroll-margin-top:64px}
+.livros{padding-top:20px;border-top:1px solid var(--border)}
+.design .livros a,.design .recursos a,.design .proxima a,.design .origem a{font:520 15px/1.4 var(--font-sans);text-decoration:none}
+.design .livros a:hover,.recursos a:hover,.origem a:hover,.proxima a:hover{text-decoration:underline}
+.procurar input,.procurar button,.botoes button,.tarefa button{border-radius:8px}
+.procurar input{width:100%}
+.procurar button,.tarefa button{background:var(--secondary);border:1px solid var(--border);color:var(--link);padding-inline:16px}
+.volume{display:flex;gap:22px;align-items:center;margin:32px 0 18px}
+.volume h3{margin:0 0 6px;letter-spacing:-.035em}
+.volume p{margin:0 0 4px}
+.livro .capa{width:98px;height:126px;flex:none;background:#ffda87;color:#372612;display:grid;
+  align-content:space-between;box-shadow:inset 6px 0 #0002;border-radius:2px 7px 7px 2px;padding:14px 8px 12px 13px}
+#swink .capa{background:#84d9ff;color:#112c40}
+.volume .capa b{font:700 16px/1 var(--font-sans);letter-spacing:-.04em}
+.livro li{display:flex;align-items:center;border-top:1px solid var(--border);padding:5px 0;gap:10px}
+.livro li>a:first-child{display:grid;flex:1;grid-template-columns:34px minmax(0,1fr) minmax(0,1.4fr);padding:10px;
+  gap:6px 12px;align-items:center;min-height:52px;text-decoration:none;border-radius:8px}
+.livro li b{color:var(--muted-foreground)}
+.livro li .experimentar{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 8px;font-size:14px;text-decoration:none;border-radius:8px}
+.livro li:target a{background:var(--tint)}
+.caderno nav a{font-size:14px;font-weight:490;letter-spacing:-.015em;line-height:1.4;color:var(--muted-foreground)}
+.caderno nav{top:64px;max-height:calc(100dvh - 84px)}
+.caderno nav a[aria-current]{color:var(--link);background:var(--tint);border-radius:8px;padding:10px}
+.caderno article h2{font-weight:620;line-height:1.18}
+.caderno .trecho{grid-template-columns:106px minmax(0,1fr);margin-bottom:22px;gap:14px}
+.trecho h3{font:560 15px/1.45 var(--font-sans);color:var(--muted-foreground)}
+.trecho p{line-height:1.6}
+.caderno aside,.saltos{border-radius:var(--radius)}
+.saltos{margin:0 0 26px;background:var(--panel);display:grid;grid-template-columns:1fr 1fr;align-items:center;overflow:hidden}
+.saltos svg{width:100%;height:auto;background:#102139;font:16px var(--mono)}
+.saltos figcaption{padding:12px 18px;color:var(--muted-foreground);font-size:14px}
+#ensaio{border-radius:14px}
+#ensaio form{border-radius:0 0 12px 12px}
+#ensaio h2{font-size:22px;font-weight:610}
+#ensaio .painel{align-content:center;padding-bottom:12px}
+#ensaio .tarefa{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:18px}
+#ensaio .tarefa p{margin:0;line-height:1.4}
+.tarefa button{min-height:44px;font-size:14px;padding:8px 12px}
+#ensaio label,#ensaio .botoes button{font:510 15px/1.35 var(--font-sans)}
+#ensaio input[type=range]{touch-action:pan-y}
+#ensaio output{font-family:var(--mono)}
+.medidas span{color:var(--muted-foreground);font-weight:470;font-size:14px}
+.regra{font-size:15px;color:var(--muted-foreground);padding:16px 20px;margin:0;line-height:1.55}
+.registros summary{font-weight:520;padding:14px 20px;color:var(--link);border-top:1px solid var(--border)}
+@media(max-width:1150px){
+  .saltos{grid-template-columns:1fr}
+  .saltos svg{max-height:158px}
+}
+@media(max-width:790px){
+  .design .retorno{display:flex;justify-content:space-between;gap:8px;padding-block:3px;margin-bottom:16px}
+  .design .retorno .topo{font-size:13px;margin-right:0}
+  .design :is(#capitulos,.livro,.livro li,.caderno article,#ensaio){scroll-margin-top:62px}
+  .livro li{display:block}
+  .livro li>a:first-child{grid-template-columns:22px minmax(0,1fr);padding-inline:4px}
+  .livro li .experimentar{margin-left:30px}
+  .volume{gap:14px}
+  #capitulos .volume p{font-size:14px}
+  .volume .capa{width:79px;height:108px;padding:10px}
+  .volume .capa b{font-size:13px}
+  .caderno nav{position:static;max-height:none}
+  .caderno article{padding-top:20px}
+  .trecho h3{font-size:15px;color:var(--foreground);font-weight:620}
+  #ensaio .painel{padding-bottom:4px}
+  #ensaio .ajuste{padding-block:10px 4px}
+  #ensaio .tarefa{margin-bottom:10px}
+  #ensaio label,#ensaio .tarefa p{font-size:14px}
+  .medidas{margin:10px 0;gap:8px}
+  .medidas span{font-size:13px}
+  .regra{padding:14px;font-size:14px}
 }

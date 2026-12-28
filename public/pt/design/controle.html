@@ -51,7 +51,7 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
 
 </style><link rel="stylesheet" href="/guia.css"><link rel="stylesheet" href="/design/guia.css"><script src="/tema.js"></script><link rel="stylesheet" href="/biblioteca.css"></head><body><main class="design">
 <nav class="principal" aria-label="Principal">
-  <a href="/pt/" class="marca"><svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true">
+  <a href="/pt/" class="marca-site"><svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true">
   <path fill="#55eaa9" d="M2 12 20 2l18 10-18 10z"/><path fill="#21996a" d="M2 15l16.5 9v14L2 29Z"/>
   <path fill="#3bc68e" d="m38 15-16.5 9v14L38 29Z"/><path fill="#14352c" d="m10 12 10-5 10 5-10 5Z"/></svg>
   <span>Biblioteca de Desenvolvimento de Jogos</span></a>
@@ -63,7 +63,7 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
     <g><circle cx="12" cy="12" r="4"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/></g>
     <path d="M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12Z"/>
   </svg></button>
-</nav><a class="topo" data-volta href="/pt/">← Biblioteca</a><a class="topo todos-problemas" href="/pt/design">Todos os problemas ↗</a>
+</nav><div class="retorno"><a class="topo" data-volta href="/pt/">← Biblioteca</a><a class="topo todos-problemas" href="/pt/design">Problemas ↗</a></div>
 <h1>Eu erro a curva ou o pouso</h1><p class="resumo">Separe direção, tempo de salto e espaço para pousar.</p>
       <div class="caderno">
         <nav aria-label="Nesta página">
@@ -74,6 +74,7 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
         <div><article id="eixo">
     <h2><a href="#eixo">Confira o que chega à direção</a></h2>
     <div class="origem"><a href="/pt/design#sellers-6">Sellers 6</a> <a href="/pt/design#swink-5">Swink 5</a> <a href="/pt/design#swink-6">Swink 6</a></div>
+
     <div class="trecho"><h3>Da leitura</h3><p data-parte="ideia">Uma tecla, um polegar na tela e uma alavanca oferecem amplitudes, combinações e precisão diferentes.</p></div>
     <div class="trecho"><h3>Experimente</h3><p data-parte="fazer">Registre o vetor bruto da alavanca em repouso e num círculo lento. Para comprimento r e zona morta d menor que 1, retorne zero se r ≤ d. Acima disso, multiplique a direção unitária por min(1, (r − d)/(1 − d)). Leve o toque à mesma escala e registre à parte a duração da tecla.</p></div>
     <div class="trecho"><h3>Confira</h3><p data-parte="teste">Com d = 0,2, uma deriva de 0,1 deve sumir e 0,6 deve virar 0,5. Faça uma curva leve enquanto freia nos três dispositivos. Compare a distância até a primeira correção e as combinações perdidas.</p></div>
@@ -85,6 +86,7 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
 <article id="freio">
     <h2><a href="#freio">Desenhe o toque, a sustentação e a soltura</a></h2>
     <div class="origem"><a href="/pt/design#sellers-5">Sellers 5</a> <a href="/pt/design#swink-7">Swink 7</a></div>
+
     <div class="trecho"><h3>Da leitura</h3><p data-parte="ideia">A primeira resposta visível, o tempo até a velocidade máxima e a frenagem podem mudar a impressão de peso.</p></div>
     <div class="trecho"><h3>Experimente</h3><p data-parte="fazer">Na pista, segure por 750 ms. A 16 m/s², o primeiro meio segundo cobre 2 m. Mais um quarto de segundo a 8 m/s soma 2 m. Com freio constante b, acrescente v²/(2b). Com b = 8, A precisa de mais 4 m.</p></div>
     <div class="trecho"><h3>Confira</h3><p data-parte="teste">Leve a parede a 16 m e reduza B para 4 m/s². Espere 12 m no total. No seu jogo, trace a velocidade no chão e no ar. Compare um segundo contínuo com cinco toques curtos nesse segundo.</p></div>
@@ -96,6 +98,7 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
 <article id="margem">
     <h2><a href="#margem">Meça o espaço útil</a></h2>
     <div class="origem"><a href="/pt/design#swink-7">Swink 7</a> <a href="/pt/design#swink-8">Swink 8</a></div>
+
     <div class="trecho"><h3>Da leitura</h3><p data-parte="ideia">A escala, o espaço livre e as regras de contato dão sentido à velocidade.</p></div>
     <div class="trecho"><h3>Experimente</h3><p data-parte="fazer">Meça da frente do corpo de colisão à parede. A 8 m/s, com freio de 8 m/s², faltará 1 m se houver só 3 m livres. Alargue a pista antes de mexer no controle.</p></div>
     <div class="trecho"><h3>Confira</h3><p data-parte="teste">Repita uma batida de raspão. Desta vez fixe a largura. Compare parar por completo com retirar só a velocidade normal que aponta para dentro da parede. Conte contatos e meça o tempo para retomar a direção.</p></div>
@@ -107,6 +110,7 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
 <article id="vetor">
     <h2><a href="#vetor">Desenhe rumo e velocidade em separado</a></h2>
     <div class="origem"><a href="/pt/design#swink-7">Swink 7</a> <a href="/pt/design#swink-12">Swink 12</a></div>
+
     <div class="trecho"><h3>Da leitura</h3><p data-parte="ideia">O estudo de Asteroids sugere uma pergunta sobre inércia. Até onde o corpo deriva enquanto aponta para o alvo?</p></div>
     <div class="trecho"><h3>Experimente</h3><p data-parte="fazer">Dê a uma sonda velocidade de 4 m/s para leste. Aponte o nariz ao norte e aplique 2 m/s² de propulsão por um segundo. Desenhe o rumo e a velocidade com pontas diferentes.</p></div>
     <div class="trecho"><h3>Confira</h3><p data-parte="teste">Sem arrasto, espere velocidade (4, 2) m/s. Tente direção direta com o mesmo limite de velocidade na mesma arena. Compare quando as pessoas começam a corrigir o rumo.</p></div>
@@ -118,6 +122,16 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
 <article id="salto">
     <h2><a href="#salto">Teste quanto tempo segurar o botão de salto</a></h2>
     <div class="origem"><a href="/pt/design#swink-4">Swink 4</a> <a href="/pt/design#swink-8">Swink 8</a> <a href="/pt/design#swink-13">Swink 13</a></div>
+    <figure class="saltos">
+    <svg viewBox="0 0 312 148" width="312" height="148" aria-hidden="true">
+      <path d="M16 125H296" stroke="#65867d" stroke-width="2"/>
+      <path d="M16 125 Q37.599999999999994 81.80000000000001 59.199999999999996 55.88000000000001 Q121.53762022471466 18.477427865171208 183.87524044942933 125" fill="none" stroke="#70efbb" stroke-width="3"/>
+      <path d="M16 125 Q21.4 114.2 26.799999999999997 104.48 Q84.9309030325825 52.162187270675744 143.061806065165 125" fill="none" stroke="#ffc172" stroke-dasharray="6 3" stroke-width="3"/>
+      <text x="165" y="38" fill="#70efbb">240 ms</text>
+      <text x="39" y="68" fill="#ffc172">60 ms</text>
+    </svg>
+    <figcaption>Com o toque mais longo, a esfera vai mais longe. Ela parte a 6 m/s para cima e 3 m/s na horizontal. A gravidade é de 10 m/s². Soltar o botão reduz pela metade a velocidade de subida que resta.</figcaption>
+  </figure>
     <div class="trecho"><h3>Da leitura</h3><p data-parte="ideia">O estudo de Super Mario Brothers separa a duração do gesto do espaço para pousar.</p></div>
     <div class="trecho"><h3>Experimente</h3><p data-parte="fazer">Lance uma esfera com velocidade vertical fixa. Ao soltar cedo, reduza pela metade só a velocidade de subida que resta. Teste à parte uma gravidade maior na descida. Para exigir apoio total, desconte o raio de cada borda e marque o intervalo válido para o centro.</p></div>
     <div class="trecho"><h3>Confira</h3><p data-parte="teste">Compare toques de 60 e 240 ms em plataformas de duas larguras. Depois, permita saltar até seis passos de simulação após sair da borda. Em outro teste, guarde o comando de salto por até seis passos antes de pousar. Nos dois casos, verifique os passos 5, 6 e 7. Aceite o sexto, execute o comando uma só vez e descarte o que ficou pendente quando o personagem renascer.</p></div>
@@ -129,6 +143,7 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
 <article id="destino">
     <h2><a href="#destino">Mostre a saída antes de fixar o caminho</a></h2>
     <div class="origem"><a href="/pt/design#swink-4">Swink 4</a> <a href="/pt/design#swink-14">Swink 14</a></div>
+
     <div class="trecho"><h3>Da leitura</h3><p data-parte="ideia">O estudo de Bionic Commando convida a testar um percurso dirigido mesmo quando a pessoa não pode mudar de rumo no meio.</p></div>
     <div class="trecho"><h3>Experimente</h3><p data-parte="fazer">Monte um trilho de ida com prévia, viagem e soltura. Na prévia, enquadre o pouso. Varra o trajeto com o volume do corpo e marque o primeiro trecho bloqueado. Defina se uma barreira móvel interrompe a viagem ou devolve o corpo ao início.</p></div>
     <div class="trecho"><h3>Confira</h3><p data-parte="teste">Ponha uma viga logo fora da visão inicial. Antes da partida, pergunte onde a viagem termina. Compare erros de previsão com e sem a prévia.</p></div>
@@ -140,6 +155,7 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
 <article id="piso">
     <h2><a href="#piso">Dê uma referência de profundidade no chão</a></h2>
     <div class="origem"><a href="/pt/design#swink-8">Swink 8</a> <a href="/pt/design#swink-15">Swink 15</a></div>
+
     <div class="trecho"><h3>Da leitura</h3><p data-parte="ideia">O estudo de Super Mario 64 relaciona a direção relativa à câmera com a estimativa do pouso em profundidade.</p></div>
     <div class="trecho"><h3>Experimente</h3><p data-parte="fazer">Projete a frente da câmera no chão, normalize e combine com a direita da câmera para guiar o corpo. Ao olhar na vertical, mantenha o último rumo horizontal válido. Lance um raio para baixo a partir do corpo para posicionar uma marca independente da luz.</p></div>
     <div class="trecho"><h3>Confira</h3><p data-parte="teste">Gire a câmera um quarto de volta. Fixe largura e salto. Registre o erro do pouso em centímetros com e sem a marca. Mova a luz e confira se a sombra projetada muda enquanto a marca continua sob o corpo.</p></div>
@@ -151,6 +167,7 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
 <article id="terreno">
     <h2><a href="#terreno">Ajuste a curva antes de dar pontos</a></h2>
     <div class="origem"><a href="/pt/design#sellers-12">Sellers 12</a> <a href="/pt/design#swink-1">Swink 1</a> <a href="/pt/design#swink-16">Swink 16</a></div>
+
     <div class="trecho"><h3>Da leitura</h3><p data-parte="ideia">O estudo de Raptor Safari coloca o prazer da manobra antes da recompensa.</p></div>
     <div class="trecho"><h3>Experimente</h3><p data-parte="fazer">Experimente um trenó num circuito curto. Em contato, reduza a velocidade lateral com v = v × exp(−c × dt), dt em segundos e c em inversos de segundo. Compare c = 1 e 8 com a mesma aceleração. Teste à parte o amortecimento da suspensão numa lombada.</p></div>
     <div class="trecho"><h3>Confira</h3><p data-parte="teste">Marque o maior desvio nos pisos solto e aderente. Ofereça outra volta antes de dar pontos. Depois premie uma saída limpa e veja se a trajetória muda.</p></div>

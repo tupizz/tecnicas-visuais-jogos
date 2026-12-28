@@ -51,7 +51,7 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
 
 </style><link rel="stylesheet" href="/guia.css"><link rel="stylesheet" href="/design/guia.css"><script src="/tema.js"></script><link rel="stylesheet" href="/biblioteca.css"></head><body><main class="design">
 <nav class="principal" aria-label="Main">
-  <a href="/" class="marca"><svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true">
+  <a href="/" class="marca-site"><svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true">
   <path fill="#55eaa9" d="M2 12 20 2l18 10-18 10z"/><path fill="#21996a" d="M2 15l16.5 9v14L2 29Z"/>
   <path fill="#3bc68e" d="m38 15-16.5 9v14L38 29Z"/><path fill="#14352c" d="m10 12 10-5 10 5-10 5Z"/></svg>
   <span>Game Development Library</span></a>
@@ -63,7 +63,7 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
     <g><circle cx="12" cy="12" r="4"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/></g>
     <path d="M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12Z"/>
   </svg></button>
-</nav><a class="topo" data-volta href="/">← Library</a><a class="topo todos-problemas" href="/design">All problems ↗</a>
+</nav><div class="retorno"><a class="topo" data-volta href="/">← Library</a><a class="topo todos-problemas" href="/design">All problems ↗</a></div>
 <h1>The average hides a long wait</h1><p class="resumo">Compare a regular reward with a random one at the same average rate.</p><section id="ensaio" data-ensaio="sorte" aria-labelledby="titulo-ensaio">
     <h2 id="titulo-ensaio">Sixteen attempts</h2>
     <noscript>Enable JavaScript for the controls or follow the worked example below.</noscript>
@@ -73,15 +73,17 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
         <div class="medidas" role="status" aria-atomic="true"></div>
 
 
-        <p>A pays every N attempts. B draws independently on every attempt with probability 1/N. Each bar shows the chance of still waiting for the first prize after that many attempts.</p>
+
       </div>
-      <div class="ajuste"><p>How likely is a dry spell at the start? What if it can start anywhere?</p><label for="intervalo">Mean attempts per prize<output for="intervalo">4</output></label>
+      <div class="ajuste">
+        <div class="tarefa"><p>How likely is a dry spell at the start? What if it can start anywhere?</p><button type="button" id="zerar">Reset</button></div>
+        <label for="intervalo">Mean attempts per prize<output for="intervalo">4</output></label>
     <input id="intervalo" type="range" min="1" max="8" value="4" step="1" data-unidade=""><label for="sequencia">Consecutive misses<output for="sequencia">4</output></label>
     <input id="sequencia" type="range" min="1" max="16" value="4" step="1" data-unidade="">
-        <div class="botoes"><button type="button" id="zerar">Reset</button></div>
       </div>
     </form>
-    <div class="historico"></div>
+    <p class="regra">A pays every N attempts. B draws independently on every attempt with probability 1/N. Each bar shows the chance of still waiting for the first prize after that many attempts.</p>
+    <details class="registros"><summary>See the numbers</summary><div class="historico"></div></details>
   </section>
       <div class="caderno">
         <nav aria-label="On this page">
@@ -92,6 +94,7 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
         <div><article id="serie">
     <h2><a href="#serie">Count the streaks a player can encounter</a></h2>
     <div class="origem"><a href="/design#sellers-9">Sellers 9</a> <a href="/design#sellers-10">Sellers 10</a></div>
+
     <div class="trecho"><h3>From the reading</h3><p data-parte="ideia">The same mean wait can conceal very different experiences of fairness. Check the distribution as well as the intended reward rate.</p></div>
     <div class="trecho"><h3>Try it</h3><p data-parte="fazer">Start just after a prize. Paying every fourth attempt and independent draws at p = 1/4 both average four attempts between prizes in the long run. Only the draws can miss all four at the start. That probability is (1 − p)⁴ = 81/256, about 31.64%.</p></div>
     <div class="trecho"><h3>Check</h3><p data-parte="teste">For a streak anywhere in 16 tries, start with probability 1 at zero misses. Each success sends its share back to zero. Each miss advances one slot. Count and remove paths reaching k. Check by hand with three fair coin flips. The sequences FFS, SFF and FFF give 3/8 for two consecutive failures anywhere, against 2/8 at the start.</p></div>
@@ -103,6 +106,7 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
 <article id="preco">
     <h2><a href="#preco">Price the next choice</a></h2>
     <div class="origem"><a href="/design#sellers-4">Sellers 4</a> <a href="/design#sellers-9">Sellers 9</a> <a href="/design#sellers-10">Sellers 10</a></div>
+
     <div class="trecho"><h3>From the reading</h3><p data-parte="ideia">A power curve estimates what an upgrade delivers. The price sets when someone can choose it. A circular advantage needs a different comparison.</p></div>
     <div class="trecho"><h3>Try it</h3><p data-parte="fazer">A machine costs 6 and adds 2 per productive turn. It needs three productive turns to repay its cost before overflow. On paper, try output bonuses of 2, 2, 1 across three tiers while keeping prices fixed. Then change only the last price. For shield beats dart, dart beats net, net beats shield, use a matchup table instead of one power score.</p></div>
     <div class="trecho"><h3>Check</h3><p data-parte="teste">For savers and frequent buyers separately, record the first turn with two affordable options, the median and the 90th percentile. Count runs with no choice by turn 12 separately. Ask which option seemed worthwhile before revealing the totals.</p></div>

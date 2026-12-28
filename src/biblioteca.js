@@ -12,11 +12,11 @@ const sims=[
 ];
 const destaques=[
   ['atraso','design/atraso#ensaio',l('My character slides to a stop','O personagem demora a parar'),l('Adjust braking and input delay.','Ajuste a frenagem e o atraso do comando.')],
-  ['economia','design/economia#ensaio',l('Money keeps piling up','O dinheiro nunca acaba'),l('Test the cost of reinvesting.','Teste o custo de reinvestir.')],
+  ['economia','design/economia#ensaio',l('Money keeps piling up','O dinheiro nunca acaba'),l('See what happens when you reinvest.','Veja o que muda ao reinvestir.')],
   ['controle','design/controle#salto',l('I keep missing the platform','O salto não alcança a plataforma'),l('Compare a tap with a longer press.','Compare um toque curto com um longo.')],
   ['sombra','#q='+l('jagged+shadows','sombra+serrilhada'),l('Shadows look jagged','A sombra está serrilhada'),l('Compare shadow filters.','Compare os filtros de sombra.')],
   ['sorte','design/sorte#ensaio',l('Rewards take too long','O prêmio demora a sair'),l('Measure the odds of a losing streak.','Meça a chance de perder várias vezes seguidas.')],
-  ['vento','#q='+l('stuttering+forest','floresta+travando'),l('The forest stutters','O jogo trava na floresta'),l('Draw more trees in fewer calls.','Desenhe mais árvores com menos chamadas.')]
+  ['vento','#q='+l('stuttering+forest','floresta+travando'),l('The game stutters in the forest','O jogo trava na floresta'),l('Draw more trees in fewer calls.','Desenhe mais árvores com menos chamadas.')]
 ];
 export const problemas=`<section class="problemas"><h2>${l('What’s going wrong?','O que está dando errado?')}</h2><div class="dupla">
   ${destaques.map(([id,url,nome,acao])=>`<a href="/${url}">${['sombra','vento'].includes(id)?`<img class="arte" width="80" height="56" src="/thumb/${id}-com.webp" alt="">`:arte(id)}<span><strong>${nome}</strong>${acao}</span>${icon('next')}</a>`).join('')}
@@ -36,7 +36,7 @@ const exercicios=praticas.map(p=>{
     refs.map(cap).join(' · '),[p.ideia,rota(p.rota).chaves,...refs.flatMap(c=>[c.livro.nome,c.nome,c.pergunta])].join(' '),
     `data-caps="${refs.map(c=>c.id).join(' ')}"`);
 }).join('');
-const estudos=termos.map(t=>linha('term','term-'+t.id,'glossario#'+t.id,icon('engineering'),t.pt,t.definicao,t.en,
+const estudos=termos.map(t=>linha('term','term-'+t.id,'glossario#'+t.id,`<img class="amostra" width="240" height="120" loading="lazy" alt="" src="/thumb/lab/${t.id}.webp">`,t.pt,t.definicao,t.en,
   t.busca+' '+outroTermo(t.id).busca+' '+outroTermo(t.id).nome,
   `data-termo="${t.id}" data-ids="${t.fichas.join(' ')}"`)).join('');
 const fontes=livros.map(b=>linha('book',b.id,'design#'+b.id,icon('books'),b.nome,b.autor,

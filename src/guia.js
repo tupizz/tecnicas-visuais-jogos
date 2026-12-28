@@ -34,7 +34,7 @@ const limpar = `<button type="button" id="limpar" hidden>${l('Clear search and f
 const problemas = (itens,prefixo) => itens.map(([nome,inicio,fim],i)=>`<option value="${prefixo}${i}" data-ids="${inicio}${prefixo==='g'?' '+fim:''}">${nome}</option>`).join('');
 export const descoberta = `<section id="tecnicas" aria-label="${l('Search the library','Busca na biblioteca')}">
   <div class="encontrar">
-    ${campo(l('Problem, term or chapter','Problema, termo ou capítulo'))}
+    ${campo(l('Problem, term, book or chapter','Problema, termo, livro ou capítulo'))}
     <details id="filtros"><summary>${icon('filter')}<span>${l('Filters','Filtros')}</span></summary>
       <div class="menu-filtros">
         <label>${l('Results','Resultados')}<select disabled id="tipo">
@@ -71,7 +71,7 @@ ${script?'<link rel="modulepreload" href="'+modulo(script)+'">':''}
 ${rota==='prompts'?'<link rel="modulepreload" href="'+modulo('roteiros')+'">':''}
 <link rel="canonical" href="https://tecnicas-visuais-jogos.vercel.app/${rota}">
 <style>${estilo}</style><link rel="stylesheet" href="/guia.css">${rota==='matsynth'?'<link rel="stylesheet" href="/matsynth.css">':''}${design?'<link rel="stylesheet" href="/design/guia.css">':''}<script src="/tema.js"></script></head><body><main class="${design?'design':rota}">
-${cabecalho('/'+rota)}${voltar('/',l('Library','Biblioteca'))}${rota.startsWith('design/')?'<a class="topo todos-problemas" href="/design">'+l('All problems','Todos os problemas')+' ↗</a>':''}
+${cabecalho('/'+rota)}<div class="retorno">${voltar('/',l('Library','Biblioteca'))}${rota.startsWith('design/')?'<a class="topo todos-problemas" href="/design">'+l('All problems','Problemas')+' ↗</a>':''}</div>
 <h1>${titulo}</h1>${conteudo}</main>
 <script src="/comum.js"></script>${script?'<script type="module" src="'+modulo(script)+'"></script>':''}</body></html>`;
 };

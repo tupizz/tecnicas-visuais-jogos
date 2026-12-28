@@ -1,48 +1,67 @@
 import { pagina } from '../guia.js';
 import { l } from '../textos.js';
 import { titulo, rotas } from './rotas.js';
+import { arte, simbolos, icon } from '../navegacao.js';
 import { bancada } from './ensaios.js';
 import { livros, porRota, porLivro, porId, leitura, cap, fontes, nomeLink, partes, sobre, referencia, seguir, indice, capitulosTitulo, nomeLab } from './leitura.js';
 
 const url=p=>'/design/'+p.rota+'#'+p.id;
-const simbolos={
-  atraso:'M4 24h20m8 0h32M4 37h35m8 0h17M24 18v12m15 1v12',
-  controle:'M4 38Q30 -19 54 34M42 37h23M4 38h11M48 30l6 4 1-7',
-  impacto:'M6 27h23m-7-7 7 7-7 7M42 8v38m-5-32-6-7m6 33-6 6m19-26 9-9m-9 23 9 9',
-  economia:'M5 39h57M5 31l11-7 11 8 11-12 10 4L62 6m-10 0h10v10',
-  sorte:'M6 39V8m9 31V14m9 25V20m9 19V24m9 15V28m9 11v-8m9 8v-5',
-  teste:'M5 26h14l15-15h23m-6-6 6 6-6 6M19 26l15 15h23m-6-6 6 6-6 6'
-};
 function inicio(){
   const lista=rotas.map(r=>`<a href="/design/${r.id}">
-    <svg width="68" height="52" viewBox="0 0 68 52" aria-hidden="true"><path d="${simbolos[r.id]}" stroke="currentColor" stroke-width="2.5" fill="none"/></svg>
-    <strong>${r.nome}</strong><span>${r.resumo}</span><b aria-hidden="true">↗</b></a>`).join('');
-  return `<nav class="livros" aria-label="${l('By book','Por livro')}">
+    ${arte(r.id)}<span><strong>${r.nome}</strong>${r.resumo}</span>${icon('next')}</a>`).join('');
+  return `${simbolos}
+  <nav class="percursos dupla" aria-label="${l('By problem','Por problema')}">${lista}</nav>
+  <nav class="livros" aria-label="${l('By book','Por livro')}">
     <a href="#capitulos">${capitulosTitulo} ↓</a>
     ${livros.map(b=>`<a href="#${b.id}">${b.autor} · ${b.capitulos.length}</a>`).join('')}
   </nav>
-  <nav class="percursos" aria-label="${l('By problem','Por problema')}">${lista}</nav>
   <section id="capitulos">
-    <h2>${capitulosTitulo}</h2>
-    <p class="mu">${sobre}</p>
+    <h2>${l('Books','Livros')}</h2>
     <div class="procurar" hidden>
       <input type="search" maxlength="120" autocomplete="off" aria-label="${capitulosTitulo}" placeholder="${l('Try Swink 13 or landing','Tente Swink 13 ou pouso')}">
       <button type="button">${l('Clear','Limpar')}</button>
     </div>
     <p role="status"></p>
     ${livros.map(sumario).join('')}
+    <p class="mu">${sobre}</p>
   </section>`;
 }
 function sumario(b){
   return `<section class="livro" id="${b.id}">
-    <h3>${b.autor}</h3>
-    <p><a href="${b.ficha}" lang="en">${b.nome}</a> · ${b.edicao}${b.indice?` · <a href="${b.indice}">${indice}</a>`:''}</p>
+    <div class="volume">
+      <div aria-hidden="true" class="capa">${icon('books')}<b>${b.nome.split(':')[0]}</b></div>
+      <div><h3>${b.autor}</h3>
+      <p><a href="${b.ficha}" lang="en">${b.nome} ↗</a></p>
+      <p class="mu">${b.edicao}${b.indice?` · <a href="${b.indice}">${indice}</a>`:''}</p></div>
+    </div>
     <ol>${porLivro(b.id).map(c=>{
       const p=porId(c.alvo);
-      return `<li id="${c.id}" data-chaves="${b.autor} ${c.numero} ${p.nome}">
-        <a href="${url(p)}"><b>${c.numero}</b><span lang="en">${c.nome}</span><strong>${c.pergunta}</strong></a></li>`;
+      return `<li id="${c.id}" data-chaves="${b.autor} ${b.nome} ${c.numero} ${p.nome}">
+        <a href="${url(p)}"><b>${c.numero}</b><span lang="en">${c.nome}</span><strong>${c.pergunta}</strong></a>
+        ${p.ligacoes.filter(k=>k.endsWith('#ensaio')).map(k=>`<a class="experimentar" href="/${k}">${icon('lab')}${nomeLink(k)}</a>`).join('')}</li>`;
     }).join('')}</ol>
   </section>`;
+}
+// A point mass at 6 m/s upwards and 3 m/s horizontally under gravity of 10 m/s².
+function saltos(){
+  function curva(t){
+    const h=6*t-5*t*t;
+    const v=(6-10*t)/2;
+    const d=(v+Math.sqrt(v*v+20*h))/10;
+    const x=16+180*t,y=125-60*h;
+    return `M16 125 Q${16+90*t} ${125-180*t} ${x} ${y} Q${x+90*d} ${y-30*v*d} ${x+180*d} 125`;
+  }
+  return `<figure class="saltos">
+    <svg viewBox="0 0 312 148" width="312" height="148" aria-hidden="true">
+      <path d="M16 125H296" stroke="#65867d" stroke-width="2"/>
+      <path d="${curva(.24)}" fill="none" stroke="#70efbb" stroke-width="3"/>
+      <path d="${curva(.06)}" fill="none" stroke="#ffc172" stroke-dasharray="6 3" stroke-width="3"/>
+      <text x="165" y="38" fill="#70efbb">240 ms</text>
+      <text x="39" y="68" fill="#ffc172">60 ms</text>
+    </svg>
+    <figcaption>${l('The longer press carries the ball farther. It starts at 6 m/s up and 3 m/s across. Gravity is 10 m/s². Releasing the button halves the remaining upward speed.',
+      'Com o toque mais longo, a esfera vai mais longe. Ela parte a 6 m/s para cima e 3 m/s na horizontal. A gravidade é de 10 m/s². Soltar o botão reduz pela metade a velocidade de subida que resta.')}</figcaption>
+  </figure>`;
 }
 function artigo(p){
   const proxima=porId(p.proxima);
@@ -54,6 +73,7 @@ function artigo(p){
   return `<article id="${p.id}">
     <h2><a href="#${p.id}">${p.nome}</a></h2>
     <div class="origem">${origem}</div>
+    ${p.id==='salto'?saltos():''}
     ${partes.map(([chave,rotulo])=>`<div class="trecho"><h3>${rotulo}</h3><p data-parte="${chave}">${p[chave]}</p></div>`).join('\n    ')}
     ${outras?`<aside aria-label="${referencia}">${outras}</aside>`:''}
     <div class="recursos">${p.ligacoes.map(k=>`<a href="/${k}">${nomeLink(k)} ↗</a>`).join('')}</div>
@@ -61,7 +81,7 @@ function artigo(p){
   </article>`;
 }
 export function guias(estilo){
-  const paginas={design:pagina('design',titulo,estilo,inicio(),'design/indice')};
+  const paginas={design:pagina('design','Game Design',estilo,inicio(),'design/indice')};
   for(const r of rotas){
     const caminho='design/'+r.id;
     const artigos=porRota(r.id);

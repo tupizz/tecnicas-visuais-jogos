@@ -1,5 +1,3 @@
-
-
 const pt=document.documentElement.lang==='pt-BR', raiz=pt?'/pt':'';
 const l=(en,br)=>pt?br:en;
 const um=s=>document.querySelector(s);
@@ -113,7 +111,7 @@ const problemas=[
   ['economia','economy economia dinheiro moedas moeda gold coins money cash', 'infinito infinita infinitas infinitos demais sobra sobram cresce dispara nunca acaba sem fim unlimited infinite endless much too keeps piling up runs away never ends', ['ciclos','saldo']],
   ['atraso','stop stopping brake braking brakes delay lag parar para frear freio demora desliza derrapa atraso',
     'slow takes too long character player car avatar movement control controls input respond slippery slides sliding keeps moving after release button buttonup late won t doesn personagem jogador carro muito demorar lento solto soltar botao continua andando comando responder resposta rapido demora pra parar', ['freio','previsao']],
-  ['salto','pulo pula pouso jump landing','wrong off feels miss missing short high far floaty character player erro errar erra alto baixo curto longe ruim personagem jogador plataforma plataforma flutua', ['margem']],
+  ['salto','pulo pula pouso jump landing','wrong off feels miss missing short high far floaty character player too keep platform reach can t erro errar erra alto baixo curto longe ruim personagem jogador plataforma nao alcanca flutua', ['margem']],
   ['t-sombra','sombra shadow','serrilhada serrilhadas serrilhado dente dentes serra quadrada tremida pixelada jagged pixelated blocky edge rough stair stepped look looks', ['t-pcss','term-pcf','term-pcss']],
   ['sorte','reward loot drops premio recompensa rng sorte','rare raro demora aparece never long wait too takes losing streak azar sequencia falhas', ['serie']],
   ['contato','impacto golpe pancada hit impact','fraco fraca sem peso parece weak feels feel no feedback', ['peso']]
@@ -128,7 +126,8 @@ function pesquisar(termos,prioridade,destaques,exemplo){
   const modo=visuais?'visual':tipo.value;
   const consulta=termos.join(' ');
   const chave=ajustar(campo.value).replace(/\b(chapter|ch|capitulo|cap)\b/g,'').replace(/\s+/g,' ').trim();
-  const capitulo=chave.match(/^(?:steve |michael )?(swink|sellers) *(\d+)$/);
+  const autor=chave.replace(/^game feel /,'swink ').replace(/^advanced game design /,'sellers ');
+  const capitulo=autor.match(/^(?:steve |michael )?(swink|sellers) *(\d+)$/);
   const destaque=diagnostico(termos);
   const ordem=[];
   const conexoes=new Map();
@@ -136,13 +135,13 @@ function pesquisar(termos,prioridade,destaques,exemplo){
     const {id,kind,el,caps}=item;
     if(capitulo)return caps.includes(capitulo.slice(1).join('-'))?300:0;
     if(!termos.length)return 1;
-    if(kind==='book'&&consulta.length>1&&(item.titulo.includes(consulta)||item.detalhe.includes(consulta)))return 290;
+    if(kind==='book'&&chave.length>1&&(item.titulo.includes(chave)||item.detalhe.includes(chave)))return 290;
     if(kind==='lab'&&id==='matsynth'&&exemplo?.[0]==='matsynth')return 290;
     const indice=destaque.indexOf(kind==='visual'?'t-'+id:id);
     if(indice!==-1)return 250-indice;
     if(kind==='term')return pontos(termos,{...item,id:el.dataset.termo},destaques);
     if(kind==='visual'){
-      if(prioridade?.includes(id))return 150-prioridade.indexOf(id);
+      if(prioridade?.includes(id))return 180-prioridade.indexOf(id);
       if(consulta===id)return 125;
       return Math.max(consulta==='ao'?0:nota(termos,item),prioridade?0:conexoes.get(id)||0);
     }
@@ -187,13 +186,14 @@ function atualizarFiltros(){
   const box=um('#ativos>div');
   box.replaceChildren();
   for(const f of filtros.filter(f=>f.value)){
+    if(f===tipo&&!campo.value&&['visual','lab','term'].includes(f.value))continue;
     const b=document.createElement('button');
     b.type='button';
     b.dataset.remove=f.id;
     const nome=f.selectedOptions[0].textContent;
     b.textContent=nome+' ×';
     b.setAttribute('aria-label',l('Remove ','Remover ')+nome);
-    b.onclick=()=>{f.value='';filtrar();campo.focus()};
+    b.onclick=()=>{f.value='';um('#filtros').open=false;filtrar();campo.focus()};
     box.append(b);
   }
 }
@@ -205,7 +205,8 @@ function filtrar(salvar=true) {
   const params=new URLSearchParams();
   if(valor)params.set('q',valor);
   for(const f of filtros)if(f.value)params.set(f.id,f.value);
-  limpar.hidden=!params.size;
+  const secao=home&&['visual','lab','term'].includes(tipo.value);
+  limpar.hidden=!params.size||secao&&params.size===1;
   if(home){
     const pagina=tipo.value==='visual'?'visual':tipo.value==='lab'?'lab':tipo.value==='term'?'engineering':'explore';
     const ativo=um('[data-page="'+pagina+'"]');
@@ -224,6 +225,7 @@ function filtrar(salvar=true) {
 }
 function carregar(){
   const chave=location.hash.slice(1);
+  if(home)um('#filtros').open=false;
   const params=new URLSearchParams(chave);
   if(home&&chave==='visual')params.set('tipo','visual');
   if(home&&chave==='engenharia')params.set('tipo','term');
@@ -249,6 +251,7 @@ function carregar(){
 limpar.addEventListener('click',()=>{
   for(const f of filtros)f.value='';
   campo.value='';
+  if(home)um('#filtros').open=false;
   filtrar();
   campo.focus();
 });
@@ -265,7 +268,10 @@ document.addEventListener('click',e=>{
   if(!link||link.origin!==location.origin||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
   if(link.pathname===location.pathname&&link.hash){
     e.preventDefault();
-    history.replaceState({passos:history.state?.passos||0},'',link.href);
+    if(home&&link.hash!==location.hash&&link.closest('#menu,.problemas')){
+      history.replaceState({...history.state,volta:{y:scrollY,abertos:[]}},'',location.href);
+      history.pushState(null,'',link.href);
+    }else history.replaceState({passos:history.state?.passos||0},'',link.href);
     abrirAncora(link.hash);
     return;
   }
@@ -282,8 +288,12 @@ window.addEventListener('hashchange',carregar);
 window.addEventListener('pageshow',e=>{if(e.persisted)carregar()});
 if(home){
   const painel=um('#filtros');
+  const pequeno=matchMedia('(max-width: 430px)');
+  const dica=()=>{campo.placeholder=pequeno.matches?l('Problem, term or book','Problema, termo ou livro'):campo.getAttribute('aria-label')};
+  pequeno.addEventListener('change',dica);
+  dica();
   campo.addEventListener('keydown',e=>{
-    if(e.key==='Enter')um('.cards>article:not([hidden]) a')?.click();
+    if(!e.isComposing&&e.key==='Enter')um('.cards>article:not([hidden]) a')?.click();
   });
 
   document.addEventListener('keydown',e=>{
