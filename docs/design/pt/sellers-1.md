@@ -35,7 +35,7 @@ Se até quem já pode investir aceitar, confira se a tarefa exige abrir mão de 
 
 ## Na prática
 
-- [Compare partidas com uma unidade de diferença](economia.md#limiar)
+- [O que muda com uma peça a mais?](economia.md#limiar)
 - [Saldo da oficina](https://tecnicas-visuais-jogos.vercel.app/pt/design/economia#ensaio)
 
 ## Entre os dois livros

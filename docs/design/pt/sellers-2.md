@@ -51,7 +51,7 @@ Se as previsões melhorarem e os pedidos repetidos continuarem, confira se as pe
 
 ## Na prática
 
-- [Feche um turno antes de mexer no preço](economia.md#saldo)
+- [Para onde foram as peças?](economia.md#saldo)
 - [Procure o caminho de volta à causa](economia.md#ciclos)
 - [Saldo da oficina](https://tecnicas-visuais-jogos.vercel.app/pt/design/economia#ensaio)
 - [Ciclo do jogo](https://tecnicas-visuais-jogos.vercel.app/pt/glossario#loop)

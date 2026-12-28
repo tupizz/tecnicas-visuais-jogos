@@ -1,3 +1,4 @@
+import {praticaInterativa} from './experiencias.js';
 import { pagina } from '../guia.js';
 import { l } from '../textos.js';
 import { titulo, rotas } from './rotas.js';
@@ -58,13 +59,13 @@ function artigo(p){
   }).join('');
   return `<article id="${p.id}">
     <h2><a href="#${p.id}">${p.nome}</a></h2>
-    <div class="origem">${origem}</div>
+    ${praticaInterativa(p,`<div class="origem">${origem}</div>
     ${p.id==='salto'?saltos():''}
     ${partes.map(([chave,rotulo])=>`<div class="trecho"><h3>${rotulo}</h3><p data-parte="${chave}">${p[chave]}</p></div>`).join('\n    ')}
     ${outras?`<aside aria-label="${referencia}">${outras}</aside>`:''}
     <div class="recursos">${p.ligacoes.map(k=>`<a href="/${k}">${nomeLink(k)} ↗</a>`).join('')}</div>
     <p class="proxima">${seguir} → <a href="${url(proxima)}">${proxima.nome}</a></p>
-    <div class="origem">${indices}</div>
+    <div class="origem">${indices}</div>`)}
   </article>`;
 }
 export function guias(estilo){

@@ -180,26 +180,26 @@ pratica('risco','pausa','glossario#checkpoint prompts#checkpoint','','sellers-7 
 
 idDaRota='economia';
 pratica('limiar','saldo','design/economia#ensaio','','sellers-5',
-  ['Run two starts one unit apart','Compare partidas com uma unidade de diferença'],
-  ['A small initial difference can change which interactions become possible.',
-   'Uma pequena diferença inicial pode mudar quais interações se tornam possíveis.'],
-  ['In the workshop keep production and demand at 4, turn on buying and set the wait to zero. Start B with 5 units, then 6. Compare the first three closing balances.',
-   'Na oficina, mantenha produção e demanda em 4, ligue as compras e zere a espera. Comece B com 5 unidades e depois com 6. Compare os três primeiros saldos finais.'],
-  ['The first run stays at 5. The second goes 0, 2, 4 because it can buy immediately. Turn buying off. Now both stay at their starting values. Ask which run a player would choose before revealing the table.',
-   'A primeira fica em 5. A segunda passa por 0, 2 e 4 porque já pode comprar. Desligue as compras. Agora cada uma conserva o saldo inicial. Pergunte qual partida a pessoa escolheria antes de revelar a tabela.'],
-  ['Stock alone makes the buyer look poorer. Count installed machines and future deliveries too.',
-   'Olhar só o estoque faz quem compra parecer mais pobre. Conte também as máquinas instaladas e as entregas futuras.']);
+  ['What can one extra part buy?', 'O que muda com uma peça a mais?'],
+  ['A machine costs 6 parts. One extra part can open a new way to play.',
+   'Uma máquina custa 6 peças. Uma peça a mais pode abrir outra maneira de jogar.'],
+  ['Start one shop with 5 parts and the other with 6. Each makes 4 and ships 4 per round. Spend 6 when possible. Each machine makes 2 extra parts per round starting next round.',
+   'Abra uma oficina com 5 peças e outra com 6. Cada uma faz 4 e entrega 4 por rodada. Quando sobram 6, compre uma máquina. A partir da rodada seguinte, ela faz 2 peças extras por rodada.'],
+  ['The first shop ends three rounds with 5, 5 and 5 parts. The second has 0, 2 and 4. Without purchases they keep 5 and 6. Try offering the first shop a job that pays one part.',
+   'A primeira termina as três rodadas com 5, 5 e 5 peças. A segunda fica com 0, 2 e 4. Sem compras, elas mantêm 5 e 6. Experimente oferecer à primeira um serviço que pague uma peça.'],
+  ['Show the machines alongside the stock so players can see what they gained by spending.',
+   'Mostre as máquinas junto do estoque para que a pessoa veja o que ganhou ao gastar.']);
 
 pratica('saldo','ciclos','design/economia#ensaio glossario#loop','fluxo economia','sellers-8 swink-3 swink-9',
-  ['Reconcile a turn before tuning prices','Feche um turno antes de mexer no preço'],
-  ['A stock is measured in units. Production and demand are rates per turn. The accounting boundary determines what can go missing.',
-   'O estoque se mede em unidades. Produção e demanda são taxas por turno. O limite do sistema define quais perdas precisam aparecer.'],
-  ['Count stock inside the workshop. End = start + production − demand served − purchase − overflow. Track unmet demand separately. At 8 + 4 − 4 − 6 − 0, B closes with 2. Show the pending machine and its first productive turn before asking for another purchase.',
-   'Conte o estoque dentro da oficina. Final = início + produção − demanda atendida − compra − excesso. Registre a falta em separado. Com 8 + 4 − 4 − 6 − 0, B fecha em 2. Mostre a máquina pendente e o primeiro turno em que produz antes de oferecer nova compra.'],
-  ['Start at zero with no production and demand 4. Expect 48 unmet units after 12 turns. Then start at 40 with production 4, zero demand and buying off. Expect 48 discarded. Ask for both predictions before showing totals.',
-   'Comece sem estoque nem produção e com demanda 4. Espere 48 unidades em falta após 12 turnos. Depois comece com 40, produção 4, demanda zero e compras desligadas. Espere 48 descartadas. Peça as duas previsões antes de mostrar os totais.'],
-  ['A correct ledger can still hide an opportunity cost. Ask what the player could have bought with those six units.',
-   'Mesmo um saldo correto pode esconder o custo de oportunidade. Pergunte o que dava para comprar com aquelas seis unidades.']);
+  ['Where did the parts go?', 'Para onde foram as peças?'],
+  ['A workshop can lose parts to sales, purchases or a full stockroom. Show each separately.',
+   'As peças saem da oficina por venda, compra de máquina ou falta de espaço. Mostre cada saída separadamente.'],
+  ['Start with 8 parts. Make 4, ship 4 and pay 6 for a machine. You have 2 parts left. Mark when the machine starts producing.',
+   'Comece com 8 peças. Faça 4, entregue 4 e gaste 6 numa máquina. Sobram 2 peças. Mostre quando a máquina começa a produzir.'],
+  ['With no stock or production, orders for 4 parts a round leave 48 unfilled after 12 rounds. With all 40 slots full, no orders and 4 new parts per round, 48 go to waste instead.',
+   'Sem estoque nem produção, ficam 4 pedidos por atender a cada rodada. Em 12 rodadas são 48. Já com as 40 vagas cheias, sem pedidos e com 4 peças novas por rodada, a oficina joga 48 peças fora.'],
+  ['A missing order is not a part you shipped. Track it separately so your stock never goes negative.',
+   'Um pedido em aberto ainda não consumiu uma peça. Conte os pedidos em separado para que o estoque não fique negativo.']);
 
 pratica('ciclos','preco','design/economia#ensaio glossario#loop','','sellers-2 swink-11',
   ['Find the path back to the cause','Procure o caminho de volta à causa'],

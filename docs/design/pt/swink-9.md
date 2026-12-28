@@ -35,7 +35,7 @@ Se as rajadas baterem com o registro e a pessoa ainda contar em dobro, examine a
 
 - [Vincule o sinal ao contato confirmado](impacto.md#contato)
 - [Mude o custo da mesma batida](impacto.md#risco)
-- [Feche um turno antes de mexer no preço](economia.md#saldo)
+- [Para onde foram as peças?](economia.md#saldo)
 - [Entregue à equipe um comportamento verificável](teste.md#contrato)
 - [Pista de frenagem](https://tecnicas-visuais-jogos.vercel.app/pt/design/atraso#ensaio)
 - [Partículas](https://tecnicas-visuais-jogos.vercel.app/pt/t/particulas)

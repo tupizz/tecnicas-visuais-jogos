@@ -38,7 +38,7 @@ O simulador não mede a latência do aparelho.
 
 - [Siga um toque até a próxima decisão](atraso.md#previsao)
 - [Separe o tempo da simulação e o da imagem](atraso.md#passo)
-- [Feche um turno antes de mexer no preço](economia.md#saldo)
+- [Para onde foram as peças?](economia.md#saldo)
 - [Pista de frenagem](https://tecnicas-visuais-jogos.vercel.app/pt/design/atraso#ensaio)
 - [Ciclo do jogo](https://tecnicas-visuais-jogos.vercel.app/pt/glossario#loop)
 - [Cadência dos quadros](https://tecnicas-visuais-jogos.vercel.app/pt/glossario#cadencia)

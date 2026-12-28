@@ -37,7 +37,7 @@ The simulator cannot measure device latency.
 
 - [Trace one press to the next decision](atraso.md#previsao)
 - [Separate simulation time from the picture](atraso.md#passo)
-- [Reconcile a turn before tuning prices](economia.md#saldo)
+- [Where did the parts go?](economia.md#saldo)
 - [Braking track](https://tecnicas-visuais-jogos.vercel.app/design/atraso#ensaio)
 - [Game cycle](https://tecnicas-visuais-jogos.vercel.app/glossario#loop)
 - [Even frame delivery](https://tecnicas-visuais-jogos.vercel.app/glossario#cadencia)

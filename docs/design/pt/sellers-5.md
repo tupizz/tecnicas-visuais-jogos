@@ -34,7 +34,7 @@ Se o portão só aparece depois que a pessoa precisa decidir, revele a passagem 
 
 - [Transforme “pesado” numa hipótese verificável](teste.md#diagnostico)
 - [Desenhe o toque, a sustentação e a soltura](controle.md#freio)
-- [Compare partidas com uma unidade de diferença](economia.md#limiar)
+- [O que muda com uma peça a mais?](economia.md#limiar)
 - [Análise de desempenho](https://tecnicas-visuais-jogos.vercel.app/pt/glossario#perfil)
 - [Ajuste a curva antes de dar pontos](controle.md#terreno)
 

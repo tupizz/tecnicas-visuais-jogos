@@ -50,7 +50,7 @@ If forecasts improve but duplicate orders persist, check whether players actuall
 
 ## Try it
 
-- [Reconcile a turn before tuning prices](economia.md#saldo)
+- [Where did the parts go?](economia.md#saldo)
 - [Find the path back to the cause](economia.md#ciclos)
 - [Workshop ledger](https://tecnicas-visuais-jogos.vercel.app/design/economia#ensaio)
 - [Game cycle](https://tecnicas-visuais-jogos.vercel.app/glossario#loop)

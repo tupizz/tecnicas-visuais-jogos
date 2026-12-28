@@ -70,7 +70,7 @@ export const pagina = (rota,titulo,estilo,conteudo,script) => {
 ${script?'<link rel="modulepreload" href="'+modulo(script)+'">':''}
 ${rota==='prompts'?'<link rel="modulepreload" href="'+modulo('roteiros')+'">':''}
 <link rel="canonical" href="https://tecnicas-visuais-jogos.vercel.app/${rota}">
-<style>${estilo}</style><link rel="stylesheet" href="/guia.css">${rota==='matsynth'?'<link rel="stylesheet" href="/matsynth.css">':''}${design?'<link rel="stylesheet" href="/design/guia.css">':''}<script src="/tema.js"></script></head><body><main class="${design?'design':rota}">
+<style>${estilo}</style><link rel="stylesheet" href="/guia.css">${rota==='matsynth'?'<link rel="stylesheet" href="/matsynth.css">':''}${design?'<link rel="stylesheet" href="/design/guia.css">':''}${rota.startsWith('design/')?'<link rel="stylesheet" href="/design/jogar.css">':''}<script src="/tema.js"></script></head><body><main class="${design?'design':rota}">
 ${cabecalho('/'+rota)}<div class="retorno">${voltar('/',l('Library','Biblioteca'))}${rota.startsWith('design/')?'<a class="topo todos-problemas" href="/design">'+l('All problems','Problemas')+' ↗</a>':''}</div>
 <h1>${titulo}</h1>${conteudo}</main>
 <script src="/comum.js"></script>${script?'<script type="module" src="'+modulo(script)+'"></script>':''}</body></html>`;

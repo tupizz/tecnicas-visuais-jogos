@@ -148,7 +148,8 @@ fs.writeFileSync(new URL('montar.js',pasta),fonte('montar.js'));
 fs.writeFileSync(new URL('roteiros.js',pasta),fonte(l('en/','')+'roteiros.js'));
 if(idioma==='en'){
 fs.mkdirSync(new URL('public/design/',import.meta.url),{recursive:true});
-for(const arq of ['guia.css','modelos.js','simulador.js','indice.js']){
+fs.cpSync(new URL('src/design/jogar/',import.meta.url),new URL('public/design/jogar/',import.meta.url),{recursive:true});
+for(const arq of ['guia.css','jogar.css','modelos.js','simulador.js','indice.js']){
   fs.writeFileSync(new URL('public/design/'+arq,import.meta.url),fonte('design/'+arq));
 }
 for(const arq of ['biblioteca.css','comparar.js','ilustracoes.js','comum.js','busca.js','guia.css','tema.js','matsynth.css','matsynth.js']) {

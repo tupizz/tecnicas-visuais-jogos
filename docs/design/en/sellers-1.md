@@ -35,7 +35,7 @@ If everyone takes it even when they can already invest, check whether it has any
 
 ## Try it
 
-- [Run two starts one unit apart](economia.md#limiar)
+- [What can one extra part buy?](economia.md#limiar)
 - [Workshop ledger](https://tecnicas-visuais-jogos.vercel.app/design/economia#ensaio)
 
 ## Across the two books

@@ -45,7 +45,7 @@ Reject the wider window if it makes precise stops harder.
 - [Give a command one owner](atraso.md#fila)
 - [Separate simulation time from the picture](atraso.md#passo)
 - [Attach the cue to confirmed contact](impacto.md#contato)
-- [Reconcile a turn before tuning prices](economia.md#saldo)
+- [Where did the parts go?](economia.md#saldo)
 - [Hand off a behaviour the team can check](teste.md#contrato)
 - [Finite state machine](https://tecnicas-visuais-jogos.vercel.app/glossario#fsm)
 - [Prompt · Jump](https://tecnicas-visuais-jogos.vercel.app/prompts#pulo)

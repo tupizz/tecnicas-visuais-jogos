@@ -34,7 +34,7 @@ If drivers only see the gate after they must commit, reveal it earlier and repea
 
 - [Turn “heavy” into a testable claim](teste.md#diagnostico)
 - [Plot press, hold and release](controle.md#freio)
-- [Run two starts one unit apart](economia.md#limiar)
+- [What can one extra part buy?](economia.md#limiar)
 - [Performance analysis](https://tecnicas-visuais-jogos.vercel.app/glossario#perfil)
 - [Tune the turn before scoring it](controle.md#terreno)
 

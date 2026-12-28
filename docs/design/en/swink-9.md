@@ -35,7 +35,7 @@ If the bursts agree with the log but people still count twice, inspect the offse
 
 - [Attach the cue to confirmed contact](impacto.md#contato)
 - [Put a price on the same collision](impacto.md#risco)
-- [Reconcile a turn before tuning prices](economia.md#saldo)
+- [Where did the parts go?](economia.md#saldo)
 - [Hand off a behaviour the team can check](teste.md#contrato)
 - [Braking track](https://tecnicas-visuais-jogos.vercel.app/design/atraso#ensaio)
 - [Particles](https://tecnicas-visuais-jogos.vercel.app/t/particulas)

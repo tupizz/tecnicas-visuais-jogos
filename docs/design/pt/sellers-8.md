@@ -45,7 +45,7 @@ Descarte a janela maior se ficar mais difícil parar com precisão.
 - [Defina quem consome o comando](atraso.md#fila)
 - [Separe o tempo da simulação e o da imagem](atraso.md#passo)
 - [Vincule o sinal ao contato confirmado](impacto.md#contato)
-- [Feche um turno antes de mexer no preço](economia.md#saldo)
+- [Para onde foram as peças?](economia.md#saldo)
 - [Entregue à equipe um comportamento verificável](teste.md#contrato)
 - [Máquina de estados finitos](https://tecnicas-visuais-jogos.vercel.app/pt/glossario#fsm)
 - [Prompt · Salto](https://tecnicas-visuais-jogos.vercel.app/pt/prompts#pulo)
