@@ -1,8 +1,10 @@
-# Visual techniques for games
+# Game Development Library
 
 ![Four techniques, without and with each one](public/og.jpg)
 
-A bilingual library of 59 graphics techniques and 26 ways to test how games play.
+Search in English or Portuguese for a problem, a technique, a book or a chapter.
+Try [infinite money](https://tecnicas-visuais-jogos.vercel.app/#q=infinite+money), [jagged shadows](https://tecnicas-visuais-jogos.vercel.app/#q=jagged+shadows) or [Swink 13](https://tecnicas-visuais-jogos.vercel.app/#q=Swink+13).
+The library includes 59 graphics techniques, 26 practices and [65 interactive studies](https://tecnicas-visuais-jogos.vercel.app/#laboratorio).
 Each technique has an image without it and another with it, so you can see what it changes before you spend time building it.
 
 [Open the library](https://tecnicas-visuais-jogos.vercel.app) · [Em português](https://tecnicas-visuais-jogos.vercel.app/pt/)
@@ -49,7 +51,7 @@ The experiments are original teaching models.
 ## Language
 
 The site opens in English.
-The PT button in the header opens the same page in Portuguese, under `/pt/`, and the EN button comes back.
+The PT button in the navigation opens the same page in Portuguese, under `/pt/`, and the EN button comes back.
 `?lang=pt` and `?lang=en` work on any address.
 The choice is remembered in the browser.
 
@@ -93,7 +95,7 @@ This is what each part does.
 | `src/cenas.js`, `src/fontes.js` | The steps of each scene and what each reference is useful for. |
 | `src/en/` | The English text, in files with the same names. Links and ids come from the originals. |
 | `src/textos.js` | Picks the language for the build. |
-| `src/guia.js`, `src/paginas.js`, `src/guia-matsynth.js` | Page templates. |
+| `src/biblioteca.js`, `src/navegacao.js`, `src/guia.js`, `src/paginas.js`, `src/guia-matsynth.js` | Page templates. |
 | `src/busca.js`, `src/montar.js`, `src/comum.js`, `src/tema.js` | Search, prompt editor, back links, copying, language and theme in the browser. |
 | `src/lab/` | The glossary experiments, drawn on Canvas and split into five areas. `en.js` translates their text. |
 | `src/design/` | Problems, practices and chapter links shared by the site and GitHub. The live experiments use the models in `modelos.js`. |
@@ -133,6 +135,12 @@ Opening the page overwrites the images there.
 To update a single illustration, open `http://localhost:8791/?only=vento`.
 Use `?only=oficina` to update only the comparisons of the five scenes.
 
+After changing comparisons or scenes, run `node render/miniaturas.js` with `cwebp` installed.
+After changing a glossary drawing, serve the local build and run `node render/estudos.mjs http://localhost:8790` with the browser settings below.
+Commit the resulting WebP previews in `public/thumb/`.
+The normal site build uses those files directly.
+The bundled Geist Latin font is distributed under the [SIL Open Font License](public/geist-OFL.txt).
+
 ## Test it
 
 Run these after a build.
@@ -162,8 +170,12 @@ node test/laboratorio.mjs http://localhost:8790 ../evidence
 node test/matsynth.mjs http://localhost:8790 ../evidence
 node test/idioma.mjs http://localhost:8790 ../evidence
 node test/design-navegador.mjs http://localhost:8790 ../evidence
+node test/explorar.mjs http://localhost:8790 ../evidence
+node test/catalogo.mjs http://localhost:8790 ../evidence
 ```
 
+- `explorar.mjs` checks bilingual problem searches, chapter numbers, filtering, direct links, back navigation and the lab.
+- `catalogo.mjs` exercises every comparison and opens all 26 chapter destinations in each language.
 - `navegador.mjs` goes through the five scenes, the search, the filters, the keyboard, the prompt editor and the clipboard.
 - `laboratorio.mjs` opens the 61 terms, changes each drawing and checks that Reset brings the first image back.
 - `matsynth.mjs` checks the six samples, the light, the maps, the scale, the prompts per engine and the recovery from a simulated network failure.
