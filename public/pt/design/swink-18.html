@@ -49,7 +49,7 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
   .cena{padding-top:20px}
 }
 
-</style><link rel="stylesheet" href="/guia.css"><link rel="stylesheet" href="/design/guia.css"><script src="/tema.js"></script><link rel="stylesheet" href="/biblioteca.css"></head><body><main class="design">
+</style><link rel="stylesheet" href="/guia.css"><link rel="stylesheet" href="/design/guia.css"><link rel="stylesheet" href="/design/jogar.css"><script src="/tema.js"></script><link rel="stylesheet" href="/biblioteca.css"></head><body><main class="design">
 <nav class="principal" aria-label="Principal">
   <a href="/pt/" class="marca-site"><svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true">
   <path fill="#55eaa9" d="M2 12 20 2l18 10-18 10z"/><path fill="#21996a" d="M2 15l16.5 9v14L2 29Z"/>
@@ -67,12 +67,19 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
 <h1>Regular o freio pode virar o próprio jogo?</h1><div class="leitura swink">
     <article>
       <a class="obra" href="/pt/design#swink-18">Steve Swink · Capítulo 18 · <span lang="en">Games I Want to Make</span></a>
-      <h2>Do capítulo</h2><p data-leitura="ideia">Swink descreve um exercício de aula sobre ajustar um salto e imagina ampliá-lo num jogo chamado Tune. A observação se refere à aula. O jogo maior é uma proposta. A inversão interessante é que mudar uma regra vira uma ação do jogador e a tentativa seguinte mostra o efeito da regra.</p>
+      <h2>Do capítulo</h2><p data-leitura="ideia">Swink parte de uma atividade em sala de aula na qual os alunos ajustavam um salto. Ele imagina transformar esse trabalho em um jogo chamado Tune. A ideia é deixar a pessoa mudar uma regra, prever o efeito e aprender com a próxima tentativa. O jogo completo ficou como proposta.</p>
+      <p class="aplicacao">Nesta pista, tente parar no alvo regulando o freio. Se o carro passa da marca, aumente a força e repita o mesmo gesto. Quando a distância do erro fica visível, a pessoa consegue decidir quanto mudar em vez de tentar um número ao acaso.</p>
+      <h2 class="demo-title">Experimente a simulação do guia</h2>
+      <div id="jogar" class="playground">
+    <div class="demo" data-demo="swink-18" hidden></div>
+    <script type="module" src="/design/jogar/swink-18.js"></script>
+    <noscript><p>A versão interativa usa JavaScript. Você pode acompanhar o exemplo abaixo no papel.</p></noscript>
+  </div>
       <h2>Exemplo do guia</h2><p data-leitura="exemplo">Na pista, segure por 750 ms e pare em 8 m. Ao soltar, o carro já percorreu 4 m e está a 8 m/s. Com freio constante, a desaceleração necessária é 8² / (2 × 4) = 8 m/s². Agora use 500 ms. Só passaram 2 m e faltam 6 m. O freio ideal passa a 5,33 m/s².</p>
 
 
 
-      <h2>Decisão de projeto</h2><p data-leitura="escolha">O controle só aceita inteiros. Com a parede em 16 m, o valor 5 leva a 8,40 m e o 6 a cerca de 7,33 m. Uma tolerância de 0,5 m aceita uma solução. Exigir a parada exata torna a rodada impossível.</p>
+      <h2>Decisão de projeto</h2><p data-leitura="escolha">O ajuste fino aqui permite testar 5,33 m/s². Imagine um freio que só aceite números inteiros. Em 5 o carro para a 8,40 m e em 6 a cerca de 7,33 m. Com meio metro de margem, uma opção serve. Com a margem de cinco centímetros desta rodada, nenhuma serviria.</p>
       <h2>Como testar</h2><p data-leitura="teste">Antes do ajuste, pergunte para que lado mover o controle e por quê. Mude outra vez a duração. Se as pessoas acertarem por tentativa e erro sem prever a próxima mudança, experimente limitar as tentativas.</p>
     </article>
     <aside>

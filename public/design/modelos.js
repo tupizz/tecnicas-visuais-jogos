@@ -27,16 +27,16 @@ export function pista({gesto,freio,atraso,parede}){
   return {posicao,tempo,fim,livre,contato};
 }
 
-// Cada máquina custa 6, acrescenta 2 por turno e permanece ativa.
+// Cada máquina custa 6 por padrão, acrescenta 2 por turno e permanece ativa.
 // A compra ocorre após o consumo, antes do descarte do excesso.
-export function economia({inicial,producao,saida,investir,demora}){
+export function economia({inicial,producao,saida,investir,demora,custo=6}){
   const entregas=[];
   let saldo=inicial, maquinas=0;
   return Array.from({length:12},(_,i)=>{
     maquinas+=entregas[i]||0;
     const entrada=producao+2*maquinas;
     const pago=Math.min(saida,saldo+entrada);
-    const compra=investir&&saldo+entrada-pago>=6?6:0;
+    const compra=investir&&saldo+entrada-pago>=custo?custo:0;
     if(compra)entregas[i+1+demora]=1;
     const bruto=saldo+entrada-pago-compra;
     const perda=Math.max(0,bruto-40);
@@ -58,4 +58,13 @@ export function espera(p,k,n){
     vivas[0]=ganhou;
   }
   return {inicio:(1-p)**k,qualquer};
+}
+
+// Free flight to a landing at launch height. Only a release during ascent cuts speed.
+export function salto(ms){
+  const t=Math.min(.6,ms/1000);
+  const h=6*t-5*t*t;
+  const v=(6-10*t)/2;
+  const d=(v+Math.sqrt(v*v+20*h))/10;
+  return {t,h,v,d,x:3*(t+d)};
 }

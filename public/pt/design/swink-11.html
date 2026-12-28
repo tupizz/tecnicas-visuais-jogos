@@ -49,7 +49,7 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
   .cena{padding-top:20px}
 }
 
-</style><link rel="stylesheet" href="/guia.css"><link rel="stylesheet" href="/design/guia.css"><script src="/tema.js"></script><link rel="stylesheet" href="/biblioteca.css"></head><body><main class="design">
+</style><link rel="stylesheet" href="/guia.css"><link rel="stylesheet" href="/design/guia.css"><link rel="stylesheet" href="/design/jogar.css"><script src="/tema.js"></script><link rel="stylesheet" href="/biblioteca.css"></head><body><main class="design">
 <nav class="principal" aria-label="Principal">
   <a href="/pt/" class="marca-site"><svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true">
   <path fill="#55eaa9" d="M2 12 20 2l18 10-18 10z"/><path fill="#21996a" d="M2 15l16.5 9v14L2 29Z"/>
@@ -67,8 +67,15 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
 <h1>Por que arriscar um atalho por uma caixa?</h1><div class="leitura swink">
     <article>
       <a class="obra" href="/pt/design#swink-11">Steve Swink · Capítulo 11 · <span lang="en">Rules Metrics</span></a>
-      <h2>Do capítulo</h2><p data-leitura="ideia">Swink distingue o objetivo que dirige a atenção, a função de um objeto na situação e suas propriedades locais. Uma missão de entrega chama a atenção para uma caixa. Carregá-la dá sentido a um atalho. A resistência da caixa determina se raspar na parede importa. Com a mesma direção, a volta pode exigir muito mais cuidado.</p>
-      <h2>Exemplo do guia</h2><p data-leitura="exemplo">Há 5 unidades no depósito. Uma caixa traz a sexta, o bastante para encomendar uma máquina. O caminho seguro leva 12 s e o atalho leva 8 s. Uma raspada custa uma unidade de carga. Com só uma a bordo, a batida impede a compra. Com duas, ainda sobra o necessário.</p>
+      <h2>Do capítulo</h2><p data-leitura="ideia">Swink mostra como as regras mudam o sentido de um gesto. A meta diz onde prestar atenção. A situação dá valor a um objeto. A regra de contato decide o que se pode perder. Na volta de uma entrega, a mesma curva parece mais arriscada se a última caixa é indispensável.</p>
+      <p class="aplicacao">Nosso depósito tem cinco peças e a máquina custa seis. Raspar a parede com uma peça no carro pode acabar com a compra. Com duas, ainda sobra uma. Mostre a carga e a perda possível antes da bifurcação para que o motorista escolha se vale ganhar tempo.</p>
+      <h2 class="demo-title">Experimente a simulação do guia</h2>
+      <div id="jogar" class="playground">
+    <div class="demo" data-demo="swink-11" hidden></div>
+    <script type="module" src="/design/jogar/swink-11.js"></script>
+    <noscript><p>A versão interativa usa JavaScript. Você pode acompanhar o exemplo abaixo no papel.</p></noscript>
+  </div>
+      <h2>Exemplo do guia</h2><p data-leitura="exemplo">Há 5 peças no depósito. Uma caixa traz a sexta, o bastante para encomendar uma máquina. O caminho seguro leva 12 s e o atalho leva 8 s. Uma raspada custa uma peça da carga. Com só uma a bordo, a batida impede a compra. Com duas, ainda sobra o necessário.</p>
 
 
 
@@ -77,11 +84,11 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
     </article>
     <aside>
       <section><h2>Na prática</h2>
-        <a href="/pt/design/impacto#risco">Mude o custo da mesma batida →</a><a href="/pt/design/atraso#pausa">Tire a escolha do meio da curva →</a><a href="/pt/design/economia#ciclos">Procure o caminho de volta à causa →</a>
+        <a href="/pt/design/impacto#risco">Mude o custo da mesma batida →</a><a href="/pt/design/atraso#pausa">Tire a escolha do meio da curva →</a><a href="/pt/design/economia#ciclos">Como a primeira máquina paga a próxima? →</a>
         <a href="/pt/glossario#checkpoint">Ponto de retorno ↗</a><a href="/pt/prompts#checkpoint">Prompt · Checkpoint ↗</a>
       </section>
       <section><h2>Entre os dois livros</h2>
-        <a class="ponte" href="/pt/design/sellers-2">Sellers 2 · Quando chega a segunda máquina? →</a><p>Perder uma unidade pode adiar a compra. O custo ao lado do estoque permite avaliar o risco antes de pegar um atalho.</p><a class="ponte" href="/pt/design/sellers-7">Sellers 7 · Que ciclo faz a oficina crescer? →</a><p>Uma penalidade pode interromper o reinvestimento. Quem dirige precisa enxergar como perder uma caixa muda a compra seguinte.</p>
+        <a class="ponte" href="/pt/design/sellers-2">Sellers 2 · Quando chega a segunda máquina? →</a><p>Perder uma peça pode adiar a compra. O custo ao lado do estoque permite avaliar o risco antes de pegar um atalho.</p><a class="ponte" href="/pt/design/sellers-7">Sellers 7 · Que ciclo faz a oficina crescer? →</a><p>Uma penalidade pode interromper o reinvestimento. Quem dirige precisa enxergar como perder uma caixa muda a compra seguinte.</p>
       </section>
       <section><h2>Outra referência</h2><a href="https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/103">Xbox · XAG 103 ↗</a><p>A Microsoft recomenda comunicar informações importantes por mais de um sentido.</p></section>
     </aside>

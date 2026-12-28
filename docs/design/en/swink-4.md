@@ -7,10 +7,16 @@ Steve Swink · [Game Feel: A Game Designer’s Guide to Virtual Sensation](https
 
 ## From the chapter
 
-Swink asks which individual mechanics support a continuous correction cycle.
-A player may steer freely until a tap launches an action with a fixed ending.
-Studying the whole game under a single label hides that change.
-Look for the last moment at which a new input can alter the action in progress.
+You may guide a character through every step yet lose control during a dash.
+Swink looks at each action separately to find when players can correct movement and when they must wait.
+Committing to a direction can itself be the challenge.
+
+Imagine spotting danger after starting a dash.
+If steering resumes only at the end, the starting decision is what counts.
+If steering returns partway through, you still have a chance to dodge.
+Let the movement show when control returns.
+
+[Try it](https://tecnicas-visuais-jogos.vercel.app/design/swink-4#jogar)
 
 ## Worked example
 
@@ -33,7 +39,7 @@ If forecasts are correct yet collisions persist, inspect the available space bef
 
 ## Try it
 
-- [Give a command one owner](atraso.md#fila)
+- [Can one press launch twice?](atraso.md#fila)
 - [Test how long to hold the jump button](controle.md#salto)
 - [Show the exit before locking the path](controle.md#destino)
 - [Finite state machine](https://tecnicas-visuais-jogos.vercel.app/glossario#fsm)

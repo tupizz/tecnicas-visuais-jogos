@@ -7,10 +7,17 @@ Steve Swink · [Game Feel: A Game Designer’s Guide to Virtual Sensation](https
 
 ## Do capítulo
 
-Swink compara representações realistas, icônicas e abstratas pelas expectativas que criam.
-Materiais familiares permitem prever o movimento antes do toque.
-Um objeto estilizado deixa mais para descobrir na primeira colisão.
-Quanto mais específica a promessa, mais fácil contradizê-la pelo movimento.
+Uma caixa de ferro já parece difícil de empurrar antes do primeiro toque.
+Swink usa a palavra metáfora para explicar como levamos para o jogo o que sabemos de objetos familiares.
+Uma imagem realista traz expectativas específicas.
+Uma forma abstrata deixa mais para descobrir na primeira tentativa.
+
+Desenhe uma caixa de cortiça e outra de ferro.
+Faça as duas deslizarem do mesmo jeito.
+Se alguém esperava que uma parasse antes, descubra qual detalhe criou essa expectativa.
+Escolha se quer mudar o desenho ou o movimento para ensinar a regra.
+
+[Experimentar](https://tecnicas-visuais-jogos.vercel.app/pt/design/swink-10#jogar)
 
 ## Exemplo do guia
 

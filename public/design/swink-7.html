@@ -49,7 +49,7 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
   .cena{padding-top:20px}
 }
 
-</style><link rel="stylesheet" href="/guia.css"><link rel="stylesheet" href="/design/guia.css"><script src="/tema.js"></script><link rel="stylesheet" href="/biblioteca.css"></head><body><main class="design">
+</style><link rel="stylesheet" href="/guia.css"><link rel="stylesheet" href="/design/guia.css"><link rel="stylesheet" href="/design/jogar.css"><script src="/tema.js"></script><link rel="stylesheet" href="/biblioteca.css"></head><body><main class="design">
 <nav class="principal" aria-label="Main">
   <a href="/" class="marca-site"><svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true">
   <path fill="#55eaa9" d="M2 12 20 2l18 10-18 10z"/><path fill="#21996a" d="M2 15l16.5 9v14L2 29Z"/>
@@ -67,7 +67,14 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
 <h1>What keeps moving after release?</h1><div class="leitura swink">
     <article>
       <a class="obra" href="/design#swink-7">Steve Swink · Chapter 7 · <span lang="en">Response Metrics</span></a>
-      <h2>From the chapter</h2><p data-leitura="ideia">Swink borrows the ADSR envelope to describe how a parameter responds over time. Attack reaches a peak. Decay settles toward a sustained value. Release starts when the input ends. A phase can be absent. Plot speed and position separately. Speed may return to zero while position stays far from the starting point.</p>
+      <h2>From the chapter</h2><p data-leitura="ideia">Swink describes a response as a change over time. It can rise to a peak, drop a little, hold steady while a button stays down and fade on release. The terms attack, decay, sustain and release give us ADSR. Some actions skip a phase.</p>
+      <p class="aplicacao">Our car accelerates to its limit and holds that speed. When you let go, it still travels some distance before stopping. If drivers keep overshooting a parking spot, check how far they roll after release. You can shorten that stretch without changing the start.</p>
+      <h2 class="demo-title">Try the guide’s simulation</h2>
+      <div id="jogar" class="playground">
+    <div class="demo" data-demo="swink-7" hidden></div>
+    <script type="module" src="/design/jogar/swink-7.js"></script>
+    <noscript><p>The interactive version needs JavaScript. Follow the example below on paper.</p></noscript>
+  </div>
       <h2>Worked example</h2><p data-leitura="exemplo">On the track, hold for 750 ms. Speed reaches 8 m/s in 0.5 s and holds for 0.25 s with no decay. The car travels 2 m while accelerating and 2 m at top speed. Put the wall at 16 m so it cannot hide the end of braking.</p>
 
       <table>

@@ -49,7 +49,7 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
   .cena{padding-top:20px}
 }
 
-</style><link rel="stylesheet" href="/guia.css"><link rel="stylesheet" href="/design/guia.css"><script src="/tema.js"></script><link rel="stylesheet" href="/biblioteca.css"></head><body><main class="design">
+</style><link rel="stylesheet" href="/guia.css"><link rel="stylesheet" href="/design/guia.css"><link rel="stylesheet" href="/design/jogar.css"><script src="/tema.js"></script><link rel="stylesheet" href="/biblioteca.css"></head><body><main class="design">
 <nav class="principal" aria-label="Main">
   <a href="/" class="marca-site"><svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true">
   <path fill="#55eaa9" d="M2 12 20 2l18 10-18 10z"/><path fill="#21996a" d="M2 15l16.5 9v14L2 29Z"/>
@@ -76,7 +76,7 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
 
       </div>
       <div class="ajuste">
-        <div class="tarefa"><p>Can the workshop cover demand? Compare saving (A) with your buying rule (B).</p><button type="button" id="zerar">Reset</button></div>
+        <div class="tarefa"><p>Shop A saves parts. Shop B can trade them for machines. Compare their stocks.</p><button type="button" id="zerar">Reset</button></div>
         <label for="inicial">Starting stock<output for="inicial">8</output></label>
     <input id="inicial" type="range" min="0" max="40" value="8" step="1" data-unidade=""><label for="producao">Base production per turn<output for="producao">4</output></label>
     <input id="producao" type="range" min="0" max="8" value="4" step="1" data-unidade=""><label for="saida">Demand per turn<output for="saida">4</output></label>
@@ -84,50 +84,68 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
     <input id="demora" type="range" min="0" max="3" value="0" step="1" data-unidade="">
       </div>
     </form>
-    <p class="regra">Each turn, collect production and meet demand. A machine costs 6 units and adds 2 per turn starting next turn plus the wait. Discard any stock over 40 after buying. Unmet demand expires.</p>
+    <p class="regra">Make parts and fill orders each turn. A machine costs 6 parts and adds 2 per turn. It starts next turn plus any extra wait. Discard any stock over 40 after buying. Unmet demand expires.</p>
     <details class="registros"><summary>See the numbers</summary><div class="historico"></div></details>
   </section><div class="origem leituras-lab"><a href="/design/sellers-1">Read Sellers 1 →</a> <a href="/design/sellers-2">Read Sellers 2 →</a> <a href="/design/sellers-7">Read Sellers 7 →</a> <a href="/design/sellers-10">Read Sellers 10 →</a></div>
       <div class="caderno">
         <nav aria-label="On this page">
           <a href="#ensaio">↑ Workshop ledger</a>
-          <a href="#limiar">Run two starts one unit apart</a><a href="#saldo">Reconcile a turn before tuning prices</a><a href="#ciclos">Find the path back to the cause</a>
+          <a href="#limiar">What can one extra part buy?</a><a href="#saldo">Where did the parts go?</a><a href="#ciclos">How does one machine pay for the next?</a>
           <a href="/design#capitulos">Find a chapter ↗</a>
         </nav>
         <div><article id="limiar">
-    <h2><a href="#limiar">Run two starts one unit apart</a></h2>
-    <div class="origem"><a href="/design/sellers-1">Read Sellers 1 →</a> <a href="/design/sellers-5">Read Sellers 5 →</a></div>
+    <h2><a href="#limiar">What can one extra part buy?</a></h2>
+    <div class="playground">
+    <div class="demo" data-demo="sellers-1" hidden></div>
+    <script type="module" src="/design/jogar/sellers-1.js"></script>
+    <noscript><p>The interactive version needs JavaScript. Follow the example below on paper.</p></noscript>
+  </div>
+    <details class="more"><summary>How to use this in a game</summary><div class="origem"><a href="/design/sellers-1">Read Sellers 1 →</a> <a href="/design/sellers-5">Read Sellers 5 →</a></div>
 
-    <div class="trecho"><h3>From the reading</h3><p data-parte="ideia">A small initial difference can change which interactions become possible.</p></div>
-    <div class="trecho"><h3>Try it</h3><p data-parte="fazer">In the workshop keep production and demand at 4, turn on buying and set the wait to zero. Start B with 5 units, then 6. Compare the first three closing balances.</p></div>
-    <div class="trecho"><h3>Check</h3><p data-parte="teste">The first run stays at 5. The second goes 0, 2, 4 because it can buy immediately. Turn buying off. Now both stay at their starting values. Ask which run a player would choose before revealing the table.</p></div>
-    <div class="trecho"><h3>Watch for</h3><p data-parte="limite">Stock alone makes the buyer look poorer. Count installed machines and future deliveries too.</p></div>
+    <div class="trecho"><h3>From the reading</h3><p data-parte="ideia">A machine costs 6 parts. One extra part can open a new way to play.</p></div>
+    <div class="trecho"><h3>Try it</h3><p data-parte="fazer">Start one shop with 5 parts and the other with 6. Each makes 4 and ships 4 per round. Spend 6 when possible. Each machine makes 2 extra parts per round starting next round.</p></div>
+    <div class="trecho"><h3>Check</h3><p data-parte="teste">The first shop ends three rounds with 5, 5 and 5 parts. The second has 0, 2 and 4. Without purchases they keep 5 and 6. Try offering the first shop a job that pays one part.</p></div>
+    <div class="trecho"><h3>Watch for</h3><p data-parte="limite">Show the machines alongside the stock so players can see what they gained by spending.</p></div>
 
+    </details>
     <div class="recursos"><a href="/design/economia#ensaio">Workshop ledger ↗</a></div>
-    <p class="proxima">Next question → <a href="/design/economia#saldo">Reconcile a turn before tuning prices</a></p>
+    <p class="proxima">Next question → <a href="/design/economia#saldo">Where did the parts go?</a></p>
     <div class="origem"><a href="/design#sellers-1">Book index · Sellers 1</a> <a href="/design#sellers-5">Book index · Sellers 5</a></div>
   </article>
 <article id="saldo">
-    <h2><a href="#saldo">Reconcile a turn before tuning prices</a></h2>
-    <div class="origem"><a href="/design/sellers-2">Read Sellers 2 →</a> <a href="/design/sellers-8">Read Sellers 8 →</a> <a href="/design/swink-3">Read Swink 3 →</a> <a href="/design/swink-9">Read Swink 9 →</a></div>
+    <h2><a href="#saldo">Where did the parts go?</a></h2>
+    <div class="playground">
+    <div class="demo" data-demo="saldo" hidden></div>
+    <script type="module" src="/design/jogar/saldo.js"></script>
+    <noscript><p>The interactive version needs JavaScript. Follow the example below on paper.</p></noscript>
+  </div>
+    <details class="more"><summary>How to use this in a game</summary><div class="origem"><a href="/design/sellers-2">Read Sellers 2 →</a> <a href="/design/sellers-8">Read Sellers 8 →</a> <a href="/design/swink-3">Read Swink 3 →</a> <a href="/design/swink-9">Read Swink 9 →</a></div>
 
-    <div class="trecho"><h3>From the reading</h3><p data-parte="ideia">A stock is measured in units. Production and demand are rates per turn. The accounting boundary determines what can go missing.</p></div>
-    <div class="trecho"><h3>Try it</h3><p data-parte="fazer">Count stock inside the workshop. End = start + production − demand served − purchase − overflow. Track unmet demand separately. At 8 + 4 − 4 − 6 − 0, B closes with 2. Show the pending machine and its first productive turn before asking for another purchase.</p></div>
-    <div class="trecho"><h3>Check</h3><p data-parte="teste">Start at zero with no production and demand 4. Expect 48 unmet units after 12 turns. Then start at 40 with production 4, zero demand and buying off. Expect 48 discarded. Ask for both predictions before showing totals.</p></div>
-    <div class="trecho"><h3>Watch for</h3><p data-parte="limite">A correct ledger can still hide an opportunity cost. Ask what the player could have bought with those six units.</p></div>
+    <div class="trecho"><h3>From the reading</h3><p data-parte="ideia">A workshop can lose parts to sales, purchases or a full stockroom. Show each separately.</p></div>
+    <div class="trecho"><h3>Try it</h3><p data-parte="fazer">Start with 8 parts. Make 4, ship 4 and pay 6 for a machine. You have 2 parts left. Mark when the machine starts producing.</p></div>
+    <div class="trecho"><h3>Check</h3><p data-parte="teste">With no stock or production, orders for 4 parts a round leave 48 unfilled after 12 rounds. With all 40 slots full, no orders and 4 new parts per round, 48 go to waste instead.</p></div>
+    <div class="trecho"><h3>Watch for</h3><p data-parte="limite">A missing order is not a part you shipped. Track it separately so your stock never goes negative.</p></div>
     <aside aria-label="Related work"><p><a href="https://machinations.io/docs/framework-basics">Machinations ↗</a> · The diagram notation distinguishes sources, pools, sinks and resource connections.</p><p><a href="https://www.gdcvault.com/play/1026465/Macroeconomics-of-a-Game">Daryna Yemeliantseva · GDC 2019 ↗</a> · The session frames inflation as a game economy problem. Our workshop has no market or price level.</p></aside>
+    </details>
     <div class="recursos"><a href="/design/economia#ensaio">Workshop ledger ↗</a><a href="/glossario#loop">Game cycle ↗</a></div>
-    <p class="proxima">Next question → <a href="/design/economia#ciclos">Find the path back to the cause</a></p>
+    <p class="proxima">Next question → <a href="/design/economia#ciclos">How does one machine pay for the next?</a></p>
     <div class="origem"><a href="/design#sellers-2">Book index · Sellers 2</a> <a href="/design#sellers-8">Book index · Sellers 8</a> <a href="/design#swink-3">Book index · Swink 3</a> <a href="/design#swink-9">Book index · Swink 9</a></div>
   </article>
 <article id="ciclos">
-    <h2><a href="#ciclos">Find the path back to the cause</a></h2>
-    <div class="origem"><a href="/design/sellers-2">Read Sellers 2 →</a> <a href="/design/sellers-7">Read Sellers 7 →</a> <a href="/design/swink-11">Read Swink 11 →</a></div>
+    <h2><a href="#ciclos">How does one machine pay for the next?</a></h2>
+    <div class="playground">
+    <div class="demo" data-demo="sellers-7" hidden></div>
+    <script type="module" src="/design/jogar/sellers-7.js"></script>
+    <noscript><p>The interactive version needs JavaScript. Follow the example below on paper.</p></noscript>
+  </div>
+    <details class="more"><summary>How to use this in a game</summary><div class="origem"><a href="/design/sellers-2">Read Sellers 2 →</a> <a href="/design/sellers-7">Read Sellers 7 →</a> <a href="/design/swink-11">Read Swink 11 →</a></div>
 
-    <div class="trecho"><h3>From the reading</h3><p data-parte="ideia">Distinguish changes inside the world, the player’s revised prediction, their next action and the designer’s next revision. Each cycle answers a different question from the engine update loop.</p></div>
-    <div class="trecho"><h3>Try it</h3><p data-parte="fazer">Use the workshop. Machines → more output → enough stock to buy → more machines is reinforcement. A constant surplus yields a straight line until the cap. For balancing feedback, try a separate paper rule that orders only the shortfall below a target of 8.</p></div>
-    <div class="trecho"><h3>Check</h3><p data-parte="teste">On paper, start at 4 and spend 2 each turn after deliveries. Order after spending. Compare delivery next turn with delivery two turns later. Ignoring pending orders can double an adjustment. Log the peaks and dips. In the workshop, change only the machine wait and locate the first changed balance.</p></div>
-    <div class="trecho"><h3>Watch for</h3><p data-parte="limite">A cap can conceal rising waste. A fixed drain alone does not respond to a deviation.</p></div>
+    <div class="trecho"><h3>From the reading</h3><p data-parte="ideia">A machine makes the parts that buy another machine. Each purchase speeds up the next one. This is a reinforcing loop.</p></div>
+    <div class="trecho"><h3>Try it</h3><p data-parte="fazer">Start with 6 parts. Make 4 and ship 4 each turn. Spend 6 on a machine whenever possible. It makes 2 extra parts per turn starting next turn. Try waiting two extra turns for each delivery.</p></div>
+    <div class="trecho"><h3>Check</h3><p data-parte="teste">Without the extra wait, eight machines are running by turn 12. With it, only three are running. To keep production near 8 parts per turn, try a different rule on paper. Order only enough machines to reach 8, counting machines already on the way.</p></div>
+    <div class="trecho"><h3>Watch for</h3><p data-parte="limite">The warehouse holds 40 parts. A flat stock line can hide an increase in waste. Track what you throw away as well as what you keep.</p></div>
 
+    </details>
     <div class="recursos"><a href="/design/economia#ensaio">Workshop ledger ↗</a><a href="/glossario#loop">Game cycle ↗</a></div>
     <p class="proxima">Next question → <a href="/design/sorte#preco">Price the next choice</a></p>
     <div class="origem"><a href="/design#sellers-2">Book index · Sellers 2</a> <a href="/design#sellers-7">Book index · Sellers 7</a> <a href="/design#swink-11">Book index · Swink 11</a></div>

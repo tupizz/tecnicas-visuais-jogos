@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Uma unidade muda a partida inteira? · Biblioteca de Desenvolvimento de Jogos</title>
+<title>Uma peça a mais muda a partida inteira? · Biblioteca de Desenvolvimento de Jogos</title>
 
 
 <link rel="canonical" href="https://tecnicas-visuais-jogos.vercel.app/pt/design/sellers-1"><link rel="alternate" hreflang="en" href="https://tecnicas-visuais-jogos.vercel.app/design/sellers-1"><link rel="alternate" hreflang="pt-BR" href="https://tecnicas-visuais-jogos.vercel.app/pt/design/sellers-1"><link rel="alternate" hreflang="x-default" href="https://tecnicas-visuais-jogos.vercel.app/design/sellers-1">
@@ -49,7 +49,7 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
   .cena{padding-top:20px}
 }
 
-</style><link rel="stylesheet" href="/guia.css"><link rel="stylesheet" href="/design/guia.css"><script src="/tema.js"></script><link rel="stylesheet" href="/biblioteca.css"></head><body><main class="design">
+</style><link rel="stylesheet" href="/guia.css"><link rel="stylesheet" href="/design/guia.css"><link rel="stylesheet" href="/design/jogar.css"><script src="/tema.js"></script><link rel="stylesheet" href="/biblioteca.css"></head><body><main class="design">
 <nav class="principal" aria-label="Principal">
   <a href="/pt/" class="marca-site"><svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true">
   <path fill="#55eaa9" d="M2 12 20 2l18 10-18 10z"/><path fill="#21996a" d="M2 15l16.5 9v14L2 29Z"/>
@@ -64,20 +64,27 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
     <path d="M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12Z"/>
   </svg></button>
 </nav><div class="retorno"><a class="topo" data-volta href="/pt/">← Biblioteca</a><a class="topo todos-problemas" href="/pt/design">Problemas ↗</a></div>
-<h1>Uma unidade muda a partida inteira?</h1><div class="leitura sellers">
+<h1>Uma peça a mais muda a partida inteira?</h1><div class="leitura sellers">
     <article>
       <a class="obra" href="/pt/design#sellers-1">Michael Sellers · Capítulo 1 · <span lang="en">Foundations of Systems</span></a>
-      <h2>Do capítulo</h2><p data-leitura="ideia">Uma peça pode funcionar como previsto e ainda assim o conjunto surpreender. Sellers contrasta o estudo de cada parte isolada com o das relações ao longo do tempo. Examinar a fábrica explica quanto ela produz. Acompanhar o que financia a próxima fábrica explica por que duas oficinas com o mesmo equipamento seguem caminhos diferentes.</p>
-      <h2>Exemplo do guia</h2><p data-leitura="exemplo">No laboratório, produza e consuma 4 unidades por turno. Ative as compras sem espera extra. Com 5 unidades iniciais, sobram 5 em todos os turnos. Com 6, o estoque zera na primeira compra, depois sobe para 2 e 4. No turno 12, a segunda oficina tem 32 unidades e oito máquinas ativas.</p>
+      <h2>Do capítulo</h2><p data-leitura="ideia">Sellers chama de sistema um conjunto de partes que afetam umas às outras. Para entender uma partida, siga o efeito de uma ação até a próxima escolha. Às vezes uma pequena vantagem muda até o que cada pessoa pode fazer. É assim que aparece um resultado que nenhuma regra, sozinha, anuncia.</p>
+      <p class="aplicacao">Na nossa oficina, uma máquina custa seis peças. Quem começa com cinco peças entrega tudo o que produz e nunca junta a sexta. Quem começa com seis pode trocá-las por uma máquina. A sobra que ela produz paga a próxima. Ao criar o jogo, pense em quem ficou atrás. Um serviço que pague uma peça daria a essa pessoa uma chance de alcançar a outra?</p>
+      <h2 class="demo-title">Experimente a simulação do guia</h2>
+      <div id="jogar" class="playground">
+    <div class="demo" data-demo="sellers-1" hidden></div>
+    <script type="module" src="/design/jogar/sellers-1.js"></script>
+    <noscript><p>A versão interativa usa JavaScript. Você pode acompanhar o exemplo abaixo no papel.</p></noscript>
+  </div>
+      <h2>Exemplo do guia</h2><p data-leitura="exemplo">A oficina azul começa com 5 peças e a amarela com 6. As duas fazem 4 e entregam 4. A azul continua com 5. A amarela gasta as 6 na máquina. Na rodada seguinte, a amarela faz 6, entrega 4 e guarda 2. Mais uma rodada e já tem 4. Na rodada 12, tem 32 peças e oito máquinas trabalhando.</p>
 
 
 
-      <h2>Decisão de projeto</h2><p data-leitura="escolha">Uma vantagem inicial abre um caminho que se financia. Para dar saída a quem começa com pouco, ofereça uma tarefa única que pague uma unidade. Pagar uma unidade extra a todos em cada turno altera o ritmo da partida inteira e pode tirar o incentivo para planejar.</p>
-      <h2>Como testar</h2><p data-leitura="teste">Desligue as compras. A diferença deve ficar em uma unidade. Numa versão jogável, ofereça a tarefa uma vez. Se até quem já pode investir aceitar, confira se a tarefa exige abrir mão de alguma coisa.</p>
+      <h2>Decisão de projeto</h2><p data-leitura="escolha">Compare um serviço que paga uma peça uma única vez com um bônus de uma peça por rodada. O serviço abre o caminho para a primeira compra. O bônus acelera todas as compras, até para quem já está na frente.</p>
+      <h2>Como testar</h2><p data-leitura="teste">Jogue sem comprar. A diferença deve ficar em uma peça. Depois ofereça o serviço. Se até quem tem peças de sobra aceitar, pergunte do que abriu mão para ganhar aquela peça.</p>
     </article>
     <aside>
       <section><h2>Na prática</h2>
-        <a href="/pt/design/economia#limiar">Compare partidas com uma unidade de diferença →</a>
+        <a href="/pt/design/economia#limiar">O que muda com uma peça a mais? →</a>
         <a href="/pt/design/economia#ensaio">Saldo da oficina ↗</a>
       </section>
       <section><h2>Entre os dois livros</h2>

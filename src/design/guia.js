@@ -1,3 +1,4 @@
+import {praticaInterativa,play} from './experiencias.js';
 import { pagina } from '../guia.js';
 import { l } from '../textos.js';
 import { titulo, rotas } from './rotas.js';
@@ -33,7 +34,7 @@ function sumario(b){
   return `<section class="livro" id="${b.id}">
     <div class="volume">
       <div aria-hidden="true" class="capa">${icon('books')}<b>${b.nome.split(':')[0]}</b></div>
-      <div><h3>${b.autor}</h3>
+      <div><h3>${b.autor}</h3><p>${b.resumo}</p>
       <p><a href="${b.ficha}" lang="en">${b.nome} ↗</a></p>
       <p class="mu">${b.edicao}${b.indice?` · <a href="${b.indice}">${indice}</a>`:''}</p></div>
     </div>
@@ -43,6 +44,7 @@ function sumario(b){
       return `<li id="${c.id}" data-chaves="${b.autor} ${b.nome} ${c.numero} ${p.nome} ${e.termos} ${e.titulo}">
         <a href="${url(p)}"><b>${c.numero}</b><span lang="en">${c.nome}</span><strong>${c.pergunta}</strong></a>
         <a class="ler" href="/design/${c.id}">${rotulos.abrir} ${cap(c)} →</a>
+        <a class="experimentar" href="/design/${c.id}#jogar">${icon('lab')}${play}</a>
         ${e.recursos.filter(k=>k.endsWith('#ensaio')).map(k=>`<a class="experimentar" href="/${k}">${icon('lab')}${nomeLink(k)}</a>`).join('')}</li>`;
     }).join('')}</ol>
   </section>`;
@@ -58,10 +60,11 @@ function artigo(p){
   }).join('');
   return `<article id="${p.id}">
     <h2><a href="#${p.id}">${p.nome}</a></h2>
-    <div class="origem">${origem}</div>
+    ${praticaInterativa(p,`<div class="origem">${origem}</div>
     ${p.id==='salto'?saltos():''}
     ${partes.map(([chave,rotulo])=>`<div class="trecho"><h3>${rotulo}</h3><p data-parte="${chave}">${p[chave]}</p></div>`).join('\n    ')}
     ${outras?`<aside aria-label="${referencia}">${outras}</aside>`:''}
+    `)}
     <div class="recursos">${p.ligacoes.map(k=>`<a href="/${k}">${nomeLink(k)} ↗</a>`).join('')}</div>
     <p class="proxima">${seguir} → <a href="${url(proxima)}">${proxima.nome}</a></p>
     <div class="origem">${indices}</div>

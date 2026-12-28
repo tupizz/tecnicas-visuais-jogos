@@ -7,11 +7,16 @@ Steve Swink · [Game Feel: A Game Designer’s Guide to Virtual Sensation](https
 
 ## Do capítulo
 
-Swink usa game feel num sentido específico.
-A pessoa controla um objeto em tempo real, interage com um espaço simulado e percebe efeitos que ressaltam esses encontros.
-Dirigir num campo vazio dá poucas pistas de movimento.
-Um poste passando pela janela revela a velocidade.
-Uma raspada ensina à mão onde termina a carroceria.
+Para Swink, a sensação de controlar algo na tela nasce de três coisas que trabalham juntas.
+Você ajusta o movimento enquanto ele acontece, encontra limites no mundo do jogo e recebe sinais que dão força ao encontro.
+A mão aprende onde o veículo cabe porque cada tentativa traz uma resposta.
+
+Imagine dirigir por uma estrada sem marcas.
+É difícil julgar a velocidade.
+Postes que passam pela janela dão uma referência e uma faísca mostra quando a lateral encosta no muro.
+Antes de acelerar o carro, experimente dar a quem dirige algo pelo qual medir o movimento.
+
+[Experimentar](https://tecnicas-visuais-jogos.vercel.app/pt/design/swink-1#jogar)
 
 ## Exemplo do guia
 
@@ -19,12 +24,12 @@ Mantenha 8 m/s.
 Comece com uma faixa vazia.
 Acrescente postes a cada 4 m e depois um som curto ao tocar a defensa.
 Passam dois postes por segundo.
-Só a última versão sinaliza o instante exato do contato com a defensa.
+Só a última versão sinaliza o instante exato do contato com a proteção lateral.
 
 ## Decisão de projeto
 
 Um motor mais alto pode sugerir velocidade sem ajudar a posicionar o carro.
-Se a meta é passar rente à defensa, deixe a borda nítida e combine o som com uma marca visível.
+Se a meta é passar rente à proteção lateral, deixe a borda nítida e combine o som com uma marca visível.
 Repetir o efeito a cada passo pode esconder o contato seguinte.
 
 ## Como testar

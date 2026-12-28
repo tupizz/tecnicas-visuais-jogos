@@ -10,24 +10,24 @@ const botao=(id,nome)=>`<button type="button" id="${id}">${nome}</button>`;
 const ensaios={
   pista:{
     titulo:l('Stop at 8 m','Pare em 8 m'),
-    acao:l('Hold to accelerate. Release to brake. Only change B to hit the target.','Segure para acelerar e solte para frear. Ajuste só B para acertar o alvo.'),
+    acao:l('Hold to accelerate. Release to brake. Car A sets the reference. Adjust car B to hit the target.','Segure para acelerar e solte para frear. O carro A serve de referência. Ajuste o carro B para acertar o alvo.'),
     controles:eixo('freio',l('B · Braking','B · Freio'),2,16,6,' m/s²')+
       eixo('atraso',l('B · Input delay','B · Atraso do comando'),0,400,0,' ms',50)+
       eixo('parede',l('Wall in both lanes','Parede nas duas pistas'),4,16,9,' m')+
       opcao('sinal',l('Show the contact mark','Mostrar marca de contato')),
     botoes:botao('segurar',l('Hold to drive','Segure para acelerar'))+botao('repetir',l('Replay','Repetir')),
-    nota:l('A brakes at 8 m/s² with no delay. Both lanes accelerate at 16 m/s² up to 8 m/s. Hold for up to 1,500 ms or set the duration below.','A freia a 8 m/s² sem atraso. As duas pistas aceleram a 16 m/s² até 8 m/s. Segure por até 1.500 ms ou ajuste a duração abaixo.'),
+    nota:l('Car A brakes at 8 m/s² with no delay. Both lanes accelerate at 16 m/s² up to 8 m/s. Hold for up to 1,500 ms or set the duration below.','O carro A freia a 8 m/s² sem atraso. As duas pistas aceleram a 16 m/s² até 8 m/s. Segure por até 1.500 ms ou ajuste a duração abaixo.'),
     extra:eixo('gesto',l('Shared press','Gesto nas duas pistas'),0,1500,750,' ms')
   },
   economia:{
     titulo:l('The workshop','A oficina'),
-    acao:l('Can the workshop cover demand? Compare saving (A) with your buying rule (B).','A oficina dá conta da demanda? Compare a poupança (A) com sua regra de compra (B).'),
+    acao:l('Shop A saves parts. Shop B can trade them for machines. Compare their stocks.','A oficina A guarda as peças. A oficina B pode trocá-las por máquinas. Compare os estoques.'),
     controles:eixo('inicial',l('Starting stock','Estoque inicial'),0,40,8)+
       eixo('producao',l('Base production per turn','Produção base por turno'),0,8,4)+
       eixo('saida',l('Demand per turn','Demanda por turno'),0,8,4)+
       opcao('investir',l('B buys one machine when it can','B compra uma máquina se puder'))+
       eixo('demora',l('Full turns to wait','Turnos inteiros de espera'),0,3,0),
-    nota:l('Each turn, collect production and meet demand. A machine costs 6 units and adds 2 per turn starting next turn plus the wait. Discard any stock over 40 after buying. Unmet demand expires.','A cada turno, receba a produção e atenda à demanda. Cada máquina custa 6 unidades e soma 2 por turno a partir do próximo turno mais a espera. Descarte o que passar de 40 após a compra. A demanda pendente expira.'),
+    nota:l('Make parts and fill orders each turn. A machine costs 6 parts and adds 2 per turn. It starts next turn plus any extra wait. Discard any stock over 40 after buying. Unmet demand expires.','A cada turno, faça as peças e entregue os pedidos. Cada máquina custa 6 peças e faz mais 2 por turno. Ela começa no turno seguinte, depois de qualquer espera extra. Descarte o que passar de 40 após a compra. A demanda pendente expira.'),
   },
   sorte:{
     titulo:l('Sixteen attempts','Dezesseis tentativas'),

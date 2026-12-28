@@ -7,11 +7,16 @@ Steve Swink · [Game Feel: A Game Designer’s Guide to Virtual Sensation](https
 
 ## From the chapter
 
-Swink examines how animation, visual effects, sound, camera and touch suggest physical properties.
-A brief deformation can imply softness.
-A sharp sound can imply a hard surface.
-These impressions can change while the collision calculation stays the same.
-A pause that changes the timing of the next input needs a separate test.
+As a cart touches a fence, its wheel might vibrate, the view might shake and a spark might appear.
+Swink calls this work of emphasizing events polish.
+The cues also suggest what things are made of.
+A sharp sound can make a fence seem rigid.
+
+If the wheel stays in contact, flashing on every frame suggests repeated hits.
+Mark the start of contact once and reserve a continuous cue for sliding.
+Compare each cue’s timing with the moment the wheel meets the fence.
+
+[Try it](https://tecnicas-visuais-jogos.vercel.app/design/swink-9#jogar)
 
 ## Worked example
 
@@ -35,7 +40,7 @@ If the bursts agree with the log but people still count twice, inspect the offse
 
 - [Attach the cue to confirmed contact](impacto.md#contato)
 - [Put a price on the same collision](impacto.md#risco)
-- [Reconcile a turn before tuning prices](economia.md#saldo)
+- [Where did the parts go?](economia.md#saldo)
 - [Hand off a behaviour the team can check](teste.md#contrato)
 - [Braking track](https://tecnicas-visuais-jogos.vercel.app/design/atraso#ensaio)
 - [Particles](https://tecnicas-visuais-jogos.vercel.app/t/particulas)

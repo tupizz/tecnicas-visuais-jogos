@@ -7,10 +7,16 @@ Michael Sellers · [Advanced Game Design: A Systems Approach](https://www.pearso
 
 ## Do capítulo
 
-Sellers pergunta de que atributos uma parte precisa, que valores admite e que interações a alteram.
-Um campo como “pode saltar” esconde dois fatos distintos.
-O chão pode sustentar o corpo sem que exista um pedido de salto.
-Também é possível pedir o salto antes de tocar o chão.
+Para definir uma peça do jogo, Sellers pergunta o que ela precisa lembrar, quais valores são possíveis e o que pode mudá-los.
+Um botão de salto ilustra a diferença entre pedir uma ação e poder executá-la.
+Quem aperta um instante antes de pousar espera saltar assim que tocar o chão.
+
+Guarde o instante do toque e confira se ele ainda vale no pouso.
+Depois de saltar, apague o pedido.
+Assim, segurar o botão pode prolongar o salto sem disparar outro.
+Decida quanto tempo antes do pouso o pedido vale e teste um toque logo depois desse limite.
+
+[Experimentar](https://tecnicas-visuais-jogos.vercel.app/pt/design/sellers-8#jogar)
 
 ## Exemplo do guia
 
@@ -42,10 +48,10 @@ Descarte a janela maior se ficar mais difícil parar com precisão.
 
 ## Na prática
 
-- [Defina quem consome o comando](atraso.md#fila)
+- [Um toque pode provocar dois saltos?](atraso.md#fila)
 - [Separe o tempo da simulação e o da imagem](atraso.md#passo)
 - [Vincule o sinal ao contato confirmado](impacto.md#contato)
-- [Feche um turno antes de mexer no preço](economia.md#saldo)
+- [Para onde foram as peças?](economia.md#saldo)
 - [Entregue à equipe um comportamento verificável](teste.md#contrato)
 - [Máquina de estados finitos](https://tecnicas-visuais-jogos.vercel.app/pt/glossario#fsm)
 - [Prompt · Salto](https://tecnicas-visuais-jogos.vercel.app/pt/prompts#pulo)

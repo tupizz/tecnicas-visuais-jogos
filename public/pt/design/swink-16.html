@@ -49,7 +49,7 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
   .cena{padding-top:20px}
 }
 
-</style><link rel="stylesheet" href="/guia.css"><link rel="stylesheet" href="/design/guia.css"><script src="/tema.js"></script><link rel="stylesheet" href="/biblioteca.css"></head><body><main class="design">
+</style><link rel="stylesheet" href="/guia.css"><link rel="stylesheet" href="/design/guia.css"><link rel="stylesheet" href="/design/jogar.css"><script src="/tema.js"></script><link rel="stylesheet" href="/biblioteca.css"></head><body><main class="design">
 <nav class="principal" aria-label="Principal">
   <a href="/pt/" class="marca-site"><svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true">
   <path fill="#55eaa9" d="M2 12 20 2l18 10-18 10z"/><path fill="#21996a" d="M2 15l16.5 9v14L2 29Z"/>
@@ -67,7 +67,14 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
 <h1>Quando o reboque melhora a curva?</h1><div class="leitura swink">
     <article>
       <a class="obra" href="/pt/design#swink-16">Steve Swink · Capítulo 16 · <span lang="en">Raptor Safari</span></a>
-      <h2>Do capítulo</h2><p data-leitura="ideia">Swink relata como a equipe de Raptor Safari ajustou o veículo e as interações antes de criar objetivos em torno deles. Soltar a corrente e prender uma carga afetava a estabilidade. Deslocar o centro de gravidade para trás e para baixo ajudou no chão, com o custo de giros estranhos no ar.</p>
+      <h2>Do capítulo</h2><p data-leitura="ideia">Swink conta que a equipe de Raptor Safari trabalhou primeiro no prazer de dirigir e de interagir com objetos. Prender uma carga mudava a estabilidade do veículo. Baixar e recuar o ponto onde o peso se concentra ajudou no chão e produziu giros estranhos no ar. Um ajuste pode resolver uma situação e estragar outra.</p>
+      <p class="aplicacao">Aqui um barco reboca uma boia. Reforçar o cabo evita que arrebente na curva, mas também pode esconder que a boia enroscou. Antes de escolher a resistência, experimente a curva normal e a situação em que você quer avisar do perigo.</p>
+      <h2 class="demo-title">Experimente a simulação do guia</h2>
+      <div id="jogar" class="playground">
+    <div class="demo" data-demo="swink-16" hidden></div>
+    <script type="module" src="/design/jogar/swink-16.js"></script>
+    <noscript><p>A versão interativa usa JavaScript. Você pode acompanhar o exemplo abaixo no papel.</p></noscript>
+  </div>
       <h2>Exemplo do guia</h2><p data-leitura="exemplo">Num protótipo, reboque uma boia ao redor de um píer. Faça o cabo romper acima de 80 N de tração. Uma curva de 90 N o rompe. Subir o limite para 120 N salva a curva, mas também deixa passar um enrosco de 110 N. Essas cargas são didáticas.</p>
 
 

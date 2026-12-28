@@ -7,27 +7,31 @@ Michael Sellers · [Advanced Game Design: A Systems Approach](https://www.pearso
 
 ## Do capítulo
 
-Sellers acompanha o jogo da apresentação ao lançamento.
-Uma proposta precisa convencer um público específico.
-Um protótipo testa uma interação incerta.
-Uma fatia vertical mostra um trecho representativo com a qualidade pretendida.
-Um trecho convincente pode esconder o custo do restante.
-Os testes continuam quando a produção passa do núcleo para o conjunto.
+Sellers acompanha a passagem de uma ideia até o lançamento.
+Ao apresentar o jogo, explique por que alguém iria querer jogá-lo.
+Um protótipo é uma versão pequena para testar uma dúvida.
+Uma fase com acabamento final mostra a qualidade possível, mas pode ter custado mais tempo do que a equipe terá para cada fase seguinte.
+
+Imagine uma fase em que um barco resgata um passageiro.
+Primeiro observe se alguém consegue voltar para buscar outro passageiro sem ajuda.
+Para saber se dá para produzir vinte rotas, peça a outra pessoa da equipe que construa a segunda e marque o tempo.
+Escolha o teste conforme a decisão que precisa tomar agora.
+
+[Experimentar](https://tecnicas-visuais-jogos.vercel.app/pt/design/sellers-12#jogar)
 
 ## Exemplo do guia
 
-Apresente um resgate em que um polegar guia o barco.
-Construa primeiro uma curva, um passageiro e um reinício.
-Observe se quem chega sem instruções consegue voltar para outro resgate.
-Depois finalize uma cena com arte, som e limites do aparelho.
-Cronometre a construção da segunda curva com as mesmas ferramentas.
+Suponha que o teste com jogadores leve um dia e criar uma rota leve outro.
+Com esses dois dias, dá para descobrir onde as pessoas erram a curva e estimar o trabalho das próximas rotas.
+Ainda fica uma dúvida.
+Será que o passageiro vai continuar visível quando o cenário estiver pronto?
 
 ## Decisão de projeto
 
-Uma primeira rota bonita pode depender de correções manuais de câmera.
-Antes de prometer vinte rotas, veja se outra pessoa consegue construir uma.
-Na versão alfa, jogue entre rotas e partidas salvas.
-Perto do lançamento, inclua interrupções, retomada e a primeira sessão num aparelho sem dados anteriores.
+Uma rota pode ficar bonita porque alguém ajustou a câmera à mão em cada curva.
+Inclua esse tempo na conta.
+Quando as rotas estiverem ligadas, salve a partida em uma e continue em outra.
+Antes de lançar, interrompa um resgate, retome a partida e teste também o primeiro uso num aparelho sem dados anteriores.
 
 ## Como testar
 

@@ -6,73 +6,68 @@
 Follow a purchase through twelve turns of production and spending.
 
 - [Workshop ledger ↗](https://tecnicas-visuais-jogos.vercel.app/design/economia#ensaio)
-- [Run two starts one unit apart](#limiar)
-- [Reconcile a turn before tuning prices](#saldo)
-- [Find the path back to the cause](#ciclos)
+- [What can one extra part buy?](#limiar)
+- [Where did the parts go?](#saldo)
+- [How does one machine pay for the next?](#ciclos)
 
 <a name="limiar"></a>
-## Run two starts one unit apart
+## What can one extra part buy?
 
 [Sellers 1](sellers-1.md) ([Book index](README.md#sellers-1)) · [Sellers 5](sellers-5.md) ([Book index](README.md#sellers-5))
 
 **From the reading**
 
-A small initial difference can change which interactions become possible.
+A machine costs 6 parts.
+One extra part can open a new way to play.
 
 **Try it**
 
-In the workshop keep production and demand at 4, turn on buying and set the wait to zero.
-Start B with 5 units, then 6.
-Compare the first three closing balances.
+Start one shop with 5 parts and the other with 6.
+Each makes 4 and ships 4 per round.
+Spend 6 when possible.
+Each machine makes 2 extra parts per round starting next round.
 
 **Check**
 
-The first run stays at 5.
-The second goes 0, 2, 4 because it can buy immediately.
-Turn buying off.
-Now both stay at their starting values.
-Ask which run a player would choose before revealing the table.
+The first shop ends three rounds with 5, 5 and 5 parts.
+The second has 0, 2 and 4.
+Without purchases they keep 5 and 6.
+Try offering the first shop a job that pays one part.
 
 **Watch for**
 
-Stock alone makes the buyer look poorer.
-Count installed machines and future deliveries too.
+Show the machines alongside the stock so players can see what they gained by spending.
 
 [Workshop ledger](https://tecnicas-visuais-jogos.vercel.app/design/economia#ensaio)
 
-Next question → [Reconcile a turn before tuning prices](economia.md#saldo)
+Next question → [Where did the parts go?](economia.md#saldo)
 
 <a name="saldo"></a>
-## Reconcile a turn before tuning prices
+## Where did the parts go?
 
 [Sellers 2](sellers-2.md) ([Book index](README.md#sellers-2)) · [Sellers 8](sellers-8.md) ([Book index](README.md#sellers-8)) · [Swink 3](swink-3.md) ([Book index](README.md#swink-3)) · [Swink 9](swink-9.md) ([Book index](README.md#swink-9))
 
 **From the reading**
 
-A stock is measured in units.
-Production and demand are rates per turn.
-The accounting boundary determines what can go missing.
+A workshop can lose parts to sales, purchases or a full stockroom.
+Show each separately.
 
 **Try it**
 
-Count stock inside the workshop.
-End = start + production − demand served − purchase − overflow.
-Track unmet demand separately.
-At 8 + 4 − 4 − 6 − 0, B closes with 2.
-Show the pending machine and its first productive turn before asking for another purchase.
+Start with 8 parts.
+Make 4, ship 4 and pay 6 for a machine.
+You have 2 parts left.
+Mark when the machine starts producing.
 
 **Check**
 
-Start at zero with no production and demand 4.
-Expect 48 unmet units after 12 turns.
-Then start at 40 with production 4, zero demand and buying off.
-Expect 48 discarded.
-Ask for both predictions before showing totals.
+With no stock or production, orders for 4 parts a round leave 48 unfilled after 12 rounds.
+With all 40 slots full, no orders and 4 new parts per round, 48 go to waste instead.
 
 **Watch for**
 
-A correct ledger can still hide an opportunity cost.
-Ask what the player could have bought with those six units.
+A missing order is not a part you shipped.
+Track it separately so your stock never goes negative.
 
 **Related work** · [Machinations](https://machinations.io/docs/framework-basics) · The diagram notation distinguishes sources, pools, sinks and resource connections.
 
@@ -81,38 +76,39 @@ Our workshop has no market or price level.
 
 [Workshop ledger](https://tecnicas-visuais-jogos.vercel.app/design/economia#ensaio) · [Game cycle](https://tecnicas-visuais-jogos.vercel.app/glossario#loop)
 
-Next question → [Find the path back to the cause](economia.md#ciclos)
+Next question → [How does one machine pay for the next?](economia.md#ciclos)
 
 <a name="ciclos"></a>
-## Find the path back to the cause
+## How does one machine pay for the next?
 
 [Sellers 2](sellers-2.md) ([Book index](README.md#sellers-2)) · [Sellers 7](sellers-7.md) ([Book index](README.md#sellers-7)) · [Swink 11](swink-11.md) ([Book index](README.md#swink-11))
 
 **From the reading**
 
-Distinguish changes inside the world, the player’s revised prediction, their next action and the designer’s next revision.
-Each cycle answers a different question from the engine update loop.
+A machine makes the parts that buy another machine.
+Each purchase speeds up the next one.
+This is a reinforcing loop.
 
 **Try it**
 
-Use the workshop.
-Machines → more output → enough stock to buy → more machines is reinforcement.
-A constant surplus yields a straight line until the cap.
-For balancing feedback, try a separate paper rule that orders only the shortfall below a target of 8.
+Start with 6 parts.
+Make 4 and ship 4 each turn.
+Spend 6 on a machine whenever possible.
+It makes 2 extra parts per turn starting next turn.
+Try waiting two extra turns for each delivery.
 
 **Check**
 
-On paper, start at 4 and spend 2 each turn after deliveries.
-Order after spending.
-Compare delivery next turn with delivery two turns later.
-Ignoring pending orders can double an adjustment.
-Log the peaks and dips.
-In the workshop, change only the machine wait and locate the first changed balance.
+Without the extra wait, eight machines are running by turn 12.
+With it, only three are running.
+To keep production near 8 parts per turn, try a different rule on paper.
+Order only enough machines to reach 8, counting machines already on the way.
 
 **Watch for**
 
-A cap can conceal rising waste.
-A fixed drain alone does not respond to a deviation.
+The warehouse holds 40 parts.
+A flat stock line can hide an increase in waste.
+Track what you throw away as well as what you keep.
 
 [Workshop ledger](https://tecnicas-visuais-jogos.vercel.app/design/economia#ensaio) · [Game cycle](https://tecnicas-visuais-jogos.vercel.app/glossario#loop)
 

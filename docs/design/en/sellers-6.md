@@ -7,10 +7,15 @@ Michael Sellers · [Advanced Game Design: A Systems Approach](https://www.pearso
 
 ## From the chapter
 
-In Sellers’s concept document, the intended experience guides choices about audience, platform and core play.
-A constraint can help select among ideas.
-It also exposes contradictions.
-A game sold on the pleasure of a quick, precise landing has to let its intended audience reach the controls when that landing matters.
+Sellers proposes describing the whole experience before choosing details.
+Who will play, where and for how long?
+The answers help a team decide what fits the idea and notice when two promising features get in each other’s way.
+
+Picture someone standing on a bus, one hand on the rail and a minute and a half until their stop.
+A brake in the far corner may require the occupied hand.
+Try braking on release and count how much of the trip remains for another run after restarting.
+
+[Try it](https://tecnicas-visuais-jogos.vercel.app/design/sellers-6#jogar)
 
 ## Worked example
 

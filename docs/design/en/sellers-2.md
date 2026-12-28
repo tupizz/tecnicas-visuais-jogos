@@ -7,24 +7,29 @@ Michael Sellers · [Advanced Game Design: A Systems Approach](https://www.pearso
 
 ## From the chapter
 
-Sellers draws a boundary around each part of a system.
-A stock holds a quantity.
-A flow changes it over time.
-A source supplies it, a sink consumes it and a converter turns it into something else.
-A decision determines which path a unit takes.
-Count only the warehouse and a purchase looks like a loss.
-Include the factory and the same payment buys future capacity.
+Sellers starts by asking what you count as part of a system.
+Stock is what you have now.
+Flow is how much comes in or goes out each round.
+A purchase takes parts out of storage immediately but may raise production much later.
+That wait affects the player’s next decision.
+
+Imagine a shop that ships everything it makes each day.
+Only a new machine can produce the surplus to pay for another.
+A late delivery also delays the next purchase.
+Show the order and its arrival date together.
+Seeing only the stock drop can lead a player to order twice.
+
+[Try it](https://tecnicas-visuais-jogos.vercel.app/design/sellers-2#jogar)
 
 ## Worked example
 
-Start the workshop with 6 units.
-It produces 4 and uses 4 per turn.
-Workshop B automatically orders one machine whenever at least 6 units remain after consumption.
-It spends all 6 in turn 1.
-From turn 2 the machine adds 2 units per turn.
-B buys again in turn 4.
-Add two full turns of waiting and the first machine only starts in turn 4.
-The second purchase moves to turn 6 and delivery to turn 9 instead of 5.
+The shop starts with 6 parts.
+Each turn it makes 4, ships 4 and spends 6 on a machine if it can.
+The first purchase uses all 6 parts.
+With no extra wait, production rises by 2 on turn 2.
+The shop can buy again on turn 4.
+Two extra turns of waiting push the first start to turn 4 and the second purchase to turn 6.
+The second machine starts on turn 9 instead of 5.
 
 | Turn | No extra wait | Wait 2 turns |
 | --- | --- | --- |
@@ -35,11 +40,9 @@ The second purchase moves to turn 6 and delivery to turn 9 instead of 5.
 
 ## Design decision
 
-Reinvestment reinforces growth because each machine helps fund the next.
-A balancing loop could order only enough to meet a production target.
-Subtract pending capacity too.
-Otherwise a delayed delivery keeps the gap open and invites a duplicate order.
-A storage cap alone just discards the surplus.
+To keep production near a target, count machines on the way as well as those running.
+Otherwise the shop keeps ordering while it waits.
+Limiting storage alone just sends extra parts to waste.
 
 ## How to test it
 
@@ -50,8 +53,8 @@ If forecasts improve but duplicate orders persist, check whether players actuall
 
 ## Try it
 
-- [Reconcile a turn before tuning prices](economia.md#saldo)
-- [Find the path back to the cause](economia.md#ciclos)
+- [Where did the parts go?](economia.md#saldo)
+- [How does one machine pay for the next?](economia.md#ciclos)
 - [Workshop ledger](https://tecnicas-visuais-jogos.vercel.app/design/economia#ensaio)
 - [Game cycle](https://tecnicas-visuais-jogos.vercel.app/glossario#loop)
 
@@ -59,7 +62,7 @@ If forecasts improve but duplicate orders persist, check whether players actuall
 
 [Swink 11 · Why risk a shortcut for a single crate?](swink-11.md)
 
-Losing one unit can postpone a purchase.
+Losing one part can postpone a purchase.
 Show the cost next to the stock so the driver can judge the risk before taking a shortcut.
 
 [Swink 9 · How many hits did the player hear?](swink-9.md)

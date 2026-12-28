@@ -49,7 +49,7 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
   .cena{padding-top:20px}
 }
 
-</style><link rel="stylesheet" href="/guia.css"><link rel="stylesheet" href="/design/guia.css"><script src="/tema.js"></script><link rel="stylesheet" href="/biblioteca.css"></head><body><main class="design">
+</style><link rel="stylesheet" href="/guia.css"><link rel="stylesheet" href="/design/guia.css"><link rel="stylesheet" href="/design/jogar.css"><script src="/tema.js"></script><link rel="stylesheet" href="/biblioteca.css"></head><body><main class="design">
 <nav class="principal" aria-label="Main">
   <a href="/" class="marca-site"><svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true">
   <path fill="#55eaa9" d="M2 12 20 2l18 10-18 10z"/><path fill="#21996a" d="M2 15l16.5 9v14L2 29Z"/>
@@ -67,24 +67,31 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
 <h1>When does the second machine arrive?</h1><div class="leitura sellers">
     <article>
       <a class="obra" href="/design#sellers-2">Michael Sellers · Chapter 2 · <span lang="en">Defining Systems</span></a>
-      <h2>From the chapter</h2><p data-leitura="ideia">Sellers draws a boundary around each part of a system. A stock holds a quantity. A flow changes it over time. A source supplies it, a sink consumes it and a converter turns it into something else. A decision determines which path a unit takes. Count only the warehouse and a purchase looks like a loss. Include the factory and the same payment buys future capacity.</p>
-      <h2>Worked example</h2><p data-leitura="exemplo">Start the workshop with 6 units. It produces 4 and uses 4 per turn. Workshop B automatically orders one machine whenever at least 6 units remain after consumption. It spends all 6 in turn 1. From turn 2 the machine adds 2 units per turn. B buys again in turn 4. Add two full turns of waiting and the first machine only starts in turn 4. The second purchase moves to turn 6 and delivery to turn 9 instead of 5.</p>
+      <h2>From the chapter</h2><p data-leitura="ideia">Sellers starts by asking what you count as part of a system. Stock is what you have now. Flow is how much comes in or goes out each round. A purchase takes parts out of storage immediately but may raise production much later. That wait affects the player’s next decision.</p>
+      <p class="aplicacao">Imagine a shop that ships everything it makes each day. Only a new machine can produce the surplus to pay for another. A late delivery also delays the next purchase. Show the order and its arrival date together. Seeing only the stock drop can lead a player to order twice.</p>
+      <h2 class="demo-title">Try the guide’s simulation</h2>
+      <div id="jogar" class="playground">
+    <div class="demo" data-demo="sellers-2" hidden></div>
+    <script type="module" src="/design/jogar/sellers-2.js"></script>
+    <noscript><p>The interactive version needs JavaScript. Follow the example below on paper.</p></noscript>
+  </div>
+      <h2>Worked example</h2><p data-leitura="exemplo">The shop starts with 6 parts. Each turn it makes 4, ships 4 and spends 6 on a machine if it can. The first purchase uses all 6 parts. With no extra wait, production rises by 2 on turn 2. The shop can buy again on turn 4. Two extra turns of waiting push the first start to turn 4 and the second purchase to turn 6. The second machine starts on turn 9 instead of 5.</p>
 
       <table>
   <thead><tr><th scope="col">Turn</th><th scope="col">No extra wait</th><th scope="col">Wait 2 turns</th></tr></thead>
   <tbody><tr><th scope="row">Order 1</th><td>1</td><td>1</td></tr><tr><th scope="row">Machine 1 starts</th><td>2</td><td>4</td></tr><tr><th scope="row">Order 2</th><td>4</td><td>6</td></tr><tr><th scope="row">Machine 2 starts</th><td>5</td><td>9</td></tr></tbody>
 </table>
 
-      <h2>Design decision</h2><p data-leitura="escolha">Reinvestment reinforces growth because each machine helps fund the next. A balancing loop could order only enough to meet a production target. Subtract pending capacity too. Otherwise a delayed delivery keeps the gap open and invites a duplicate order. A storage cap alone just discards the surplus.</p>
+      <h2>Design decision</h2><p data-leitura="escolha">To keep production near a target, count machines on the way as well as those running. Otherwise the shop keeps ordering while it waits. Limiting storage alone just sends extra parts to waste.</p>
       <h2>How to test it</h2><p data-leitura="teste">Set the extra wait to 2. In a manual mock-up, add a receipt showing when production starts. Ask when the next machine will arrive. If forecasts improve but duplicate orders persist, check whether players actually want a bigger reserve.</p>
     </article>
     <aside>
       <section><h2>Try it</h2>
-        <a href="/design/economia#saldo">Reconcile a turn before tuning prices →</a><a href="/design/economia#ciclos">Find the path back to the cause →</a>
+        <a href="/design/economia#saldo">Where did the parts go? →</a><a href="/design/economia#ciclos">How does one machine pay for the next? →</a>
         <a href="/design/economia#ensaio">Workshop ledger ↗</a><a href="/glossario#loop">Game cycle ↗</a>
       </section>
       <section><h2>Across the two books</h2>
-        <a class="ponte" href="/design/swink-11">Swink 11 · Why risk a shortcut for a single crate? →</a><p>Losing one unit can postpone a purchase. Show the cost next to the stock so the driver can judge the risk before taking a shortcut.</p><a class="ponte" href="/design/swink-9">Swink 9 · How many hits did the player hear? →</a><p>A receipt records an order. A second cue marks the start of production. Merging those events makes the growth rate hard to predict.</p>
+        <a class="ponte" href="/design/swink-11">Swink 11 · Why risk a shortcut for a single crate? →</a><p>Losing one part can postpone a purchase. Show the cost next to the stock so the driver can judge the risk before taking a shortcut.</p><a class="ponte" href="/design/swink-9">Swink 9 · How many hits did the player hear? →</a><p>A receipt records an order. A second cue marks the start of production. Merging those events makes the growth rate hard to predict.</p>
       </section>
       <section><h2>Further reading</h2><a href="https://machinations.io/docs/framework-basics">Machinations ↗</a><p>The diagram notation distinguishes sources, pools, sinks and resource connections.</p></section>
     </aside>

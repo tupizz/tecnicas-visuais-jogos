@@ -7,10 +7,17 @@ Steve Swink · [Game Feel: A Game Designer’s Guide to Virtual Sensation](https
 
 ## From the chapter
 
-In Asteroids, Swink singles out the separation of rotation and thrust.
-Turning changes where the next push points.
-Existing velocity decays slowly.
-Crossing an edge brings the ship back on the opposite side, so steering away from danger can set up a second encounter.
+In Asteroids, Swink explains why turning and changing course are different actions.
+Turning aims the next push.
+Most of the earlier motion remains and adds to the new push.
+Even the boundary matters because something leaving one side of the screen returns on the other.
+
+Imagine a drone drifting east.
+Turning north only changes where its nose points.
+A push in that direction sends it diagonally.
+Show the nose and the path separately so players can learn to correct a drift.
+
+[Try it](https://tecnicas-visuais-jogos.vercel.app/design/swink-12#jogar)
 
 ## Worked example
 
@@ -40,7 +47,7 @@ If players predict the drift correctly yet still crash on reentry, check whether
 
 ## Across the two books
 
-[Sellers 1 · Can one unit change the whole run?](sellers-1.md)
+[Sellers 1 · Can one extra part change the whole game?](sellers-1.md)
 
 Crossing a boundary changes what can happen next.
 A purchase unlocks production and a screen edge brings an obstacle back into play.

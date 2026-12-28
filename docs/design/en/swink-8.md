@@ -7,11 +7,16 @@ Steve Swink · [Game Feel: A Game Designer’s Guide to Virtual Sensation](https
 
 ## From the chapter
 
-Swink reads space at three scales.
-The wider scene suggests size and speed.
-Nearby obstacles set the frequency and size of corrections.
-The contact itself tells the player whether a boundary catches or guides the body.
-A road can look wide from above but leave little room at the tyres.
+The surroundings are part of control too.
+Swink looks at the landscape that conveys speed, the obstacles that demand corrections and what happens on contact.
+A passage can look broad from a distance and leave only centimetres beside the wheels.
+
+Drivers need space to fit and time to line up.
+Revealing a bend earlier gives them time to react.
+Widening the gate lets them stray farther from centre.
+Find out which is missing before adjusting the steering.
+
+[Try it](https://tecnicas-visuais-jogos.vercel.app/design/swink-8#jogar)
 
 ## Worked example
 

@@ -7,13 +7,20 @@ Michael Sellers · [Advanced Game Design: A Systems Approach](https://www.pearso
 
 ## From the chapter
 
-Sellers moves from pieces and rules to the cycles they form and the experience those cycles support.
-A moving vehicle and a brake give a player something to manipulate.
-A goal, resistance and a consequence give the player a reason to predict an outcome and choose between actions.
+What turns a toy into a game?
+Sellers starts with pieces and rules, follows the actions they invite us to repeat and asks what experience those actions create.
+Taking on a goal in the face of an obstacle gives a player a reason to predict an outcome and choose a risk.
+
+A brake lets you stop a car.
+On our track, the near bay offers one parcel and the far bay offers two, close to a wall.
+Braking early now has a cost.
+Show both bays and the danger while the driver can still make a choice.
+
+[Try it](https://tecnicas-visuais-jogos.vercel.app/design/sellers-3#jogar)
 
 ## Worked example
 
-On the braking track, A stops at 8 m after a 750 ms press.
+On the braking track, the car stops at 8 m after a 750 ms press.
 A 500 ms press stops it at 6 m.
 Turn those marks into two loading bays.
 The near bay guarantees one parcel.

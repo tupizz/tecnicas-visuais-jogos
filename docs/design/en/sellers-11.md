@@ -7,9 +7,16 @@ Michael Sellers · [Advanced Game Design: A Systems Approach](https://www.pearso
 
 ## From the chapter
 
-Sellers places the individual inside a team and that team inside a larger organization.
-A shared vision gives different disciplines a way to judge a change.
-Honest disagreement matters when every contribution passes its own check but the player still reads the result incorrectly.
+Sellers argues that a team needs to agree on what players should understand as they play.
+Art, sound and rules can each work well and tell conflicting stories together.
+When people disagree, a replay gives everyone something concrete to discuss.
+
+Our cart brushes a wall and loses one crate.
+If the crash and flash repeat throughout contact, it can seem as though the entire load is gone.
+Mark the loss, agree on the cues that belong with it and review the scene together.
+Then ask a player how many crates they lost.
+
+[Try it](https://tecnicas-visuais-jogos.vercel.app/design/sellers-11#jogar)
 
 ## Worked example
 

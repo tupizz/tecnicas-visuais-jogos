@@ -7,10 +7,15 @@ Michael Sellers · [Advanced Game Design: A Systems Approach](https://www.pearso
 
 ## From the chapter
 
-A player acts on a mental model, checks the result and updates that model.
-Sellers asks how much attention those cycles demand at once.
-A tense rescue can hold attention even when it feels unpleasant.
-An extra choice can break that involvement if it interrupts the very action the player is trying to master.
+Sellers describes play as forming a picture of how a world works, acting on it and updating that picture when something happens.
+A frightening escape can be deeply engaging.
+What matters is whether the player can follow the demands of the action and has a reason to keep trying.
+
+At our bend, a driver has to line up with a gate and decide whether to buy a shield.
+If the offer vanishes during the turn, the driver may never see the price.
+Offer the same shield on the way out before concluding that nobody wants it.
+
+[Try it](https://tecnicas-visuais-jogos.vercel.app/design/sellers-4#jogar)
 
 ## Worked example
 

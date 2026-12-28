@@ -7,10 +7,17 @@ Steve Swink · [Game Feel: A Game Designer’s Guide to Virtual Sensation](https
 
 ## From the chapter
 
-Swink compares realistic, iconic and abstract representations through the expectations they set.
-Familiar materials let a player guess how an object will move before touching it.
-A stylized object leaves more to learn from the first collision.
-The more specific the promise, the easier it is to contradict with movement.
+An iron box looks hard to push before you even touch it.
+Swink uses metaphor to explain how we bring knowledge of familiar objects into a game.
+A realistic image sets specific expectations.
+An abstract shape leaves more to discover on the first try.
+
+Draw one cork box and one iron box.
+Give both the same slide.
+If someone expected one to stop sooner, find out which detail led to that prediction.
+Decide whether to teach the rule by changing the picture or the motion.
+
+[Try it](https://tecnicas-visuais-jogos.vercel.app/design/swink-10#jogar)
 
 ## Worked example
 

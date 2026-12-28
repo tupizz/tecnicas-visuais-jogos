@@ -7,13 +7,20 @@ Michael Sellers · [Advanced Game Design: A Systems Approach](https://www.pearso
 
 ## Do capítulo
 
-Sellers parte das peças e regras, examina os ciclos que elas formam e chega à experiência que esses ciclos sustentam.
-Um veículo em movimento e um freio dão algo para controlar.
-Um objetivo, um obstáculo e uma consequência dão motivo para prever o resultado e escolher como agir.
+O que transforma um brinquedo em jogo?
+Sellers parte das peças e das regras, acompanha as ações que se repetem e pergunta que experiência elas criam.
+Ao aceitar um objetivo e enfrentar um obstáculo, a pessoa precisa imaginar o que vai acontecer e escolher o risco que quer correr.
+
+Um freio permite parar um carro.
+Na nossa pista, a doca próxima rende uma encomenda e a distante rende duas, mas fica perto do muro.
+Agora frear cedo tem um preço.
+Ao desenhar a pista, deixe as duas docas e o perigo à vista enquanto ainda dá tempo de escolher.
+
+[Experimentar](https://tecnicas-visuais-jogos.vercel.app/pt/design/sellers-3#jogar)
 
 ## Exemplo do guia
 
-Na pista, A para em 8 m após um toque de 750 ms.
+Na pista, o carro para em 8 m após um toque de 750 ms.
 Com 500 ms, para em 6 m.
 Transforme as marcas em duas docas.
 A mais próxima garante uma encomenda.

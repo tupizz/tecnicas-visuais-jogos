@@ -49,7 +49,7 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
   .cena{padding-top:20px}
 }
 
-</style><link rel="stylesheet" href="/guia.css"><link rel="stylesheet" href="/design/guia.css"><script src="/tema.js"></script><link rel="stylesheet" href="/biblioteca.css"></head><body><main class="design">
+</style><link rel="stylesheet" href="/guia.css"><link rel="stylesheet" href="/design/guia.css"><link rel="stylesheet" href="/design/jogar.css"><script src="/tema.js"></script><link rel="stylesheet" href="/biblioteca.css"></head><body><main class="design">
 <nav class="principal" aria-label="Main">
   <a href="/" class="marca-site"><svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true">
   <path fill="#55eaa9" d="M2 12 20 2l18 10-18 10z"/><path fill="#21996a" d="M2 15l16.5 9v14L2 29Z"/>
@@ -67,7 +67,14 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
 <h1>Does the game understand the gesture?</h1><div class="leitura swink">
     <article>
       <a class="obra" href="/design#swink-19">Steve Swink · Chapter 19 · <span lang="en">The Future of Game Feel</span></a>
-      <h2>From the chapter</h2><p data-leitura="ideia">Swink distinguishes sensing richer movements from interpreting what a player meant. His discussion of motion controllers and haptic devices combines observations about the hardware he tried with speculation about future control. More data can describe subtler intent or simply expose more unintentional movement.</p>
+      <h2>From the chapter</h2><p data-leitura="ideia">Looking ahead, Swink distinguishes sensing a movement from interpreting intent. A sensitive device picks up a careful correction and an unintended tremor alike. A response felt in the hand may help guide the next gesture. The chapter mixes observations of devices of its time with possibilities for the future.</p>
+      <p class="aplicacao">Our drawing on glass stands in for tilting a steering wheel. If a short turn steers all the way, a small error also moves the car more. Compare two settings and check whether you can still make a sharp turn while staying precise on straights.</p>
+      <h2 class="demo-title">Try the guide’s simulation</h2>
+      <div id="jogar" class="playground">
+    <div class="demo" data-demo="swink-19" hidden></div>
+    <script type="module" src="/design/jogar/swink-19.js"></script>
+    <noscript><p>The interactive version needs JavaScript. Follow the example below on paper.</p></noscript>
+  </div>
       <h2>Worked example</h2><p data-leitura="exemplo">In a steering prototype, map a 20° wrist tilt to full lock. With a linear mapping, an unintended 2° tilt commands 10% steering. Mapping full lock to 40° halves that error to 5% but doubles the travel needed for a sharp turn.</p>
 
 

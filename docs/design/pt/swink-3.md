@@ -7,18 +7,24 @@ Steve Swink · [Game Feel: A Game Designer’s Guide to Virtual Sensation](https
 
 ## Do capítulo
 
-Swink acompanha a intenção pelos músculos, dispositivo, processamento e mundo simulado.
-A imagem ou o som devolvem o resultado aos sentidos.
-A intenção seguinte depende desse retorno.
-Registrar o botão conta só parte da história.
-Um comando aceito pode parecer perdido se ninguém perceber sua consequência.
+Você vira para desviar, o carro parece seguir reto e você vira mais.
+Quando a imagem finalmente muda, o carro já passou do ponto.
+Swink acompanha a viagem de ida e volta de uma ação.
+O controle registra o gesto, o jogo decide como reagir e a imagem ou o som orienta a escolha seguinte.
+
+Para descobrir onde a correção se perdeu, marque quando o jogo recebeu o comando, quando o carro mudou de rumo e quando isso apareceu na tela.
+Se o carro já virou, aumentar a força da direção pode piorar o erro.
+O que falta é mostrar a curva a tempo.
+
+[Experimentar](https://tecnicas-visuais-jogos.vercel.app/pt/design/swink-3#jogar)
 
 ## Exemplo do guia
 
-Na pista, ajuste B para 8 m/s² e segure por 750 ms.
-Os dois carros param em 8 m após 1,75 s.
-Acrescente 200 ms de atraso em B.
-A parada passa para 1,95 s na mesma marca porque tanto o início quanto o fim do gesto se deslocam.
+Acelere por 750 ms com o freio em 8 m/s².
+O carro para em 8 m depois de 1,75 s.
+Atrase o início e o fim do comando em 200 ms.
+O carro ainda para em 8 m, agora após 1,95 s.
+Se só a imagem atrasa, o carro para na hora e o motorista vê a parada mais tarde.
 
 ## Decisão de projeto
 
@@ -38,7 +44,7 @@ O simulador não mede a latência do aparelho.
 
 - [Siga um toque até a próxima decisão](atraso.md#previsao)
 - [Separe o tempo da simulação e o da imagem](atraso.md#passo)
-- [Feche um turno antes de mexer no preço](economia.md#saldo)
+- [Para onde foram as peças?](economia.md#saldo)
 - [Pista de frenagem](https://tecnicas-visuais-jogos.vercel.app/pt/design/atraso#ensaio)
 - [Ciclo do jogo](https://tecnicas-visuais-jogos.vercel.app/pt/glossario#loop)
 - [Cadência dos quadros](https://tecnicas-visuais-jogos.vercel.app/pt/glossario#cadencia)

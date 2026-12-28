@@ -7,10 +7,15 @@ Steve Swink · [Game Feel: A Game Designer’s Guide to Virtual Sensation](https
 
 ## From the chapter
 
-In Bionic Commando, Swink describes a swing whose apparent acceleration comes from the spacing of poses.
-Cable length changes the span.
-Picking an anchor and releasing at the right moment can feel expressive even when steering cannot reshape the middle of the swing.
-The camera waits inside a central zone before following.
+In Bionic Commando, Swink describes a swing in which choosing where to attach and when to let go matters more than steering through the middle.
+Spacing between poses suggests acceleration.
+The camera can take time to follow and hide the moment to act.
+
+Our crane carries a parcel across a canal along the same arc each time.
+If the dock comes into view late, there is little time to release.
+Try showing the destination earlier before giving the player more control over the path.
+
+[Try it](https://tecnicas-visuais-jogos.vercel.app/design/swink-14#jogar)
 
 ## Worked example
 

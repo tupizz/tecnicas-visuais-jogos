@@ -7,18 +7,22 @@ Steve Swink · [Game Feel: A Game Designer’s Guide to Virtual Sensation](https
 
 ## Do capítulo
 
-Swink usa a curva ADSR para descrever a resposta de um parâmetro no tempo.
-O ataque leva ao pico.
-O decaimento conduz ao nível de sustentação.
-A soltura começa quando o comando termina.
-Uma fase pode faltar.
-Trace velocidade e posição em separado.
-A velocidade pode zerar com o veículo longe da origem.
+Swink descreve a resposta ao comando como uma mudança ao longo do tempo.
+Ela pode crescer até um pico, cair um pouco, manter um nível enquanto o botão está apertado e diminuir quando se solta.
+As iniciais em inglês dessas quatro fases formam ADSR.
+Algumas ações pulam uma fase.
+
+Nosso carro acelera até o limite e mantém a velocidade.
+Ao soltar, ele ainda percorre um trecho até parar.
+Se o motorista sempre passa da vaga, observe quanto anda depois de soltar.
+Você pode encurtar esse trecho sem mudar a arrancada.
+
+[Experimentar](https://tecnicas-visuais-jogos.vercel.app/pt/design/swink-7#jogar)
 
 ## Exemplo do guia
 
 Na pista, segure por 750 ms.
-A velocidade chega a 8 m/s em 0,5 s e se mantém por 0,25 s sem decaimento.
+A velocidade chega a 8 m/s em 0,5 s e se mantém por 0,25 s sem perder velocidade.
 O carro percorre 2 m acelerando e 2 m na velocidade máxima.
 Leve a parede a 16 m para enxergar o fim da frenagem.
 
@@ -37,7 +41,7 @@ Reduzir o atraso do comando deslocaria as duas pontas do gesto sem alterar essa 
 ## Como testar
 
 Repita com um toque de 250 ms.
-O carro nem chega à sustentação.
+O carro nem chega à velocidade máxima.
 Espere 1,5 m e 2,5 m.
 Se os toques curtos parecerem ruins nas duas versões, examine o ataque antes de tornar toda parada mais brusca.
 

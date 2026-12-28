@@ -7,10 +7,16 @@ Steve Swink · [Game Feel: A Game Designer’s Guide to Virtual Sensation](https
 
 ## Do capítulo
 
-Swink descreve um exercício de aula sobre ajustar um salto e imagina ampliá-lo num jogo chamado Tune.
-A observação se refere à aula.
-O jogo maior é uma proposta.
-A inversão interessante é que mudar uma regra vira uma ação do jogador e a tentativa seguinte mostra o efeito da regra.
+Swink parte de uma atividade em sala de aula na qual os alunos ajustavam um salto.
+Ele imagina transformar esse trabalho em um jogo chamado Tune.
+A ideia é deixar a pessoa mudar uma regra, prever o efeito e aprender com a próxima tentativa.
+O jogo completo ficou como proposta.
+
+Nesta pista, tente parar no alvo regulando o freio.
+Se o carro passa da marca, aumente a força e repita o mesmo gesto.
+Quando a distância do erro fica visível, a pessoa consegue decidir quanto mudar em vez de tentar um número ao acaso.
+
+[Experimentar](https://tecnicas-visuais-jogos.vercel.app/pt/design/swink-18#jogar)
 
 ## Exemplo do guia
 
@@ -23,10 +29,11 @@ O freio ideal passa a 5,33 m/s².
 
 ## Decisão de projeto
 
-O controle só aceita inteiros.
-Com a parede em 16 m, o valor 5 leva a 8,40 m e o 6 a cerca de 7,33 m.
-Uma tolerância de 0,5 m aceita uma solução.
-Exigir a parada exata torna a rodada impossível.
+O ajuste fino aqui permite testar 5,33 m/s².
+Imagine um freio que só aceite números inteiros.
+Em 5 o carro para a 8,40 m e em 6 a cerca de 7,33 m.
+Com meio metro de margem, uma opção serve.
+Com a margem de cinco centímetros desta rodada, nenhuma serviria.
 
 ## Como testar
 

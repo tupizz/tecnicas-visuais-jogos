@@ -49,7 +49,7 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
   .cena{padding-top:20px}
 }
 
-</style><link rel="stylesheet" href="/guia.css"><link rel="stylesheet" href="/design/guia.css"><script src="/tema.js"></script><link rel="stylesheet" href="/biblioteca.css"></head><body><main class="design">
+</style><link rel="stylesheet" href="/guia.css"><link rel="stylesheet" href="/design/guia.css"><link rel="stylesheet" href="/design/jogar.css"><script src="/tema.js"></script><link rel="stylesheet" href="/biblioteca.css"></head><body><main class="design">
 <nav class="principal" aria-label="Principal">
   <a href="/pt/" class="marca-site"><svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true">
   <path fill="#55eaa9" d="M2 12 20 2l18 10-18 10z"/><path fill="#21996a" d="M2 15l16.5 9v14L2 29Z"/>
@@ -67,8 +67,15 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
 <h1>O que continua em movimento depois de soltar?</h1><div class="leitura swink">
     <article>
       <a class="obra" href="/pt/design#swink-7">Steve Swink · Capítulo 7 · <span lang="en">Response Metrics</span></a>
-      <h2>Do capítulo</h2><p data-leitura="ideia">Swink usa a curva ADSR para descrever a resposta de um parâmetro no tempo. O ataque leva ao pico. O decaimento conduz ao nível de sustentação. A soltura começa quando o comando termina. Uma fase pode faltar. Trace velocidade e posição em separado. A velocidade pode zerar com o veículo longe da origem.</p>
-      <h2>Exemplo do guia</h2><p data-leitura="exemplo">Na pista, segure por 750 ms. A velocidade chega a 8 m/s em 0,5 s e se mantém por 0,25 s sem decaimento. O carro percorre 2 m acelerando e 2 m na velocidade máxima. Leve a parede a 16 m para enxergar o fim da frenagem.</p>
+      <h2>Do capítulo</h2><p data-leitura="ideia">Swink descreve a resposta ao comando como uma mudança ao longo do tempo. Ela pode crescer até um pico, cair um pouco, manter um nível enquanto o botão está apertado e diminuir quando se solta. As iniciais em inglês dessas quatro fases formam ADSR. Algumas ações pulam uma fase.</p>
+      <p class="aplicacao">Nosso carro acelera até o limite e mantém a velocidade. Ao soltar, ele ainda percorre um trecho até parar. Se o motorista sempre passa da vaga, observe quanto anda depois de soltar. Você pode encurtar esse trecho sem mudar a arrancada.</p>
+      <h2 class="demo-title">Experimente a simulação do guia</h2>
+      <div id="jogar" class="playground">
+    <div class="demo" data-demo="swink-7" hidden></div>
+    <script type="module" src="/design/jogar/swink-7.js"></script>
+    <noscript><p>A versão interativa usa JavaScript. Você pode acompanhar o exemplo abaixo no papel.</p></noscript>
+  </div>
+      <h2>Exemplo do guia</h2><p data-leitura="exemplo">Na pista, segure por 750 ms. A velocidade chega a 8 m/s em 0,5 s e se mantém por 0,25 s sem perder velocidade. O carro percorre 2 m acelerando e 2 m na velocidade máxima. Leve a parede a 16 m para enxergar o fim da frenagem.</p>
 
       <table>
   <thead><tr><th scope="col">Freio</th><th scope="col">Toque</th><th scope="col">Frenagem</th><th scope="col">Parada</th></tr></thead>
@@ -76,7 +83,7 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
 </table>
 
       <h2>Decisão de projeto</h2><p data-leitura="escolha">A 8 m/s² a frenagem leva 1 s. A velocidade média nesse segundo é 4 m/s, então a parada ocorre em 4 + 4 = 8 m. Reduzir o freio à metade dobra a duração da soltura e acrescenta outros 4 m. Reduzir o atraso do comando deslocaria as duas pontas do gesto sem alterar essa distância.</p>
-      <h2>Como testar</h2><p data-leitura="teste">Repita com um toque de 250 ms. O carro nem chega à sustentação. Espere 1,5 m e 2,5 m. Se os toques curtos parecerem ruins nas duas versões, examine o ataque antes de tornar toda parada mais brusca.</p>
+      <h2>Como testar</h2><p data-leitura="teste">Repita com um toque de 250 ms. O carro nem chega à velocidade máxima. Espere 1,5 m e 2,5 m. Se os toques curtos parecerem ruins nas duas versões, examine o ataque antes de tornar toda parada mais brusca.</p>
     </article>
     <aside>
       <section><h2>Na prática</h2>

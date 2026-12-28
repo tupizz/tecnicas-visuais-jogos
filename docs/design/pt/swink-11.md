@@ -7,18 +7,25 @@ Steve Swink · [Game Feel: A Game Designer’s Guide to Virtual Sensation](https
 
 ## Do capítulo
 
-Swink distingue o objetivo que dirige a atenção, a função de um objeto na situação e suas propriedades locais.
-Uma missão de entrega chama a atenção para uma caixa.
-Carregá-la dá sentido a um atalho.
-A resistência da caixa determina se raspar na parede importa.
-Com a mesma direção, a volta pode exigir muito mais cuidado.
+Swink mostra como as regras mudam o sentido de um gesto.
+A meta diz onde prestar atenção.
+A situação dá valor a um objeto.
+A regra de contato decide o que se pode perder.
+Na volta de uma entrega, a mesma curva parece mais arriscada se a última caixa é indispensável.
+
+Nosso depósito tem cinco peças e a máquina custa seis.
+Raspar a parede com uma peça no carro pode acabar com a compra.
+Com duas, ainda sobra uma.
+Mostre a carga e a perda possível antes da bifurcação para que o motorista escolha se vale ganhar tempo.
+
+[Experimentar](https://tecnicas-visuais-jogos.vercel.app/pt/design/swink-11#jogar)
 
 ## Exemplo do guia
 
-Há 5 unidades no depósito.
+Há 5 peças no depósito.
 Uma caixa traz a sexta, o bastante para encomendar uma máquina.
 O caminho seguro leva 12 s e o atalho leva 8 s.
-Uma raspada custa uma unidade de carga.
+Uma raspada custa uma peça da carga.
 Com só uma a bordo, a batida impede a compra.
 Com duas, ainda sobra o necessário.
 
@@ -40,7 +47,7 @@ Se as previsões melhorarem e o caminho continuar igual, investigue se os quatro
 
 - [Mude o custo da mesma batida](impacto.md#risco)
 - [Tire a escolha do meio da curva](atraso.md#pausa)
-- [Procure o caminho de volta à causa](economia.md#ciclos)
+- [Como a primeira máquina paga a próxima?](economia.md#ciclos)
 - [Ponto de retorno](https://tecnicas-visuais-jogos.vercel.app/pt/glossario#checkpoint)
 - [Prompt · Checkpoint](https://tecnicas-visuais-jogos.vercel.app/pt/prompts#checkpoint)
 
@@ -48,7 +55,7 @@ Se as previsões melhorarem e o caminho continuar igual, investigue se os quatro
 
 [Sellers 2 · Quando chega a segunda máquina?](sellers-2.md)
 
-Perder uma unidade pode adiar a compra.
+Perder uma peça pode adiar a compra.
 O custo ao lado do estoque permite avaliar o risco antes de pegar um atalho.
 
 [Sellers 7 · Que ciclo faz a oficina crescer?](sellers-7.md)

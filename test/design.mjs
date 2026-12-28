@@ -38,6 +38,11 @@ for(const lang of ['en','pt']){
       const html=ler('public'+url+'.html');
       const guia=ler(pasta+'/'+cap+'.md').replaceAll('\n',' ');
       assert(html.includes('href="'+pagina+'"')&&guia.includes(']('+arq+'#'+id+')'),cap);
+      const application=html.match(/<p class="aplicacao">([^<]+)<\/p>/)?.[1];
+      assert(application&&guia.includes(application),cap+' missing application');
+      const play='https://tecnicas-visuais-jogos.vercel.app'+url+'#jogar';
+      assert(guia.includes(']('+play+')')&&doc.includes(']('+play+')'),cap+' missing demo in docs');
+      assert(linha.includes('href="'+url+'#jogar"'),cap+' missing demo in index');
       const partes=[...html.matchAll(/<p data-leitura="([^"]+)">([^<]+)<\/p>/g)];
       assert.deepEqual(partes.map(m=>m[1]),['ideia','exemplo','escolha','teste'],cap);
       for(const [,campo,texto] of partes){

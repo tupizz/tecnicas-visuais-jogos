@@ -7,16 +7,21 @@ Michael Sellers · [Advanced Game Design: A Systems Approach](https://www.pearso
 
 ## Do capítulo
 
-Sellers separa o poder de uma melhoria do custo para alcançá-la.
-Uma curva permite comparar benefícios entre níveis, mas a pessoa também paga com tempo e atenção.
-Examine o ganho adicional de cada passo.
-Um total crescente pode esconder um nível que pouco rende até o fim da partida.
+Sellers mostra como passar da ideia de equilíbrio para decisões de preço, poder e ritmo.
+O valor de uma melhoria depende do esforço para obtê-la e de quantas vezes a pessoa ainda vai usá-la.
+Compare o ganho de cada passo e volte a conferir quando as estratégias dos jogadores mudarem.
+
+Uma máquina barata pode chegar tão tarde que o jogo termina antes de ela repor as peças gastas.
+Para decidir quando oferecer a compra, conte só as rodadas em que ela já estará trabalhando.
+Mostre esse prazo a quem vai gastar.
+
+[Experimentar](https://tecnicas-visuais-jogos.vercel.app/pt/design/sellers-10#jogar)
 
 ## Exemplo do guia
 
-Considere uma única máquina que rende 2 unidades por turno produtivo.
+Considere uma única máquina que rende 2 peças por turno de trabalho.
 Pague 6 no fim do turno 8 sem espera extra.
-Ela produz do 9 ao 12 e o ganho líquido é 4 × 2 − 6 = 2 unidades.
+Ela produz do 9 ao 12 e o ganho líquido é 4 × 2 − 6 = 2 peças.
 Compre no turno 10 e o resultado cai para −2.
 Nesta comparação, desconsidere outras compras e o limite de estoque.
 

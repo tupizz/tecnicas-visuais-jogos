@@ -49,7 +49,7 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
   .cena{padding-top:20px}
 }
 
-</style><link rel="stylesheet" href="/guia.css"><link rel="stylesheet" href="/design/guia.css"><script src="/tema.js"></script><link rel="stylesheet" href="/biblioteca.css"></head><body><main class="design">
+</style><link rel="stylesheet" href="/guia.css"><link rel="stylesheet" href="/design/guia.css"><link rel="stylesheet" href="/design/jogar.css"><script src="/tema.js"></script><link rel="stylesheet" href="/biblioteca.css"></head><body><main class="design">
 <nav class="principal" aria-label="Main">
   <a href="/" class="marca-site"><svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true">
   <path fill="#55eaa9" d="M2 12 20 2l18 10-18 10z"/><path fill="#21996a" d="M2 15l16.5 9v14L2 29Z"/>
@@ -67,7 +67,14 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
 <h1>Why does an empty road feel slow?</h1><div class="leitura swink">
     <article>
       <a class="obra" href="/design#swink-1">Steve Swink · Chapter 1 · <span lang="en">Defining Game Feel</span></a>
-      <h2>From the chapter</h2><p data-leitura="ideia">Swink uses game feel in a specific sense. The player continuously controls an object, encounters a simulated space and reads effects that emphasize those encounters. Steering in a featureless field gives little evidence of motion. A post rushing past the window anchors speed. A scrape tells the hand where the body ends.</p>
+      <h2>From the chapter</h2><p data-leitura="ideia">Swink traces the feeling of controlling something on screen to three things working together. You adjust motion as it happens, encounter boundaries in the game world and receive cues that emphasize those encounters. Each response helps your hand learn where the vehicle fits.</p>
+      <p class="aplicacao">Picture driving along an unmarked road. Speed is hard to judge. Posts passing the window give you a reference and a spark tells you when the side touches a wall. Before speeding up the car, give drivers something to judge motion against.</p>
+      <h2 class="demo-title">Try the guide’s simulation</h2>
+      <div id="jogar" class="playground">
+    <div class="demo" data-demo="swink-1" hidden></div>
+    <script type="module" src="/design/jogar/swink-1.js"></script>
+    <noscript><p>The interactive version needs JavaScript. Follow the example below on paper.</p></noscript>
+  </div>
       <h2>Worked example</h2><p data-leitura="exemplo">Keep the speed at 8 m/s. Start with an empty lane. Add posts 4 m apart, then a brief scrape sound on contact with the rail. Two posts pass each second. Only the last version tells the driver exactly when the rail was touched.</p>
 
 

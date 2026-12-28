@@ -6,73 +6,69 @@
 Acompanhe uma compra ao longo de doze turnos de produção e gastos.
 
 - [Saldo da oficina ↗](https://tecnicas-visuais-jogos.vercel.app/pt/design/economia#ensaio)
-- [Compare partidas com uma unidade de diferença](#limiar)
-- [Feche um turno antes de mexer no preço](#saldo)
-- [Procure o caminho de volta à causa](#ciclos)
+- [O que muda com uma peça a mais?](#limiar)
+- [Para onde foram as peças?](#saldo)
+- [Como a primeira máquina paga a próxima?](#ciclos)
 
 <a name="limiar"></a>
-## Compare partidas com uma unidade de diferença
+## O que muda com uma peça a mais?
 
 [Sellers 1](sellers-1.md) ([Índice do livro](README.md#sellers-1)) · [Sellers 5](sellers-5.md) ([Índice do livro](README.md#sellers-5))
 
 **Da leitura**
 
-Uma pequena diferença inicial pode mudar quais interações se tornam possíveis.
+Uma máquina custa 6 peças.
+Uma peça a mais pode abrir outra maneira de jogar.
 
 **Experimente**
 
-Na oficina, mantenha produção e demanda em 4, ligue as compras e zere a espera.
-Comece B com 5 unidades e depois com 6.
-Compare os três primeiros saldos finais.
+Abra uma oficina com 5 peças e outra com 6.
+Cada uma faz 4 e entrega 4 por rodada.
+Quando sobram 6, compre uma máquina.
+A partir da rodada seguinte, ela faz 2 peças extras por rodada.
 
 **Confira**
 
-A primeira fica em 5.
-A segunda passa por 0, 2 e 4 porque já pode comprar.
-Desligue as compras.
-Agora cada uma conserva o saldo inicial.
-Pergunte qual partida a pessoa escolheria antes de revelar a tabela.
+A primeira termina as três rodadas com 5, 5 e 5 peças.
+A segunda fica com 0, 2 e 4.
+Sem compras, elas mantêm 5 e 6.
+Experimente oferecer à primeira um serviço que pague uma peça.
 
 **Atenção**
 
-Olhar só o estoque faz quem compra parecer mais pobre.
-Conte também as máquinas instaladas e as entregas futuras.
+Mostre as máquinas junto do estoque para que a pessoa veja o que ganhou ao gastar.
 
 [Saldo da oficina](https://tecnicas-visuais-jogos.vercel.app/pt/design/economia#ensaio)
 
-Próxima pergunta → [Feche um turno antes de mexer no preço](economia.md#saldo)
+Próxima pergunta → [Para onde foram as peças?](economia.md#saldo)
 
 <a name="saldo"></a>
-## Feche um turno antes de mexer no preço
+## Para onde foram as peças?
 
 [Sellers 2](sellers-2.md) ([Índice do livro](README.md#sellers-2)) · [Sellers 8](sellers-8.md) ([Índice do livro](README.md#sellers-8)) · [Swink 3](swink-3.md) ([Índice do livro](README.md#swink-3)) · [Swink 9](swink-9.md) ([Índice do livro](README.md#swink-9))
 
 **Da leitura**
 
-O estoque se mede em unidades.
-Produção e demanda são taxas por turno.
-O limite do sistema define quais perdas precisam aparecer.
+As peças saem da oficina por venda, compra de máquina ou falta de espaço.
+Mostre cada saída separadamente.
 
 **Experimente**
 
-Conte o estoque dentro da oficina.
-Final = início + produção − demanda atendida − compra − excesso.
-Registre a falta em separado.
-Com 8 + 4 − 4 − 6 − 0, B fecha em 2.
-Mostre a máquina pendente e o primeiro turno em que produz antes de oferecer nova compra.
+Comece com 8 peças.
+Faça 4, entregue 4 e gaste 6 numa máquina.
+Sobram 2 peças.
+Mostre quando a máquina começa a produzir.
 
 **Confira**
 
-Comece sem estoque nem produção e com demanda 4.
-Espere 48 unidades em falta após 12 turnos.
-Depois comece com 40, produção 4, demanda zero e compras desligadas.
-Espere 48 descartadas.
-Peça as duas previsões antes de mostrar os totais.
+Sem estoque nem produção, ficam 4 pedidos por atender a cada rodada.
+Em 12 rodadas são 48.
+Já com as 40 vagas cheias, sem pedidos e com 4 peças novas por rodada, a oficina joga 48 peças fora.
 
 **Atenção**
 
-Mesmo um saldo correto pode esconder o custo de oportunidade.
-Pergunte o que dava para comprar com aquelas seis unidades.
+Um pedido em aberto ainda não consumiu uma peça.
+Conte os pedidos em separado para que o estoque não fique negativo.
 
 **Outras fontes** · [Machinations](https://machinations.io/docs/framework-basics) · A notação dos diagramas distingue fontes, reservatórios, sumidouros e conexões de recursos.
 
@@ -81,38 +77,39 @@ A oficina deste guia não tem mercado nem nível de preços.
 
 [Saldo da oficina](https://tecnicas-visuais-jogos.vercel.app/pt/design/economia#ensaio) · [Ciclo do jogo](https://tecnicas-visuais-jogos.vercel.app/pt/glossario#loop)
 
-Próxima pergunta → [Procure o caminho de volta à causa](economia.md#ciclos)
+Próxima pergunta → [Como a primeira máquina paga a próxima?](economia.md#ciclos)
 
 <a name="ciclos"></a>
-## Procure o caminho de volta à causa
+## Como a primeira máquina paga a próxima?
 
 [Sellers 2](sellers-2.md) ([Índice do livro](README.md#sellers-2)) · [Sellers 7](sellers-7.md) ([Índice do livro](README.md#sellers-7)) · [Swink 11](swink-11.md) ([Índice do livro](README.md#swink-11))
 
 **Da leitura**
 
-Distinga a mudança no mundo, a revisão da previsão do jogador, a ação seguinte e a próxima revisão do projeto.
-Cada ciclo responde a uma pergunta diferente da rotina de atualização do motor.
+Uma máquina faz as peças que pagam a próxima.
+Cada compra apressa a seguinte.
+É o que chamamos de ciclo de reforço.
 
 **Experimente**
 
-Use a oficina.
-Máquinas → mais produção → saldo para comprar → mais máquinas é um reforço.
-Sobra constante gera uma reta até o teto.
-Para testar equilíbrio, use no papel outra regra que encomenda apenas o que falta para chegar a 8.
+Comece com 6 peças.
+Faça 4 e entregue 4 por turno.
+Gaste 6 numa máquina sempre que puder.
+Ela produz 2 peças extras por turno a partir do seguinte.
+Agora atrase cada entrega em dois turnos.
 
 **Confira**
 
-No papel, comece com 4 e gaste 2 por turno após as entregas.
-Encomende depois do gasto.
-Compare receber no turno seguinte e dois turnos depois.
-Ignorar pedidos pendentes pode duplicar uma correção.
-Anote picos e quedas.
-Na oficina, mude só a espera da máquina e ache o primeiro saldo diferente.
+Sem a espera extra, oito máquinas trabalham no turno 12.
+Com a espera, só três.
+Para manter a produção perto de 8 peças por turno, teste outra regra no papel.
+Compre só as máquinas que faltam para chegar a 8, contando as que estão a caminho.
 
 **Atenção**
 
-Um teto pode esconder desperdício crescente.
-Uma saída fixa sozinha não reage ao desvio.
+No depósito cabem 40 peças.
+O estoque pode parar de crescer enquanto o desperdício aumenta.
+Conte o que vai para o lixo também.
 
 [Saldo da oficina](https://tecnicas-visuais-jogos.vercel.app/pt/design/economia#ensaio) · [Ciclo do jogo](https://tecnicas-visuais-jogos.vercel.app/pt/glossario#loop)
 

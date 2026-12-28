@@ -49,7 +49,7 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
   .cena{padding-top:20px}
 }
 
-</style><link rel="stylesheet" href="/guia.css"><link rel="stylesheet" href="/design/guia.css"><script src="/tema.js"></script><link rel="stylesheet" href="/biblioteca.css"></head><body><main class="design">
+</style><link rel="stylesheet" href="/guia.css"><link rel="stylesheet" href="/design/guia.css"><link rel="stylesheet" href="/design/jogar.css"><script src="/tema.js"></script><link rel="stylesheet" href="/biblioteca.css"></head><body><main class="design">
 <nav class="principal" aria-label="Main">
   <a href="/" class="marca-site"><svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true">
   <path fill="#55eaa9" d="M2 12 20 2l18 10-18 10z"/><path fill="#21996a" d="M2 15l16.5 9v14L2 29Z"/>
@@ -67,19 +67,26 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
 <h1>Which loop keeps the workshop growing?</h1><div class="leitura sellers">
     <article>
       <a class="obra" href="/design#sellers-7">Michael Sellers · Chapter 7 · <span lang="en">Creating Game Loops</span></a>
-      <h2>From the chapter</h2><p data-leitura="ideia">Sellers distinguishes four viewpoints. The world model updates, the player revises a prediction, an action connects the two and the designer changes the build after observing play. Inside the world an engine feeds the same resource back into itself. An economy reinforces through exchange. An ecology uses exchanges to balance competing changes.</p>
-      <h2>Worked example</h2><p data-leitura="exemplo">Set the workshop to 6 units, production 4 and demand 4. Each machine costs 6 and adds 2 per turn. Automatic buying with no extra wait yields eight active machines by turn 12. With a two-turn delay it yields three. Delay slows the return but every new machine still funds more machines.</p>
+      <h2>From the chapter</h2><p data-leitura="ideia">Sellers follows cycles both inside and outside a game. The world changes, a player revises a prediction and acts again. The designer watches play and revises a rule in the next build. Within the world, cycles can feed their own growth, link exchanges or keep competing resources in balance.</p>
+      <p class="aplicacao">The shop trades parts for machines that produce more parts. More machines bring the next purchase closer. If growth takes off too early, compare raising the price with increasing consumption. A full warehouse can hide production that is still climbing.</p>
+      <h2 class="demo-title">Try the guide’s simulation</h2>
+      <div id="jogar" class="playground">
+    <div class="demo" data-demo="sellers-7" hidden></div>
+    <script type="module" src="/design/jogar/sellers-7.js"></script>
+    <noscript><p>The interactive version needs JavaScript. Follow the example below on paper.</p></noscript>
+  </div>
+      <h2>Worked example</h2><p data-leitura="exemplo">Start with 6 parts. Make 4 and ship 4 per turn. Each machine costs 6 and adds 2 per turn. Automatic buying with no extra wait yields eight active machines by turn 12. With a two-turn delay it yields three. Delay slows the return but every new machine still funds more machines.</p>
 
 
       <pre><code>stock → machine → output → stock
 projected = 4 + 2 × (active + pending)
 if stock >= 6 and projected &lt; 8: order()</code></pre>
-      <h2>Design decision</h2><p data-leitura="escolha">For a steadier game, try ordering only below a target of 8 units per turn. Count active and pending machines. Two purchases close the gap. Counting only active machines risks overbuilding whenever a second order is affordable before delivery.</p>
-      <h2>How to test it</h2><p data-leitura="teste">On paper start with 18 units and a two-turn wait. Ignoring pending orders buys three machines in the first three turns. Including them buys two. If players now stop thinking after turn 2, try changing demand instead of capping the decision.</p>
+      <h2>Design decision</h2><p data-leitura="escolha">For a steadier game, try ordering only below a target of 8 parts per turn. Count active and pending machines. Two purchases close the gap. Counting only active machines risks overbuilding whenever a second order is affordable before delivery.</p>
+      <h2>How to test it</h2><p data-leitura="teste">On paper start with 18 parts and a two-turn wait. Ignoring pending orders buys three machines in the first three turns. Including them buys two. If players now stop thinking after turn 2, try changing demand instead of capping the decision.</p>
     </article>
     <aside>
       <section><h2>Try it</h2>
-        <a href="/design/economia#ciclos">Find the path back to the cause →</a><a href="/design/atraso#previsao">Trace one press to the next decision →</a><a href="/design/impacto#risco">Put a price on the same collision →</a>
+        <a href="/design/economia#ciclos">How does one machine pay for the next? →</a><a href="/design/atraso#previsao">Trace one press to the next decision →</a><a href="/design/impacto#risco">Put a price on the same collision →</a>
         <a href="/design/economia#ensaio">Workshop ledger ↗</a><a href="/glossario#loop">Game cycle ↗</a>
       </section>
       <section><h2>Across the two books</h2>

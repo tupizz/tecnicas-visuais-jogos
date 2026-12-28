@@ -49,7 +49,7 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
   .cena{padding-top:20px}
 }
 
-</style><link rel="stylesheet" href="/guia.css"><link rel="stylesheet" href="/design/guia.css"><script src="/tema.js"></script><link rel="stylesheet" href="/biblioteca.css"></head><body><main class="design">
+</style><link rel="stylesheet" href="/guia.css"><link rel="stylesheet" href="/design/guia.css"><link rel="stylesheet" href="/design/jogar.css"><script src="/tema.js"></script><link rel="stylesheet" href="/biblioteca.css"></head><body><main class="design">
 <nav class="principal" aria-label="Principal">
   <a href="/pt/" class="marca-site"><svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true">
   <path fill="#55eaa9" d="M2 12 20 2l18 10-18 10z"/><path fill="#21996a" d="M2 15l16.5 9v14L2 29Z"/>
@@ -67,7 +67,14 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
 <h1>Um toque pode valer dois saltos?</h1><div class="leitura sellers">
     <article>
       <a class="obra" href="/pt/design#sellers-8">Michael Sellers · Capítulo 8 · <span lang="en">Defining Game Parts</span></a>
-      <h2>Do capítulo</h2><p data-leitura="ideia">Sellers pergunta de que atributos uma parte precisa, que valores admite e que interações a alteram. Um campo como “pode saltar” esconde dois fatos distintos. O chão pode sustentar o corpo sem que exista um pedido de salto. Também é possível pedir o salto antes de tocar o chão.</p>
+      <h2>Do capítulo</h2><p data-leitura="ideia">Para definir uma peça do jogo, Sellers pergunta o que ela precisa lembrar, quais valores são possíveis e o que pode mudá-los. Um botão de salto ilustra a diferença entre pedir uma ação e poder executá-la. Quem aperta um instante antes de pousar espera saltar assim que tocar o chão.</p>
+      <p class="aplicacao">Guarde o instante do toque e confira se ele ainda vale no pouso. Depois de saltar, apague o pedido. Assim, segurar o botão pode prolongar o salto sem disparar outro. Decida quanto tempo antes do pouso o pedido vale e teste um toque logo depois desse limite.</p>
+      <h2 class="demo-title">Experimente a simulação do guia</h2>
+      <div id="jogar" class="playground">
+    <div class="demo" data-demo="sellers-8" hidden></div>
+    <script type="module" src="/design/jogar/sellers-8.js"></script>
+    <noscript><p>A versão interativa usa JavaScript. Você pode acompanhar o exemplo abaixo no papel.</p></noscript>
+  </div>
       <h2>Exemplo do guia</h2><p data-leitura="exemplo">No nosso teste de pouso, o toque no passo 100 vale por mais seis passos a 60 Hz, ou 100 ms. Um pouso no 106 aceita o comando. No 107, ele expira. Manter o botão altera a subida daquele salto. Se cada passo com o botão apertado virar um novo pedido, o personagem também saltará no próximo pouso.</p>
 
 
@@ -80,7 +87,7 @@ se noChão e passo &lt;= validade:
     </article>
     <aside>
       <section><h2>Na prática</h2>
-        <a href="/pt/design/atraso#fila">Defina quem consome o comando →</a><a href="/pt/design/atraso#passo">Separe o tempo da simulação e o da imagem →</a><a href="/pt/design/impacto#contato">Vincule o sinal ao contato confirmado →</a><a href="/pt/design/economia#saldo">Feche um turno antes de mexer no preço →</a><a href="/pt/design/teste#contrato">Entregue à equipe um comportamento verificável →</a>
+        <a href="/pt/design/atraso#fila">Um toque pode provocar dois saltos? →</a><a href="/pt/design/atraso#passo">Separe o tempo da simulação e o da imagem →</a><a href="/pt/design/impacto#contato">Vincule o sinal ao contato confirmado →</a><a href="/pt/design/economia#saldo">Para onde foram as peças? →</a><a href="/pt/design/teste#contrato">Entregue à equipe um comportamento verificável →</a>
         <a href="/pt/glossario#fsm">Máquina de estados finitos ↗</a><a href="/pt/prompts#pulo">Prompt · Salto ↗</a>
       </section>
       <section><h2>Entre os dois livros</h2>

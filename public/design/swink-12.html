@@ -49,7 +49,7 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
   .cena{padding-top:20px}
 }
 
-</style><link rel="stylesheet" href="/guia.css"><link rel="stylesheet" href="/design/guia.css"><script src="/tema.js"></script><link rel="stylesheet" href="/biblioteca.css"></head><body><main class="design">
+</style><link rel="stylesheet" href="/guia.css"><link rel="stylesheet" href="/design/guia.css"><link rel="stylesheet" href="/design/jogar.css"><script src="/tema.js"></script><link rel="stylesheet" href="/biblioteca.css"></head><body><main class="design">
 <nav class="principal" aria-label="Main">
   <a href="/" class="marca-site"><svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true">
   <path fill="#55eaa9" d="M2 12 20 2l18 10-18 10z"/><path fill="#21996a" d="M2 15l16.5 9v14L2 29Z"/>
@@ -67,7 +67,14 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
 <h1>Why does turning leave the old drift intact?</h1><div class="leitura swink">
     <article>
       <a class="obra" href="/design#swink-12">Steve Swink · Chapter 12 · <span lang="en">Asteroids</span></a>
-      <h2>From the chapter</h2><p data-leitura="ideia">In Asteroids, Swink singles out the separation of rotation and thrust. Turning changes where the next push points. Existing velocity decays slowly. Crossing an edge brings the ship back on the opposite side, so steering away from danger can set up a second encounter.</p>
+      <h2>From the chapter</h2><p data-leitura="ideia">In Asteroids, Swink explains why turning and changing course are different actions. Turning aims the next push. Most of the earlier motion remains and adds to the new push. Even the boundary matters because something leaving one side of the screen returns on the other.</p>
+      <p class="aplicacao">Imagine a drone drifting east. Turning north only changes where its nose points. A push in that direction sends it diagonally. Show the nose and the path separately so players can learn to correct a drift.</p>
+      <h2 class="demo-title">Try the guide’s simulation</h2>
+      <div id="jogar" class="playground">
+    <div class="demo" data-demo="swink-12" hidden></div>
+    <script type="module" src="/design/jogar/swink-12.js"></script>
+    <noscript><p>The interactive version needs JavaScript. Follow the example below on paper.</p></noscript>
+  </div>
       <h2>Worked example</h2><p data-leitura="exemplo">Try a survey drone moving east at 4 m/s. Turn it north and add 2 m/s in that direction. Ignore drag for one second. It moves 4 m east and 2 m north at about 4.47 m/s. Replacing velocity with the new command would move it only 2 m north.</p>
 
 
@@ -81,7 +88,7 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
         <a href="/glossario#quaternion">Quaternion rotation ↗</a>
       </section>
       <section><h2>Across the two books</h2>
-        <a class="ponte" href="/design/sellers-1">Sellers 1 · Can one unit change the whole run? →</a><p>Crossing a boundary changes what can happen next. A purchase unlocks production and a screen edge brings an obstacle back into play.</p>
+        <a class="ponte" href="/design/sellers-1">Sellers 1 · Can one extra part change the whole game? →</a><p>Crossing a boundary changes what can happen next. A purchase unlocks production and a screen edge brings an obstacle back into play.</p>
       </section>
       <section><h2>Further reading</h2><a href="https://gafferongames.com/post/fix_your_timestep/">Glenn Fiedler ↗</a><p>A fixed step can consume an accumulator. Catching up can itself overload a frame.</p></section>
     </aside>

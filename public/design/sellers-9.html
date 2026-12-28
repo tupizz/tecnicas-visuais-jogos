@@ -49,7 +49,7 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
   .cena{padding-top:20px}
 }
 
-</style><link rel="stylesheet" href="/guia.css"><link rel="stylesheet" href="/design/guia.css"><script src="/tema.js"></script><link rel="stylesheet" href="/biblioteca.css"></head><body><main class="design">
+</style><link rel="stylesheet" href="/guia.css"><link rel="stylesheet" href="/design/guia.css"><link rel="stylesheet" href="/design/jogar.css"><script src="/tema.js"></script><link rel="stylesheet" href="/biblioteca.css"></head><body><main class="design">
 <nav class="principal" aria-label="Main">
   <a href="/" class="marca-site"><svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true">
   <path fill="#55eaa9" d="M2 12 20 2l18 10-18 10z"/><path fill="#21996a" d="M2 15l16.5 9v14L2 29Z"/>
@@ -67,8 +67,15 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
 <h1>Can a fair matchup feel rigged?</h1><div class="leitura sellers">
     <article>
       <a class="obra" href="/design#sellers-9">Michael Sellers · Chapter 9 · <span lang="en">Game Balance Methods</span></a>
-      <h2>From the chapter</h2><p data-leitura="ideia">Sellers distinguishes designer judgment, player reports, analysis of play and mathematical models. They answer different questions. In chapter 9 he calls a circular set of counters transitive balance and uses intransitive balance for unequal power offset by costs. Ian Schreiber calls the circular relation intransitive. Write down who beats whom before comparing advice.</p>
-      <h2>Worked example</h2><p data-leitura="exemplo">Suppose shields stop darts, darts interrupt drills and drills break shields. Equal use by opponents gives each tool one win in three encounters, including ties. If 60% bring darts and only 10% bring drills, the shield wins 60% and loses 10%. The rules stayed fixed. Exposure changed.</p>
+      <h2>From the chapter</h2><p data-leitura="ideia">A contest can feel unfair even when the odds even out over many games. Sellers compares four ways to investigate balance. Designers make predictions, players describe the experience, records show what happened and mathematics describes how often the rules could produce it.</p>
+      <p class="aplicacao">In our draw, winning once in four tries on average allows long runs without a prize. Paying out every fourth try removes that long wait. Compare whole sessions before choosing between surprise and a guaranteed limit on waiting.</p>
+      <h2 class="demo-title">Try the guide’s simulation</h2>
+      <div id="jogar" class="playground">
+    <div class="demo" data-demo="sellers-9" hidden></div>
+    <script type="module" src="/design/jogar/sellers-9.js"></script>
+    <noscript><p>The interactive version needs JavaScript. Follow the example below on paper.</p></noscript>
+  </div>
+      <h2>Worked example</h2><p data-leitura="exemplo">Suppose shields stop darts, darts interrupt drills and drills break shields. Equal use by opponents gives each tool one win in three encounters, including ties. If 60% bring darts and only 10% bring drills, the shield wins 60% and loses 10%. The rules stayed fixed. Exposure changed. Sellers calls a circular advantage transitive and uses intransitive for differences in power offset by cost. Ian Schreiber calls the circular case intransitive. Write down who beats whom first.</p>
 
       <table>
   <thead><tr><th scope="col">4 consecutive misses in 16 tries</th><th scope="col">First 4</th><th scope="col">Anywhere</th></tr></thead>

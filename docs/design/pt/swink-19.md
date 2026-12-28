@@ -7,9 +7,16 @@ Steve Swink · [Game Feel: A Game Designer’s Guide to Virtual Sensation](https
 
 ## Do capítulo
 
-Swink distingue captar movimentos mais ricos de interpretar a intenção de quem joga.
-Ao discutir controles de movimento e dispositivos táteis, combina observações do equipamento que experimentou com hipóteses sobre o futuro.
-Mais dados podem revelar uma intenção sutil ou só registrar mais movimentos involuntários.
+Ao pensar nos controles do futuro, Swink distingue captar um movimento de entender a intenção.
+Um aparelho sensível percebe tanto um ajuste cuidadoso quanto um tremor involuntário.
+Uma resposta que se sente na mão pode ajudar a corrigir o gesto.
+O capítulo mistura observações dos aparelhos da época com possibilidades futuras.
+
+Nosso desenho na tela representa a inclinação de um volante.
+Se um giro curto já vira tudo, um pequeno erro também desvia mais o carro.
+Compare dois ajustes e veja se ainda consegue fazer uma curva fechada sem perder a precisão nas retas.
+
+[Experimentar](https://tecnicas-visuais-jogos.vercel.app/pt/design/swink-19#jogar)
 
 ## Exemplo do guia
 

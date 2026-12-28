@@ -83,27 +83,28 @@ Próxima pergunta → [Desenhe o toque, a sustentação e a soltura](controle.md
 
 **Da leitura**
 
-Uma intenção comum precisa de critérios observáveis quando uma funcionalidade passa de uma área a outra.
+Uma raspada custa uma caixa.
+Se a cada imagem há um clarão ou um estrondo, parece que várias caixas caíram.
+Combinem o que o motorista precisa entender.
 
 **Experimente**
 
-Escreva uma tarefa.
-Design quer uma batida legível sem mexer a câmera.
-Engenharia cuida da transição de movimento para bloqueio e emite um identificador por batida.
-Arte liga esse identificador a uma marca fixa.
-QA assume a repetição e anota versão, entrada, previsão e resultado.
+Quem programa marca o início da raspada.
+É quando a regra tira uma caixa.
+Quem desenha coloca um clarão ali e quem cuida do som começa o ruído no mesmo instante.
 
 **Confira**
 
-Anexe duas repetições com o mesmo passo de colisão, com marca e sem ela.
-QA confere evento único e posição final igual.
-Design pergunta qual pista teve batida.
-Reabra se o evento se repetir ou se a marca induzir ao erro.
+Repita dez instantes de contato contínuo.
+Conte as perdas, os clarões e os inícios de som.
+Depois afaste o carro do muro e encoste outra vez.
+Só um novo contato deve provocar a segunda perda.
 
 **Atenção**
 
-Uma pessoa pode assumir várias verificações.
-A repetição automática não avalia se o jogador entendeu o sinal.
+A repetição confere os instantes.
+Pergunte a quem dirigiu quantas caixas perdeu para saber se o aviso funcionou.
+A linha de som aqui só marca quando ele começaria.
 
 [Máquina de estados finitos](https://tecnicas-visuais-jogos.vercel.app/pt/glossario#fsm) · [Adesivos](https://tecnicas-visuais-jogos.vercel.app/pt/t/decal)
 
@@ -116,27 +117,28 @@ Próxima pergunta → [Vincule o sinal ao contato confirmado](impacto.md#contato
 
 **Da leitura**
 
-Um protótipo pode responder a uma dúvida com um ciclo jogável completo.
-Uma fatia vertical pergunta se a equipe consegue entregar um trecho representativo na qualidade pretendida.
+Um barco e uma curva no rio já servem para testar o resgate.
+Construir uma segunda rota responde a outra pergunta.
+Quanto trabalho dá criar cada rota?
 
 **Experimente**
 
-A hipótese é que a marca no chão ajuda iniciantes a escolher onde soltar.
-Alterne a primeira versão vista por cada participante.
-Diga o destino e observe em silêncio.
-Separe previsão, ação, dificuldade e comentário em colunas.
-Depois pergunte onde a pessoa queria pousar.
+Peça a alguém que nunca jogou para buscar um passageiro.
+Observe em silêncio se a pessoa volta para buscar o próximo.
+Em outro teste, cronometre a criação de uma rota por alguém da equipe.
+Inclua o tempo de ajustar a câmera.
 
 **Confira**
 
-Mantenha a marca por mais uma rodada só se os erros de pouso na primeira tentativa diminuírem sem aumentar as curvas erradas.
-Caso contrário, examine as falhas e mude um sinal.
-Guarde versão, cena, dispositivo e ordem com cada observação.
+Anote a primeira curva errada.
+Pergunte aonde a pessoa pretendia ir.
+Para saber se a paisagem esconde o passageiro, mostre a mesma curva com e sem a arte final a dois grupos de iniciantes.
 
 **Atenção**
 
-Um piloto pequeno não estabelece preferência geral nem custo de produção.
-Cronometre a criação dos recursos e meça no aparelho de destino em separado.
+Observar um resgate não diz se vinte rotas cabem no prazo.
+Cronometrar uma rota dá uma primeira estimativa.
+Confira com outra mais difícil antes de assumir o compromisso.
 
 **Outras fontes** · [Ian Livingston · Ubisoft, GDC 2014](https://gdcvault.com/play/1020363/Where-are-the-Sharks-User) · Livingston relata como a equipe encaixou a pesquisa com jogadores no cronograma de Far Cry 3.
 
@@ -157,20 +159,20 @@ Este desafio de pontaria é uma proposta do guia.
 **Experimente**
 
 Restaure a pista.
-Mantenha 750 ms de gesto e leve a parede a 16 m.
-Com apenas duas mudanças no freio de B, tente parar a até 0,25 m da marca de 8 m.
+Acelere por 750 ms.
+Com apenas duas mudanças no freio, tente parar a até 5 cm da marca de 8 m.
 Antes de cada ajuste, preveja para que lado o carro vai.
 
 **Confira**
 
-A 8 m/s² B para na marca.
+A 8 m/s² o carro para na marca.
 Agora reduza o gesto para 500 ms.
 Antes de tentar de novo, pergunte se o freio deve ficar mais forte ou mais fraco.
 Observe se a previsão faz sentido mesmo que o ajuste exato esteja fora da escala.
 
 **Atenção**
 
-Copiar o número de A pode dar a impressão de aprendizado.
+Copiar o ajuste anterior pode dar a impressão de aprendizado.
 A segunda duração testa se a relação foi entendida.
 
 [Pista de frenagem](https://tecnicas-visuais-jogos.vercel.app/pt/design/atraso#ensaio)

@@ -7,15 +7,22 @@ Michael Sellers · [Advanced Game Design: A Systems Approach](https://www.pearso
 
 ## From the chapter
 
-Sellers distinguishes four viewpoints.
-The world model updates, the player revises a prediction, an action connects the two and the designer changes the build after observing play.
-Inside the world an engine feeds the same resource back into itself.
-An economy reinforces through exchange.
-An ecology uses exchanges to balance competing changes.
+Sellers follows cycles both inside and outside a game.
+The world changes, a player revises a prediction and acts again.
+The designer watches play and revises a rule in the next build.
+Within the world, cycles can feed their own growth, link exchanges or keep competing resources in balance.
+
+The shop trades parts for machines that produce more parts.
+More machines bring the next purchase closer.
+If growth takes off too early, compare raising the price with increasing consumption.
+A full warehouse can hide production that is still climbing.
+
+[Try it](https://tecnicas-visuais-jogos.vercel.app/design/sellers-7#jogar)
 
 ## Worked example
 
-Set the workshop to 6 units, production 4 and demand 4.
+Start with 6 parts.
+Make 4 and ship 4 per turn.
 Each machine costs 6 and adds 2 per turn.
 Automatic buying with no extra wait yields eight active machines by turn 12.
 With a two-turn delay it yields three.
@@ -29,21 +36,21 @@ if stock >= 6 and projected < 8: order()
 
 ## Design decision
 
-For a steadier game, try ordering only below a target of 8 units per turn.
+For a steadier game, try ordering only below a target of 8 parts per turn.
 Count active and pending machines.
 Two purchases close the gap.
 Counting only active machines risks overbuilding whenever a second order is affordable before delivery.
 
 ## How to test it
 
-On paper start with 18 units and a two-turn wait.
+On paper start with 18 parts and a two-turn wait.
 Ignoring pending orders buys three machines in the first three turns.
 Including them buys two.
 If players now stop thinking after turn 2, try changing demand instead of capping the decision.
 
 ## Try it
 
-- [Find the path back to the cause](economia.md#ciclos)
+- [How does one machine pay for the next?](economia.md#ciclos)
 - [Trace one press to the next decision](atraso.md#previsao)
 - [Put a price on the same collision](impacto.md#risco)
 - [Workshop ledger](https://tecnicas-visuais-jogos.vercel.app/design/economia#ensaio)

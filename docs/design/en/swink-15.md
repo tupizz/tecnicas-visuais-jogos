@@ -7,10 +7,16 @@ Steve Swink · [Game Feel: A Game Designer’s Guide to Virtual Sensation](https
 
 ## From the chapter
 
-Swink treats the camera in Super Mario 64 as another object under shared control.
-Its automatic adjustments change how stick direction maps to the scene.
-He also points out that nearly simultaneous commands can select different moves.
-A missed landing can come from either ambiguity.
+In Super Mario 64, Swink treats the camera as something the player and the game control together.
+When the view turns, pushing forward can suddenly mean a different direction in the world.
+Even the order of two nearly simultaneous presses can select a different move.
+
+Imagine jumping to the roof ahead.
+If the camera turns in midair, holding a finger still can send the jump sideways.
+Try keeping the takeoff direction until landing.
+A ground marker helps players check where the body will land.
+
+[Try it](https://tecnicas-visuais-jogos.vercel.app/design/swink-15#jogar)
 
 ## Worked example
 

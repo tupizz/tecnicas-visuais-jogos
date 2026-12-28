@@ -62,11 +62,11 @@ Na pista, segure por 750 ms.
 A 16 m/s², o primeiro meio segundo cobre 2 m.
 Mais um quarto de segundo a 8 m/s soma 2 m.
 Com freio constante b, acrescente v²/(2b).
-Com b = 8, A precisa de mais 4 m.
+Com b = 8, o carro precisa de mais 4 m.
 
 **Confira**
 
-Leve a parede a 16 m e reduza B para 4 m/s².
+Com a parede a 16 m, reduza o freio para 4 m/s².
 Espere 12 m no total.
 No seu jogo, trace a velocidade no chão e no ar.
 Compare um segundo contínuo com cinco toques curtos nesse segundo.
@@ -207,7 +207,7 @@ Mover a câmera cedo demais pode esconder o risco na partida.
 
 [Máquina de estados finitos](https://tecnicas-visuais-jogos.vercel.app/pt/glossario#fsm) · [Consulta por raio](https://tecnicas-visuais-jogos.vercel.app/pt/glossario#raio)
 
-Próxima pergunta → [Defina quem consome o comando](atraso.md#fila)
+Próxima pergunta → [Um toque pode provocar dois saltos?](atraso.md#fila)
 
 <a name="piso"></a>
 ## Dê uma referência de profundidade no chão
@@ -248,26 +248,30 @@ Próxima pergunta → [Troque a superfície e mantenha a massa](impacto.md#peso)
 
 **Da leitura**
 
-O estudo de Raptor Safari coloca o prazer da manobra antes da recompensa.
+No estudo de Raptor Safari, a equipe trabalhou no prazer de dirigir antes de criar recompensas.
+No nosso barco, o cabo precisa aguentar uma curva e arrebentar se a boia enroscar.
 
 **Experimente**
 
-Experimente um trenó num circuito curto.
-Em contato, reduza a velocidade lateral com v = v × exp(−c × dt), dt em segundos e c em inversos de segundo.
-Compare c = 1 e 8 com a mesma aceleração.
-Teste à parte o amortecimento da suspensão numa lombada.
+O cabo rompe quando a força passa do limite.
+Na simulação, a curva puxa com 90 newtons e o enrosco com 110.
+Repita a curva e o enrosco com cabos que aguentam 80, 100 e 120 newtons.
 
 **Confira**
 
-Marque o maior desvio nos pisos solto e aderente.
+O cabo mais fraco arrebenta até na curva limpa.
+O mais forte resiste até ao enrosco.
+Só o do meio distingue as duas situações.
 Ofereça outra volta antes de dar pontos.
 Depois premie uma saída limpa e veja se a trajetória muda.
 
 **Atenção**
 
-Aderência demais pode eliminar a manobra.
+As forças são hipóteses do guia.
+Se a mesma força puder ocorrer nos dois casos, só a resistência do cabo não basta para distingui-los.
+Teste também a aderência.
 O brilho no Matsynth muda a aparência da superfície.
-Configure à parte a aderência física.
+O jogo define a aderência à parte.
 
 [Matsynth](https://tecnicas-visuais-jogos.vercel.app/pt/matsynth) · [Pintura gasta e ferrugem](https://tecnicas-visuais-jogos.vercel.app/pt/t/desgaste)
 

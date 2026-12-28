@@ -7,10 +7,15 @@ Michael Sellers · [Advanced Game Design: A Systems Approach](https://www.pearso
 
 ## Do capítulo
 
-A pessoa age conforme seu modelo mental, observa o resultado e revê a previsão.
-Sellers pergunta quanta atenção esses ciclos exigem ao mesmo tempo.
-Um resgate tenso pode prender a atenção mesmo sendo angustiante.
-Uma escolha a mais pode quebrar esse envolvimento se interromper a ação que a pessoa tenta dominar.
+Para Sellers, jogar envolve imaginar como o mundo funciona, agir e rever essa ideia à luz do resultado.
+Uma fuga tensa pode prender a atenção mesmo quando dá medo.
+O que importa é se a pessoa consegue acompanhar o que a ação exige e se vale a pena continuar tentando.
+
+Na nossa curva, o motorista precisa mirar o portão e decidir se compra um escudo.
+Se a oferta some durante a manobra, talvez ele nem tenha visto o preço.
+Experimente oferecer o mesmo escudo na saída antes de concluir que ninguém o quer.
+
+[Experimentar](https://tecnicas-visuais-jogos.vercel.app/pt/design/sellers-4#jogar)
 
 ## Exemplo do guia
 

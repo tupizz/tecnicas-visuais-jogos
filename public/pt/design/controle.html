@@ -49,7 +49,7 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
   .cena{padding-top:20px}
 }
 
-</style><link rel="stylesheet" href="/guia.css"><link rel="stylesheet" href="/design/guia.css"><script src="/tema.js"></script><link rel="stylesheet" href="/biblioteca.css"></head><body><main class="design">
+</style><link rel="stylesheet" href="/guia.css"><link rel="stylesheet" href="/design/guia.css"><link rel="stylesheet" href="/design/jogar.css"><script src="/tema.js"></script><link rel="stylesheet" href="/biblioteca.css"></head><body><main class="design">
 <nav class="principal" aria-label="Principal">
   <a href="/pt/" class="marca-site"><svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true">
   <path fill="#55eaa9" d="M2 12 20 2l18 10-18 10z"/><path fill="#21996a" d="M2 15l16.5 9v14L2 29Z"/>
@@ -73,59 +73,88 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
         </nav>
         <div><article id="eixo">
     <h2><a href="#eixo">Confira o que chega à direção</a></h2>
-    <div class="origem"><a href="/pt/design/sellers-6">Ler Sellers 6 →</a> <a href="/pt/design/swink-5">Ler Swink 5 →</a> <a href="/pt/design/swink-6">Ler Swink 6 →</a></div>
+    <div class="playground">
+    <div class="demo" data-demo="swink-6" hidden></div>
+    <script type="module" src="/design/jogar/swink-6.js"></script>
+    <noscript><p>A versão interativa usa JavaScript. Você pode acompanhar o exemplo abaixo no papel.</p></noscript>
+  </div>
+    <details class="more"><summary>Como usar no seu jogo</summary><div class="origem"><a href="/pt/design/sellers-6">Ler Sellers 6 →</a> <a href="/pt/design/swink-5">Ler Swink 5 →</a> <a href="/pt/design/swink-6">Ler Swink 6 →</a></div>
 
     <div class="trecho"><h3>Da leitura</h3><p data-parte="ideia">Uma tecla, um polegar na tela e uma alavanca oferecem amplitudes, combinações e precisão diferentes.</p></div>
     <div class="trecho"><h3>Experimente</h3><p data-parte="fazer">Registre o vetor bruto da alavanca em repouso e num círculo lento. Para comprimento r e zona morta d menor que 1, retorne zero se r ≤ d. Acima disso, multiplique a direção unitária por min(1, (r − d)/(1 − d)). Leve o toque à mesma escala e registre à parte a duração da tecla.</p></div>
     <div class="trecho"><h3>Confira</h3><p data-parte="teste">Com d = 0,2, uma deriva de 0,1 deve sumir e 0,6 deve virar 0,5. Faça uma curva leve enquanto freia nos três dispositivos. Compare a distância até a primeira correção e as combinações perdidas.</p></div>
     <div class="trecho"><h3>Atenção</h3><p data-parte="limite">Uma zona maior pode apagar gestos finos. Uma tecla digital não informa meia pressão.</p></div>
     <aside aria-label="Outras fontes"><p><a href="https://docs.godotengine.org/en/stable/tutorials/inputs/controllers_gamepads_joysticks.html">Godot ↗</a> · A documentação explica a deriva do controle e a zona morta circular de get_vector.</p></aside>
+    </details>
     <div class="recursos"><a href="/pt/glossario#quaternion">Rotação por quatérnio ↗</a></div>
     <p class="proxima">Próxima pergunta → <a href="/pt/design/controle#freio">Desenhe o toque, a sustentação e a soltura</a></p>
     <div class="origem"><a href="/pt/design#sellers-6">Índice do livro · Sellers 6</a> <a href="/pt/design#swink-5">Índice do livro · Swink 5</a> <a href="/pt/design#swink-6">Índice do livro · Swink 6</a></div>
   </article>
 <article id="freio">
     <h2><a href="#freio">Desenhe o toque, a sustentação e a soltura</a></h2>
-    <div class="origem"><a href="/pt/design/sellers-5">Ler Sellers 5 →</a> <a href="/pt/design/swink-7">Ler Swink 7 →</a></div>
+    <div class="playground">
+    <div class="demo" data-demo="swink-7" hidden></div>
+    <script type="module" src="/design/jogar/swink-7.js"></script>
+    <noscript><p>A versão interativa usa JavaScript. Você pode acompanhar o exemplo abaixo no papel.</p></noscript>
+  </div>
+    <details class="more"><summary>Como usar no seu jogo</summary><div class="origem"><a href="/pt/design/sellers-5">Ler Sellers 5 →</a> <a href="/pt/design/swink-7">Ler Swink 7 →</a></div>
 
     <div class="trecho"><h3>Da leitura</h3><p data-parte="ideia">A primeira resposta visível, o tempo até a velocidade máxima e a frenagem podem mudar a impressão de peso.</p></div>
-    <div class="trecho"><h3>Experimente</h3><p data-parte="fazer">Na pista, segure por 750 ms. A 16 m/s², o primeiro meio segundo cobre 2 m. Mais um quarto de segundo a 8 m/s soma 2 m. Com freio constante b, acrescente v²/(2b). Com b = 8, A precisa de mais 4 m.</p></div>
-    <div class="trecho"><h3>Confira</h3><p data-parte="teste">Leve a parede a 16 m e reduza B para 4 m/s². Espere 12 m no total. No seu jogo, trace a velocidade no chão e no ar. Compare um segundo contínuo com cinco toques curtos nesse segundo.</p></div>
+    <div class="trecho"><h3>Experimente</h3><p data-parte="fazer">Na pista, segure por 750 ms. A 16 m/s², o primeiro meio segundo cobre 2 m. Mais um quarto de segundo a 8 m/s soma 2 m. Com freio constante b, acrescente v²/(2b). Com b = 8, o carro precisa de mais 4 m.</p></div>
+    <div class="trecho"><h3>Confira</h3><p data-parte="teste">Com a parede a 16 m, reduza o freio para 4 m/s². Espere 12 m no total. No seu jogo, trace a velocidade no chão e no ar. Compare um segundo contínuo com cinco toques curtos nesse segundo.</p></div>
     <div class="trecho"><h3>Atenção</h3><p data-parte="limite">Um impulso novo a cada toque pode premiar quem aperta sem parar. Uma parede pode esconder a distância de parada.</p></div>
 
+    </details>
     <div class="recursos"><a href="/pt/design/atraso#ensaio">Pista de frenagem ↗</a><a href="/pt/glossario#passo">Passo da simulação ↗</a></div>
     <p class="proxima">Próxima pergunta → <a href="/pt/design/controle#margem">Meça o espaço útil</a></p>
     <div class="origem"><a href="/pt/design#sellers-5">Índice do livro · Sellers 5</a> <a href="/pt/design#swink-7">Índice do livro · Swink 7</a></div>
   </article>
 <article id="margem">
     <h2><a href="#margem">Meça o espaço útil</a></h2>
-    <div class="origem"><a href="/pt/design/swink-7">Ler Swink 7 →</a> <a href="/pt/design/swink-8">Ler Swink 8 →</a></div>
+    <div class="playground">
+    <div class="demo" data-demo="swink-8" hidden></div>
+    <script type="module" src="/design/jogar/swink-8.js"></script>
+    <noscript><p>A versão interativa usa JavaScript. Você pode acompanhar o exemplo abaixo no papel.</p></noscript>
+  </div>
+    <details class="more"><summary>Como usar no seu jogo</summary><div class="origem"><a href="/pt/design/swink-7">Ler Swink 7 →</a> <a href="/pt/design/swink-8">Ler Swink 8 →</a></div>
 
     <div class="trecho"><h3>Da leitura</h3><p data-parte="ideia">A escala, o espaço livre e as regras de contato dão sentido à velocidade.</p></div>
     <div class="trecho"><h3>Experimente</h3><p data-parte="fazer">Meça da frente do corpo de colisão à parede. A 8 m/s, com freio de 8 m/s², faltará 1 m se houver só 3 m livres. Alargue a pista antes de mexer no controle.</p></div>
     <div class="trecho"><h3>Confira</h3><p data-parte="teste">Repita uma batida de raspão. Desta vez fixe a largura. Compare parar por completo com retirar só a velocidade normal que aponta para dentro da parede. Conte contatos e meça o tempo para retomar a direção.</p></div>
     <div class="trecho"><h3>Atenção</h3><p data-parte="limite">Deslizar pode apagar o custo de uma curva ruim. Alargar a pintura só ajuda se o limite físico acompanhar.</p></div>
 
+    </details>
     <div class="recursos"><a href="/pt/glossario#colisao">Camadas de colisão ↗</a><a href="/pt/design/atraso#ensaio">Pista de frenagem ↗</a></div>
     <p class="proxima">Próxima pergunta → <a href="/pt/design/impacto#contato">Vincule o sinal ao contato confirmado</a></p>
     <div class="origem"><a href="/pt/design#swink-7">Índice do livro · Swink 7</a> <a href="/pt/design#swink-8">Índice do livro · Swink 8</a></div>
   </article>
 <article id="vetor">
     <h2><a href="#vetor">Desenhe rumo e velocidade em separado</a></h2>
-    <div class="origem"><a href="/pt/design/swink-7">Ler Swink 7 →</a> <a href="/pt/design/swink-12">Ler Swink 12 →</a></div>
+    <div class="playground">
+    <div class="demo" data-demo="swink-12" hidden></div>
+    <script type="module" src="/design/jogar/swink-12.js"></script>
+    <noscript><p>A versão interativa usa JavaScript. Você pode acompanhar o exemplo abaixo no papel.</p></noscript>
+  </div>
+    <details class="more"><summary>Como usar no seu jogo</summary><div class="origem"><a href="/pt/design/swink-7">Ler Swink 7 →</a> <a href="/pt/design/swink-12">Ler Swink 12 →</a></div>
 
     <div class="trecho"><h3>Da leitura</h3><p data-parte="ideia">O estudo de Asteroids sugere uma pergunta sobre inércia. Até onde o corpo deriva enquanto aponta para o alvo?</p></div>
     <div class="trecho"><h3>Experimente</h3><p data-parte="fazer">Dê a uma sonda velocidade de 4 m/s para leste. Aponte o nariz ao norte e aplique 2 m/s² de propulsão por um segundo. Desenhe o rumo e a velocidade com pontas diferentes.</p></div>
     <div class="trecho"><h3>Confira</h3><p data-parte="teste">Sem arrasto, espere velocidade (4, 2) m/s. Tente direção direta com o mesmo limite de velocidade na mesma arena. Compare quando as pessoas começam a corrigir o rumo.</p></div>
     <div class="trecho"><h3>Atenção</h3><p data-parte="limite">Virar para a base ainda pode levar a sonda para longe. Uma seta de rumo sozinha pode ensinar a frear errado.</p></div>
 
+    </details>
     <div class="recursos"><a href="/pt/glossario#quaternion">Rotação por quatérnio ↗</a></div>
     <p class="proxima">Próxima pergunta → <a href="/pt/design/controle#terreno">Ajuste a curva antes de dar pontos</a></p>
     <div class="origem"><a href="/pt/design#swink-7">Índice do livro · Swink 7</a> <a href="/pt/design#swink-12">Índice do livro · Swink 12</a></div>
   </article>
 <article id="salto">
     <h2><a href="#salto">Teste quanto tempo segurar o botão de salto</a></h2>
-    <div class="origem"><a href="/pt/design/swink-4">Ler Swink 4 →</a> <a href="/pt/design/swink-8">Ler Swink 8 →</a> <a href="/pt/design/swink-13">Ler Swink 13 →</a></div>
+    <div class="playground">
+    <div class="demo" data-demo="swink-13" hidden></div>
+    <script type="module" src="/design/jogar/swink-13.js"></script>
+    <noscript><p>A versão interativa usa JavaScript. Você pode acompanhar o exemplo abaixo no papel.</p></noscript>
+  </div>
+    <details class="more"><summary>Como usar no seu jogo</summary><div class="origem"><a href="/pt/design/swink-4">Ler Swink 4 →</a> <a href="/pt/design/swink-8">Ler Swink 8 →</a> <a href="/pt/design/swink-13">Ler Swink 13 →</a></div>
     <figure class="saltos"><svg xmlns="http://www.w3.org/2000/svg" font-family="monospace" font-size="16" viewBox="0 0 340 184" width="340" height="184" aria-hidden="true">
       <rect width="340" height="184" fill="#102139"/>
       <path d="M18 145H230.5" stroke="#82949e" stroke-dasharray="3 4"/>
@@ -141,45 +170,64 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
     <div class="trecho"><h3>Confira</h3><p data-parte="teste">Compare toques de 60 e 240 ms em plataformas de duas larguras. Depois, permita saltar até seis passos de simulação após sair da borda. Em outro teste, guarde o comando de salto por até seis passos antes de pousar. Nos dois casos, verifique os passos 5, 6 e 7. Aceite o sexto, execute o comando uma só vez e descarte o que ficou pendente quando o personagem renascer.</p></div>
     <div class="trecho"><h3>Atenção</h3><p data-parte="limite">Essas janelas mudam as ações permitidas e podem abrir atalhos. Um rastro muda a leitura do movimento.</p></div>
     <aside aria-label="Outras fontes"><p><a href="https://maddythorson.medium.com/celeste-forgiveness-31e4a40399f1">Maddy Thorson · Celeste ↗</a> · Em Celeste ainda dá para saltar logo depois de sair da borda. Apertar um pouco antes de pousar e manter o botão pode disparar o salto no pouso.</p></aside>
+    </details>
     <div class="recursos"><a href="/pt/prompts#pulo">Prompt · Salto ↗</a><a href="/pt/glossario#colisao">Camadas de colisão ↗</a></div>
     <p class="proxima">Próxima pergunta → <a href="/pt/design/controle#piso">Dê uma referência de profundidade no chão</a></p>
     <div class="origem"><a href="/pt/design#swink-4">Índice do livro · Swink 4</a> <a href="/pt/design#swink-8">Índice do livro · Swink 8</a> <a href="/pt/design#swink-13">Índice do livro · Swink 13</a></div>
   </article>
 <article id="destino">
     <h2><a href="#destino">Mostre a saída antes de fixar o caminho</a></h2>
-    <div class="origem"><a href="/pt/design/swink-4">Ler Swink 4 →</a> <a href="/pt/design/swink-14">Ler Swink 14 →</a></div>
+    <div class="playground">
+    <div class="demo" data-demo="swink-14" hidden></div>
+    <script type="module" src="/design/jogar/swink-14.js"></script>
+    <noscript><p>A versão interativa usa JavaScript. Você pode acompanhar o exemplo abaixo no papel.</p></noscript>
+  </div>
+    <details class="more"><summary>Como usar no seu jogo</summary><div class="origem"><a href="/pt/design/swink-4">Ler Swink 4 →</a> <a href="/pt/design/swink-14">Ler Swink 14 →</a></div>
 
     <div class="trecho"><h3>Da leitura</h3><p data-parte="ideia">O estudo de Bionic Commando convida a testar um percurso dirigido mesmo quando a pessoa não pode mudar de rumo no meio.</p></div>
     <div class="trecho"><h3>Experimente</h3><p data-parte="fazer">Monte um trilho de ida com prévia, viagem e soltura. Na prévia, enquadre o pouso. Varra o trajeto com o volume do corpo e marque o primeiro trecho bloqueado. Defina se uma barreira móvel interrompe a viagem ou devolve o corpo ao início.</p></div>
     <div class="trecho"><h3>Confira</h3><p data-parte="teste">Ponha uma viga logo fora da visão inicial. Antes da partida, pergunte onde a viagem termina. Compare erros de previsão com e sem a prévia.</p></div>
     <div class="trecho"><h3>Atenção</h3><p data-parte="limite">Um raio central pode passar por uma viga que pega no ombro. Mover a câmera cedo demais pode esconder o risco na partida.</p></div>
 
+    </details>
     <div class="recursos"><a href="/pt/glossario#fsm">Máquina de estados finitos ↗</a><a href="/pt/glossario#raio">Consulta por raio ↗</a></div>
-    <p class="proxima">Próxima pergunta → <a href="/pt/design/atraso#fila">Defina quem consome o comando</a></p>
+    <p class="proxima">Próxima pergunta → <a href="/pt/design/atraso#fila">Um toque pode provocar dois saltos?</a></p>
     <div class="origem"><a href="/pt/design#swink-4">Índice do livro · Swink 4</a> <a href="/pt/design#swink-14">Índice do livro · Swink 14</a></div>
   </article>
 <article id="piso">
     <h2><a href="#piso">Dê uma referência de profundidade no chão</a></h2>
-    <div class="origem"><a href="/pt/design/swink-8">Ler Swink 8 →</a> <a href="/pt/design/swink-15">Ler Swink 15 →</a></div>
+    <div class="playground">
+    <div class="demo" data-demo="swink-15" hidden></div>
+    <script type="module" src="/design/jogar/swink-15.js"></script>
+    <noscript><p>A versão interativa usa JavaScript. Você pode acompanhar o exemplo abaixo no papel.</p></noscript>
+  </div>
+    <details class="more"><summary>Como usar no seu jogo</summary><div class="origem"><a href="/pt/design/swink-8">Ler Swink 8 →</a> <a href="/pt/design/swink-15">Ler Swink 15 →</a></div>
 
     <div class="trecho"><h3>Da leitura</h3><p data-parte="ideia">O estudo de Super Mario 64 relaciona a direção relativa à câmera com a estimativa do pouso em profundidade.</p></div>
     <div class="trecho"><h3>Experimente</h3><p data-parte="fazer">Projete a frente da câmera no chão, normalize e combine com a direita da câmera para guiar o corpo. Ao olhar na vertical, mantenha o último rumo horizontal válido. Lance um raio para baixo a partir do corpo para posicionar uma marca independente da luz.</p></div>
     <div class="trecho"><h3>Confira</h3><p data-parte="teste">Gire a câmera um quarto de volta. Fixe largura e salto. Registre o erro do pouso em centímetros com e sem a marca. Mova a luz e confira se a sombra projetada muda enquanto a marca continua sob o corpo.</p></div>
     <div class="trecho"><h3>Atenção</h3><p data-parte="limite">A marca indica a projeção atual. Ela não prevê o pouso. Oculte-a sobre vãos e teste andares sobrepostos.</p></div>
 
+    </details>
     <div class="recursos"><a href="/pt/t/sombra">Sombra suave do sol ↗</a><a href="/pt/t/pcss">Penumbra variável ↗</a><a href="/pt/glossario#raio">Consulta por raio ↗</a></div>
     <p class="proxima">Próxima pergunta → <a href="/pt/design/impacto#peso">Troque a superfície e mantenha a massa</a></p>
     <div class="origem"><a href="/pt/design#swink-8">Índice do livro · Swink 8</a> <a href="/pt/design#swink-15">Índice do livro · Swink 15</a></div>
   </article>
 <article id="terreno">
     <h2><a href="#terreno">Ajuste a curva antes de dar pontos</a></h2>
-    <div class="origem"><a href="/pt/design/sellers-12">Ler Sellers 12 →</a> <a href="/pt/design/swink-1">Ler Swink 1 →</a> <a href="/pt/design/swink-16">Ler Swink 16 →</a></div>
+    <div class="playground">
+    <div class="demo" data-demo="swink-16" hidden></div>
+    <script type="module" src="/design/jogar/swink-16.js"></script>
+    <noscript><p>A versão interativa usa JavaScript. Você pode acompanhar o exemplo abaixo no papel.</p></noscript>
+  </div>
+    <details class="more"><summary>Como usar no seu jogo</summary><div class="origem"><a href="/pt/design/sellers-12">Ler Sellers 12 →</a> <a href="/pt/design/swink-1">Ler Swink 1 →</a> <a href="/pt/design/swink-16">Ler Swink 16 →</a></div>
 
-    <div class="trecho"><h3>Da leitura</h3><p data-parte="ideia">O estudo de Raptor Safari coloca o prazer da manobra antes da recompensa.</p></div>
-    <div class="trecho"><h3>Experimente</h3><p data-parte="fazer">Experimente um trenó num circuito curto. Em contato, reduza a velocidade lateral com v = v × exp(−c × dt), dt em segundos e c em inversos de segundo. Compare c = 1 e 8 com a mesma aceleração. Teste à parte o amortecimento da suspensão numa lombada.</p></div>
-    <div class="trecho"><h3>Confira</h3><p data-parte="teste">Marque o maior desvio nos pisos solto e aderente. Ofereça outra volta antes de dar pontos. Depois premie uma saída limpa e veja se a trajetória muda.</p></div>
-    <div class="trecho"><h3>Atenção</h3><p data-parte="limite">Aderência demais pode eliminar a manobra. O brilho no Matsynth muda a aparência da superfície. Configure à parte a aderência física.</p></div>
+    <div class="trecho"><h3>Da leitura</h3><p data-parte="ideia">No estudo de Raptor Safari, a equipe trabalhou no prazer de dirigir antes de criar recompensas. No nosso barco, o cabo precisa aguentar uma curva e arrebentar se a boia enroscar.</p></div>
+    <div class="trecho"><h3>Experimente</h3><p data-parte="fazer">O cabo rompe quando a força passa do limite. Na simulação, a curva puxa com 90 newtons e o enrosco com 110. Repita a curva e o enrosco com cabos que aguentam 80, 100 e 120 newtons.</p></div>
+    <div class="trecho"><h3>Confira</h3><p data-parte="teste">O cabo mais fraco arrebenta até na curva limpa. O mais forte resiste até ao enrosco. Só o do meio distingue as duas situações. Ofereça outra volta antes de dar pontos. Depois premie uma saída limpa e veja se a trajetória muda.</p></div>
+    <div class="trecho"><h3>Atenção</h3><p data-parte="limite">As forças são hipóteses do guia. Se a mesma força puder ocorrer nos dois casos, só a resistência do cabo não basta para distingui-los. Teste também a aderência. O brilho no Matsynth muda a aparência da superfície. O jogo define a aderência à parte.</p></div>
 
+    </details>
     <div class="recursos"><a href="/pt/matsynth">Matsynth ↗</a><a href="/pt/t/desgaste">Pintura gasta e ferrugem ↗</a></div>
     <p class="proxima">Próxima pergunta → <a href="/pt/design/teste#diagnostico">Transforme “pesado” numa hipótese verificável</a></p>
     <div class="origem"><a href="/pt/design#sellers-12">Índice do livro · Sellers 12</a> <a href="/pt/design#swink-1">Índice do livro · Swink 1</a> <a href="/pt/design#swink-16">Índice do livro · Swink 16</a></div>

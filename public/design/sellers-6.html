@@ -49,7 +49,7 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
   .cena{padding-top:20px}
 }
 
-</style><link rel="stylesheet" href="/guia.css"><link rel="stylesheet" href="/design/guia.css"><script src="/tema.js"></script><link rel="stylesheet" href="/biblioteca.css"></head><body><main class="design">
+</style><link rel="stylesheet" href="/guia.css"><link rel="stylesheet" href="/design/guia.css"><link rel="stylesheet" href="/design/jogar.css"><script src="/tema.js"></script><link rel="stylesheet" href="/biblioteca.css"></head><body><main class="design">
 <nav class="principal" aria-label="Main">
   <a href="/" class="marca-site"><svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true">
   <path fill="#55eaa9" d="M2 12 20 2l18 10-18 10z"/><path fill="#21996a" d="M2 15l16.5 9v14L2 29Z"/>
@@ -67,7 +67,14 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
 <h1>Which promise survives a one-handed commute?</h1><div class="leitura sellers">
     <article>
       <a class="obra" href="/design#sellers-6">Michael Sellers · Chapter 6 · <span lang="en">Designing the Whole Experience</span></a>
-      <h2>From the chapter</h2><p data-leitura="ideia">In Sellers’s concept document, the intended experience guides choices about audience, platform and core play. A constraint can help select among ideas. It also exposes contradictions. A game sold on the pleasure of a quick, precise landing has to let its intended audience reach the controls when that landing matters.</p>
+      <h2>From the chapter</h2><p data-leitura="ideia">Sellers proposes describing the whole experience before choosing details. Who will play, where and for how long? The answers help a team decide what fits the idea and notice when two promising features get in each other’s way.</p>
+      <p class="aplicacao">Picture someone standing on a bus, one hand on the rail and a minute and a half until their stop. A brake in the far corner may require the occupied hand. Try braking on release and count how much of the trip remains for another run after restarting.</p>
+      <h2 class="demo-title">Try the guide’s simulation</h2>
+      <div id="jogar" class="playground">
+    <div class="demo" data-demo="sellers-6" hidden></div>
+    <script type="module" src="/design/jogar/sellers-6.js"></script>
+    <noscript><p>The interactive version needs JavaScript. Follow the example below on paper.</p></noscript>
+  </div>
       <h2>Worked example</h2><p data-leitura="exemplo">Design for a 90 s trip between stops. A 20 s route followed by a 10 s reset allows three full runs. Cut the reset to 2 s and four runs fit in 88 s. A held thumb now steers and releasing brakes, so a second finger need not reach across the screen.</p>
 
 

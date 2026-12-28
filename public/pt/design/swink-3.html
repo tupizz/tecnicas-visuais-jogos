@@ -49,7 +49,7 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
   .cena{padding-top:20px}
 }
 
-</style><link rel="stylesheet" href="/guia.css"><link rel="stylesheet" href="/design/guia.css"><script src="/tema.js"></script><link rel="stylesheet" href="/biblioteca.css"></head><body><main class="design">
+</style><link rel="stylesheet" href="/guia.css"><link rel="stylesheet" href="/design/guia.css"><link rel="stylesheet" href="/design/jogar.css"><script src="/tema.js"></script><link rel="stylesheet" href="/biblioteca.css"></head><body><main class="design">
 <nav class="principal" aria-label="Principal">
   <a href="/pt/" class="marca-site"><svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true">
   <path fill="#55eaa9" d="M2 12 20 2l18 10-18 10z"/><path fill="#21996a" d="M2 15l16.5 9v14L2 29Z"/>
@@ -67,8 +67,15 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
 <h1>Onde a correção se perdeu?</h1><div class="leitura swink">
     <article>
       <a class="obra" href="/pt/design#swink-3">Steve Swink · Capítulo 3 · <span lang="en">The Game Feel Model of Interactivity</span></a>
-      <h2>Do capítulo</h2><p data-leitura="ideia">Swink acompanha a intenção pelos músculos, dispositivo, processamento e mundo simulado. A imagem ou o som devolvem o resultado aos sentidos. A intenção seguinte depende desse retorno. Registrar o botão conta só parte da história. Um comando aceito pode parecer perdido se ninguém perceber sua consequência.</p>
-      <h2>Exemplo do guia</h2><p data-leitura="exemplo">Na pista, ajuste B para 8 m/s² e segure por 750 ms. Os dois carros param em 8 m após 1,75 s. Acrescente 200 ms de atraso em B. A parada passa para 1,95 s na mesma marca porque tanto o início quanto o fim do gesto se deslocam.</p>
+      <h2>Do capítulo</h2><p data-leitura="ideia">Você vira para desviar, o carro parece seguir reto e você vira mais. Quando a imagem finalmente muda, o carro já passou do ponto. Swink acompanha a viagem de ida e volta de uma ação. O controle registra o gesto, o jogo decide como reagir e a imagem ou o som orienta a escolha seguinte.</p>
+      <p class="aplicacao">Para descobrir onde a correção se perdeu, marque quando o jogo recebeu o comando, quando o carro mudou de rumo e quando isso apareceu na tela. Se o carro já virou, aumentar a força da direção pode piorar o erro. O que falta é mostrar a curva a tempo.</p>
+      <h2 class="demo-title">Experimente a simulação do guia</h2>
+      <div id="jogar" class="playground">
+    <div class="demo" data-demo="swink-3" hidden></div>
+    <script type="module" src="/design/jogar/swink-3.js"></script>
+    <noscript><p>A versão interativa usa JavaScript. Você pode acompanhar o exemplo abaixo no papel.</p></noscript>
+  </div>
+      <h2>Exemplo do guia</h2><p data-leitura="exemplo">Acelere por 750 ms com o freio em 8 m/s². O carro para em 8 m depois de 1,75 s. Atrase o início e o fim do comando em 200 ms. O carro ainda para em 8 m, agora após 1,95 s. Se só a imagem atrasa, o carro para na hora e o motorista vê a parada mais tarde.</p>
 
 
 
@@ -77,7 +84,7 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
     </article>
     <aside>
       <section><h2>Na prática</h2>
-        <a href="/pt/design/atraso#previsao">Siga um toque até a próxima decisão →</a><a href="/pt/design/atraso#passo">Separe o tempo da simulação e o da imagem →</a><a href="/pt/design/economia#saldo">Feche um turno antes de mexer no preço →</a>
+        <a href="/pt/design/atraso#previsao">Siga um toque até a próxima decisão →</a><a href="/pt/design/atraso#passo">Separe o tempo da simulação e o da imagem →</a><a href="/pt/design/economia#saldo">Para onde foram as peças? →</a>
         <a href="/pt/design/atraso#ensaio">Pista de frenagem ↗</a><a href="/pt/glossario#loop">Ciclo do jogo ↗</a><a href="/pt/glossario#cadencia">Cadência dos quadros ↗</a>
       </section>
       <section><h2>Entre os dois livros</h2>

@@ -49,7 +49,7 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
   .cena{padding-top:20px}
 }
 
-</style><link rel="stylesheet" href="/guia.css"><link rel="stylesheet" href="/design/guia.css"><script src="/tema.js"></script><link rel="stylesheet" href="/biblioteca.css"></head><body><main class="design">
+</style><link rel="stylesheet" href="/guia.css"><link rel="stylesheet" href="/design/guia.css"><link rel="stylesheet" href="/design/jogar.css"><script src="/tema.js"></script><link rel="stylesheet" href="/biblioteca.css"></head><body><main class="design">
 <nav class="principal" aria-label="Principal">
   <a href="/pt/" class="marca-site"><svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true">
   <path fill="#55eaa9" d="M2 12 20 2l18 10-18 10z"/><path fill="#21996a" d="M2 15l16.5 9v14L2 29Z"/>
@@ -67,24 +67,31 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
 <h1>Quando chega a segunda máquina?</h1><div class="leitura sellers">
     <article>
       <a class="obra" href="/pt/design#sellers-2">Michael Sellers · Capítulo 2 · <span lang="en">Defining Systems</span></a>
-      <h2>Do capítulo</h2><p data-leitura="ideia">Sellers delimita o que pertence a cada parte do sistema. O estoque guarda uma quantidade. O fluxo a altera ao longo do tempo. Uma fonte abastece, um sumidouro consome e um conversor transforma um recurso em outro. Uma decisão define por onde a unidade passa. Se você olhar só o depósito, a compra parece uma perda. Ao incluir a fábrica, você vê quanto a compra aumenta a produção.</p>
-      <h2>Exemplo do guia</h2><p data-leitura="exemplo">Comece a oficina com 6 unidades. Ela produz 4 e consome 4 por turno. A oficina B compra automaticamente uma máquina por turno se sobrarem pelo menos 6 unidades após o consumo. Ela gasta as 6 no turno 1. A partir do turno 2, a máquina rende mais 2 por turno. B compra de novo no turno 4. Com dois turnos inteiros de espera, a primeira máquina só começa a produzir no turno 4. A segunda compra passa para o turno 6. A segunda máquina entra em operação no turno 9 em vez do 5.</p>
+      <h2>Do capítulo</h2><p data-leitura="ideia">Para Sellers, entender um sistema começa por decidir o que entra na conta. O estoque é o que existe agora. O fluxo é o que entra ou sai a cada rodada. Uma compra tira peças do depósito na hora, mas pode aumentar a produção muito depois. Essa espera muda as decisões de quem joga.</p>
+      <p class="aplicacao">Imagine que a oficina usa toda a produção do dia para atender pedidos. Só uma máquina nova cria a sobra que paga a seguinte. Atrasar a primeira entrega adia também a próxima compra. Mostre o pedido e a data de chegada juntos. Quem vê apenas o estoque cair pode achar que precisa comprar outra vez.</p>
+      <h2 class="demo-title">Experimente a simulação do guia</h2>
+      <div id="jogar" class="playground">
+    <div class="demo" data-demo="sellers-2" hidden></div>
+    <script type="module" src="/design/jogar/sellers-2.js"></script>
+    <noscript><p>A versão interativa usa JavaScript. Você pode acompanhar o exemplo abaixo no papel.</p></noscript>
+  </div>
+      <h2>Exemplo do guia</h2><p data-leitura="exemplo">A oficina começa com 6 peças. A cada turno faz 4, entrega 4 e, se puder, troca 6 por uma máquina. A primeira compra leva as 6 peças. Sem espera extra, a máquina produz mais 2 já no turno 2. A oficina compra de novo no turno 4. Com dois turnos extras de espera, a primeira máquina só começa no turno 4. A segunda compra passa para o turno 6 e a segunda máquina começa no turno 9 em vez do 5.</p>
 
       <table>
   <thead><tr><th scope="col">Turno</th><th scope="col">Sem espera extra</th><th scope="col">Espera de 2 turnos</th></tr></thead>
   <tbody><tr><th scope="row">Compra da 1ª</th><td>1</td><td>1</td></tr><tr><th scope="row">Ativação da 1ª</th><td>2</td><td>4</td></tr><tr><th scope="row">Compra da 2ª</th><td>4</td><td>6</td></tr><tr><th scope="row">Ativação da 2ª</th><td>5</td><td>9</td></tr></tbody>
 </table>
 
-      <h2>Decisão de projeto</h2><p data-leitura="escolha">O reinvestimento reforça o crescimento porque cada máquina ajuda a pagar a próxima. Um ciclo de equilíbrio poderia encomendar só o necessário para atingir uma meta de produção. Desconte também a capacidade já encomendada. Com atraso, a falta aparente convida a repetir a compra. Um teto de estoque, sozinho, só descarta o excedente.</p>
+      <h2>Decisão de projeto</h2><p data-leitura="escolha">Se quiser manter a produção perto de uma meta, conte também as máquinas a caminho. Sem essa conta, a oficina continua comprando enquanto espera. Limitar o tamanho do depósito só faz a oficina jogar o excesso fora.</p>
       <h2>Como testar</h2><p data-leitura="teste">Ajuste a espera para 2. Numa versão em papel com compra manual, acrescente um recibo com o turno de ativação. Pergunte quando a próxima máquina chega. Se as previsões melhorarem e os pedidos repetidos continuarem, confira se as pessoas querem formar uma reserva maior.</p>
     </article>
     <aside>
       <section><h2>Na prática</h2>
-        <a href="/pt/design/economia#saldo">Feche um turno antes de mexer no preço →</a><a href="/pt/design/economia#ciclos">Procure o caminho de volta à causa →</a>
+        <a href="/pt/design/economia#saldo">Para onde foram as peças? →</a><a href="/pt/design/economia#ciclos">Como a primeira máquina paga a próxima? →</a>
         <a href="/pt/design/economia#ensaio">Saldo da oficina ↗</a><a href="/pt/glossario#loop">Ciclo do jogo ↗</a>
       </section>
       <section><h2>Entre os dois livros</h2>
-        <a class="ponte" href="/pt/design/swink-11">Swink 11 · Por que arriscar um atalho por uma caixa? →</a><p>Perder uma unidade pode adiar a compra. O custo ao lado do estoque permite avaliar o risco antes de pegar um atalho.</p><a class="ponte" href="/pt/design/swink-9">Swink 9 · Quantos impactos a pessoa ouviu? →</a><p>Um recibo registra o pedido. Outro sinal marca o início da produção. Juntar esses eventos dificulta prever o ritmo de crescimento.</p>
+        <a class="ponte" href="/pt/design/swink-11">Swink 11 · Por que arriscar um atalho por uma caixa? →</a><p>Perder uma peça pode adiar a compra. O custo ao lado do estoque permite avaliar o risco antes de pegar um atalho.</p><a class="ponte" href="/pt/design/swink-9">Swink 9 · Quantos impactos a pessoa ouviu? →</a><p>Um recibo registra o pedido. Outro sinal marca o início da produção. Juntar esses eventos dificulta prever o ritmo de crescimento.</p>
       </section>
       <section><h2>Outra referência</h2><a href="https://machinations.io/docs/framework-basics">Machinations ↗</a><p>A notação dos diagramas distingue fontes, reservatórios, sumidouros e conexões de recursos.</p></section>
     </aside>

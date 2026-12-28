@@ -49,7 +49,7 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
   .cena{padding-top:20px}
 }
 
-</style><link rel="stylesheet" href="/guia.css"><link rel="stylesheet" href="/design/guia.css"><script src="/tema.js"></script><link rel="stylesheet" href="/biblioteca.css"></head><body><main class="design">
+</style><link rel="stylesheet" href="/guia.css"><link rel="stylesheet" href="/design/guia.css"><link rel="stylesheet" href="/design/jogar.css"><script src="/tema.js"></script><link rel="stylesheet" href="/biblioteca.css"></head><body><main class="design">
 <nav class="principal" aria-label="Principal">
   <a href="/pt/" class="marca-site"><svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true">
   <path fill="#55eaa9" d="M2 12 20 2l18 10-18 10z"/><path fill="#21996a" d="M2 15l16.5 9v14L2 29Z"/>
@@ -76,7 +76,7 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
 
       </div>
       <div class="ajuste">
-        <div class="tarefa"><p>A oficina dá conta da demanda? Compare a poupança (A) com sua regra de compra (B).</p><button type="button" id="zerar">Reiniciar</button></div>
+        <div class="tarefa"><p>A oficina A guarda as peças. A oficina B pode trocá-las por máquinas. Compare os estoques.</p><button type="button" id="zerar">Reiniciar</button></div>
         <label for="inicial">Estoque inicial<output for="inicial">8</output></label>
     <input id="inicial" type="range" min="0" max="40" value="8" step="1" data-unidade=""><label for="producao">Produção base por turno<output for="producao">4</output></label>
     <input id="producao" type="range" min="0" max="8" value="4" step="1" data-unidade=""><label for="saida">Demanda por turno<output for="saida">4</output></label>
@@ -84,50 +84,68 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
     <input id="demora" type="range" min="0" max="3" value="0" step="1" data-unidade="">
       </div>
     </form>
-    <p class="regra">A cada turno, receba a produção e atenda à demanda. Cada máquina custa 6 unidades e soma 2 por turno a partir do próximo turno mais a espera. Descarte o que passar de 40 após a compra. A demanda pendente expira.</p>
+    <p class="regra">A cada turno, faça as peças e entregue os pedidos. Cada máquina custa 6 peças e faz mais 2 por turno. Ela começa no turno seguinte, depois de qualquer espera extra. Descarte o que passar de 40 após a compra. A demanda pendente expira.</p>
     <details class="registros"><summary>Ver os dados</summary><div class="historico"></div></details>
   </section><div class="origem leituras-lab"><a href="/pt/design/sellers-1">Ler Sellers 1 →</a> <a href="/pt/design/sellers-2">Ler Sellers 2 →</a> <a href="/pt/design/sellers-7">Ler Sellers 7 →</a> <a href="/pt/design/sellers-10">Ler Sellers 10 →</a></div>
       <div class="caderno">
         <nav aria-label="Nesta página">
           <a href="#ensaio">↑ Saldo da oficina</a>
-          <a href="#limiar">Compare partidas com uma unidade de diferença</a><a href="#saldo">Feche um turno antes de mexer no preço</a><a href="#ciclos">Procure o caminho de volta à causa</a>
+          <a href="#limiar">O que muda com uma peça a mais?</a><a href="#saldo">Para onde foram as peças?</a><a href="#ciclos">Como a primeira máquina paga a próxima?</a>
           <a href="/pt/design#capitulos">Buscar um capítulo ↗</a>
         </nav>
         <div><article id="limiar">
-    <h2><a href="#limiar">Compare partidas com uma unidade de diferença</a></h2>
-    <div class="origem"><a href="/pt/design/sellers-1">Ler Sellers 1 →</a> <a href="/pt/design/sellers-5">Ler Sellers 5 →</a></div>
+    <h2><a href="#limiar">O que muda com uma peça a mais?</a></h2>
+    <div class="playground">
+    <div class="demo" data-demo="sellers-1" hidden></div>
+    <script type="module" src="/design/jogar/sellers-1.js"></script>
+    <noscript><p>A versão interativa usa JavaScript. Você pode acompanhar o exemplo abaixo no papel.</p></noscript>
+  </div>
+    <details class="more"><summary>Como usar no seu jogo</summary><div class="origem"><a href="/pt/design/sellers-1">Ler Sellers 1 →</a> <a href="/pt/design/sellers-5">Ler Sellers 5 →</a></div>
 
-    <div class="trecho"><h3>Da leitura</h3><p data-parte="ideia">Uma pequena diferença inicial pode mudar quais interações se tornam possíveis.</p></div>
-    <div class="trecho"><h3>Experimente</h3><p data-parte="fazer">Na oficina, mantenha produção e demanda em 4, ligue as compras e zere a espera. Comece B com 5 unidades e depois com 6. Compare os três primeiros saldos finais.</p></div>
-    <div class="trecho"><h3>Confira</h3><p data-parte="teste">A primeira fica em 5. A segunda passa por 0, 2 e 4 porque já pode comprar. Desligue as compras. Agora cada uma conserva o saldo inicial. Pergunte qual partida a pessoa escolheria antes de revelar a tabela.</p></div>
-    <div class="trecho"><h3>Atenção</h3><p data-parte="limite">Olhar só o estoque faz quem compra parecer mais pobre. Conte também as máquinas instaladas e as entregas futuras.</p></div>
+    <div class="trecho"><h3>Da leitura</h3><p data-parte="ideia">Uma máquina custa 6 peças. Uma peça a mais pode abrir outra maneira de jogar.</p></div>
+    <div class="trecho"><h3>Experimente</h3><p data-parte="fazer">Abra uma oficina com 5 peças e outra com 6. Cada uma faz 4 e entrega 4 por rodada. Quando sobram 6, compre uma máquina. A partir da rodada seguinte, ela faz 2 peças extras por rodada.</p></div>
+    <div class="trecho"><h3>Confira</h3><p data-parte="teste">A primeira termina as três rodadas com 5, 5 e 5 peças. A segunda fica com 0, 2 e 4. Sem compras, elas mantêm 5 e 6. Experimente oferecer à primeira um serviço que pague uma peça.</p></div>
+    <div class="trecho"><h3>Atenção</h3><p data-parte="limite">Mostre as máquinas junto do estoque para que a pessoa veja o que ganhou ao gastar.</p></div>
 
+    </details>
     <div class="recursos"><a href="/pt/design/economia#ensaio">Saldo da oficina ↗</a></div>
-    <p class="proxima">Próxima pergunta → <a href="/pt/design/economia#saldo">Feche um turno antes de mexer no preço</a></p>
+    <p class="proxima">Próxima pergunta → <a href="/pt/design/economia#saldo">Para onde foram as peças?</a></p>
     <div class="origem"><a href="/pt/design#sellers-1">Índice do livro · Sellers 1</a> <a href="/pt/design#sellers-5">Índice do livro · Sellers 5</a></div>
   </article>
 <article id="saldo">
-    <h2><a href="#saldo">Feche um turno antes de mexer no preço</a></h2>
-    <div class="origem"><a href="/pt/design/sellers-2">Ler Sellers 2 →</a> <a href="/pt/design/sellers-8">Ler Sellers 8 →</a> <a href="/pt/design/swink-3">Ler Swink 3 →</a> <a href="/pt/design/swink-9">Ler Swink 9 →</a></div>
+    <h2><a href="#saldo">Para onde foram as peças?</a></h2>
+    <div class="playground">
+    <div class="demo" data-demo="saldo" hidden></div>
+    <script type="module" src="/design/jogar/saldo.js"></script>
+    <noscript><p>A versão interativa usa JavaScript. Você pode acompanhar o exemplo abaixo no papel.</p></noscript>
+  </div>
+    <details class="more"><summary>Como usar no seu jogo</summary><div class="origem"><a href="/pt/design/sellers-2">Ler Sellers 2 →</a> <a href="/pt/design/sellers-8">Ler Sellers 8 →</a> <a href="/pt/design/swink-3">Ler Swink 3 →</a> <a href="/pt/design/swink-9">Ler Swink 9 →</a></div>
 
-    <div class="trecho"><h3>Da leitura</h3><p data-parte="ideia">O estoque se mede em unidades. Produção e demanda são taxas por turno. O limite do sistema define quais perdas precisam aparecer.</p></div>
-    <div class="trecho"><h3>Experimente</h3><p data-parte="fazer">Conte o estoque dentro da oficina. Final = início + produção − demanda atendida − compra − excesso. Registre a falta em separado. Com 8 + 4 − 4 − 6 − 0, B fecha em 2. Mostre a máquina pendente e o primeiro turno em que produz antes de oferecer nova compra.</p></div>
-    <div class="trecho"><h3>Confira</h3><p data-parte="teste">Comece sem estoque nem produção e com demanda 4. Espere 48 unidades em falta após 12 turnos. Depois comece com 40, produção 4, demanda zero e compras desligadas. Espere 48 descartadas. Peça as duas previsões antes de mostrar os totais.</p></div>
-    <div class="trecho"><h3>Atenção</h3><p data-parte="limite">Mesmo um saldo correto pode esconder o custo de oportunidade. Pergunte o que dava para comprar com aquelas seis unidades.</p></div>
+    <div class="trecho"><h3>Da leitura</h3><p data-parte="ideia">As peças saem da oficina por venda, compra de máquina ou falta de espaço. Mostre cada saída separadamente.</p></div>
+    <div class="trecho"><h3>Experimente</h3><p data-parte="fazer">Comece com 8 peças. Faça 4, entregue 4 e gaste 6 numa máquina. Sobram 2 peças. Mostre quando a máquina começa a produzir.</p></div>
+    <div class="trecho"><h3>Confira</h3><p data-parte="teste">Sem estoque nem produção, ficam 4 pedidos por atender a cada rodada. Em 12 rodadas são 48. Já com as 40 vagas cheias, sem pedidos e com 4 peças novas por rodada, a oficina joga 48 peças fora.</p></div>
+    <div class="trecho"><h3>Atenção</h3><p data-parte="limite">Um pedido em aberto ainda não consumiu uma peça. Conte os pedidos em separado para que o estoque não fique negativo.</p></div>
     <aside aria-label="Outras fontes"><p><a href="https://machinations.io/docs/framework-basics">Machinations ↗</a> · A notação dos diagramas distingue fontes, reservatórios, sumidouros e conexões de recursos.</p><p><a href="https://www.gdcvault.com/play/1026465/Macroeconomics-of-a-Game">Daryna Yemeliantseva · GDC 2019 ↗</a> · A palestra trata da inflação em economias de jogos. A oficina deste guia não tem mercado nem nível de preços.</p></aside>
+    </details>
     <div class="recursos"><a href="/pt/design/economia#ensaio">Saldo da oficina ↗</a><a href="/pt/glossario#loop">Ciclo do jogo ↗</a></div>
-    <p class="proxima">Próxima pergunta → <a href="/pt/design/economia#ciclos">Procure o caminho de volta à causa</a></p>
+    <p class="proxima">Próxima pergunta → <a href="/pt/design/economia#ciclos">Como a primeira máquina paga a próxima?</a></p>
     <div class="origem"><a href="/pt/design#sellers-2">Índice do livro · Sellers 2</a> <a href="/pt/design#sellers-8">Índice do livro · Sellers 8</a> <a href="/pt/design#swink-3">Índice do livro · Swink 3</a> <a href="/pt/design#swink-9">Índice do livro · Swink 9</a></div>
   </article>
 <article id="ciclos">
-    <h2><a href="#ciclos">Procure o caminho de volta à causa</a></h2>
-    <div class="origem"><a href="/pt/design/sellers-2">Ler Sellers 2 →</a> <a href="/pt/design/sellers-7">Ler Sellers 7 →</a> <a href="/pt/design/swink-11">Ler Swink 11 →</a></div>
+    <h2><a href="#ciclos">Como a primeira máquina paga a próxima?</a></h2>
+    <div class="playground">
+    <div class="demo" data-demo="sellers-7" hidden></div>
+    <script type="module" src="/design/jogar/sellers-7.js"></script>
+    <noscript><p>A versão interativa usa JavaScript. Você pode acompanhar o exemplo abaixo no papel.</p></noscript>
+  </div>
+    <details class="more"><summary>Como usar no seu jogo</summary><div class="origem"><a href="/pt/design/sellers-2">Ler Sellers 2 →</a> <a href="/pt/design/sellers-7">Ler Sellers 7 →</a> <a href="/pt/design/swink-11">Ler Swink 11 →</a></div>
 
-    <div class="trecho"><h3>Da leitura</h3><p data-parte="ideia">Distinga a mudança no mundo, a revisão da previsão do jogador, a ação seguinte e a próxima revisão do projeto. Cada ciclo responde a uma pergunta diferente da rotina de atualização do motor.</p></div>
-    <div class="trecho"><h3>Experimente</h3><p data-parte="fazer">Use a oficina. Máquinas → mais produção → saldo para comprar → mais máquinas é um reforço. Sobra constante gera uma reta até o teto. Para testar equilíbrio, use no papel outra regra que encomenda apenas o que falta para chegar a 8.</p></div>
-    <div class="trecho"><h3>Confira</h3><p data-parte="teste">No papel, comece com 4 e gaste 2 por turno após as entregas. Encomende depois do gasto. Compare receber no turno seguinte e dois turnos depois. Ignorar pedidos pendentes pode duplicar uma correção. Anote picos e quedas. Na oficina, mude só a espera da máquina e ache o primeiro saldo diferente.</p></div>
-    <div class="trecho"><h3>Atenção</h3><p data-parte="limite">Um teto pode esconder desperdício crescente. Uma saída fixa sozinha não reage ao desvio.</p></div>
+    <div class="trecho"><h3>Da leitura</h3><p data-parte="ideia">Uma máquina faz as peças que pagam a próxima. Cada compra apressa a seguinte. É o que chamamos de ciclo de reforço.</p></div>
+    <div class="trecho"><h3>Experimente</h3><p data-parte="fazer">Comece com 6 peças. Faça 4 e entregue 4 por turno. Gaste 6 numa máquina sempre que puder. Ela produz 2 peças extras por turno a partir do seguinte. Agora atrase cada entrega em dois turnos.</p></div>
+    <div class="trecho"><h3>Confira</h3><p data-parte="teste">Sem a espera extra, oito máquinas trabalham no turno 12. Com a espera, só três. Para manter a produção perto de 8 peças por turno, teste outra regra no papel. Compre só as máquinas que faltam para chegar a 8, contando as que estão a caminho.</p></div>
+    <div class="trecho"><h3>Atenção</h3><p data-parte="limite">No depósito cabem 40 peças. O estoque pode parar de crescer enquanto o desperdício aumenta. Conte o que vai para o lixo também.</p></div>
 
+    </details>
     <div class="recursos"><a href="/pt/design/economia#ensaio">Saldo da oficina ↗</a><a href="/pt/glossario#loop">Ciclo do jogo ↗</a></div>
     <p class="proxima">Próxima pergunta → <a href="/pt/design/sorte#preco">Calcule o custo da próxima escolha</a></p>
     <div class="origem"><a href="/pt/design#sellers-2">Índice do livro · Sellers 2</a> <a href="/pt/design#sellers-7">Índice do livro · Sellers 7</a> <a href="/pt/design#swink-11">Índice do livro · Swink 11</a></div>

@@ -49,7 +49,7 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
   .cena{padding-top:20px}
 }
 
-</style><link rel="stylesheet" href="/guia.css"><link rel="stylesheet" href="/design/guia.css"><script src="/tema.js"></script><link rel="stylesheet" href="/biblioteca.css"></head><body><main class="design">
+</style><link rel="stylesheet" href="/guia.css"><link rel="stylesheet" href="/design/guia.css"><link rel="stylesheet" href="/design/jogar.css"><script src="/tema.js"></script><link rel="stylesheet" href="/biblioteca.css"></head><body><main class="design">
 <nav class="principal" aria-label="Main">
   <a href="/" class="marca-site"><svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true">
   <path fill="#55eaa9" d="M2 12 20 2l18 10-18 10z"/><path fill="#21996a" d="M2 15l16.5 9v14L2 29Z"/>
@@ -67,7 +67,14 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
 <h1>How wide is the gap at driving speed?</h1><div class="leitura swink">
     <article>
       <a class="obra" href="/design#swink-8">Steve Swink · Chapter 8 · <span lang="en">Context Metrics</span></a>
-      <h2>From the chapter</h2><p data-leitura="ideia">Swink reads space at three scales. The wider scene suggests size and speed. Nearby obstacles set the frequency and size of corrections. The contact itself tells the player whether a boundary catches or guides the body. A road can look wide from above but leave little room at the tyres.</p>
+      <h2>From the chapter</h2><p data-leitura="ideia">The surroundings are part of control too. Swink looks at the landscape that conveys speed, the obstacles that demand corrections and what happens on contact. A passage can look broad from a distance and leave only centimetres beside the wheels.</p>
+      <p class="aplicacao">Drivers need space to fit and time to line up. Revealing a bend earlier gives them time to react. Widening the gate lets them stray farther from centre. Find out which is missing before adjusting the steering.</p>
+      <h2 class="demo-title">Try the guide’s simulation</h2>
+      <div id="jogar" class="playground">
+    <div class="demo" data-demo="swink-8" hidden></div>
+    <script type="module" src="/design/jogar/swink-8.js"></script>
+    <noscript><p>The interactive version needs JavaScript. Follow the example below on paper.</p></noscript>
+  </div>
       <h2>Worked example</h2><p data-leitura="exemplo">A 2 m vehicle centred in a 3 m opening has 0.5 m per side. At 8 m/s a bend revealed 4 m ahead leaves 0.5 s to react. Revealing it at 8 m doubles the time without widening the opening or weakening the brake.</p>
 
 

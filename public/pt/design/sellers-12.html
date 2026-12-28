@@ -49,7 +49,7 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
   .cena{padding-top:20px}
 }
 
-</style><link rel="stylesheet" href="/guia.css"><link rel="stylesheet" href="/design/guia.css"><script src="/tema.js"></script><link rel="stylesheet" href="/biblioteca.css"></head><body><main class="design">
+</style><link rel="stylesheet" href="/guia.css"><link rel="stylesheet" href="/design/guia.css"><link rel="stylesheet" href="/design/jogar.css"><script src="/tema.js"></script><link rel="stylesheet" href="/biblioteca.css"></head><body><main class="design">
 <nav class="principal" aria-label="Principal">
   <a href="/pt/" class="marca-site"><svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true">
   <path fill="#55eaa9" d="M2 12 20 2l18 10-18 10z"/><path fill="#21996a" d="M2 15l16.5 9v14L2 29Z"/>
@@ -67,12 +67,19 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
 <h1>O que a próxima versão precisa provar?</h1><div class="leitura sellers">
     <article>
       <a class="obra" href="/pt/design#sellers-12">Michael Sellers · Capítulo 12 · <span lang="en">Making Your Game Real</span></a>
-      <h2>Do capítulo</h2><p data-leitura="ideia">Sellers acompanha o jogo da apresentação ao lançamento. Uma proposta precisa convencer um público específico. Um protótipo testa uma interação incerta. Uma fatia vertical mostra um trecho representativo com a qualidade pretendida. Um trecho convincente pode esconder o custo do restante. Os testes continuam quando a produção passa do núcleo para o conjunto.</p>
-      <h2>Exemplo do guia</h2><p data-leitura="exemplo">Apresente um resgate em que um polegar guia o barco. Construa primeiro uma curva, um passageiro e um reinício. Observe se quem chega sem instruções consegue voltar para outro resgate. Depois finalize uma cena com arte, som e limites do aparelho. Cronometre a construção da segunda curva com as mesmas ferramentas.</p>
+      <h2>Do capítulo</h2><p data-leitura="ideia">Sellers acompanha a passagem de uma ideia até o lançamento. Ao apresentar o jogo, explique por que alguém iria querer jogá-lo. Um protótipo é uma versão pequena para testar uma dúvida. Uma fase com acabamento final mostra a qualidade possível, mas pode ter custado mais tempo do que a equipe terá para cada fase seguinte.</p>
+      <p class="aplicacao">Imagine uma fase em que um barco resgata um passageiro. Primeiro observe se alguém consegue voltar para buscar outro passageiro sem ajuda. Para saber se dá para produzir vinte rotas, peça a outra pessoa da equipe que construa a segunda e marque o tempo. Escolha o teste conforme a decisão que precisa tomar agora.</p>
+      <h2 class="demo-title">Experimente a simulação do guia</h2>
+      <div id="jogar" class="playground">
+    <div class="demo" data-demo="sellers-12" hidden></div>
+    <script type="module" src="/design/jogar/sellers-12.js"></script>
+    <noscript><p>A versão interativa usa JavaScript. Você pode acompanhar o exemplo abaixo no papel.</p></noscript>
+  </div>
+      <h2>Exemplo do guia</h2><p data-leitura="exemplo">Suponha que o teste com jogadores leve um dia e criar uma rota leve outro. Com esses dois dias, dá para descobrir onde as pessoas erram a curva e estimar o trabalho das próximas rotas. Ainda fica uma dúvida. Será que o passageiro vai continuar visível quando o cenário estiver pronto?</p>
 
 
 
-      <h2>Decisão de projeto</h2><p data-leitura="escolha">Uma primeira rota bonita pode depender de correções manuais de câmera. Antes de prometer vinte rotas, veja se outra pessoa consegue construir uma. Na versão alfa, jogue entre rotas e partidas salvas. Perto do lançamento, inclua interrupções, retomada e a primeira sessão num aparelho sem dados anteriores.</p>
+      <h2>Decisão de projeto</h2><p data-leitura="escolha">Uma rota pode ficar bonita porque alguém ajustou a câmera à mão em cada curva. Inclua esse tempo na conta. Quando as rotas estiverem ligadas, salve a partida em uma e continue em outra. Antes de lançar, interrompa um resgate, retome a partida e teste também o primeiro uso num aparelho sem dados anteriores.</p>
       <h2>Como testar</h2><p data-leitura="teste">Compare a curva simples e a finalizada com estreantes diferentes. Registre a primeira direção errada antes de perguntar o que esperavam. Se a cena pronta esconder o passageiro, recupere a linha de visão original e teste de novo antes de produzir mais cenas.</p>
     </article>
     <aside>

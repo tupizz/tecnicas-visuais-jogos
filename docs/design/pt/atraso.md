@@ -9,7 +9,7 @@ Quando o mundo mudou?
 
 - [Pista de frenagem ↗](https://tecnicas-visuais-jogos.vercel.app/pt/design/atraso#ensaio)
 - [Siga um toque até a próxima decisão](#previsao)
-- [Defina quem consome o comando](#fila)
+- [Um toque pode provocar dois saltos?](#fila)
 - [Separe o tempo da simulação e o da imagem](#passo)
 - [Tire a escolha do meio da curva](#pausa)
 
@@ -33,8 +33,8 @@ Pergunte quando a pessoa decidiu frear de novo.
 **Confira**
 
 Use 750 ms de gesto.
-Some 200 ms a B.
-As duas bordas do gesto se deslocam, então B ainda bate aos 9 m, agora em 1.950 ms.
+Atrase em 200 ms tanto o início quanto o fim do comando.
+O carro ainda para a 8 m, agora em 1.950 ms.
 Se a resposta inicial vem logo e a escolha demora, confira a recuperação ou o prazo da recompensa.
 
 **Atenção**
@@ -45,17 +45,19 @@ Para estimar a latência de ponta a ponta, filme os dois juntos em alta velocida
 
 [Ciclo do jogo](https://tecnicas-visuais-jogos.vercel.app/pt/glossario#loop) · [Cadência dos quadros](https://tecnicas-visuais-jogos.vercel.app/pt/glossario#cadencia)
 
-Próxima pergunta → [Defina quem consome o comando](atraso.md#fila)
+Próxima pergunta → [Um toque pode provocar dois saltos?](atraso.md#fila)
 
 <a name="fila"></a>
-## Defina quem consome o comando
+## Um toque pode provocar dois saltos?
 
 [Sellers 8](sellers-8.md) ([Índice do livro](README.md#sellers-8)) · [Swink 4](swink-4.md) ([Índice do livro](README.md#swink-4)) · [Swink 17](swink-17.md) ([Índice do livro](README.md#swink-17))
 
 **Da leitura**
 
-Um verbo pode ter preparo, execução e recuperação.
-Cada fase precisa de uma regra para a entrada seguinte.
+Um toque de salto pouco antes do pouso pode esperar o chão.
+Use o pedido uma vez.
+Outra ação, como disparar uma mola, pode ter preparo e recuperação.
+Decida o que um novo toque faz em cada fase.
 
 **Experimente**
 

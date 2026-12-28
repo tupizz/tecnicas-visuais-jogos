@@ -8,7 +8,7 @@ When did the game notice it, and when did the world change?
 
 - [Braking track ↗](https://tecnicas-visuais-jogos.vercel.app/design/atraso#ensaio)
 - [Trace one press to the next decision](#previsao)
-- [Give a command one owner](#fila)
+- [Can one press launch twice?](#fila)
 - [Separate simulation time from the picture](#passo)
 - [Move the choice out of the turn](#pausa)
 
@@ -32,8 +32,8 @@ Ask when the player decided to brake again.
 **Check**
 
 Hold for 750 ms.
-Add 200 ms to B.
-Both edges shift, so B still hits at 9 m, now at 1,950 ms.
+Delay the press and release by 200 ms.
+The car still stops at 8 m, now at 1,950 ms.
 If the first response is prompt but the next choice is late, inspect the recovery or the reward schedule.
 
 **Watch for**
@@ -44,17 +44,19 @@ To estimate end-to-end latency, film both in the same high-speed shot and report
 
 [Game cycle](https://tecnicas-visuais-jogos.vercel.app/glossario#loop) · [Even frame delivery](https://tecnicas-visuais-jogos.vercel.app/glossario#cadencia)
 
-Next question → [Give a command one owner](atraso.md#fila)
+Next question → [Can one press launch twice?](atraso.md#fila)
 
 <a name="fila"></a>
-## Give a command one owner
+## Can one press launch twice?
 
 [Sellers 8](sellers-8.md) ([Book index](README.md#sellers-8)) · [Swink 4](swink-4.md) ([Book index](README.md#swink-4)) · [Swink 17](swink-17.md) ([Book index](README.md#swink-17))
 
 **From the reading**
 
-A verb can have preparation, execution and recovery.
-Each phase needs a rule for the next input.
+A jump pressed just before landing can wait for the ground.
+Use that request once.
+A different action, like firing a spring, can also have a wind-up and a recovery period.
+Decide what a new press does in each phase.
 
 **Try it**
 

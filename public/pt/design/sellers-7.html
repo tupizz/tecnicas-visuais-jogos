@@ -49,7 +49,7 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
   .cena{padding-top:20px}
 }
 
-</style><link rel="stylesheet" href="/guia.css"><link rel="stylesheet" href="/design/guia.css"><script src="/tema.js"></script><link rel="stylesheet" href="/biblioteca.css"></head><body><main class="design">
+</style><link rel="stylesheet" href="/guia.css"><link rel="stylesheet" href="/design/guia.css"><link rel="stylesheet" href="/design/jogar.css"><script src="/tema.js"></script><link rel="stylesheet" href="/biblioteca.css"></head><body><main class="design">
 <nav class="principal" aria-label="Principal">
   <a href="/pt/" class="marca-site"><svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true">
   <path fill="#55eaa9" d="M2 12 20 2l18 10-18 10z"/><path fill="#21996a" d="M2 15l16.5 9v14L2 29Z"/>
@@ -67,19 +67,26 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
 <h1>Que ciclo faz a oficina crescer?</h1><div class="leitura sellers">
     <article>
       <a class="obra" href="/pt/design#sellers-7">Michael Sellers · Capítulo 7 · <span lang="en">Creating Game Loops</span></a>
-      <h2>Do capítulo</h2><p data-leitura="ideia">Sellers distingue quatro perspectivas. O modelo do mundo se atualiza, a pessoa revê uma previsão, a ação conecta os dois e o projetista altera a versão depois de observar a partida. Dentro do mundo, um motor realimenta o próprio recurso. Uma economia reforça o crescimento por trocas. Uma ecologia usa trocas para equilibrar mudanças que se contrapõem.</p>
-      <h2>Exemplo do guia</h2><p data-leitura="exemplo">Configure a oficina com saldo 6, produção 4 e demanda 4. Cada máquina custa 6 e rende mais 2 por turno. A compra automática sem espera extra leva a oito máquinas ativas no turno 12. Com dois turnos de atraso, são três. A espera desacelera o retorno, mas cada máquina nova ainda financia outras.</p>
+      <h2>Do capítulo</h2><p data-leitura="ideia">Sellers acompanha o que se repete dentro do jogo e fora dele. O mundo muda, a pessoa revê sua previsão e age de novo. Quem cria o jogo observa a partida e muda uma regra na versão seguinte. Dentro do mundo, um ciclo pode alimentar o próprio crescimento, ligar duas trocas ou manter recursos em equilíbrio.</p>
+      <p class="aplicacao">A oficina troca peças por máquinas, que fazem mais peças. Quanto mais máquinas trabalham, mais cedo chega a próxima compra. Se a corrida dispara cedo demais, compare o efeito de encarecer a máquina com o de aumentar o consumo. Um depósito cheio pode esconder a produção que continua crescendo.</p>
+      <h2 class="demo-title">Experimente a simulação do guia</h2>
+      <div id="jogar" class="playground">
+    <div class="demo" data-demo="sellers-7" hidden></div>
+    <script type="module" src="/design/jogar/sellers-7.js"></script>
+    <noscript><p>A versão interativa usa JavaScript. Você pode acompanhar o exemplo abaixo no papel.</p></noscript>
+  </div>
+      <h2>Exemplo do guia</h2><p data-leitura="exemplo">Comece com 6 peças. Faça 4 e entregue 4 por turno. Cada máquina custa 6 e rende mais 2 por turno. A compra automática sem espera extra leva a oito máquinas ativas no turno 12. Com dois turnos de atraso, são três. A espera desacelera o retorno, mas cada máquina nova ainda financia outras.</p>
 
 
       <pre><code>estoque → máquina → produção → estoque
 projeção = 4 + 2 × (ativas + pendentes)
 se estoque >= 6 e projeção &lt; 8: comprar()</code></pre>
-      <h2>Decisão de projeto</h2><p data-leitura="escolha">Para estabilizar a produção, experimente comprar só abaixo da meta de 8 unidades por turno. Conte máquinas ativas e pendentes. Duas compras fecham a diferença. Contar só as ativas permite comprar em excesso se houver dinheiro para outro pedido antes da entrega.</p>
-      <h2>Como testar</h2><p data-leitura="teste">No papel, comece com 18 unidades e espera de dois turnos. Ignorar pendências leva a três compras nos três primeiros turnos. Considerá-las leva a duas. Se a escolha perder o interesse após o turno 2, varie a demanda em vez de limitar a decisão.</p>
+      <h2>Decisão de projeto</h2><p data-leitura="escolha">Para estabilizar a produção, experimente comprar só abaixo da meta de 8 peças por turno. Conte máquinas ativas e pendentes. Duas compras fecham a diferença. Contar só as ativas permite comprar em excesso se houver peças para outro pedido antes da entrega.</p>
+      <h2>Como testar</h2><p data-leitura="teste">No papel, comece com 18 peças e espera de dois turnos. Ignorar pendências leva a três compras nos três primeiros turnos. Considerá-las leva a duas. Se a escolha perder o interesse após o turno 2, varie a demanda em vez de limitar a decisão.</p>
     </article>
     <aside>
       <section><h2>Na prática</h2>
-        <a href="/pt/design/economia#ciclos">Procure o caminho de volta à causa →</a><a href="/pt/design/atraso#previsao">Siga um toque até a próxima decisão →</a><a href="/pt/design/impacto#risco">Mude o custo da mesma batida →</a>
+        <a href="/pt/design/economia#ciclos">Como a primeira máquina paga a próxima? →</a><a href="/pt/design/atraso#previsao">Siga um toque até a próxima decisão →</a><a href="/pt/design/impacto#risco">Mude o custo da mesma batida →</a>
         <a href="/pt/design/economia#ensaio">Saldo da oficina ↗</a><a href="/pt/glossario#loop">Ciclo do jogo ↗</a>
       </section>
       <section><h2>Entre os dois livros</h2>

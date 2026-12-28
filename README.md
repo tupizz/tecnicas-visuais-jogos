@@ -12,7 +12,10 @@ Each technique has an image without it and another with it, so you can see what 
 ## Game design and engineering
 
 Read the [guide in English](docs/design/en/README.md) or [em português](docs/design/pt/README.md).
-Each of the 31 chapters has its own reading, worked example, design decision and playtest.
+Each of the 31 chapters has a plain-language explanation, a playable experiment, a worked example, a design decision and a playtest.
+[Try the 31 experiments](https://tecnicas-visuais-jogos.vercel.app/design#capitulos) or [run two workshops](https://tecnicas-visuais-jogos.vercel.app/design/economia#limiar).
+[Experimente os 31 capítulos](https://tecnicas-visuais-jogos.vercel.app/pt/design#capitulos) ou [compare as duas oficinas](https://tecnicas-visuais-jogos.vercel.app/pt/design/economia#limiar).
+A explicação e o exemplo de cada capítulo também funcionam sem JavaScript.
 Search for a problem to try the quick practice, or choose **Read** to follow the reasoning and compare both books.
 The examples and experiments are original teaching models.
 
@@ -35,7 +38,7 @@ O segundo mostra até quando soltar o botão ainda muda o pouso.
 | [The controls feel late](docs/design/en/atraso.md) | [Replay a press](https://tecnicas-visuais-jogos.vercel.app/design/atraso) with a different brake or delay. |
 | [I missed the landing](docs/design/en/controle.md) | Compare [jump timing](docs/design/en/controle.md#salto) with [a marker on the floor](docs/design/en/controle.md#piso). |
 | [The hit feels weak](docs/design/en/impacto.md) | [Remove the cue](docs/design/en/impacto.md#contato) and check that the collision still counts. |
-| [The economy stalls](docs/design/en/economia.md) | [Start with 5 units, then 6](https://tecnicas-visuais-jogos.vercel.app/design/economia) and follow the first purchase. |
+| [The economy stalls](docs/design/en/economia.md) | [Compare 5 and 6 parts](https://tecnicas-visuais-jogos.vercel.app/design/economia#limiar) and follow the first purchase. |
 | [Some players wait too long](docs/design/en/sorte.md) | [Compare two rewards](https://tecnicas-visuais-jogos.vercel.app/design/sorte) that arrive every four attempts on average. |
 | [One version feels better](docs/design/en/teste.md) | [Observe a first attempt](docs/design/en/teste.md#tentativa) before telling the player how it works. |
 
@@ -130,7 +133,10 @@ This is what each part does.
 4. Explain the link to another chapter once in `src/design/capitulos.js`.
    Both directions use that text.
    The tables in `dados.js` and drawings in `figura.js` use the same models for the site and Markdown.
-5. Update the expected chapter destinations in `test/design.mjs` and run the build.
+5. Add a browser module with the same chapter ID in `src/design/jogar/`.
+   Keep the first decision and the result together and give both a keyboard and a touch path.
+   Reuse a chapter module in a quick practice through `src/design/experiencias.js`.
+6. Update the expected chapter destinations in `test/design.mjs` and run the build.
    The site and Markdown indexes, backlinks and drawings come from the same sources.
 
 ### Add a technique
@@ -192,9 +198,17 @@ node test/design-navegador.mjs http://localhost:8790 ../evidence
 node test/explorar.mjs http://localhost:8790 ../evidence
 node test/catalogo.mjs http://localhost:8790 ../evidence
 node test/capitulos.mjs http://localhost:8790 ../evidence
+node test/oficinas.mjs http://localhost:8790 ../evidence
+node test/gestos.mjs http://localhost:8790 ../evidence
+node test/experiencias.mjs http://localhost:8790 ../evidence
+node test/leitura.mjs http://localhost:8790 ../evidence
 ```
 
 - `explorar.mjs` checks bilingual problem searches, chapter numbers, filtering, direct links, back navigation and the lab.
+- `experiencias.mjs` runs two scenarios and a reset per chapter in both languages at phone and desktop widths.
+- `oficinas.mjs` checks purchase timing, savings and the extra part on the direct workshop link.
+- `gestos.mjs` checks release outside a control, focus loss, cancellation, drawing and timed inputs between frames.
+- `leitura.mjs` follows the index and verifies the explanation and worked examples with JavaScript disabled.
 - `catalogo.mjs` exercises every comparison and opens all 26 chapter destinations in each language.
 - `capitulos.mjs` opens all 31 readings in both languages, checks keyboard focus and touch navigation back to filtered results, and follows links across the books.
   Set `AXE` to the local path of `axe.min.js` for automated accessibility checks.
@@ -207,7 +221,7 @@ node test/capitulos.mjs http://localhost:8790 ../evidence
 
 `navegador.mjs`, `laboratorio.mjs` and `matsynth.mjs` also accept `IDIOMA=pt`.
 Every browser suite saves a JSON report.
-All except `catalogo.mjs` also save screenshots.
+All except `catalogo.mjs` and `oficinas.mjs` also save screenshots.
 The tests emulate phone sizes, touch and the reduced motion preference.
 Video playback depends on the original service and is not tested.
 

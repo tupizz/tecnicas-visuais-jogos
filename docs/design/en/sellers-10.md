@@ -7,16 +7,21 @@ Michael Sellers · [Advanced Game Design: A Systems Approach](https://www.pearso
 
 ## From the chapter
 
-Sellers separates power from the cost of reaching it.
-A curve can compare benefits across tiers, but the player pays in time and attention as well as currency.
-Plot the extra benefit of each step.
-A rising total can hide a step that contributes almost nothing before the game ends.
+Sellers connects balance to practical decisions about price, power and pacing.
+An upgrade’s value depends on the effort to earn it and how often the player can still use it.
+Compare the gain from each step and revisit the numbers when players change strategies.
+
+A cheap machine can arrive so late that the game ends before it replaces the parts spent on it.
+To decide when to offer the purchase, count only rounds in which it will already be working.
+Show that time limit to the buyer.
+
+[Try it](https://tecnicas-visuais-jogos.vercel.app/design/sellers-10#jogar)
 
 ## Worked example
 
-Consider a single machine worth 2 units per productive turn.
+Consider a single machine worth 2 parts per round of work.
 Pay 6 at the end of turn 8 with no extra wait.
-It produces on turns 9 through 12, so the net gain is 4 × 2 − 6 = 2 units.
+It produces on turns 9 through 12, so the net gain is 4 × 2 − 6 = 2 parts.
 Buy on turn 10 and the net becomes −2.
 Ignore further purchases and storage limits for this comparison.
 

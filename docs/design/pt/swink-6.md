@@ -7,11 +7,16 @@ Steve Swink · [Game Feel: A Game Designer’s Guide to Virtual Sensation](https
 
 ## Do capítulo
 
-Swink examina cada comando, as combinações possíveis no dispositivo e o que a mão sente.
-Um botão informa um estado.
-Uma alavanca pode informar direção e deslocamento.
-A tela de toque informa posição sem oferecer um centro físico.
-O mesmo conjunto de comandos pode exigir movimentos bem diferentes da mão.
+Uma tecla diz se está apertada.
+Uma alavanca também indica a direção e quanto saiu do centro.
+Swink considera ainda quais comandos cabem juntos na mão e o que se sente sem olhar para o controle.
+Uma alavanca na tela, por exemplo, não empurra o dedo de volta ao centro.
+
+Se o carro vira sozinho, talvez o controle em repouso ainda envie um pequeno desvio.
+A zona morta é a faixa perto do centro que o jogo ignora.
+Aumente essa faixa até eliminar o desvio e confira se uma curva suave de propósito ainda funciona.
+
+[Experimentar](https://tecnicas-visuais-jogos.vercel.app/pt/design/swink-6#jogar)
 
 ## Exemplo do guia
 

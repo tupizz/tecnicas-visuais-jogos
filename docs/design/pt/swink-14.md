@@ -7,10 +7,15 @@ Steve Swink · [Game Feel: A Game Designer’s Guide to Virtual Sensation](https
 
 ## Do capítulo
 
-Em Bionic Commando, Swink descreve um balanço cuja aceleração aparente vem do espaçamento entre poses.
-O comprimento do cabo muda o alcance.
-Escolher o apoio e a hora de soltar dá liberdade mesmo sem poder redesenhar o arco no meio do balanço.
-A câmera só acompanha o movimento quando ele sai de uma zona central.
+Em Bionic Commando, Swink descreve um balanço em que escolher onde prender o cabo e quando soltar importa mais do que guiar o corpo no meio do arco.
+O espaçamento entre as poses dá a impressão de aceleração.
+A câmera pode demorar a acompanhar a saída e esconder a hora da decisão.
+
+No nosso guindaste, uma carga cruza o canal sempre pelo mesmo arco.
+Se a doca aparece tarde, sobra pouco tempo para soltar.
+Experimente mostrar o destino mais cedo antes de dar à pessoa mais controle sobre a trajetória.
+
+[Experimentar](https://tecnicas-visuais-jogos.vercel.app/pt/design/swink-14#jogar)
 
 ## Exemplo do guia
 

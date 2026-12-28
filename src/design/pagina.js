@@ -1,3 +1,4 @@
+import {experiencia} from './experiencias.js';
 import {pagina} from '../guia.js';
 import {l} from '../textos.js';
 import {cap,nomeLink,fontes} from './leitura.js';
@@ -16,6 +17,9 @@ export function paginaEstudo(e,estilo,figura){
     <article>
       <a class="obra" href="/design#${e.id}">${livro.autor} · ${l('Chapter','Capítulo')} ${e.numero} · <span lang="en">${e.nome}</span></a>
       ${trecho(e,'ideia')}
+      <p class="aplicacao">${e.aplicacao}</p>
+      <h2 class="demo-title">${l('Try the guide’s simulation','Experimente a simulação do guia')}</h2>
+      ${experiencia(e.id,true)}
       ${trecho(e,'exemplo')}
       ${figura}
       ${e.tabela?tabela(e.tabela):''}

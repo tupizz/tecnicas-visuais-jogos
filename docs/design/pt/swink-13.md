@@ -7,15 +7,22 @@ Steve Swink · [Game Feel: A Game Designer’s Guide to Virtual Sensation](https
 
 ## Do capítulo
 
-No estudo de Super Mario Brothers, Swink separa a direção horizontal do movimento vertical.
-Uma corrida rápida o bastante na saída dá impulso extra.
-No ar, a direção tem menos efeito.
-Soltar cedo reduz a velocidade de subida só enquanto ela passa de um limite.
-Soltar tarde pode parecer inútil porque o salto já passou desse ponto.
+Ao estudar Super Mario Brothers, Swink mostra como várias decisões pequenas se juntam num salto.
+A corrida antes de sair do chão pode dar altura.
+No ar, virar fica mais difícil.
+Soltar cedo corta parte da subida, mas só enquanto a velocidade para cima ainda é suficiente.
+Por isso um toque curto e um longo levam a pousos diferentes.
+
+Na nossa experiência, uma esfera cruza um vão.
+Enquanto ela sobe, soltar reduz a subida e deixa menos tempo para avançar.
+Depois do ponto mais alto, soltar já não muda o pouso.
+Ao criar um salto, mostre até quando ainda dá para encurtá-lo.
+
+[Experimentar](https://tecnicas-visuais-jogos.vercel.app/pt/design/swink-13#jogar)
 
 ## Exemplo do guia
 
-Use a esfera da prática.
+Imagine uma esfera na borda de uma plataforma.
 Ela sai a 6 m/s para cima e 3 m/s na horizontal.
 A gravidade é de 10 m/s².
 No nosso modelo, soltar na subida reduz a velocidade vertical à metade uma única vez.

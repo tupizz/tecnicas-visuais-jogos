@@ -49,7 +49,7 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
   .cena{padding-top:20px}
 }
 
-</style><link rel="stylesheet" href="/guia.css"><link rel="stylesheet" href="/design/guia.css"><script src="/tema.js"></script><link rel="stylesheet" href="/biblioteca.css"></head><body><main class="design">
+</style><link rel="stylesheet" href="/guia.css"><link rel="stylesheet" href="/design/guia.css"><link rel="stylesheet" href="/design/jogar.css"><script src="/tema.js"></script><link rel="stylesheet" href="/biblioteca.css"></head><body><main class="design">
 <nav class="principal" aria-label="Principal">
   <a href="/pt/" class="marca-site"><svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true">
   <path fill="#55eaa9" d="M2 12 20 2l18 10-18 10z"/><path fill="#21996a" d="M2 15l16.5 9v14L2 29Z"/>
@@ -67,7 +67,14 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
 <h1>Quanto controle um arco fixo precisa dar?</h1><div class="leitura swink">
     <article>
       <a class="obra" href="/pt/design#swink-14">Steve Swink · Capítulo 14 · <span lang="en">Bionic Commando</span></a>
-      <h2>Do capítulo</h2><p data-leitura="ideia">Em Bionic Commando, Swink descreve um balanço cuja aceleração aparente vem do espaçamento entre poses. O comprimento do cabo muda o alcance. Escolher o apoio e a hora de soltar dá liberdade mesmo sem poder redesenhar o arco no meio do balanço. A câmera só acompanha o movimento quando ele sai de uma zona central.</p>
+      <h2>Do capítulo</h2><p data-leitura="ideia">Em Bionic Commando, Swink descreve um balanço em que escolher onde prender o cabo e quando soltar importa mais do que guiar o corpo no meio do arco. O espaçamento entre as poses dá a impressão de aceleração. A câmera pode demorar a acompanhar a saída e esconder a hora da decisão.</p>
+      <p class="aplicacao">No nosso guindaste, uma carga cruza o canal sempre pelo mesmo arco. Se a doca aparece tarde, sobra pouco tempo para soltar. Experimente mostrar o destino mais cedo antes de dar à pessoa mais controle sobre a trajetória.</p>
+      <h2 class="demo-title">Experimente a simulação do guia</h2>
+      <div id="jogar" class="playground">
+    <div class="demo" data-demo="swink-14" hidden></div>
+    <script type="module" src="/design/jogar/swink-14.js"></script>
+    <noscript><p>A versão interativa usa JavaScript. Você pode acompanhar o exemplo abaixo no papel.</p></noscript>
+  </div>
       <h2>Exemplo do guia</h2><p data-leitura="exemplo">Imagine um guindaste levando uma encomenda pelo canal. O balanço dura 800 ms. É preciso soltar a carga aos 600 ms. Se a doca aparecer aos 550 ms, sobram 50 ms de aviso. Mostrá-la aos 300 ms deixa 300 ms sem mudar o arco.</p>
 
 

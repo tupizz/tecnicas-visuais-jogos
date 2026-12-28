@@ -7,19 +7,26 @@ Steve Swink · [Game Feel: A Game Designer’s Guide to Virtual Sensation](https
 
 ## From the chapter
 
-Swink distinguishes the goal that directs attention, the role of an object in the current situation and its local properties.
-A delivery goal draws the eye to a crate.
-Carrying it makes a shortcut useful.
-How much damage the crate can take decides whether brushing a wall matters.
-The same steering can feel much less forgiving on the return trip.
+Swink shows how rules change the meaning of a gesture.
+A goal directs attention.
+The situation gives an object value.
+A contact rule decides what you stand to lose.
+The same bend can seem riskier when you carry the one crate you cannot afford to lose.
+
+Our depot has five parts and a machine costs six.
+Scraping the wall with one part aboard can cost you the purchase.
+With two, one still arrives.
+Show the cargo and potential loss before the fork so drivers can decide whether saving time is worth it.
+
+[Try it](https://tecnicas-visuais-jogos.vercel.app/design/swink-11#jogar)
 
 ## Worked example
 
-The depot holds 5 units.
+The depot holds 5 parts.
 One crate supplies the sixth, enough to order a machine.
 A safe road takes 12 s and a shortcut takes 8 s.
-A scrape costs one unit of cargo.
-With a single unit on board, a scrape erases the purchase.
+A scrape costs one part.
+With just one part on board, a scrape puts the machine out of reach.
 Carry two and the same hit still leaves enough.
 
 ## Design decision
@@ -40,7 +47,7 @@ If correct forecasts improve but route choice stays fixed, ask whether the four 
 
 - [Put a price on the same collision](impacto.md#risco)
 - [Move the choice out of the turn](atraso.md#pausa)
-- [Find the path back to the cause](economia.md#ciclos)
+- [How does one machine pay for the next?](economia.md#ciclos)
 - [Return point](https://tecnicas-visuais-jogos.vercel.app/glossario#checkpoint)
 - [Prompt · Checkpoint](https://tecnicas-visuais-jogos.vercel.app/prompts#checkpoint)
 
@@ -48,7 +55,7 @@ If correct forecasts improve but route choice stays fixed, ask whether the four 
 
 [Sellers 2 · When does the second machine arrive?](sellers-2.md)
 
-Losing one unit can postpone a purchase.
+Losing one part can postpone a purchase.
 Show the cost next to the stock so the driver can judge the risk before taking a shortcut.
 
 [Sellers 7 · Which loop keeps the workshop growing?](sellers-7.md)

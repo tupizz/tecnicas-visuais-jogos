@@ -49,7 +49,7 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
   .cena{padding-top:20px}
 }
 
-</style><link rel="stylesheet" href="/guia.css"><link rel="stylesheet" href="/design/guia.css"><script src="/tema.js"></script><link rel="stylesheet" href="/biblioteca.css"></head><body><main class="design">
+</style><link rel="stylesheet" href="/guia.css"><link rel="stylesheet" href="/design/guia.css"><link rel="stylesheet" href="/design/jogar.css"><script src="/tema.js"></script><link rel="stylesheet" href="/biblioteca.css"></head><body><main class="design">
 <nav class="principal" aria-label="Main">
   <a href="/" class="marca-site"><svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true">
   <path fill="#55eaa9" d="M2 12 20 2l18 10-18 10z"/><path fill="#21996a" d="M2 15l16.5 9v14L2 29Z"/>
@@ -67,7 +67,14 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
 <h1>How small a turn can the controller send?</h1><div class="leitura swink">
     <article>
       <a class="obra" href="/design#swink-6">Steve Swink · Chapter 6 · <span lang="en">Input Metrics</span></a>
-      <h2>From the chapter</h2><p data-leitura="ideia">Swink looks at a single control, the combinations available across a device and what the hand can feel. A button reports a state. A stick can report direction and displacement. A touchscreen can report position yet offer no physical centre. The same number of commands may require very different hand movements.</p>
+      <h2>From the chapter</h2><p data-leitura="ideia">A key reports whether it is down. A stick also reports direction and distance from centre. Swink asks which controls the hand can use together and what you can feel without looking. A stick drawn on glass, for example, never pushes your finger back to centre.</p>
+      <p class="aplicacao">If a car turns on its own, a resting stick may still report a small offset. The dead zone is the area near centre that the game ignores. Widen it until the drift disappears and check that a deliberate gentle turn still works.</p>
+      <h2 class="demo-title">Try the guide’s simulation</h2>
+      <div id="jogar" class="playground">
+    <div class="demo" data-demo="swink-6" hidden></div>
+    <script type="module" src="/design/jogar/swink-6.js"></script>
+    <noscript><p>The interactive version needs JavaScript. Follow the example below on paper.</p></noscript>
+  </div>
       <h2>Worked example</h2><p data-leitura="exemplo">A stick drifts 0.10 of its range at rest. Ignore magnitudes up to 0.20 and stretch the rest to fill the range. A deliberate 0.60 now sends (0.60 − 0.20) / 0.80 = 0.50. Raising the threshold to 0.40 reduces that same turn to about 0.33.</p>
 
 

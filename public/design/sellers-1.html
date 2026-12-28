@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Can one unit change the whole run? · Game Development Library</title>
+<title>Can one extra part change the whole game? · Game Development Library</title>
 
 
 <link rel="canonical" href="https://tecnicas-visuais-jogos.vercel.app/design/sellers-1"><link rel="alternate" hreflang="en" href="https://tecnicas-visuais-jogos.vercel.app/design/sellers-1"><link rel="alternate" hreflang="pt-BR" href="https://tecnicas-visuais-jogos.vercel.app/pt/design/sellers-1"><link rel="alternate" hreflang="x-default" href="https://tecnicas-visuais-jogos.vercel.app/design/sellers-1">
@@ -49,7 +49,7 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
   .cena{padding-top:20px}
 }
 
-</style><link rel="stylesheet" href="/guia.css"><link rel="stylesheet" href="/design/guia.css"><script src="/tema.js"></script><link rel="stylesheet" href="/biblioteca.css"></head><body><main class="design">
+</style><link rel="stylesheet" href="/guia.css"><link rel="stylesheet" href="/design/guia.css"><link rel="stylesheet" href="/design/jogar.css"><script src="/tema.js"></script><link rel="stylesheet" href="/biblioteca.css"></head><body><main class="design">
 <nav class="principal" aria-label="Main">
   <a href="/" class="marca-site"><svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true">
   <path fill="#55eaa9" d="M2 12 20 2l18 10-18 10z"/><path fill="#21996a" d="M2 15l16.5 9v14L2 29Z"/>
@@ -64,20 +64,27 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
     <path d="M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12Z"/>
   </svg></button>
 </nav><div class="retorno"><a class="topo" data-volta href="/">← Library</a><a class="topo todos-problemas" href="/design">All problems ↗</a></div>
-<h1>Can one unit change the whole run?</h1><div class="leitura sellers">
+<h1>Can one extra part change the whole game?</h1><div class="leitura sellers">
     <article>
       <a class="obra" href="/design#sellers-1">Michael Sellers · Chapter 1 · <span lang="en">Foundations of Systems</span></a>
-      <h2>From the chapter</h2><p data-leitura="ideia">A part can behave exactly as specified while the whole surprises you. Sellers contrasts studying each part in isolation with following relationships over time. Looking at the factory explains its output. Following what buys the next factory explains why two workshops with the same equipment can grow apart.</p>
-      <h2>Worked example</h2><p data-leitura="exemplo">In the lab set production and demand to 4 per turn. Enable buying with no extra wait. Starting with 5 units leaves 5 after every turn. Starting with 6 leaves zero after the first purchase, then 2 and 4. By turn 12 the second workshop has 32 units and eight active machines.</p>
+      <h2>From the chapter</h2><p data-leitura="ideia">Sellers calls a set of parts that affect one another a system. To understand a game, follow what one action does to the next choice. A slight lead can change which actions are even possible. That explains how several simple rules together can produce a surprise.</p>
+      <p class="aplicacao">In our workshop a machine costs six parts. A player starting with five parts ships everything they make and never saves a sixth. A player starting with six can trade them for a machine. Its extra output pays for the next one. When you design the game, consider the player who fell behind. Would a job paying one part give them a way to catch up?</p>
+      <h2 class="demo-title">Try the guide’s simulation</h2>
+      <div id="jogar" class="playground">
+    <div class="demo" data-demo="sellers-1" hidden></div>
+    <script type="module" src="/design/jogar/sellers-1.js"></script>
+    <noscript><p>The interactive version needs JavaScript. Follow the example below on paper.</p></noscript>
+  </div>
+      <h2>Worked example</h2><p data-leitura="exemplo">Blue starts with 5 parts and yellow with 6. Both make 4 and ship 4. Blue still has 5. Yellow spends all 6 on a machine. Next round yellow makes 6, ships 4 and keeps 2. One round later it has 4. By round 12 it has 32 parts and eight machines running.</p>
 
 
 
-      <h2>Design decision</h2><p data-leitura="escolha">An early lead opens a path that pays for itself. To keep a slow start playable, offer a one-time job worth one unit. Giving everyone one extra unit per turn instead changes the entire growth rate and may erase the need to plan.</p>
-      <h2>How to test it</h2><p data-leitura="teste">Turn buying off. The gap should stay at one unit. In a playable version, offer the job only once. If everyone takes it even when they can already invest, check whether it has any opportunity cost.</p>
+      <h2>Design decision</h2><p data-leitura="escolha">Offer a job that pays one part once, or pay one extra part every round. The first option opens the door to the first purchase. The second speeds up every purchase, even for the leader.</p>
+      <h2>How to test it</h2><p data-leitura="teste">Play without buying. The gap should stay at one part. Then offer the job. If even players with plenty of parts take it, ask what they had to give up to earn that part.</p>
     </article>
     <aside>
       <section><h2>Try it</h2>
-        <a href="/design/economia#limiar">Run two starts one unit apart →</a>
+        <a href="/design/economia#limiar">What can one extra part buy? →</a>
         <a href="/design/economia#ensaio">Workshop ledger ↗</a>
       </section>
       <section><h2>Across the two books</h2>

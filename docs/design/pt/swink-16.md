@@ -7,9 +7,16 @@ Steve Swink · [Game Feel: A Game Designer’s Guide to Virtual Sensation](https
 
 ## Do capítulo
 
-Swink relata como a equipe de Raptor Safari ajustou o veículo e as interações antes de criar objetivos em torno deles.
-Soltar a corrente e prender uma carga afetava a estabilidade.
-Deslocar o centro de gravidade para trás e para baixo ajudou no chão, com o custo de giros estranhos no ar.
+Swink conta que a equipe de Raptor Safari trabalhou primeiro no prazer de dirigir e de interagir com objetos.
+Prender uma carga mudava a estabilidade do veículo.
+Baixar e recuar o ponto onde o peso se concentra ajudou no chão e produziu giros estranhos no ar.
+Um ajuste pode resolver uma situação e estragar outra.
+
+Aqui um barco reboca uma boia.
+Reforçar o cabo evita que arrebente na curva, mas também pode esconder que a boia enroscou.
+Antes de escolher a resistência, experimente a curva normal e a situação em que você quer avisar do perigo.
+
+[Experimentar](https://tecnicas-visuais-jogos.vercel.app/pt/design/swink-16#jogar)
 
 ## Exemplo do guia
 

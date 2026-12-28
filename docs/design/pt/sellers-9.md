@@ -7,11 +7,15 @@ Michael Sellers · [Advanced Game Design: A Systems Approach](https://www.pearso
 
 ## Do capítulo
 
-Sellers distingue a avaliação do projetista, o relato de quem joga, a análise de partidas e os modelos matemáticos.
-Cada método responde a uma pergunta.
-No capítulo 9, ele chama a vantagem circular de equilíbrio transitivo e usa intransitivo para diferenças de poder compensadas pelo custo.
-Ian Schreiber chama a relação circular de intransitiva.
-Registre quem vence quem antes de comparar orientações.
+Uma disputa pode parecer injusta mesmo quando as chances se igualam ao longo de muitas partidas.
+Sellers compara quatro formas de investigar o equilíbrio.
+Quem cria o jogo faz uma previsão, quem joga relata a experiência, os registros mostram o que ocorreu e a matemática mostra quão frequente seria o resultado pelas regras.
+
+No nosso sorteio, ganhar em média uma vez a cada quatro tentativas permite passar várias seguidas sem prêmio.
+Entregar um prêmio a cada quatro elimina essa espera longa.
+Compare partidas inteiras antes de decidir se quer preservar a surpresa ou garantir um limite para a espera.
+
+[Experimentar](https://tecnicas-visuais-jogos.vercel.app/pt/design/sellers-9#jogar)
 
 ## Exemplo do guia
 
@@ -20,6 +24,9 @@ Se os rivais usarem as três opções na mesma proporção, cada ferramenta venc
 Se 60% usarem dardos e só 10% usarem brocas, o escudo vence 60% e perde 10%.
 As regras continuam iguais.
 Mudou a frequência dos adversários.
+Sellers chama a vantagem circular de transitiva e usa intransitiva para diferenças de poder compensadas pelo custo.
+Ian Schreiber chama a relação circular de intransitiva.
+Registre primeiro quem vence quem.
 
 | 4 falhas seguidas em 16 tentativas | Primeiras 4 | Em qualquer ponto |
 | --- | --- | --- |

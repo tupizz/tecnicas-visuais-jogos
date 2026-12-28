@@ -7,11 +7,16 @@ Steve Swink · [Game Feel: A Game Designer’s Guide to Virtual Sensation](https
 
 ## From the chapter
 
-Swink looks at a single control, the combinations available across a device and what the hand can feel.
-A button reports a state.
-A stick can report direction and displacement.
-A touchscreen can report position yet offer no physical centre.
-The same number of commands may require very different hand movements.
+A key reports whether it is down.
+A stick also reports direction and distance from centre.
+Swink asks which controls the hand can use together and what you can feel without looking.
+A stick drawn on glass, for example, never pushes your finger back to centre.
+
+If a car turns on its own, a resting stick may still report a small offset.
+The dead zone is the area near centre that the game ignores.
+Widen it until the drift disappears and check that a deliberate gentle turn still works.
+
+[Try it](https://tecnicas-visuais-jogos.vercel.app/design/swink-6#jogar)
 
 ## Worked example
 
