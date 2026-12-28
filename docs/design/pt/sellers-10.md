@@ -15,6 +15,8 @@ Uma máquina barata pode chegar tão tarde que o jogo termina antes de ela repor
 Para decidir quando oferecer a compra, conte só as rodadas em que ela já estará trabalhando.
 Mostre esse prazo a quem vai gastar.
 
+[Experimentar](https://tecnicas-visuais-jogos.vercel.app/pt/design/sellers-10#jogar)
+
 ## Exemplo do guia
 
 Considere uma única máquina que rende 2 unidades por turno produtivo.

@@ -17,6 +17,8 @@ Faça as duas deslizarem do mesmo jeito.
 Se alguém esperava que uma parasse antes, descubra qual detalhe criou essa expectativa.
 Escolha se quer mudar o desenho ou o movimento para ensinar a regra.
 
+[Experimentar](https://tecnicas-visuais-jogos.vercel.app/pt/design/swink-10#jogar)
+
 ## Exemplo do guia
 
 Dê a duas caixas a mesma forma de colisão.

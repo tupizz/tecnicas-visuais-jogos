@@ -18,6 +18,8 @@ Enquanto ela sobe, soltar reduz a subida e deixa menos tempo para avançar.
 Depois do ponto mais alto, soltar já não muda o pouso.
 Ao criar um salto, mostre até quando ainda dá para encurtá-lo.
 
+[Experimentar](https://tecnicas-visuais-jogos.vercel.app/pt/design/swink-13#jogar)
+
 ## Exemplo do guia
 
 Use a esfera da prática.

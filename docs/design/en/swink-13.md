@@ -18,6 +18,8 @@ Releasing as it rises cuts the climb and leaves less time to move forward.
 After the highest point, release no longer changes the landing.
 When designing a jump, show how long the player can still shorten it.
 
+[Try it](https://tecnicas-visuais-jogos.vercel.app/design/swink-13#jogar)
+
 ## Worked example
 
 Try the ball from the practice.

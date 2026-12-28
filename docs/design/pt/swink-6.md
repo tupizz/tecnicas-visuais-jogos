@@ -16,6 +16,8 @@ Se o carro vira sozinho, talvez o controle em repouso ainda envie um pequeno des
 A zona morta é a faixa perto do centro que o jogo ignora.
 Aumente essa faixa até eliminar o desvio e confira se uma curva suave de propósito ainda funciona.
 
+[Experimentar](https://tecnicas-visuais-jogos.vercel.app/pt/design/swink-6#jogar)
+
 ## Exemplo do guia
 
 Uma alavanca em repouso desvia 0,10 do curso.

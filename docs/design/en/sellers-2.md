@@ -19,6 +19,8 @@ A late delivery also delays the next purchase.
 Show the order and its arrival date together.
 Seeing only the stock drop can lead a player to order twice.
 
+[Try it](https://tecnicas-visuais-jogos.vercel.app/design/sellers-2#jogar)
+
 ## Worked example
 
 Start the workshop with 6 units.

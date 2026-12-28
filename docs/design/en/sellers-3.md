@@ -16,6 +16,8 @@ On our track, the near bay offers one parcel and the far bay offers two, close t
 Braking early now has a cost.
 Show both bays and the danger while the driver can still make a choice.
 
+[Try it](https://tecnicas-visuais-jogos.vercel.app/design/sellers-3#jogar)
+
 ## Worked example
 
 On the braking track, the car stops at 8 m after a 750 ms press.

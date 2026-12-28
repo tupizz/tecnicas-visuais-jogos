@@ -16,6 +16,8 @@ To find the missing correction, mark when the game received the command, when th
 If the car has already turned, stronger steering may make the mistake worse.
 The driver needs to see the turn sooner.
 
+[Try it](https://tecnicas-visuais-jogos.vercel.app/design/swink-3#jogar)
+
 ## Worked example
 
 Give two cars the same brake strength of 8 m/s² and hold for 750 ms.

@@ -18,6 +18,8 @@ Then restore the brake and delay only the response.
 In one case the car goes farther, in the other it starts responding later.
 Ask drivers which difference they noticed.
 
+[Try it](https://tecnicas-visuais-jogos.vercel.app/design/swink-5#jogar)
+
 ## Worked example
 
 Use the same 750 ms press and move the wall to 16 m.

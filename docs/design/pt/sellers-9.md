@@ -15,6 +15,8 @@ No nosso sorteio, ganhar em média uma vez a cada quatro tentativas permite pass
 Entregar um prêmio a cada quatro elimina essa espera longa.
 Compare partidas inteiras antes de decidir se quer preservar a surpresa ou garantir um limite para a espera.
 
+[Experimentar](https://tecnicas-visuais-jogos.vercel.app/pt/design/sellers-9#jogar)
+
 ## Exemplo do guia
 
 Imagine que escudos parem dardos, dardos interrompam brocas e brocas quebrem escudos.

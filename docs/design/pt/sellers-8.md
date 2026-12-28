@@ -16,6 +16,8 @@ Depois de saltar, apague o pedido.
 Assim, segurar o botão pode prolongar o salto sem disparar outro.
 Decida quanto tempo antes do pouso o pedido vale e teste um toque logo depois desse limite.
 
+[Experimentar](https://tecnicas-visuais-jogos.vercel.app/pt/design/sellers-8#jogar)
+
 ## Exemplo do guia
 
 No nosso teste de pouso, o toque no passo 100 vale por mais seis passos a 60 Hz, ou 100 ms.

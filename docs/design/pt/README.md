@@ -32,18 +32,18 @@ Sellers liga as peças do jogo à experiência de quem joga e ao trabalho da equ
 
 | # | Capítulo | O que investigar |
 | --- | --- | --- |
-| <a name="sellers-1"></a>1 | [Foundations of Systems](sellers-1.md) | [Uma unidade a mais muda a partida inteira?](economia.md#limiar) |
-| <a name="sellers-2"></a>2 | [Defining Systems](sellers-2.md) | [Para onde foi o estoque que sumiu?](economia.md#saldo) |
-| <a name="sellers-3"></a>3 | [Foundations of Games and Game Design](sellers-3.md) | [Dá para prever o efeito do comando?](atraso.md#previsao) |
-| <a name="sellers-4"></a>4 | [Interactivity and Fun](sellers-4.md) | [Fazer a curva atrapalha a escolha da compra?](atraso.md#pausa) |
-| <a name="sellers-5"></a>5 | [Working as a Systemic Game Designer](sellers-5.md) | [Vale ajustar o carro ou mudar o objetivo?](teste.md#diagnostico) |
-| <a name="sellers-6"></a>6 | [Designing the Whole Experience](sellers-6.md) | [Que ações cabem sob um polegar?](teste.md#alcance) |
-| <a name="sellers-7"></a>7 | [Creating Game Loops](sellers-7.md) | [Que compra ajuda a pagar a próxima?](economia.md#ciclos) |
-| <a name="sellers-8"></a>8 | [Defining Game Parts](sellers-8.md) | [Um comando pode disparar duas vezes?](atraso.md#fila) |
-| <a name="sellers-9"></a>9 | [Game Balance Methods](sellers-9.md) | [Qual a chance de passar várias rodadas sem ganhar?](sorte.md#serie) |
-| <a name="sellers-10"></a>10 | [Game Balance Practice](sellers-10.md) | [Quando a melhoria se paga?](sorte.md#preco) |
-| <a name="sellers-11"></a>11 | [Working as a Team](sellers-11.md) | [Quem confere se o sinal acompanha a colisão?](teste.md#contrato) |
-| <a name="sellers-12"></a>12 | [Making Your Game Real](sellers-12.md) | [O que nos faria abandonar este protótipo?](teste.md#tentativa) |
+| <a name="sellers-1"></a>1 | [Foundations of Systems](sellers-1.md) · [Experimentar](https://tecnicas-visuais-jogos.vercel.app/pt/design/sellers-1#jogar) | [Uma unidade a mais muda a partida inteira?](economia.md#limiar) |
+| <a name="sellers-2"></a>2 | [Defining Systems](sellers-2.md) · [Experimentar](https://tecnicas-visuais-jogos.vercel.app/pt/design/sellers-2#jogar) | [Para onde foi o estoque que sumiu?](economia.md#saldo) |
+| <a name="sellers-3"></a>3 | [Foundations of Games and Game Design](sellers-3.md) · [Experimentar](https://tecnicas-visuais-jogos.vercel.app/pt/design/sellers-3#jogar) | [Dá para prever o efeito do comando?](atraso.md#previsao) |
+| <a name="sellers-4"></a>4 | [Interactivity and Fun](sellers-4.md) · [Experimentar](https://tecnicas-visuais-jogos.vercel.app/pt/design/sellers-4#jogar) | [Fazer a curva atrapalha a escolha da compra?](atraso.md#pausa) |
+| <a name="sellers-5"></a>5 | [Working as a Systemic Game Designer](sellers-5.md) · [Experimentar](https://tecnicas-visuais-jogos.vercel.app/pt/design/sellers-5#jogar) | [Vale ajustar o carro ou mudar o objetivo?](teste.md#diagnostico) |
+| <a name="sellers-6"></a>6 | [Designing the Whole Experience](sellers-6.md) · [Experimentar](https://tecnicas-visuais-jogos.vercel.app/pt/design/sellers-6#jogar) | [Que ações cabem sob um polegar?](teste.md#alcance) |
+| <a name="sellers-7"></a>7 | [Creating Game Loops](sellers-7.md) · [Experimentar](https://tecnicas-visuais-jogos.vercel.app/pt/design/sellers-7#jogar) | [Que compra ajuda a pagar a próxima?](economia.md#ciclos) |
+| <a name="sellers-8"></a>8 | [Defining Game Parts](sellers-8.md) · [Experimentar](https://tecnicas-visuais-jogos.vercel.app/pt/design/sellers-8#jogar) | [Um comando pode disparar duas vezes?](atraso.md#fila) |
+| <a name="sellers-9"></a>9 | [Game Balance Methods](sellers-9.md) · [Experimentar](https://tecnicas-visuais-jogos.vercel.app/pt/design/sellers-9#jogar) | [Qual a chance de passar várias rodadas sem ganhar?](sorte.md#serie) |
+| <a name="sellers-10"></a>10 | [Game Balance Practice](sellers-10.md) · [Experimentar](https://tecnicas-visuais-jogos.vercel.app/pt/design/sellers-10#jogar) | [Quando a melhoria se paga?](sorte.md#preco) |
+| <a name="sellers-11"></a>11 | [Working as a Team](sellers-11.md) · [Experimentar](https://tecnicas-visuais-jogos.vercel.app/pt/design/sellers-11#jogar) | [Quem confere se o sinal acompanha a colisão?](teste.md#contrato) |
+| <a name="sellers-12"></a>12 | [Making Your Game Real](sellers-12.md) · [Experimentar](https://tecnicas-visuais-jogos.vercel.app/pt/design/sellers-12#jogar) | [O que nos faria abandonar este protótipo?](teste.md#tentativa) |
 
 <a name="swink"></a>
 ## Steve Swink
@@ -55,22 +55,22 @@ Swink acompanha o movimento desde o gesto da mão até a resposta na tela e a pr
 
 | # | Capítulo | O que investigar |
 | --- | --- | --- |
-| <a name="swink-1"></a>1 | [Defining Game Feel](swink-1.md) | [Dá vontade de dirigir de novo com a pista vazia?](teste.md#alcance) |
-| <a name="swink-2"></a>2 | [Game Feel and Human Perception](swink-2.md) | [O atraso veio do quadro ou da correção?](atraso.md#passo) |
-| <a name="swink-3"></a>3 | [The Game Feel Model of Interactivity](swink-3.md) | [Em que ponto a ação se perdeu?](atraso.md#previsao) |
-| <a name="swink-4"></a>4 | [Mechanics of Game Feel](swink-4.md) | [Em que fase ainda dá para cancelar?](atraso.md#fila) |
-| <a name="swink-5"></a>5 | [Beyond Intuition: Metrics for Game Feel](swink-5.md) | [O que medir quando a direção parece pesada?](teste.md#diagnostico) |
-| <a name="swink-6"></a>6 | [Input Metrics](swink-6.md) | [Quanto do gesto pequeno passa pela zona morta?](controle.md#eixo) |
-| <a name="swink-7"></a>7 | [Response Metrics](swink-7.md) | [O que muda na hora de soltar?](controle.md#freio) |
-| <a name="swink-8"></a>8 | [Context Metrics](swink-8.md) | [Quanto espaço sobra na curva?](controle.md#margem) |
-| <a name="swink-9"></a>9 | [Polish Metrics](swink-9.md) | [O sinal veio junto com o contato?](impacto.md#contato) |
-| <a name="swink-10"></a>10 | [Metaphor Metrics](swink-10.md) | [O acabamento faz o mesmo corpo parecer mais pesado?](impacto.md#peso) |
-| <a name="swink-11"></a>11 | [Rules Metrics](swink-11.md) | [Uma penalidade muda o caminho?](impacto.md#risco) |
-| <a name="swink-12"></a>12 | [Asteroids](swink-12.md) | [Para onde o corpo se move de fato?](controle.md#vetor) |
-| <a name="swink-13"></a>13 | [Super Mario Brothers](swink-13.md) | [Como o toque curto afeta o pouso?](controle.md#salto) |
-| <a name="swink-14"></a>14 | [Bionic Commando](swink-14.md) | [Dá para ver a saída antes de se comprometer?](controle.md#destino) |
-| <a name="swink-15"></a>15 | [Super Mario 64](swink-15.md) | [Uma marca no chão ajuda a perceber a profundidade?](controle.md#piso) |
-| <a name="swink-16"></a>16 | [Raptor Safari](swink-16.md) | [A mesma curva funciona em terreno solto?](controle.md#terreno) |
-| <a name="swink-17"></a>17 | [Principles of Game Feel](swink-17.md) | [Iniciantes e veteranos entendem o mesmo sinal?](impacto.md#contato) |
-| <a name="swink-18"></a>18 | [Games I Want to Make](swink-18.md) | [Regular o freio pode virar o desafio?](teste.md#alvo) |
-| <a name="swink-19"></a>19 | [The Future of Game Feel](swink-19.md) | [Um gesto mais preciso compensa o esforço?](teste.md#gesto) |
+| <a name="swink-1"></a>1 | [Defining Game Feel](swink-1.md) · [Experimentar](https://tecnicas-visuais-jogos.vercel.app/pt/design/swink-1#jogar) | [Dá vontade de dirigir de novo com a pista vazia?](teste.md#alcance) |
+| <a name="swink-2"></a>2 | [Game Feel and Human Perception](swink-2.md) · [Experimentar](https://tecnicas-visuais-jogos.vercel.app/pt/design/swink-2#jogar) | [O atraso veio do quadro ou da correção?](atraso.md#passo) |
+| <a name="swink-3"></a>3 | [The Game Feel Model of Interactivity](swink-3.md) · [Experimentar](https://tecnicas-visuais-jogos.vercel.app/pt/design/swink-3#jogar) | [Em que ponto a ação se perdeu?](atraso.md#previsao) |
+| <a name="swink-4"></a>4 | [Mechanics of Game Feel](swink-4.md) · [Experimentar](https://tecnicas-visuais-jogos.vercel.app/pt/design/swink-4#jogar) | [Em que fase ainda dá para cancelar?](atraso.md#fila) |
+| <a name="swink-5"></a>5 | [Beyond Intuition: Metrics for Game Feel](swink-5.md) · [Experimentar](https://tecnicas-visuais-jogos.vercel.app/pt/design/swink-5#jogar) | [O que medir quando a direção parece pesada?](teste.md#diagnostico) |
+| <a name="swink-6"></a>6 | [Input Metrics](swink-6.md) · [Experimentar](https://tecnicas-visuais-jogos.vercel.app/pt/design/swink-6#jogar) | [Quanto do gesto pequeno passa pela zona morta?](controle.md#eixo) |
+| <a name="swink-7"></a>7 | [Response Metrics](swink-7.md) · [Experimentar](https://tecnicas-visuais-jogos.vercel.app/pt/design/swink-7#jogar) | [O que muda na hora de soltar?](controle.md#freio) |
+| <a name="swink-8"></a>8 | [Context Metrics](swink-8.md) · [Experimentar](https://tecnicas-visuais-jogos.vercel.app/pt/design/swink-8#jogar) | [Quanto espaço sobra na curva?](controle.md#margem) |
+| <a name="swink-9"></a>9 | [Polish Metrics](swink-9.md) · [Experimentar](https://tecnicas-visuais-jogos.vercel.app/pt/design/swink-9#jogar) | [O sinal veio junto com o contato?](impacto.md#contato) |
+| <a name="swink-10"></a>10 | [Metaphor Metrics](swink-10.md) · [Experimentar](https://tecnicas-visuais-jogos.vercel.app/pt/design/swink-10#jogar) | [O acabamento faz o mesmo corpo parecer mais pesado?](impacto.md#peso) |
+| <a name="swink-11"></a>11 | [Rules Metrics](swink-11.md) · [Experimentar](https://tecnicas-visuais-jogos.vercel.app/pt/design/swink-11#jogar) | [Uma penalidade muda o caminho?](impacto.md#risco) |
+| <a name="swink-12"></a>12 | [Asteroids](swink-12.md) · [Experimentar](https://tecnicas-visuais-jogos.vercel.app/pt/design/swink-12#jogar) | [Para onde o corpo se move de fato?](controle.md#vetor) |
+| <a name="swink-13"></a>13 | [Super Mario Brothers](swink-13.md) · [Experimentar](https://tecnicas-visuais-jogos.vercel.app/pt/design/swink-13#jogar) | [Como o toque curto afeta o pouso?](controle.md#salto) |
+| <a name="swink-14"></a>14 | [Bionic Commando](swink-14.md) · [Experimentar](https://tecnicas-visuais-jogos.vercel.app/pt/design/swink-14#jogar) | [Dá para ver a saída antes de se comprometer?](controle.md#destino) |
+| <a name="swink-15"></a>15 | [Super Mario 64](swink-15.md) · [Experimentar](https://tecnicas-visuais-jogos.vercel.app/pt/design/swink-15#jogar) | [Uma marca no chão ajuda a perceber a profundidade?](controle.md#piso) |
+| <a name="swink-16"></a>16 | [Raptor Safari](swink-16.md) · [Experimentar](https://tecnicas-visuais-jogos.vercel.app/pt/design/swink-16#jogar) | [A mesma curva funciona em terreno solto?](controle.md#terreno) |
+| <a name="swink-17"></a>17 | [Principles of Game Feel](swink-17.md) · [Experimentar](https://tecnicas-visuais-jogos.vercel.app/pt/design/swink-17#jogar) | [Iniciantes e veteranos entendem o mesmo sinal?](impacto.md#contato) |
+| <a name="swink-18"></a>18 | [Games I Want to Make](swink-18.md) · [Experimentar](https://tecnicas-visuais-jogos.vercel.app/pt/design/swink-18#jogar) | [Regular o freio pode virar o desafio?](teste.md#alvo) |
+| <a name="swink-19"></a>19 | [The Future of Game Feel](swink-19.md) · [Experimentar](https://tecnicas-visuais-jogos.vercel.app/pt/design/swink-19#jogar) | [Um gesto mais preciso compensa o esforço?](teste.md#gesto) |

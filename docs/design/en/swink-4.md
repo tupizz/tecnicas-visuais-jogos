@@ -16,6 +16,8 @@ If steering resumes only at the end, the starting decision is what counts.
 If steering returns partway through, you still have a chance to dodge.
 Let the movement show when control returns.
 
+[Try it](https://tecnicas-visuais-jogos.vercel.app/design/swink-4#jogar)
+
 ## Worked example
 
 Our dash lasts 300 ms at 10 m/s.

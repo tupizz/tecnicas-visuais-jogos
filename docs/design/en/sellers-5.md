@@ -17,6 +17,8 @@ Repeat the same turn through a smaller opening.
 Then keep the opening and change only the steering.
 You can now tell which part took the risk out of the escape.
 
+[Try it](https://tecnicas-visuais-jogos.vercel.app/design/sellers-5#jogar)
+
 ## Worked example
 
 Suppose the promise is a narrow escape.

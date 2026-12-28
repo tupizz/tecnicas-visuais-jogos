@@ -15,6 +15,8 @@ A cheap machine can arrive so late that the game ends before it replaces the par
 To decide when to offer the purchase, count only rounds in which it will already be working.
 Show that time limit to the buyer.
 
+[Try it](https://tecnicas-visuais-jogos.vercel.app/design/sellers-10#jogar)
+
 ## Worked example
 
 Consider a single machine worth 2 units per productive turn.

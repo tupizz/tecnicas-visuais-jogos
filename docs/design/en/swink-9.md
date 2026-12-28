@@ -16,6 +16,8 @@ If the wheel stays in contact, flashing on every frame suggests repeated hits.
 Mark the start of contact once and reserve a continuous cue for sliding.
 Compare each cue’s timing with the moment the wheel meets the fence.
 
+[Try it](https://tecnicas-visuais-jogos.vercel.app/design/swink-9#jogar)
+
 ## Worked example
 
 A cart rests against a fence for 12 steps at 60 Hz, or 0.2 s.

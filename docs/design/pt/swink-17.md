@@ -16,6 +16,8 @@ Em uma, o freio muda de força sem aviso.
 Na outra, o portão muda de lugar à vista de todos.
 As duas exigem adaptação, mas só a segunda permite planejar a partir da frenagem que a pessoa já aprendeu.
 
+[Experimentar](https://tecnicas-visuais-jogos.vercel.app/pt/design/swink-17#jogar)
+
 ## Exemplo do guia
 
 Numa volta, faça o freio variar ao acaso entre 6 e 8 m/s².

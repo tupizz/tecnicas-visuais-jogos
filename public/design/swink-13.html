@@ -69,8 +69,12 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
       <a class="obra" href="/design#swink-13">Steve Swink · Chapter 13 · <span lang="en">Super Mario Brothers</span></a>
       <h2>From the chapter</h2><p data-leitura="ideia">Studying Super Mario Brothers, Swink shows how several small decisions combine in a jump. A running start can add height. Steering gets harder in the air. Letting go early cuts the climb while upward speed is still high enough. That is why a tap and a long press lead to different landings.</p>
       <p class="aplicacao">In our experiment a ball crosses a gap. Releasing as it rises cuts the climb and leaves less time to move forward. After the highest point, release no longer changes the landing. When designing a jump, show how long the player can still shorten it.</p>
-      <div class="demo" id="jogar" data-demo="swink-13" hidden></div>
+      <h2 class="demo-title">Try the guide’s simulation</h2>
+      <div id="jogar" class="playground">
+    <div class="demo" data-demo="swink-13" hidden></div>
     <script type="module" src="/design/jogar/swink-13.js"></script>
+    <noscript><p>The interactive version needs JavaScript. Follow the example below on paper.</p></noscript>
+  </div>
       <h2>Worked example</h2><p data-leitura="exemplo">Try the ball from the practice. It starts at 6 m/s up and 3 m/s across. Gravity is 10 m/s². In our model, releasing during ascent halves the upward speed once. A 60 ms tap lands short of a ledge 2.5 m away. A 240 ms press clears it by about 30 cm. Measure range where the ball returns to its launch height.</p>
       <figure class="saltos"><svg xmlns="http://www.w3.org/2000/svg" font-family="monospace" font-size="16" viewBox="0 0 340 184" width="340" height="184" aria-hidden="true">
       <rect width="340" height="184" fill="#102139"/>

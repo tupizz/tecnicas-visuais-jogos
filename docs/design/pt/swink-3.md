@@ -16,6 +16,8 @@ Para descobrir onde a correção se perdeu, marque quando o jogo recebeu o coman
 Se o carro já virou, aumentar a força da direção pode piorar o erro.
 O que falta é mostrar a curva a tempo.
 
+[Experimentar](https://tecnicas-visuais-jogos.vercel.app/pt/design/swink-3#jogar)
+
 ## Exemplo do guia
 
 Ajuste o freio dos dois carros para 8 m/s² e segure por 750 ms.

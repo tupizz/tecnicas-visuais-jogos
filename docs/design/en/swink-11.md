@@ -18,6 +18,8 @@ Scraping the wall with one part aboard can cost you the purchase.
 With two, one still arrives.
 Show the cargo and potential loss before the fork so drivers can decide whether saving time is worth it.
 
+[Try it](https://tecnicas-visuais-jogos.vercel.app/design/swink-11#jogar)
+
 ## Worked example
 
 The depot holds 5 units.

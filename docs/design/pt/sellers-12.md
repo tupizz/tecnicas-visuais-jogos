@@ -17,6 +17,8 @@ Primeiro observe se alguém consegue voltar para buscar outro passageiro sem aju
 Para saber se dá para produzir vinte rotas, peça a outra pessoa da equipe que construa a segunda e marque o tempo.
 Escolha o teste conforme a decisão que precisa tomar agora.
 
+[Experimentar](https://tecnicas-visuais-jogos.vercel.app/pt/design/sellers-12#jogar)
+
 ## Exemplo do guia
 
 Apresente um resgate em que um polegar guia o barco.

@@ -16,6 +16,8 @@ If the crash and flash repeat throughout contact, it can seem as though the enti
 Mark the loss, agree on the cues that belong with it and review the scene together.
 Then ask a player how many crates they lost.
 
+[Try it](https://tecnicas-visuais-jogos.vercel.app/design/sellers-11#jogar)
+
 ## Worked example
 
 A sound designer wants a heavy crash.

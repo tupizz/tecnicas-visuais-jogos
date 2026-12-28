@@ -16,6 +16,8 @@ Na nossa pista, a doca próxima rende uma encomenda e a distante rende duas, mas
 Agora frear cedo tem um preço.
 Ao desenhar a pista, deixe as duas docas e o perigo à vista enquanto ainda dá tempo de escolher.
 
+[Experimentar](https://tecnicas-visuais-jogos.vercel.app/pt/design/sellers-3#jogar)
+
 ## Exemplo do guia
 
 Na pista, o carro para em 8 m após um toque de 750 ms.

@@ -15,6 +15,8 @@ In our example the car has already moved ten centimetres when you see the previo
 If the gate leaves less room than that, you may still think you fit.
 Compare the position used to decide a collision with the one on screen at that moment.
 
+[Try it](https://tecnicas-visuais-jogos.vercel.app/design/swink-2#jogar)
+
 ## Worked example
 
 At 60 simulation steps per second a step lasts about 16.7 ms.

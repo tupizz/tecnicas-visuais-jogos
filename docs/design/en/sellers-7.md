@@ -17,6 +17,8 @@ More machines bring the next purchase closer.
 If growth takes off too early, compare raising the price with increasing consumption.
 A full warehouse can hide production that is still climbing.
 
+[Try it](https://tecnicas-visuais-jogos.vercel.app/design/sellers-7#jogar)
+
 ## Worked example
 
 Set the workshop to 6 units, production 4 and demand 4.

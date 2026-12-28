@@ -15,6 +15,8 @@ At our bend, a driver has to line up with a gate and decide whether to buy a shi
 If the offer vanishes during the turn, the driver may never see the price.
 Offer the same shield on the way out before concluding that nobody wants it.
 
+[Try it](https://tecnicas-visuais-jogos.vercel.app/design/sellers-4#jogar)
+
 ## Worked example
 
 Offer a shield for three coins for 2 s as a bend begins.

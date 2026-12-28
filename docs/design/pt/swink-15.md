@@ -16,6 +16,8 @@ Se a câmera vira no ar, manter o dedo parado pode desviar o salto para o lado.
 Experimente conservar a direção da saída até o pouso.
 Uma marca no chão ajuda a verificar onde o corpo vai cair.
 
+[Experimentar](https://tecnicas-visuais-jogos.vercel.app/pt/design/swink-15#jogar)
+
 ## Exemplo do guia
 
 Num teste em telhados, gire a visão 90° durante o salto.

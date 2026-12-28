@@ -19,6 +19,8 @@ A sobra que ela produz paga a próxima.
 Ao criar o jogo, pense em quem ficou atrás.
 Um serviço que pague uma peça daria a essa pessoa uma chance de alcançar a outra?
 
+[Experimentar](https://tecnicas-visuais-jogos.vercel.app/pt/design/sellers-1#jogar)
+
 ## Exemplo do guia
 
 No laboratório, produza e consuma 4 unidades por turno.

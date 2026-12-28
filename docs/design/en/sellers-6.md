@@ -15,6 +15,8 @@ Picture someone standing on a bus, one hand on the rail and a minute and a half 
 A brake in the far corner may require the occupied hand.
 Try braking on release and count how much of the trip remains for another run after restarting.
 
+[Try it](https://tecnicas-visuais-jogos.vercel.app/design/sellers-6#jogar)
+
 ## Worked example
 
 Design for a 90 s trip between stops.

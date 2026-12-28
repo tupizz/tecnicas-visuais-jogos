@@ -69,7 +69,12 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
       <a class="obra" href="/design#swink-15">Steve Swink · Chapter 15 · <span lang="en">Super Mario 64</span></a>
       <h2>From the chapter</h2><p data-leitura="ideia">In Super Mario 64, Swink treats the camera as something the player and the game control together. When the view turns, pushing forward can suddenly mean a different direction in the world. Even the order of two nearly simultaneous presses can select a different move.</p>
       <p class="aplicacao">Imagine jumping to the roof ahead. If the camera turns in midair, holding a finger still can send the jump sideways. Try keeping the takeoff direction until landing. A ground marker helps players check where the body will land.</p>
-
+      <h2 class="demo-title">Try the guide’s simulation</h2>
+      <div id="jogar" class="playground">
+    <div class="demo" data-demo="swink-15" hidden></div>
+    <script type="module" src="/design/jogar/swink-15.js"></script>
+    <noscript><p>The interactive version needs JavaScript. Follow the example below on paper.</p></noscript>
+  </div>
       <h2>Worked example</h2><p data-leitura="exemplo">In our rooftop test, rotate the view 90° during a jump. If the stick follows the current camera, a held forward command can now turn across the roof. Lock the takeoff frame until landing and it continues in the original direction. At 4 m/s the last 0.25 s can send the body 1 m along a different axis.</p>
 
 

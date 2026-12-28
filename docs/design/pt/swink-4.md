@@ -16,6 +16,8 @@ Se o jogo só permite virar quando a corrida termina, o que vale é a decisão d
 Se libera a direção no meio, ainda dá para escapar.
 Mostre pelo movimento quando a direção volta a responder.
 
+[Experimentar](https://tecnicas-visuais-jogos.vercel.app/pt/design/swink-4#jogar)
+
 ## Exemplo do guia
 
 Nossa arrancada dura 300 ms a 10 m/s.

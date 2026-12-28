@@ -95,52 +95,76 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
         </nav>
         <div><article id="previsao">
     <h2><a href="#previsao">Trace one press to the next decision</a></h2>
-    <div class="origem"><a href="/design/sellers-3">Read Sellers 3 →</a> <a href="/design/sellers-7">Read Sellers 7 →</a> <a href="/design/swink-3">Read Swink 3 →</a> <a href="/design/swink-17">Read Swink 17 →</a></div>
+    <div class="playground">
+    <div class="demo" data-demo="swink-3" hidden></div>
+    <script type="module" src="/design/jogar/swink-3.js"></script>
+    <noscript><p>The interactive version needs JavaScript. Follow the example below on paper.</p></noscript>
+  </div>
+    <details class="more"><summary>How to use this in a game</summary><div class="origem"><a href="/design/sellers-3">Read Sellers 3 →</a> <a href="/design/sellers-7">Read Sellers 7 →</a> <a href="/design/swink-3">Read Swink 3 →</a> <a href="/design/swink-17">Read Swink 17 →</a></div>
 
     <div class="trecho"><h3>From the reading</h3><p data-parte="ideia">A visible rule lets players predict what happens next. A delayed correction can start anywhere between intent and perception.</p></div>
     <div class="trecho"><h3>Try it</h3><p data-parte="fazer">Ask where the car should stop before the first run. For each press, log the device event, acceptance, first change in speed, visible cue, contact and next available choice. Use one clock and one command ID. Ask when the player decided to brake again.</p></div>
     <div class="trecho"><h3>Check</h3><p data-parte="teste">Hold for 750 ms. Add 200 ms to B. Both edges shift, so B still hits at 9 m, now at 1,950 ms. If the first response is prompt but the next choice is late, inspect the recovery or the reward schedule.</p></div>
     <div class="trecho"><h3>Watch for</h3><p data-parte="limite">These are simulated times. JavaScript cannot see the physical switch or the lit pixel. To estimate end-to-end latency, film both in the same high-speed shot and report the frame interval.</p></div>
 
+    </details>
     <div class="recursos"><a href="/glossario#loop">Game cycle ↗</a><a href="/glossario#cadencia">Even frame delivery ↗</a></div>
     <p class="proxima">Next question → <a href="/design/atraso#fila">Give a command one owner</a></p>
     <div class="origem"><a href="/design#sellers-3">Book index · Sellers 3</a> <a href="/design#sellers-7">Book index · Sellers 7</a> <a href="/design#swink-3">Book index · Swink 3</a> <a href="/design#swink-17">Book index · Swink 17</a></div>
   </article>
 <article id="fila">
     <h2><a href="#fila">Give a command one owner</a></h2>
-    <div class="origem"><a href="/design/sellers-8">Read Sellers 8 →</a> <a href="/design/swink-4">Read Swink 4 →</a> <a href="/design/swink-17">Read Swink 17 →</a></div>
+    <div class="playground">
+    <div class="demo" data-demo="sellers-8" hidden></div>
+    <script type="module" src="/design/jogar/sellers-8.js"></script>
+    <noscript><p>The interactive version needs JavaScript. Follow the example below on paper.</p></noscript>
+  </div>
+    <details class="more"><summary>How to use this in a game</summary><div class="origem"><a href="/design/sellers-8">Read Sellers 8 →</a> <a href="/design/swink-4">Read Swink 4 →</a> <a href="/design/swink-17">Read Swink 17 →</a></div>
 
     <div class="trecho"><h3>From the reading</h3><p data-parte="ideia">A verb can have preparation, execution and recovery. Each phase needs a rule for the next input.</p></div>
     <div class="trecho"><h3>Try it</h3><p data-parte="fazer">Try a spring launcher. Ready accepts a fresh press and lights the latch. During 120 ms of winding, allow aim and cancel. At launch, consume the ID once and emit one impulse. During 200 ms of recovery, queue only the first new press. Show a pending dot and clear it on cancellation or focus loss.</p></div>
     <div class="trecho"><h3>Check</h3><p data-parte="teste">Put durations in one configuration. Run three simulation steps in one frame, hold the key and count impulses by ID. Cancel at 119 ms for zero impulses. At 120 ms resolve launch before a tied cancel event and expect one.</p></div>
     <div class="trecho"><h3>Watch for</h3><p data-parte="limite">A long queue can launch after the player changes plans. A lit latch confirms receipt only.</p></div>
 
+    </details>
     <div class="recursos"><a href="/glossario#fsm">Finite state machine ↗</a><a href="/prompts#pulo">Prompt · Jump ↗</a></div>
     <p class="proxima">Next question → <a href="/design/atraso#passo">Separate simulation time from the picture</a></p>
     <div class="origem"><a href="/design#sellers-8">Book index · Sellers 8</a> <a href="/design#swink-4">Book index · Swink 4</a> <a href="/design#swink-17">Book index · Swink 17</a></div>
   </article>
 <article id="passo">
     <h2><a href="#passo">Separate simulation time from the picture</a></h2>
-    <div class="origem"><a href="/design/sellers-8">Read Sellers 8 →</a> <a href="/design/swink-2">Read Swink 2 →</a> <a href="/design/swink-3">Read Swink 3 →</a></div>
+    <div class="playground">
+    <div class="demo" data-demo="swink-2" hidden></div>
+    <script type="module" src="/design/jogar/swink-2.js"></script>
+    <noscript><p>The interactive version needs JavaScript. Follow the example below on paper.</p></noscript>
+  </div>
+    <details class="more"><summary>How to use this in a game</summary><div class="origem"><a href="/design/sellers-8">Read Sellers 8 →</a> <a href="/design/swink-2">Read Swink 2 →</a> <a href="/design/swink-3">Read Swink 3 →</a></div>
 
     <div class="trecho"><h3>From the reading</h3><p data-parte="ideia">Uneven frames can feel like sluggish steering. A human correction also takes time. Historical perception estimates cannot set a latency budget for this game.</p></div>
     <div class="trecho"><h3>Try it</h3><p data-parte="fazer">For a live world, accumulate frame time in seconds. While at least h = 1/60 s remains, advance one step and subtract h. Consume each timestamped edge on its first eligible step. Draw between the last two poses using remainder / h. The track here evaluates a closed formula directly at display time.</p></div>
     <div class="trecho"><h3>Check</h3><p data-parte="teste">Replay the same input at 30 and 120 Hz. Compare contact ticks, then compare frames with interpolation off and on. Log time spent recovering after one 100 ms stall.</p></div>
     <div class="trecho"><h3>Watch for</h3><p data-parte="limite">If only four steps fit per frame, a 100 ms gap leaves about two steps outstanding. Carry that debt or deliberately slow simulation and record the time discarded. Never extrapolate through a wall to hide it.</p></div>
     <aside aria-label="Related work"><p><a href="https://gafferongames.com/post/fix_your_timestep/">Glenn Fiedler ↗</a> · A fixed step can consume an accumulator. Catching up can itself overload a frame.</p><p><a href="https://docs.godotengine.org/en/stable/tutorials/physics/interpolation/physics_interpolation_introduction.html">Godot ↗</a> · Drawing between the previous and current states presents a world one tick in the past.</p></aside>
+    </details>
     <div class="recursos"><a href="/glossario#passo">Simulation step ↗</a><a href="/glossario#interpolacao">Motion between steps ↗</a><a href="/glossario#orcamento">Frame budget ↗</a></div>
     <p class="proxima">Next question → <a href="/design/controle#freio">Plot press, hold and release</a></p>
     <div class="origem"><a href="/design#sellers-8">Book index · Sellers 8</a> <a href="/design#swink-2">Book index · Swink 2</a> <a href="/design#swink-3">Book index · Swink 3</a></div>
   </article>
 <article id="pausa">
     <h2><a href="#pausa">Move the choice out of the turn</a></h2>
-    <div class="origem"><a href="/design/sellers-3">Read Sellers 3 →</a> <a href="/design/sellers-4">Read Sellers 4 →</a> <a href="/design/swink-11">Read Swink 11 →</a></div>
+    <div class="playground">
+    <div class="demo" data-demo="sellers-4" hidden></div>
+    <script type="module" src="/design/jogar/sellers-4.js"></script>
+    <noscript><p>The interactive version needs JavaScript. Follow the example below on paper.</p></noscript>
+  </div>
+    <details class="more"><summary>How to use this in a game</summary><div class="origem"><a href="/design/sellers-3">Read Sellers 3 →</a> <a href="/design/sellers-4">Read Sellers 4 →</a> <a href="/design/swink-11">Read Swink 11 →</a></div>
 
     <div class="trecho"><h3>From the reading</h3><p data-parte="ideia">A steering correction and a purchase compete for attention on different time scales.</p></div>
     <div class="trecho"><h3>Try it</h3><p data-parte="fazer">Offer a brake upgrade or a spare shield at the bend, then offer the same deal at a stop. Freeze world time and purchase expiry together. Keep prices, stock and the following bend fixed.</p></div>
     <div class="trecho"><h3>Check</h3><p data-parte="teste">Alternate order across players. Record misses, choice time and whether people can explain what they gave up. A change in recall with identical input timing points to attention.</p></div>
     <div class="trecho"><h3>Watch for</h3><p data-parte="limite">Pausing can remove intended pressure. In a shared world, try a sheltered area instead of stopping everyone.</p></div>
 
+    </details>
     <div class="recursos"><a href="/glossario#transicao">Animation transition ↗</a></div>
     <p class="proxima">Next question → <a href="/design/sorte#preco">Price the next choice</a></p>
     <div class="origem"><a href="/design#sellers-3">Book index · Sellers 3</a> <a href="/design#sellers-4">Book index · Sellers 4</a> <a href="/design#swink-11">Book index · Swink 11</a></div>

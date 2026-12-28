@@ -17,6 +17,8 @@ Ao soltar, ele ainda percorre um trecho até parar.
 Se o motorista sempre passa da vaga, observe quanto anda depois de soltar.
 Você pode encurtar esse trecho sem mudar a arrancada.
 
+[Experimentar](https://tecnicas-visuais-jogos.vercel.app/pt/design/swink-7#jogar)
+
 ## Exemplo do guia
 
 Na pista, segure por 750 ms.

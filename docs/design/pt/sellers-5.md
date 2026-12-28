@@ -17,6 +17,8 @@ Repita a mesma manobra numa abertura menor.
 Depois mantenha o portão e mude só a direção.
 Assim dá para saber o que tirou o risco da fuga.
 
+[Experimentar](https://tecnicas-visuais-jogos.vercel.app/pt/design/sellers-5#jogar)
+
 ## Exemplo do guia
 
 Imagine um jogo de fugas por um triz.

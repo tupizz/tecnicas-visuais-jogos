@@ -18,6 +18,8 @@ Raspar a parede com uma peça no carro pode acabar com a compra.
 Com duas, ainda sobra uma.
 Mostre a carga e a perda possível antes da bifurcação para que o motorista escolha se vale ganhar tempo.
 
+[Experimentar](https://tecnicas-visuais-jogos.vercel.app/pt/design/swink-11#jogar)
+
 ## Exemplo do guia
 
 Há 5 unidades no depósito.

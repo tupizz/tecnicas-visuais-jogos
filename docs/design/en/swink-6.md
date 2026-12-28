@@ -16,6 +16,8 @@ If a car turns on its own, a resting stick may still report a small offset.
 The dead zone is the area near centre that the game ignores.
 Widen it until the drift disappears and check that a deliberate gentle turn still works.
 
+[Try it](https://tecnicas-visuais-jogos.vercel.app/design/swink-6#jogar)
+
 ## Worked example
 
 A stick drifts 0.10 of its range at rest.

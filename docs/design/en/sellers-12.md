@@ -17,6 +17,8 @@ First watch whether a newcomer can turn back for a second passenger unaided.
 To find out whether twenty routes are feasible, ask a teammate to build the second one and time the work.
 Choose the test that answers the decision facing you now.
 
+[Try it](https://tecnicas-visuais-jogos.vercel.app/design/sellers-12#jogar)
+
 ## Worked example
 
 Pitch a rescue in which one thumb controls a boat.

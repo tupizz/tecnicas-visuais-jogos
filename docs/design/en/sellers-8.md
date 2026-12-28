@@ -16,6 +16,8 @@ Clear the request after takeoff.
 Holding can then extend a jump without starting a second one.
 Choose how early a press can count and try one just outside that window.
 
+[Try it](https://tecnicas-visuais-jogos.vercel.app/design/sellers-8#jogar)
+
 ## Worked example
 
 In our landing test, a press at tick 100 is valid for six more ticks at 60 Hz, or 100 ms.

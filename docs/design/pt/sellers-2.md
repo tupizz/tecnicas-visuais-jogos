@@ -19,6 +19,8 @@ Atrasar a primeira entrega adia também a próxima compra.
 Mostre o pedido e a data de chegada juntos.
 Quem vê apenas o estoque cair pode achar que precisa comprar outra vez.
 
+[Experimentar](https://tecnicas-visuais-jogos.vercel.app/pt/design/sellers-2#jogar)
+
 ## Exemplo do guia
 
 Comece a oficina com 6 unidades.

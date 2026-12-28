@@ -15,6 +15,8 @@ No nosso exemplo, o carro já andou dez centímetros quando aparece a imagem da 
 Se a folga no portão é menor que isso, a pessoa pode achar que ainda cabe.
 Compare a posição usada para decidir a batida com a que estava na tela naquele instante.
 
+[Experimentar](https://tecnicas-visuais-jogos.vercel.app/pt/design/swink-2#jogar)
+
 ## Exemplo do guia
 
 A 60 passos de simulação por segundo, cada passo dura cerca de 16,7 ms.

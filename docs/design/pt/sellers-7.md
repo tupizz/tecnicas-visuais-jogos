@@ -17,6 +17,8 @@ Quanto mais máquinas trabalham, mais cedo chega a próxima compra.
 Se a corrida dispara cedo demais, compare o efeito de encarecer a máquina com o de aumentar o consumo.
 Um depósito cheio pode esconder a produção que continua crescendo.
 
+[Experimentar](https://tecnicas-visuais-jogos.vercel.app/pt/design/sellers-7#jogar)
+
 ## Exemplo do guia
 
 Configure a oficina com saldo 6, produção 4 e demanda 4.

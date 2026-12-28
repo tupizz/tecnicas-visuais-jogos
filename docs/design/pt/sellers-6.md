@@ -15,6 +15,8 @@ Imagine alguém de pé no ônibus, com uma mão na barra e só um minuto e meio 
 Um freio no canto oposto da tela pode exigir a mão ocupada.
 Experimente frear ao soltar o polegar e conte quanto da viagem sobra para outra tentativa depois de recomeçar.
 
+[Experimentar](https://tecnicas-visuais-jogos.vercel.app/pt/design/sellers-6#jogar)
+
 ## Exemplo do guia
 
 Projete para um intervalo de 90 s entre paradas.

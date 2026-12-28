@@ -16,6 +16,8 @@ On one the brake changes strength without warning.
 On the other the gate moves in plain sight.
 Both require adaptation, but only the second lets players plan around the stop they have learned.
 
+[Try it](https://tecnicas-visuais-jogos.vercel.app/design/swink-17#jogar)
+
 ## Worked example
 
 On one lap, make the brake vary at random between 6 and 8 m/s².

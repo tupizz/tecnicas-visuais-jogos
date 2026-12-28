@@ -16,6 +16,8 @@ Se a roda continua encostada, repetir o clarão a cada imagem sugere várias bat
 Marque uma vez o início do contato e reserve um sinal contínuo para o atrito.
 Compare o momento em que cada sinal aparece com o encontro da roda e da cerca.
 
+[Experimentar](https://tecnicas-visuais-jogos.vercel.app/pt/design/swink-9#jogar)
+
 ## Exemplo do guia
 
 Um carrinho encosta numa cerca por 12 passos a 60 Hz, ou 0,2 s.

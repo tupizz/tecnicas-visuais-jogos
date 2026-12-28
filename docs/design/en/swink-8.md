@@ -16,6 +16,8 @@ Revealing a bend earlier gives them time to react.
 Widening the gate lets them stray farther from centre.
 Find out which is missing before adjusting the steering.
 
+[Try it](https://tecnicas-visuais-jogos.vercel.app/design/swink-8#jogar)
+
 ## Worked example
 
 A 2 m vehicle centred in a 3 m opening has 0.5 m per side.

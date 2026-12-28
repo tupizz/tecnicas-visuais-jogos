@@ -16,6 +16,8 @@ Se o estrondo e o clarão se repetem enquanto há contato, parece que toda a car
 Marque o instante da perda, combine quais sinais devem acompanhá-la e reveja a cena com a equipe.
 Depois pergunte a quem jogou quantas caixas perdeu.
 
+[Experimentar](https://tecnicas-visuais-jogos.vercel.app/pt/design/sellers-11#jogar)
+
 ## Exemplo do guia
 
 Quem cria o som quer uma batida forte.

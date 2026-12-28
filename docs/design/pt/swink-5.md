@@ -18,6 +18,8 @@ Depois restaure o freio e atrase só a resposta.
 Em um caso o carro vai mais longe, no outro começa a reagir mais tarde.
 Pergunte a quem dirigiu qual diferença chamou a atenção.
 
+[Experimentar](https://tecnicas-visuais-jogos.vercel.app/pt/design/swink-5#jogar)
+
 ## Exemplo do guia
 
 Use o mesmo toque de 750 ms e leve a parede a 16 m.

@@ -15,6 +15,8 @@ Na nossa curva, o motorista precisa mirar o portão e decidir se compra um escud
 Se a oferta some durante a manobra, talvez ele nem tenha visto o preço.
 Experimente oferecer o mesmo escudo na saída antes de concluir que ninguém o quer.
 
+[Experimentar](https://tecnicas-visuais-jogos.vercel.app/pt/design/sellers-4#jogar)
+
 ## Exemplo do guia
 
 Ofereça um escudo por três moedas durante 2 s na entrada da curva.

@@ -38,7 +38,8 @@
 .demo .hold{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none}
 .demo button[data-down]{background:var(--foreground);color:var(--background)}
 .design .demo .saved{font-size:14px;color:var(--muted-foreground);margin:6px 0}
-.design .demo+script+h2{margin-top:26px}
+.design .playground{scroll-margin-top:68px}
+.design .playground+h2{margin-top:26px}
 .design .demo .actions:empty{display:none}
 @media(max-width:600px){
   .demo .adjust{font-size:14px}
@@ -47,5 +48,5 @@
 }
 .leitura p.aplicacao{margin-top:14px}
 .demo[data-demo=sellers-12] button[data-act]:not([aria-pressed=true]){background:var(--secondary);color:var(--foreground);border-color:var(--campo)}
-.demo[data-demo=sellers-6] .actions:first-of-type,[data-demo=sellers-6] [data-act=layout]{flex-basis:100%}
+[data-demo=sellers-6] [data-act=layout]{flex-basis:100%}
 .demo[data-demo=sellers-6] .hold{margin-right:auto}

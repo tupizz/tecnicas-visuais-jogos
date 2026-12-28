@@ -17,6 +17,8 @@ Give both the same slide.
 If someone expected one to stop sooner, find out which detail led to that prediction.
 Decide whether to teach the rule by changing the picture or the motion.
 
+[Try it](https://tecnicas-visuais-jogos.vercel.app/design/swink-10#jogar)
+
 ## Worked example
 
 Give two boxes identical collision shapes.

@@ -16,6 +16,8 @@ Revelar uma curva mais cedo dá tempo para reagir.
 Alargar o portão permite um desvio maior.
 Descubra qual das duas coisas está faltando antes de mudar a direção.
 
+[Experimentar](https://tecnicas-visuais-jogos.vercel.app/pt/design/swink-8#jogar)
+
 ## Exemplo do guia
 
 Um veículo de 2 m centralizado numa abertura de 3 m tem 0,5 m de cada lado.

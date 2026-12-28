@@ -16,6 +16,8 @@ Nesta pista, tente parar no alvo regulando o freio.
 Se o carro passa da marca, aumente a força e repita o mesmo gesto.
 Quando a distância do erro fica visível, a pessoa consegue decidir quanto mudar em vez de tentar um número ao acaso.
 
+[Experimentar](https://tecnicas-visuais-jogos.vercel.app/pt/design/swink-18#jogar)
+
 ## Exemplo do guia
 
 Na pista, segure por 750 ms e pare em 8 m.

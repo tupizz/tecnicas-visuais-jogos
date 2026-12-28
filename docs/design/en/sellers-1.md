@@ -19,6 +19,8 @@ Its extra output pays for the next one.
 When you design the game, consider the player who fell behind.
 Would a job paying one part give them a way to catch up?
 
+[Try it](https://tecnicas-visuais-jogos.vercel.app/design/sellers-1#jogar)
+
 ## Worked example
 
 In the lab set production and demand to 4 per turn.

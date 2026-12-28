@@ -15,6 +15,8 @@ In our draw, winning once in four tries on average allows long runs without a pr
 Paying out every fourth try removes that long wait.
 Compare whole sessions before choosing between surprise and a guaranteed limit on waiting.
 
+[Try it](https://tecnicas-visuais-jogos.vercel.app/design/sellers-9#jogar)
+
 ## Worked example
 
 Suppose shields stop darts, darts interrupt drills and drills break shields.
