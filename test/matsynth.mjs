@@ -104,7 +104,7 @@ async function desktop(){
   assert.match(await p.evaluate(()=>navigator.clipboard.readText()),/5a34614fb7f1a9ef6c55a04848bae5c9c2a77e18/);
   await p.locator('[data-volta]').click();
   await p.waitForURL(base+'/#q=Matsynth');
-  await p.locator('#t-pbr h3 a').click();
+  await p.locator('#t-pbr .mais').click();
   await p.locator('.contexto .guia-mat').click();
   await p.waitForURL(base+'/matsynth');
   await p.locator('.principal [href="'+raiz+'/glossario"]').click();

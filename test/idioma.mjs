@@ -27,7 +27,7 @@ try{
   const p=await abrir(390);
   await p.goto(site+'/');
   await em(p,'/','en');
-  assert.equal(await p.title(),'Visual techniques for games');
+  assert.equal(await p.title(),'Game Development Library');
   // Endereços antigos com âncora abrem a mesma ficha.
   await p.goto(site+'/glossario#z-fighting');
   await p.locator('#z-fighting .conceito').waitFor();
@@ -84,16 +84,15 @@ try{
       else if(!raiz&&rota==='/')await t.goto(site+'/?lang=en');
       else await t.goto(site+raiz+rota);
       assert.equal(await lang(t),raiz?'pt-BR':'en');
-      if(['/','/glossario'].includes(rota))await t.locator('.laboratorio canvas').waitFor();
+      if(rota==='/glossario')await t.locator('.laboratorio canvas').waitFor();
       if(rota==='/prompts')await t.locator('#engine:enabled').waitFor();
       const problemas=await t.evaluate(()=>{
         const p=[];
         if(document.documentElement.scrollWidth>innerWidth)p.push('rolagem lateral '+document.documentElement.scrollWidth);
-        const topo=[...document.querySelector('.principal').children].map(e=>e.getBoundingClientRect());
+        const topo=[...document.querySelector('.principal').children].filter(e=>e.offsetWidth).map(e=>e.getBoundingClientRect());
         topo.forEach((r,i)=>{
           if(r.right>innerWidth||r.left<0)p.push('topo fora da tela '+i);
-          // As margens do botão de tema já invadem 6 px no celular.
-          if(i&&r.left<topo[i-1].right-7)p.push('topo sobreposto '+i);
+          if(topo.slice(0,i).some(a=>r.left<a.right&&r.right>a.left&&r.top<a.bottom&&r.bottom>a.top))p.push('topo sobreposto '+i);
         });
         for(const e of document.querySelectorAll('button,.principal a,.pe,.chip,.faixa a,.guia-mat,legend,h1,h2,h3')){
           if(e.offsetParent&&e.scrollWidth>e.clientWidth+1&&getComputedStyle(e).display!=='inline')p.push('cortado: '+e.textContent.trim().slice(0,50));

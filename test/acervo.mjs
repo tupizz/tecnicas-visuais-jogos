@@ -54,7 +54,7 @@ for (const [rota,html] of paginas) {
     if(!link.startsWith('/')&&!link.startsWith('#')) continue;
     if(link===outra)continue;
     let [arquivo,id]=link.split('#');
-    if(arquivo.endsWith('.jpg')||arquivo.endsWith('.js')||arquivo.endsWith('.css')) {
+    if(arquivo.endsWith('.webp')||arquivo.endsWith('.jpg')||arquivo.endsWith('.js')||arquivo.endsWith('.css')) {
       assert(fs.statSync(new URL('../public'+arquivo,import.meta.url)).size>0,link);
       continue;
     }

@@ -19,7 +19,7 @@ export async function descobrir(p,site,evidencias,captura){
   for(const [sigla,id] of [['AA','aa'],['AO','ao'],['UV','splat'],['GI','gi'],['PBR','pbr']]){
     await campo.fill(sigla);
     assert(await p.locator('#t-'+id).isVisible(),sigla);
-    if(sigla==='AO')assert.equal(await p.locator('.acertos a:visible').first().getAttribute('href'),raiz+'/glossario#ssao');
+    if(sigla==='AO')assert.equal(await p.locator('[data-termo]:visible a').first().getAttribute('href'),raiz+'/glossario#ssao');
   }
   // Relatos nas duas línguas chegam à mesma ficha, qualquer que seja a língua da página.
   for(const [q,id,link] of [
@@ -34,7 +34,7 @@ export async function descobrir(p,site,evidencias,captura){
     assert.equal(await primeiro(),'t-'+id,q);
     assert.equal(await p.locator('.convite').getAttribute('href'),raiz+'/prompts#'+link,q);
   }
-  assert.equal(await p.locator('.acertos a:visible').first().getAttribute('href'),raiz+'/glossario#z-fighting');
+  assert.equal(await p.locator('[data-termo]:visible a').first().getAttribute('href'),raiz+'/glossario#z-fighting');
   await captura(p,'busca');
   await selecionar('.convite');
   await p.waitForURL(base+'/prompts#piso');
@@ -106,14 +106,21 @@ export async function descobrir(p,site,evidencias,captura){
   await selecionar('#z-fighting a[href="'+raiz+'/prompts#piso"]');
   await p.waitForURL(base+'/prompts#piso');
   await ir('/');
+  await selecionar('#filtros summary');
   await p.selectOption('#objetivo','s12');
   assert.equal(await p.locator('.card:visible').count(),3);
   await p.selectOption('#custo','1');
   assert(await p.locator('#t-vento').isVisible());
+  await selecionar('#filtros summary');
   await selecionar('#limpar');
   await campo.fill(l('shadow','sombra'));
+  await selecionar('#filtros summary');
   await p.selectOption('#area','l');
+  await selecionar('#filtros summary');
   const url=p.url();
+  // The first two compact rows fit a full phone screen. Exercise a shorter viewport, too.
+  const original=p.viewportSize();
+  await p.setViewportSize({...original,height:390});
   const alvo=p.locator('#t-pcss .mais');
   await alvo.scrollIntoViewIfNeeded();
   const y=await p.evaluate(()=>scrollY);
@@ -125,6 +132,7 @@ export async function descobrir(p,site,evidencias,captura){
   await p.waitForFunction(altura=>Math.abs(scrollY-altura)<8,y);
   assert.equal(await campo.inputValue(),l('shadow','sombra'));
   assert.equal(await p.inputValue('#area'),'l');
+  await p.setViewportSize(original);
   await selecionar('#limpar');
   assert.equal(await p.locator('.card:visible').count(),59);
   evidencias.cenarios.push('Termo por nome, sigla, relato, acento e âncora. Volta à definição aberta e à busca por sombra com filtro e posição restaurados.');
