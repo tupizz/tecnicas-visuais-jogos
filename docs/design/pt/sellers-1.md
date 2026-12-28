@@ -7,10 +7,17 @@ Michael Sellers · [Advanced Game Design: A Systems Approach](https://www.pearso
 
 ## Do capítulo
 
-Uma peça pode funcionar como previsto e ainda assim o conjunto surpreender.
-Sellers contrasta o estudo de cada parte isolada com o das relações ao longo do tempo.
-Examinar a fábrica explica quanto ela produz.
-Acompanhar o que financia a próxima fábrica explica por que duas oficinas com o mesmo equipamento seguem caminhos diferentes.
+Sellers chama de sistema um conjunto de partes que afetam umas às outras.
+Para entender uma partida, siga o efeito de uma ação até a próxima escolha.
+Às vezes uma pequena vantagem muda até o que cada pessoa pode fazer.
+É assim que aparece um resultado que nenhuma regra, sozinha, anuncia.
+
+Na nossa oficina, uma máquina custa seis peças.
+Quem começa com cinco peças entrega tudo o que produz e nunca junta a sexta.
+Quem começa com seis pode trocá-las por uma máquina.
+A sobra que ela produz paga a próxima.
+Ao criar o jogo, pense em quem ficou atrás.
+Um serviço que pague uma peça daria a essa pessoa uma chance de alcançar a outra?
 
 ## Exemplo do guia
 

@@ -7,10 +7,14 @@ Steve Swink · [Game Feel: A Game Designer’s Guide to Virtual Sensation](https
 
 ## From the chapter
 
-Swink connects predictability and immediate response to mastery.
-An accessible action can gain depth as players discover new uses.
-Novelty, appealing feedback and organic motion still need to work together.
-A surprising result that contradicts yesterday’s input can undermine the sense that a skilled move was yours.
+Swink ties mastery to seeing a prompt response and being able to predict what a gesture will do.
+A simple action gains depth when players discover new uses for it.
+Movement, sound and image help when they confirm the same rule.
+
+Compare two laps.
+On one the brake changes strength without warning.
+On the other the gate moves in plain sight.
+Both require adaptation, but only the second lets players plan around the stop they have learned.
 
 ## Worked example
 

@@ -67,9 +67,10 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
 <h1>When does the second machine arrive?</h1><div class="leitura sellers">
     <article>
       <a class="obra" href="/design#sellers-2">Michael Sellers · Chapter 2 · <span lang="en">Defining Systems</span></a>
+      <h2>From the chapter</h2><p data-leitura="ideia">Sellers starts by asking what you count as part of a system. Stock is what you have now. Flow is how much comes in or goes out each round. A purchase takes parts out of storage immediately but may raise production much later. That wait affects the player’s next decision.</p>
+      <p class="aplicacao">Imagine a shop that ships everything it makes each day. Only a new machine can produce the surplus to pay for another. A late delivery also delays the next purchase. Show the order and its arrival date together. Seeing only the stock drop can lead a player to order twice.</p>
       <div class="demo" id="jogar" data-demo="sellers-2" hidden></div>
     <script type="module" src="/design/jogar/sellers-2.js"></script>
-      <h2>From the chapter</h2><p data-leitura="ideia">Sellers draws a boundary around each part of a system. A stock holds a quantity. A flow changes it over time. A source supplies it, a sink consumes it and a converter turns it into something else. A decision determines which path a unit takes. Count only the warehouse and a purchase looks like a loss. Include the factory and the same payment buys future capacity.</p>
       <h2>Worked example</h2><p data-leitura="exemplo">Start the workshop with 6 units. It produces 4 and uses 4 per turn. The workshop automatically orders one machine whenever at least 6 units remain after consumption. It spends all 6 in turn 1. From turn 2 the machine adds 2 units per turn. It buys again in turn 4. Add two full turns of waiting and the first machine only starts in turn 4. The second purchase moves to turn 6 and delivery to turn 9 instead of 5.</p>
 
       <table>

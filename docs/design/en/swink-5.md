@@ -7,10 +7,16 @@ Steve Swink · [Game Feel: A Game Designer’s Guide to Virtual Sensation](https
 
 ## From the chapter
 
-Swink separates quantities that can be measured directly from judgments people make while playing.
-He proposes six places to look.
-A stiff trigger belongs to input, a long stop to response and a tight road to context.
-An impact sound, a truck silhouette and a cargo penalty point to polish, metaphor and rules.
+“Heavy” might describe a stiff button or a car that takes a long way to stop.
+Swink separates six clues.
+Look at the device, the game’s response, the surrounding space, impact effects, what appearances suggest and what the rules put at stake.
+A measurement can explain a cause without telling you what a person felt.
+
+Drive the same course twice.
+First weaken the brake.
+Then restore the brake and delay only the response.
+In one case the car goes farther, in the other it starts responding later.
+Ask drivers which difference they noticed.
 
 ## Worked example
 

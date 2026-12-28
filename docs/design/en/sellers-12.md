@@ -7,12 +7,15 @@ Michael Sellers · [Advanced Game Design: A Systems Approach](https://www.pearso
 
 ## From the chapter
 
-Sellers follows a game from a pitch to release.
-A pitch makes a case to a particular audience.
-A prototype tests an uncertain interaction.
-A vertical slice shows a representative piece at intended quality.
-A convincing slice can hide the cost of building the rest.
-Testing continues as production shifts from proving the core to checking the whole.
+Sellers follows an idea through release.
+A pitch explains why someone would want to play.
+A prototype is a small working version built to answer a question.
+One finished level shows the quality you can reach, but it may have taken more time than you can spend on each later level.
+
+Imagine a level where a boat rescues a passenger.
+First watch whether a newcomer can turn back for a second passenger unaided.
+To find out whether twenty routes are feasible, ask a teammate to build the second one and time the work.
+Choose the test that answers the decision facing you now.
 
 ## Worked example
 

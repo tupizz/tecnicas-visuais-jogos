@@ -7,11 +7,16 @@ Steve Swink · [Game Feel: A Game Designer’s Guide to Virtual Sensation](https
 
 ## Do capítulo
 
-Swink distingue o objetivo que dirige a atenção, a função de um objeto na situação e suas propriedades locais.
-Uma missão de entrega chama a atenção para uma caixa.
-Carregá-la dá sentido a um atalho.
-A resistência da caixa determina se raspar na parede importa.
-Com a mesma direção, a volta pode exigir muito mais cuidado.
+Swink mostra como as regras mudam o sentido de um gesto.
+A meta diz onde prestar atenção.
+A situação dá valor a um objeto.
+A regra de contato decide o que se pode perder.
+Na volta de uma entrega, a mesma curva parece mais arriscada se a última caixa é indispensável.
+
+Nosso depósito tem cinco peças e a máquina custa seis.
+Raspar a parede com uma peça no carro pode acabar com a compra.
+Com duas, ainda sobra uma.
+Mostre a carga e a perda possível antes da bifurcação para que o motorista escolha se vale ganhar tempo.
 
 ## Exemplo do guia
 

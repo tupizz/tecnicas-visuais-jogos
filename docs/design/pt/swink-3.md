@@ -7,17 +7,20 @@ Steve Swink · [Game Feel: A Game Designer’s Guide to Virtual Sensation](https
 
 ## Do capítulo
 
-Swink acompanha a intenção pelos músculos, dispositivo, processamento e mundo simulado.
-A imagem ou o som devolvem o resultado aos sentidos.
-A intenção seguinte depende desse retorno.
-Registrar o botão conta só parte da história.
-Um comando aceito pode parecer perdido se ninguém perceber sua consequência.
+Você vira para desviar, o carro parece seguir reto e você vira mais.
+Quando a imagem finalmente muda, o carro já passou do ponto.
+Swink acompanha a viagem de ida e volta de uma ação.
+O controle registra o gesto, o jogo decide como reagir e a imagem ou o som orienta a escolha seguinte.
+
+Para descobrir onde a correção se perdeu, marque quando o jogo recebeu o comando, quando o carro mudou de rumo e quando isso apareceu na tela.
+Se o carro já virou, aumentar a força da direção pode piorar o erro.
+O que falta é mostrar a curva a tempo.
 
 ## Exemplo do guia
 
-Na pista, ajuste B para 8 m/s² e segure por 750 ms.
+Ajuste o freio dos dois carros para 8 m/s² e segure por 750 ms.
 Os dois carros param em 8 m após 1,75 s.
-Acrescente 200 ms de atraso em B.
+Acrescente 200 ms de atraso no segundo carro.
 A parada passa para 1,95 s na mesma marca porque tanto o início quanto o fim do gesto se deslocam.
 
 ## Decisão de projeto

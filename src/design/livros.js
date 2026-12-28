@@ -3,7 +3,8 @@ import { l } from '../textos.js';
 // Uma entrada por capítulo. O último campo é a pergunta de projeto do guia.
 export const livros=[
   {
-    id:'sellers',autor:'Michael Sellers',nome:'Advanced Game Design: A Systems Approach',
+    id:'sellers',resumo:l('Follow one choice to see how rules work together. Sellers connects the parts of a game to the experience of playing it and the work of building it together.',
+      'Acompanhe uma escolha para entender como as regras se combinam. Sellers liga as peças do jogo à experiência de quem joga e ao trabalho da equipe que o cria.'),autor:'Michael Sellers',nome:'Advanced Game Design: A Systems Approach',
     edicao:l('Addison-Wesley, first edition','Addison-Wesley, primeira edição'),
     ficha:'https://www.pearson.com/en-us/subject-catalog/p/advanced-game-design-a-systems-approach/P200000009594',
     capitulos:[
@@ -22,7 +23,8 @@ export const livros=[
     ]
   },
   {
-    id:'swink',autor:'Steve Swink',nome:"Game Feel: A Game Designer’s Guide to Virtual Sensation",
+    id:'swink',resumo:l('Why is a turn satisfying in one game and awkward in another? Swink follows the movement from your hand to the screen and back to your next correction.',
+      'Por que fazer uma curva dá gosto em um jogo e é tão difícil em outro? Swink acompanha o movimento desde o gesto da mão até a resposta na tela e a próxima correção.'),autor:'Steve Swink',nome:"Game Feel: A Game Designer’s Guide to Virtual Sensation",
     edicao:l('CRC Press, first edition, 2008','CRC Press, primeira edição, 2008'),
     ficha:'https://www.routledge.com/Game-Feel/Swink/p/book/9780123743282',
     indice:'https://books.google.com/books/about/Game_Feel.html?id=3oFjDwAAQBAJ',

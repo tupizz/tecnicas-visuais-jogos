@@ -7,9 +7,14 @@ Steve Swink · [Game Feel: A Game Designer’s Guide to Virtual Sensation](https
 
 ## From the chapter
 
-Swink distinguishes sensing richer movements from interpreting what a player meant.
-His discussion of motion controllers and haptic devices combines observations about the hardware he tried with speculation about future control.
-More data can describe subtler intent or simply expose more unintentional movement.
+Looking ahead, Swink distinguishes sensing a movement from interpreting intent.
+A sensitive device picks up a careful correction and an unintended tremor alike.
+A response felt in the hand may help guide the next gesture.
+The chapter mixes observations of devices of its time with possibilities for the future.
+
+Our drawing on glass stands in for tilting a steering wheel.
+If a short turn steers all the way, a small error also moves the car more.
+Compare two settings and check whether you can still make a sharp turn while staying precise on straights.
 
 ## Worked example
 

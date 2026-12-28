@@ -3,13 +3,13 @@ import {t} from './ui.js';
 import {label,line,dot,rect,group,times,blue,gold,mint,white} from './cena.js';
 
 const choices=[
-  ['test',t('Convidar estreantes','Invite newcomers')],
+  ['test',t('Testar com quem nunca jogou','Test with first-time players')],
   ['art',t('Finalizar a cena','Finish the art')],
-  ['copy',t('Criar outra curva','Build a second bend')]
+  ['copy',t('Cronometrar uma nova rota','Time a new route')]
 ];
 lab('sellers-12',{
-  goal:t('O barco já faz uma curva. Você tem dois dias para decidir se vale criar mais fases. Escolha até duas tarefas de um dia. Toque de novo para trocar.',
-    'Your boat can round one bend. You have two days to decide whether to make more levels. Pick up to two one-day tasks. Tap again to remove one.'),
+  goal:t('Um barco resgata um passageiro. Você tem dois dias para decidir se cria mais vinte rotas. Escolha até duas tarefas de um dia. Toque de novo para trocar.',
+    'A boat rescues a passenger. You have two days to decide whether to build twenty more routes. Pick up to two one-day tasks. Tap again to remove one.'),
   initial:{plan:[],full:false},buttons:choices,
   change(s,key){
     const idx=s.plan.indexOf(key);
@@ -25,11 +25,11 @@ lab('sellers-12',{
       line(course,art?'#debe87':'#47617d',55)+line(course,art?'#206e91':'#22334d',46)+line(course,blue,2,'6 6')+
       boat+dot(165,35,9,gold)+dot(165,35,5,'#173650')+
       (test?label(258,104,t('1ª tentativa','First try'),mint):'')+
-      choices.map(([k,title],i)=>label(60+120*i,148,(plan.includes(k)?'✓ ':'')+title,plan.includes(k)?mint:white,'middle',11)).join('');
+      choices.map(([k],i)=>label(60+120*i,148,(plan.includes(k)?'✓ ':'')+[t('Resgate','Rescue'),t('Arte','Art'),t('Tempo','Time')][i],plan.includes(k)?mint:white,'middle',14)).join('');
     const proof=[
-      test?t('Observe quem volta para o segundo resgate.','Watch who returns for a second rescue.'):t('Ainda falta observar quem joga pela primeira vez.','First-time players remain untested.'),
-      copy?t('Cronometre a segunda curva.','Time the second build.'):t('O custo de repetir a curva segue em aberto.','The cost of another bend is unknown.'),
-      art&&test?t('Compare se avistam o passageiro nas duas versões.','Compare whether players spot the passenger in both versions.'):art?t('A arte pronta não comprova que alguém viu o passageiro.','Finished art alone cannot show that anyone saw the passenger.'):''
+      test?t('Observe se alguém volta sem ajuda para o segundo resgate.','Watch who returns for a second rescue.'):t('Ainda falta observar quem joga pela primeira vez.','First-time players remain untested.'),
+      copy?t('O tempo da nova rota ajuda a estimar o trabalho das outras.','Use the new route’s build time to estimate the workload.'):t('O custo de repetir a curva segue em aberto.','The cost of another bend is unknown.'),
+      art&&test?t('Compare se avistam o passageiro nas duas versões.','Compare whether players spot the passenger in both versions.'):art?t('A arte pronta não comprova que alguém viu o passageiro.','Finished art alone cannot show that anyone saw the passenger.'):t('Falta conferir se a arte final deixa o passageiro à vista.','The passenger’s visibility in the finished art remains untested.')
     ];
     return [picture,(full?t('Retire uma tarefa para liberar um dia. ','Remove a task to free a day. '):'')+
       plan.length+t('/2 dias. ','/2 days. ')+proof.join(' ').trim()];

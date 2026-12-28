@@ -7,16 +7,20 @@ Steve Swink · [Game Feel: A Game Designer’s Guide to Virtual Sensation](https
 
 ## From the chapter
 
-Swink follows an intention through muscles, device, processing and simulated world, then through the display or speakers and back to the senses.
-The next intention depends on what comes back.
-Recording a button event tells only part of the story.
-An accepted command can look lost if its consequence is invisible.
+You steer around an obstacle, the car seems to keep going straight and you turn harder.
+When the picture finally changes, you have overshot.
+Swink follows an action out and back.
+The device registers a gesture, the game decides how to respond and the picture or sound guides your next choice.
+
+To find the missing correction, mark when the game received the command, when the car changed course and when that appeared on screen.
+If the car has already turned, stronger steering may make the mistake worse.
+The driver needs to see the turn sooner.
 
 ## Worked example
 
-In the lab, set B to 8 m/s² and hold for 750 ms.
+Give two cars the same brake strength of 8 m/s² and hold for 750 ms.
 Both cars stop at 8 m after 1.75 s.
-Add 200 ms of delay to B.
+Add 200 ms of delay to the second car.
 It stops at 1.95 s at the same mark because press and release move together.
 
 ## Design decision

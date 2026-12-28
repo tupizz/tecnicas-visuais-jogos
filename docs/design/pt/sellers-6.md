@@ -7,9 +7,13 @@ Michael Sellers · [Advanced Game Design: A Systems Approach](https://www.pearso
 
 ## Do capítulo
 
-No documento de conceito de Sellers, a experiência pretendida orienta as escolhas de público, plataforma e atividade central.
-Uma restrição ajuda a selecionar ideias e revela contradições.
-Um jogo que promete o prazer de um pouso rápido e preciso precisa deixar os comandos ao alcance do público nesse momento.
+Sellers propõe descrever a experiência inteira antes de escolher os detalhes.
+Quem vai jogar, onde e por quanto tempo?
+As respostas ajudam a equipe a decidir o que cabe na ideia e a perceber quando duas boas propostas se atrapalham.
+
+Imagine alguém de pé no ônibus, com uma mão na barra e só um minuto e meio até o ponto.
+Um freio no canto oposto da tela pode exigir a mão ocupada.
+Experimente frear ao soltar o polegar e conte quanto da viagem sobra para outra tentativa depois de recomeçar.
 
 ## Exemplo do guia
 

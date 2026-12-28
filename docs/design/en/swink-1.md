@@ -7,11 +7,14 @@ Steve Swink · [Game Feel: A Game Designer’s Guide to Virtual Sensation](https
 
 ## From the chapter
 
-Swink uses game feel in a specific sense.
-The player continuously controls an object, encounters a simulated space and reads effects that emphasize those encounters.
-Steering in a featureless field gives little evidence of motion.
-A post rushing past the window anchors speed.
-A scrape tells the hand where the body ends.
+Swink traces the feeling of controlling something on screen to three things working together.
+You adjust motion as it happens, encounter boundaries in the game world and receive cues that emphasize those encounters.
+Each response helps your hand learn where the vehicle fits.
+
+Picture driving along an unmarked road.
+Speed is hard to judge.
+Posts passing the window give you a reference and a spark tells you when the side touches a wall.
+Before speeding up the car, give drivers something to judge motion against.
 
 ## Worked example
 

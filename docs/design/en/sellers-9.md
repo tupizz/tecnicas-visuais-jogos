@@ -7,11 +7,13 @@ Michael Sellers · [Advanced Game Design: A Systems Approach](https://www.pearso
 
 ## From the chapter
 
-Sellers distinguishes designer judgment, player reports, analysis of play and mathematical models.
-They answer different questions.
-In chapter 9 he calls a circular set of counters transitive balance and uses intransitive balance for unequal power offset by costs.
-Ian Schreiber calls the circular relation intransitive.
-Write down who beats whom before comparing advice.
+A contest can feel unfair even when the odds even out over many games.
+Sellers compares four ways to investigate balance.
+Designers make predictions, players describe the experience, records show what happened and mathematics describes how often the rules could produce it.
+
+In our draw, winning once in four tries on average allows long runs without a prize.
+Paying out every fourth try removes that long wait.
+Compare whole sessions before choosing between surprise and a guaranteed limit on waiting.
 
 ## Worked example
 
@@ -20,6 +22,9 @@ Equal use by opponents gives each tool one win in three encounters, including ti
 If 60% bring darts and only 10% bring drills, the shield wins 60% and loses 10%.
 The rules stayed fixed.
 Exposure changed.
+Sellers calls a circular advantage transitive and uses intransitive for differences in power offset by cost.
+Ian Schreiber calls the circular case intransitive.
+Write down who beats whom first.
 
 | 4 consecutive misses in 16 tries | First 4 | Anywhere |
 | --- | --- | --- |

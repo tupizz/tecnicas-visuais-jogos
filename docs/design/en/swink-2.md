@@ -7,10 +7,13 @@ Steve Swink · [Game Feel: A Game Designer’s Guide to Virtual Sensation](https
 
 ## From the chapter
 
-Swink describes a cycle of seeing, deciding and moving.
-The player uses the visible result to correct an action already in progress.
-The impression of continuous motion and the impression of an immediate response can come apart.
-Smooth pictures can still show a steering change too late to guide the next correction.
+As you round a bend, you look, decide how far to turn and move your hand.
+Even while turning, you look for the result to correct your course.
+Swink explains why a sequence of pictures can look continuous yet arrive too late to guide that correction.
+
+In our example the car has already moved ten centimetres when you see the previous position.
+If the gate leaves less room than that, you may still think you fit.
+Compare the position used to decide a collision with the one on screen at that moment.
 
 ## Worked example
 

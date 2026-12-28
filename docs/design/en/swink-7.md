@@ -7,13 +7,15 @@ Steve Swink · [Game Feel: A Game Designer’s Guide to Virtual Sensation](https
 
 ## From the chapter
 
-Swink borrows the ADSR envelope to describe how a parameter responds over time.
-Attack reaches a peak.
-Decay settles toward a sustained value.
-Release starts when the input ends.
-A phase can be absent.
-Plot speed and position separately.
-Speed may return to zero while position stays far from the starting point.
+Swink describes a response as a change over time.
+It can rise to a peak, drop a little, hold steady while a button stays down and fade on release.
+The terms attack, decay, sustain and release give us ADSR.
+Some actions skip a phase.
+
+Our car accelerates to its limit and holds that speed.
+When you let go, it still travels some distance before stopping.
+If drivers keep overshooting a parking spot, check how far they roll after release.
+You can shorten that stretch without changing the start.
 
 ## Worked example
 

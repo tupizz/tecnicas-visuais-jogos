@@ -7,11 +7,14 @@ Steve Swink · [Game Feel: A Game Designer’s Guide to Virtual Sensation](https
 
 ## Do capítulo
 
-Swink usa game feel num sentido específico.
-A pessoa controla um objeto em tempo real, interage com um espaço simulado e percebe efeitos que ressaltam esses encontros.
-Dirigir num campo vazio dá poucas pistas de movimento.
-Um poste passando pela janela revela a velocidade.
-Uma raspada ensina à mão onde termina a carroceria.
+Para Swink, a sensação de controlar algo na tela nasce de três coisas que trabalham juntas.
+Você ajusta o movimento enquanto ele acontece, encontra limites no mundo do jogo e recebe sinais que dão força ao encontro.
+A mão aprende onde o veículo cabe porque cada tentativa traz uma resposta.
+
+Imagine dirigir por uma estrada sem marcas.
+É difícil julgar a velocidade.
+Postes que passam pela janela dão uma referência e uma faísca mostra quando a lateral encosta no muro.
+Antes de acelerar o carro, experimente dar a quem dirige algo pelo qual medir o movimento.
 
 ## Exemplo do guia
 

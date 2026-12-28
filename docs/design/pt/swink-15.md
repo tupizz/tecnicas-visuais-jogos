@@ -7,10 +7,14 @@ Steve Swink · [Game Feel: A Game Designer’s Guide to Virtual Sensation](https
 
 ## Do capítulo
 
-Swink trata a câmera de Super Mario 64 como outro objeto de controle compartilhado.
-Os ajustes automáticos mudam como a direção da alavanca se traduz na cena.
-Ele também aponta que comandos quase simultâneos podem selecionar movimentos diferentes.
-As duas ambiguidades podem causar um pouso errado.
+Na análise de Super Mario 64, Swink trata a câmera como algo que o jogo e a pessoa controlam juntos.
+Quando a vista gira, empurrar para a frente pode passar a significar outra direção no cenário.
+Até a ordem de dois toques quase simultâneos pode mudar a ação escolhida.
+
+Imagine saltar para o telhado à frente.
+Se a câmera vira no ar, manter o dedo parado pode desviar o salto para o lado.
+Experimente conservar a direção da saída até o pouso.
+Uma marca no chão ajuda a verificar onde o corpo vai cair.
 
 ## Exemplo do guia
 

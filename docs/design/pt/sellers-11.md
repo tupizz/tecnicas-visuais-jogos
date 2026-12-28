@@ -7,9 +7,14 @@ Michael Sellers · [Advanced Game Design: A Systems Approach](https://www.pearso
 
 ## Do capítulo
 
-Sellers situa a pessoa dentro da equipe e a equipe dentro de uma organização maior.
-Uma visão comum permite que áreas diferentes julguem a mesma mudança.
-Divergir com franqueza importa quando cada entrega passa na própria verificação e ainda assim o jogador entende o resultado errado.
+Para Sellers, uma equipe precisa concordar sobre o que a pessoa deve entender ao jogar.
+Arte, som e regras podem funcionar bem em separado e juntas contar histórias diferentes.
+Quando há desacordo, um trecho da partida dá à equipe algo concreto para discutir.
+
+Nosso carrinho raspa no muro e perde uma caixa.
+Se o estrondo e o clarão se repetem enquanto há contato, parece que toda a carga sumiu.
+Marque o instante da perda, combine quais sinais devem acompanhá-la e reveja a cena com a equipe.
+Depois pergunte a quem jogou quantas caixas perdeu.
 
 ## Exemplo do guia
 

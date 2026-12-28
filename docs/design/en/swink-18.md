@@ -7,10 +7,14 @@ Steve Swink · [Game Feel: A Game Designer’s Guide to Virtual Sensation](https
 
 ## From the chapter
 
-Swink describes a classroom exercise in tuning a jump and imagines expanding it into a game called Tune.
-The observation concerns the exercise.
-The larger game is a proposal.
-Its interesting reversal is that changing a rule becomes a player action, with the next attempt giving feedback about the rule.
+Swink starts with a classroom exercise in which students adjusted a jump.
+He imagines turning that work into a game called Tune.
+The player changes a rule, predicts the effect and learns from another attempt.
+The full game was a proposal.
+
+On this track, try stopping on target by tuning the brake.
+If the car overshoots, increase the force and repeat the same press.
+Showing the distance to the target gives players a reason to choose the next adjustment instead of guessing a number.
 
 ## Worked example
 

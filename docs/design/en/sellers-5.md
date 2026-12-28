@@ -7,9 +7,15 @@ Michael Sellers · [Advanced Game Design: A Systems Approach](https://www.pearso
 
 ## From the chapter
 
-Sellers describes starting from a story, an invention or a toy.
-Any of these can lead to a design if you can move between the whole experience, the repeated activity and the parts.
-A toy can be satisfying in isolation and still contribute very little to the game built around it.
+A story, an invention or a movement that feels good can start a design.
+Sellers recommends moving between the experience you want, the activity people repeat and the individual parts that make it possible.
+That helps you find what to change when the game falls short.
+
+We want a narrow escape.
+If every turn feels easy, the gate may leave too much room.
+Repeat the same turn through a smaller opening.
+Then keep the opening and change only the steering.
+You can now tell which part took the risk out of the escape.
 
 ## Worked example
 

@@ -7,13 +7,17 @@ Michael Sellers · [Advanced Game Design: A Systems Approach](https://www.pearso
 
 ## Do capítulo
 
-Sellers delimita o que pertence a cada parte do sistema.
-O estoque guarda uma quantidade.
-O fluxo a altera ao longo do tempo.
-Uma fonte abastece, um sumidouro consome e um conversor transforma um recurso em outro.
-Uma decisão define por onde a unidade passa.
-Se você olhar só o depósito, a compra parece uma perda.
-Ao incluir a fábrica, você vê quanto a compra aumenta a produção.
+Para Sellers, entender um sistema começa por decidir o que entra na conta.
+O estoque é o que existe agora.
+O fluxo é o que entra ou sai a cada rodada.
+Uma compra tira peças do depósito na hora, mas pode aumentar a produção muito depois.
+Essa espera muda as decisões de quem joga.
+
+Imagine que a oficina usa toda a produção do dia para atender pedidos.
+Só uma máquina nova cria a sobra que paga a seguinte.
+Atrasar a primeira entrega adia também a próxima compra.
+Mostre o pedido e a data de chegada juntos.
+Quem vê apenas o estoque cair pode achar que precisa comprar outra vez.
 
 ## Exemplo do guia
 

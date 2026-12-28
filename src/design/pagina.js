@@ -16,8 +16,9 @@ export function paginaEstudo(e,estilo,figura){
   const corpo=`<div class="leitura ${livro.id}">
     <article>
       <a class="obra" href="/design#${e.id}">${livro.autor} · ${l('Chapter','Capítulo')} ${e.numero} · <span lang="en">${e.nome}</span></a>
-      ${['sellers-1','sellers-2','sellers-12','swink-13'].includes(e.id)?experiencia(e.id,true):''}
       ${trecho(e,'ideia')}
+      <p class="aplicacao">${e.aplicacao}</p>
+      ${['sellers-1','sellers-2','sellers-12','swink-13'].includes(e.id)?experiencia(e.id,true):''}
       ${trecho(e,'exemplo')}
       ${figura}
       ${e.tabela?tabela(e.tabela):''}

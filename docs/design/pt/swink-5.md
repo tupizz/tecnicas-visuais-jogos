@@ -7,10 +7,16 @@ Steve Swink · [Game Feel: A Game Designer’s Guide to Virtual Sensation](https
 
 ## Do capítulo
 
-Swink separa grandezas que se medem diretamente das impressões de quem joga.
-Ele propõe seis dimensões.
-Um gatilho duro remete à entrada, uma parada longa à resposta e uma pista apertada ao contexto.
-O som do impacto, a silhueta de caminhão e a penalidade por perder carga remetem a polimento, metáfora e regras.
+“Pesado” pode descrever a força para apertar um botão ou a distância que um carro leva para parar.
+Swink separa seis pistas.
+Examine o controle, a reação do jogo, o espaço, os efeitos do impacto, o que a aparência sugere e as consequências das regras.
+Uma medida pode explicar uma causa sem dizer como alguém se sentiu.
+
+Faça o mesmo percurso duas vezes.
+Primeiro enfraqueça o freio.
+Depois restaure o freio e atrase só a resposta.
+Em um caso o carro vai mais longe, no outro começa a reagir mais tarde.
+Pergunte a quem dirigiu qual diferença chamou a atenção.
 
 ## Exemplo do guia
 

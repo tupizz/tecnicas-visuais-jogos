@@ -7,11 +7,14 @@ Steve Swink · [Game Feel: A Game Designer’s Guide to Virtual Sensation](https
 
 ## Do capítulo
 
-Swink lê o espaço em três escalas.
-O cenário sugere tamanho e velocidade.
-Os obstáculos próximos determinam a frequência e o tamanho das correções.
-O contato revela se a borda prende ou guia o corpo.
-Uma estrada pode parecer larga vista de cima e deixar pouca folga junto aos pneus.
+O cenário também faz parte do controle.
+Swink olha a paisagem que dá noção de velocidade, os obstáculos que exigem correções e o que acontece no contato.
+Uma passagem pode parecer larga de longe e deixar poucos centímetros junto às rodas.
+
+O motorista precisa de espaço para passar e de tempo para se alinhar.
+Revelar uma curva mais cedo dá tempo para reagir.
+Alargar o portão permite um desvio maior.
+Descubra qual das duas coisas está faltando antes de mudar a direção.
 
 ## Exemplo do guia
 

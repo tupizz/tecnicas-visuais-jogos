@@ -67,8 +67,9 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
 <h1>When does the player lose control of a dash?</h1><div class="leitura swink">
     <article>
       <a class="obra" href="/design#swink-4">Steve Swink · Chapter 4 · <span lang="en">Mechanics of Game Feel</span></a>
+      <h2>From the chapter</h2><p data-leitura="ideia">You may guide a character through every step yet lose control during a dash. Swink looks at each action separately to find when players can correct movement and when they must wait. Committing to a direction can itself be the challenge.</p>
+      <p class="aplicacao">Imagine spotting danger after starting a dash. If steering resumes only at the end, the starting decision is what counts. If steering returns partway through, you still have a chance to dodge. Let the movement show when control returns.</p>
 
-      <h2>From the chapter</h2><p data-leitura="ideia">Swink asks which individual mechanics support a continuous correction cycle. A player may steer freely until a tap launches an action with a fixed ending. Studying the whole game under a single label hides that change. Look for the last moment at which a new input can alter the action in progress.</p>
       <h2>Worked example</h2><p data-leitura="exemplo">Our dash lasts 300 ms at 10 m/s. Lock the direction throughout and the player commits to 3 m. Allow steering after 100 ms and only the first metre is fixed. A turn requested at 150 ms can affect the remaining 1.5 m in the second version.</p>
 
 

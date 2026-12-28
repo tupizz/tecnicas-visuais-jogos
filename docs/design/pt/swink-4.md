@@ -7,10 +7,14 @@ Steve Swink · [Game Feel: A Game Designer’s Guide to Virtual Sensation](https
 
 ## Do capítulo
 
-Swink pergunta quais mecânicas permitem uma correção contínua.
-A pessoa pode dirigir livremente até que um toque dispare uma ação com fim predeterminado.
-Classificar o jogo inteiro de uma vez esconde essa mudança.
-Procure o último instante em que outro comando ainda altera a ação em curso.
+Dá para guiar o personagem a cada passo e, mesmo assim, perder o controle durante uma arrancada.
+Swink examina cada ação em separado para descobrir quando a pessoa consegue corrigir o movimento e quando precisa esperar.
+Ter de se comprometer com uma direção pode ser parte do desafio.
+
+Imagine ver o perigo depois de arrancar.
+Se o jogo só permite virar quando a corrida termina, o que vale é a decisão de partida.
+Se libera a direção no meio, ainda dá para escapar.
+Mostre pelo movimento quando a direção volta a responder.
 
 ## Exemplo do guia
 

@@ -7,12 +7,15 @@ Michael Sellers · [Advanced Game Design: A Systems Approach](https://www.pearso
 
 ## Do capítulo
 
-Sellers acompanha o jogo da apresentação ao lançamento.
-Uma proposta precisa convencer um público específico.
-Um protótipo testa uma interação incerta.
-Uma fatia vertical mostra um trecho representativo com a qualidade pretendida.
-Um trecho convincente pode esconder o custo do restante.
-Os testes continuam quando a produção passa do núcleo para o conjunto.
+Sellers acompanha a passagem de uma ideia até o lançamento.
+Ao apresentar o jogo, explique por que alguém iria querer jogá-lo.
+Um protótipo é uma versão pequena para testar uma dúvida.
+Uma fase com acabamento final mostra a qualidade possível, mas pode ter custado mais tempo do que a equipe terá para cada fase seguinte.
+
+Imagine uma fase em que um barco resgata um passageiro.
+Primeiro observe se alguém consegue voltar para buscar outro passageiro sem ajuda.
+Para saber se dá para produzir vinte rotas, peça a outra pessoa da equipe que construa a segunda e marque o tempo.
+Escolha o teste conforme a decisão que precisa tomar agora.
 
 ## Exemplo do guia
 

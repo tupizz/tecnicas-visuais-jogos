@@ -7,10 +7,17 @@ Michael Sellers · [Advanced Game Design: A Systems Approach](https://www.pearso
 
 ## From the chapter
 
-A part can behave exactly as specified while the whole surprises you.
-Sellers contrasts studying each part in isolation with following relationships over time.
-Looking at the factory explains its output.
-Following what buys the next factory explains why two workshops with the same equipment can grow apart.
+Sellers calls a set of parts that affect one another a system.
+To understand a game, follow what one action does to the next choice.
+A slight lead can change which actions are even possible.
+That explains how several simple rules together can produce a surprise.
+
+In our workshop a machine costs six parts.
+A player starting with five parts ships everything they make and never saves a sixth.
+A player starting with six can trade them for a machine.
+Its extra output pays for the next one.
+When you design the game, consider the player who fell behind.
+Would a job paying one part give them a way to catch up?
 
 ## Worked example
 

@@ -7,11 +7,16 @@ Steve Swink · [Game Feel: A Game Designer’s Guide to Virtual Sensation](https
 
 ## From the chapter
 
-Swink distinguishes the goal that directs attention, the role of an object in the current situation and its local properties.
-A delivery goal draws the eye to a crate.
-Carrying it makes a shortcut useful.
-How much damage the crate can take decides whether brushing a wall matters.
-The same steering can feel much less forgiving on the return trip.
+Swink shows how rules change the meaning of a gesture.
+A goal directs attention.
+The situation gives an object value.
+A contact rule decides what you stand to lose.
+The same bend can seem riskier when you carry the one crate you cannot afford to lose.
+
+Our depot has five parts and a machine costs six.
+Scraping the wall with one part aboard can cost you the purchase.
+With two, one still arrives.
+Show the cargo and potential loss before the fork so drivers can decide whether saving time is worth it.
 
 ## Worked example
 

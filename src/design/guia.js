@@ -34,7 +34,7 @@ function sumario(b){
   return `<section class="livro" id="${b.id}">
     <div class="volume">
       <div aria-hidden="true" class="capa">${icon('books')}<b>${b.nome.split(':')[0]}</b></div>
-      <div><h3>${b.autor}</h3>
+      <div><h3>${b.autor}</h3><p>${b.resumo}</p>
       <p><a href="${b.ficha}" lang="en">${b.nome} ↗</a></p>
       <p class="mu">${b.edicao}${b.indice?` · <a href="${b.indice}">${indice}</a>`:''}</p></div>
     </div>

@@ -16,14 +16,17 @@ Change the cue, the material or the cost.
 - **[The average hides a long wait](sorte.md)** Compare a regular reward with a random one at the same average rate.
 - **[Which version plays better?](teste.md)** Turn a hunch into a playtest the team can repeat.
 
-Each reading starts with the chapter’s argument.
-The examples, numbers, tests and connections between books are ours.
+Each chapter starts with the author’s idea.
+The examples, simulations, numbers and proposed tests come from this guide.
 Chapter numbers follow the first editions.
 For Game Feel we use the printed contents in Google Books.
 The publisher’s listing uses a different outline.
 
 <a name="sellers"></a>
 ## Michael Sellers
+
+Follow one choice to see how rules work together.
+Sellers connects the parts of a game to the experience of playing it and the work of building it together.
 
 [Advanced Game Design: A Systems Approach](https://www.pearson.com/en-us/subject-catalog/p/advanced-game-design-a-systems-approach/P200000009594) · Addison-Wesley, first edition
 
@@ -44,6 +47,9 @@ The publisher’s listing uses a different outline.
 
 <a name="swink"></a>
 ## Steve Swink
+
+Why is a turn satisfying in one game and awkward in another?
+Swink follows the movement from your hand to the screen and back to your next correction.
 
 [Game Feel: A Game Designer’s Guide to Virtual Sensation](https://www.routledge.com/Game-Feel/Swink/p/book/9780123743282) · CRC Press, first edition, 2008 · [Printed contents](https://books.google.com/books/about/Game_Feel.html?id=3oFjDwAAQBAJ)
 

@@ -16,14 +16,17 @@ Quando o mundo mudou?
 - **[A média esconde uma espera longa](sorte.md)** Compare um prêmio regular e um aleatório com a mesma frequência média.
 - **[Qual versão funciona melhor?](teste.md)** Transforme um palpite num teste que a equipe possa repetir.
 
-Cada leitura começa com a ideia do capítulo.
-Os exemplos, números, testes e conexões entre livros são propostas do guia.
+Cada leitura começa com a ideia do autor.
+Os exemplos, simulações, números e testes propostos são do guia.
 A numeração segue as primeiras edições.
 Para Game Feel, usamos o índice impresso no Google Livros.
 A ficha da editora traz outra divisão.
 
 <a name="sellers"></a>
 ## Michael Sellers
+
+Acompanhe uma escolha para entender como as regras se combinam.
+Sellers liga as peças do jogo à experiência de quem joga e ao trabalho da equipe que o cria.
 
 [Advanced Game Design: A Systems Approach](https://www.pearson.com/en-us/subject-catalog/p/advanced-game-design-a-systems-approach/P200000009594) · Addison-Wesley, primeira edição
 
@@ -44,6 +47,9 @@ A ficha da editora traz outra divisão.
 
 <a name="swink"></a>
 ## Steve Swink
+
+Por que fazer uma curva dá gosto em um jogo e é tão difícil em outro?
+Swink acompanha o movimento desde o gesto da mão até a resposta na tela e a próxima correção.
 
 [Game Feel: A Game Designer’s Guide to Virtual Sensation](https://www.routledge.com/Game-Feel/Swink/p/book/9780123743282) · CRC Press, primeira edição, 2008 · [Índice impresso](https://books.google.com/books/about/Game_Feel.html?id=3oFjDwAAQBAJ)
 

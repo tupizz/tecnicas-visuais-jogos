@@ -7,10 +7,14 @@ Michael Sellers · [Advanced Game Design: A Systems Approach](https://www.pearso
 
 ## Do capítulo
 
-Sellers pergunta de que atributos uma parte precisa, que valores admite e que interações a alteram.
-Um campo como “pode saltar” esconde dois fatos distintos.
-O chão pode sustentar o corpo sem que exista um pedido de salto.
-Também é possível pedir o salto antes de tocar o chão.
+Para definir uma peça do jogo, Sellers pergunta o que ela precisa lembrar, quais valores são possíveis e o que pode mudá-los.
+Um botão de salto ilustra a diferença entre pedir uma ação e poder executá-la.
+Quem aperta um instante antes de pousar espera saltar assim que tocar o chão.
+
+Guarde o instante do toque e confira se ele ainda vale no pouso.
+Depois de saltar, apague o pedido.
+Assim, segurar o botão pode prolongar o salto sem disparar outro.
+Decida quanto tempo antes do pouso o pedido vale e teste um toque logo depois desse limite.
 
 ## Exemplo do guia
 

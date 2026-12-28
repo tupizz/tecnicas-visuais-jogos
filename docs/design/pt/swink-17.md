@@ -7,10 +7,14 @@ Steve Swink · [Game Feel: A Game Designer’s Guide to Virtual Sensation](https
 
 ## Do capítulo
 
-Swink relaciona previsibilidade e resposta imediata ao domínio.
-Uma ação acessível ganha profundidade quando a pessoa descobre novos usos.
-Novidade, resposta atraente e movimento orgânico ainda precisam funcionar em harmonia.
-Uma surpresa que contradiz o comando aprendido pode tirar a sensação de autoria da manobra.
+Para Swink, a pessoa aprende a dominar uma ação quando percebe logo a resposta e consegue prever o que o gesto fará.
+Uma ação simples ganha profundidade quando serve para resolver problemas novos.
+Movimento, som e imagem ajudam quando confirmam a mesma regra.
+
+Compare duas voltas.
+Em uma, o freio muda de força sem aviso.
+Na outra, o portão muda de lugar à vista de todos.
+As duas exigem adaptação, mas só a segunda permite planejar a partir da frenagem que a pessoa já aprendeu.
 
 ## Exemplo do guia
 

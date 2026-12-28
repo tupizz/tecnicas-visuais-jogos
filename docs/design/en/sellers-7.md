@@ -7,11 +7,15 @@ Michael Sellers · [Advanced Game Design: A Systems Approach](https://www.pearso
 
 ## From the chapter
 
-Sellers distinguishes four viewpoints.
-The world model updates, the player revises a prediction, an action connects the two and the designer changes the build after observing play.
-Inside the world an engine feeds the same resource back into itself.
-An economy reinforces through exchange.
-An ecology uses exchanges to balance competing changes.
+Sellers follows cycles both inside and outside a game.
+The world changes, a player revises a prediction and acts again.
+The designer watches play and revises a rule in the next build.
+Within the world, cycles can feed their own growth, link exchanges or keep competing resources in balance.
+
+The shop trades parts for machines that produce more parts.
+More machines bring the next purchase closer.
+If growth takes off too early, compare raising the price with increasing consumption.
+A full warehouse can hide production that is still climbing.
 
 ## Worked example
 

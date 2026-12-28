@@ -7,9 +7,14 @@ Steve Swink · [Game Feel: A Game Designer’s Guide to Virtual Sensation](https
 
 ## From the chapter
 
-Swink recounts how the Raptor Safari team tuned the vehicle and its interactions before building goals around them.
-Deploying the chain and attaching a load affected stability.
-Moving the centre of gravity back and down helped control on the ground at the cost of odd rotations in the air.
+Swink describes how the Raptor Safari team first worked on the pleasure of driving and interacting with objects.
+Attaching a load changed stability.
+Moving the centre of gravity down and back helped on the ground but produced odd spins in the air.
+An adjustment can fix one situation and spoil another.
+
+Here a boat tows a buoy.
+A stronger cable survives a turn but may also hide a snag.
+Before choosing its strength, try both an ordinary corner and the situation that should warn the player of danger.
 
 ## Worked example
 

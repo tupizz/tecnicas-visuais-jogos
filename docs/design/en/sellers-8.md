@@ -7,10 +7,14 @@ Michael Sellers · [Advanced Game Design: A Systems Approach](https://www.pearso
 
 ## From the chapter
 
-Sellers asks which attributes a part needs, what values they can take and which interactions change them.
-A broad flag like “can jump” hides two different facts.
-The ground can support the body while the player has no request pending.
-The player can also ask for a jump before the body touches down.
+To define a game part, Sellers asks what it needs to remember, which values it can take and what can change them.
+A jump button shows the difference between requesting an action and being able to perform it.
+Someone pressing just before landing may expect to jump as soon as their feet touch down.
+
+Save the time of the press and check whether it still counts on landing.
+Clear the request after takeoff.
+Holding can then extend a jump without starting a second one.
+Choose how early a press can count and try one just outside that window.
 
 ## Worked example
 

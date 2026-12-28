@@ -24,6 +24,8 @@ function sumario(livro){
   return `${ancora(livro.id)}
 ## ${livro.autor}
 
+${livro.resumo}
+
 ${linha(livro.nome,livro.ficha)} · ${livro.edicao}${livro.indice?' · '+linha(indice,livro.indice):''}
 
 | # | ${l('Chapter','Capítulo')} | ${l('What to investigate','O que investigar')} |
@@ -56,7 +58,7 @@ function capitulo(e){
   return [
     '# '+e.titulo,indice+' · '+idiomaLink(e.id),
     e.livro.autor+' · '+linha(e.livro.nome,e.livro.ficha)+' · '+e.numero+' · '+e.nome,
-    '## '+r.ideia,e.ideia,'## '+r.exemplo,e.exemplo,
+    '## '+r.ideia,e.ideia,e.aplicacao,'## '+r.exemplo,e.exemplo,
     e.id==='swink-13'&&'!'+linha(legendaSalto,'salto.svg'),tabela,
     e.codigo&&'```text\n'+e.codigo+'\n```',
     '## '+r.escolha,e.escolha,'## '+r.teste,e.teste,

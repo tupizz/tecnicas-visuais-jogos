@@ -7,9 +7,15 @@ Michael Sellers · [Advanced Game Design: A Systems Approach](https://www.pearso
 
 ## Do capítulo
 
-Sellers descreve pontos de partida como uma história, uma invenção ou um brinquedo.
-Qualquer um pode levar a um projeto se você souber passar da experiência inteira para a atividade que se repete e daí para as peças.
-Um brinquedo pode ser gostoso de manipular e contribuir pouco para o jogo que nasceu dele.
+Uma ideia pode nascer de uma história, de uma invenção ou da vontade de brincar com um movimento.
+Sellers recomenda ir e voltar entre a experiência que se quer criar, a ação que se repete e cada peça que permite essa ação.
+É assim que se descobre onde mexer quando o jogo não entrega o que prometeu.
+
+Queremos que o carro escape por um triz.
+Se toda curva parece fácil, talvez sobre espaço demais no portão.
+Repita a mesma manobra numa abertura menor.
+Depois mantenha o portão e mude só a direção.
+Assim dá para saber o que tirou o risco da fuga.
 
 ## Exemplo do guia
 

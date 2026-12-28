@@ -7,11 +7,16 @@ Steve Swink · [Game Feel: A Game Designer’s Guide to Virtual Sensation](https
 
 ## From the chapter
 
-In his study of Super Mario Brothers, Swink separates horizontal steering from vertical motion.
-Running fast enough at takeoff adds lift.
-In the air, steering has less authority.
-Releasing early cuts the upward speed only while it exceeds a threshold.
-A late release can feel ignored because the jump has already passed that point.
+Studying Super Mario Brothers, Swink shows how several small decisions combine in a jump.
+A running start can add height.
+Steering gets harder in the air.
+Letting go early cuts the climb while upward speed is still high enough.
+That is why a tap and a long press lead to different landings.
+
+In our experiment a ball crosses a gap.
+Releasing as it rises cuts the climb and leaves less time to move forward.
+After the highest point, release no longer changes the landing.
+When designing a jump, show how long the player can still shorten it.
 
 ## Worked example
 

@@ -7,10 +7,13 @@ Steve Swink · [Game Feel: A Game Designer’s Guide to Virtual Sensation](https
 
 ## Do capítulo
 
-Swink descreve um ciclo de percepção, decisão e movimento.
-A pessoa usa o resultado visível para corrigir uma ação em curso.
-Movimento contínuo e resposta imediata são impressões distintas.
-Mesmo uma imagem fluida pode mostrar a mudança de direção tarde demais para orientar a próxima correção.
+Ao contornar uma curva, você olha, decide quanto virar e move a mão.
+Enquanto vira, já procura o resultado para corrigir o rumo.
+Swink mostra por que uma sequência de imagens pode parecer contínua e ainda assim chegar tarde para orientar essa correção.
+
+No nosso exemplo, o carro já andou dez centímetros quando aparece a imagem da posição anterior.
+Se a folga no portão é menor que isso, a pessoa pode achar que ainda cabe.
+Compare a posição usada para decidir a batida com a que estava na tela naquele instante.
 
 ## Exemplo do guia
 

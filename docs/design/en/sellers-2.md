@@ -7,13 +7,17 @@ Michael Sellers · [Advanced Game Design: A Systems Approach](https://www.pearso
 
 ## From the chapter
 
-Sellers draws a boundary around each part of a system.
-A stock holds a quantity.
-A flow changes it over time.
-A source supplies it, a sink consumes it and a converter turns it into something else.
-A decision determines which path a unit takes.
-Count only the warehouse and a purchase looks like a loss.
-Include the factory and the same payment buys future capacity.
+Sellers starts by asking what you count as part of a system.
+Stock is what you have now.
+Flow is how much comes in or goes out each round.
+A purchase takes parts out of storage immediately but may raise production much later.
+That wait affects the player’s next decision.
+
+Imagine a shop that ships everything it makes each day.
+Only a new machine can produce the surplus to pay for another.
+A late delivery also delays the next purchase.
+Show the order and its arrival date together.
+Seeing only the stock drop can lead a player to order twice.
 
 ## Worked example
 

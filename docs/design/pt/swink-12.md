@@ -7,11 +7,15 @@ Steve Swink · [Game Feel: A Game Designer’s Guide to Virtual Sensation](https
 
 ## Do capítulo
 
-Em Asteroids, Swink destaca a separação entre giro e propulsão.
-Virar muda a direção do próximo impulso.
-A velocidade anterior diminui devagar.
-Cruzar uma borda traz a nave de volta pelo lado oposto.
-Fugir de um obstáculo pode preparar um segundo encontro.
+No estudo de Asteroids, Swink explica por que virar e mudar de rumo são ações distintas.
+Virar aponta o próximo impulso.
+O movimento anterior continua quase inteiro e se soma ao novo.
+Até a borda da tela conta, pois algo que sai por um lado reaparece pelo outro.
+
+Imagine um drone que desliza para leste.
+Girar para o norte só muda a frente do drone.
+Um impulso nessa direção faz o drone avançar na diagonal.
+Mostre a direção da frente e o caminho percorrido separadamente para que a pessoa aprenda a corrigir a deriva.
 
 ## Exemplo do guia
 
