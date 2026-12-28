@@ -13,7 +13,7 @@ for(const lang of ['en','pt']){
   const pasta='docs/design/'+lang;
   const doc=ler(pasta+'/README.md');
   const hub=ler('public'+raiz+'/design.html');
-  const praticas=new Set();
+  const praticas=new Set(), leituras=new Set();
   for(const [livro,ids] of Object.entries(destinos)){
     for(const [i,id] of ids.split(' ').entries()){
       const cap=livro+'-'+(i+1);
@@ -30,6 +30,26 @@ for(const lang of ['en','pt']){
       for(const parte of ['ideia','fazer','teste','limite']){
         const texto=trecho.split('data-parte="'+parte+'">')[1]?.split('</p>')[0];
         assert(texto&&md.replaceAll('\n',' ').includes(texto),id+' '+parte);
+      }
+      const url=raiz+'/design/'+cap;
+      assert(linha.includes('href="'+url+'"'),cap+' missing chapter link');
+      assert(trecho.includes('href="'+url+'"'),cap+' missing practice backlink');
+      assert(doc.includes(']('+cap+'.md)')&&md.includes(']('+cap+'.md)'),cap);
+      const html=ler('public'+url+'.html');
+      const guia=ler(pasta+'/'+cap+'.md').replaceAll('\n',' ');
+      assert(html.includes('href="'+pagina+'"')&&guia.includes(']('+arq+'#'+id+')'),cap);
+      const partes=[...html.matchAll(/<p data-leitura="([^"]+)">([^<]+)<\/p>/g)];
+      assert.deepEqual(partes.map(m=>m[1]),['ideia','exemplo','escolha','teste'],cap);
+      for(const [,campo,texto] of partes){
+        assert(guia.includes(texto),cap+' '+campo+' missing in guide');
+        assert(!leituras.has(texto),cap+' repeats another chapter');
+        leituras.add(texto);
+      }
+      const conexoes=[...html.matchAll(/class="ponte" href="([^"]+)"/g)];
+      assert(conexoes.some(m=>m[1].includes(livro==='sellers'?'swink-':'sellers-')),cap);
+      for(const [,outra] of conexoes){
+        assert(ler('public'+outra+'.html').includes('class="ponte" href="'+url+'"'),cap+' → '+outra);
+        assert(guia.includes(']('+path.basename(outra)+'.md)'),outra);
       }
       praticas.add(id);
     }

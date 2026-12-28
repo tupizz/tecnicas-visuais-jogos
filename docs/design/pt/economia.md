@@ -13,7 +13,7 @@ Acompanhe uma compra ao longo de doze turnos de produção e gastos.
 <a name="limiar"></a>
 ## Compare partidas com uma unidade de diferença
 
-[Sellers 1](README.md#sellers-1) · [Sellers 5](README.md#sellers-5)
+[Sellers 1](sellers-1.md) ([Índice do livro](README.md#sellers-1)) · [Sellers 5](sellers-5.md) ([Índice do livro](README.md#sellers-5))
 
 **Da leitura**
 
@@ -45,7 +45,7 @@ Próxima pergunta → [Feche um turno antes de mexer no preço](economia.md#sald
 <a name="saldo"></a>
 ## Feche um turno antes de mexer no preço
 
-[Sellers 2](README.md#sellers-2) · [Sellers 8](README.md#sellers-8) · [Swink 3](README.md#swink-3) · [Swink 9](README.md#swink-9)
+[Sellers 2](sellers-2.md) ([Índice do livro](README.md#sellers-2)) · [Sellers 8](sellers-8.md) ([Índice do livro](README.md#sellers-8)) · [Swink 3](swink-3.md) ([Índice do livro](README.md#swink-3)) · [Swink 9](swink-9.md) ([Índice do livro](README.md#swink-9))
 
 **Da leitura**
 
@@ -86,7 +86,7 @@ Próxima pergunta → [Procure o caminho de volta à causa](economia.md#ciclos)
 <a name="ciclos"></a>
 ## Procure o caminho de volta à causa
 
-[Sellers 2](README.md#sellers-2) · [Sellers 7](README.md#sellers-7) · [Swink 11](README.md#swink-11)
+[Sellers 2](sellers-2.md) ([Índice do livro](README.md#sellers-2)) · [Sellers 7](sellers-7.md) ([Índice do livro](README.md#sellers-7)) · [Swink 11](swink-11.md) ([Índice do livro](README.md#swink-11))
 
 **Da leitura**
 

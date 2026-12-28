@@ -3,6 +3,9 @@ import { l } from '../textos.js';
 import { titulo, rotas } from './rotas.js';
 import { arte, simbolos, icon } from '../navegacao.js';
 import { bancada } from './ensaios.js';
+import { estudos, estudo, rotulos, laboratorios } from './capitulos.js';
+import { paginaEstudo } from './pagina.js';
+import { trajetorias, legendaSalto } from './figura.js';
 import { livros, porRota, porLivro, porId, leitura, cap, fontes, nomeLink, partes, sobre, referencia, seguir, indice, capitulosTitulo, nomeLab } from './leitura.js';
 
 const url=p=>'/design/'+p.rota+'#'+p.id;
@@ -36,36 +39,19 @@ function sumario(b){
     </div>
     <ol>${porLivro(b.id).map(c=>{
       const p=porId(c.alvo);
-      return `<li id="${c.id}" data-chaves="${b.autor} ${b.nome} ${c.numero} ${p.nome}">
+      const e=estudo(c);
+      return `<li id="${c.id}" data-chaves="${b.autor} ${b.nome} ${c.numero} ${p.nome} ${e.termos} ${e.titulo}">
         <a href="${url(p)}"><b>${c.numero}</b><span lang="en">${c.nome}</span><strong>${c.pergunta}</strong></a>
-        ${p.ligacoes.filter(k=>k.endsWith('#ensaio')).map(k=>`<a class="experimentar" href="/${k}">${icon('lab')}${nomeLink(k)}</a>`).join('')}</li>`;
+        <a class="ler" href="/design/${c.id}">${rotulos.abrir} ${cap(c)} →</a>
+        ${e.recursos.filter(k=>k.endsWith('#ensaio')).map(k=>`<a class="experimentar" href="/${k}">${icon('lab')}${nomeLink(k)}</a>`).join('')}</li>`;
     }).join('')}</ol>
   </section>`;
 }
-// A point mass at 6 m/s upwards and 3 m/s horizontally under gravity of 10 m/s².
-function saltos(){
-  function curva(t){
-    const h=6*t-5*t*t;
-    const v=(6-10*t)/2;
-    const d=(v+Math.sqrt(v*v+20*h))/10;
-    const x=16+180*t,y=125-60*h;
-    return `M16 125 Q${16+90*t} ${125-180*t} ${x} ${y} Q${x+90*d} ${y-30*v*d} ${x+180*d} 125`;
-  }
-  return `<figure class="saltos">
-    <svg viewBox="0 0 312 148" width="312" height="148" aria-hidden="true">
-      <path d="M16 125H296" stroke="#65867d" stroke-width="2"/>
-      <path d="${curva(.24)}" fill="none" stroke="#70efbb" stroke-width="3"/>
-      <path d="${curva(.06)}" fill="none" stroke="#ffc172" stroke-dasharray="6 3" stroke-width="3"/>
-      <text x="165" y="38" fill="#70efbb">240 ms</text>
-      <text x="39" y="68" fill="#ffc172">60 ms</text>
-    </svg>
-    <figcaption>${l('The longer press carries the ball farther. It starts at 6 m/s up and 3 m/s across. Gravity is 10 m/s². Releasing the button halves the remaining upward speed.',
-      'Com o toque mais longo, a esfera vai mais longe. Ela parte a 6 m/s para cima e 3 m/s na horizontal. A gravidade é de 10 m/s². Soltar o botão reduz pela metade a velocidade de subida que resta.')}</figcaption>
-  </figure>`;
-}
+const saltos=()=>`<figure class="saltos">${trajetorias()}<figcaption>${legendaSalto}</figcaption></figure>`;
 function artigo(p){
   const proxima=porId(p.proxima);
-  const origem=leitura(p).map(c=>`<a href="/design#${c.id}">${cap(c)}</a>`).join(' ');
+  const origem=leitura(p).map(c=>`<a href="/design/${c.id}">${rotulos.abrir} ${cap(c)} →</a>`).join(' ');
+  const indices=leitura(p).map(c=>`<a href="/design#${c.id}">${rotulos.indice} · ${cap(c)}</a>`).join(' ');
   const outras=p.fontes.map(k=>{
     const [autor,href,frase]=fontes[k];
     return `<p><a href="${href}">${autor} ↗</a> · ${frase}</p>`;
@@ -78,14 +64,18 @@ function artigo(p){
     ${outras?`<aside aria-label="${referencia}">${outras}</aside>`:''}
     <div class="recursos">${p.ligacoes.map(k=>`<a href="/${k}">${nomeLink(k)} ↗</a>`).join('')}</div>
     <p class="proxima">${seguir} → <a href="${url(proxima)}">${proxima.nome}</a></p>
+    <div class="origem">${indices}</div>
   </article>`;
 }
 export function guias(estilo){
   const paginas={design:pagina('design','Game Design',estilo,inicio(),'design/indice')};
+  for(const e of estudos)paginas['design/'+e.id]=paginaEstudo(e,estilo,e.id==='swink-13'?saltos():'');
   for(const r of rotas){
     const caminho='design/'+r.id;
     const artigos=porRota(r.id);
-    const conteudo=`<p class="resumo">${r.resumo}</p>${bancada(r.lab)}
+    const leituras=r.lab?`<div class="origem leituras-lab">${laboratorios[r.id].map(id=>
+      `<a href="/design/${id}">${rotulos.abrir} ${cap(estudo({id}))} →</a>`).join(' ')}</div>`:'';
+    const conteudo=`<p class="resumo">${r.resumo}</p>${bancada(r.lab)}${leituras}
       <div class="caderno">
         <nav aria-label="${l('On this page','Nesta página')}">
           ${r.lab?`<a href="#ensaio">↑ ${nomeLab[r.lab]}</a>`:''}

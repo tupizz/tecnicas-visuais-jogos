@@ -12,7 +12,7 @@ Compare um prêmio regular e um aleatório com a mesma frequência média.
 <a name="serie"></a>
 ## Conte as sequências que alguém pode enfrentar
 
-[Sellers 9](README.md#sellers-9) · [Sellers 10](README.md#sellers-10)
+[Sellers 9](sellers-9.md) ([Índice do livro](README.md#sellers-9)) · [Sellers 10](sellers-10.md) ([Índice do livro](README.md#sellers-10))
 
 **Da leitura**
 
@@ -48,7 +48,7 @@ Próxima pergunta → [Calcule o custo da próxima escolha](sorte.md#preco)
 <a name="preco"></a>
 ## Calcule o custo da próxima escolha
 
-[Sellers 4](README.md#sellers-4) · [Sellers 9](README.md#sellers-9) · [Sellers 10](README.md#sellers-10)
+[Sellers 4](sellers-4.md) ([Índice do livro](README.md#sellers-4)) · [Sellers 9](sellers-9.md) ([Índice do livro](README.md#sellers-9)) · [Sellers 10](sellers-10.md) ([Índice do livro](README.md#sellers-10))
 
 **Da leitura**
 

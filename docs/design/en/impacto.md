@@ -13,7 +13,7 @@ Change the cue, the material or the cost.
 <a name="contato"></a>
 ## Attach the cue to confirmed contact
 
-[Sellers 8](README.md#sellers-8) · [Swink 8](README.md#swink-8) · [Swink 9](README.md#swink-9) · [Swink 17](README.md#swink-17)
+[Sellers 8](sellers-8.md) ([Book index](README.md#sellers-8)) · [Swink 8](swink-8.md) ([Book index](README.md#swink-8)) · [Swink 9](swink-9.md) ([Book index](README.md#swink-9)) · [Swink 17](swink-17.md) ([Book index](README.md#swink-17))
 
 **From the reading**
 
@@ -50,7 +50,7 @@ Next question → [Put a price on the same collision](impacto.md#risco)
 <a name="peso"></a>
 ## Change the finish, keep the mass
 
-[Sellers 3](README.md#sellers-3) · [Swink 10](README.md#swink-10)
+[Sellers 3](sellers-3.md) ([Book index](README.md#sellers-3)) · [Swink 10](swink-10.md) ([Book index](README.md#swink-10))
 
 **From the reading**
 
@@ -80,7 +80,7 @@ Next question → [Give depth a reference on the floor](controle.md#piso)
 <a name="risco"></a>
 ## Put a price on the same collision
 
-[Sellers 7](README.md#sellers-7) · [Swink 9](README.md#swink-9) · [Swink 11](README.md#swink-11)
+[Sellers 7](sellers-7.md) ([Book index](README.md#sellers-7)) · [Swink 9](swink-9.md) ([Book index](README.md#swink-9)) · [Swink 11](swink-11.md) ([Book index](README.md#swink-11))
 
 **From the reading**
 

@@ -3,6 +3,8 @@
 
 [Em português](../pt/README.md) · [Open the experiments](https://tecnicas-visuais-jogos.vercel.app/design) · [Michael Sellers](#sellers) · [Steve Swink](#swink)
 
+Follow the second machine from order to delivery in [Sellers 2](sellers-2.md) or compare two jumps across the same gap in [Swink 13](swink-13.md).
+
 [![The same press makes A stop at 8 m and B hit the wall at 9 m](pista.svg)](atraso.md#previsao)
 
 - **[The controls feel late](atraso.md)** Replay one press.
@@ -14,9 +16,10 @@ Change the cue, the material or the cost.
 - **[The average hides a long wait](sorte.md)** Compare a regular reward with a random one at the same average rate.
 - **[Which version plays better?](teste.md)** Turn a hunch into a playtest the team can repeat.
 
-The questions, experiments and thresholds are ours.
-The numbers point to chapters in the first editions.
-For Game Feel we follow the printed contents in Google Books.
+Each reading starts with the chapter’s argument.
+The examples, numbers, tests and connections between books are ours.
+Chapter numbers follow the first editions.
+For Game Feel we use the printed contents in Google Books.
 The publisher’s listing uses a different outline.
 
 <a name="sellers"></a>
@@ -26,18 +29,18 @@ The publisher’s listing uses a different outline.
 
 | # | Chapter | What to investigate |
 | --- | --- | --- |
-| <a name="sellers-1"></a>1 | Foundations of Systems | [Can a single extra unit change the entire run?](economia.md#limiar) |
-| <a name="sellers-2"></a>2 | Defining Systems | [Where did the missing stock go?](economia.md#saldo) |
-| <a name="sellers-3"></a>3 | Foundations of Games and Game Design | [Can the player predict what a press will do?](atraso.md#previsao) |
-| <a name="sellers-4"></a>4 | Interactivity and Fun | [Is steering crowding out the purchase decision?](atraso.md#pausa) |
-| <a name="sellers-5"></a>5 | Working as a Systemic Game Designer | [Should we tune the car or change the goal?](teste.md#diagnostico) |
-| <a name="sellers-6"></a>6 | Designing the Whole Experience | [Which actions fit under one thumb?](teste.md#alcance) |
-| <a name="sellers-7"></a>7 | Creating Game Loops | [Which purchase pays for the next one?](economia.md#ciclos) |
-| <a name="sellers-8"></a>8 | Defining Game Parts | [Can one command fire twice?](atraso.md#fila) |
-| <a name="sellers-9"></a>9 | Game Balance Methods | [How often will a losing streak happen?](sorte.md#serie) |
-| <a name="sellers-10"></a>10 | Game Balance Practice | [When does an upgrade pay for itself?](sorte.md#preco) |
-| <a name="sellers-11"></a>11 | Working as a Team | [Who checks the collision against the cue?](teste.md#contrato) |
-| <a name="sellers-12"></a>12 | Making Your Game Real | [What would make us drop this prototype?](teste.md#tentativa) |
+| <a name="sellers-1"></a>1 | [Foundations of Systems](sellers-1.md) | [Can a single extra unit change the entire run?](economia.md#limiar) |
+| <a name="sellers-2"></a>2 | [Defining Systems](sellers-2.md) | [Where did the missing stock go?](economia.md#saldo) |
+| <a name="sellers-3"></a>3 | [Foundations of Games and Game Design](sellers-3.md) | [Can the player predict what a press will do?](atraso.md#previsao) |
+| <a name="sellers-4"></a>4 | [Interactivity and Fun](sellers-4.md) | [Is steering crowding out the purchase decision?](atraso.md#pausa) |
+| <a name="sellers-5"></a>5 | [Working as a Systemic Game Designer](sellers-5.md) | [Should we tune the car or change the goal?](teste.md#diagnostico) |
+| <a name="sellers-6"></a>6 | [Designing the Whole Experience](sellers-6.md) | [Which actions fit under one thumb?](teste.md#alcance) |
+| <a name="sellers-7"></a>7 | [Creating Game Loops](sellers-7.md) | [Which purchase pays for the next one?](economia.md#ciclos) |
+| <a name="sellers-8"></a>8 | [Defining Game Parts](sellers-8.md) | [Can one command fire twice?](atraso.md#fila) |
+| <a name="sellers-9"></a>9 | [Game Balance Methods](sellers-9.md) | [How often will a losing streak happen?](sorte.md#serie) |
+| <a name="sellers-10"></a>10 | [Game Balance Practice](sellers-10.md) | [When does an upgrade pay for itself?](sorte.md#preco) |
+| <a name="sellers-11"></a>11 | [Working as a Team](sellers-11.md) | [Who checks the collision against the cue?](teste.md#contrato) |
+| <a name="sellers-12"></a>12 | [Making Your Game Real](sellers-12.md) | [What would make us drop this prototype?](teste.md#tentativa) |
 
 <a name="swink"></a>
 ## Steve Swink
@@ -46,22 +49,22 @@ The publisher’s listing uses a different outline.
 
 | # | Chapter | What to investigate |
 | --- | --- | --- |
-| <a name="swink-1"></a>1 | Defining Game Feel | [Is steering worth repeating on an empty track?](teste.md#alcance) |
-| <a name="swink-2"></a>2 | Game Feel and Human Perception | [Was the frame late or the correction late?](atraso.md#passo) |
-| <a name="swink-3"></a>3 | The Game Feel Model of Interactivity | [Where did the action disappear?](atraso.md#previsao) |
-| <a name="swink-4"></a>4 | Mechanics of Game Feel | [During which phase can a press be cancelled?](atraso.md#fila) |
-| <a name="swink-5"></a>5 | Beyond Intuition: Metrics for Game Feel | [What can we measure when steering feels heavy?](teste.md#diagnostico) |
-| <a name="swink-6"></a>6 | Input Metrics | [How much of a small gesture survives the dead zone?](controle.md#eixo) |
-| <a name="swink-7"></a>7 | Response Metrics | [What changes when the player lets go?](controle.md#freio) |
-| <a name="swink-8"></a>8 | Context Metrics | [How much room does the turn leave?](controle.md#margem) |
-| <a name="swink-9"></a>9 | Polish Metrics | [Did the cue match the contact?](impacto.md#contato) |
-| <a name="swink-10"></a>10 | Metaphor Metrics | [Can a finish make the same body feel heavier?](impacto.md#peso) |
-| <a name="swink-11"></a>11 | Rules Metrics | [Will a penalty change the route?](impacto.md#risco) |
-| <a name="swink-12"></a>12 | Asteroids | [Which way is the body actually moving?](controle.md#vetor) |
-| <a name="swink-13"></a>13 | Super Mario Brothers | [How does a short press affect the landing?](controle.md#salto) |
-| <a name="swink-14"></a>14 | Bionic Commando | [Can you see the exit before committing?](controle.md#destino) |
-| <a name="swink-15"></a>15 | Super Mario 64 | [Does a ground marker improve depth judgment?](controle.md#piso) |
-| <a name="swink-16"></a>16 | Raptor Safari | [Will the same turn work on loose ground?](controle.md#terreno) |
-| <a name="swink-17"></a>17 | Principles of Game Feel | [Do beginners and experts read the same cue?](impacto.md#contato) |
-| <a name="swink-18"></a>18 | Games I Want to Make | [Can tuning the brake become the challenge?](teste.md#alvo) |
-| <a name="swink-19"></a>19 | The Future of Game Feel | [Is a finer gesture worth the effort?](teste.md#gesto) |
+| <a name="swink-1"></a>1 | [Defining Game Feel](swink-1.md) | [Is steering worth repeating on an empty track?](teste.md#alcance) |
+| <a name="swink-2"></a>2 | [Game Feel and Human Perception](swink-2.md) | [Was the frame late or the correction late?](atraso.md#passo) |
+| <a name="swink-3"></a>3 | [The Game Feel Model of Interactivity](swink-3.md) | [Where did the action disappear?](atraso.md#previsao) |
+| <a name="swink-4"></a>4 | [Mechanics of Game Feel](swink-4.md) | [During which phase can a press be cancelled?](atraso.md#fila) |
+| <a name="swink-5"></a>5 | [Beyond Intuition: Metrics for Game Feel](swink-5.md) | [What can we measure when steering feels heavy?](teste.md#diagnostico) |
+| <a name="swink-6"></a>6 | [Input Metrics](swink-6.md) | [How much of a small gesture survives the dead zone?](controle.md#eixo) |
+| <a name="swink-7"></a>7 | [Response Metrics](swink-7.md) | [What changes when the player lets go?](controle.md#freio) |
+| <a name="swink-8"></a>8 | [Context Metrics](swink-8.md) | [How much room does the turn leave?](controle.md#margem) |
+| <a name="swink-9"></a>9 | [Polish Metrics](swink-9.md) | [Did the cue match the contact?](impacto.md#contato) |
+| <a name="swink-10"></a>10 | [Metaphor Metrics](swink-10.md) | [Can a finish make the same body feel heavier?](impacto.md#peso) |
+| <a name="swink-11"></a>11 | [Rules Metrics](swink-11.md) | [Will a penalty change the route?](impacto.md#risco) |
+| <a name="swink-12"></a>12 | [Asteroids](swink-12.md) | [Which way is the body actually moving?](controle.md#vetor) |
+| <a name="swink-13"></a>13 | [Super Mario Brothers](swink-13.md) | [How does a short press affect the landing?](controle.md#salto) |
+| <a name="swink-14"></a>14 | [Bionic Commando](swink-14.md) | [Can you see the exit before committing?](controle.md#destino) |
+| <a name="swink-15"></a>15 | [Super Mario 64](swink-15.md) | [Does a ground marker improve depth judgment?](controle.md#piso) |
+| <a name="swink-16"></a>16 | [Raptor Safari](swink-16.md) | [Will the same turn work on loose ground?](controle.md#terreno) |
+| <a name="swink-17"></a>17 | [Principles of Game Feel](swink-17.md) | [Do beginners and experts read the same cue?](impacto.md#contato) |
+| <a name="swink-18"></a>18 | [Games I Want to Make](swink-18.md) | [Can tuning the brake become the challenge?](teste.md#alvo) |
+| <a name="swink-19"></a>19 | [The Future of Game Feel](swink-19.md) | [Is a finer gesture worth the effort?](teste.md#gesto) |

@@ -1,4 +1,5 @@
 // O gráfico de leitura no GitHub usa as mesmas regras da pista.
+import { salto } from './dados.js';
 import { pista } from './modelos.js';
 import { l } from '../textos.js';
 
@@ -35,3 +36,24 @@ export function figura(){
 </svg>
 `;
 }
+
+// A point mass at 6 m/s upwards and 3 m/s horizontally under gravity of 10 m/s².
+export function trajetorias(){
+  function curva(t){
+    const {h,v,d}=salto(t*1000);
+    const x=18+255*t,y=145-70*h;
+    return `M18 145 Q${18+127.5*t} ${145-210*t} ${x} ${y} Q${x+127.5*d} ${y-35*v*d} ${x+255*d} 145`;
+  }
+  return `<svg xmlns="http://www.w3.org/2000/svg" font-family="monospace" font-size="16" viewBox="0 0 340 184" width="340" height="184" aria-hidden="true">
+      <rect width="340" height="184" fill="#102139"/>
+      <path d="M18 145H230.5" stroke="#82949e" stroke-dasharray="3 4"/>
+      <path d="M0 145H18V158M230.5 158V145H340" fill="none" stroke="#eef6fa" stroke-width="3"/>
+      <path d="${curva(.24)}" fill="none" stroke="#70efbb" stroke-width="3"/>
+      <path d="${curva(.06)}" fill="none" stroke="#ffc172" stroke-dasharray="6 3" stroke-width="3"/>
+      <text x="115" y="34" fill="#70efbb">240 ms</text>
+      <text x="78" y="130" fill="#ffc172">60 ms</text>
+      <text x="230.5" y="175" fill="#eef6fa" text-anchor="middle">${l('Ledge at 2.50 m','Borda a 2,50 m')}</text>
+    </svg>`;
+}
+export const legendaSalto=l('The 60 ms tap falls 38 cm short of the 2.50 m ledge. The 240 ms press clears it by 30 cm.',
+      'Com 60 ms, faltam 38 cm para alcançar a borda a 2,50 m. Com 240 ms, a esfera pousa 30 cm além dela.');

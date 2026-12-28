@@ -8,7 +8,7 @@ const indice=[...area.querySelectorAll('li')].map(el=>({
   el,termos:palavras(el.dataset.chaves+' '+el.textContent)
 }));
 function filtrar(){
-  const termos=palavras(busca.value).filter(t=>!['cap','capitulo','ch','chapter'].includes(t));
+  const termos=palavras(busca.value).filter(t=>!['cap','capitulo','ch','chapter','de','of'].includes(t));
   let n=0;
   for(const item of indice){
     item.el.hidden=!termos.every(t=>item.termos.some(p=>/^\d/.test(t)?p===t:p.startsWith(t)));
@@ -21,15 +21,16 @@ function carregar(){
   const q=new URLSearchParams(location.hash.slice(1)).get('q');
   busca.value=q||'';
   filtrar();
-  if(history.state?.posicao){
+  if(history.state?.posicao!=null){
     scrollTo(0,history.state.posicao);
-    document.getElementById(history.state.capitulo)?.querySelector('a').focus({preventScroll:true});
+    document.getElementById(history.state.capitulo)?.querySelectorAll('a')[history.state.link||0]?.focus({preventScroll:true});
   }else if(q!==null)area.scrollIntoView();
   else document.getElementById(location.hash.slice(1))?.scrollIntoView();
 }
 area.addEventListener('click',e=>{
   const item=e.target.closest('li');
-  if(item&&e.target.closest('a'))history.replaceState({posicao:scrollY,capitulo:item.id},'',location.href);
+  const a=e.target.closest('a');
+  if(item&&a)history.replaceState({posicao:scrollY,capitulo:item.id,link:[...item.querySelectorAll('a')].indexOf(a)},'',location.href);
 });
 busca.oninput=()=>{
   const q=busca.value.trim();

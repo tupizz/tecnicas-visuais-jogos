@@ -5,8 +5,8 @@ import { praticas } from './praticas.js';
 
 export { livros, capitulos, fontes };
 export const sobre=l(
-  'The questions, experiments and thresholds are ours. The numbers point to chapters in the first editions. For Game Feel we follow the printed contents in Google Books. The publisher’s listing uses a different outline.',
-  'As perguntas, experiências e medidas de referência são propostas do guia. Os números indicam capítulos das primeiras edições. Para Game Feel, seguimos o índice impresso no Google Livros. A ficha da editora traz outra divisão.'
+  'Each reading starts with the chapter’s argument. The examples, numbers, tests and connections between books are ours. Chapter numbers follow the first editions. For Game Feel we use the printed contents in Google Books. The publisher’s listing uses a different outline.',
+  'Cada leitura começa com a ideia do capítulo. Os exemplos, números, testes e conexões entre livros são propostas do guia. A numeração segue as primeiras edições. Para Game Feel, usamos o índice impresso no Google Livros. A ficha da editora traz outra divisão.'
 );
 export const porRota=id=>praticas.filter(p=>p.rota===id);
 export const porLivro=id=>capitulos.filter(c=>c.livro.id===id);

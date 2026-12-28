@@ -64,3 +64,14 @@ test('Série inicial e série em qualquer posição. Enumeração de lançamento
   assert.equal(espera(1,1,16).qualquer,0);
   assert.equal(espera(.2,6,5).qualquer,0);
 });
+
+test('Salto livre. Soltar na subida reduz o impulso, soltar no topo não o altera',async()=>{
+  const {salto}=await import('../src/design/dados.js');
+  for(const [ms,altura,velocidade,alcance] of [[60,.342,2.7,2.118],[240,1.152,1.8,2.798],[600,1.8,0,3.6]]){
+    const s=salto(ms);
+    assert(Math.abs(s.h-altura)<1e-6);
+    assert(Math.abs(s.v-velocidade)<1e-6);
+    assert(Math.abs(s.x-alcance)<.001);
+  }
+  assert.equal(salto(1100).x,salto(600).x);
+});

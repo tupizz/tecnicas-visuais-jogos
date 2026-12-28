@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="monospace" font-size="16" viewBox="0 0 340 184" width="340" height="184" aria-hidden="true">
+      <rect width="340" height="184" fill="#102139"/>
+      <path d="M18 145H230.5" stroke="#82949e" stroke-dasharray="3 4"/>
+      <path d="M0 145H18V158M230.5 158V145H340" fill="none" stroke="#eef6fa" stroke-width="3"/>
+      <path d="M18 145 Q48.599999999999994 94.6 79.19999999999999 64.36 Q167.5116286516791 20.72366584269973 255.82325730335822 145" fill="none" stroke="#70efbb" stroke-width="3"/>
+      <path d="M18 145 Q25.65 132.4 33.3 121.06 Q115.65211262949188 60.02255181578837 198.00422525898375 145" fill="none" stroke="#ffc172" stroke-dasharray="6 3" stroke-width="3"/>
+      <text x="115" y="34" fill="#70efbb">240 ms</text>
+      <text x="78" y="130" fill="#ffc172">60 ms</text>
+      <text x="230.5" y="175" fill="#eef6fa" text-anchor="middle">Borda a 2,50 m</text>
+    </svg>

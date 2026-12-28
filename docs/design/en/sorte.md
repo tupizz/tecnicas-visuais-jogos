@@ -12,7 +12,7 @@ Compare a regular reward with a random one at the same average rate.
 <a name="serie"></a>
 ## Count the streaks a player can encounter
 
-[Sellers 9](README.md#sellers-9) · [Sellers 10](README.md#sellers-10)
+[Sellers 9](sellers-9.md) ([Book index](README.md#sellers-9)) · [Sellers 10](sellers-10.md) ([Book index](README.md#sellers-10))
 
 **From the reading**
 
@@ -48,7 +48,7 @@ Next question → [Price the next choice](sorte.md#preco)
 <a name="preco"></a>
 ## Price the next choice
 
-[Sellers 4](README.md#sellers-4) · [Sellers 9](README.md#sellers-9) · [Sellers 10](README.md#sellers-10)
+[Sellers 4](sellers-4.md) ([Book index](README.md#sellers-4)) · [Sellers 9](sellers-9.md) ([Book index](README.md#sellers-9)) · [Sellers 10](sellers-10.md) ([Book index](README.md#sellers-10))
 
 **From the reading**
 

@@ -15,7 +15,7 @@ Turn a hunch into a playtest the team can repeat.
 <a name="alcance"></a>
 ## Find the movement a thumb can repeat
 
-[Sellers 6](README.md#sellers-6) · [Sellers 12](README.md#sellers-12) · [Swink 1](README.md#swink-1)
+[Sellers 6](sellers-6.md) ([Book index](README.md#sellers-6)) · [Sellers 12](sellers-12.md) ([Book index](README.md#sellers-12)) · [Swink 1](swink-1.md) ([Book index](README.md#swink-1))
 
 **From the reading**
 
@@ -47,7 +47,7 @@ Next question → [Check what reaches the steering code](controle.md#eixo)
 <a name="diagnostico"></a>
 ## Turn “heavy” into a testable claim
 
-[Sellers 5](README.md#sellers-5) · [Sellers 12](README.md#sellers-12) · [Swink 5](README.md#swink-5)
+[Sellers 5](sellers-5.md) ([Book index](README.md#sellers-5)) · [Sellers 12](sellers-12.md) ([Book index](README.md#sellers-12)) · [Swink 5](swink-5.md) ([Book index](README.md#swink-5))
 
 **From the reading**
 
@@ -79,7 +79,7 @@ Next question → [Plot press, hold and release](controle.md#freio)
 <a name="contrato"></a>
 ## Hand off a behaviour the team can check
 
-[Sellers 8](README.md#sellers-8) · [Sellers 11](README.md#sellers-11) · [Swink 9](README.md#swink-9)
+[Sellers 8](sellers-8.md) ([Book index](README.md#sellers-8)) · [Sellers 11](sellers-11.md) ([Book index](README.md#sellers-11)) · [Swink 9](swink-9.md) ([Book index](README.md#swink-9))
 
 **From the reading**
 
@@ -112,7 +112,7 @@ Next question → [Attach the cue to confirmed contact](impacto.md#contato)
 <a name="tentativa"></a>
 ## Observe the first attempt before teaching
 
-[Sellers 11](README.md#sellers-11) · [Sellers 12](README.md#sellers-12) · [Swink 5](README.md#swink-5)
+[Sellers 11](sellers-11.md) ([Book index](README.md#sellers-11)) · [Sellers 12](sellers-12.md) ([Book index](README.md#sellers-12)) · [Swink 5](swink-5.md) ([Book index](README.md#swink-5))
 
 **From the reading**
 
@@ -147,7 +147,7 @@ Next question → [Make tuning the challenge](teste.md#alvo)
 <a name="alvo"></a>
 ## Make tuning the challenge
 
-[Swink 7](README.md#swink-7) · [Swink 17](README.md#swink-17) · [Swink 18](README.md#swink-18)
+[Swink 7](swink-7.md) ([Book index](README.md#swink-7)) · [Swink 17](swink-17.md) ([Book index](README.md#swink-17)) · [Swink 18](swink-18.md) ([Book index](README.md#swink-18))
 
 **From the reading**
 
@@ -180,7 +180,7 @@ Next question → [Plot press, hold and release](controle.md#freio)
 <a name="gesto"></a>
 ## Check the cost of a finer gesture
 
-[Swink 6](README.md#swink-6) · [Swink 19](README.md#swink-19)
+[Swink 6](swink-6.md) ([Book index](README.md#swink-6)) · [Swink 19](swink-19.md) ([Book index](README.md#swink-19))
 
 **From the reading**
 

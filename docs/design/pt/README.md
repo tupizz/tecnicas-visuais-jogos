@@ -3,6 +3,8 @@
 
 [In English](../en/README.md) · [Abrir as experiências](https://tecnicas-visuais-jogos.vercel.app/pt/design) · [Michael Sellers](#sellers) · [Steve Swink](#swink)
 
+Acompanhe a segunda máquina da compra à entrega em [Sellers 2](sellers-2.md) ou compare dois saltos sobre o mesmo vão em [Swink 13](swink-13.md).
+
 [![Com o mesmo gesto, A para em 8 m e B bate na parede em 9 m](pista.svg)](atraso.md#previsao)
 
 - **[O comando demora a responder](atraso.md)** Repita um gesto.
@@ -14,9 +16,10 @@ Quando o mundo mudou?
 - **[A média esconde uma espera longa](sorte.md)** Compare um prêmio regular e um aleatório com a mesma frequência média.
 - **[Qual versão funciona melhor?](teste.md)** Transforme um palpite num teste que a equipe possa repetir.
 
-As perguntas, experiências e medidas de referência são propostas do guia.
-Os números indicam capítulos das primeiras edições.
-Para Game Feel, seguimos o índice impresso no Google Livros.
+Cada leitura começa com a ideia do capítulo.
+Os exemplos, números, testes e conexões entre livros são propostas do guia.
+A numeração segue as primeiras edições.
+Para Game Feel, usamos o índice impresso no Google Livros.
 A ficha da editora traz outra divisão.
 
 <a name="sellers"></a>
@@ -26,18 +29,18 @@ A ficha da editora traz outra divisão.
 
 | # | Capítulo | O que investigar |
 | --- | --- | --- |
-| <a name="sellers-1"></a>1 | Foundations of Systems | [Uma unidade a mais muda a partida inteira?](economia.md#limiar) |
-| <a name="sellers-2"></a>2 | Defining Systems | [Para onde foi o estoque que sumiu?](economia.md#saldo) |
-| <a name="sellers-3"></a>3 | Foundations of Games and Game Design | [Dá para prever o efeito do comando?](atraso.md#previsao) |
-| <a name="sellers-4"></a>4 | Interactivity and Fun | [Fazer a curva atrapalha a escolha da compra?](atraso.md#pausa) |
-| <a name="sellers-5"></a>5 | Working as a Systemic Game Designer | [Vale ajustar o carro ou mudar o objetivo?](teste.md#diagnostico) |
-| <a name="sellers-6"></a>6 | Designing the Whole Experience | [Que ações cabem sob um polegar?](teste.md#alcance) |
-| <a name="sellers-7"></a>7 | Creating Game Loops | [Que compra ajuda a pagar a próxima?](economia.md#ciclos) |
-| <a name="sellers-8"></a>8 | Defining Game Parts | [Um comando pode disparar duas vezes?](atraso.md#fila) |
-| <a name="sellers-9"></a>9 | Game Balance Methods | [Qual a chance de passar várias rodadas sem ganhar?](sorte.md#serie) |
-| <a name="sellers-10"></a>10 | Game Balance Practice | [Quando a melhoria se paga?](sorte.md#preco) |
-| <a name="sellers-11"></a>11 | Working as a Team | [Quem confere se o sinal acompanha a colisão?](teste.md#contrato) |
-| <a name="sellers-12"></a>12 | Making Your Game Real | [O que nos faria abandonar este protótipo?](teste.md#tentativa) |
+| <a name="sellers-1"></a>1 | [Foundations of Systems](sellers-1.md) | [Uma unidade a mais muda a partida inteira?](economia.md#limiar) |
+| <a name="sellers-2"></a>2 | [Defining Systems](sellers-2.md) | [Para onde foi o estoque que sumiu?](economia.md#saldo) |
+| <a name="sellers-3"></a>3 | [Foundations of Games and Game Design](sellers-3.md) | [Dá para prever o efeito do comando?](atraso.md#previsao) |
+| <a name="sellers-4"></a>4 | [Interactivity and Fun](sellers-4.md) | [Fazer a curva atrapalha a escolha da compra?](atraso.md#pausa) |
+| <a name="sellers-5"></a>5 | [Working as a Systemic Game Designer](sellers-5.md) | [Vale ajustar o carro ou mudar o objetivo?](teste.md#diagnostico) |
+| <a name="sellers-6"></a>6 | [Designing the Whole Experience](sellers-6.md) | [Que ações cabem sob um polegar?](teste.md#alcance) |
+| <a name="sellers-7"></a>7 | [Creating Game Loops](sellers-7.md) | [Que compra ajuda a pagar a próxima?](economia.md#ciclos) |
+| <a name="sellers-8"></a>8 | [Defining Game Parts](sellers-8.md) | [Um comando pode disparar duas vezes?](atraso.md#fila) |
+| <a name="sellers-9"></a>9 | [Game Balance Methods](sellers-9.md) | [Qual a chance de passar várias rodadas sem ganhar?](sorte.md#serie) |
+| <a name="sellers-10"></a>10 | [Game Balance Practice](sellers-10.md) | [Quando a melhoria se paga?](sorte.md#preco) |
+| <a name="sellers-11"></a>11 | [Working as a Team](sellers-11.md) | [Quem confere se o sinal acompanha a colisão?](teste.md#contrato) |
+| <a name="sellers-12"></a>12 | [Making Your Game Real](sellers-12.md) | [O que nos faria abandonar este protótipo?](teste.md#tentativa) |
 
 <a name="swink"></a>
 ## Steve Swink
@@ -46,22 +49,22 @@ A ficha da editora traz outra divisão.
 
 | # | Capítulo | O que investigar |
 | --- | --- | --- |
-| <a name="swink-1"></a>1 | Defining Game Feel | [Dá vontade de dirigir de novo com a pista vazia?](teste.md#alcance) |
-| <a name="swink-2"></a>2 | Game Feel and Human Perception | [O atraso veio do quadro ou da correção?](atraso.md#passo) |
-| <a name="swink-3"></a>3 | The Game Feel Model of Interactivity | [Em que ponto a ação se perdeu?](atraso.md#previsao) |
-| <a name="swink-4"></a>4 | Mechanics of Game Feel | [Em que fase ainda dá para cancelar?](atraso.md#fila) |
-| <a name="swink-5"></a>5 | Beyond Intuition: Metrics for Game Feel | [O que medir quando a direção parece pesada?](teste.md#diagnostico) |
-| <a name="swink-6"></a>6 | Input Metrics | [Quanto do gesto pequeno passa pela zona morta?](controle.md#eixo) |
-| <a name="swink-7"></a>7 | Response Metrics | [O que muda na hora de soltar?](controle.md#freio) |
-| <a name="swink-8"></a>8 | Context Metrics | [Quanto espaço sobra na curva?](controle.md#margem) |
-| <a name="swink-9"></a>9 | Polish Metrics | [O sinal veio junto com o contato?](impacto.md#contato) |
-| <a name="swink-10"></a>10 | Metaphor Metrics | [O acabamento faz o mesmo corpo parecer mais pesado?](impacto.md#peso) |
-| <a name="swink-11"></a>11 | Rules Metrics | [Uma penalidade muda o caminho?](impacto.md#risco) |
-| <a name="swink-12"></a>12 | Asteroids | [Para onde o corpo se move de fato?](controle.md#vetor) |
-| <a name="swink-13"></a>13 | Super Mario Brothers | [Como o toque curto afeta o pouso?](controle.md#salto) |
-| <a name="swink-14"></a>14 | Bionic Commando | [Dá para ver a saída antes de se comprometer?](controle.md#destino) |
-| <a name="swink-15"></a>15 | Super Mario 64 | [Uma marca no chão ajuda a perceber a profundidade?](controle.md#piso) |
-| <a name="swink-16"></a>16 | Raptor Safari | [A mesma curva funciona em terreno solto?](controle.md#terreno) |
-| <a name="swink-17"></a>17 | Principles of Game Feel | [Iniciantes e veteranos entendem o mesmo sinal?](impacto.md#contato) |
-| <a name="swink-18"></a>18 | Games I Want to Make | [Regular o freio pode virar o desafio?](teste.md#alvo) |
-| <a name="swink-19"></a>19 | The Future of Game Feel | [Um gesto mais preciso compensa o esforço?](teste.md#gesto) |
+| <a name="swink-1"></a>1 | [Defining Game Feel](swink-1.md) | [Dá vontade de dirigir de novo com a pista vazia?](teste.md#alcance) |
+| <a name="swink-2"></a>2 | [Game Feel and Human Perception](swink-2.md) | [O atraso veio do quadro ou da correção?](atraso.md#passo) |
+| <a name="swink-3"></a>3 | [The Game Feel Model of Interactivity](swink-3.md) | [Em que ponto a ação se perdeu?](atraso.md#previsao) |
+| <a name="swink-4"></a>4 | [Mechanics of Game Feel](swink-4.md) | [Em que fase ainda dá para cancelar?](atraso.md#fila) |
+| <a name="swink-5"></a>5 | [Beyond Intuition: Metrics for Game Feel](swink-5.md) | [O que medir quando a direção parece pesada?](teste.md#diagnostico) |
+| <a name="swink-6"></a>6 | [Input Metrics](swink-6.md) | [Quanto do gesto pequeno passa pela zona morta?](controle.md#eixo) |
+| <a name="swink-7"></a>7 | [Response Metrics](swink-7.md) | [O que muda na hora de soltar?](controle.md#freio) |
+| <a name="swink-8"></a>8 | [Context Metrics](swink-8.md) | [Quanto espaço sobra na curva?](controle.md#margem) |
+| <a name="swink-9"></a>9 | [Polish Metrics](swink-9.md) | [O sinal veio junto com o contato?](impacto.md#contato) |
+| <a name="swink-10"></a>10 | [Metaphor Metrics](swink-10.md) | [O acabamento faz o mesmo corpo parecer mais pesado?](impacto.md#peso) |
+| <a name="swink-11"></a>11 | [Rules Metrics](swink-11.md) | [Uma penalidade muda o caminho?](impacto.md#risco) |
+| <a name="swink-12"></a>12 | [Asteroids](swink-12.md) | [Para onde o corpo se move de fato?](controle.md#vetor) |
+| <a name="swink-13"></a>13 | [Super Mario Brothers](swink-13.md) | [Como o toque curto afeta o pouso?](controle.md#salto) |
+| <a name="swink-14"></a>14 | [Bionic Commando](swink-14.md) | [Dá para ver a saída antes de se comprometer?](controle.md#destino) |
+| <a name="swink-15"></a>15 | [Super Mario 64](swink-15.md) | [Uma marca no chão ajuda a perceber a profundidade?](controle.md#piso) |
+| <a name="swink-16"></a>16 | [Raptor Safari](swink-16.md) | [A mesma curva funciona em terreno solto?](controle.md#terreno) |
+| <a name="swink-17"></a>17 | [Principles of Game Feel](swink-17.md) | [Iniciantes e veteranos entendem o mesmo sinal?](impacto.md#contato) |
+| <a name="swink-18"></a>18 | [Games I Want to Make](swink-18.md) | [Regular o freio pode virar o desafio?](teste.md#alvo) |
+| <a name="swink-19"></a>19 | [The Future of Game Feel](swink-19.md) | [Um gesto mais preciso compensa o esforço?](teste.md#gesto) |

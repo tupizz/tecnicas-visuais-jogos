@@ -86,7 +86,7 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
     </form>
     <p class="regra">A brakes at 8 m/s² with no delay. Both lanes accelerate at 16 m/s² up to 8 m/s. Hold for up to 1,500 ms or set the duration below.</p>
     <details class="registros"><summary>See the numbers</summary><div class="historico"></div></details>
-  </section>
+  </section><div class="origem leituras-lab"><a href="/design/sellers-3">Read Sellers 3 →</a> <a href="/design/swink-3">Read Swink 3 →</a> <a href="/design/swink-5">Read Swink 5 →</a> <a href="/design/swink-7">Read Swink 7 →</a> <a href="/design/swink-18">Read Swink 18 →</a></div>
       <div class="caderno">
         <nav aria-label="On this page">
           <a href="#ensaio">↑ Braking track</a>
@@ -95,7 +95,7 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
         </nav>
         <div><article id="previsao">
     <h2><a href="#previsao">Trace one press to the next decision</a></h2>
-    <div class="origem"><a href="/design#sellers-3">Sellers 3</a> <a href="/design#sellers-7">Sellers 7</a> <a href="/design#swink-3">Swink 3</a> <a href="/design#swink-17">Swink 17</a></div>
+    <div class="origem"><a href="/design/sellers-3">Read Sellers 3 →</a> <a href="/design/sellers-7">Read Sellers 7 →</a> <a href="/design/swink-3">Read Swink 3 →</a> <a href="/design/swink-17">Read Swink 17 →</a></div>
 
     <div class="trecho"><h3>From the reading</h3><p data-parte="ideia">A visible rule lets players predict what happens next. A delayed correction can start anywhere between intent and perception.</p></div>
     <div class="trecho"><h3>Try it</h3><p data-parte="fazer">Ask where the car should stop before the first run. For each press, log the device event, acceptance, first change in speed, visible cue, contact and next available choice. Use one clock and one command ID. Ask when the player decided to brake again.</p></div>
@@ -104,10 +104,11 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
 
     <div class="recursos"><a href="/glossario#loop">Game cycle ↗</a><a href="/glossario#cadencia">Even frame delivery ↗</a></div>
     <p class="proxima">Next question → <a href="/design/atraso#fila">Give a command one owner</a></p>
+    <div class="origem"><a href="/design#sellers-3">Book index · Sellers 3</a> <a href="/design#sellers-7">Book index · Sellers 7</a> <a href="/design#swink-3">Book index · Swink 3</a> <a href="/design#swink-17">Book index · Swink 17</a></div>
   </article>
 <article id="fila">
     <h2><a href="#fila">Give a command one owner</a></h2>
-    <div class="origem"><a href="/design#sellers-8">Sellers 8</a> <a href="/design#swink-4">Swink 4</a> <a href="/design#swink-17">Swink 17</a></div>
+    <div class="origem"><a href="/design/sellers-8">Read Sellers 8 →</a> <a href="/design/swink-4">Read Swink 4 →</a> <a href="/design/swink-17">Read Swink 17 →</a></div>
 
     <div class="trecho"><h3>From the reading</h3><p data-parte="ideia">A verb can have preparation, execution and recovery. Each phase needs a rule for the next input.</p></div>
     <div class="trecho"><h3>Try it</h3><p data-parte="fazer">Try a spring launcher. Ready accepts a fresh press and lights the latch. During 120 ms of winding, allow aim and cancel. At launch, consume the ID once and emit one impulse. During 200 ms of recovery, queue only the first new press. Show a pending dot and clear it on cancellation or focus loss.</p></div>
@@ -116,10 +117,11 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
 
     <div class="recursos"><a href="/glossario#fsm">Finite state machine ↗</a><a href="/prompts#pulo">Prompt · Jump ↗</a></div>
     <p class="proxima">Next question → <a href="/design/atraso#passo">Separate simulation time from the picture</a></p>
+    <div class="origem"><a href="/design#sellers-8">Book index · Sellers 8</a> <a href="/design#swink-4">Book index · Swink 4</a> <a href="/design#swink-17">Book index · Swink 17</a></div>
   </article>
 <article id="passo">
     <h2><a href="#passo">Separate simulation time from the picture</a></h2>
-    <div class="origem"><a href="/design#sellers-8">Sellers 8</a> <a href="/design#swink-2">Swink 2</a> <a href="/design#swink-3">Swink 3</a></div>
+    <div class="origem"><a href="/design/sellers-8">Read Sellers 8 →</a> <a href="/design/swink-2">Read Swink 2 →</a> <a href="/design/swink-3">Read Swink 3 →</a></div>
 
     <div class="trecho"><h3>From the reading</h3><p data-parte="ideia">Uneven frames can feel like sluggish steering. A human correction also takes time. Historical perception estimates cannot set a latency budget for this game.</p></div>
     <div class="trecho"><h3>Try it</h3><p data-parte="fazer">For a live world, accumulate frame time in seconds. While at least h = 1/60 s remains, advance one step and subtract h. Consume each timestamped edge on its first eligible step. Draw between the last two poses using remainder / h. The track here evaluates a closed formula directly at display time.</p></div>
@@ -128,10 +130,11 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
     <aside aria-label="Related work"><p><a href="https://gafferongames.com/post/fix_your_timestep/">Glenn Fiedler ↗</a> · A fixed step can consume an accumulator. Catching up can itself overload a frame.</p><p><a href="https://docs.godotengine.org/en/stable/tutorials/physics/interpolation/physics_interpolation_introduction.html">Godot ↗</a> · Drawing between the previous and current states presents a world one tick in the past.</p></aside>
     <div class="recursos"><a href="/glossario#passo">Simulation step ↗</a><a href="/glossario#interpolacao">Motion between steps ↗</a><a href="/glossario#orcamento">Frame budget ↗</a></div>
     <p class="proxima">Next question → <a href="/design/controle#freio">Plot press, hold and release</a></p>
+    <div class="origem"><a href="/design#sellers-8">Book index · Sellers 8</a> <a href="/design#swink-2">Book index · Swink 2</a> <a href="/design#swink-3">Book index · Swink 3</a></div>
   </article>
 <article id="pausa">
     <h2><a href="#pausa">Move the choice out of the turn</a></h2>
-    <div class="origem"><a href="/design#sellers-3">Sellers 3</a> <a href="/design#sellers-4">Sellers 4</a> <a href="/design#swink-11">Swink 11</a></div>
+    <div class="origem"><a href="/design/sellers-3">Read Sellers 3 →</a> <a href="/design/sellers-4">Read Sellers 4 →</a> <a href="/design/swink-11">Read Swink 11 →</a></div>
 
     <div class="trecho"><h3>From the reading</h3><p data-parte="ideia">A steering correction and a purchase compete for attention on different time scales.</p></div>
     <div class="trecho"><h3>Try it</h3><p data-parte="fazer">Offer a brake upgrade or a spare shield at the bend, then offer the same deal at a stop. Freeze world time and purchase expiry together. Keep prices, stock and the following bend fixed.</p></div>
@@ -140,6 +143,7 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
 
     <div class="recursos"><a href="/glossario#transicao">Animation transition ↗</a></div>
     <p class="proxima">Next question → <a href="/design/sorte#preco">Price the next choice</a></p>
+    <div class="origem"><a href="/design#sellers-3">Book index · Sellers 3</a> <a href="/design#sellers-4">Book index · Sellers 4</a> <a href="/design#swink-11">Book index · Swink 11</a></div>
   </article></div>
       </div>
       <footer><a href="/design">← Game design and engineering</a></footer></main>

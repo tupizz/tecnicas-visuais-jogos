@@ -17,7 +17,7 @@ Separe direção, tempo de salto e espaço para pousar.
 <a name="eixo"></a>
 ## Confira o que chega à direção
 
-[Sellers 6](README.md#sellers-6) · [Swink 5](README.md#swink-5) · [Swink 6](README.md#swink-6)
+[Sellers 6](sellers-6.md) ([Índice do livro](README.md#sellers-6)) · [Swink 5](swink-5.md) ([Índice do livro](README.md#swink-5)) · [Swink 6](swink-6.md) ([Índice do livro](README.md#swink-6))
 
 **Da leitura**
 
@@ -50,7 +50,7 @@ Próxima pergunta → [Desenhe o toque, a sustentação e a soltura](controle.md
 <a name="freio"></a>
 ## Desenhe o toque, a sustentação e a soltura
 
-[Sellers 5](README.md#sellers-5) · [Swink 7](README.md#swink-7)
+[Sellers 5](sellers-5.md) ([Índice do livro](README.md#sellers-5)) · [Swink 7](swink-7.md) ([Índice do livro](README.md#swink-7))
 
 **Da leitura**
 
@@ -83,7 +83,7 @@ Próxima pergunta → [Meça o espaço útil](controle.md#margem)
 <a name="margem"></a>
 ## Meça o espaço útil
 
-[Swink 7](README.md#swink-7) · [Swink 8](README.md#swink-8)
+[Swink 7](swink-7.md) ([Índice do livro](README.md#swink-7)) · [Swink 8](swink-8.md) ([Índice do livro](README.md#swink-8))
 
 **Da leitura**
 
@@ -114,7 +114,7 @@ Próxima pergunta → [Vincule o sinal ao contato confirmado](impacto.md#contato
 <a name="vetor"></a>
 ## Desenhe rumo e velocidade em separado
 
-[Swink 7](README.md#swink-7) · [Swink 12](README.md#swink-12)
+[Swink 7](swink-7.md) ([Índice do livro](README.md#swink-7)) · [Swink 12](swink-12.md) ([Índice do livro](README.md#swink-12))
 
 **Da leitura**
 
@@ -145,7 +145,7 @@ Próxima pergunta → [Ajuste a curva antes de dar pontos](controle.md#terreno)
 <a name="salto"></a>
 ## Teste quanto tempo segurar o botão de salto
 
-[Swink 4](README.md#swink-4) · [Swink 8](README.md#swink-8) · [Swink 13](README.md#swink-13)
+[Swink 4](swink-4.md) ([Índice do livro](README.md#swink-4)) · [Swink 8](swink-8.md) ([Índice do livro](README.md#swink-8)) · [Swink 13](swink-13.md) ([Índice do livro](README.md#swink-13))
 
 **Da leitura**
 
@@ -153,7 +153,7 @@ O estudo de Super Mario Brothers separa a duração do gesto do espaço para pou
 
 **Experimente**
 
-Lance uma esfera com velocidade vertical fixa.
+Lance uma esfera a 6 m/s para cima e 3 m/s na horizontal, com gravidade de 10 m/s².
 Ao soltar cedo, reduza pela metade só a velocidade de subida que resta.
 Teste à parte uma gravidade maior na descida.
 Para exigir apoio total, desconte o raio de cada borda e marque o intervalo válido para o centro.
@@ -181,7 +181,7 @@ Próxima pergunta → [Dê uma referência de profundidade no chão](controle.md
 <a name="destino"></a>
 ## Mostre a saída antes de fixar o caminho
 
-[Swink 4](README.md#swink-4) · [Swink 14](README.md#swink-14)
+[Swink 4](swink-4.md) ([Índice do livro](README.md#swink-4)) · [Swink 14](swink-14.md) ([Índice do livro](README.md#swink-14))
 
 **Da leitura**
 
@@ -212,7 +212,7 @@ Próxima pergunta → [Defina quem consome o comando](atraso.md#fila)
 <a name="piso"></a>
 ## Dê uma referência de profundidade no chão
 
-[Swink 8](README.md#swink-8) · [Swink 15](README.md#swink-15)
+[Swink 8](swink-8.md) ([Índice do livro](README.md#swink-8)) · [Swink 15](swink-15.md) ([Índice do livro](README.md#swink-15))
 
 **Da leitura**
 
@@ -244,7 +244,7 @@ Próxima pergunta → [Troque a superfície e mantenha a massa](impacto.md#peso)
 <a name="terreno"></a>
 ## Ajuste a curva antes de dar pontos
 
-[Sellers 12](README.md#sellers-12) · [Swink 1](README.md#swink-1) · [Swink 16](README.md#swink-16)
+[Sellers 12](sellers-12.md) ([Índice do livro](README.md#sellers-12)) · [Swink 1](swink-1.md) ([Índice do livro](README.md#swink-1)) · [Swink 16](swink-16.md) ([Índice do livro](README.md#swink-16))
 
 **Da leitura**
 
