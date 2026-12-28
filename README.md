@@ -183,8 +183,9 @@ node test/catalogo.mjs http://localhost:8790 ../evidence
 - `design-navegador.mjs` checks chapter search, backlinks, both languages and the three experiments.
   Set `AXE` to the local path of `axe.min.js` to include automated accessibility checks.
 
-The first three also accept `IDIOMA=pt`.
-Each one saves screenshots and a JSON file with the results.
+`navegador.mjs`, `laboratorio.mjs` and `matsynth.mjs` also accept `IDIOMA=pt`.
+Every browser suite saves a JSON report.
+All except `catalogo.mjs` also save screenshots.
 The tests emulate phone sizes, touch and the reduced motion preference.
 Video playback depends on the original service and is not tested.
 
