@@ -52,16 +52,19 @@ export const acoes = id=>`<nav class="acoes" aria-label="${l('Customize the prom
 
 // The prompt editor has one copy per language, each next to its own scripts.
 const modulo = nome => (['montar','roteiros'].includes(nome)?l('/','/pt/'):'/')+nome+'.js';
-export const pagina = (rota,titulo,estilo,conteudo,script) => `<!doctype html>
+export const pagina = (rota,titulo,estilo,conteudo,script) => {
+  const design=rota==='design'||rota.startsWith('design/');
+  return `<!doctype html>
 <html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${titulo} · ${l('Visual techniques for games','Técnicas visuais para jogos')}</title>
-<link rel="modulepreload" href="${modulo(script)}">
+${script?'<link rel="modulepreload" href="'+modulo(script)+'">':''}
 ${rota==='prompts'?'<link rel="modulepreload" href="'+modulo('roteiros')+'">':''}
 <link rel="canonical" href="https://tecnicas-visuais-jogos.vercel.app/${rota}">
-<style>${estilo}</style><link rel="stylesheet" href="/guia.css">${rota==='matsynth'?'<link rel="stylesheet" href="/matsynth.css">':''}<script src="/tema.js"></script></head><body><main class="${rota}">
-${cabecalho('/'+rota)}${voltar('/',l('Library','Biblioteca'))}
+<style>${estilo}</style><link rel="stylesheet" href="/guia.css">${rota==='matsynth'?'<link rel="stylesheet" href="/matsynth.css">':''}${design?'<link rel="stylesheet" href="/design/guia.css">':''}<script src="/tema.js"></script></head><body><main class="${design?'design':rota}">
+${cabecalho('/'+rota)}${voltar('/',l('Library','Biblioteca'))}${rota.startsWith('design/')?'<a class="topo todos-problemas" href="/design">'+l('All problems','Todos os problemas')+' ↗</a>':''}
 <h1>${titulo}</h1>${conteudo}</main>
-<script src="/comum.js"></script><script type="module" src="${modulo(script)}"></script></body></html>`;
+<script src="/comum.js"></script>${script?'<script type="module" src="'+modulo(script)+'"></script>':''}</body></html>`;
+};
 
 function experimento(id,grupo){
   return `<div class="laboratorio" data-estudo="${id}" data-grupo="${grupo}"><noscript>${l('Turn on JavaScript to try it.','Ative o JavaScript para experimentar.')}</noscript></div>`;

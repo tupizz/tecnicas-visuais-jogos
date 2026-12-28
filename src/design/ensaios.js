@@ -1,0 +1,60 @@
+import { l } from '../textos.js';
+
+function eixo(id,nome,min,max,inicio,unidade='',passo=1){
+  return `<label for="${id}">${nome}<output for="${id}">${inicio}${unidade}</output></label>
+    <input id="${id}" type="range" min="${min}" max="${max}" value="${inicio}" step="${passo}" data-unidade="${unidade}">`;
+}
+const opcao=(id,nome)=>`<label class="opcao"><input id="${id}" type="checkbox" checked>${nome}</label>`;
+const botao=(id,nome)=>`<button type="button" id="${id}">${nome}</button>`;
+
+const ensaios={
+  pista:{
+    titulo:l('Stop at 8 m','Pare em 8 m'),
+    acao:l('Hold to accelerate. Release to brake. Only change B to hit the target.','Segure para acelerar e solte para frear. Ajuste só B para acertar o alvo.'),
+    controles:eixo('freio',l('B · Braking','B · Freio'),2,16,6,' m/s²')+
+      eixo('atraso',l('B · Input delay','B · Atraso do comando'),0,400,0,' ms',50)+
+      eixo('parede',l('Wall in both lanes','Parede nas duas pistas'),4,16,9,' m')+
+      opcao('sinal',l('Show the contact mark','Mostrar marca de contato')),
+    botoes:botao('segurar',l('Hold to drive','Segure para acelerar'))+botao('repetir',l('Replay','Repetir')),
+    nota:l('A brakes at 8 m/s² with no delay. Both lanes accelerate at 16 m/s² up to 8 m/s. Hold for up to 1,500 ms or set the duration below.','A freia a 8 m/s² sem atraso. As duas pistas aceleram a 16 m/s² até 8 m/s. Segure por até 1.500 ms ou ajuste a duração abaixo.'),
+    extra:eixo('gesto',l('Shared press','Gesto nas duas pistas'),0,1500,750,' ms')
+  },
+  economia:{
+    titulo:l('The workshop','A oficina'),
+    acao:l('Can the workshop cover demand? Compare saving (A) with your buying rule (B).','A oficina dá conta da demanda? Compare a poupança (A) com sua regra de compra (B).'),
+    controles:eixo('inicial',l('Starting stock','Estoque inicial'),0,40,8)+
+      eixo('producao',l('Base production per turn','Produção base por turno'),0,8,4)+
+      eixo('saida',l('Demand per turn','Demanda por turno'),0,8,4)+
+      opcao('investir',l('B buys one machine when it can','B compra uma máquina se puder'))+
+      eixo('demora',l('Full turns to wait','Turnos inteiros de espera'),0,3,0),
+    nota:l('Each turn, collect production and meet demand. A machine costs 6 units and adds 2 per turn starting next turn plus the wait. Discard any stock over 40 after buying. Unmet demand expires.','A cada turno, receba a produção e atenda à demanda. Cada máquina custa 6 unidades e soma 2 por turno a partir do próximo turno mais a espera. Descarte o que passar de 40 após a compra. A demanda pendente expira.'),
+  },
+  sorte:{
+    titulo:l('Sixteen attempts','Dezesseis tentativas'),
+    acao:l('How likely is a dry spell at the start? What if it can start anywhere?','Qual a chance de começar sem ganhar? E se a sequência puder começar em qualquer ponto?'),
+    controles:eixo('intervalo',l('Mean attempts per prize','Média de tentativas por prêmio'),1,8,4)+
+      eixo('sequencia',l('Consecutive misses','Falhas consecutivas'),1,16,4),
+    nota:l('A pays every N attempts. B draws independently on every attempt with probability 1/N. Each bar shows the chance of still waiting for the first prize after that many attempts.','A premia a cada N tentativas. B sorteia em cada tentativa com chance de 1/N, sem depender do passado. As barras mostram a chance de ainda esperar pelo primeiro prêmio após cada tentativa.'),
+  }
+};
+export function bancada(id){
+  if(!id)return '';
+  const e=ensaios[id];
+  return `<section id="ensaio" data-ensaio="${id}" aria-labelledby="titulo-ensaio">
+    <h2 id="titulo-ensaio">${e.titulo}</h2>
+    <noscript>${l('Enable JavaScript for the controls or follow the worked example below.','Ative o JavaScript para usar os controles ou siga o exemplo abaixo.')}</noscript>
+    <form hidden autocomplete="off">
+      <div class="painel">
+        <div class="figura" aria-hidden="true"></div>
+        <div class="medidas" role="status" aria-atomic="true"></div>
+        ${e.botoes?'<div class="botoes">'+e.botoes+'</div>':''}
+        ${e.extra||''}
+        <p>${e.nota}</p>
+      </div>
+      <div class="ajuste"><p>${e.acao}</p>${e.controles}
+        <div class="botoes">${botao('zerar',l('Reset','Restaurar'))}</div>
+      </div>
+    </form>
+    <div class="historico"></div>
+  </section>`.replace(/ +$/gm, "");
+}

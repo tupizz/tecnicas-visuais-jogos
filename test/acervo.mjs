@@ -41,7 +41,7 @@ for (const [id] of TECNICAS) {
 }
 console.log(TECNICAS.length+' fichas, '+usados.size+' ligadas às cenas, '+cenas.length+' cenas.');
 
-const arquivos = ['index','glossario','prompts','matsynth',...cenas.map(c=>'cenas/'+c.id),...TECNICAS.map(d=>'t/'+d[0])];
+const arquivos = ['index','design',...['atraso','controle','impacto','economia','sorte','teste'].map(id=>'design/'+id),'glossario','prompts','matsynth',...cenas.map(c=>'cenas/'+c.id),...TECNICAS.map(d=>'t/'+d[0])];
 const paginas = new Map(arquivos.map(rota=>[rota,page(rota)]));
 for (const [rota,html] of paginas) {
   assert(html.includes('<html lang="'+lang+'">'),rota);

@@ -318,3 +318,16 @@ h2,.card h3,.biblioteca h2,.prompts h2,.glossario h2{font-weight:540}
 .guia-mat:hover,.contexto a.guia-mat:hover,.conceito a.guia-mat:hover{text-decoration:underline}
 .atalhos-busca,.glossario .resultado{flex-wrap:wrap;row-gap:0}
 @media(max-width:680px){.guia-mat{font-size:12px}.atalhos-busca{justify-content:flex-start}}
+
+.entrada:not([hidden]){display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;background:var(--panel);border-block:1px solid var(--border);margin-bottom:16px;padding:4px 14px}
+.entrada a:not([hidden]){display:inline-flex;align-items:center;min-height:44px;text-decoration:none;gap:10px}
+.entrada>a{font-size:18px;letter-spacing:-.02em;font-weight:550}
+.entrada svg,.entrada div a{color:var(--link)}
+.entrada div{display:flex;gap:24px;flex-wrap:wrap;font:14px var(--mono)}
+.entrada:not(.achados) div a[data-lab=""]{display:none}
+.entrada a:hover{text-decoration:underline}
+@media(max-width:690px){
+  .entrada:not(.achados) div{display:none}
+  .entrada div{gap:0 14px}
+  .entrada>a{font-size:16px}
+}

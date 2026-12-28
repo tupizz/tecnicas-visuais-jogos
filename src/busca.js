@@ -149,12 +149,24 @@ function filtrar(salvar=true) {
   limpar.hidden=!params.size;
   um('.guia-mat').hidden=!!params.size&&!/mat\s*synth/.test(ajustar(valor));
   if(home){
+    const guia=um('.entrada');
+    let achados=0;
+    for(const link of guia.querySelectorAll('[data-chaves]')){
+      const palavras=ajustar(link.dataset.chaves+' '+link.dataset.nome).split(' ');
+      const bate=partes.length&&termos.length&&termos.every(t=>palavras.some(p=>p.startsWith(t)));
+      link.hidden=params.size?!bate:!link.dataset.lab;
+      link.textContent=params.size?link.dataset.nome:link.dataset.curto;
+      if(bate)achados++;
+    }
+    guia.hidden=!!params.size&&!achados;
+    guia.classList.toggle('achados',!!achados);
     um('#exemplos').hidden=!!params.size;
     um('#explorar').hidden=!!params.size;
     observar(params.size?null:um('.laboratorio'));
   }
   const item=home?l('technique','técnica'):l('term','termo');
   contador.textContent=n?n+' '+item+(n>1?'s':''):l('No results. Try another term or remove a filter.','Sem resultados. Tente outro termo ou remova um filtro.');
+  if(home&&!n&&um('.entrada.achados'))contador.textContent=l('No matching graphics techniques.','Nenhuma técnica visual correspondente.');
   if(salvar)history.replaceState({passos:history.state?.passos||0},'',location.pathname+(params.size?'#'+params:''));
 }
 function carregar(){
@@ -207,5 +219,6 @@ function abrirAncora(hash){
 }
 window.addEventListener('hashchange',carregar);
 window.addEventListener('pageshow',e=>{if(e.persisted)carregar()});
+for(const link of lista('.entrada [data-chaves]'))link.dataset.curto=link.textContent;
 carregar();
 for(const controle of [campo,...filtros])controle.disabled=false;

@@ -13,6 +13,7 @@ if(retorno && origem && history.length>1) {
     retorno.href=url.href;
     retorno.textContent='← '+(pagina(url)==='/'?l('Back to the library','Voltar à biblioteca'):
       pagina(url)==='/glossario'?l('Back to the glossary','Voltar ao glossário'):pagina(url)==='/prompts'?l('Back to the prompt','Voltar ao prompt'):
+      pagina(url).startsWith('/design')?l('Back to game design','Voltar ao design de jogos'):
       pagina(url)==='/matsynth'?l('Back to Matsynth','Voltar ao Matsynth'):pagina(url).startsWith('/cenas/')?l('Back to the scene','Voltar à cena'):l('Back to the technique','Voltar à técnica'));
     retorno.addEventListener('click',e=>{
       if(e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey)return;

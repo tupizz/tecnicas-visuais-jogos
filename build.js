@@ -7,6 +7,8 @@ import {
 import { acoes, cabecalho, descoberta, destaque, editor, glossario, termosDaFicha, voltar } from './src/guia.js';
 import { aprofundar, busca, galeria, leituras, miniatura, outras, paginaCena, prancha, videoCena } from './src/paginas.js';
 import fs from 'node:fs';
+import { guias } from './src/design/guia.js';
+import { entrada } from './src/design/rotas.js';
 
 // One run per language. English goes to public/ and Portuguese to public/pt/.
 if (!process.env.IDIOMA) {
@@ -44,6 +46,7 @@ ${fonte('cenas.css')}
 ${cabecalho('/')}
 <h1>${titulo}</h1>
 ${descoberta}
+${entrada}
 <section id="explorar">${destaque}<h2>${l('Explore by scene','Explorar por cena')}</h2>
 ${galeria}</section>
 <div class="resultado" id="lista"><h2 id="contador" role="status">${TECNICAS.length} ${l('techniques','técnicas')}</h2>
@@ -132,6 +135,7 @@ const estilo=html.slice(html.indexOf('<style>') + 7,html.indexOf('</style>'));
 for(const [rota,gerar] of Object.entries({glossario,prompts:editor,matsynth})) {
   publicar(rota,gerar(estilo));
 }
+for(const [rota,conteudo] of Object.entries(guias(estilo)))publicar(rota,conteudo);
 for(const cena of cenas) {
   publicar('cenas/'+cena.id,paginaCena(cena,estilo));
 }
@@ -139,6 +143,10 @@ for(const cena of cenas) {
 fs.writeFileSync(new URL('montar.js',pasta),fonte('montar.js'));
 fs.writeFileSync(new URL('roteiros.js',pasta),fonte(l('en/','')+'roteiros.js'));
 if(idioma==='en'){
+fs.mkdirSync(new URL('public/design/',import.meta.url),{recursive:true});
+for(const arq of ['guia.css','modelos.js','simulador.js']){
+  fs.writeFileSync(new URL('public/design/'+arq,import.meta.url),fonte('design/'+arq));
+}
 for(const arq of ['comparar.js','ilustracoes.js','comum.js','busca.js','guia.css','tema.js','matsynth.css','matsynth.js']) {
   fs.writeFileSync(new URL('public/'+arq,import.meta.url),fonte(arq));
 }
