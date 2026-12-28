@@ -23,9 +23,9 @@ pratica('previsao','fila','glossario#loop glossario#cadencia','','sellers-7 swin
    'Os tempos são simulados. O JavaScript não observa o botão físico nem o pixel aceso. Para estimar a latência de ponta a ponta, filme os dois juntos em alta velocidade e informe o intervalo entre quadros.']);
 
 pratica('fila','passo','glossario#fsm prompts#pulo','','swink-17',
-  ['Give a command one owner','Defina quem consome o comando'],
-  ['A verb can have preparation, execution and recovery. Each phase needs a rule for the next input.',
-   'Um verbo pode ter preparo, execução e recuperação. Cada fase precisa de uma regra para a entrada seguinte.'],
+  ['Can one press launch twice?','Um toque pode provocar dois saltos?'],
+  ['A jump pressed just before landing can wait for the ground. Use that request once. A different action, like firing a spring, can also have a wind-up and a recovery period. Decide what a new press does in each phase.',
+   'Um toque de salto pouco antes do pouso pode esperar o chão. Use o pedido uma vez. Outra ação, como disparar uma mola, pode ter preparo e recuperação. Decida o que um novo toque faz em cada fase.'],
   ['Try a spring launcher. Ready accepts a fresh press and lights the latch. During 120 ms of winding, allow aim and cancel. At launch, consume the ID once and emit one impulse. During 200 ms of recovery, queue only the first new press. Show a pending dot and clear it on cancellation or focus loss.',
    'Experimente um lançador de mola. Em repouso, aceite um novo toque e acenda a trava. Durante 120 ms de preparo, deixe mirar e cancelar. No disparo, consuma o identificador uma vez e emita um impulso. Nos 200 ms de recuperação, guarde só o primeiro toque novo. Mostre um ponto de espera e limpe a fila ao cancelar ou perder o foco.'],
   ['Put durations in one configuration. Run three simulation steps in one frame, hold the key and count impulses by ID. Cancel at 119 ms for zero impulses. At 120 ms resolve launch before a tied cancel event and expect one.',
@@ -135,14 +135,14 @@ pratica('piso','peso','t/sombra t/pcss glossario#raio','','swink-8',
 
 pratica('terreno','diagnostico','matsynth t/desgaste','','swink-1 sellers-12',
   ['Tune the turn before scoring it','Ajuste a curva antes de dar pontos'],
-  ['The Raptor Safari study puts the pleasure of a manoeuvre before its reward.',
-   'O estudo de Raptor Safari coloca o prazer da manobra antes da recompensa.'],
-  ['Try a sled on a tight loop. On contact, damp lateral speed with v = v × exp(−c × dt), dt in seconds and c in inverse seconds. Compare c = 1 and 8 with the same throttle. Test suspension damping over a bump separately.',
-   'Experimente um trenó num circuito curto. Em contato, reduza a velocidade lateral com v = v × exp(−c × dt), dt em segundos e c em inversos de segundo. Compare c = 1 e 8 com a mesma aceleração. Teste à parte o amortecimento da suspensão numa lombada.'],
-  ['Mark the widest drift on loose and grippy surfaces. Ask for another lap before scoring. Then award points for a clean exit and see if the chosen line changes.',
-   'Marque o maior desvio nos pisos solto e aderente. Ofereça outra volta antes de dar pontos. Depois premie uma saída limpa e veja se a trajetória muda.'],
-  ['Too much grip can erase the manoeuvre. A glossy map in Matsynth changes the pictured surface only. Set physical grip separately.',
-   'Aderência demais pode eliminar a manobra. O brilho no Matsynth muda a aparência da superfície. Configure à parte a aderência física.']);
+  ['In the Raptor Safari case study the team worked on the pleasure of driving before adding rewards. In our boat test the cable has two jobs. It must survive a turn and break when the buoy catches.',
+   'No estudo de Raptor Safari, a equipe trabalhou no prazer de dirigir antes de criar recompensas. No nosso barco, o cabo precisa aguentar uma curva e arrebentar se a boia enroscar.'],
+  ['The cable breaks when the pull exceeds its limit. Our turn pulls with 90 newtons and a snag with 110. Try the same turn and snag with limits of 80, 100 and 120 newtons.',
+   'O cabo rompe quando a força passa do limite. Na simulação, a curva puxa com 90 newtons e o enrosco com 110. Repita a curva e o enrosco com cabos que aguentam 80, 100 e 120 newtons.'],
+  ['The weakest cable breaks even on a clean turn. The strongest holds even on a snag. Only the middle one separates these two situations. Ask players for another run before offering points, then reward a clean exit and watch whether their route changes.',
+   'O cabo mais fraco arrebenta até na curva limpa. O mais forte resiste até ao enrosco. Só o do meio distingue as duas situações. Ofereça outra volta antes de dar pontos. Depois premie uma saída limpa e veja se a trajetória muda.'],
+  ['These forces are assumptions. If the same pull can occur in both situations, cable strength alone cannot tell them apart. Test the surface too. A glossy texture in Matsynth changes appearance while the game sets grip separately.',
+   'As forças são hipóteses do guia. Se a mesma força puder ocorrer nos dois casos, só a resistência do cabo não basta para distingui-los. Teste também a aderência. O brilho no Matsynth muda a aparência da superfície. O jogo define a aderência à parte.']);
 
 idDaRota='impacto';
 pratica('contato','risco','design/atraso#ensaio t/particulas t/decal','xbox','sellers-8 swink-8',
@@ -169,14 +169,14 @@ pratica('peso','piso','matsynth t/pbr t/normal','','sellers-3',
 
 pratica('risco','pausa','glossario#checkpoint prompts#checkpoint','','sellers-7 swink-9',
   ['Put a price on the same collision','Mude o custo da mesma batida'],
-  ['The goal and resistance of the body determine what a hit puts at risk.',
-   'A meta e a resistência do corpo definem o que está em risco numa batida.'],
-  ['Give a courier three seals. On the short route a collision costs no seals on the first run and one on the second. Losing all three spoils the delivery. Keep the detour, trajectory, knockback and impact sound constant.',
-   'Dê três lacres a um entregador. Na rota curta, a batida não custa nenhum lacre na primeira partida e custa um na segunda. Perder os três invalida a entrega. Fixe o desvio, a trajetória, o recuo e o som.'],
-  ['Replay one hit to verify equal paths and different inventories. Then allow free steering. Ask for a route prediction at three seals and at one. Compare actual detours.',
-   'Repita uma batida para conferir trajetos iguais e inventários diferentes. Depois libere a direção. Peça uma previsão de rota com três lacres e com um. Compare os desvios reais.'],
-  ['An invisible loss looks arbitrary. Show the count before the fork and after the hit.',
-   'Uma perda invisível parece arbitrária. Mostre a contagem antes da bifurcação e depois da batida.']);
+  ['A shortcut saves time. Whether a scrape is worth that saving depends on what the cargo can buy.',
+   'O atalho poupa tempo. Para decidir se vale uma raspada, quem dirige precisa saber o que a carga pode comprar.'],
+  ['A machine costs 6 parts and the shop already has 5. Take the 8-second shortcut with one part. Lose it against the wall. Now carry two and repeat the same trip. The longer road takes 12 seconds and costs no parts.',
+   'A máquina custa 6 peças e a oficina já tem 5. Leve uma peça pelo atalho de 8 segundos. A raspada leva essa peça. Repita a viagem com duas. A estrada de 12 segundos preserva a carga toda.'],
+  ['Ask which route the driver would take before revealing the result. Keep the bend and the collision the same. Change the scrape cost and check when saving four seconds becomes worth the risk.',
+   'Pergunte que rota a pessoa escolheria antes de mostrar o resultado. Mantenha a curva e a batida. Mude o custo da raspada e veja quando passa a valer a pena ganhar quatro segundos.'],
+  ['Show the price and cargo before the fork. A loss people first discover at the end can feel arbitrary.',
+   'Mostre o preço e a carga antes da bifurcação. Uma perda que a pessoa só descobre no fim pode parecer arbitrária.']);
 
 idDaRota='economia';
 pratica('limiar','saldo','design/economia#ensaio','','sellers-5',
@@ -203,14 +203,14 @@ pratica('saldo','ciclos','design/economia#ensaio glossario#loop','fluxo economia
 
 pratica('ciclos','preco','design/economia#ensaio glossario#loop','','sellers-2 swink-11',
   ['How does one machine pay for the next?','Como a primeira máquina paga a próxima?'],
-  ['Distinguish changes inside the world, the player’s revised prediction, their next action and the designer’s next revision. Each cycle answers a different question from the engine update loop.',
-   'Distinga a mudança no mundo, a revisão da previsão do jogador, a ação seguinte e a próxima revisão do projeto. Cada ciclo responde a uma pergunta diferente da rotina de atualização do motor.'],
-  ['Use the workshop. Machines → more output → enough stock to buy → more machines is reinforcement. A constant surplus yields a straight line until the cap. For balancing feedback, try a separate paper rule that orders only the shortfall below a target of 8.',
-   'Use a oficina. Máquinas → mais produção → saldo para comprar → mais máquinas é um reforço. Sobra constante gera uma reta até o teto. Para testar equilíbrio, use no papel outra regra que encomenda apenas o que falta para chegar a 8.'],
-  ['On paper, start at 4 and spend 2 each turn after deliveries. Order after spending. Compare delivery next turn with delivery two turns later. Ignoring pending orders can double an adjustment. Log the peaks and dips. In the workshop, change only the machine wait and locate the first changed balance.',
-   'No papel, comece com 4 e gaste 2 por turno após as entregas. Encomende depois do gasto. Compare receber no turno seguinte e dois turnos depois. Ignorar pedidos pendentes pode duplicar uma correção. Anote picos e quedas. Na oficina, mude só a espera da máquina e ache o primeiro saldo diferente.'],
-  ['A cap can conceal rising waste. A fixed drain alone does not respond to a deviation.',
-   'Um teto pode esconder desperdício crescente. Uma saída fixa sozinha não reage ao desvio.']);
+  ['A machine makes the parts that buy another machine. Each purchase speeds up the next one. This is a reinforcing loop.',
+   'Uma máquina faz as peças que pagam a próxima. Cada compra apressa a seguinte. É o que chamamos de ciclo de reforço.'],
+  ['Start with 6 parts. Make 4 and ship 4 each turn. Spend 6 on a machine whenever possible. It makes 2 extra parts per turn starting next turn. Try waiting two extra turns for each delivery.',
+   'Comece com 6 peças. Faça 4 e entregue 4 por turno. Gaste 6 numa máquina sempre que puder. Ela produz 2 peças extras por turno a partir do seguinte. Agora atrase cada entrega em dois turnos.'],
+  ['Without the extra wait, eight machines are running by turn 12. With it, only three are running. To keep production near 8 parts per turn, try a different rule on paper. Order only enough machines to reach 8, counting machines already on the way.',
+   'Sem a espera extra, oito máquinas trabalham no turno 12. Com a espera, só três. Para manter a produção perto de 8 peças por turno, teste outra regra no papel. Compre só as máquinas que faltam para chegar a 8, contando as que estão a caminho.'],
+  ['The warehouse holds 40 parts. A flat stock line can hide an increase in waste. Track what you throw away as well as what you keep.',
+   'No depósito cabem 40 peças. O estoque pode parar de crescer enquanto o desperdício aumenta. Conte o que vai para o lixo também.']);
 
 idDaRota='sorte';
 pratica('serie','preco','design/sorte#ensaio glossario#semente','','sellers-10',
@@ -260,25 +260,25 @@ pratica('diagnostico','freio','glossario#perfil design/controle#terreno','','sel
 
 pratica('contrato','contato','glossario#fsm t/decal','','sellers-8 swink-9',
   ['Hand off a behaviour the team can check','Entregue à equipe um comportamento verificável'],
-  ['A shared intention needs observable acceptance criteria when a feature passes between disciplines.',
-   'Uma intenção comum precisa de critérios observáveis quando uma funcionalidade passa de uma área a outra.'],
-  ['Write one ticket. Design wants a wall hit to be legible without shaking the camera. Engineering owns the transition from moving to blocked and emits one hit ID. Art maps that ID to a stationary mark. QA owns the replay and records build, input, expected result and observed result.',
-   'Escreva uma tarefa. Design quer uma batida legível sem mexer a câmera. Engenharia cuida da transição de movimento para bloqueio e emite um identificador por batida. Arte liga esse identificador a uma marca fixa. QA assume a repetição e anota versão, entrada, previsão e resultado.'],
-  ['Attach two replays with the same collision tick, one with the mark and one without. QA checks a single event and unchanged final position. Design asks which lane hit. Reopen the task if the event duplicates or the cue misleads.',
-   'Anexe duas repetições com o mesmo passo de colisão, com marca e sem ela. QA confere evento único e posição final igual. Design pergunta qual pista teve batida. Reabra se o evento se repetir ou se a marca induzir ao erro.'],
-  ['One person can own several checks. An automated replay cannot judge whether a player understood the cue.',
-   'Uma pessoa pode assumir várias verificações. A repetição automática não avalia se o jogador entendeu o sinal.']);
+  ['A scrape costs one crate. A flash or a crash on every frame can suggest that several crates fell off. Decide together what the driver should understand.',
+   'Uma raspada custa uma caixa. Se a cada imagem há um clarão ou um estrondo, parece que várias caixas caíram. Combinem o que o motorista precisa entender.'],
+  ['Ask the programmer to mark the start of the scrape. The rule removes a crate then. The artist places one flash there and the sound designer starts the scrape at the same instant.',
+   'Quem programa marca o início da raspada. É quando a regra tira uma caixa. Quem desenha coloca um clarão ali e quem cuida do som começa o ruído no mesmo instante.'],
+  ['Replay ten steps of continuous contact. Count the losses, flashes and sound starts. Then separate from the wall and touch it again. Only a new contact should trigger a second loss.',
+   'Repita dez instantes de contato contínuo. Conte as perdas, os clarões e os inícios de som. Depois afaste o carro do muro e encoste outra vez. Só um novo contato deve provocar a segunda perda.'],
+  ['A replay checks the timing. Ask a driver how many crates were lost to learn whether the cue worked. The sound row here marks start times only.',
+   'A repetição confere os instantes. Pergunte a quem dirigiu quantas caixas perdeu para saber se o aviso funcionou. A linha de som aqui só marca quando ele começaria.']);
 
 pratica('tentativa','alvo','design/atraso#ensaio','pesquisa','swink-5 sellers-11',
   ['Observe the first attempt before teaching','Observe a primeira tentativa antes de ensinar'],
-  ['A prototype can answer one uncertain question with a complete playable cycle. A vertical slice asks whether the team can deliver a representative piece at intended quality.',
-   'Um protótipo pode responder a uma dúvida com um ciclo jogável completo. Uma fatia vertical pergunta se a equipe consegue entregar um trecho representativo na qualidade pretendida.'],
-  ['Suppose a floor marker helps newcomers choose where to release. Alternate which version each newcomer sees first. Give the destination and stay quiet. Write prediction, action, obstacle and comment in separate columns. Ask where they meant to land afterwards.',
-   'A hipótese é que a marca no chão ajuda iniciantes a escolher onde soltar. Alterne a primeira versão vista por cada participante. Diga o destino e observe em silêncio. Separe previsão, ação, dificuldade e comentário em colunas. Depois pergunte onde a pessoa queria pousar.'],
-  ['Keep the mark for another round only if first-attempt landing errors shrink without more wrong turns. Otherwise inspect the failed attempts and change one cue. Save build, scene, input device and order with each observation.',
-   'Mantenha a marca por mais uma rodada só se os erros de pouso na primeira tentativa diminuírem sem aumentar as curvas erradas. Caso contrário, examine as falhas e mude um sinal. Guarde versão, cena, dispositivo e ordem com cada observação.'],
-  ['A small pilot cannot establish general preference or production cost. Time the asset pipeline and measure the target hardware separately.',
-   'Um piloto pequeno não estabelece preferência geral nem custo de produção. Cronometre a criação dos recursos e meça no aparelho de destino em separado.']);
+  ['A rough boat and a bend in a river are enough to test a rescue. Building a second route answers a separate question about how much work each new route takes.',
+   'Um barco e uma curva no rio já servem para testar o resgate. Construir uma segunda rota responde a outra pergunta. Quanto trabalho dá criar cada rota?'],
+  ['Ask a newcomer to pick up a passenger. Stay quiet and watch whether they return for the next one. Separately, time a teammate building a new route, including camera adjustments.',
+   'Peça a alguém que nunca jogou para buscar um passageiro. Observe em silêncio se a pessoa volta para buscar o próximo. Em outro teste, cronometre a criação de uma rota por alguém da equipe. Inclua o tempo de ajustar a câmera.'],
+  ['Note the first wrong turn. Ask where the player expected to go. To check whether the finished scenery hides the passenger, give different newcomers the rough and finished versions of the same bend.',
+   'Anote a primeira curva errada. Pergunte aonde a pessoa pretendia ir. Para saber se a paisagem esconde o passageiro, mostre a mesma curva com e sem a arte final a dois grupos de iniciantes.'],
+  ['Watching one rescue cannot tell you whether twenty routes fit the schedule. Timing one route gives a first estimate. Check it against a harder one before committing.',
+   'Observar um resgate não diz se vinte rotas cabem no prazo. Cronometrar uma rota dá uma primeira estimativa. Confira com outra mais difícil antes de assumir o compromisso.']);
 
 pratica('alvo','freio','design/atraso#ensaio','','swink-7 swink-17',
   ['Make tuning the challenge','Faça do ajuste o desafio'],

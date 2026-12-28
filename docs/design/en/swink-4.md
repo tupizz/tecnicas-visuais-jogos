@@ -39,7 +39,7 @@ If forecasts are correct yet collisions persist, inspect the available space bef
 
 ## Try it
 
-- [Give a command one owner](atraso.md#fila)
+- [Can one press launch twice?](atraso.md#fila)
 - [Test how long to hold the jump button](controle.md#salto)
 - [Show the exit before locking the path](controle.md#destino)
 - [Finite state machine](https://tecnicas-visuais-jogos.vercel.app/glossario#fsm)

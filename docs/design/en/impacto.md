@@ -84,26 +84,27 @@ Next question → [Give depth a reference on the floor](controle.md#piso)
 
 **From the reading**
 
-The goal and resistance of the body determine what a hit puts at risk.
+A shortcut saves time.
+Whether a scrape is worth that saving depends on what the cargo can buy.
 
 **Try it**
 
-Give a courier three seals.
-On the short route a collision costs no seals on the first run and one on the second.
-Losing all three spoils the delivery.
-Keep the detour, trajectory, knockback and impact sound constant.
+A machine costs 6 parts and the shop already has 5.
+Take the 8-second shortcut with one part.
+Lose it against the wall.
+Now carry two and repeat the same trip.
+The longer road takes 12 seconds and costs no parts.
 
 **Check**
 
-Replay one hit to verify equal paths and different inventories.
-Then allow free steering.
-Ask for a route prediction at three seals and at one.
-Compare actual detours.
+Ask which route the driver would take before revealing the result.
+Keep the bend and the collision the same.
+Change the scrape cost and check when saving four seconds becomes worth the risk.
 
 **Watch for**
 
-An invisible loss looks arbitrary.
-Show the count before the fork and after the hit.
+Show the price and cargo before the fork.
+A loss people first discover at the end can feel arbitrary.
 
 [Return point](https://tecnicas-visuais-jogos.vercel.app/glossario#checkpoint) · [Prompt · Checkpoint](https://tecnicas-visuais-jogos.vercel.app/prompts#checkpoint)
 

@@ -42,8 +42,8 @@ function ligar(s,w,frase){
   a.pontes.push({outro:b,frase});
   b.pontes.push({outro:a,frase});
 }
-ligar(2,11,l('Losing one unit can postpone a purchase. Show the cost next to the stock so the driver can judge the risk before taking a shortcut.',
-  'Perder uma unidade pode adiar a compra. O custo ao lado do estoque permite avaliar o risco antes de pegar um atalho.'));
+ligar(2,11,l('Losing one part can postpone a purchase. Show the cost next to the stock so the driver can judge the risk before taking a shortcut.',
+  'Perder uma peça pode adiar a compra. O custo ao lado do estoque permite avaliar o risco antes de pegar um atalho.'));
 ligar(8,13,l('A press grants one jump. The hold shapes the flight. A trail can tell the player when releasing still matters.',
   'Um toque autoriza um salto. A duração molda o voo. Um rastro pode indicar até quando soltar ainda faz diferença.'));
 ligar(1,12,l('Crossing a boundary changes what can happen next. A purchase unlocks production and a screen edge brings an obstacle back into play.',

@@ -83,27 +83,28 @@ Next question → [Plot press, hold and release](controle.md#freio)
 
 **From the reading**
 
-A shared intention needs observable acceptance criteria when a feature passes between disciplines.
+A scrape costs one crate.
+A flash or a crash on every frame can suggest that several crates fell off.
+Decide together what the driver should understand.
 
 **Try it**
 
-Write one ticket.
-Design wants a wall hit to be legible without shaking the camera.
-Engineering owns the transition from moving to blocked and emits one hit ID.
-Art maps that ID to a stationary mark.
-QA owns the replay and records build, input, expected result and observed result.
+Ask the programmer to mark the start of the scrape.
+The rule removes a crate then.
+The artist places one flash there and the sound designer starts the scrape at the same instant.
 
 **Check**
 
-Attach two replays with the same collision tick, one with the mark and one without.
-QA checks a single event and unchanged final position.
-Design asks which lane hit.
-Reopen the task if the event duplicates or the cue misleads.
+Replay ten steps of continuous contact.
+Count the losses, flashes and sound starts.
+Then separate from the wall and touch it again.
+Only a new contact should trigger a second loss.
 
 **Watch for**
 
-One person can own several checks.
-An automated replay cannot judge whether a player understood the cue.
+A replay checks the timing.
+Ask a driver how many crates were lost to learn whether the cue worked.
+The sound row here marks start times only.
 
 [Finite state machine](https://tecnicas-visuais-jogos.vercel.app/glossario#fsm) · [Decals](https://tecnicas-visuais-jogos.vercel.app/t/decal)
 
@@ -116,27 +117,26 @@ Next question → [Attach the cue to confirmed contact](impacto.md#contato)
 
 **From the reading**
 
-A prototype can answer one uncertain question with a complete playable cycle.
-A vertical slice asks whether the team can deliver a representative piece at intended quality.
+A rough boat and a bend in a river are enough to test a rescue.
+Building a second route answers a separate question about how much work each new route takes.
 
 **Try it**
 
-Suppose a floor marker helps newcomers choose where to release.
-Alternate which version each newcomer sees first.
-Give the destination and stay quiet.
-Write prediction, action, obstacle and comment in separate columns.
-Ask where they meant to land afterwards.
+Ask a newcomer to pick up a passenger.
+Stay quiet and watch whether they return for the next one.
+Separately, time a teammate building a new route, including camera adjustments.
 
 **Check**
 
-Keep the mark for another round only if first-attempt landing errors shrink without more wrong turns.
-Otherwise inspect the failed attempts and change one cue.
-Save build, scene, input device and order with each observation.
+Note the first wrong turn.
+Ask where the player expected to go.
+To check whether the finished scenery hides the passenger, give different newcomers the rough and finished versions of the same bend.
 
 **Watch for**
 
-A small pilot cannot establish general preference or production cost.
-Time the asset pipeline and measure the target hardware separately.
+Watching one rescue cannot tell you whether twenty routes fit the schedule.
+Timing one route gives a first estimate.
+Check it against a harder one before committing.
 
 **Related work** · [Ian Livingston · Ubisoft, GDC 2014](https://gdcvault.com/play/1020363/Where-are-the-Sharks-User) · Livingston describes fitting player research into the Far Cry 3 production schedule.
 

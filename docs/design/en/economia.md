@@ -85,29 +85,30 @@ Next question → [How does one machine pay for the next?](economia.md#ciclos)
 
 **From the reading**
 
-Distinguish changes inside the world, the player’s revised prediction, their next action and the designer’s next revision.
-Each cycle answers a different question from the engine update loop.
+A machine makes the parts that buy another machine.
+Each purchase speeds up the next one.
+This is a reinforcing loop.
 
 **Try it**
 
-Use the workshop.
-Machines → more output → enough stock to buy → more machines is reinforcement.
-A constant surplus yields a straight line until the cap.
-For balancing feedback, try a separate paper rule that orders only the shortfall below a target of 8.
+Start with 6 parts.
+Make 4 and ship 4 each turn.
+Spend 6 on a machine whenever possible.
+It makes 2 extra parts per turn starting next turn.
+Try waiting two extra turns for each delivery.
 
 **Check**
 
-On paper, start at 4 and spend 2 each turn after deliveries.
-Order after spending.
-Compare delivery next turn with delivery two turns later.
-Ignoring pending orders can double an adjustment.
-Log the peaks and dips.
-In the workshop, change only the machine wait and locate the first changed balance.
+Without the extra wait, eight machines are running by turn 12.
+With it, only three are running.
+To keep production near 8 parts per turn, try a different rule on paper.
+Order only enough machines to reach 8, counting machines already on the way.
 
 **Watch for**
 
-A cap can conceal rising waste.
-A fixed drain alone does not respond to a deviation.
+The warehouse holds 40 parts.
+A flat stock line can hide an increase in waste.
+Track what you throw away as well as what you keep.
 
 [Workshop ledger](https://tecnicas-visuais-jogos.vercel.app/design/economia#ensaio) · [Game cycle](https://tecnicas-visuais-jogos.vercel.app/glossario#loop)
 

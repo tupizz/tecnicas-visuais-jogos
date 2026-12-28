@@ -90,7 +90,7 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
       <div class="caderno">
         <nav aria-label="Nesta página">
           <a href="#ensaio">↑ Pista de frenagem</a>
-          <a href="#previsao">Siga um toque até a próxima decisão</a><a href="#fila">Defina quem consome o comando</a><a href="#passo">Separe o tempo da simulação e o da imagem</a><a href="#pausa">Tire a escolha do meio da curva</a>
+          <a href="#previsao">Siga um toque até a próxima decisão</a><a href="#fila">Um toque pode provocar dois saltos?</a><a href="#passo">Separe o tempo da simulação e o da imagem</a><a href="#pausa">Tire a escolha do meio da curva</a>
           <a href="/pt/design#capitulos">Buscar um capítulo ↗</a>
         </nav>
         <div><article id="previsao">
@@ -109,11 +109,11 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
 
     </details>
     <div class="recursos"><a href="/pt/glossario#loop">Ciclo do jogo ↗</a><a href="/pt/glossario#cadencia">Cadência dos quadros ↗</a></div>
-    <p class="proxima">Próxima pergunta → <a href="/pt/design/atraso#fila">Defina quem consome o comando</a></p>
+    <p class="proxima">Próxima pergunta → <a href="/pt/design/atraso#fila">Um toque pode provocar dois saltos?</a></p>
     <div class="origem"><a href="/pt/design#sellers-3">Índice do livro · Sellers 3</a> <a href="/pt/design#sellers-7">Índice do livro · Sellers 7</a> <a href="/pt/design#swink-3">Índice do livro · Swink 3</a> <a href="/pt/design#swink-17">Índice do livro · Swink 17</a></div>
   </article>
 <article id="fila">
-    <h2><a href="#fila">Defina quem consome o comando</a></h2>
+    <h2><a href="#fila">Um toque pode provocar dois saltos?</a></h2>
     <div class="playground">
     <div class="demo" data-demo="sellers-8" hidden></div>
     <script type="module" src="/design/jogar/sellers-8.js"></script>
@@ -121,7 +121,7 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
   </div>
     <details class="more"><summary>Como usar no seu jogo</summary><div class="origem"><a href="/pt/design/sellers-8">Ler Sellers 8 →</a> <a href="/pt/design/swink-4">Ler Swink 4 →</a> <a href="/pt/design/swink-17">Ler Swink 17 →</a></div>
 
-    <div class="trecho"><h3>Da leitura</h3><p data-parte="ideia">Um verbo pode ter preparo, execução e recuperação. Cada fase precisa de uma regra para a entrada seguinte.</p></div>
+    <div class="trecho"><h3>Da leitura</h3><p data-parte="ideia">Um toque de salto pouco antes do pouso pode esperar o chão. Use o pedido uma vez. Outra ação, como disparar uma mola, pode ter preparo e recuperação. Decida o que um novo toque faz em cada fase.</p></div>
     <div class="trecho"><h3>Experimente</h3><p data-parte="fazer">Experimente um lançador de mola. Em repouso, aceite um novo toque e acenda a trava. Durante 120 ms de preparo, deixe mirar e cancelar. No disparo, consuma o identificador uma vez e emita um impulso. Nos 200 ms de recuperação, guarde só o primeiro toque novo. Mostre um ponto de espera e limpe a fila ao cancelar ou perder o foco.</p></div>
     <div class="trecho"><h3>Confira</h3><p data-parte="teste">Guarde as durações numa só configuração. Execute três passos em um quadro, mantenha a tecla e conte impulsos por identificador. Cancele aos 119 ms e espere zero. Aos 120 ms, dê prioridade ao disparo em caso de empate e espere um impulso.</p></div>
     <div class="trecho"><h3>Atenção</h3><p data-parte="limite">Uma fila longa pode disparar depois que a pessoa muda de ideia. A trava acesa só confirma o recebimento.</p></div>

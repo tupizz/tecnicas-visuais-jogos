@@ -8,18 +8,18 @@ export const livros=[
     edicao:l('Addison-Wesley, first edition','Addison-Wesley, primeira edição'),
     ficha:'https://www.pearson.com/en-us/subject-catalog/p/advanced-game-design-a-systems-approach/P200000009594',
     capitulos:[
-      ['Foundations of Systems','limiar',l('Can a single extra unit change the entire run?','Uma unidade a mais muda a partida inteira?')],
-      ['Defining Systems','saldo',l('Where did the missing stock go?','Para onde foi o estoque que sumiu?')],
+      ['Foundations of Systems','limiar',l('Can one extra part change the entire run?','Uma peça a mais muda a partida inteira?')],
+      ['Defining Systems','saldo',l('Where did the parts go?','Para onde foram as peças?')],
       ['Foundations of Games and Game Design','previsao',l('Can the player predict what a press will do?','Dá para prever o efeito do comando?')],
       ['Interactivity and Fun','pausa',l('Is steering crowding out the purchase decision?','Fazer a curva atrapalha a escolha da compra?')],
       ['Working as a Systemic Game Designer','diagnostico',l('Should we tune the car or change the goal?','Vale ajustar o carro ou mudar o objetivo?')],
       ['Designing the Whole Experience','alcance',l('Which actions fit under one thumb?','Que ações cabem sob um polegar?')],
       ['Creating Game Loops','ciclos',l('Which purchase pays for the next one?','Que compra ajuda a pagar a próxima?')],
-      ['Defining Game Parts','fila',l('Can one command fire twice?','Um comando pode disparar duas vezes?')],
+      ['Defining Game Parts','fila',l('Can one press trigger two jumps?','Um toque pode fazer o personagem saltar duas vezes?')],
       ['Game Balance Methods','serie',l('How often will a losing streak happen?','Qual a chance de passar várias rodadas sem ganhar?')],
       ['Game Balance Practice','preco',l('When does an upgrade pay for itself?','Quando a melhoria se paga?')],
       ['Working as a Team','contrato',l('Who checks the collision against the cue?','Quem confere se o sinal acompanha a colisão?')],
-      ['Making Your Game Real','tentativa',l('What would make us drop this prototype?','O que nos faria abandonar este protótipo?')]
+      ['Making Your Game Real','tentativa',l('What can we learn from two days of testing?','O que dá para descobrir em dois dias de teste?')]
     ]
   },
   {
@@ -44,7 +44,7 @@ export const livros=[
       ['Super Mario Brothers','salto',l('How does a short press affect the landing?','Como o toque curto afeta o pouso?')],
       ['Bionic Commando','destino',l('Can you see the exit before committing?','Dá para ver a saída antes de se comprometer?')],
       ['Super Mario 64','piso',l('Does a ground marker improve depth judgment?','Uma marca no chão ajuda a perceber a profundidade?')],
-      ['Raptor Safari','terreno',l('Will the same turn work on loose ground?','A mesma curva funciona em terreno solto?')],
+      ['Raptor Safari','terreno',l('Can the tow cable hold through the turn?','O cabo de reboque aguenta a curva?')],
       ['Principles of Game Feel','contato',l('Do beginners and experts read the same cue?','Iniciantes e veteranos entendem o mesmo sinal?')],
       ['Games I Want to Make','alvo',l('Can tuning the brake become the challenge?','Regular o freio pode virar o desafio?')],
       ['The Future of Game Feel','gesto',l('Is a finer gesture worth the effort?','Um gesto mais preciso compensa o esforço?')]

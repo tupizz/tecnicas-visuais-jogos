@@ -62,7 +62,7 @@ If forecasts improve but duplicate orders persist, check whether players actuall
 
 [Swink 11 · Why risk a shortcut for a single crate?](swink-11.md)
 
-Losing one unit can postpone a purchase.
+Losing one part can postpone a purchase.
 Show the cost next to the stock so the driver can judge the risk before taking a shortcut.
 
 [Swink 9 · How many hits did the player hear?](swink-9.md)

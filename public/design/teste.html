@@ -118,10 +118,10 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
   </div>
     <details class="more"><summary>How to use this in a game</summary><div class="origem"><a href="/design/sellers-8">Read Sellers 8 →</a> <a href="/design/sellers-11">Read Sellers 11 →</a> <a href="/design/swink-9">Read Swink 9 →</a></div>
 
-    <div class="trecho"><h3>From the reading</h3><p data-parte="ideia">A shared intention needs observable acceptance criteria when a feature passes between disciplines.</p></div>
-    <div class="trecho"><h3>Try it</h3><p data-parte="fazer">Write one ticket. Design wants a wall hit to be legible without shaking the camera. Engineering owns the transition from moving to blocked and emits one hit ID. Art maps that ID to a stationary mark. QA owns the replay and records build, input, expected result and observed result.</p></div>
-    <div class="trecho"><h3>Check</h3><p data-parte="teste">Attach two replays with the same collision tick, one with the mark and one without. QA checks a single event and unchanged final position. Design asks which lane hit. Reopen the task if the event duplicates or the cue misleads.</p></div>
-    <div class="trecho"><h3>Watch for</h3><p data-parte="limite">One person can own several checks. An automated replay cannot judge whether a player understood the cue.</p></div>
+    <div class="trecho"><h3>From the reading</h3><p data-parte="ideia">A scrape costs one crate. A flash or a crash on every frame can suggest that several crates fell off. Decide together what the driver should understand.</p></div>
+    <div class="trecho"><h3>Try it</h3><p data-parte="fazer">Ask the programmer to mark the start of the scrape. The rule removes a crate then. The artist places one flash there and the sound designer starts the scrape at the same instant.</p></div>
+    <div class="trecho"><h3>Check</h3><p data-parte="teste">Replay ten steps of continuous contact. Count the losses, flashes and sound starts. Then separate from the wall and touch it again. Only a new contact should trigger a second loss.</p></div>
+    <div class="trecho"><h3>Watch for</h3><p data-parte="limite">A replay checks the timing. Ask a driver how many crates were lost to learn whether the cue worked. The sound row here marks start times only.</p></div>
 
     </details>
     <div class="recursos"><a href="/glossario#fsm">Finite state machine ↗</a><a href="/t/decal">Decals ↗</a></div>
@@ -137,10 +137,10 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
   </div>
     <details class="more"><summary>How to use this in a game</summary><div class="origem"><a href="/design/sellers-11">Read Sellers 11 →</a> <a href="/design/sellers-12">Read Sellers 12 →</a> <a href="/design/swink-5">Read Swink 5 →</a></div>
 
-    <div class="trecho"><h3>From the reading</h3><p data-parte="ideia">A prototype can answer one uncertain question with a complete playable cycle. A vertical slice asks whether the team can deliver a representative piece at intended quality.</p></div>
-    <div class="trecho"><h3>Try it</h3><p data-parte="fazer">Suppose a floor marker helps newcomers choose where to release. Alternate which version each newcomer sees first. Give the destination and stay quiet. Write prediction, action, obstacle and comment in separate columns. Ask where they meant to land afterwards.</p></div>
-    <div class="trecho"><h3>Check</h3><p data-parte="teste">Keep the mark for another round only if first-attempt landing errors shrink without more wrong turns. Otherwise inspect the failed attempts and change one cue. Save build, scene, input device and order with each observation.</p></div>
-    <div class="trecho"><h3>Watch for</h3><p data-parte="limite">A small pilot cannot establish general preference or production cost. Time the asset pipeline and measure the target hardware separately.</p></div>
+    <div class="trecho"><h3>From the reading</h3><p data-parte="ideia">A rough boat and a bend in a river are enough to test a rescue. Building a second route answers a separate question about how much work each new route takes.</p></div>
+    <div class="trecho"><h3>Try it</h3><p data-parte="fazer">Ask a newcomer to pick up a passenger. Stay quiet and watch whether they return for the next one. Separately, time a teammate building a new route, including camera adjustments.</p></div>
+    <div class="trecho"><h3>Check</h3><p data-parte="teste">Note the first wrong turn. Ask where the player expected to go. To check whether the finished scenery hides the passenger, give different newcomers the rough and finished versions of the same bend.</p></div>
+    <div class="trecho"><h3>Watch for</h3><p data-parte="limite">Watching one rescue cannot tell you whether twenty routes fit the schedule. Timing one route gives a first estimate. Check it against a harder one before committing.</p></div>
     <aside aria-label="Related work"><p><a href="https://gdcvault.com/play/1020363/Where-are-the-Sharks-User">Ian Livingston · Ubisoft, GDC 2014 ↗</a> · Livingston describes fitting player research into the Far Cry 3 production schedule.</p></aside>
     </details>
     <div class="recursos"><a href="/design/atraso#ensaio">Braking track ↗</a></div>

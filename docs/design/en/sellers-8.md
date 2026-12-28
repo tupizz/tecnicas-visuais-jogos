@@ -48,7 +48,7 @@ Reject the wider window if it makes precise stops harder.
 
 ## Try it
 
-- [Give a command one owner](atraso.md#fila)
+- [Can one press launch twice?](atraso.md#fila)
 - [Separate simulation time from the picture](atraso.md#passo)
 - [Attach the cue to confirmed contact](impacto.md#contato)
 - [Where did the parts go?](economia.md#saldo)

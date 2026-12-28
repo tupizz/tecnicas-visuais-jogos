@@ -207,7 +207,7 @@ Moving the camera too soon may hide the starting hazard.
 
 [Finite state machine](https://tecnicas-visuais-jogos.vercel.app/glossario#fsm) · [Ray query](https://tecnicas-visuais-jogos.vercel.app/glossario#raio)
 
-Next question → [Give a command one owner](atraso.md#fila)
+Next question → [Can one press launch twice?](atraso.md#fila)
 
 <a name="piso"></a>
 ## Give depth a reference on the floor
@@ -247,26 +247,29 @@ Next question → [Change the finish, keep the mass](impacto.md#peso)
 
 **From the reading**
 
-The Raptor Safari study puts the pleasure of a manoeuvre before its reward.
+In the Raptor Safari case study the team worked on the pleasure of driving before adding rewards.
+In our boat test the cable has two jobs.
+It must survive a turn and break when the buoy catches.
 
 **Try it**
 
-Try a sled on a tight loop.
-On contact, damp lateral speed with v = v × exp(−c × dt), dt in seconds and c in inverse seconds.
-Compare c = 1 and 8 with the same throttle.
-Test suspension damping over a bump separately.
+The cable breaks when the pull exceeds its limit.
+Our turn pulls with 90 newtons and a snag with 110.
+Try the same turn and snag with limits of 80, 100 and 120 newtons.
 
 **Check**
 
-Mark the widest drift on loose and grippy surfaces.
-Ask for another lap before scoring.
-Then award points for a clean exit and see if the chosen line changes.
+The weakest cable breaks even on a clean turn.
+The strongest holds even on a snag.
+Only the middle one separates these two situations.
+Ask players for another run before offering points, then reward a clean exit and watch whether their route changes.
 
 **Watch for**
 
-Too much grip can erase the manoeuvre.
-A glossy map in Matsynth changes the pictured surface only.
-Set physical grip separately.
+These forces are assumptions.
+If the same pull can occur in both situations, cable strength alone cannot tell them apart.
+Test the surface too.
+A glossy texture in Matsynth changes appearance while the game sets grip separately.
 
 [Matsynth](https://tecnicas-visuais-jogos.vercel.app/matsynth) · [Worn paint and rust](https://tecnicas-visuais-jogos.vercel.app/t/desgaste)
 

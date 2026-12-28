@@ -83,26 +83,27 @@ Próxima pergunta → [Dê uma referência de profundidade no chão](controle.md
 
 **Da leitura**
 
-A meta e a resistência do corpo definem o que está em risco numa batida.
+O atalho poupa tempo.
+Para decidir se vale uma raspada, quem dirige precisa saber o que a carga pode comprar.
 
 **Experimente**
 
-Dê três lacres a um entregador.
-Na rota curta, a batida não custa nenhum lacre na primeira partida e custa um na segunda.
-Perder os três invalida a entrega.
-Fixe o desvio, a trajetória, o recuo e o som.
+A máquina custa 6 peças e a oficina já tem 5.
+Leve uma peça pelo atalho de 8 segundos.
+A raspada leva essa peça.
+Repita a viagem com duas.
+A estrada de 12 segundos preserva a carga toda.
 
 **Confira**
 
-Repita uma batida para conferir trajetos iguais e inventários diferentes.
-Depois libere a direção.
-Peça uma previsão de rota com três lacres e com um.
-Compare os desvios reais.
+Pergunte que rota a pessoa escolheria antes de mostrar o resultado.
+Mantenha a curva e a batida.
+Mude o custo da raspada e veja quando passa a valer a pena ganhar quatro segundos.
 
 **Atenção**
 
-Uma perda invisível parece arbitrária.
-Mostre a contagem antes da bifurcação e depois da batida.
+Mostre o preço e a carga antes da bifurcação.
+Uma perda que a pessoa só descobre no fim pode parecer arbitrária.
 
 [Ponto de retorno](https://tecnicas-visuais-jogos.vercel.app/pt/glossario#checkpoint) · [Prompt · Checkpoint](https://tecnicas-visuais-jogos.vercel.app/pt/prompts#checkpoint)
 

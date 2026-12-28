@@ -86,29 +86,30 @@ Próxima pergunta → [Como a primeira máquina paga a próxima?](economia.md#ci
 
 **Da leitura**
 
-Distinga a mudança no mundo, a revisão da previsão do jogador, a ação seguinte e a próxima revisão do projeto.
-Cada ciclo responde a uma pergunta diferente da rotina de atualização do motor.
+Uma máquina faz as peças que pagam a próxima.
+Cada compra apressa a seguinte.
+É o que chamamos de ciclo de reforço.
 
 **Experimente**
 
-Use a oficina.
-Máquinas → mais produção → saldo para comprar → mais máquinas é um reforço.
-Sobra constante gera uma reta até o teto.
-Para testar equilíbrio, use no papel outra regra que encomenda apenas o que falta para chegar a 8.
+Comece com 6 peças.
+Faça 4 e entregue 4 por turno.
+Gaste 6 numa máquina sempre que puder.
+Ela produz 2 peças extras por turno a partir do seguinte.
+Agora atrase cada entrega em dois turnos.
 
 **Confira**
 
-No papel, comece com 4 e gaste 2 por turno após as entregas.
-Encomende depois do gasto.
-Compare receber no turno seguinte e dois turnos depois.
-Ignorar pedidos pendentes pode duplicar uma correção.
-Anote picos e quedas.
-Na oficina, mude só a espera da máquina e ache o primeiro saldo diferente.
+Sem a espera extra, oito máquinas trabalham no turno 12.
+Com a espera, só três.
+Para manter a produção perto de 8 peças por turno, teste outra regra no papel.
+Compre só as máquinas que faltam para chegar a 8, contando as que estão a caminho.
 
 **Atenção**
 
-Um teto pode esconder desperdício crescente.
-Uma saída fixa sozinha não reage ao desvio.
+No depósito cabem 40 peças.
+O estoque pode parar de crescer enquanto o desperdício aumenta.
+Conte o que vai para o lixo também.
 
 [Saldo da oficina](https://tecnicas-visuais-jogos.vercel.app/pt/design/economia#ensaio) · [Ciclo do jogo](https://tecnicas-visuais-jogos.vercel.app/pt/glossario#loop)
 

@@ -41,7 +41,7 @@ Se todos acertarem de primeira, busque outra forma de premiar a precisão.
 
 - [Vincule o sinal ao contato confirmado](impacto.md#contato)
 - [Siga um toque até a próxima decisão](atraso.md#previsao)
-- [Defina quem consome o comando](atraso.md#fila)
+- [Um toque pode provocar dois saltos?](atraso.md#fila)
 - [Faça do ajuste o desafio](teste.md#alvo)
 - [Pista de frenagem](https://tecnicas-visuais-jogos.vercel.app/pt/design/atraso#ensaio)
 - [Partículas](https://tecnicas-visuais-jogos.vercel.app/pt/t/particulas)

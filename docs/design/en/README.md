@@ -32,18 +32,18 @@ Sellers connects the parts of a game to the experience of playing it and the wor
 
 | # | Chapter | What to investigate |
 | --- | --- | --- |
-| <a name="sellers-1"></a>1 | [Foundations of Systems](sellers-1.md) · [Try it](https://tecnicas-visuais-jogos.vercel.app/design/sellers-1#jogar) | [Can a single extra unit change the entire run?](economia.md#limiar) |
-| <a name="sellers-2"></a>2 | [Defining Systems](sellers-2.md) · [Try it](https://tecnicas-visuais-jogos.vercel.app/design/sellers-2#jogar) | [Where did the missing stock go?](economia.md#saldo) |
+| <a name="sellers-1"></a>1 | [Foundations of Systems](sellers-1.md) · [Try it](https://tecnicas-visuais-jogos.vercel.app/design/sellers-1#jogar) | [Can one extra part change the entire run?](economia.md#limiar) |
+| <a name="sellers-2"></a>2 | [Defining Systems](sellers-2.md) · [Try it](https://tecnicas-visuais-jogos.vercel.app/design/sellers-2#jogar) | [Where did the parts go?](economia.md#saldo) |
 | <a name="sellers-3"></a>3 | [Foundations of Games and Game Design](sellers-3.md) · [Try it](https://tecnicas-visuais-jogos.vercel.app/design/sellers-3#jogar) | [Can the player predict what a press will do?](atraso.md#previsao) |
 | <a name="sellers-4"></a>4 | [Interactivity and Fun](sellers-4.md) · [Try it](https://tecnicas-visuais-jogos.vercel.app/design/sellers-4#jogar) | [Is steering crowding out the purchase decision?](atraso.md#pausa) |
 | <a name="sellers-5"></a>5 | [Working as a Systemic Game Designer](sellers-5.md) · [Try it](https://tecnicas-visuais-jogos.vercel.app/design/sellers-5#jogar) | [Should we tune the car or change the goal?](teste.md#diagnostico) |
 | <a name="sellers-6"></a>6 | [Designing the Whole Experience](sellers-6.md) · [Try it](https://tecnicas-visuais-jogos.vercel.app/design/sellers-6#jogar) | [Which actions fit under one thumb?](teste.md#alcance) |
 | <a name="sellers-7"></a>7 | [Creating Game Loops](sellers-7.md) · [Try it](https://tecnicas-visuais-jogos.vercel.app/design/sellers-7#jogar) | [Which purchase pays for the next one?](economia.md#ciclos) |
-| <a name="sellers-8"></a>8 | [Defining Game Parts](sellers-8.md) · [Try it](https://tecnicas-visuais-jogos.vercel.app/design/sellers-8#jogar) | [Can one command fire twice?](atraso.md#fila) |
+| <a name="sellers-8"></a>8 | [Defining Game Parts](sellers-8.md) · [Try it](https://tecnicas-visuais-jogos.vercel.app/design/sellers-8#jogar) | [Can one press trigger two jumps?](atraso.md#fila) |
 | <a name="sellers-9"></a>9 | [Game Balance Methods](sellers-9.md) · [Try it](https://tecnicas-visuais-jogos.vercel.app/design/sellers-9#jogar) | [How often will a losing streak happen?](sorte.md#serie) |
 | <a name="sellers-10"></a>10 | [Game Balance Practice](sellers-10.md) · [Try it](https://tecnicas-visuais-jogos.vercel.app/design/sellers-10#jogar) | [When does an upgrade pay for itself?](sorte.md#preco) |
 | <a name="sellers-11"></a>11 | [Working as a Team](sellers-11.md) · [Try it](https://tecnicas-visuais-jogos.vercel.app/design/sellers-11#jogar) | [Who checks the collision against the cue?](teste.md#contrato) |
-| <a name="sellers-12"></a>12 | [Making Your Game Real](sellers-12.md) · [Try it](https://tecnicas-visuais-jogos.vercel.app/design/sellers-12#jogar) | [What would make us drop this prototype?](teste.md#tentativa) |
+| <a name="sellers-12"></a>12 | [Making Your Game Real](sellers-12.md) · [Try it](https://tecnicas-visuais-jogos.vercel.app/design/sellers-12#jogar) | [What can we learn from two days of testing?](teste.md#tentativa) |
 
 <a name="swink"></a>
 ## Steve Swink
@@ -70,7 +70,7 @@ Swink follows the movement from your hand to the screen and back to your next co
 | <a name="swink-13"></a>13 | [Super Mario Brothers](swink-13.md) · [Try it](https://tecnicas-visuais-jogos.vercel.app/design/swink-13#jogar) | [How does a short press affect the landing?](controle.md#salto) |
 | <a name="swink-14"></a>14 | [Bionic Commando](swink-14.md) · [Try it](https://tecnicas-visuais-jogos.vercel.app/design/swink-14#jogar) | [Can you see the exit before committing?](controle.md#destino) |
 | <a name="swink-15"></a>15 | [Super Mario 64](swink-15.md) · [Try it](https://tecnicas-visuais-jogos.vercel.app/design/swink-15#jogar) | [Does a ground marker improve depth judgment?](controle.md#piso) |
-| <a name="swink-16"></a>16 | [Raptor Safari](swink-16.md) · [Try it](https://tecnicas-visuais-jogos.vercel.app/design/swink-16#jogar) | [Will the same turn work on loose ground?](controle.md#terreno) |
+| <a name="swink-16"></a>16 | [Raptor Safari](swink-16.md) · [Try it](https://tecnicas-visuais-jogos.vercel.app/design/swink-16#jogar) | [Can the tow cable hold through the turn?](controle.md#terreno) |
 | <a name="swink-17"></a>17 | [Principles of Game Feel](swink-17.md) · [Try it](https://tecnicas-visuais-jogos.vercel.app/design/swink-17#jogar) | [Do beginners and experts read the same cue?](impacto.md#contato) |
 | <a name="swink-18"></a>18 | [Games I Want to Make](swink-18.md) · [Try it](https://tecnicas-visuais-jogos.vercel.app/design/swink-18#jogar) | [Can tuning the brake become the challenge?](teste.md#alvo) |
 | <a name="swink-19"></a>19 | [The Future of Game Feel](swink-19.md) · [Try it](https://tecnicas-visuais-jogos.vercel.app/design/swink-19#jogar) | [Is a finer gesture worth the effort?](teste.md#gesto) |

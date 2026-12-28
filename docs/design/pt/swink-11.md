@@ -55,7 +55,7 @@ Se as previsões melhorarem e o caminho continuar igual, investigue se os quatro
 
 [Sellers 2 · Quando chega a segunda máquina?](sellers-2.md)
 
-Perder uma unidade pode adiar a compra.
+Perder uma peça pode adiar a compra.
 O custo ao lado do estoque permite avaliar o risco antes de pegar um atalho.
 
 [Sellers 7 · Que ciclo faz a oficina crescer?](sellers-7.md)

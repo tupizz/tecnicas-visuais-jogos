@@ -39,7 +39,7 @@ Se as previsões estiverem certas e as batidas continuarem, examine o espaço an
 
 ## Na prática
 
-- [Defina quem consome o comando](atraso.md#fila)
+- [Um toque pode provocar dois saltos?](atraso.md#fila)
 - [Teste quanto tempo segurar o botão de salto](controle.md#salto)
 - [Mostre a saída antes de fixar o caminho](controle.md#destino)
 - [Máquina de estados finitos](https://tecnicas-visuais-jogos.vercel.app/pt/glossario#fsm)

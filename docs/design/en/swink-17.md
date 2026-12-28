@@ -41,7 +41,7 @@ If both groups repeat it immediately, look for another way to reward precision.
 
 - [Attach the cue to confirmed contact](impacto.md#contato)
 - [Trace one press to the next decision](atraso.md#previsao)
-- [Give a command one owner](atraso.md#fila)
+- [Can one press launch twice?](atraso.md#fila)
 - [Make tuning the challenge](teste.md#alvo)
 - [Braking track](https://tecnicas-visuais-jogos.vercel.app/design/atraso#ensaio)
 - [Particles](https://tecnicas-visuais-jogos.vercel.app/t/particulas)

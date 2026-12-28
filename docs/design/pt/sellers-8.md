@@ -48,7 +48,7 @@ Descarte a janela maior se ficar mais difícil parar com precisão.
 
 ## Na prática
 
-- [Defina quem consome o comando](atraso.md#fila)
+- [Um toque pode provocar dois saltos?](atraso.md#fila)
 - [Separe o tempo da simulação e o da imagem](atraso.md#passo)
 - [Vincule o sinal ao contato confirmado](impacto.md#contato)
 - [Para onde foram as peças?](economia.md#saldo)

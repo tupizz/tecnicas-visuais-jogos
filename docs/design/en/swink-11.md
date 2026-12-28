@@ -22,11 +22,11 @@ Show the cargo and potential loss before the fork so drivers can decide whether 
 
 ## Worked example
 
-The depot holds 5 units.
+The depot holds 5 parts.
 One crate supplies the sixth, enough to order a machine.
 A safe road takes 12 s and a shortcut takes 8 s.
-A scrape costs one unit of cargo.
-With a single unit on board, a scrape erases the purchase.
+A scrape costs one part.
+With just one part on board, a scrape puts the machine out of reach.
 Carry two and the same hit still leaves enough.
 
 ## Design decision
@@ -55,7 +55,7 @@ If correct forecasts improve but route choice stays fixed, ask whether the four 
 
 [Sellers 2 · When does the second machine arrive?](sellers-2.md)
 
-Losing one unit can postpone a purchase.
+Losing one part can postpone a purchase.
 Show the cost next to the stock so the driver can judge the risk before taking a shortcut.
 
 [Sellers 7 · Which loop keeps the workshop growing?](sellers-7.md)

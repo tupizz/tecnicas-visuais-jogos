@@ -62,7 +62,7 @@ Se as previsões melhorarem e os pedidos repetidos continuarem, confira se as pe
 
 [Swink 11 · Por que arriscar um atalho por uma caixa?](swink-11.md)
 
-Perder uma unidade pode adiar a compra.
+Perder uma peça pode adiar a compra.
 O custo ao lado do estoque permite avaliar o risco antes de pegar um atalho.
 
 [Swink 9 · Quantos impactos a pessoa ouviu?](swink-9.md)
