@@ -31,9 +31,9 @@ A chance é (1 − p)⁴ = 81/256, cerca de 31,64%.
 Para uma série em qualquer ponto de 16 tentativas, comece com probabilidade 1 em zero falhas.
 Cada sucesso devolve sua parcela a zero.
 Cada falha avança uma casa.
-Conte e retire os caminhos que chegam a k.
+Conte cada partida uma vez, no instante em que completa quatro falhas seguidas.
 Confira à mão em três lançamentos de moeda justa.
-FFS, SFF e FFF dão 3/8 para duas falhas seguidas em qualquer posição e 2/8 no começo.
+Com F para falha e S para sucesso, FFS, SFF e FFF dão 3/8 para duas falhas seguidas em qualquer posição e 2/8 no começo.
 
 **Atenção**
 
@@ -52,13 +52,13 @@ Próxima pergunta → [Calcule o custo da próxima escolha](sorte.md#preco)
 
 **Da leitura**
 
-A curva de poder estima o que a melhoria entrega.
+Compare o que cada melhoria rende com o que ela custa.
 O preço define quando alguém pode escolhê-la.
 Uma vantagem circular pede outra comparação.
 
 **Experimente**
 
-Uma máquina custa 6 e soma 2 por turno produtivo.
+Uma máquina custa 6 peças e soma 2 por turno produtivo.
 Precisa de três turnos produtivos para se pagar antes de perdas.
 No papel, teste bônus de 2, 2 e 1 em três níveis com preços fixos.
 Depois mude só o último preço.

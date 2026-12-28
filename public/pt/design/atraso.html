@@ -77,14 +77,14 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
 
       </div>
       <div class="ajuste">
-        <div class="tarefa"><p>Segure para acelerar e solte para frear. Ajuste só B para acertar o alvo.</p><button type="button" id="zerar">Reiniciar</button></div>
+        <div class="tarefa"><p>Segure para acelerar e solte para frear. O carro A serve de referência. Ajuste o carro B para acertar o alvo.</p><button type="button" id="zerar">Reiniciar</button></div>
         <label for="freio">B · Freio<output for="freio">6 m/s²</output></label>
     <input id="freio" type="range" min="2" max="16" value="6" step="1" data-unidade=" m/s²"><label for="atraso">B · Atraso do comando<output for="atraso">0 ms</output></label>
     <input id="atraso" type="range" min="0" max="400" value="0" step="50" data-unidade=" ms"><label for="parede">Parede nas duas pistas<output for="parede">9 m</output></label>
     <input id="parede" type="range" min="4" max="16" value="9" step="1" data-unidade=" m"><label class="opcao"><input id="sinal" type="checkbox" checked>Mostrar marca de contato</label>
       </div>
     </form>
-    <p class="regra">A freia a 8 m/s² sem atraso. As duas pistas aceleram a 16 m/s² até 8 m/s. Segure por até 1.500 ms ou ajuste a duração abaixo.</p>
+    <p class="regra">O carro A freia a 8 m/s² sem atraso. As duas pistas aceleram a 16 m/s² até 8 m/s. Segure por até 1.500 ms ou ajuste a duração abaixo.</p>
     <details class="registros"><summary>Ver os dados</summary><div class="historico"></div></details>
   </section><div class="origem leituras-lab"><a href="/pt/design/sellers-3">Ler Sellers 3 →</a> <a href="/pt/design/swink-3">Ler Swink 3 →</a> <a href="/pt/design/swink-5">Ler Swink 5 →</a> <a href="/pt/design/swink-7">Ler Swink 7 →</a> <a href="/pt/design/swink-18">Ler Swink 18 →</a></div>
       <div class="caderno">
@@ -104,7 +104,7 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
 
     <div class="trecho"><h3>Da leitura</h3><p data-parte="ideia">Uma regra visível permite prever o próximo passo. A correção pode atrasar em qualquer trecho entre a intenção e a percepção.</p></div>
     <div class="trecho"><h3>Experimente</h3><p data-parte="fazer">Pergunte onde o carro deve parar antes da primeira volta. Para cada toque, registre evento do dispositivo, aceite, primeira mudança de velocidade, sinal visível, contato e próxima escolha disponível. Use um relógio e um identificador por comando. Pergunte quando a pessoa decidiu frear de novo.</p></div>
-    <div class="trecho"><h3>Confira</h3><p data-parte="teste">Use 750 ms de gesto. Some 200 ms a B. As duas bordas do gesto se deslocam, então B ainda bate aos 9 m, agora em 1.950 ms. Se a resposta inicial vem logo e a escolha demora, confira a recuperação ou o prazo da recompensa.</p></div>
+    <div class="trecho"><h3>Confira</h3><p data-parte="teste">Use 750 ms de gesto. Atrase em 200 ms tanto o início quanto o fim do comando. O carro ainda para a 8 m, agora em 1.950 ms. Se a resposta inicial vem logo e a escolha demora, confira a recuperação ou o prazo da recompensa.</p></div>
     <div class="trecho"><h3>Atenção</h3><p data-parte="limite">Os tempos são simulados. O JavaScript não observa o botão físico nem o pixel aceso. Para estimar a latência de ponta a ponta, filme os dois juntos em alta velocidade e informe o intervalo entre quadros.</p></div>
 
     </details>

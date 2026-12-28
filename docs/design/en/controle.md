@@ -62,11 +62,11 @@ On the track, hold 750 ms.
 At 16 m/s² the first half second covers 2 m.
 The next quarter at 8 m/s adds 2 m.
 For steady braking b, add v²/(2b).
-With b = 8, A needs 4 more metres.
+With b = 8, the car needs 4 more metres.
 
 **Check**
 
-Move the wall to 16 m and lower B to 4 m/s².
+Keep the wall at 16 m and lower braking to 4 m/s².
 Expect 12 m total.
 In your game, plot speed on ground and in air.
 Compare one held second with five short taps in that second.

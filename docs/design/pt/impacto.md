@@ -28,8 +28,8 @@ Ofereça uma alternativa estática ao tremor de câmera.
 
 **Confira**
 
-Repita a pista inicial sem a marca.
-B ainda chega a 9 m.
+Dirija até bater num muro a 9 m.
+Esconda a marca da batida e repita o trajeto.
 Peça a um iniciante que identifique a batida e a um veterano que preveja um toque de raspão.
 Compare as contagens no contato contínuo e após nova aproximação.
 Tente um retorno mais suave numa superfície nova.
@@ -88,7 +88,7 @@ A meta e a resistência do corpo definem o que está em risco numa batida.
 **Experimente**
 
 Dê três lacres a um entregador.
-Na rota curta, uma batida custa zero lacres em A e um em B.
+Na rota curta, a batida não custa nenhum lacre na primeira partida e custa um na segunda.
 Perder os três invalida a entrega.
 Fixe o desvio, a trajetória, o recuo e o som.
 

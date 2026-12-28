@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Can one unit change the whole run? · Game Development Library</title>
+<title>Can one extra part change the whole game? · Game Development Library</title>
 
 
 <link rel="canonical" href="https://tecnicas-visuais-jogos.vercel.app/design/sellers-1"><link rel="alternate" hreflang="en" href="https://tecnicas-visuais-jogos.vercel.app/design/sellers-1"><link rel="alternate" hreflang="pt-BR" href="https://tecnicas-visuais-jogos.vercel.app/pt/design/sellers-1"><link rel="alternate" hreflang="x-default" href="https://tecnicas-visuais-jogos.vercel.app/design/sellers-1">
@@ -64,7 +64,7 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
     <path d="M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12Z"/>
   </svg></button>
 </nav><div class="retorno"><a class="topo" data-volta href="/">← Library</a><a class="topo todos-problemas" href="/design">All problems ↗</a></div>
-<h1>Can one unit change the whole run?</h1><div class="leitura sellers">
+<h1>Can one extra part change the whole game?</h1><div class="leitura sellers">
     <article>
       <a class="obra" href="/design#sellers-1">Michael Sellers · Chapter 1 · <span lang="en">Foundations of Systems</span></a>
       <h2>From the chapter</h2><p data-leitura="ideia">Sellers calls a set of parts that affect one another a system. To understand a game, follow what one action does to the next choice. A slight lead can change which actions are even possible. That explains how several simple rules together can produce a surprise.</p>
@@ -75,12 +75,12 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
     <script type="module" src="/design/jogar/sellers-1.js"></script>
     <noscript><p>The interactive version needs JavaScript. Follow the example below on paper.</p></noscript>
   </div>
-      <h2>Worked example</h2><p data-leitura="exemplo">In the lab set production and demand to 4 per turn. Enable buying with no extra wait. Starting with 5 units leaves 5 after every turn. Starting with 6 leaves zero after the first purchase, then 2 and 4. By turn 12 the second workshop has 32 units and eight active machines.</p>
+      <h2>Worked example</h2><p data-leitura="exemplo">Blue starts with 5 parts and yellow with 6. Both make 4 and ship 4. Blue still has 5. Yellow spends all 6 on a machine. Next round yellow makes 6, ships 4 and keeps 2. One round later it has 4. By round 12 it has 32 parts and eight machines running.</p>
 
 
 
-      <h2>Design decision</h2><p data-leitura="escolha">An early lead opens a path that pays for itself. To keep a slow start playable, offer a one-time job worth one unit. Giving everyone one extra unit per turn instead changes the entire growth rate and may erase the need to plan.</p>
-      <h2>How to test it</h2><p data-leitura="teste">Turn buying off. The gap should stay at one unit. In a playable version, offer the job only once. If everyone takes it even when they can already invest, check whether it has any opportunity cost.</p>
+      <h2>Design decision</h2><p data-leitura="escolha">Offer a job that pays one part once, or pay one extra part every round. The first option opens the door to the first purchase. The second speeds up every purchase, even for the leader.</p>
+      <h2>How to test it</h2><p data-leitura="teste">Play without buying. The gap should stay at one part. Then offer the job. If even players with plenty of parts take it, ask what they had to give up to earn that part.</p>
     </article>
     <aside>
       <section><h2>Try it</h2>

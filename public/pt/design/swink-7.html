@@ -75,7 +75,7 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
     <script type="module" src="/design/jogar/swink-7.js"></script>
     <noscript><p>A versão interativa usa JavaScript. Você pode acompanhar o exemplo abaixo no papel.</p></noscript>
   </div>
-      <h2>Exemplo do guia</h2><p data-leitura="exemplo">Na pista, segure por 750 ms. A velocidade chega a 8 m/s em 0,5 s e se mantém por 0,25 s sem decaimento. O carro percorre 2 m acelerando e 2 m na velocidade máxima. Leve a parede a 16 m para enxergar o fim da frenagem.</p>
+      <h2>Exemplo do guia</h2><p data-leitura="exemplo">Na pista, segure por 750 ms. A velocidade chega a 8 m/s em 0,5 s e se mantém por 0,25 s sem perder velocidade. O carro percorre 2 m acelerando e 2 m na velocidade máxima. Leve a parede a 16 m para enxergar o fim da frenagem.</p>
 
       <table>
   <thead><tr><th scope="col">Freio</th><th scope="col">Toque</th><th scope="col">Frenagem</th><th scope="col">Parada</th></tr></thead>
@@ -83,7 +83,7 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
 </table>
 
       <h2>Decisão de projeto</h2><p data-leitura="escolha">A 8 m/s² a frenagem leva 1 s. A velocidade média nesse segundo é 4 m/s, então a parada ocorre em 4 + 4 = 8 m. Reduzir o freio à metade dobra a duração da soltura e acrescenta outros 4 m. Reduzir o atraso do comando deslocaria as duas pontas do gesto sem alterar essa distância.</p>
-      <h2>Como testar</h2><p data-leitura="teste">Repita com um toque de 250 ms. O carro nem chega à sustentação. Espere 1,5 m e 2,5 m. Se os toques curtos parecerem ruins nas duas versões, examine o ataque antes de tornar toda parada mais brusca.</p>
+      <h2>Como testar</h2><p data-leitura="teste">Repita com um toque de 250 ms. O carro nem chega à velocidade máxima. Espere 1,5 m e 2,5 m. Se os toques curtos parecerem ruins nas duas versões, examine o ataque antes de tornar toda parada mais brusca.</p>
     </article>
     <aside>
       <section><h2>Na prática</h2>

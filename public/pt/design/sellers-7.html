@@ -75,18 +75,18 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
     <script type="module" src="/design/jogar/sellers-7.js"></script>
     <noscript><p>A versão interativa usa JavaScript. Você pode acompanhar o exemplo abaixo no papel.</p></noscript>
   </div>
-      <h2>Exemplo do guia</h2><p data-leitura="exemplo">Configure a oficina com saldo 6, produção 4 e demanda 4. Cada máquina custa 6 e rende mais 2 por turno. A compra automática sem espera extra leva a oito máquinas ativas no turno 12. Com dois turnos de atraso, são três. A espera desacelera o retorno, mas cada máquina nova ainda financia outras.</p>
+      <h2>Exemplo do guia</h2><p data-leitura="exemplo">Comece com 6 peças. Faça 4 e entregue 4 por turno. Cada máquina custa 6 e rende mais 2 por turno. A compra automática sem espera extra leva a oito máquinas ativas no turno 12. Com dois turnos de atraso, são três. A espera desacelera o retorno, mas cada máquina nova ainda financia outras.</p>
 
 
       <pre><code>estoque → máquina → produção → estoque
 projeção = 4 + 2 × (ativas + pendentes)
 se estoque >= 6 e projeção &lt; 8: comprar()</code></pre>
-      <h2>Decisão de projeto</h2><p data-leitura="escolha">Para estabilizar a produção, experimente comprar só abaixo da meta de 8 unidades por turno. Conte máquinas ativas e pendentes. Duas compras fecham a diferença. Contar só as ativas permite comprar em excesso se houver dinheiro para outro pedido antes da entrega.</p>
-      <h2>Como testar</h2><p data-leitura="teste">No papel, comece com 18 unidades e espera de dois turnos. Ignorar pendências leva a três compras nos três primeiros turnos. Considerá-las leva a duas. Se a escolha perder o interesse após o turno 2, varie a demanda em vez de limitar a decisão.</p>
+      <h2>Decisão de projeto</h2><p data-leitura="escolha">Para estabilizar a produção, experimente comprar só abaixo da meta de 8 peças por turno. Conte máquinas ativas e pendentes. Duas compras fecham a diferença. Contar só as ativas permite comprar em excesso se houver peças para outro pedido antes da entrega.</p>
+      <h2>Como testar</h2><p data-leitura="teste">No papel, comece com 18 peças e espera de dois turnos. Ignorar pendências leva a três compras nos três primeiros turnos. Considerá-las leva a duas. Se a escolha perder o interesse após o turno 2, varie a demanda em vez de limitar a decisão.</p>
     </article>
     <aside>
       <section><h2>Na prática</h2>
-        <a href="/pt/design/economia#ciclos">Procure o caminho de volta à causa →</a><a href="/pt/design/atraso#previsao">Siga um toque até a próxima decisão →</a><a href="/pt/design/impacto#risco">Mude o custo da mesma batida →</a>
+        <a href="/pt/design/economia#ciclos">Como a primeira máquina paga a próxima? →</a><a href="/pt/design/atraso#previsao">Siga um toque até a próxima decisão →</a><a href="/pt/design/impacto#risco">Mude o custo da mesma batida →</a>
         <a href="/pt/design/economia#ensaio">Saldo da oficina ↗</a><a href="/pt/glossario#loop">Ciclo do jogo ↗</a>
       </section>
       <section><h2>Entre os dois livros</h2>

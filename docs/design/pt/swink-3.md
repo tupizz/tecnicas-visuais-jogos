@@ -20,10 +20,11 @@ O que falta é mostrar a curva a tempo.
 
 ## Exemplo do guia
 
-Ajuste o freio dos dois carros para 8 m/s² e segure por 750 ms.
-Os dois carros param em 8 m após 1,75 s.
-Acrescente 200 ms de atraso no segundo carro.
-A parada passa para 1,95 s na mesma marca porque tanto o início quanto o fim do gesto se deslocam.
+Acelere por 750 ms com o freio em 8 m/s².
+O carro para em 8 m depois de 1,75 s.
+Atrase o início e o fim do comando em 200 ms.
+O carro ainda para em 8 m, agora após 1,95 s.
+Se só a imagem atrasa, o carro para na hora e o motorista vê a parada mais tarde.
 
 ## Decisão de projeto
 

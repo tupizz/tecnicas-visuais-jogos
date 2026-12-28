@@ -21,18 +21,17 @@ Choose the test that answers the decision facing you now.
 
 ## Worked example
 
-Pitch a rescue in which one thumb controls a boat.
-First build one bend, one passenger and a restart.
-Observe whether strangers can turn back for a second pickup.
-Only then finish one scene with final art, sound and device constraints.
-Record how long a second bend takes with the same tools.
+Suppose the test takes one day and a new route takes another.
+Spending both days on these tasks gives you a chance to spot confusing turns and estimate the work ahead.
+It still leaves a question.
+Will players see the passenger when the final scenery is in place?
 
 ## Design decision
 
-A beautiful first route may depend on manual camera fixes.
-Before committing to twenty routes, check that another designer can build one.
-At alpha, play across routes and saves.
-Near release, include interruptions, recovery and the first session on a fresh device.
+A route may look great because someone adjusted the camera by hand at every bend.
+Record that time too.
+Once routes connect, test a saved game across them.
+Before release, interrupt a rescue, resume it and try a first session on a fresh device.
 
 ## How to test it
 

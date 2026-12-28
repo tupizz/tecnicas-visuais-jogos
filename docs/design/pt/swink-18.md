@@ -29,10 +29,11 @@ O freio ideal passa a 5,33 m/s².
 
 ## Decisão de projeto
 
-O controle só aceita inteiros.
-Com a parede em 16 m, o valor 5 leva a 8,40 m e o 6 a cerca de 7,33 m.
-Uma tolerância de 0,5 m aceita uma solução.
-Exigir a parada exata torna a rodada impossível.
+O ajuste fino aqui permite testar 5,33 m/s².
+Imagine um freio que só aceite números inteiros.
+Em 5 o carro para a 8,40 m e em 6 a cerca de 7,33 m.
+Com meio metro de margem, uma opção serve.
+Com a margem de cinco centímetros desta rodada, nenhuma serviria.
 
 ## Como testar
 

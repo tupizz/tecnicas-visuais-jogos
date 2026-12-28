@@ -62,11 +62,11 @@ Na pista, segure por 750 ms.
 A 16 m/s², o primeiro meio segundo cobre 2 m.
 Mais um quarto de segundo a 8 m/s soma 2 m.
 Com freio constante b, acrescente v²/(2b).
-Com b = 8, A precisa de mais 4 m.
+Com b = 8, o carro precisa de mais 4 m.
 
 **Confira**
 
-Leve a parede a 16 m e reduza B para 4 m/s².
+Com a parede a 16 m, reduza o freio para 4 m/s².
 Espere 12 m no total.
 No seu jogo, trace a velocidade no chão e no ar.
 Compare um segundo contínuo com cinco toques curtos nesse segundo.

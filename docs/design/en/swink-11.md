@@ -47,7 +47,7 @@ If correct forecasts improve but route choice stays fixed, ask whether the four 
 
 - [Put a price on the same collision](impacto.md#risco)
 - [Move the choice out of the turn](atraso.md#pausa)
-- [Find the path back to the cause](economia.md#ciclos)
+- [How does one machine pay for the next?](economia.md#ciclos)
 - [Return point](https://tecnicas-visuais-jogos.vercel.app/glossario#checkpoint)
 - [Prompt · Checkpoint](https://tecnicas-visuais-jogos.vercel.app/prompts#checkpoint)
 

@@ -22,7 +22,7 @@ Ao criar um salto, mostre até quando ainda dá para encurtá-lo.
 
 ## Exemplo do guia
 
-Use a esfera da prática.
+Imagine uma esfera na borda de uma plataforma.
 Ela sai a 6 m/s para cima e 3 m/s na horizontal.
 A gravidade é de 10 m/s².
 No nosso modelo, soltar na subida reduz a velocidade vertical à metade uma única vez.

@@ -21,7 +21,8 @@ Um depósito cheio pode esconder a produção que continua crescendo.
 
 ## Exemplo do guia
 
-Configure a oficina com saldo 6, produção 4 e demanda 4.
+Comece com 6 peças.
+Faça 4 e entregue 4 por turno.
 Cada máquina custa 6 e rende mais 2 por turno.
 A compra automática sem espera extra leva a oito máquinas ativas no turno 12.
 Com dois turnos de atraso, são três.
@@ -35,21 +36,21 @@ se estoque >= 6 e projeção < 8: comprar()
 
 ## Decisão de projeto
 
-Para estabilizar a produção, experimente comprar só abaixo da meta de 8 unidades por turno.
+Para estabilizar a produção, experimente comprar só abaixo da meta de 8 peças por turno.
 Conte máquinas ativas e pendentes.
 Duas compras fecham a diferença.
-Contar só as ativas permite comprar em excesso se houver dinheiro para outro pedido antes da entrega.
+Contar só as ativas permite comprar em excesso se houver peças para outro pedido antes da entrega.
 
 ## Como testar
 
-No papel, comece com 18 unidades e espera de dois turnos.
+No papel, comece com 18 peças e espera de dois turnos.
 Ignorar pendências leva a três compras nos três primeiros turnos.
 Considerá-las leva a duas.
 Se a escolha perder o interesse após o turno 2, varie a demanda em vez de limitar a decisão.
 
 ## Na prática
 
-- [Procure o caminho de volta à causa](economia.md#ciclos)
+- [Como a primeira máquina paga a próxima?](economia.md#ciclos)
 - [Siga um toque até a próxima decisão](atraso.md#previsao)
 - [Mude o custo da mesma batida](impacto.md#risco)
 - [Saldo da oficina](https://tecnicas-visuais-jogos.vercel.app/pt/design/economia#ensaio)

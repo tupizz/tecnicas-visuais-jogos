@@ -77,14 +77,14 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
 
       </div>
       <div class="ajuste">
-        <div class="tarefa"><p>Hold to accelerate. Release to brake. Only change B to hit the target.</p><button type="button" id="zerar">Reset</button></div>
+        <div class="tarefa"><p>Hold to accelerate. Release to brake. Car A sets the reference. Adjust car B to hit the target.</p><button type="button" id="zerar">Reset</button></div>
         <label for="freio">B · Braking<output for="freio">6 m/s²</output></label>
     <input id="freio" type="range" min="2" max="16" value="6" step="1" data-unidade=" m/s²"><label for="atraso">B · Input delay<output for="atraso">0 ms</output></label>
     <input id="atraso" type="range" min="0" max="400" value="0" step="50" data-unidade=" ms"><label for="parede">Wall in both lanes<output for="parede">9 m</output></label>
     <input id="parede" type="range" min="4" max="16" value="9" step="1" data-unidade=" m"><label class="opcao"><input id="sinal" type="checkbox" checked>Show the contact mark</label>
       </div>
     </form>
-    <p class="regra">A brakes at 8 m/s² with no delay. Both lanes accelerate at 16 m/s² up to 8 m/s. Hold for up to 1,500 ms or set the duration below.</p>
+    <p class="regra">Car A brakes at 8 m/s² with no delay. Both lanes accelerate at 16 m/s² up to 8 m/s. Hold for up to 1,500 ms or set the duration below.</p>
     <details class="registros"><summary>See the numbers</summary><div class="historico"></div></details>
   </section><div class="origem leituras-lab"><a href="/design/sellers-3">Read Sellers 3 →</a> <a href="/design/swink-3">Read Swink 3 →</a> <a href="/design/swink-5">Read Swink 5 →</a> <a href="/design/swink-7">Read Swink 7 →</a> <a href="/design/swink-18">Read Swink 18 →</a></div>
       <div class="caderno">
@@ -104,7 +104,7 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
 
     <div class="trecho"><h3>From the reading</h3><p data-parte="ideia">A visible rule lets players predict what happens next. A delayed correction can start anywhere between intent and perception.</p></div>
     <div class="trecho"><h3>Try it</h3><p data-parte="fazer">Ask where the car should stop before the first run. For each press, log the device event, acceptance, first change in speed, visible cue, contact and next available choice. Use one clock and one command ID. Ask when the player decided to brake again.</p></div>
-    <div class="trecho"><h3>Check</h3><p data-parte="teste">Hold for 750 ms. Add 200 ms to B. Both edges shift, so B still hits at 9 m, now at 1,950 ms. If the first response is prompt but the next choice is late, inspect the recovery or the reward schedule.</p></div>
+    <div class="trecho"><h3>Check</h3><p data-parte="teste">Hold for 750 ms. Delay the press and release by 200 ms. The car still stops at 8 m, now at 1,950 ms. If the first response is prompt but the next choice is late, inspect the recovery or the reward schedule.</p></div>
     <div class="trecho"><h3>Watch for</h3><p data-parte="limite">These are simulated times. JavaScript cannot see the physical switch or the lit pixel. To estimate end-to-end latency, film both in the same high-speed shot and report the frame interval.</p></div>
 
     </details>

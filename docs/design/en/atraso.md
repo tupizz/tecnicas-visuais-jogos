@@ -32,8 +32,8 @@ Ask when the player decided to brake again.
 **Check**
 
 Hold for 750 ms.
-Add 200 ms to B.
-Both edges shift, so B still hits at 9 m, now at 1,950 ms.
+Delay the press and release by 200 ms.
+The car still stops at 8 m, now at 1,950 ms.
 If the first response is prompt but the next choice is late, inspect the recovery or the reward schedule.
 
 **Watch for**

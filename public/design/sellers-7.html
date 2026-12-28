@@ -75,18 +75,18 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
     <script type="module" src="/design/jogar/sellers-7.js"></script>
     <noscript><p>The interactive version needs JavaScript. Follow the example below on paper.</p></noscript>
   </div>
-      <h2>Worked example</h2><p data-leitura="exemplo">Set the workshop to 6 units, production 4 and demand 4. Each machine costs 6 and adds 2 per turn. Automatic buying with no extra wait yields eight active machines by turn 12. With a two-turn delay it yields three. Delay slows the return but every new machine still funds more machines.</p>
+      <h2>Worked example</h2><p data-leitura="exemplo">Start with 6 parts. Make 4 and ship 4 per turn. Each machine costs 6 and adds 2 per turn. Automatic buying with no extra wait yields eight active machines by turn 12. With a two-turn delay it yields three. Delay slows the return but every new machine still funds more machines.</p>
 
 
       <pre><code>stock → machine → output → stock
 projected = 4 + 2 × (active + pending)
 if stock >= 6 and projected &lt; 8: order()</code></pre>
-      <h2>Design decision</h2><p data-leitura="escolha">For a steadier game, try ordering only below a target of 8 units per turn. Count active and pending machines. Two purchases close the gap. Counting only active machines risks overbuilding whenever a second order is affordable before delivery.</p>
-      <h2>How to test it</h2><p data-leitura="teste">On paper start with 18 units and a two-turn wait. Ignoring pending orders buys three machines in the first three turns. Including them buys two. If players now stop thinking after turn 2, try changing demand instead of capping the decision.</p>
+      <h2>Design decision</h2><p data-leitura="escolha">For a steadier game, try ordering only below a target of 8 parts per turn. Count active and pending machines. Two purchases close the gap. Counting only active machines risks overbuilding whenever a second order is affordable before delivery.</p>
+      <h2>How to test it</h2><p data-leitura="teste">On paper start with 18 parts and a two-turn wait. Ignoring pending orders buys three machines in the first three turns. Including them buys two. If players now stop thinking after turn 2, try changing demand instead of capping the decision.</p>
     </article>
     <aside>
       <section><h2>Try it</h2>
-        <a href="/design/economia#ciclos">Find the path back to the cause →</a><a href="/design/atraso#previsao">Trace one press to the next decision →</a><a href="/design/impacto#risco">Put a price on the same collision →</a>
+        <a href="/design/economia#ciclos">How does one machine pay for the next? →</a><a href="/design/atraso#previsao">Trace one press to the next decision →</a><a href="/design/impacto#risco">Put a price on the same collision →</a>
         <a href="/design/economia#ensaio">Workshop ledger ↗</a><a href="/glossario#loop">Game cycle ↗</a>
       </section>
       <section><h2>Across the two books</h2>

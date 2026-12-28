@@ -22,10 +22,10 @@ Mostre a carga e a perda possível antes da bifurcação para que o motorista es
 
 ## Exemplo do guia
 
-Há 5 unidades no depósito.
+Há 5 peças no depósito.
 Uma caixa traz a sexta, o bastante para encomendar uma máquina.
 O caminho seguro leva 12 s e o atalho leva 8 s.
-Uma raspada custa uma unidade de carga.
+Uma raspada custa uma peça da carga.
 Com só uma a bordo, a batida impede a compra.
 Com duas, ainda sobra o necessário.
 
@@ -47,7 +47,7 @@ Se as previsões melhorarem e o caminho continuar igual, investigue se os quatro
 
 - [Mude o custo da mesma batida](impacto.md#risco)
 - [Tire a escolha do meio da curva](atraso.md#pausa)
-- [Procure o caminho de volta à causa](economia.md#ciclos)
+- [Como a primeira máquina paga a próxima?](economia.md#ciclos)
 - [Ponto de retorno](https://tecnicas-visuais-jogos.vercel.app/pt/glossario#checkpoint)
 - [Prompt · Checkpoint](https://tecnicas-visuais-jogos.vercel.app/pt/prompts#checkpoint)
 

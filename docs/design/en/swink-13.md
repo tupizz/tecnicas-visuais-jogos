@@ -22,7 +22,7 @@ When designing a jump, show how long the player can still shorten it.
 
 ## Worked example
 
-Try the ball from the practice.
+Imagine a ball at the edge of a platform.
 It starts at 6 m/s up and 3 m/s across.
 Gravity is 10 m/s².
 In our model, releasing during ascent halves the upward speed once.

@@ -8,7 +8,7 @@ Acompanhe uma compra ao longo de doze turnos de produção e gastos.
 - [Saldo da oficina ↗](https://tecnicas-visuais-jogos.vercel.app/pt/design/economia#ensaio)
 - [O que muda com uma peça a mais?](#limiar)
 - [Para onde foram as peças?](#saldo)
-- [Procure o caminho de volta à causa](#ciclos)
+- [Como a primeira máquina paga a próxima?](#ciclos)
 
 <a name="limiar"></a>
 ## O que muda com uma peça a mais?
@@ -77,10 +77,10 @@ A oficina deste guia não tem mercado nem nível de preços.
 
 [Saldo da oficina](https://tecnicas-visuais-jogos.vercel.app/pt/design/economia#ensaio) · [Ciclo do jogo](https://tecnicas-visuais-jogos.vercel.app/pt/glossario#loop)
 
-Próxima pergunta → [Procure o caminho de volta à causa](economia.md#ciclos)
+Próxima pergunta → [Como a primeira máquina paga a próxima?](economia.md#ciclos)
 
 <a name="ciclos"></a>
-## Procure o caminho de volta à causa
+## Como a primeira máquina paga a próxima?
 
 [Sellers 2](sellers-2.md) ([Índice do livro](README.md#sellers-2)) · [Sellers 7](sellers-7.md) ([Índice do livro](README.md#sellers-7)) · [Swink 11](swink-11.md) ([Índice do livro](README.md#swink-11))
 

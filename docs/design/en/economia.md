@@ -8,7 +8,7 @@ Follow a purchase through twelve turns of production and spending.
 - [Workshop ledger ↗](https://tecnicas-visuais-jogos.vercel.app/design/economia#ensaio)
 - [What can one extra part buy?](#limiar)
 - [Where did the parts go?](#saldo)
-- [Find the path back to the cause](#ciclos)
+- [How does one machine pay for the next?](#ciclos)
 
 <a name="limiar"></a>
 ## What can one extra part buy?
@@ -76,10 +76,10 @@ Our workshop has no market or price level.
 
 [Workshop ledger](https://tecnicas-visuais-jogos.vercel.app/design/economia#ensaio) · [Game cycle](https://tecnicas-visuais-jogos.vercel.app/glossario#loop)
 
-Next question → [Find the path back to the cause](economia.md#ciclos)
+Next question → [How does one machine pay for the next?](economia.md#ciclos)
 
 <a name="ciclos"></a>
-## Find the path back to the cause
+## How does one machine pay for the next?
 
 [Sellers 2](sellers-2.md) ([Book index](README.md#sellers-2)) · [Sellers 7](sellers-7.md) ([Book index](README.md#sellers-7)) · [Swink 11](swink-11.md) ([Book index](README.md#swink-11))
 

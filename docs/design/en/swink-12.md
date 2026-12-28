@@ -47,7 +47,7 @@ If players predict the drift correctly yet still crash on reentry, check whether
 
 ## Across the two books
 
-[Sellers 1 · Can one unit change the whole run?](sellers-1.md)
+[Sellers 1 · Can one extra part change the whole game?](sellers-1.md)
 
 Crossing a boundary changes what can happen next.
 A purchase unlocks production and a screen edge brings an obstacle back into play.

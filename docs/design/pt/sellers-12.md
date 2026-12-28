@@ -21,18 +21,17 @@ Escolha o teste conforme a decisão que precisa tomar agora.
 
 ## Exemplo do guia
 
-Apresente um resgate em que um polegar guia o barco.
-Construa primeiro uma curva, um passageiro e um reinício.
-Observe se quem chega sem instruções consegue voltar para outro resgate.
-Depois finalize uma cena com arte, som e limites do aparelho.
-Cronometre a construção da segunda curva com as mesmas ferramentas.
+Suponha que o teste com jogadores leve um dia e criar uma rota leve outro.
+Com esses dois dias, dá para descobrir onde as pessoas erram a curva e estimar o trabalho das próximas rotas.
+Ainda fica uma dúvida.
+Será que o passageiro vai continuar visível quando o cenário estiver pronto?
 
 ## Decisão de projeto
 
-Uma primeira rota bonita pode depender de correções manuais de câmera.
-Antes de prometer vinte rotas, veja se outra pessoa consegue construir uma.
-Na versão alfa, jogue entre rotas e partidas salvas.
-Perto do lançamento, inclua interrupções, retomada e a primeira sessão num aparelho sem dados anteriores.
+Uma rota pode ficar bonita porque alguém ajustou a câmera à mão em cada curva.
+Inclua esse tempo na conta.
+Quando as rotas estiverem ligadas, salve a partida em uma e continue em outra.
+Antes de lançar, interrompa um resgate, retome a partida e teste também o primeiro uso num aparelho sem dados anteriores.
 
 ## Como testar
 

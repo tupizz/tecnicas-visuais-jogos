@@ -31,9 +31,9 @@ That probability is (1 − p)⁴ = 81/256, about 31.64%.
 For a streak anywhere in 16 tries, start with probability 1 at zero misses.
 Each success sends its share back to zero.
 Each miss advances one slot.
-Count and remove paths reaching k.
+Count a game once, as soon as its streak reaches four misses.
 Check by hand with three fair coin flips.
-The sequences FFS, SFF and FFF give 3/8 for two consecutive failures anywhere, against 2/8 at the start.
+With F for failure and S for success, FFS, SFF and FFF give 3/8 for two consecutive failures anywhere, against 2/8 at the start.
 
 **Watch for**
 
@@ -52,13 +52,13 @@ Next question → [Price the next choice](sorte.md#preco)
 
 **From the reading**
 
-A power curve estimates what an upgrade delivers.
+Compare what each improvement earns against its cost.
 The price sets when someone can choose it.
 A circular advantage needs a different comparison.
 
 **Try it**
 
-A machine costs 6 and adds 2 per productive turn.
+A machine costs 6 parts and adds 2 per productive turn.
 It needs three productive turns to repay its cost before overflow.
 On paper, try output bonuses of 2, 2, 1 across three tiers while keeping prices fixed.
 Then change only the last price.

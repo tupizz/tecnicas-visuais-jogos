@@ -29,10 +29,11 @@ The target brake becomes 5.33 m/s².
 
 ## Design decision
 
-The slider moves in whole units.
-With the wall at 16 m, 5 stops at 8.40 m and 6 at about 7.33 m.
-A tolerance of 0.5 m admits one solution.
-Requiring a perfect stop makes this round impossible.
+The fine adjustment here lets you try 5.33 m/s².
+Imagine a brake that accepts only whole numbers.
+At 5 the car stops at 8.40 m and at 6 it stops at about 7.33 m.
+A half-metre margin admits one answer.
+A five-centimetre margin would make this round impossible.
 
 ## How to test it
 

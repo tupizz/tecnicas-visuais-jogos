@@ -157,20 +157,20 @@ Este desafio de pontaria é uma proposta do guia.
 **Experimente**
 
 Restaure a pista.
-Mantenha 750 ms de gesto e leve a parede a 16 m.
-Com apenas duas mudanças no freio de B, tente parar a até 0,25 m da marca de 8 m.
+Acelere por 750 ms.
+Com apenas duas mudanças no freio, tente parar a até 5 cm da marca de 8 m.
 Antes de cada ajuste, preveja para que lado o carro vai.
 
 **Confira**
 
-A 8 m/s² B para na marca.
+A 8 m/s² o carro para na marca.
 Agora reduza o gesto para 500 ms.
 Antes de tentar de novo, pergunte se o freio deve ficar mais forte ou mais fraco.
 Observe se a previsão faz sentido mesmo que o ajuste exato esteja fora da escala.
 
 **Atenção**
 
-Copiar o número de A pode dar a impressão de aprendizado.
+Copiar o ajuste anterior pode dar a impressão de aprendizado.
 A segunda duração testa se a relação foi entendida.
 
 [Pista de frenagem](https://tecnicas-visuais-jogos.vercel.app/pt/design/atraso#ensaio)

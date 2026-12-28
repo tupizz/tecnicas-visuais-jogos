@@ -22,7 +22,7 @@ Você pode encurtar esse trecho sem mudar a arrancada.
 ## Exemplo do guia
 
 Na pista, segure por 750 ms.
-A velocidade chega a 8 m/s em 0,5 s e se mantém por 0,25 s sem decaimento.
+A velocidade chega a 8 m/s em 0,5 s e se mantém por 0,25 s sem perder velocidade.
 O carro percorre 2 m acelerando e 2 m na velocidade máxima.
 Leve a parede a 16 m para enxergar o fim da frenagem.
 
@@ -41,7 +41,7 @@ Reduzir o atraso do comando deslocaria as duas pontas do gesto sem alterar essa 
 ## Como testar
 
 Repita com um toque de 250 ms.
-O carro nem chega à sustentação.
+O carro nem chega à velocidade máxima.
 Espere 1,5 m e 2,5 m.
 Se os toques curtos parecerem ruins nas duas versões, examine o ataque antes de tornar toda parada mais brusca.
 

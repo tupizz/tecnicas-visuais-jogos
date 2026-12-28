@@ -76,7 +76,7 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
 
       </div>
       <div class="ajuste">
-        <div class="tarefa"><p>A oficina dá conta da demanda? Compare a poupança (A) com sua regra de compra (B).</p><button type="button" id="zerar">Reiniciar</button></div>
+        <div class="tarefa"><p>A oficina A guarda as peças. A oficina B pode trocá-las por máquinas. Compare os estoques.</p><button type="button" id="zerar">Reiniciar</button></div>
         <label for="inicial">Estoque inicial<output for="inicial">8</output></label>
     <input id="inicial" type="range" min="0" max="40" value="8" step="1" data-unidade=""><label for="producao">Produção base por turno<output for="producao">4</output></label>
     <input id="producao" type="range" min="0" max="8" value="4" step="1" data-unidade=""><label for="saida">Demanda por turno<output for="saida">4</output></label>
@@ -84,13 +84,13 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
     <input id="demora" type="range" min="0" max="3" value="0" step="1" data-unidade="">
       </div>
     </form>
-    <p class="regra">A cada turno, receba a produção e atenda à demanda. Cada máquina custa 6 unidades e soma 2 por turno a partir do próximo turno mais a espera. Descarte o que passar de 40 após a compra. A demanda pendente expira.</p>
+    <p class="regra">A cada turno, faça as peças e entregue os pedidos. Cada máquina custa 6 peças e faz mais 2 por turno. Ela começa no turno seguinte, depois de qualquer espera extra. Descarte o que passar de 40 após a compra. A demanda pendente expira.</p>
     <details class="registros"><summary>Ver os dados</summary><div class="historico"></div></details>
   </section><div class="origem leituras-lab"><a href="/pt/design/sellers-1">Ler Sellers 1 →</a> <a href="/pt/design/sellers-2">Ler Sellers 2 →</a> <a href="/pt/design/sellers-7">Ler Sellers 7 →</a> <a href="/pt/design/sellers-10">Ler Sellers 10 →</a></div>
       <div class="caderno">
         <nav aria-label="Nesta página">
           <a href="#ensaio">↑ Saldo da oficina</a>
-          <a href="#limiar">O que muda com uma peça a mais?</a><a href="#saldo">Para onde foram as peças?</a><a href="#ciclos">Procure o caminho de volta à causa</a>
+          <a href="#limiar">O que muda com uma peça a mais?</a><a href="#saldo">Para onde foram as peças?</a><a href="#ciclos">Como a primeira máquina paga a próxima?</a>
           <a href="/pt/design#capitulos">Buscar um capítulo ↗</a>
         </nav>
         <div><article id="limiar">
@@ -128,11 +128,11 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
     <aside aria-label="Outras fontes"><p><a href="https://machinations.io/docs/framework-basics">Machinations ↗</a> · A notação dos diagramas distingue fontes, reservatórios, sumidouros e conexões de recursos.</p><p><a href="https://www.gdcvault.com/play/1026465/Macroeconomics-of-a-Game">Daryna Yemeliantseva · GDC 2019 ↗</a> · A palestra trata da inflação em economias de jogos. A oficina deste guia não tem mercado nem nível de preços.</p></aside>
     </details>
     <div class="recursos"><a href="/pt/design/economia#ensaio">Saldo da oficina ↗</a><a href="/pt/glossario#loop">Ciclo do jogo ↗</a></div>
-    <p class="proxima">Próxima pergunta → <a href="/pt/design/economia#ciclos">Procure o caminho de volta à causa</a></p>
+    <p class="proxima">Próxima pergunta → <a href="/pt/design/economia#ciclos">Como a primeira máquina paga a próxima?</a></p>
     <div class="origem"><a href="/pt/design#sellers-2">Índice do livro · Sellers 2</a> <a href="/pt/design#sellers-8">Índice do livro · Sellers 8</a> <a href="/pt/design#swink-3">Índice do livro · Swink 3</a> <a href="/pt/design#swink-9">Índice do livro · Swink 9</a></div>
   </article>
 <article id="ciclos">
-    <h2><a href="#ciclos">Procure o caminho de volta à causa</a></h2>
+    <h2><a href="#ciclos">Como a primeira máquina paga a próxima?</a></h2>
     <div class="playground">
     <div class="demo" data-demo="sellers-7" hidden></div>
     <script type="module" src="/design/jogar/sellers-7.js"></script>

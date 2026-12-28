@@ -19,9 +19,9 @@ Show that time limit to the buyer.
 
 ## Worked example
 
-Consider a single machine worth 2 units per productive turn.
+Consider a single machine worth 2 parts per round of work.
 Pay 6 at the end of turn 8 with no extra wait.
-It produces on turns 9 through 12, so the net gain is 4 × 2 − 6 = 2 units.
+It produces on turns 9 through 12, so the net gain is 4 × 2 − 6 = 2 parts.
 Buy on turn 10 and the net becomes −2.
 Ignore further purchases and storage limits for this comparison.
 

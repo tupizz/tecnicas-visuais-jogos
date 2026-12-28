@@ -19,9 +19,9 @@ Mostre esse prazo a quem vai gastar.
 
 ## Exemplo do guia
 
-Considere uma única máquina que rende 2 unidades por turno produtivo.
+Considere uma única máquina que rende 2 peças por turno de trabalho.
 Pague 6 no fim do turno 8 sem espera extra.
-Ela produz do 9 ao 12 e o ganho líquido é 4 × 2 − 6 = 2 unidades.
+Ela produz do 9 ao 12 e o ganho líquido é 4 × 2 − 6 = 2 peças.
 Compre no turno 10 e o resultado cai para −2.
 Nesta comparação, desconsidere outras compras e o limite de estoque.
 

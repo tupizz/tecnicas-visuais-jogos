@@ -20,10 +20,11 @@ The driver needs to see the turn sooner.
 
 ## Worked example
 
-Give two cars the same brake strength of 8 m/s² and hold for 750 ms.
-Both cars stop at 8 m after 1.75 s.
-Add 200 ms of delay to the second car.
-It stops at 1.95 s at the same mark because press and release move together.
+Press for 750 ms with the brake at 8 m/s².
+The car stops at 8 m after 1.75 s.
+Delay both the press and release by 200 ms.
+The car still stops at 8 m, now after 1.95 s.
+Delay only the picture and the car stops on time, but the driver sees it late.
 
 ## Design decision
 

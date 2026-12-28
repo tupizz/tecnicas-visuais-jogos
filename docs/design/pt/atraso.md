@@ -33,8 +33,8 @@ Pergunte quando a pessoa decidiu frear de novo.
 **Confira**
 
 Use 750 ms de gesto.
-Some 200 ms a B.
-As duas bordas do gesto se deslocam, então B ainda bate aos 9 m, agora em 1.950 ms.
+Atrase em 200 ms tanto o início quanto o fim do comando.
+O carro ainda para a 8 m, agora em 1.950 ms.
 Se a resposta inicial vem logo e a escolha demora, confira a recuperação ou o prazo da recompensa.
 
 **Atenção**

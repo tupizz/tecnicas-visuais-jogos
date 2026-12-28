@@ -23,15 +23,13 @@ Quem vê apenas o estoque cair pode achar que precisa comprar outra vez.
 
 ## Exemplo do guia
 
-Comece a oficina com 6 unidades.
-Ela produz 4 e consome 4 por turno.
-A oficina compra automaticamente uma máquina por turno se sobrarem pelo menos 6 unidades após o consumo.
-Ela gasta as 6 no turno 1.
-A partir do turno 2, a máquina rende mais 2 por turno.
-Ela compra de novo no turno 4.
-Com dois turnos inteiros de espera, a primeira máquina só começa a produzir no turno 4.
-A segunda compra passa para o turno 6.
-A segunda máquina entra em operação no turno 9 em vez do 5.
+A oficina começa com 6 peças.
+A cada turno faz 4, entrega 4 e, se puder, troca 6 por uma máquina.
+A primeira compra leva as 6 peças.
+Sem espera extra, a máquina produz mais 2 já no turno 2.
+A oficina compra de novo no turno 4.
+Com dois turnos extras de espera, a primeira máquina só começa no turno 4.
+A segunda compra passa para o turno 6 e a segunda máquina começa no turno 9 em vez do 5.
 
 | Turno | Sem espera extra | Espera de 2 turnos |
 | --- | --- | --- |
@@ -42,11 +40,9 @@ A segunda máquina entra em operação no turno 9 em vez do 5.
 
 ## Decisão de projeto
 
-O reinvestimento reforça o crescimento porque cada máquina ajuda a pagar a próxima.
-Um ciclo de equilíbrio poderia encomendar só o necessário para atingir uma meta de produção.
-Desconte também a capacidade já encomendada.
-Com atraso, a falta aparente convida a repetir a compra.
-Um teto de estoque, sozinho, só descarta o excedente.
+Se quiser manter a produção perto de uma meta, conte também as máquinas a caminho.
+Sem essa conta, a oficina continua comprando enquanto espera.
+Limitar o tamanho do depósito só faz a oficina jogar o excesso fora.
 
 ## Como testar
 
@@ -58,7 +54,7 @@ Se as previsões melhorarem e os pedidos repetidos continuarem, confira se as pe
 ## Na prática
 
 - [Para onde foram as peças?](economia.md#saldo)
-- [Procure o caminho de volta à causa](economia.md#ciclos)
+- [Como a primeira máquina paga a próxima?](economia.md#ciclos)
 - [Saldo da oficina](https://tecnicas-visuais-jogos.vercel.app/pt/design/economia#ensaio)
 - [Ciclo do jogo](https://tecnicas-visuais-jogos.vercel.app/pt/glossario#loop)
 

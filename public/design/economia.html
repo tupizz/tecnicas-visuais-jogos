@@ -76,7 +76,7 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
 
       </div>
       <div class="ajuste">
-        <div class="tarefa"><p>Can the workshop cover demand? Compare saving (A) with your buying rule (B).</p><button type="button" id="zerar">Reset</button></div>
+        <div class="tarefa"><p>Shop A saves parts. Shop B can trade them for machines. Compare their stocks.</p><button type="button" id="zerar">Reset</button></div>
         <label for="inicial">Starting stock<output for="inicial">8</output></label>
     <input id="inicial" type="range" min="0" max="40" value="8" step="1" data-unidade=""><label for="producao">Base production per turn<output for="producao">4</output></label>
     <input id="producao" type="range" min="0" max="8" value="4" step="1" data-unidade=""><label for="saida">Demand per turn<output for="saida">4</output></label>
@@ -84,13 +84,13 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
     <input id="demora" type="range" min="0" max="3" value="0" step="1" data-unidade="">
       </div>
     </form>
-    <p class="regra">Each turn, collect production and meet demand. A machine costs 6 units and adds 2 per turn starting next turn plus the wait. Discard any stock over 40 after buying. Unmet demand expires.</p>
+    <p class="regra">Make parts and fill orders each turn. A machine costs 6 parts and adds 2 per turn. It starts next turn plus any extra wait. Discard any stock over 40 after buying. Unmet demand expires.</p>
     <details class="registros"><summary>See the numbers</summary><div class="historico"></div></details>
   </section><div class="origem leituras-lab"><a href="/design/sellers-1">Read Sellers 1 →</a> <a href="/design/sellers-2">Read Sellers 2 →</a> <a href="/design/sellers-7">Read Sellers 7 →</a> <a href="/design/sellers-10">Read Sellers 10 →</a></div>
       <div class="caderno">
         <nav aria-label="On this page">
           <a href="#ensaio">↑ Workshop ledger</a>
-          <a href="#limiar">What can one extra part buy?</a><a href="#saldo">Where did the parts go?</a><a href="#ciclos">Find the path back to the cause</a>
+          <a href="#limiar">What can one extra part buy?</a><a href="#saldo">Where did the parts go?</a><a href="#ciclos">How does one machine pay for the next?</a>
           <a href="/design#capitulos">Find a chapter ↗</a>
         </nav>
         <div><article id="limiar">
@@ -128,11 +128,11 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
     <aside aria-label="Related work"><p><a href="https://machinations.io/docs/framework-basics">Machinations ↗</a> · The diagram notation distinguishes sources, pools, sinks and resource connections.</p><p><a href="https://www.gdcvault.com/play/1026465/Macroeconomics-of-a-Game">Daryna Yemeliantseva · GDC 2019 ↗</a> · The session frames inflation as a game economy problem. Our workshop has no market or price level.</p></aside>
     </details>
     <div class="recursos"><a href="/design/economia#ensaio">Workshop ledger ↗</a><a href="/glossario#loop">Game cycle ↗</a></div>
-    <p class="proxima">Next question → <a href="/design/economia#ciclos">Find the path back to the cause</a></p>
+    <p class="proxima">Next question → <a href="/design/economia#ciclos">How does one machine pay for the next?</a></p>
     <div class="origem"><a href="/design#sellers-2">Book index · Sellers 2</a> <a href="/design#sellers-8">Book index · Sellers 8</a> <a href="/design#swink-3">Book index · Swink 3</a> <a href="/design#swink-9">Book index · Swink 9</a></div>
   </article>
 <article id="ciclos">
-    <h2><a href="#ciclos">Find the path back to the cause</a></h2>
+    <h2><a href="#ciclos">How does one machine pay for the next?</a></h2>
     <div class="playground">
     <div class="demo" data-demo="sellers-7" hidden></div>
     <script type="module" src="/design/jogar/sellers-7.js"></script>

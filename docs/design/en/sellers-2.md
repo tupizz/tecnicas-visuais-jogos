@@ -23,14 +23,13 @@ Seeing only the stock drop can lead a player to order twice.
 
 ## Worked example
 
-Start the workshop with 6 units.
-It produces 4 and uses 4 per turn.
-The workshop automatically orders one machine whenever at least 6 units remain after consumption.
-It spends all 6 in turn 1.
-From turn 2 the machine adds 2 units per turn.
-It buys again in turn 4.
-Add two full turns of waiting and the first machine only starts in turn 4.
-The second purchase moves to turn 6 and delivery to turn 9 instead of 5.
+The shop starts with 6 parts.
+Each turn it makes 4, ships 4 and spends 6 on a machine if it can.
+The first purchase uses all 6 parts.
+With no extra wait, production rises by 2 on turn 2.
+The shop can buy again on turn 4.
+Two extra turns of waiting push the first start to turn 4 and the second purchase to turn 6.
+The second machine starts on turn 9 instead of 5.
 
 | Turn | No extra wait | Wait 2 turns |
 | --- | --- | --- |
@@ -41,11 +40,9 @@ The second purchase moves to turn 6 and delivery to turn 9 instead of 5.
 
 ## Design decision
 
-Reinvestment reinforces growth because each machine helps fund the next.
-A balancing loop could order only enough to meet a production target.
-Subtract pending capacity too.
-Otherwise a delayed delivery keeps the gap open and invites a duplicate order.
-A storage cap alone just discards the surplus.
+To keep production near a target, count machines on the way as well as those running.
+Otherwise the shop keeps ordering while it waits.
+Limiting storage alone just sends extra parts to waste.
 
 ## How to test it
 
@@ -57,7 +54,7 @@ If forecasts improve but duplicate orders persist, check whether players actuall
 ## Try it
 
 - [Where did the parts go?](economia.md#saldo)
-- [Find the path back to the cause](economia.md#ciclos)
+- [How does one machine pay for the next?](economia.md#ciclos)
 - [Workshop ledger](https://tecnicas-visuais-jogos.vercel.app/design/economia#ensaio)
 - [Game cycle](https://tecnicas-visuais-jogos.vercel.app/glossario#loop)
 

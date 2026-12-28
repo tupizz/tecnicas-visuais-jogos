@@ -47,7 +47,7 @@ Se as pessoas acertarem a deriva e ainda baterem na volta, confira se dá para v
 
 ## Entre os dois livros
 
-[Sellers 1 · Uma unidade muda a partida inteira?](sellers-1.md)
+[Sellers 1 · Uma peça a mais muda a partida inteira?](sellers-1.md)
 
 Ao cruzar um limite, mudam as ações possíveis.
 Uma compra libera a produção e a borda da tela devolve um obstáculo ao jogo.

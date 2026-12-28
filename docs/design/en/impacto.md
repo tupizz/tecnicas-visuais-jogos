@@ -29,8 +29,8 @@ Keep a stationary alternative to camera shake.
 
 **Check**
 
-Replay the default track with the mark off.
-B still reaches 9 m.
+Drive into a wall 9 m away.
+Hide the impact mark and repeat the same drive.
 Ask a newcomer to identify the hit, then ask a returning player to predict a glancing blow.
 Compare counts with sustained contact and after a second approach.
 Try a softer rebound on a new surface.
@@ -89,7 +89,7 @@ The goal and resistance of the body determine what a hit puts at risk.
 **Try it**
 
 Give a courier three seals.
-On the short route a collision costs zero seals in A and one in B.
+On the short route a collision costs no seals on the first run and one on the second.
 Losing all three spoils the delivery.
 Keep the detour, trajectory, knockback and impact sound constant.
 

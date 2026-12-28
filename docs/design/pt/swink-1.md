@@ -24,12 +24,12 @@ Mantenha 8 m/s.
 Comece com uma faixa vazia.
 Acrescente postes a cada 4 m e depois um som curto ao tocar a defensa.
 Passam dois postes por segundo.
-Só a última versão sinaliza o instante exato do contato com a defensa.
+Só a última versão sinaliza o instante exato do contato com a proteção lateral.
 
 ## Decisão de projeto
 
 Um motor mais alto pode sugerir velocidade sem ajudar a posicionar o carro.
-Se a meta é passar rente à defensa, deixe a borda nítida e combine o som com uma marca visível.
+Se a meta é passar rente à proteção lateral, deixe a borda nítida e combine o som com uma marca visível.
 Repetir o efeito a cada passo pode esconder o contato seguinte.
 
 ## Como testar

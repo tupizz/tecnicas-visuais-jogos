@@ -157,20 +157,20 @@ This target exercise is our own.
 **Try it**
 
 Reset the track.
-Keep the press at 750 ms and move the wall to 16 m.
-With only two changes to B braking, try to stop within 0.25 m of the 8 m marker.
+Keep the press at 750 ms.
+With only two changes to the brake, try to stop within 5 cm of the 8 m marker.
 Before each change predict which way the car will move.
 
 **Check**
 
-At 8 m/s² B stops exactly on target.
+At 8 m/s² the car stops exactly on target.
 Now shorten the press to 500 ms.
 Ask whether the brake should get stronger or weaker before trying again.
 Look for a correct prediction even if the exact setting is unavailable.
 
 **Watch for**
 
-Matching A by copying its number can masquerade as learning.
+Copying a previous setting can masquerade as learning.
 The second press length tests transfer.
 
 [Braking track](https://tecnicas-visuais-jogos.vercel.app/design/atraso#ensaio)
