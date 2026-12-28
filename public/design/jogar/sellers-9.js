@@ -3,8 +3,8 @@ import {lab} from './lab.js';
 import {dot,times,label,gold,blue,rail} from './cena.js';
 
 lab('sellers-9',{
-  goal:t('Em 100 partidas de 16 tentativas, quantas terão 4 falhas seguidas? Faça uma previsão e compare o sorteio com um prêmio fixo a cada 4 tentativas.',
-    'Out of 100 games of 16 tries, how many will have 4 misses in a row? Predict, then compare draws with a prize every fourth try.'),
+  goal:t('Cada tentativa tem 25% de chance de dar prêmio. Em 100 partidas de 16 tentativas, quantas terão 4 falhas seguidas? Compare seu palpite com o sorteio e com um prêmio a cada 4 tentativas.',
+    'Each try has a 25% chance of winning. Out of 100 games of 16 tries, how many will have 4 misses in a row? Compare your guess with random draws and a prize every fourth try.'),
   initial:{guess:35,rows:[],fixed:false},
   buttons:[['draw',t('Sortear 100 partidas','Draw 100 games')],['fixed',t('Prêmio fixo','Fixed interval')]],
   ranges:[['guess',t('Sua previsão','Your guess'),0,100]],
