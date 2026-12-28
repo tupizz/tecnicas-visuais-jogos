@@ -41,7 +41,7 @@ export function workshop(name,start,rows,n,color='#ffda87'){
     <strong><span data-stock>${stock}</span> ${stock===1?t('peça','part'):t('peças','parts')}</strong>
     <div>${title}${bought?' · −6':''}</div>
     <div>${t(`Faz ${output}, entrega 4`,`Makes ${output}, ships 4`)}</div>
-    <div>${bought?t('Nova liga na próxima','New one starts next round'):t('Guarda ','Keeps ')+gain}</div>
+    <div>${bought?t('A nova começa na próxima rodada','New machine starts next round'):t('Guarda ','Keeps ')+gain}</div>
     <div class="trail">${history||t('Início','Start')}</div>
   </div>`;
 }

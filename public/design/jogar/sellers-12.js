@@ -31,11 +31,11 @@ lab('sellers-12',{
     const picture=(art?rect(0,0,360,120,'#2e664e')+times(20,i=>dot(i*20,12+(i%3)*6,9,'#448864')):'')+
       line(course,art?'#debe87':'#47617d',55)+line(course,art?'#206e91':'#22334d',46)+line(course,blue,2,'6 6')+
       boat+dot(165,35,9,gold)+dot(165,35,5,'#173650')+
-      (test?label(258,104,t('1ª tentativa','First try'),mint):'')+
+      (test?rect(5,10,97,26,'#102139')+label(53,28,t('1ª tentativa','First try'),mint,'middle',14):'')+
       choices.map(([k],i)=>label(60+120*i,148,(plan.includes(k)?'✓ ':'')+[t('Resgate','Rescue'),t('Arte','Art'),t('Tempo','Time')][i],plan.includes(k)?mint:white,'middle',14)).join('');
     const proof=[
       test?t('Observe se alguém volta sem ajuda para o segundo resgate.','Watch who returns for a second rescue.'):t('Ainda falta observar quem joga pela primeira vez.','First-time players remain untested.'),
-      copy?t('O tempo da nova rota ajuda a estimar o trabalho das outras.','Use the new route’s build time to estimate the workload.'):t('O custo de repetir a curva segue em aberto.','The cost of another bend is unknown.'),
+      copy?t('O tempo de criar uma rota ajuda a estimar o trabalho das outras.','Use the new route’s build time to estimate the workload.'):t('Ainda falta medir quanto tempo leva criar outra rota.','You still need to time how long it takes to build a route.'),
       art&&test?t('Compare se avistam o passageiro nas duas versões.','Compare whether players spot the passenger in both versions.'):art?t('A arte pronta não comprova que alguém viu o passageiro.','Finished art alone cannot show that anyone saw the passenger.'):t('Falta conferir se a arte final deixa o passageiro à vista.','The passenger’s visibility in the finished art remains untested.')
     ];
     return [picture,(full?t('Toque em uma tarefa marcada com ✓ para liberar um dia. Depois escolha a outra. ','Tap a task marked ✓ to free a day. Then choose the other one. '):'')+
