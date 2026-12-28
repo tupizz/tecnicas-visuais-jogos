@@ -1,0 +1,49 @@
+import {l,termos,outroTermo,cenas,TECNICAS,PESOS,outraFicha,outrosUsos} from './textos.js';
+import {praticas} from './design/praticas.js';
+import {cap,leitura,livros} from './design/leitura.js';
+import {rota} from './design/rotas.js';
+import {busca,miniatura} from './paginas.js';
+
+import {icon,arte} from './navegacao.js';
+const sims=[
+  ['atraso',l('Braking simulator','Simulador de frenagem'),l('Compare stopping distances after you release the button.','Compare a distância de parada depois de soltar o botão.')],
+  ['economia',l('Economy simulator','Simulador de economia'),l('Change production and see when buying machines pays off.','Mude a produção e veja quando vale a pena comprar máquinas.')],
+  ['sorte',l('Reward simulator','Simulador de recompensas'),l('Compare random drops with a prize every four tries.','Compare sorteios com um prêmio a cada quatro tentativas.')]
+];
+const destaques=[
+  ['atraso','design/atraso#ensaio',l('My character slides to a stop','O personagem demora a parar'),l('Adjust braking and input delay.','Ajuste a frenagem e o atraso do comando.')],
+  ['economia','design/economia#ensaio',l('Money keeps piling up','O dinheiro nunca acaba'),l('See what happens when you reinvest.','Veja o que muda ao reinvestir.')],
+  ['controle','design/controle#salto',l('I keep missing the platform','O salto não alcança a plataforma'),l('Compare a tap with a longer press.','Compare um toque curto com um longo.')],
+  ['sombra','#q='+l('jagged+shadows','sombra+serrilhada'),l('Shadows look jagged','A sombra está serrilhada'),l('Compare shadow filters.','Compare os filtros de sombra.')],
+  ['sorte','design/sorte#ensaio',l('Rewards take too long','O prêmio demora a sair'),l('Measure the odds of a losing streak.','Meça a chance de perder várias vezes seguidas.')],
+  ['vento','#q='+l('stuttering+forest','floresta+travando'),l('The game stutters in the forest','O jogo trava na floresta'),l('Draw more trees in fewer calls.','Desenhe mais árvores com menos chamadas.')]
+];
+export const problemas=`<section class="problemas"><h2>${l('What’s going wrong?','O que está dando errado?')}</h2><div class="dupla">
+  ${destaques.map(([id,url,nome,acao])=>`<a href="/${url}">${['sombra','vento'].includes(id)?`<img class="arte" width="80" height="56" src="/thumb/${id}-com.webp" alt="">`:arte(id)}<span><strong>${nome}</strong>${acao}</span>${icon('next')}</a>`).join('')}
+</div></section>`;
+
+const escapar=s=>s.replace(/<[^>]+>/g,'').replaceAll('"','&quot;');
+function linha(tipo,id,caminho,imagem,titulo,texto,fonte,chaves='',dados=''){
+  return `<article hidden id="hit-${id}" data-kind="${tipo}" data-chaves="${escapar(chaves)}" ${dados}>
+    <a href="/${caminho}"${id==='matsynth'?' class="guia-mat"':''}>${imagem}<div><h3>${titulo}</h3><p>${texto}</p><small>${fonte}</small></div>${icon('next')}</a></article>`;
+}
+const demos=sims.map(([id,titulo,texto])=>linha('lab',id,'design/'+id+'#ensaio',arte(id),titulo,texto,
+  l('Lab','Laboratório'),rota(id).chaves+' '+rota(id).nome)).join('')+
+  linha('lab','matsynth','matsynth',icon('visual'),'Matsynth',l('Move the light across six procedural materials.','Mova a luz sobre seis materiais procedurais.'),l('Lab','Laboratório'),'mat synth materials materiais');
+const exercicios=praticas.map(p=>{
+  const refs=leitura(p).filter(c=>c.alvo===p.id);
+  return linha('practice',p.id,'design/'+p.rota+'#'+p.id,p.id==='salto'?arte('controle'):icon('books'),p.nome,refs[0].pergunta,
+    refs.map(cap).join(' · '),[p.ideia,rota(p.rota).chaves,...refs.flatMap(c=>[c.livro.nome,c.nome,c.pergunta])].join(' '),
+    `data-caps="${refs.map(c=>c.id).join(' ')}"`);
+}).join('');
+const estudos=termos.map(t=>linha('term','term-'+t.id,'glossario#'+t.id,`<img class="amostra" width="240" height="120" loading="lazy" alt="" src="/thumb/lab/${t.id}.webp">`,t.pt,t.definicao,t.en,
+  t.busca+' '+outroTermo(t.id).busca+' '+outroTermo(t.id).nome,
+  `data-termo="${t.id}" data-ids="${t.fichas.join(' ')}"`)).join('');
+const fontes=livros.map(b=>linha('book',b.id,'design#'+b.id,icon('books'),b.nome,b.autor,
+  b.capitulos.length+l(' chapters',' capítulos'))).join('');
+const exemplos=cenas.map(c=>linha('scene',c.id,'cenas/'+c.id,`<img src="/thumb/${c.capa}-com.webp" alt="" loading="lazy">`,c.nome,c.intro,
+  c.etapas.length+l(' steps',' etapas'),c.autor+' '+(c.engine||''))).join('');
+const visuais=TECNICAS.map(([id,cat,nome,en,use,evite,peso,jogos])=>`<article class="card c-${cat}" id="t-${id}" data-kind="visual" data-custo="${peso}" data-chaves="${escapar([busca(id),outrosUsos(id),evite,jogos,outraFicha(id)].join(' '))}">
+  <a class="mais" href="/t/${id}"><div class="im">${miniatura(id,nome,true)}</div><div><h3>${nome}</h3><p>${use}</p><small>${en}</small></div></a>
+  <span class="pe ${PESOS[peso][1]}">${PESOS[peso][0]}</span></article>`).join('');
+export const resultados=`<div class="cards">${demos+exercicios+fontes+estudos+exemplos+visuais}</div>`;

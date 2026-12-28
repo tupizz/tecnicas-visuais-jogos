@@ -56,7 +56,8 @@ async function fluxo(width){
   await p.goto(site+'/');
   await p.locator('.busca:enabled').waitFor();
   conferir(tipo+' · página inicial sem módulos do guia',await p.evaluate(()=>performance.getEntriesByType('resource').filter(r=>r.name.includes('/design/')).length),0);
-  await acao('.entrada>a');
+  if(mobile)await acao('[aria-controls=menu]');
+  await acao('[data-page=design]');
   await p.waitForURL(site+'/design');
   await acao('.livros [href="#capitulos"]');
   await p.locator('.procurar input').fill('Swink 13');
@@ -68,20 +69,20 @@ async function fluxo(width){
   await p.waitForURL(site+'/design#q=Swink+13');
   conferir('voltar à busca de capítulo',await p.locator('.procurar input').inputValue(),'Swink 13');
   await p.locator('.procurar input').fill('Sellers capítulo 9');
-  await acao('#sellers-9 a');
+  await acao('#sellers-9 a:first-child');
   await p.waitForURL(site+'/design/sorte#serie');
   await acao('[data-idioma=pt]');
   await p.waitForURL(site+'/pt/design/sorte#serie');
   conferir('idioma e destino',await p.locator('#serie h2').innerText(),'Conte as sequências que alguém pode enfrentar');
   await p.goto(site+'/pt/');
   await p.locator('.busca').fill('input delay');
-  await acao('.entrada [href="/pt/design/atraso"]');
+  await acao('.cards [href="/pt/design/atraso#ensaio"]');
   await p.locator('#segurar').waitFor();
   await acao('[data-volta]');
   await p.waitForURL(site+'/pt/#q=input+delay');
   conferir('voltar à busca geral',await p.locator('.busca').inputValue(),'input delay');
   await p.locator('.busca').fill('Swink 15');
-  await acao('.entrada [href="/pt/design/controle#piso"]');
+  await acao('.cards [href="/pt/design/controle#piso"]');
   await acao('#piso a[href="/pt/t/sombra"]');
   await acao('.contexto a[href="/pt/design/controle#piso"]');
   await p.waitForURL(site+'/pt/design/controle#piso');
@@ -145,6 +146,7 @@ async function fluxo(width){
   await p.locator('#investir').waitFor();
   conferir('compras ativas',await valores(p),['8','40','0','4']);
   await preencher(p,'demora',1);
+  await acao('.registros summary');
   conferir('atraso de um turno',await p.locator('tbody td:last-child').allTextContents().then(a=>a.slice(0,4)),['2','2','4','0']);
   await acao('#investir');
   conferir('poupança sem compras',await valores(p),['8','8','0','0']);
@@ -175,14 +177,17 @@ try{
       for(const rota of ['','/atraso','/controle#salto','/impacto','/economia','/sorte','/teste','#swink']){
         const nome=[lang,width,rota.replace(/\W/g,'')||'inicio'].join('-');
         await p.goto(site+prefixo+'/design'+rota);
-        if(lang==='pt')await p.click('[data-tema]');
+        if(lang==='pt')await p.click('button[data-tema]');
+        assert.equal(p.url(),site+prefixo+'/design'+rota);
+        if(rota.includes('#'))await p.locator(':target').evaluate(el=>el.scrollIntoView());
+        assert.equal(await p.evaluate(()=>document.documentElement.dataset.tema==='claro'),lang==='pt');
         await tela(p,nome);
         if(process.env.AXE&&[320,1360].includes(width)){
           await p.addScriptTag({path:process.env.AXE});
           const achados=await p.evaluate(async()=>(await axe.run({runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21aa','wcag22aa']}})).violations.map(v=>[v.id,v.nodes.map(n=>n.target)]));
           rel.acessibilidade.push({nome,achados});
         }
-        if(lang==='pt')await p.click('[data-tema]');
+        if(lang==='pt')await p.click('button[data-tema]');
       }
     }
     await p.context().close();

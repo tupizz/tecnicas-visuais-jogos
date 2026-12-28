@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Which version plays better? · Visual techniques for games</title>
+<title>Which version plays better? · Game Development Library</title>
 
 
 <link rel="canonical" href="https://tecnicas-visuais-jogos.vercel.app/design/teste"><link rel="alternate" hreflang="en" href="https://tecnicas-visuais-jogos.vercel.app/design/teste"><link rel="alternate" hreflang="pt-BR" href="https://tecnicas-visuais-jogos.vercel.app/pt/design/teste"><link rel="alternate" hreflang="x-default" href="https://tecnicas-visuais-jogos.vercel.app/design/teste">
@@ -49,16 +49,21 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
   .cena{padding-top:20px}
 }
 
-</style><link rel="stylesheet" href="/guia.css"><link rel="stylesheet" href="/design/guia.css"><script src="/tema.js"></script></head><body><main class="design">
+</style><link rel="stylesheet" href="/guia.css"><link rel="stylesheet" href="/design/guia.css"><script src="/tema.js"></script><link rel="stylesheet" href="/biblioteca.css"></head><body><main class="design">
 <nav class="principal" aria-label="Main">
-  <a href="/"><svg width="27" height="27" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2 26 9v11l-12 6-12-6V9zm0 24V15L2 9m12 6 12-6M8 6l12 6v6"/></svg>Library</a><a href="/#cenas">Scenes</a><a href="/glossario">Glossary</a><a href="/prompts">Prompts</a>
+  <a href="/" class="marca-site"><svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true">
+  <path fill="#55eaa9" d="M2 12 20 2l18 10-18 10z"/><path fill="#21996a" d="M2 15l16.5 9v14L2 29Z"/>
+  <path fill="#3bc68e" d="m38 15-16.5 9v14L38 29Z"/><path fill="#14352c" d="m10 12 10-5 10 5-10 5Z"/></svg>
+  <span>Game Development Library</span></a>
+  <button type="button" aria-label="Menu" aria-controls="menu" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  <div id="menu"><a href="/" data-page="explore"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM16 8l-2.5 5.5L8 16l2.5-5.5Z"/></svg>Explore</a><a href="/#visual" data-page="visual"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M3 5h18v14H3zM3 16l6-6 5 5 3-3 4 4M16 8h.01"/></svg>Visual techniques</a><a href="/design" data-page="design" aria-current="page"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 7h14l3 11-2 1-4-4H8l-4 4-2-1zM7 10v4m-2-2h4m7-1h.01M18 13h.01"/></svg>Game Design</a><a href="/#engenharia" data-page="engineering"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M7 7l-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"/></svg>Game engineering</a><a href="/#laboratorio" data-page="lab"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M9 3h6M10 3v6L4 19q-1 2 1 2h14q2 0 1-2L14 9V3M8 14h8"/></svg>Lab</a><a href="/design#capitulos" data-page="books"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M3 4q6-1 9 2 3-3 9-2v15q-6-1-9 2-3-3-9-2zM12 6v15"/></svg>Books</a><a href="/#cenas" data-page="scenes"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M3 5h18v15H3zM3 10h18M10 5l-4 5M17 5l-4 5"/></svg>Scenes</a><a href="/glossario" data-page="glossary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M4 4h16v16H4zM8 9h8M8 13h5"/></svg>Glossary</a><a href="/prompts" data-page="prompts"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 6l6 6-6 6m8 0h7"/></svg>Prompts</a></div>
 <a class="idioma" data-idioma="pt" href="/pt/design/teste" hreflang="pt-BR" title="Ver em português" aria-label="PT, ver em português" lang="pt-BR">PT</a>
 <button type="button" data-tema aria-label="Use light theme" title="Use light theme">
   <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
     <g><circle cx="12" cy="12" r="4"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/></g>
     <path d="M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12Z"/>
   </svg></button>
-</nav><a class="topo" data-volta href="/">← Library</a><a class="topo todos-problemas" href="/design">All problems ↗</a>
+</nav><div class="retorno"><a class="topo" data-volta href="/">← Library</a><a class="topo todos-problemas" href="/design">All problems ↗</a></div>
 <h1>Which version plays better?</h1><p class="resumo">Turn a hunch into a playtest the team can repeat.</p>
       <div class="caderno">
         <nav aria-label="On this page">
@@ -69,6 +74,7 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
         <div><article id="alcance">
     <h2><a href="#alcance">Find the movement a thumb can repeat</a></h2>
     <div class="origem"><a href="/design#sellers-6">Sellers 6</a> <a href="/design#sellers-12">Sellers 12</a> <a href="/design#swink-1">Swink 1</a></div>
+
     <div class="trecho"><h3>From the reading</h3><p data-parte="ideia">Continuous control, simulated space and sensory cues work together in Swink’s account of feel. A turn-based design can pursue different pleasures.</p></div>
     <div class="trecho"><h3>Try it</h3><p data-parte="fazer">Set a constraint for a short phone session. With one hand, press to drive and release to stop. Test an empty stretch, add one bend, then add a contact cue. Keep the reachable control area fixed.</p></div>
     <div class="trecho"><h3>Check</h3><p data-parte="teste">Try each hand on a real phone. Note grip changes, accidental releases and whether the person asks for another go before a score appears. Drop a second simultaneous verb if it forces an unintended grip change.</p></div>
@@ -80,6 +86,7 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
 <article id="diagnostico">
     <h2><a href="#diagnostico">Turn “heavy” into a testable claim</a></h2>
     <div class="origem"><a href="/design#sellers-5">Sellers 5</a> <a href="/design#sellers-12">Sellers 12</a> <a href="/design#swink-5">Swink 5</a></div>
+
     <div class="trecho"><h3>From the reading</h3><p data-parte="ideia">Go from the intended experience to the repeating decision and then the component. Pair descriptions with measurements.</p></div>
     <div class="trecho"><h3>Try it</h3><p data-parte="fazer">The goal is to choose a line through a bend. If everyone takes the shortcut, ask whether the route matters before tweaking friction. Otherwise list possible causes by input, response, context, polish, metaphor and rules. Pick just one, such as the release curve.</p></div>
     <div class="trecho"><h3>Check</h3><p data-parte="teste">Try 8 and 6 m/s² braking with the wall out of reach. Record the chosen line, stopping error in metres and the player’s own words. If the error changes and “heavy” persists, try the same paths with a different finish next.</p></div>
@@ -91,6 +98,7 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
 <article id="contrato">
     <h2><a href="#contrato">Hand off a behaviour the team can check</a></h2>
     <div class="origem"><a href="/design#sellers-8">Sellers 8</a> <a href="/design#sellers-11">Sellers 11</a> <a href="/design#swink-9">Swink 9</a></div>
+
     <div class="trecho"><h3>From the reading</h3><p data-parte="ideia">A shared intention needs observable acceptance criteria when a feature passes between disciplines.</p></div>
     <div class="trecho"><h3>Try it</h3><p data-parte="fazer">Write one ticket. Design wants a wall hit to be legible without shaking the camera. Engineering owns the transition from moving to blocked and emits one hit ID. Art maps that ID to a stationary mark. QA owns the replay and records build, input, expected result and observed result.</p></div>
     <div class="trecho"><h3>Check</h3><p data-parte="teste">Attach two replays with the same collision tick, one with the mark and one without. QA checks a single event and unchanged final position. Design asks which lane hit. Reopen the task if the event duplicates or the cue misleads.</p></div>
@@ -102,6 +110,7 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
 <article id="tentativa">
     <h2><a href="#tentativa">Observe the first attempt before teaching</a></h2>
     <div class="origem"><a href="/design#sellers-11">Sellers 11</a> <a href="/design#sellers-12">Sellers 12</a> <a href="/design#swink-5">Swink 5</a></div>
+
     <div class="trecho"><h3>From the reading</h3><p data-parte="ideia">A prototype can answer one uncertain question with a complete playable cycle. A vertical slice asks whether the team can deliver a representative piece at intended quality.</p></div>
     <div class="trecho"><h3>Try it</h3><p data-parte="fazer">Suppose a floor marker helps newcomers choose where to release. Alternate which version each newcomer sees first. Give the destination and stay quiet. Write prediction, action, obstacle and comment in separate columns. Ask where they meant to land afterwards.</p></div>
     <div class="trecho"><h3>Check</h3><p data-parte="teste">Keep the mark for another round only if first-attempt landing errors shrink without more wrong turns. Otherwise inspect the failed attempts and change one cue. Save build, scene, input device and order with each observation.</p></div>
@@ -113,6 +122,7 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
 <article id="alvo">
     <h2><a href="#alvo">Make tuning the challenge</a></h2>
     <div class="origem"><a href="/design#swink-7">Swink 7</a> <a href="/design#swink-17">Swink 17</a> <a href="/design#swink-18">Swink 18</a></div>
+
     <div class="trecho"><h3>From the reading</h3><p data-parte="ideia">Swink proposed experiments in which changing a parameter could be play. This target exercise is our own.</p></div>
     <div class="trecho"><h3>Try it</h3><p data-parte="fazer">Reset the track. Keep the press at 750 ms and move the wall to 16 m. With only two changes to B braking, try to stop within 0.25 m of the 8 m marker. Before each change predict which way the car will move.</p></div>
     <div class="trecho"><h3>Check</h3><p data-parte="teste">At 8 m/s² B stops exactly on target. Now shorten the press to 500 ms. Ask whether the brake should get stronger or weaker before trying again. Look for a correct prediction even if the exact setting is unavailable.</p></div>
@@ -124,6 +134,7 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
 <article id="gesto">
     <h2><a href="#gesto">Check the cost of a finer gesture</a></h2>
     <div class="origem"><a href="/design#swink-6">Swink 6</a> <a href="/design#swink-19">Swink 19</a></div>
+
     <div class="trecho"><h3>From the reading</h3><p data-parte="ideia">Swink’s 2008 discussion of richer responses to subtle gestures was speculative. Treat extra expressiveness as a hypothesis.</p></div>
     <div class="trecho"><h3>Try it</h3><p data-parte="fazer">Offer two ways to steer through narrow gates, a digital tap or a continuous thumb offset. Match peak speed and route. Allow either hand and a rest between short runs. Count intended lines that players can reproduce.</p></div>
     <div class="trecho"><h3>Check</h3><p data-parte="teste">Log missed gates and simulation time per step in ms. Ask about fatigue and unintended corrections. Keep fine steering optional if it opens new lines but costs effort or clarity.</p></div>

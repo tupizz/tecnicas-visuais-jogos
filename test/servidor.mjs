@@ -3,7 +3,7 @@ import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
 const raiz=path.resolve(import.meta.dirname,'../public');
-const tipos={'.html':'text/html; charset=utf-8','.js':'text/javascript','.css':'text/css','.jpg':'image/jpeg','.png':'image/png'};
+const tipos={'.html':'text/html; charset=utf-8','.js':'text/javascript','.css':'text/css','.webp':'image/webp','.woff2':'font/woff2','.jpg':'image/jpeg','.png':'image/png'};
 const porta=Number(process.env.PORT||8790);
 http.createServer((req,res)=>{
   const caminho=decodeURIComponent(new URL(req.url,'http://localhost').pathname);

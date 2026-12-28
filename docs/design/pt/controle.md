@@ -9,7 +9,7 @@ Separe direção, tempo de salto e espaço para pousar.
 - [Desenhe o toque, a sustentação e a soltura](#freio)
 - [Meça o espaço útil](#margem)
 - [Desenhe rumo e velocidade em separado](#vetor)
-- [Teste as duas bordas do salto](#salto)
+- [Teste quanto tempo segurar o botão de salto](#salto)
 - [Mostre a saída antes de fixar o caminho](#destino)
 - [Dê uma referência de profundidade no chão](#piso)
 - [Ajuste a curva antes de dar pontos](#terreno)
@@ -143,7 +143,7 @@ Uma seta de rumo sozinha pode ensinar a frear errado.
 Próxima pergunta → [Ajuste a curva antes de dar pontos](controle.md#terreno)
 
 <a name="salto"></a>
-## Teste as duas bordas do salto
+## Teste quanto tempo segurar o botão de salto
 
 [Swink 4](README.md#swink-4) · [Swink 8](README.md#swink-8) · [Swink 13](README.md#swink-13)
 
@@ -160,10 +160,11 @@ Para exigir apoio total, desconte o raio de cada borda e marque o intervalo vál
 
 **Confira**
 
-Compare toques de 60 e 240 ms em duas larguras.
-Depois tente tolerar seis passos após a borda e guardar o toque por seis passos antes de pousar.
-Com limite inclusivo, teste nos passos 5, 6 e 7.
-Consuma uma vez e limpe ao renascer.
+Compare toques de 60 e 240 ms em plataformas de duas larguras.
+Depois, permita saltar até seis passos de simulação após sair da borda.
+Em outro teste, guarde o comando de salto por até seis passos antes de pousar.
+Nos dois casos, verifique os passos 5, 6 e 7.
+Aceite o sexto, execute o comando uma só vez e descarte o que ficou pendente quando o personagem renascer.
 
 **Atenção**
 

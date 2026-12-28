@@ -92,13 +92,16 @@ try {
   await descobrir(p,site,evidencias,captura);
   await p.fill('.busca',l('koi','carpas'));
   assert(await p.locator('#t-carpas').isVisible());
+  await p.tap('#filtros summary');
   await p.selectOption('#area','f');
+  await p.tap('#filtros summary');
   assert.equal(await p.locator('.card:visible').count(),0);
   await p.locator('#limpar').click();
   await p.fill('.busca','oclusao GTAO');
   assert(await p.locator('#t-gtao').isVisible());
   await p.fill('.busca','wind waves');
   assert.equal(await p.locator('.card:visible').count(),1);
+  await p.locator('#limpar').click();
   await p.locator('#situacoes summary').click();
   await p.locator('.chip[href="#t-reflexo"]').first().click();
   assert(await p.locator('#t-reflexo').isVisible());
@@ -128,7 +131,8 @@ try {
     await p.locator('a[href="'+raiz+destino+'"]').click();
     await p.waitForURL(base+destino);
     assert.equal(await p.locator(':target').getAttribute('id'),'etapa-'+etapa);
-    await p.locator('.atalhos a').first().click();
+    await p.locator('.principal [aria-controls=menu]').tap();
+    await p.locator('[data-page=scenes]').tap();
     await p.waitForURL(base+'/#cenas');
     evidencias.cenarios.push(c.id+' → '+id+' → etapa '+etapa+' → capa, comparação e cópia');
   }
@@ -154,6 +158,11 @@ try {
   await captura(desktop,'biblioteca-escuro');
   await desktop.keyboard.press('/');
   assert(await desktop.locator('.busca').evaluate(e=>e===document.activeElement));
+  await desktop.keyboard.press('Tab');
+  assert(await desktop.locator('#filtros summary').evaluate(e=>e===document.activeElement));
+  await desktop.keyboard.press('Enter');
+  await desktop.keyboard.press('Tab');
+  assert(await desktop.locator('#tipo').evaluate(e=>e===document.activeElement));
   await desktop.keyboard.press('Tab');
   assert(await desktop.locator('#objetivo').evaluate(e=>e===document.activeElement));
   for(const [area,count] of Object.entries({m:11,p:6,s:13,l:8,a:11,f:10})){

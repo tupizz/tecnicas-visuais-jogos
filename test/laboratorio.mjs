@@ -112,7 +112,10 @@ try{
   assert.equal(await p.locator('html').getAttribute('data-tema'),'escuro');
   await p.close();
   const d=await abrir(1320);
-  await d.goto(base+'/');await aguardar(d,'recursao');await tela(d,'inicio');
+  await d.goto(base+'/');
+  await d.locator('[data-page=lab]').click();
+  await d.locator('#hit-term-recursao a').click();
+  await aguardar(d,'recursao');await tela(d,'inicio');
   await d.goto(url('aspereza'));await aguardar(d,'aspereza');await tela(d,'material');
   await d.locator('[data-indice="recursao"]').press('Enter');
   assert(await d.locator('#recursao summary').evaluate(e=>e===document.activeElement));

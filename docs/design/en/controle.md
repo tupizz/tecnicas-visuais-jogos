@@ -9,7 +9,7 @@ Separate steering, jump timing and room to land.
 - [Plot press, hold and release](#freio)
 - [Measure usable room](#margem)
 - [Draw heading and velocity separately](#vetor)
-- [Test both edges of a jump](#salto)
+- [Test how long to hold the jump button](#salto)
 - [Show the exit before locking the path](#destino)
 - [Give depth a reference on the floor](#piso)
 - [Tune the turn before scoring it](#terreno)
@@ -143,7 +143,7 @@ A direction arrow alone may teach the wrong braking rule.
 Next question → [Tune the turn before scoring it](controle.md#terreno)
 
 <a name="salto"></a>
-## Test both edges of a jump
+## Test how long to hold the jump button
 
 [Swink 4](README.md#swink-4) · [Swink 8](README.md#swink-8) · [Swink 13](README.md#swink-13)
 
@@ -160,10 +160,11 @@ Mark the legal landing interval for the centre of the bead after subtracting its
 
 **Check**
 
-Compare 60 and 240 ms holds on two widths.
-Then try a six-tick grace window after leaving and a separate six-tick queue before landing.
-Test at ticks 5, 6 and 7 with an inclusive boundary.
-Consume once and clear on respawn.
+Compare 60 and 240 ms presses on two platform widths.
+Then allow a jump for up to six simulation ticks after leaving the edge.
+In a separate test, buffer a jump for up to six ticks before landing.
+Check ticks 5, 6 and 7 in both tests.
+Include tick 6, consume the press once and clear any pending input on respawn.
 
 **Watch for**
 

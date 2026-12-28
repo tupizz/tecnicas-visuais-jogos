@@ -23,7 +23,3 @@ export const rotas=[
 ].map(([id,nome,resumo,chaves,lab])=>({id,nome,resumo,chaves,lab}));
 
 export const rota=id=>rotas.find(r=>r.id===id);
-export const entrada=capitulos=>`<nav class="entrada" aria-label="${titulo}">
-  <a href="/design"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 7h20M2 17h20"/><path fill="var(--panel)" d="M6 4h5v6H6zM14 14h5v6h-5z"/></svg>${titulo} →</a>
-  <div>${rotas.map(({id,nome,chaves,lab})=>`<a href="/design/${id}" data-chaves="${chaves}" data-indice="${capitulos(rota(id))}" data-lab="${lab||''}" data-nome="${nome}">${({pista:l('Braking','Frenagem'),economia:l('Economy','Economia'),sorte:l('Luck','Sorte')})[lab]||nome}</a>`).join('')}</div>
-</nav>`;

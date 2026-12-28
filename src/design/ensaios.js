@@ -49,12 +49,14 @@ export function bancada(id){
         <div class="medidas" role="status" aria-atomic="true"></div>
         ${e.botoes?'<div class="botoes">'+e.botoes+'</div>':''}
         ${e.extra||''}
-        <p>${e.nota}</p>
+
       </div>
-      <div class="ajuste"><p>${e.acao}</p>${e.controles}
-        <div class="botoes">${botao('zerar',l('Reset','Restaurar'))}</div>
+      <div class="ajuste">
+        <div class="tarefa"><p>${e.acao}</p>${botao('zerar',l('Reset','Reiniciar'))}</div>
+        ${e.controles}
       </div>
     </form>
-    <div class="historico"></div>
+    <p class="regra">${e.nota}</p>
+    <details class="registros"><summary>${l('See the numbers','Ver os dados')}</summary><div class="historico"></div></details>
   </section>`.replace(/ +$/gm, "");
 }

@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>I keep missing the landing · Visual techniques for games</title>
+<title>I keep missing the landing · Game Development Library</title>
 
 
 <link rel="canonical" href="https://tecnicas-visuais-jogos.vercel.app/design/controle"><link rel="alternate" hreflang="en" href="https://tecnicas-visuais-jogos.vercel.app/design/controle"><link rel="alternate" hreflang="pt-BR" href="https://tecnicas-visuais-jogos.vercel.app/pt/design/controle"><link rel="alternate" hreflang="x-default" href="https://tecnicas-visuais-jogos.vercel.app/design/controle">
@@ -49,26 +49,32 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
   .cena{padding-top:20px}
 }
 
-</style><link rel="stylesheet" href="/guia.css"><link rel="stylesheet" href="/design/guia.css"><script src="/tema.js"></script></head><body><main class="design">
+</style><link rel="stylesheet" href="/guia.css"><link rel="stylesheet" href="/design/guia.css"><script src="/tema.js"></script><link rel="stylesheet" href="/biblioteca.css"></head><body><main class="design">
 <nav class="principal" aria-label="Main">
-  <a href="/"><svg width="27" height="27" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2 26 9v11l-12 6-12-6V9zm0 24V15L2 9m12 6 12-6M8 6l12 6v6"/></svg>Library</a><a href="/#cenas">Scenes</a><a href="/glossario">Glossary</a><a href="/prompts">Prompts</a>
+  <a href="/" class="marca-site"><svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true">
+  <path fill="#55eaa9" d="M2 12 20 2l18 10-18 10z"/><path fill="#21996a" d="M2 15l16.5 9v14L2 29Z"/>
+  <path fill="#3bc68e" d="m38 15-16.5 9v14L38 29Z"/><path fill="#14352c" d="m10 12 10-5 10 5-10 5Z"/></svg>
+  <span>Game Development Library</span></a>
+  <button type="button" aria-label="Menu" aria-controls="menu" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  <div id="menu"><a href="/" data-page="explore"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM16 8l-2.5 5.5L8 16l2.5-5.5Z"/></svg>Explore</a><a href="/#visual" data-page="visual"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M3 5h18v14H3zM3 16l6-6 5 5 3-3 4 4M16 8h.01"/></svg>Visual techniques</a><a href="/design" data-page="design" aria-current="page"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 7h14l3 11-2 1-4-4H8l-4 4-2-1zM7 10v4m-2-2h4m7-1h.01M18 13h.01"/></svg>Game Design</a><a href="/#engenharia" data-page="engineering"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M7 7l-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"/></svg>Game engineering</a><a href="/#laboratorio" data-page="lab"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M9 3h6M10 3v6L4 19q-1 2 1 2h14q2 0 1-2L14 9V3M8 14h8"/></svg>Lab</a><a href="/design#capitulos" data-page="books"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M3 4q6-1 9 2 3-3 9-2v15q-6-1-9 2-3-3-9-2zM12 6v15"/></svg>Books</a><a href="/#cenas" data-page="scenes"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M3 5h18v15H3zM3 10h18M10 5l-4 5M17 5l-4 5"/></svg>Scenes</a><a href="/glossario" data-page="glossary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M4 4h16v16H4zM8 9h8M8 13h5"/></svg>Glossary</a><a href="/prompts" data-page="prompts"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 6l6 6-6 6m8 0h7"/></svg>Prompts</a></div>
 <a class="idioma" data-idioma="pt" href="/pt/design/controle" hreflang="pt-BR" title="Ver em português" aria-label="PT, ver em português" lang="pt-BR">PT</a>
 <button type="button" data-tema aria-label="Use light theme" title="Use light theme">
   <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
     <g><circle cx="12" cy="12" r="4"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/></g>
     <path d="M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12Z"/>
   </svg></button>
-</nav><a class="topo" data-volta href="/">← Library</a><a class="topo todos-problemas" href="/design">All problems ↗</a>
+</nav><div class="retorno"><a class="topo" data-volta href="/">← Library</a><a class="topo todos-problemas" href="/design">All problems ↗</a></div>
 <h1>I keep missing the landing</h1><p class="resumo">Separate steering, jump timing and room to land.</p>
       <div class="caderno">
         <nav aria-label="On this page">
 
-          <a href="#eixo">Check what reaches the steering code</a><a href="#freio">Plot press, hold and release</a><a href="#margem">Measure usable room</a><a href="#vetor">Draw heading and velocity separately</a><a href="#salto">Test both edges of a jump</a><a href="#destino">Show the exit before locking the path</a><a href="#piso">Give depth a reference on the floor</a><a href="#terreno">Tune the turn before scoring it</a>
+          <a href="#eixo">Check what reaches the steering code</a><a href="#freio">Plot press, hold and release</a><a href="#margem">Measure usable room</a><a href="#vetor">Draw heading and velocity separately</a><a href="#salto">Test how long to hold the jump button</a><a href="#destino">Show the exit before locking the path</a><a href="#piso">Give depth a reference on the floor</a><a href="#terreno">Tune the turn before scoring it</a>
           <a href="/design#capitulos">Find a chapter ↗</a>
         </nav>
         <div><article id="eixo">
     <h2><a href="#eixo">Check what reaches the steering code</a></h2>
     <div class="origem"><a href="/design#sellers-6">Sellers 6</a> <a href="/design#swink-5">Swink 5</a> <a href="/design#swink-6">Swink 6</a></div>
+
     <div class="trecho"><h3>From the reading</h3><p data-parte="ideia">A key, a thumb on glass and a stick expose different ranges, combinations and precision.</p></div>
     <div class="trecho"><h3>Try it</h3><p data-parte="fazer">Log the raw stick vector at rest and through a slow circle. For length r and dead zone d below 1, output zero if r ≤ d. Otherwise multiply the unit direction by min(1, (r − d)/(1 − d)). Map touch displacement to the same range and log key press duration separately.</p></div>
     <div class="trecho"><h3>Check</h3><p data-parte="teste">With d = 0.2, a 0.1 drift should disappear and 0.6 should yield 0.5. Try a slight turn while braking on all three devices. Compare the first correction distance and missed combinations.</p></div>
@@ -80,6 +86,7 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
 <article id="freio">
     <h2><a href="#freio">Plot press, hold and release</a></h2>
     <div class="origem"><a href="/design#sellers-5">Sellers 5</a> <a href="/design#swink-7">Swink 7</a></div>
+
     <div class="trecho"><h3>From the reading</h3><p data-parte="ideia">The first visible response, the time to reach top speed and the last stretch of braking can each change the impression of weight.</p></div>
     <div class="trecho"><h3>Try it</h3><p data-parte="fazer">On the track, hold 750 ms. At 16 m/s² the first half second covers 2 m. The next quarter at 8 m/s adds 2 m. For steady braking b, add v²/(2b). With b = 8, A needs 4 more metres.</p></div>
     <div class="trecho"><h3>Check</h3><p data-parte="teste">Move the wall to 16 m and lower B to 4 m/s². Expect 12 m total. In your game, plot speed on ground and in air. Compare one held second with five short taps in that second.</p></div>
@@ -91,6 +98,7 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
 <article id="margem">
     <h2><a href="#margem">Measure usable room</a></h2>
     <div class="origem"><a href="/design#swink-7">Swink 7</a> <a href="/design#swink-8">Swink 8</a></div>
+
     <div class="trecho"><h3>From the reading</h3><p data-parte="ideia">Speed gains meaning from scale, clearances and contact rules.</p></div>
     <div class="trecho"><h3>Try it</h3><p data-parte="fazer">Measure from the front of the collision shape to the wall. At 8 m/s with 8 m/s² braking, 3 m of clearance leaves a 1 m shortfall. Widen the lane before changing the controller.</p></div>
     <div class="trecho"><h3>Check</h3><p data-parte="teste">Replay a grazing hit. Keep the lane fixed this time. Compare stopping completely with removing only the inward normal velocity. Count contacts and measure time to recover direction.</p></div>
@@ -102,6 +110,7 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
 <article id="vetor">
     <h2><a href="#vetor">Draw heading and velocity separately</a></h2>
     <div class="origem"><a href="/design#swink-7">Swink 7</a> <a href="/design#swink-12">Swink 12</a></div>
+
     <div class="trecho"><h3>From the reading</h3><p data-parte="ideia">The Asteroids study invites a question about inertia. How far can a body drift while facing its target?</p></div>
     <div class="trecho"><h3>Try it</h3><p data-parte="fazer">Give a probe an eastward speed of 4 m/s. Turn its nose north and add 2 m/s² of thrust for one second. Draw the nose and the velocity vector with different tips.</p></div>
     <div class="trecho"><h3>Check</h3><p data-parte="teste">Without drag, expect velocity (4, 2) m/s. Try direct steering at the same speed limit in the same arena. Compare how early players begin to countersteer.</p></div>
@@ -111,11 +120,21 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
     <p class="proxima">Next question → <a href="/design/controle#terreno">Tune the turn before scoring it</a></p>
   </article>
 <article id="salto">
-    <h2><a href="#salto">Test both edges of a jump</a></h2>
+    <h2><a href="#salto">Test how long to hold the jump button</a></h2>
     <div class="origem"><a href="/design#swink-4">Swink 4</a> <a href="/design#swink-8">Swink 8</a> <a href="/design#swink-13">Swink 13</a></div>
+    <figure class="saltos">
+    <svg viewBox="0 0 312 148" width="312" height="148" aria-hidden="true">
+      <path d="M16 125H296" stroke="#65867d" stroke-width="2"/>
+      <path d="M16 125 Q37.599999999999994 81.80000000000001 59.199999999999996 55.88000000000001 Q121.53762022471466 18.477427865171208 183.87524044942933 125" fill="none" stroke="#70efbb" stroke-width="3"/>
+      <path d="M16 125 Q21.4 114.2 26.799999999999997 104.48 Q84.9309030325825 52.162187270675744 143.061806065165 125" fill="none" stroke="#ffc172" stroke-dasharray="6 3" stroke-width="3"/>
+      <text x="165" y="38" fill="#70efbb">240 ms</text>
+      <text x="39" y="68" fill="#ffc172">60 ms</text>
+    </svg>
+    <figcaption>The longer press carries the ball farther. It starts at 6 m/s up and 3 m/s across. Gravity is 10 m/s². Releasing the button halves the remaining upward speed.</figcaption>
+  </figure>
     <div class="trecho"><h3>From the reading</h3><p data-parte="ideia">The Super Mario Brothers study separates gesture length from the space available to land.</p></div>
     <div class="trecho"><h3>Try it</h3><p data-parte="fazer">Launch a bead with fixed upward speed. On early release, halve only its remaining upward speed. Test stronger downward gravity separately. Mark the legal landing interval for the centre of the bead after subtracting its radius at both edges.</p></div>
-    <div class="trecho"><h3>Check</h3><p data-parte="teste">Compare 60 and 240 ms holds on two widths. Then try a six-tick grace window after leaving and a separate six-tick queue before landing. Test at ticks 5, 6 and 7 with an inclusive boundary. Consume once and clear on respawn.</p></div>
+    <div class="trecho"><h3>Check</h3><p data-parte="teste">Compare 60 and 240 ms presses on two platform widths. Then allow a jump for up to six simulation ticks after leaving the edge. In a separate test, buffer a jump for up to six ticks before landing. Check ticks 5, 6 and 7 in both tests. Include tick 6, consume the press once and clear any pending input on respawn.</p></div>
     <div class="trecho"><h3>Watch for</h3><p data-parte="limite">These windows change legal actions and can open shortcuts. A trail changes what the player can see.</p></div>
     <aside aria-label="Related work"><p><a href="https://maddythorson.medium.com/celeste-forgiveness-31e4a40399f1">Maddy Thorson · Celeste ↗</a> · In Celeste a jump can still start just after leaving a ledge. Pressing and holding just before landing can trigger it on landing.</p></aside>
     <div class="recursos"><a href="/prompts#pulo">Prompt · Jump ↗</a><a href="/glossario#colisao">Collision layers ↗</a></div>
@@ -124,6 +143,7 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
 <article id="destino">
     <h2><a href="#destino">Show the exit before locking the path</a></h2>
     <div class="origem"><a href="/design#swink-4">Swink 4</a> <a href="/design#swink-14">Swink 14</a></div>
+
     <div class="trecho"><h3>From the reading</h3><p data-parte="ideia">The Bionic Commando study makes a directed path worth testing even when the player cannot steer halfway through.</p></div>
     <div class="trecho"><h3>Try it</h3><p data-parte="fazer">Build a one-way rail with preview, ride and release states. During preview let the camera frame the landing. Sweep the full body along each segment and mark the first blocked segment. Define whether a moving obstruction stops the ride or returns it to the start.</p></div>
     <div class="trecho"><h3>Check</h3><p data-parte="teste">Place a beam just outside the initial view. Ask where the ride ends before the player commits. Compare prediction errors with the preview on and off.</p></div>
@@ -135,6 +155,7 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
 <article id="piso">
     <h2><a href="#piso">Give depth a reference on the floor</a></h2>
     <div class="origem"><a href="/design#swink-8">Swink 8</a> <a href="/design#swink-15">Swink 15</a></div>
+
     <div class="trecho"><h3>From the reading</h3><p data-parte="ideia">The Super Mario 64 study links camera-relative direction to judging a landing in depth.</p></div>
     <div class="trecho"><h3>Try it</h3><p data-parte="fazer">Project camera forward onto the floor, normalize it and combine it with camera right for steering. Keep the last valid horizontal heading when looking straight down. Cast down from the body for a position marker independent of light direction.</p></div>
     <div class="trecho"><h3>Check</h3><p data-parte="teste">Rotate the camera a quarter turn. Keep the pad width and jump fixed. Record landing error in centimetres with and without the marker. Move the light and check that the cast shadow moves while the marker stays under the body.</p></div>
@@ -146,6 +167,7 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
 <article id="terreno">
     <h2><a href="#terreno">Tune the turn before scoring it</a></h2>
     <div class="origem"><a href="/design#sellers-12">Sellers 12</a> <a href="/design#swink-1">Swink 1</a> <a href="/design#swink-16">Swink 16</a></div>
+
     <div class="trecho"><h3>From the reading</h3><p data-parte="ideia">The Raptor Safari study puts the pleasure of a manoeuvre before its reward.</p></div>
     <div class="trecho"><h3>Try it</h3><p data-parte="fazer">Try a sled on a tight loop. On contact, damp lateral speed with v = v × exp(−c × dt), dt in seconds and c in inverse seconds. Compare c = 1 and 8 with the same throttle. Test suspension damping over a bump separately.</p></div>
     <div class="trecho"><h3>Check</h3><p data-parte="teste">Mark the widest drift on loose and grippy surfaces. Ask for another lap before scoring. Then award points for a clean exit and see if the chosen line changes.</p></div>

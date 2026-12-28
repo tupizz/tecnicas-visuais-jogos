@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>Roadside phone booth · Visual techniques for games</title>
+    <title>Roadside phone booth · Game Development Library</title>
     <meta name="description" content="Start at the cracks in the asphalt and finish at the lens. Compare the outline of a light with the reflections that show up far from it."><link rel="canonical" href="https://tecnicas-visuais-jogos.vercel.app/cenas/cabine"><link rel="alternate" hreflang="en" href="https://tecnicas-visuais-jogos.vercel.app/cenas/cabine"><link rel="alternate" hreflang="pt-BR" href="https://tecnicas-visuais-jogos.vercel.app/pt/cenas/cabine"><link rel="alternate" hreflang="x-default" href="https://tecnicas-visuais-jogos.vercel.app/cenas/cabine">
     <meta property="og:title" content="Roadside phone booth"><meta property="og:url" content="https://tecnicas-visuais-jogos.vercel.app/cenas/cabine"><meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="pt_BR">
     <meta property="og:image" content="https://tecnicas-visuais-jogos.vercel.app/img/foco-com.jpg">
@@ -48,8 +48,13 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
   .cena{padding-top:20px}
 }
 
-</style><link rel="stylesheet" href="/guia.css"><script src="/tema.js"></script></head><body><main class="cena"><nav class="principal" aria-label="Main">
-  <a href="/"><svg width="27" height="27" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2 26 9v11l-12 6-12-6V9zm0 24V15L2 9m12 6 12-6M8 6l12 6v6"/></svg>Library</a><a href="/#cenas" aria-current="page">Scenes</a><a href="/glossario">Glossary</a><a href="/prompts">Prompts</a>
+</style><link rel="stylesheet" href="/guia.css"><script src="/tema.js"></script><link rel="stylesheet" href="/biblioteca.css"></head><body><main class="cena"><nav class="principal" aria-label="Main">
+  <a href="/" class="marca-site"><svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true">
+  <path fill="#55eaa9" d="M2 12 20 2l18 10-18 10z"/><path fill="#21996a" d="M2 15l16.5 9v14L2 29Z"/>
+  <path fill="#3bc68e" d="m38 15-16.5 9v14L38 29Z"/><path fill="#14352c" d="m10 12 10-5 10 5-10 5Z"/></svg>
+  <span>Game Development Library</span></a>
+  <button type="button" aria-label="Menu" aria-controls="menu" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  <div id="menu"><a href="/" data-page="explore"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM16 8l-2.5 5.5L8 16l2.5-5.5Z"/></svg>Explore</a><a href="/#visual" data-page="visual"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M3 5h18v14H3zM3 16l6-6 5 5 3-3 4 4M16 8h.01"/></svg>Visual techniques</a><a href="/design" data-page="design"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 7h14l3 11-2 1-4-4H8l-4 4-2-1zM7 10v4m-2-2h4m7-1h.01M18 13h.01"/></svg>Game Design</a><a href="/#engenharia" data-page="engineering"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M7 7l-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"/></svg>Game engineering</a><a href="/#laboratorio" data-page="lab"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M9 3h6M10 3v6L4 19q-1 2 1 2h14q2 0 1-2L14 9V3M8 14h8"/></svg>Lab</a><a href="/design#capitulos" data-page="books"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M3 4q6-1 9 2 3-3 9-2v15q-6-1-9 2-3-3-9-2zM12 6v15"/></svg>Books</a><a href="/#cenas" data-page="scenes" aria-current="page"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M3 5h18v15H3zM3 10h18M10 5l-4 5M17 5l-4 5"/></svg>Scenes</a><a href="/glossario" data-page="glossary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M4 4h16v16H4zM8 9h8M8 13h5"/></svg>Glossary</a><a href="/prompts" data-page="prompts"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 6l6 6-6 6m8 0h7"/></svg>Prompts</a></div>
 <a class="idioma" data-idioma="pt" href="/pt/cenas/cabine" hreflang="pt-BR" title="Ver em português" aria-label="PT, ver em português" lang="pt-BR">PT</a>
 <button type="button" data-tema aria-label="Use light theme" title="Use light theme">
   <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
@@ -57,7 +62,7 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
     <path d="M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12Z"/>
   </svg></button>
 </nav>
-    <nav class="atalhos"><a href="/#cenas">All scenes</a><a href="/#tecnicas">Find a technique</a></nav>
+    <nav class="atalhos"><a class="topo" data-volta href="/#cenas">← All scenes</a><a href="/#tecnicas">Find a technique</a></nav>
     <h1>Roadside phone booth</h1>
     <p><a href="https://www.instagram.com/reel/DhSbnuNoJoM/" target="_blank" rel="noopener">Watch the Reel by @zonar_ai ↗</a> · 17 steps · Blender</p>
     <p>Start at the cracks in the asphalt and finish at the lens. Compare the outline of a light with the reflections that show up far from it.</p><p class="mu">Times are approximate. The illustrations and the implementation suggestions belong to this library.</p>
@@ -113,9 +118,9 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
     <a href="/t/grao" class="im"><img src="/img/grao.jpg" width="960" height="400" loading="lazy" alt="Film grain, without on the left and with on the right"><span class="a">without</span><span class="b">with</span></a>
     <div><span class="mu">Step 17 · 23.3 to 24.4 s</span><h2>Film grain</h2><p>A fine texture appears over the entire image.</p>
     <a class="link" href="/t/grao">Film grain ↗</a></div></li></ol>
-    <h2>Explore scenes</h2><nav id="cenas" aria-label="Scenes"><a href="/cenas/encosta"><img src="/img/vento-com.jpg" alt="" width="960" height="800">
-   <strong>Hillside grass</strong><span class="mu">3 steps</span></a><a href="/cenas/cabine"><img src="/img/foco-com.jpg" alt="" width="960" height="800">
-   <strong>Roadside phone booth</strong><span class="mu">17 steps</span></a><a href="/cenas/enseada"><img src="/img/bioluz-com.jpg" alt="" width="960" height="800">
-   <strong>Pirate cove</strong><span class="mu">15 steps</span></a><a href="/cenas/cerejeiras"><img src="/img/colonizacao-com.jpg" alt="" width="960" height="800">
-   <strong>Cherry blossom valley</strong><span class="mu">9 steps</span></a><a href="/cenas/cachoeira"><img src="/img/fluxo-com.jpg" alt="" width="960" height="800">
-   <strong>Cabin and waterfall</strong><span class="mu">11 steps</span></a></nav></main></body></html>
+    <h2>Explore scenes</h2><nav id="cenas" aria-label="Scenes"><a href="/cenas/encosta"><img src="/thumb/vento-com.webp" loading="lazy" alt="" width="960" height="800">
+   <strong>Hillside grass</strong><span class="mu">3 steps</span></a><a href="/cenas/cabine"><img src="/thumb/foco-com.webp" loading="lazy" alt="" width="960" height="800">
+   <strong>Roadside phone booth</strong><span class="mu">17 steps</span></a><a href="/cenas/enseada"><img src="/thumb/bioluz-com.webp" loading="lazy" alt="" width="960" height="800">
+   <strong>Pirate cove</strong><span class="mu">15 steps</span></a><a href="/cenas/cerejeiras"><img src="/thumb/colonizacao-com.webp" loading="lazy" alt="" width="960" height="800">
+   <strong>Cherry blossom valley</strong><span class="mu">9 steps</span></a><a href="/cenas/cachoeira"><img src="/thumb/fluxo-com.webp" loading="lazy" alt="" width="960" height="800">
+   <strong>Cabin and waterfall</strong><span class="mu">11 steps</span></a></nav></main><script src="/comum.js"></script></body></html>
