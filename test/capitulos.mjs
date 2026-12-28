@@ -71,7 +71,7 @@ try{
     await p.goBack();
     await input.waitFor();
     check('ADSR filter',await p.locator('#tipo').inputValue(),'practice');
-    await click('#filtros summary');
+    if(!await p.locator('#tipo').isVisible())await click('#filtros summary');
     await p.selectOption('#tipo','book');
     await input.fill(pt?'capítulo 13':'chapter 13');
     check('number only',await p.locator('.aprofundar a:visible').allTextContents(),[pt?'Ler Swink 13 →':'Read Swink 13 →']);
@@ -94,6 +94,16 @@ try{
     await click('.idioma');
     await p.waitForURL(site+(pt?'':'/pt')+'/design/sellers-2');
     check('language',await p.locator('html').getAttribute('lang'),pt?'en':'pt-BR');
+    await click('.leitura a[href$="/design/economia#ensaio"]');
+    await p.locator('#inicial').fill('6');
+    await p.locator('#demora').fill('2');
+    await click('.registros summary');
+    const ledger=await p.locator('.historico tbody tr').evaluateAll(rows=>rows.slice(0,9).map(row=>
+      [Number(row.cells[2].textContent),Number(row.cells[6].textContent)]));
+    check('two-turn wait, active machines and purchase cost',ledger,[[0,6],[0,0],[0,0],[1,0],[1,0],[1,6],[1,0],[1,0],[2,6]]);
+    await click('.leituras-lab a[href$="/design/sellers-2"]');
+    await p.locator('.leitura').waitFor();
+    check('ledger backlink',new URL(p.url()).pathname,(pt?'':'/pt')+'/design/sellers-2');
     await p.close();
   }
   check('errors',report.errors,[]);
