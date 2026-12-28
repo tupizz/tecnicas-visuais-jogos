@@ -14,7 +14,7 @@ lab('sellers-6',{
   },
   change(s,k){
     if(k==='layout'){s.one=!s.one;s.stopped=false;s.move=false}
-    if(k==='helm'){s.move=true;s.stopped=s.one}
+    if(k==='helm'){s.move=true;s.stopped=s.one&&!s.holding}
     if(k==='brake'&&s.move)s.stopped=true;
   },
   view({one,move,stopped,restart=10}){

@@ -16,7 +16,7 @@ export function lab(id,{goal,initial,buttons=[],ranges=[],view,change,bind,durat
       <p class="saved" hidden></p>`;
     const screen=root.querySelector('.screen'),status=root.querySelector('[role=status]'),saved=root.querySelector('.saved');
     const button=k=>root.querySelector('[data-act="'+k+'"]');
-    function draw(animate=false){
+    function draw(animate=false,elapsed=0){
       cancelAnimationFrame(frame);
       for(const [key,,,,,unit=''] of ranges){
         const input=root.querySelector('[name="'+key+'"]');
@@ -26,7 +26,7 @@ export function lab(id,{goal,initial,buttons=[],ranges=[],view,change,bind,durat
         input.nextElementSibling.textContent=text;
       }
       controls?.(state,button);
-      const start=performance.now(),ms=animate&&!reduced.matches?duration?.(state)||0:0;
+      const start=performance.now()-elapsed,ms=animate&&!reduced.matches?duration?.(state)||0:0;
       const [final,why]=view(state,1);
       status.textContent=why;
       function tick(now){
@@ -34,7 +34,7 @@ export function lab(id,{goal,initial,buttons=[],ranges=[],view,change,bind,durat
         screen.innerHTML=scene(progress===1?final:view(state,progress)[0]);
         if(progress<1)frame=requestAnimationFrame(tick);
       }
-      tick(start);
+      tick(start+elapsed);
     }
     function act(key,value){
       if(key==='pin'){
@@ -56,18 +56,22 @@ export function lab(id,{goal,initial,buttons=[],ranges=[],view,change,bind,durat
       const key=e.target.dataset.act;
       if(key&&key!==hold)act(key);
     });
-    root.addEventListener('pointerdown',e=>{if(e.target.closest('.hold'))return;root.querySelector('.hold[data-down]')?.blur()});
+    let cancelHold;
+    root.addEventListener('pointerdown',e=>{
+      if(!e.target.closest('.hold'))cancelHold?.();
+    });
     root.oninput=e=>act(e.target.name,e.target.valueAsNumber);
-    if(hold)pressure(button(hold),ms=>{
+    if(hold)cancelHold=pressure(button(hold),ms=>{
       if(ms===null){draw();status.textContent=t('Gesto cancelado. Tente de novo.','Input cancelled. Try again.');return}
       change(state,hold,ms);
-      draw(true);
+      draw(true,ms);
     },ms=>{
-      const preview=fresh();
-      Object.assign(preview,state);
+      if(reduced.matches)return;
+      const preview={...state,holding:true};
       change(preview,hold,ms);
       cancelAnimationFrame(frame);
-      screen.innerHTML=scene(view(preview,1)[0]);
+      const total=duration?.(preview)||1;
+      screen.innerHTML=scene(view(preview,Math.min(1,ms/total))[0]);
     });
     bind?.({screen,button,act,get:()=>state,draw});
     draw();
@@ -97,7 +101,7 @@ function pressure(el,finish,preview){
     finish(ms);
   }
   el.onpointerdown=e=>{
-    if(e.button||active)return;
+    if(e.button||!e.isPrimary||active)return;
     el.setPointerCapture(e.pointerId);
     begin(e,e.pointerId);
   };
@@ -115,4 +119,5 @@ function pressure(el,finish,preview){
   el.onblur=()=>end();
   window.addEventListener('blur',()=>end());
   document.addEventListener('visibilitychange',()=>{if(document.hidden)end()});
+  return ()=>end();
 }

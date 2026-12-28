@@ -10,13 +10,15 @@ lab('swink-14',{
   ranges:[['show',t('Doca aparece em','Dock visible at'),200,700,50,' ms']],
   change(s,k,v){if(k!=='show')s.ms=k==='swing'?v:600},
   duration:()=>800,
-  view({show,ms},p){
+  view({show,ms,holding},p){
     const time=p*800,angle=(Math.min(ms,time)/800-.5)*2.3;
     const x=180+122*Math.sin(angle),y=10+122*Math.cos(angle);
+    const detached=!holding&&time>=ms;
     const warning=600-show;
     return [line('M65 60Q180 204 295 60',rail,2,'4 5')+
       (time>=show?rect(233,127,27,37,mint)+label(301,120,t('Doca','Dock'),mint):'')+
-      line(`M180 10L${x} ${y}`,white,2)+dot(180,10,6,blue)+rect(x-8,y-8,16,16,gold)+
+      (detached?'':line(`M180 10L${x} ${y}`,white,2))+dot(180,10,6,blue)+
+      rect(x-8,detached?Math.min(111,y-8+0.0005*(time-ms)**2):y-8,16,16,gold)+
       label(13,24,ms+' ms',gold,'start'),
       t(`Soltou em ${ms} ms. `,`Released at ${ms} ms. `)+
       (warning>=0?t(`A câmera dá ${warning} ms de aviso. `,`The camera gives ${warning} ms of warning. `):t('A doca aparece tarde demais. ','The dock appears too late. '))+

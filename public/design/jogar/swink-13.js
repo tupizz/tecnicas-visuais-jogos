@@ -16,8 +16,7 @@ lab('swink-13',{
   change(s,key,ms){s.ms=key==='jump'?ms:key==='short'?60:240},
   duration({ms}){return salto(ms).x/3*1000},
   view({ms},progress){
-    const edge=227;
-    const ledges=rect(0,130,27,40,'#316977')+rect(edge,130,135,40,'#316977')+
+    const ledges=rect(0,130,27,40,'#316977')+rect(227,130,135,40,'#316977')+
       line('M0 130H27M227 130H360',mint,4)+line('M227 52V129',gold,2,'4 4')+
       label(227,43,t('Borda','Edge')+' · '+fmt(2.5)+' m',gold)+
       line('M28 148H225',blue,1,'4 3');
@@ -26,7 +25,7 @@ lab('swink-13',{
     const trail=times(51,i=>(i?'L':'M')+point(m,end*progress*i/50).join(' '));
     const [x,y]=point(m,end*progress);
     const diff=Math.round(Math.abs(m.x-2.5)*100);
-    const result=ok?t(`Passou ${diff} cm.`,`Cleared by ${diff} cm.`):t(`Faltaram ${diff} cm.`,`Fell ${diff} cm short.`);
+    const result=!diff?(ok?t('Na borda.','At the edge.'):t('Faltou menos de 1 cm.','Less than 1 cm short.')):ok?t(`Passou ${diff} cm.`,`Cleared by ${diff} cm.`):t(`Faltaram ${diff} cm.`,`Fell ${diff} cm short.`);
     return [ledges+line(trail,blue,2.5)+dot(x,y,8,ok?mint:red)+label(12,23,ms+' ms',blue,'start')+
       (progress===1?line(`M${x} 143H227`,gold,3)+label(290,154,fmt(m.x)+' m'):''),
       `${ms} ms · ${fmt(m.x)} m. ${result} `+(ms<600?t('Ao soltar na subida, a velocidade para cima cai pela metade.','Releasing on the way up halves upward speed.'):

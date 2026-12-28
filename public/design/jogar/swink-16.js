@@ -3,8 +3,8 @@ import {lab} from './lab.js';
 import {line,dot,rect,group,label,gold,mint,red,white,rail} from './cena.js';
 
 lab('swink-16',{
-  goal:t('Reboque a boia na curva de 90 N. Regule a força que o cabo suporta e veja se ele também resiste quando a boia enrosca. As forças são hipóteses do guia.',
-    'Tow the buoy through a 90 N turn. Adjust cable strength and check what happens when the buoy snags. Loads are illustrative.'),
+  goal:t('Escolha um cabo que aguente a curva, mas arrebente se a boia enroscar. O limite é a força que ele suporta, em newtons (N). Nesta simulação a curva puxa com 90 N e o enrosco com 110 N.',
+    'Choose a cable that survives the turn but breaks if the buoy snags. Its limit is the force it can take in newtons (N). Our turn pulls with 90 N and the snag with 110 N.'),
   initial:{load:0,limit:80},buttons:[['go',t('Fazer a curva','Take the turn')],['snag',t('Enroscar a boia','Snag the buoy')]],
   ranges:[['limit',t('Resistência','Strength'),60,140,10,' N']],
   change(s,k){if(k!=='limit')s.load=k==='go'?90:110},

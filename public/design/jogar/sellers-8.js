@@ -3,8 +3,8 @@ import {lab} from './lab.js';
 import {line,dot,rect,times,label,gold,mint,red,white,rail} from './cena.js';
 
 lab('sellers-8',{
-  goal:t('Aperte no passo 100 e mantenha o botão até o segundo pouso. Um toque vale até o passo 106. Teste o que acontece quando cada instante vira um pedido novo.',
-    'Press at step 100 and hold until the second landing. A press counts through step 106. Try treating every held step as a new request.'),
+  goal:t('O jogo aperta o salto por você, pouco antes de tocar o chão, e segura até o segundo pouso. Mude quando o personagem pousa. O toque acontece no instante 100 e vale até o 106.',
+    'The game presses jump for you just before landing and holds it through the next landing. Move the first landing. The press starts at step 100 and counts through step 106.'),
   initial:{land:106,repeat:false},
   buttons:[['repeat',t('Repetir enquanto segura','Repeat while held')],['once',t('Só o primeiro toque','First press only')]],
   ranges:[['land',t('Primeiro pouso','First landing'),101,110]],
