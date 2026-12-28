@@ -2,10 +2,29 @@
 
 ![Four techniques, without and with each one](public/og.jpg)
 
-A guide to 59 graphics techniques for games, in English and Brazilian Portuguese.
+A bilingual library of 59 graphics techniques and 26 ways to test how games play.
 Each technique has an image without it and another with it, so you can see what it changes before you spend time building it.
 
 [Open the library](https://tecnicas-visuais-jogos.vercel.app) · [Em português](https://tecnicas-visuais-jogos.vercel.app/pt/)
+
+## Game design and engineering
+
+Read the [guide in English](docs/design/en/README.md) or [em português](docs/design/pt/README.md).
+The chapter indexes connect [Michael Sellers](docs/design/en/README.md#sellers) and [Steve Swink](docs/design/en/README.md#swink) to decisions you can test.
+The experiments are original teaching models.
+
+[![Holding for 750 ms makes A stop at 8 m and B hit the wall at 9 m](docs/design/en/pista.svg)](https://tecnicas-visuais-jogos.vercel.app/design/atraso)
+
+| What happened? | What to try |
+| --- | --- |
+| [The controls feel late](docs/design/en/atraso.md) | [Replay a press](https://tecnicas-visuais-jogos.vercel.app/design/atraso) with a different brake or delay. |
+| [I missed the landing](docs/design/en/controle.md) | Compare [jump timing](docs/design/en/controle.md#salto) with [a marker on the floor](docs/design/en/controle.md#piso). |
+| [The hit feels weak](docs/design/en/impacto.md) | [Remove the cue](docs/design/en/impacto.md#contato) and check that the collision still counts. |
+| [The economy stalls](docs/design/en/economia.md) | [Start with 5 units, then 6](https://tecnicas-visuais-jogos.vercel.app/design/economia) and follow the first purchase. |
+| [Some players wait too long](docs/design/en/sorte.md) | [Compare two rewards](https://tecnicas-visuais-jogos.vercel.app/design/sorte) that arrive every four attempts on average. |
+| [One version feels better](docs/design/en/teste.md) | [Observe a first attempt](docs/design/en/teste.md#tentativa) before telling the player how it works. |
+
+[Open all problems](https://tecnicas-visuais-jogos.vercel.app/design) · [Ver todos os problemas em português](https://tecnicas-visuais-jogos.vercel.app/pt/design)
 
 ## What you can do
 
@@ -57,7 +76,7 @@ node test/servidor.mjs
 Open http://localhost:8790.
 Set `PORT` to use another port.
 
-The pages in `public/` are generated and committed.
+The pages in `public/` and the reading guides in `docs/design/` are generated and committed.
 Change the sources in `src/` and build again instead of editing them.
 
 ## How it is organized
@@ -77,10 +96,21 @@ This is what each part does.
 | `src/guia.js`, `src/paginas.js`, `src/guia-matsynth.js` | Page templates. |
 | `src/busca.js`, `src/montar.js`, `src/comum.js`, `src/tema.js` | Search, prompt editor, back links, copying, language and theme in the browser. |
 | `src/lab/` | The glossary experiments, drawn on Canvas and split into five areas. `en.js` translates their text. |
+| `src/design/` | Problems, practices and chapter links shared by the site and GitHub. The live experiments use the models in `modelos.js`. |
 | `src/shaders.js` | GLSL shaders for the original 32 techniques. `ON` is 0 on the "without" half and 1 on the "with" half. |
 | `src/ilustracoes.js` | Canvas drawings for the newer techniques, used for the still image and for the animation. |
 | `render/` | Local tools that save the images. [Matsynth recipes and instructions](render/matsynth/README.md) are there too. |
 | `test/` | The checks described below. |
+
+### Add a design reference
+
+1. Add the edition and its numbered entries to `src/design/livros.js`.
+   Give each chapter a question in both languages and the stable ID of its practice.
+2. Reuse a practice or add one to `src/design/praticas.js` under a problem in `rotas.js`.
+   Separate the idea from the trial, expected observation and limitation.
+   Tie each outside source to the claim it supports.
+3. Update the expected chapter destinations in `test/design.mjs` and run the build.
+   The site and Markdown indexes, backlinks and drawings come from the same sources.
 
 ### Add a technique
 
@@ -114,6 +144,8 @@ node test/engenharia.mjs
 IDIOMA=pt node test/acervo.mjs
 IDIOMA=pt node test/engenharia.mjs
 node test/ingles.mjs
+node --test test/modelos.mjs
+node test/design.mjs
 ```
 
 They check the links in both directions, the sources, the prompts and the text of every page.
@@ -129,12 +161,15 @@ node test/navegador.mjs http://localhost:8790 ../evidence
 node test/laboratorio.mjs http://localhost:8790 ../evidence
 node test/matsynth.mjs http://localhost:8790 ../evidence
 node test/idioma.mjs http://localhost:8790 ../evidence
+node test/design-navegador.mjs http://localhost:8790 ../evidence
 ```
 
 - `navegador.mjs` goes through the five scenes, the search, the filters, the keyboard, the prompt editor and the clipboard.
 - `laboratorio.mjs` opens the 61 terms, changes each drawing and checks that Reset brings the first image back.
 - `matsynth.mjs` checks the six samples, the light, the maps, the scale, the prompts per engine and the recovery from a simulated network failure.
 - `idioma.mjs` checks the language button, `?lang=`, the remembered choice, old addresses and the layout at four widths in both languages.
+- `design-navegador.mjs` checks chapter search, backlinks, both languages and the three experiments.
+  Set `AXE` to the local path of `axe.min.js` to include automated accessibility checks.
 
 The first three also accept `IDIOMA=pt`.
 Each one saves screenshots and a JSON file with the results.
@@ -144,6 +179,7 @@ Video playback depends on the original service and is not tested.
 ## What is ready
 
 The 59 techniques, the 61 terms, the five scenes, the prompt editor and the Matsynth guide are complete in both languages.
+The design guide covers all 12 chapters of *Advanced Game Design* and 19 of *Game Feel*.
 
 ## Limits
 
