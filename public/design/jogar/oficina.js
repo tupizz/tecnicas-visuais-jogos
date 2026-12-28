@@ -31,6 +31,8 @@ export function workshop(name,start,rows,n,color='#ffda87'){
   const pending=rows.slice(0,n).filter(row=>row.compra).length-active;
   const bought=now?.compra;
   const total=active+pending;
+  const output=now?.entrada??4;
+  const gain=output-4;
   const title=total?`${total} ${total===1?t('máquina','machine'):t('máquinas','machines')}`:t('Sem máquina','No machine');
   const history=rows.slice(0,n).map(r=>r.saldo).join(' → ');
   return `<div class="workshop" style="--ink:${color}">
@@ -38,7 +40,8 @@ export function workshop(name,start,rows,n,color='#ffda87'){
     ${bench(stock,active,pending,color)}
     <strong><span data-stock>${stock}</span> ${stock===1?t('peça','part'):t('peças','parts')}</strong>
     <div>${title}${bought?' · −6':''}</div>
-    <div>${pending&&!active?t('Liga na próxima','Starts next round'):active?`+${2*active} ${t('por rodada','per round')}`:t('Produz 4','Makes 4')}</div>
+    <div>${t(`Faz ${output}, entrega 4`,`Makes ${output}, ships 4`)}</div>
+    <div>${bought?t('Nova liga na próxima','New one starts next round'):t('Guarda ','Keeps ')+gain}</div>
     <div class="trail">${history||t('Início','Start')}</div>
   </div>`;
 }

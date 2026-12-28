@@ -17,7 +17,8 @@ mount('sellers-1',root=>{
     button('go').textContent=n===12?t('Jogar de novo','Play again'):t('Avançar rodada ','Play round ')+(n+1)+' →';
     button('save').textContent=buy?t('Jogar sem comprar','Play without buying'):t('Voltar a comprar','Buy again');
     button('extra').textContent=extra?t('Azul começa com 5','Start blue at 5'):t('Dar 1 peça à azul','Give blue 1 part');
-    const why=!n?(!buy?t('Agora as duas guardam as peças.','Both shops will keep their parts.'):
+    const why=n>1&&run(6,buy)[n-1].compra?
+      t('A nova máquina custou 6 peças e começa a trabalhar na próxima rodada.','The new machine cost 6 parts and starts working next round.'):!n?(!buy?t('Agora as duas guardam as peças.','Both shops will keep their parts.'):
         extra?t('Agora as duas começam com 6.','Both shops now start with 6.'):t('Quem consegue comprar na primeira rodada?','Who can afford a machine in round one?')):
       !buy?t('Sem compras, as entregas consomem toda a produção.','Without purchases, shipments use up all production.'):
       n===1?(extra?t('As duas gastaram 6. Cada máquina começa a produzir na rodada 2.','Both spent 6. Each machine starts work in round 2.'):

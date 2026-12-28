@@ -25,6 +25,9 @@ try{
       await press('go');
       await check('buy',[5,n]);
     }
+    const account=await section.locator('.workshop').allInnerTexts();
+    assert.match(account[0],/Faz 4, entrega 4|Makes 4, ships 4/);
+    assert.match(account[1],/Faz 6, entrega 4\s+Guarda 2|Makes 6, ships 4\s+Keeps 2/);
     await press('save');
     await press('go');
     await check('keep parts',[5,6]);
