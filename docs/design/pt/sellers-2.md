@@ -19,10 +19,10 @@ Ao incluir a fábrica, você vê quanto a compra aumenta a produção.
 
 Comece a oficina com 6 unidades.
 Ela produz 4 e consome 4 por turno.
-A oficina B compra automaticamente uma máquina por turno se sobrarem pelo menos 6 unidades após o consumo.
+A oficina compra automaticamente uma máquina por turno se sobrarem pelo menos 6 unidades após o consumo.
 Ela gasta as 6 no turno 1.
 A partir do turno 2, a máquina rende mais 2 por turno.
-B compra de novo no turno 4.
+Ela compra de novo no turno 4.
 Com dois turnos inteiros de espera, a primeira máquina só começa a produzir no turno 4.
 A segunda compra passa para o turno 6.
 A segunda máquina entra em operação no turno 9 em vez do 5.

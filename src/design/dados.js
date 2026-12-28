@@ -1,15 +1,7 @@
 import {l,lang} from '../textos.js';
-import {economia,pista,espera} from './modelos.js';
+import {economia,pista,espera,salto} from './modelos.js';
 
-// Free flight to a landing at launch height. Only a release during ascent cuts speed.
-export function salto(ms){
-  const t=Math.min(.6,ms/1000);
-  const h=6*t-5*t*t;
-  const v=(6-10*t)/2;
-  const d=(v+Math.sqrt(v*v+20*h))/10;
-  return {t,h,v,d,x:3*(t+d)};
-}
-
+export {salto};
 const fmt=(n,d=2)=>n.toLocaleString(lang,{minimumFractionDigits:d,maximumFractionDigits:d});
 const estoque=demora=>economia({inicial:6,producao:4,saida:4,investir:true,demora});
 function marcos(espera){

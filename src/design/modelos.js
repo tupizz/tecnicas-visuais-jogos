@@ -59,3 +59,12 @@ export function espera(p,k,n){
   }
   return {inicio:(1-p)**k,qualquer};
 }
+
+// Free flight to a landing at launch height. Only a release during ascent cuts speed.
+export function salto(ms){
+  const t=Math.min(.6,ms/1000);
+  const h=6*t-5*t*t;
+  const v=(6-10*t)/2;
+  const d=(v+Math.sqrt(v*v+20*h))/10;
+  return {t,h,v,d,x:3*(t+d)};
+}

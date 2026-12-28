@@ -19,10 +19,10 @@ Include the factory and the same payment buys future capacity.
 
 Start the workshop with 6 units.
 It produces 4 and uses 4 per turn.
-Workshop B automatically orders one machine whenever at least 6 units remain after consumption.
+The workshop automatically orders one machine whenever at least 6 units remain after consumption.
 It spends all 6 in turn 1.
 From turn 2 the machine adds 2 units per turn.
-B buys again in turn 4.
+It buys again in turn 4.
 Add two full turns of waiting and the first machine only starts in turn 4.
 The second purchase moves to turn 6 and delivery to turn 9 instead of 5.
 

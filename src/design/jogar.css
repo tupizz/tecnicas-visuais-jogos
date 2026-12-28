@@ -26,3 +26,22 @@
   .demo .ledger{font-size:12px;padding:10px}
   .demo .ledger b{font-size:19px}
 }
+.demo .screen{background:#102139;border-radius:10px;overflow:hidden}
+.screen svg{display:block;width:100%;max-height:265px;font:560 15px var(--font-sans)}
+.demo .lower{border-top:1px solid var(--border);padding-top:10px}
+.demo .lower button{font-size:14px;background:none;color:var(--link);border-color:transparent;padding:6px 8px}
+.demo .lower button:hover{background:var(--tint)}
+.demo .lower button:last-child{margin-left:auto}
+.demo .adjust{display:grid;grid-template-columns:minmax(0,1fr) minmax(90px,1.6fr) auto;align-items:center;gap:8px;font-size:15px;line-height:1.2;margin-top:5px}
+.demo input{width:100%;min-width:0;height:44px;accent-color:var(--link);touch-action:pan-y;margin:0;cursor:pointer}
+.demo .adjust b{font-weight:550;min-width:3em;text-align:right}
+.demo .hold{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none}
+.demo button[data-down]{background:var(--foreground);color:var(--background)}
+.design .demo .saved{font-size:14px;color:var(--muted-foreground);margin:6px 0}
+.design .demo+script+h2{margin-top:26px}
+.design .demo .actions:empty{display:none}
+@media(max-width:600px){
+  .demo .adjust{font-size:14px}
+  .demo .lower button{flex:none}
+  .demo .actions{gap:6px}
+}

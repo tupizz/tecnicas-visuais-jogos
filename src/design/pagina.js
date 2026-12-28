@@ -1,3 +1,4 @@
+import {experiencia} from './experiencias.js';
 import {pagina} from '../guia.js';
 import {l} from '../textos.js';
 import {cap,nomeLink,fontes} from './leitura.js';
@@ -15,6 +16,7 @@ export function paginaEstudo(e,estilo,figura){
   const corpo=`<div class="leitura ${livro.id}">
     <article>
       <a class="obra" href="/design#${e.id}">${livro.autor} · ${l('Chapter','Capítulo')} ${e.numero} · <span lang="en">${e.nome}</span></a>
+      ${['sellers-1','sellers-2','sellers-12','swink-13'].includes(e.id)?experiencia(e.id,true):''}
       ${trecho(e,'ideia')}
       ${trecho(e,'exemplo')}
       ${figura}
