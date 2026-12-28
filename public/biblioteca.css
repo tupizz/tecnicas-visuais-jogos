@@ -213,3 +213,9 @@ img.arte{object-fit:cover}
   .matsynth .atalhos a{font-size:13px}
   #amostra .opcoes button{font-size:13px}
 }
+
+.linhas .aprofundar{display:flex;flex-wrap:wrap;gap:0 18px;margin-left:96px}
+.linhas .aprofundar a{flex:none;display:flex;align-items:center;font-size:15px;min-height:44px;color:var(--link);text-decoration:none}
+.linhas article:first-child .aprofundar a{background:none;padding:0}
+.linhas .aprofundar a:hover{text-decoration:underline}
+@media(max-width:760px){.linhas .aprofundar{margin-left:76px}}

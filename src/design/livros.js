@@ -55,6 +55,10 @@ export const capitulos=livros.flatMap(livro=>livro.capitulos.map(([nome,alvo,per
 
 // A fonte sustenta a frase ao lado dela. Os procedimentos são nossos.
 export const fontes={
+  entrada:['Xbox · XAG 107','https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/107',
+    l('Microsoft recommends alternatives for actions that require holding, repeated presses or simultaneous inputs.','A Microsoft recomenda alternativas para ações que exigem manter, repetir ou combinar comandos simultâneos.')],
+  canais:['Xbox · XAG 103','https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/103',
+    l('Microsoft recommends conveying key information through more than one sense.','A Microsoft recomenda comunicar informações importantes por mais de um sentido.')],
   fiedler:['Glenn Fiedler','https://gafferongames.com/post/fix_your_timestep/',
     l('A fixed step can consume an accumulator. Catching up can itself overload a frame.','O passo fixo pode consumir o tempo acumulado. Recuperar o atraso pode sobrecarregar o quadro.')],
   interpolacao:['Godot','https://docs.godotengine.org/en/stable/tutorials/physics/interpolation/physics_interpolation_introduction.html',

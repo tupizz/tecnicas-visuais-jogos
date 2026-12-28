@@ -50,7 +50,7 @@ const glossario=lista('.verbetes details').map(el=>({
 }));
 const acervo=lista('.cards>article').map(el=>({
   el,id:el.id.replace(/^(t|hit)-/,''),kind:el.dataset.kind,
-  titulo:ajustar(el.querySelector('h3').textContent),outro:ajustar(el.querySelector('small').textContent),
+  titulo:ajustar(el.querySelector('h3').textContent),outro:ajustar(el.querySelector('small')?.textContent||''),
   detalhe:ajustar(el.textContent+' '+el.dataset.chaves),caps:el.dataset.caps?.split(' ')||[]
 }));
 const exemplos=[
@@ -128,12 +128,14 @@ function pesquisar(termos,prioridade,destaques,exemplo){
   const chave=ajustar(campo.value).replace(/\b(chapter|ch|capitulo|cap)\b/g,'').replace(/\s+/g,' ').trim();
   const autor=chave.replace(/^game feel /,'swink ').replace(/^advanced game design /,'sellers ');
   const capitulo=autor.match(/^(?:steve |michael )?(swink|sellers) *(\d+)$/);
+  const numero=/^\d+$/.test(chave)?chave:null;
+  const coincide=id=>capitulo?id===capitulo.slice(1).join('-'):!numero||id.endsWith('-'+numero);
   const destaque=diagnostico(termos);
   const ordem=[];
   const conexoes=new Map();
   const peso=item=>{
     const {id,kind,el,caps}=item;
-    if(capitulo)return caps.includes(capitulo.slice(1).join('-'))?300:0;
+    if(capitulo||numero)return caps.some(coincide)?300:0;
     if(!termos.length)return 1;
     if(kind==='book'&&chave.length>1&&(item.titulo.includes(chave)||item.detalhe.includes(chave)))return 290;
     if(kind==='lab'&&id==='matsynth'&&exemplo?.[0]==='matsynth')return 290;
@@ -160,11 +162,17 @@ function pesquisar(termos,prioridade,destaques,exemplo){
   }
   for(const item of acervo){
     const {id,kind,el}=item;
-    if(kind==='term'||(modo&&kind!==modo)||(!modo&&!termos.length&&kind!=='visual'))continue;
+    const leitura=modo==='book'&&kind==='practice'&&termos.length;
+    if(kind==='term'||(modo&&kind!==modo&&!leitura)||(!modo&&!termos.length&&kind!=='visual'))continue;
     if(kind==='visual'&&((area.value&&!el.classList.contains('c-'+area.value))||
       (custo.value&&custo.value!==el.dataset.custo)||(ids.length&&!ids.includes(id))))continue;
     const valor=peso(item);
-    if(valor)ordem.push({...item,pontos:valor});
+    if(valor){
+      if(kind==='practice')for(const link of el.querySelectorAll('.aprofundar a')){
+        link.hidden=!coincide(link.id.slice(4));
+      }
+      ordem.push({...item,pontos:valor});
+    }
   }
   ordem.sort((a,b)=>b.pontos-a.pontos||Number(b.kind==='lab')-Number(a.kind==='lab')||ids.indexOf(a.id)-ids.indexOf(b.id));
   exibir(ordem,acervo,um('.cards'));
@@ -244,7 +252,8 @@ function carregar(){
   if(history.state?.volta){
     const {y,foco,abertos}=history.state.volta;
     for(const id of abertos)if(document.getElementById(id))document.getElementById(id).open=true;
-    document.getElementById(foco)?.querySelector('summary,a')?.focus({preventScroll:true});
+    const el=document.getElementById(foco);
+    (el?.matches('a')?el:el?.querySelector('summary,a'))?.focus({preventScroll:true});
     scrollTo(0,y);
   }
 }
@@ -275,7 +284,7 @@ document.addEventListener('click',e=>{
     abrirAncora(link.hash);
     return;
   }
-  const foco=link.closest('article,details')?.id;
+  const foco=link.id||link.closest('article,details')?.id;
   const abertos=lista('details[id][open]').map(d=>d.id);
   history.replaceState({...history.state,volta:{y:scrollY,foco,abertos}},'',location.href);
 });

@@ -15,7 +15,7 @@ Transforme um palpite num teste que a equipe possa repetir.
 <a name="alcance"></a>
 ## Encontre o movimento que cabe no polegar
 
-[Sellers 6](README.md#sellers-6) · [Sellers 12](README.md#sellers-12) · [Swink 1](README.md#swink-1)
+[Sellers 6](sellers-6.md) ([Índice do livro](README.md#sellers-6)) · [Sellers 12](sellers-12.md) ([Índice do livro](README.md#sellers-12)) · [Swink 1](swink-1.md) ([Índice do livro](README.md#swink-1))
 
 **Da leitura**
 
@@ -47,7 +47,7 @@ Próxima pergunta → [Confira o que chega à direção](controle.md#eixo)
 <a name="diagnostico"></a>
 ## Transforme “pesado” numa hipótese verificável
 
-[Sellers 5](README.md#sellers-5) · [Sellers 12](README.md#sellers-12) · [Swink 5](README.md#swink-5)
+[Sellers 5](sellers-5.md) ([Índice do livro](README.md#sellers-5)) · [Sellers 12](sellers-12.md) ([Índice do livro](README.md#sellers-12)) · [Swink 5](swink-5.md) ([Índice do livro](README.md#swink-5))
 
 **Da leitura**
 
@@ -79,7 +79,7 @@ Próxima pergunta → [Desenhe o toque, a sustentação e a soltura](controle.md
 <a name="contrato"></a>
 ## Entregue à equipe um comportamento verificável
 
-[Sellers 8](README.md#sellers-8) · [Sellers 11](README.md#sellers-11) · [Swink 9](README.md#swink-9)
+[Sellers 8](sellers-8.md) ([Índice do livro](README.md#sellers-8)) · [Sellers 11](sellers-11.md) ([Índice do livro](README.md#sellers-11)) · [Swink 9](swink-9.md) ([Índice do livro](README.md#swink-9))
 
 **Da leitura**
 
@@ -112,7 +112,7 @@ Próxima pergunta → [Vincule o sinal ao contato confirmado](impacto.md#contato
 <a name="tentativa"></a>
 ## Observe a primeira tentativa antes de ensinar
 
-[Sellers 11](README.md#sellers-11) · [Sellers 12](README.md#sellers-12) · [Swink 5](README.md#swink-5)
+[Sellers 11](sellers-11.md) ([Índice do livro](README.md#sellers-11)) · [Sellers 12](sellers-12.md) ([Índice do livro](README.md#sellers-12)) · [Swink 5](swink-5.md) ([Índice do livro](README.md#swink-5))
 
 **Da leitura**
 
@@ -147,7 +147,7 @@ Próxima pergunta → [Faça do ajuste o desafio](teste.md#alvo)
 <a name="alvo"></a>
 ## Faça do ajuste o desafio
 
-[Swink 7](README.md#swink-7) · [Swink 17](README.md#swink-17) · [Swink 18](README.md#swink-18)
+[Swink 7](swink-7.md) ([Índice do livro](README.md#swink-7)) · [Swink 17](swink-17.md) ([Índice do livro](README.md#swink-17)) · [Swink 18](swink-18.md) ([Índice do livro](README.md#swink-18))
 
 **Da leitura**
 
@@ -180,7 +180,7 @@ Próxima pergunta → [Desenhe o toque, a sustentação e a soltura](controle.md
 <a name="gesto"></a>
 ## Confira o custo de um gesto mais fino
 
-[Swink 6](README.md#swink-6) · [Swink 19](README.md#swink-19)
+[Swink 6](swink-6.md) ([Índice do livro](README.md#swink-6)) · [Swink 19](swink-19.md) ([Índice do livro](README.md#swink-19))
 
 **Da leitura**
 

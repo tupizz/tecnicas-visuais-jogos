@@ -2,6 +2,7 @@ import {l,termos,outroTermo,cenas,TECNICAS,PESOS,outraFicha,outrosUsos} from './
 import {praticas} from './design/praticas.js';
 import {cap,leitura,livros} from './design/leitura.js';
 import {rota} from './design/rotas.js';
+import {estudo,rotulos} from './design/capitulos.js';
 import {busca,miniatura} from './paginas.js';
 
 import {icon,arte} from './navegacao.js';
@@ -23,9 +24,9 @@ export const problemas=`<section class="problemas"><h2>${l('What’s going wrong
 </div></section>`;
 
 const escapar=s=>s.replace(/<[^>]+>/g,'').replaceAll('"','&quot;');
-function linha(tipo,id,caminho,imagem,titulo,texto,fonte,chaves='',dados=''){
+function linha(tipo,id,caminho,imagem,titulo,texto,fonte,chaves='',dados='',links=''){
   return `<article hidden id="hit-${id}" data-kind="${tipo}" data-chaves="${escapar(chaves)}" ${dados}>
-    <a href="/${caminho}"${id==='matsynth'?' class="guia-mat"':''}>${imagem}<div><h3>${titulo}</h3><p>${texto}</p><small>${fonte}</small></div>${icon('next')}</a></article>`;
+    <a href="/${caminho}"${id==='matsynth'?' class="guia-mat"':''}>${imagem}<div><h3>${titulo}</h3><p>${texto}</p>${fonte?`<small>${fonte}</small>`:''}</div>${icon('next')}</a>${links}</article>`;
 }
 const demos=sims.map(([id,titulo,texto])=>linha('lab',id,'design/'+id+'#ensaio',arte(id),titulo,texto,
   l('Lab','Laboratório'),rota(id).chaves+' '+rota(id).nome)).join('')+
@@ -33,8 +34,9 @@ const demos=sims.map(([id,titulo,texto])=>linha('lab',id,'design/'+id+'#ensaio',
 const exercicios=praticas.map(p=>{
   const refs=leitura(p).filter(c=>c.alvo===p.id);
   return linha('practice',p.id,'design/'+p.rota+'#'+p.id,p.id==='salto'?arte('controle'):icon('books'),p.nome,refs[0].pergunta,
-    refs.map(cap).join(' · '),[p.ideia,rota(p.rota).chaves,...refs.flatMap(c=>[c.livro.nome,c.nome,c.pergunta])].join(' '),
-    `data-caps="${refs.map(c=>c.id).join(' ')}"`);
+    '',[p.ideia,rota(p.rota).chaves,...refs.flatMap(c=>[c.livro.nome,c.livro.autor,c.nome,c.pergunta,estudo(c).termos,estudo(c).titulo])].join(' '),
+    `data-caps="${refs.map(c=>c.id).join(' ')}"`,
+    `<div class="aprofundar">${refs.map(c=>`<a id="ler-${c.id}" href="/design/${c.id}">${rotulos.abrir} ${cap(c)} →</a>`).join('')}</div>`);
 }).join('');
 const estudos=termos.map(t=>linha('term','term-'+t.id,'glossario#'+t.id,`<img class="amostra" width="240" height="120" loading="lazy" alt="" src="/thumb/lab/${t.id}.webp">`,t.pt,t.definicao,t.en,
   t.busca+' '+outroTermo(t.id).busca+' '+outroTermo(t.id).nome,

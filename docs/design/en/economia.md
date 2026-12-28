@@ -13,7 +13,7 @@ Follow a purchase through twelve turns of production and spending.
 <a name="limiar"></a>
 ## Run two starts one unit apart
 
-[Sellers 1](README.md#sellers-1) · [Sellers 5](README.md#sellers-5)
+[Sellers 1](sellers-1.md) ([Book index](README.md#sellers-1)) · [Sellers 5](sellers-5.md) ([Book index](README.md#sellers-5))
 
 **From the reading**
 
@@ -45,7 +45,7 @@ Next question → [Reconcile a turn before tuning prices](economia.md#saldo)
 <a name="saldo"></a>
 ## Reconcile a turn before tuning prices
 
-[Sellers 2](README.md#sellers-2) · [Sellers 8](README.md#sellers-8) · [Swink 3](README.md#swink-3) · [Swink 9](README.md#swink-9)
+[Sellers 2](sellers-2.md) ([Book index](README.md#sellers-2)) · [Sellers 8](sellers-8.md) ([Book index](README.md#sellers-8)) · [Swink 3](swink-3.md) ([Book index](README.md#swink-3)) · [Swink 9](swink-9.md) ([Book index](README.md#swink-9))
 
 **From the reading**
 
@@ -86,7 +86,7 @@ Next question → [Find the path back to the cause](economia.md#ciclos)
 <a name="ciclos"></a>
 ## Find the path back to the cause
 
-[Sellers 2](README.md#sellers-2) · [Sellers 7](README.md#sellers-7) · [Swink 11](README.md#swink-11)
+[Sellers 2](sellers-2.md) ([Book index](README.md#sellers-2)) · [Sellers 7](sellers-7.md) ([Book index](README.md#sellers-7)) · [Swink 11](swink-11.md) ([Book index](README.md#swink-11))
 
 **From the reading**
 

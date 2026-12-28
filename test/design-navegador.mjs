@@ -62,7 +62,7 @@ async function fluxo(width){
   await acao('.livros [href="#capitulos"]');
   await p.locator('.procurar input').fill('Swink 13');
   conferir(tipo+' · busca específica',await p.locator('.livro li:visible').count(),1);
-  await acao('#swink-13 a');
+  await acao('#swink-13 a:first-child');
   await p.waitForURL(site+'/design/controle#salto');
   conferir('protocolo de salto',await p.locator('#salto').getByText('Maddy Thorson',{exact:false}).count(),1);
   await acao('[data-volta]');

@@ -17,7 +17,7 @@ Separate steering, jump timing and room to land.
 <a name="eixo"></a>
 ## Check what reaches the steering code
 
-[Sellers 6](README.md#sellers-6) · [Swink 5](README.md#swink-5) · [Swink 6](README.md#swink-6)
+[Sellers 6](sellers-6.md) ([Book index](README.md#sellers-6)) · [Swink 5](swink-5.md) ([Book index](README.md#swink-5)) · [Swink 6](swink-6.md) ([Book index](README.md#swink-6))
 
 **From the reading**
 
@@ -50,7 +50,7 @@ Next question → [Plot press, hold and release](controle.md#freio)
 <a name="freio"></a>
 ## Plot press, hold and release
 
-[Sellers 5](README.md#sellers-5) · [Swink 7](README.md#swink-7)
+[Sellers 5](sellers-5.md) ([Book index](README.md#sellers-5)) · [Swink 7](swink-7.md) ([Book index](README.md#swink-7))
 
 **From the reading**
 
@@ -83,7 +83,7 @@ Next question → [Measure usable room](controle.md#margem)
 <a name="margem"></a>
 ## Measure usable room
 
-[Swink 7](README.md#swink-7) · [Swink 8](README.md#swink-8)
+[Swink 7](swink-7.md) ([Book index](README.md#swink-7)) · [Swink 8](swink-8.md) ([Book index](README.md#swink-8))
 
 **From the reading**
 
@@ -114,7 +114,7 @@ Next question → [Attach the cue to confirmed contact](impacto.md#contato)
 <a name="vetor"></a>
 ## Draw heading and velocity separately
 
-[Swink 7](README.md#swink-7) · [Swink 12](README.md#swink-12)
+[Swink 7](swink-7.md) ([Book index](README.md#swink-7)) · [Swink 12](swink-12.md) ([Book index](README.md#swink-12))
 
 **From the reading**
 
@@ -145,7 +145,7 @@ Next question → [Tune the turn before scoring it](controle.md#terreno)
 <a name="salto"></a>
 ## Test how long to hold the jump button
 
-[Swink 4](README.md#swink-4) · [Swink 8](README.md#swink-8) · [Swink 13](README.md#swink-13)
+[Swink 4](swink-4.md) ([Book index](README.md#swink-4)) · [Swink 8](swink-8.md) ([Book index](README.md#swink-8)) · [Swink 13](swink-13.md) ([Book index](README.md#swink-13))
 
 **From the reading**
 
@@ -153,7 +153,7 @@ The Super Mario Brothers study separates gesture length from the space available
 
 **Try it**
 
-Launch a bead with fixed upward speed.
+Launch a bead at 6 m/s up and 3 m/s across under 10 m/s² of gravity.
 On early release, halve only its remaining upward speed.
 Test stronger downward gravity separately.
 Mark the legal landing interval for the centre of the bead after subtracting its radius at both edges.
@@ -181,7 +181,7 @@ Next question → [Give depth a reference on the floor](controle.md#piso)
 <a name="destino"></a>
 ## Show the exit before locking the path
 
-[Swink 4](README.md#swink-4) · [Swink 14](README.md#swink-14)
+[Swink 4](swink-4.md) ([Book index](README.md#swink-4)) · [Swink 14](swink-14.md) ([Book index](README.md#swink-14))
 
 **From the reading**
 
@@ -212,7 +212,7 @@ Next question → [Give a command one owner](atraso.md#fila)
 <a name="piso"></a>
 ## Give depth a reference on the floor
 
-[Swink 8](README.md#swink-8) · [Swink 15](README.md#swink-15)
+[Swink 8](swink-8.md) ([Book index](README.md#swink-8)) · [Swink 15](swink-15.md) ([Book index](README.md#swink-15))
 
 **From the reading**
 
@@ -243,7 +243,7 @@ Next question → [Change the finish, keep the mass](impacto.md#peso)
 <a name="terreno"></a>
 ## Tune the turn before scoring it
 
-[Sellers 12](README.md#sellers-12) · [Swink 1](README.md#swink-1) · [Swink 16](README.md#swink-16)
+[Sellers 12](sellers-12.md) ([Book index](README.md#sellers-12)) · [Swink 1](swink-1.md) ([Book index](README.md#swink-1)) · [Swink 16](swink-16.md) ([Book index](README.md#swink-16))
 
 **From the reading**
 

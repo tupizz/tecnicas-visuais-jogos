@@ -15,7 +15,7 @@ When did the game notice it, and when did the world change?
 <a name="previsao"></a>
 ## Trace one press to the next decision
 
-[Sellers 3](README.md#sellers-3) · [Sellers 7](README.md#sellers-7) · [Swink 3](README.md#swink-3) · [Swink 17](README.md#swink-17)
+[Sellers 3](sellers-3.md) ([Book index](README.md#sellers-3)) · [Sellers 7](sellers-7.md) ([Book index](README.md#sellers-7)) · [Swink 3](swink-3.md) ([Book index](README.md#swink-3)) · [Swink 17](swink-17.md) ([Book index](README.md#swink-17))
 
 **From the reading**
 
@@ -49,7 +49,7 @@ Next question → [Give a command one owner](atraso.md#fila)
 <a name="fila"></a>
 ## Give a command one owner
 
-[Sellers 8](README.md#sellers-8) · [Swink 4](README.md#swink-4) · [Swink 17](README.md#swink-17)
+[Sellers 8](sellers-8.md) ([Book index](README.md#sellers-8)) · [Swink 4](swink-4.md) ([Book index](README.md#swink-4)) · [Swink 17](swink-17.md) ([Book index](README.md#swink-17))
 
 **From the reading**
 
@@ -84,7 +84,7 @@ Next question → [Separate simulation time from the picture](atraso.md#passo)
 <a name="passo"></a>
 ## Separate simulation time from the picture
 
-[Sellers 8](README.md#sellers-8) · [Swink 2](README.md#swink-2) · [Swink 3](README.md#swink-3)
+[Sellers 8](sellers-8.md) ([Book index](README.md#sellers-8)) · [Swink 2](swink-2.md) ([Book index](README.md#swink-2)) · [Swink 3](swink-3.md) ([Book index](README.md#swink-3))
 
 **From the reading**
 
@@ -124,7 +124,7 @@ Next question → [Plot press, hold and release](controle.md#freio)
 <a name="pausa"></a>
 ## Move the choice out of the turn
 
-[Sellers 3](README.md#sellers-3) · [Sellers 4](README.md#sellers-4) · [Swink 11](README.md#swink-11)
+[Sellers 3](sellers-3.md) ([Book index](README.md#sellers-3)) · [Sellers 4](sellers-4.md) ([Book index](README.md#sellers-4)) · [Swink 11](swink-11.md) ([Book index](README.md#swink-11))
 
 **From the reading**
 

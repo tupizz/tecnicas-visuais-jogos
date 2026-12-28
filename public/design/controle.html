@@ -73,7 +73,7 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
         </nav>
         <div><article id="eixo">
     <h2><a href="#eixo">Check what reaches the steering code</a></h2>
-    <div class="origem"><a href="/design#sellers-6">Sellers 6</a> <a href="/design#swink-5">Swink 5</a> <a href="/design#swink-6">Swink 6</a></div>
+    <div class="origem"><a href="/design/sellers-6">Read Sellers 6 →</a> <a href="/design/swink-5">Read Swink 5 →</a> <a href="/design/swink-6">Read Swink 6 →</a></div>
 
     <div class="trecho"><h3>From the reading</h3><p data-parte="ideia">A key, a thumb on glass and a stick expose different ranges, combinations and precision.</p></div>
     <div class="trecho"><h3>Try it</h3><p data-parte="fazer">Log the raw stick vector at rest and through a slow circle. For length r and dead zone d below 1, output zero if r ≤ d. Otherwise multiply the unit direction by min(1, (r − d)/(1 − d)). Map touch displacement to the same range and log key press duration separately.</p></div>
@@ -82,10 +82,11 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
     <aside aria-label="Related work"><p><a href="https://docs.godotengine.org/en/stable/tutorials/inputs/controllers_gamepads_joysticks.html">Godot ↗</a> · The controller guide explains drift and the circular dead zone in get_vector.</p></aside>
     <div class="recursos"><a href="/glossario#quaternion">Quaternion rotation ↗</a></div>
     <p class="proxima">Next question → <a href="/design/controle#freio">Plot press, hold and release</a></p>
+    <div class="origem"><a href="/design#sellers-6">Book index · Sellers 6</a> <a href="/design#swink-5">Book index · Swink 5</a> <a href="/design#swink-6">Book index · Swink 6</a></div>
   </article>
 <article id="freio">
     <h2><a href="#freio">Plot press, hold and release</a></h2>
-    <div class="origem"><a href="/design#sellers-5">Sellers 5</a> <a href="/design#swink-7">Swink 7</a></div>
+    <div class="origem"><a href="/design/sellers-5">Read Sellers 5 →</a> <a href="/design/swink-7">Read Swink 7 →</a></div>
 
     <div class="trecho"><h3>From the reading</h3><p data-parte="ideia">The first visible response, the time to reach top speed and the last stretch of braking can each change the impression of weight.</p></div>
     <div class="trecho"><h3>Try it</h3><p data-parte="fazer">On the track, hold 750 ms. At 16 m/s² the first half second covers 2 m. The next quarter at 8 m/s adds 2 m. For steady braking b, add v²/(2b). With b = 8, A needs 4 more metres.</p></div>
@@ -94,10 +95,11 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
 
     <div class="recursos"><a href="/design/atraso#ensaio">Braking track ↗</a><a href="/glossario#passo">Simulation step ↗</a></div>
     <p class="proxima">Next question → <a href="/design/controle#margem">Measure usable room</a></p>
+    <div class="origem"><a href="/design#sellers-5">Book index · Sellers 5</a> <a href="/design#swink-7">Book index · Swink 7</a></div>
   </article>
 <article id="margem">
     <h2><a href="#margem">Measure usable room</a></h2>
-    <div class="origem"><a href="/design#swink-7">Swink 7</a> <a href="/design#swink-8">Swink 8</a></div>
+    <div class="origem"><a href="/design/swink-7">Read Swink 7 →</a> <a href="/design/swink-8">Read Swink 8 →</a></div>
 
     <div class="trecho"><h3>From the reading</h3><p data-parte="ideia">Speed gains meaning from scale, clearances and contact rules.</p></div>
     <div class="trecho"><h3>Try it</h3><p data-parte="fazer">Measure from the front of the collision shape to the wall. At 8 m/s with 8 m/s² braking, 3 m of clearance leaves a 1 m shortfall. Widen the lane before changing the controller.</p></div>
@@ -106,10 +108,11 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
 
     <div class="recursos"><a href="/glossario#colisao">Collision layers ↗</a><a href="/design/atraso#ensaio">Braking track ↗</a></div>
     <p class="proxima">Next question → <a href="/design/impacto#contato">Attach the cue to confirmed contact</a></p>
+    <div class="origem"><a href="/design#swink-7">Book index · Swink 7</a> <a href="/design#swink-8">Book index · Swink 8</a></div>
   </article>
 <article id="vetor">
     <h2><a href="#vetor">Draw heading and velocity separately</a></h2>
-    <div class="origem"><a href="/design#swink-7">Swink 7</a> <a href="/design#swink-12">Swink 12</a></div>
+    <div class="origem"><a href="/design/swink-7">Read Swink 7 →</a> <a href="/design/swink-12">Read Swink 12 →</a></div>
 
     <div class="trecho"><h3>From the reading</h3><p data-parte="ideia">The Asteroids study invites a question about inertia. How far can a body drift while facing its target?</p></div>
     <div class="trecho"><h3>Try it</h3><p data-parte="fazer">Give a probe an eastward speed of 4 m/s. Turn its nose north and add 2 m/s² of thrust for one second. Draw the nose and the velocity vector with different tips.</p></div>
@@ -118,31 +121,33 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
 
     <div class="recursos"><a href="/glossario#quaternion">Quaternion rotation ↗</a></div>
     <p class="proxima">Next question → <a href="/design/controle#terreno">Tune the turn before scoring it</a></p>
+    <div class="origem"><a href="/design#swink-7">Book index · Swink 7</a> <a href="/design#swink-12">Book index · Swink 12</a></div>
   </article>
 <article id="salto">
     <h2><a href="#salto">Test how long to hold the jump button</a></h2>
-    <div class="origem"><a href="/design#swink-4">Swink 4</a> <a href="/design#swink-8">Swink 8</a> <a href="/design#swink-13">Swink 13</a></div>
-    <figure class="saltos">
-    <svg viewBox="0 0 312 148" width="312" height="148" aria-hidden="true">
-      <path d="M16 125H296" stroke="#65867d" stroke-width="2"/>
-      <path d="M16 125 Q37.599999999999994 81.80000000000001 59.199999999999996 55.88000000000001 Q121.53762022471466 18.477427865171208 183.87524044942933 125" fill="none" stroke="#70efbb" stroke-width="3"/>
-      <path d="M16 125 Q21.4 114.2 26.799999999999997 104.48 Q84.9309030325825 52.162187270675744 143.061806065165 125" fill="none" stroke="#ffc172" stroke-dasharray="6 3" stroke-width="3"/>
-      <text x="165" y="38" fill="#70efbb">240 ms</text>
-      <text x="39" y="68" fill="#ffc172">60 ms</text>
-    </svg>
-    <figcaption>The longer press carries the ball farther. It starts at 6 m/s up and 3 m/s across. Gravity is 10 m/s². Releasing the button halves the remaining upward speed.</figcaption>
-  </figure>
+    <div class="origem"><a href="/design/swink-4">Read Swink 4 →</a> <a href="/design/swink-8">Read Swink 8 →</a> <a href="/design/swink-13">Read Swink 13 →</a></div>
+    <figure class="saltos"><svg xmlns="http://www.w3.org/2000/svg" font-family="monospace" font-size="16" viewBox="0 0 340 184" width="340" height="184" aria-hidden="true">
+      <rect width="340" height="184" fill="#102139"/>
+      <path d="M18 145H230.5" stroke="#82949e" stroke-dasharray="3 4"/>
+      <path d="M0 145H18V158M230.5 158V145H340" fill="none" stroke="#eef6fa" stroke-width="3"/>
+      <path d="M18 145 Q48.599999999999994 94.6 79.19999999999999 64.36 Q167.5116286516791 20.72366584269973 255.82325730335822 145" fill="none" stroke="#70efbb" stroke-width="3"/>
+      <path d="M18 145 Q25.65 132.4 33.3 121.06 Q115.65211262949188 60.02255181578837 198.00422525898375 145" fill="none" stroke="#ffc172" stroke-dasharray="6 3" stroke-width="3"/>
+      <text x="115" y="34" fill="#70efbb">240 ms</text>
+      <text x="78" y="130" fill="#ffc172">60 ms</text>
+      <text x="230.5" y="175" fill="#eef6fa" text-anchor="middle">Ledge at 2.50 m</text>
+    </svg><figcaption>The 60 ms tap falls 38 cm short of the 2.50 m ledge. The 240 ms press clears it by 30 cm.</figcaption></figure>
     <div class="trecho"><h3>From the reading</h3><p data-parte="ideia">The Super Mario Brothers study separates gesture length from the space available to land.</p></div>
-    <div class="trecho"><h3>Try it</h3><p data-parte="fazer">Launch a bead with fixed upward speed. On early release, halve only its remaining upward speed. Test stronger downward gravity separately. Mark the legal landing interval for the centre of the bead after subtracting its radius at both edges.</p></div>
+    <div class="trecho"><h3>Try it</h3><p data-parte="fazer">Launch a bead at 6 m/s up and 3 m/s across under 10 m/s² of gravity. On early release, halve only its remaining upward speed. Test stronger downward gravity separately. Mark the legal landing interval for the centre of the bead after subtracting its radius at both edges.</p></div>
     <div class="trecho"><h3>Check</h3><p data-parte="teste">Compare 60 and 240 ms presses on two platform widths. Then allow a jump for up to six simulation ticks after leaving the edge. In a separate test, buffer a jump for up to six ticks before landing. Check ticks 5, 6 and 7 in both tests. Include tick 6, consume the press once and clear any pending input on respawn.</p></div>
     <div class="trecho"><h3>Watch for</h3><p data-parte="limite">These windows change legal actions and can open shortcuts. A trail changes what the player can see.</p></div>
     <aside aria-label="Related work"><p><a href="https://maddythorson.medium.com/celeste-forgiveness-31e4a40399f1">Maddy Thorson · Celeste ↗</a> · In Celeste a jump can still start just after leaving a ledge. Pressing and holding just before landing can trigger it on landing.</p></aside>
     <div class="recursos"><a href="/prompts#pulo">Prompt · Jump ↗</a><a href="/glossario#colisao">Collision layers ↗</a></div>
     <p class="proxima">Next question → <a href="/design/controle#piso">Give depth a reference on the floor</a></p>
+    <div class="origem"><a href="/design#swink-4">Book index · Swink 4</a> <a href="/design#swink-8">Book index · Swink 8</a> <a href="/design#swink-13">Book index · Swink 13</a></div>
   </article>
 <article id="destino">
     <h2><a href="#destino">Show the exit before locking the path</a></h2>
-    <div class="origem"><a href="/design#swink-4">Swink 4</a> <a href="/design#swink-14">Swink 14</a></div>
+    <div class="origem"><a href="/design/swink-4">Read Swink 4 →</a> <a href="/design/swink-14">Read Swink 14 →</a></div>
 
     <div class="trecho"><h3>From the reading</h3><p data-parte="ideia">The Bionic Commando study makes a directed path worth testing even when the player cannot steer halfway through.</p></div>
     <div class="trecho"><h3>Try it</h3><p data-parte="fazer">Build a one-way rail with preview, ride and release states. During preview let the camera frame the landing. Sweep the full body along each segment and mark the first blocked segment. Define whether a moving obstruction stops the ride or returns it to the start.</p></div>
@@ -151,10 +156,11 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
 
     <div class="recursos"><a href="/glossario#fsm">Finite state machine ↗</a><a href="/glossario#raio">Ray query ↗</a></div>
     <p class="proxima">Next question → <a href="/design/atraso#fila">Give a command one owner</a></p>
+    <div class="origem"><a href="/design#swink-4">Book index · Swink 4</a> <a href="/design#swink-14">Book index · Swink 14</a></div>
   </article>
 <article id="piso">
     <h2><a href="#piso">Give depth a reference on the floor</a></h2>
-    <div class="origem"><a href="/design#swink-8">Swink 8</a> <a href="/design#swink-15">Swink 15</a></div>
+    <div class="origem"><a href="/design/swink-8">Read Swink 8 →</a> <a href="/design/swink-15">Read Swink 15 →</a></div>
 
     <div class="trecho"><h3>From the reading</h3><p data-parte="ideia">The Super Mario 64 study links camera-relative direction to judging a landing in depth.</p></div>
     <div class="trecho"><h3>Try it</h3><p data-parte="fazer">Project camera forward onto the floor, normalize it and combine it with camera right for steering. Keep the last valid horizontal heading when looking straight down. Cast down from the body for a position marker independent of light direction.</p></div>
@@ -163,10 +169,11 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
 
     <div class="recursos"><a href="/t/sombra">Soft sun shadows ↗</a><a href="/t/pcss">Variable penumbra ↗</a><a href="/glossario#raio">Ray query ↗</a></div>
     <p class="proxima">Next question → <a href="/design/impacto#peso">Change the finish, keep the mass</a></p>
+    <div class="origem"><a href="/design#swink-8">Book index · Swink 8</a> <a href="/design#swink-15">Book index · Swink 15</a></div>
   </article>
 <article id="terreno">
     <h2><a href="#terreno">Tune the turn before scoring it</a></h2>
-    <div class="origem"><a href="/design#sellers-12">Sellers 12</a> <a href="/design#swink-1">Swink 1</a> <a href="/design#swink-16">Swink 16</a></div>
+    <div class="origem"><a href="/design/sellers-12">Read Sellers 12 →</a> <a href="/design/swink-1">Read Swink 1 →</a> <a href="/design/swink-16">Read Swink 16 →</a></div>
 
     <div class="trecho"><h3>From the reading</h3><p data-parte="ideia">The Raptor Safari study puts the pleasure of a manoeuvre before its reward.</p></div>
     <div class="trecho"><h3>Try it</h3><p data-parte="fazer">Try a sled on a tight loop. On contact, damp lateral speed with v = v × exp(−c × dt), dt in seconds and c in inverse seconds. Compare c = 1 and 8 with the same throttle. Test suspension damping over a bump separately.</p></div>
@@ -175,6 +182,7 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
 
     <div class="recursos"><a href="/matsynth">Matsynth ↗</a><a href="/t/desgaste">Worn paint and rust ↗</a></div>
     <p class="proxima">Next question → <a href="/design/teste#diagnostico">Turn “heavy” into a testable claim</a></p>
+    <div class="origem"><a href="/design#sellers-12">Book index · Sellers 12</a> <a href="/design#swink-1">Book index · Swink 1</a> <a href="/design#swink-16">Book index · Swink 16</a></div>
   </article></div>
       </div>
       <footer><a href="/design">← Game design and engineering</a></footer></main>

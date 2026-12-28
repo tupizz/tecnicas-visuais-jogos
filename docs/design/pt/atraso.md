@@ -16,7 +16,7 @@ Quando o mundo mudou?
 <a name="previsao"></a>
 ## Siga um toque até a próxima decisão
 
-[Sellers 3](README.md#sellers-3) · [Sellers 7](README.md#sellers-7) · [Swink 3](README.md#swink-3) · [Swink 17](README.md#swink-17)
+[Sellers 3](sellers-3.md) ([Índice do livro](README.md#sellers-3)) · [Sellers 7](sellers-7.md) ([Índice do livro](README.md#sellers-7)) · [Swink 3](swink-3.md) ([Índice do livro](README.md#swink-3)) · [Swink 17](swink-17.md) ([Índice do livro](README.md#swink-17))
 
 **Da leitura**
 
@@ -50,7 +50,7 @@ Próxima pergunta → [Defina quem consome o comando](atraso.md#fila)
 <a name="fila"></a>
 ## Defina quem consome o comando
 
-[Sellers 8](README.md#sellers-8) · [Swink 4](README.md#swink-4) · [Swink 17](README.md#swink-17)
+[Sellers 8](sellers-8.md) ([Índice do livro](README.md#sellers-8)) · [Swink 4](swink-4.md) ([Índice do livro](README.md#swink-4)) · [Swink 17](swink-17.md) ([Índice do livro](README.md#swink-17))
 
 **Da leitura**
 
@@ -85,7 +85,7 @@ Próxima pergunta → [Separe o tempo da simulação e o da imagem](atraso.md#pa
 <a name="passo"></a>
 ## Separe o tempo da simulação e o da imagem
 
-[Sellers 8](README.md#sellers-8) · [Swink 2](README.md#swink-2) · [Swink 3](README.md#swink-3)
+[Sellers 8](sellers-8.md) ([Índice do livro](README.md#sellers-8)) · [Swink 2](swink-2.md) ([Índice do livro](README.md#swink-2)) · [Swink 3](swink-3.md) ([Índice do livro](README.md#swink-3))
 
 **Da leitura**
 
@@ -125,7 +125,7 @@ Próxima pergunta → [Desenhe o toque, a sustentação e a soltura](controle.md
 <a name="pausa"></a>
 ## Tire a escolha do meio da curva
 
-[Sellers 3](README.md#sellers-3) · [Sellers 4](README.md#sellers-4) · [Swink 11](README.md#swink-11)
+[Sellers 3](sellers-3.md) ([Índice do livro](README.md#sellers-3)) · [Sellers 4](sellers-4.md) ([Índice do livro](README.md#sellers-4)) · [Swink 11](swink-11.md) ([Índice do livro](README.md#swink-11))
 
 **Da leitura**
 

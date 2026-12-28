@@ -12,8 +12,21 @@ Each technique has an image without it and another with it, so you can see what 
 ## Game design and engineering
 
 Read the [guide in English](docs/design/en/README.md) or [em português](docs/design/pt/README.md).
-The chapter indexes connect [Michael Sellers](docs/design/en/README.md#sellers) and [Steve Swink](docs/design/en/README.md#swink) to decisions you can test.
-The experiments are original teaching models.
+Each of the 31 chapters has its own reading, worked example, design decision and playtest.
+Search for a problem to try the quick practice, or choose **Read** to follow the reasoning and compare both books.
+The examples and experiments are original teaching models.
+
+| Book | English | Português |
+| --- | --- | --- |
+| Michael Sellers · Advanced Game Design | [12 chapters](docs/design/en/README.md#sellers) · [When does the second machine arrive?](docs/design/en/sellers-2.md) | [12 capítulos](docs/design/pt/README.md#sellers) · [Quando chega a segunda máquina?](docs/design/pt/sellers-2.md) |
+| Steve Swink · Game Feel | [19 chapters](docs/design/en/README.md#swink) · [Can a longer press clear the gap?](docs/design/en/swink-13.md) | [19 capítulos](docs/design/pt/README.md#swink) · [Segurar o botão basta para cruzar o vão?](docs/design/pt/swink-13.md) |
+
+Try [Sellers 8](docs/design/en/sellers-8.md) alongside [Swink 13](docs/design/en/swink-13.md).
+One explains when the game accepts a jump, the other how long the player can still shorten it.
+
+Em português, leia [Sellers 8](docs/design/pt/sellers-8.md) junto com [Swink 13](docs/design/pt/swink-13.md).
+O primeiro ajuda a decidir quando aceitar o salto.
+O segundo mostra até quando soltar o botão ainda muda o pouso.
 
 [![Holding for 750 ms makes A stop at 8 m and B hit the wall at 9 m](docs/design/en/pista.svg)](https://tecnicas-visuais-jogos.vercel.app/design/atraso)
 
@@ -111,7 +124,13 @@ This is what each part does.
 2. Reuse a practice or add one to `src/design/praticas.js` under a problem in `rotas.js`.
    Separate the idea from the trial, expected observation and limitation.
    Tie each outside source to the claim it supports.
-3. Update the expected chapter destinations in `test/design.mjs` and run the build.
+3. Write both versions of the reading together in `src/design/sellers.js` or `src/design/swink.js`.
+   Keep the author's argument separate from the example, tradeoff and test.
+   Add bilingual search terms and a source key from `livros.js`.
+4. Explain the link to another chapter once in `src/design/capitulos.js`.
+   Both directions use that text.
+   The tables in `dados.js` and drawings in `figura.js` use the same models for the site and Markdown.
+5. Update the expected chapter destinations in `test/design.mjs` and run the build.
    The site and Markdown indexes, backlinks and drawings come from the same sources.
 
 ### Add a technique
@@ -172,10 +191,13 @@ node test/idioma.mjs http://localhost:8790 ../evidence
 node test/design-navegador.mjs http://localhost:8790 ../evidence
 node test/explorar.mjs http://localhost:8790 ../evidence
 node test/catalogo.mjs http://localhost:8790 ../evidence
+node test/capitulos.mjs http://localhost:8790 ../evidence
 ```
 
 - `explorar.mjs` checks bilingual problem searches, chapter numbers, filtering, direct links, back navigation and the lab.
 - `catalogo.mjs` exercises every comparison and opens all 26 chapter destinations in each language.
+- `capitulos.mjs` opens all 31 readings in both languages, checks keyboard focus and touch navigation back to filtered results, and follows links across the books.
+  Set `AXE` to the local path of `axe.min.js` for automated accessibility checks.
 - `navegador.mjs` goes through the five scenes, the search, the filters, the keyboard, the prompt editor and the clipboard.
 - `laboratorio.mjs` opens the 61 terms, changes each drawing and checks that Reset brings the first image back.
 - `matsynth.mjs` checks the six samples, the light, the maps, the scale, the prompts per engine and the recovery from a simulated network failure.

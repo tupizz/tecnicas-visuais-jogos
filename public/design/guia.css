@@ -98,7 +98,7 @@
   .caderno article{padding-block:18px 26px}
 }
 
-/* Chapter questions link to their field tests. Only chapters with a matching model have a second link. */
+/* Each chapter keeps its quick test alongside the reading and any matching experiment. */
 .design .retorno{position:sticky;top:0;z-index:5;background:var(--background);border-bottom:1px solid var(--border);margin-bottom:22px}
 .design .retorno .topo{font:510 14px/1.3 var(--font-sans);margin-bottom:0}
 .design :is(#capitulos,.livro,.livro li,.caderno article,#ensaio){scroll-margin-top:64px}
@@ -170,4 +170,36 @@
   .medidas{margin:10px 0;gap:8px}
   .medidas span{font-size:13px}
   .regra{padding:14px;font-size:14px}
+}
+
+.livro .ler{display:inline-flex;align-items:center;font-size:15px;min-height:44px;padding:0 8px;border-radius:8px;text-decoration:none}
+.leitura{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);gap:6%;margin-bottom:32px}
+.leitura .obra{display:block;font-size:16px;margin:4px 0 25px;text-decoration:none}
+.leitura article{font:17px/1.62 var(--font-sans)}
+.leitura p{margin:0}
+.leitura h2{font:620 21px/1.3 var(--font-sans);margin:28px 0 8px}
+.leitura article h2:first-of-type{margin-top:0}
+.leitura aside{font-size:15px;line-height:1.5}
+.leitura section{border-top:1px solid var(--border);padding:16px 0}
+.leitura aside h2{font-size:17px;margin:0 0 6px}
+.leitura aside a{min-height:44px;display:flex;align-items:center;text-decoration:none;font-weight:520;padding:6px 0}
+.leitura aside p{color:var(--muted-foreground);padding-bottom:8px}
+.leitura a:hover{text-decoration:underline}
+.leitura table,.leitura pre{width:100%;margin-top:18px;background:var(--panel);border-radius:10px;font:15px/1.5 var(--mono)}
+.leitura pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:18px}
+.leitura th:first-child{text-align:left}
+.leitura td{white-space:nowrap}
+.leitura th{font:530 15px/1.4 var(--font-sans)}
+.leitura tr+tr :is(td,th),.leitura tbody tr:first-child :is(th,td){border-top:1px solid var(--border)}
+.leitura .saltos{margin:20px 0 0}
+.leitura+.recursos{border-top:1px solid var(--border);padding-top:12px}
+.leituras-lab{margin-top:-26px}
+@media(max-width:790px){
+  .livro .ler{margin-left:30px}
+  .leitura{display:block}
+  .leitura article{font-size:16px}
+  .leitura aside{margin-top:28px}
+  .leitura table,.leitura th,.leitura td{font-size:14px;padding:5px 3px}
+  .leitura .saltos svg{max-height:none}
+  .leitura h2{font-size:19px}
 }

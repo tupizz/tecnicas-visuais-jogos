@@ -99,7 +99,7 @@ export async function descobrir(p,site,evidencias,captura){
   await p.waitForURL(base+'/t/decal');
   await selecionar('[data-volta]');
   await p.waitForURL(base+'/glossario#q=piso+piscando');
-  assert(await p.locator('#z-fighting .conceito').isVisible());
+  await p.locator('#z-fighting .conceito').waitFor({state:'visible'});
   await ir('/glossario#z-fighting');
   await p.locator('#z-fighting .conceito').waitFor();
   await captura(p,'termo');

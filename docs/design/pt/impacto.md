@@ -12,7 +12,7 @@ Mantenha a colisão e varie o sinal, o material ou o custo.
 <a name="contato"></a>
 ## Vincule o sinal ao contato confirmado
 
-[Sellers 8](README.md#sellers-8) · [Swink 8](README.md#swink-8) · [Swink 9](README.md#swink-9) · [Swink 17](README.md#swink-17)
+[Sellers 8](sellers-8.md) ([Índice do livro](README.md#sellers-8)) · [Swink 8](swink-8.md) ([Índice do livro](README.md#swink-8)) · [Swink 9](swink-9.md) ([Índice do livro](README.md#swink-9)) · [Swink 17](swink-17.md) ([Índice do livro](README.md#swink-17))
 
 **Da leitura**
 
@@ -49,7 +49,7 @@ Próxima pergunta → [Mude o custo da mesma batida](impacto.md#risco)
 <a name="peso"></a>
 ## Troque a superfície e mantenha a massa
 
-[Sellers 3](README.md#sellers-3) · [Swink 10](README.md#swink-10)
+[Sellers 3](sellers-3.md) ([Índice do livro](README.md#sellers-3)) · [Swink 10](swink-10.md) ([Índice do livro](README.md#swink-10))
 
 **Da leitura**
 
@@ -79,7 +79,7 @@ Próxima pergunta → [Dê uma referência de profundidade no chão](controle.md
 <a name="risco"></a>
 ## Mude o custo da mesma batida
 
-[Sellers 7](README.md#sellers-7) · [Swink 9](README.md#swink-9) · [Swink 11](README.md#swink-11)
+[Sellers 7](sellers-7.md) ([Índice do livro](README.md#sellers-7)) · [Swink 9](swink-9.md) ([Índice do livro](README.md#swink-9)) · [Swink 11](swink-11.md) ([Índice do livro](README.md#swink-11))
 
 **Da leitura**
 

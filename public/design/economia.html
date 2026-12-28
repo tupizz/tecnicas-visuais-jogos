@@ -86,7 +86,7 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
     </form>
     <p class="regra">Each turn, collect production and meet demand. A machine costs 6 units and adds 2 per turn starting next turn plus the wait. Discard any stock over 40 after buying. Unmet demand expires.</p>
     <details class="registros"><summary>See the numbers</summary><div class="historico"></div></details>
-  </section>
+  </section><div class="origem leituras-lab"><a href="/design/sellers-1">Read Sellers 1 →</a> <a href="/design/sellers-2">Read Sellers 2 →</a> <a href="/design/sellers-7">Read Sellers 7 →</a> <a href="/design/sellers-10">Read Sellers 10 →</a></div>
       <div class="caderno">
         <nav aria-label="On this page">
           <a href="#ensaio">↑ Workshop ledger</a>
@@ -95,7 +95,7 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
         </nav>
         <div><article id="limiar">
     <h2><a href="#limiar">Run two starts one unit apart</a></h2>
-    <div class="origem"><a href="/design#sellers-1">Sellers 1</a> <a href="/design#sellers-5">Sellers 5</a></div>
+    <div class="origem"><a href="/design/sellers-1">Read Sellers 1 →</a> <a href="/design/sellers-5">Read Sellers 5 →</a></div>
 
     <div class="trecho"><h3>From the reading</h3><p data-parte="ideia">A small initial difference can change which interactions become possible.</p></div>
     <div class="trecho"><h3>Try it</h3><p data-parte="fazer">In the workshop keep production and demand at 4, turn on buying and set the wait to zero. Start B with 5 units, then 6. Compare the first three closing balances.</p></div>
@@ -104,10 +104,11 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
 
     <div class="recursos"><a href="/design/economia#ensaio">Workshop ledger ↗</a></div>
     <p class="proxima">Next question → <a href="/design/economia#saldo">Reconcile a turn before tuning prices</a></p>
+    <div class="origem"><a href="/design#sellers-1">Book index · Sellers 1</a> <a href="/design#sellers-5">Book index · Sellers 5</a></div>
   </article>
 <article id="saldo">
     <h2><a href="#saldo">Reconcile a turn before tuning prices</a></h2>
-    <div class="origem"><a href="/design#sellers-2">Sellers 2</a> <a href="/design#sellers-8">Sellers 8</a> <a href="/design#swink-3">Swink 3</a> <a href="/design#swink-9">Swink 9</a></div>
+    <div class="origem"><a href="/design/sellers-2">Read Sellers 2 →</a> <a href="/design/sellers-8">Read Sellers 8 →</a> <a href="/design/swink-3">Read Swink 3 →</a> <a href="/design/swink-9">Read Swink 9 →</a></div>
 
     <div class="trecho"><h3>From the reading</h3><p data-parte="ideia">A stock is measured in units. Production and demand are rates per turn. The accounting boundary determines what can go missing.</p></div>
     <div class="trecho"><h3>Try it</h3><p data-parte="fazer">Count stock inside the workshop. End = start + production − demand served − purchase − overflow. Track unmet demand separately. At 8 + 4 − 4 − 6 − 0, B closes with 2. Show the pending machine and its first productive turn before asking for another purchase.</p></div>
@@ -116,10 +117,11 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
     <aside aria-label="Related work"><p><a href="https://machinations.io/docs/framework-basics">Machinations ↗</a> · The diagram notation distinguishes sources, pools, sinks and resource connections.</p><p><a href="https://www.gdcvault.com/play/1026465/Macroeconomics-of-a-Game">Daryna Yemeliantseva · GDC 2019 ↗</a> · The session frames inflation as a game economy problem. Our workshop has no market or price level.</p></aside>
     <div class="recursos"><a href="/design/economia#ensaio">Workshop ledger ↗</a><a href="/glossario#loop">Game cycle ↗</a></div>
     <p class="proxima">Next question → <a href="/design/economia#ciclos">Find the path back to the cause</a></p>
+    <div class="origem"><a href="/design#sellers-2">Book index · Sellers 2</a> <a href="/design#sellers-8">Book index · Sellers 8</a> <a href="/design#swink-3">Book index · Swink 3</a> <a href="/design#swink-9">Book index · Swink 9</a></div>
   </article>
 <article id="ciclos">
     <h2><a href="#ciclos">Find the path back to the cause</a></h2>
-    <div class="origem"><a href="/design#sellers-2">Sellers 2</a> <a href="/design#sellers-7">Sellers 7</a> <a href="/design#swink-11">Swink 11</a></div>
+    <div class="origem"><a href="/design/sellers-2">Read Sellers 2 →</a> <a href="/design/sellers-7">Read Sellers 7 →</a> <a href="/design/swink-11">Read Swink 11 →</a></div>
 
     <div class="trecho"><h3>From the reading</h3><p data-parte="ideia">Distinguish changes inside the world, the player’s revised prediction, their next action and the designer’s next revision. Each cycle answers a different question from the engine update loop.</p></div>
     <div class="trecho"><h3>Try it</h3><p data-parte="fazer">Use the workshop. Machines → more output → enough stock to buy → more machines is reinforcement. A constant surplus yields a straight line until the cap. For balancing feedback, try a separate paper rule that orders only the shortfall below a target of 8.</p></div>
@@ -128,6 +130,7 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
 
     <div class="recursos"><a href="/design/economia#ensaio">Workshop ledger ↗</a><a href="/glossario#loop">Game cycle ↗</a></div>
     <p class="proxima">Next question → <a href="/design/sorte#preco">Price the next choice</a></p>
+    <div class="origem"><a href="/design#sellers-2">Book index · Sellers 2</a> <a href="/design#sellers-7">Book index · Sellers 7</a> <a href="/design#swink-11">Book index · Swink 11</a></div>
   </article></div>
       </div>
       <footer><a href="/design">← Game design and engineering</a></footer></main>
