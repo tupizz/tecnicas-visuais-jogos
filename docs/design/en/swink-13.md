@@ -28,8 +28,8 @@ The 240 ms press clears it by 30 cm.](salto.svg)
 
 | Release | Height then | Upward speed | Range |
 | --- | --- | --- | --- |
-| 60 ms | 0.342 m | 2.7 m/s | 2.12 m |
-| 240 ms | 1.152 m | 1.8 m/s | 2.80 m |
+| 60 ms | 0.342 m | 2.7 m/s | 2.12 m |
+| 240 ms | 1.152 m | 1.8 m/s | 2.80 m |
 
 ## Design decision
 

@@ -27,12 +27,12 @@ export const tabelas={
       .map((evento,i)=>[evento,cedo[i],tarde[i]])
   ],
   'sellers-9':[
-    [l('4 misses in 16 tries','4 falhas em 16 tentativas'),l('First 4','Primeiras 4'),l('Anywhere','Em qualquer ponto')],
+    [l('4 consecutive misses in 16 tries','4 falhas seguidas em 16 tentativas'),l('First 4','Primeiras 4'),l('Anywhere','Em qualquer ponto')],
     [l('Every fourth try','A cada 4 tentativas'),'0%','0%'],
     [l('Independent draws','Sorteios independentes'),fmt(100*seca.inicio,1)+'%',fmt(100*seca.qualquer,1)+'%']
   ],
   'swink-7':[
-    [l('Brake','Freio'),l('Press','Toque'),l('Glide','Frenagem'),l('Stop','Parada')],
+    [l('Brake','Freio'),l('Press','Toque'),l('Braking time','Frenagem'),l('Stop','Parada')],
     ...[8,4].map(freio=>{
       const m=pista({gesto:750,atraso:0,parede:16,freio});
       return [freio+' m/s²','750 ms',fmt((m.tempo-750)/1000,1)+' s',m.fim+' m'];
@@ -42,7 +42,7 @@ export const tabelas={
     [l('Release','Soltar'),l('Height then','Altura'),l('Upward speed','Velocidade vertical'),l('Range','Alcance')],
     ...[60,240].map(ms=>{
       const {h,v,x}=salto(ms);
-      return [ms+' ms',fmt(h,3)+' m',fmt(v,1)+' m/s',fmt(x)+' m'];
+      return [ms+'\u00a0ms',fmt(h,3)+' m',fmt(v,1)+' m/s',fmt(x)+' m'];
     })
   ]
 };

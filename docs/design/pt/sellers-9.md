@@ -21,7 +21,7 @@ Se 60% usarem dardos e só 10% usarem brocas, o escudo vence 60% e perde 10%.
 As regras continuam iguais.
 Mudou a frequência dos adversários.
 
-| 4 falhas em 16 tentativas | Primeiras 4 | Em qualquer ponto |
+| 4 falhas seguidas em 16 tentativas | Primeiras 4 | Em qualquer ponto |
 | --- | --- | --- |
 | A cada 4 tentativas | 0% | 0% |
 | Sorteios independentes | 31,6% | 90,4% |

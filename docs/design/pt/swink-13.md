@@ -28,8 +28,8 @@ Com 240 ms, a esfera pousa 30 cm além dela.](salto.svg)
 
 | Soltar | Altura | Velocidade vertical | Alcance |
 | --- | --- | --- | --- |
-| 60 ms | 0,342 m | 2,7 m/s | 2,12 m |
-| 240 ms | 1,152 m | 1,8 m/s | 2,80 m |
+| 60 ms | 0,342 m | 2,7 m/s | 2,12 m |
+| 240 ms | 1,152 m | 1,8 m/s | 2,80 m |
 
 ## Decisão de projeto
 

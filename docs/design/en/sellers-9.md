@@ -21,7 +21,7 @@ If 60% bring darts and only 10% bring drills, the shield wins 60% and loses 10%.
 The rules stayed fixed.
 Exposure changed.
 
-| 4 misses in 16 tries | First 4 | Anywhere |
+| 4 consecutive misses in 16 tries | First 4 | Anywhere |
 | --- | --- | --- |
 | Every fourth try | 0% | 0% |
 | Independent draws | 31.6% | 90.4% |

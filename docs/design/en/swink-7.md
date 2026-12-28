@@ -22,7 +22,7 @@ Speed reaches 8 m/s in 0.5 s and holds for 0.25 s with no decay.
 The car travels 2 m while accelerating and 2 m at top speed.
 Put the wall at 16 m so it cannot hide the end of braking.
 
-| Brake | Press | Glide | Stop |
+| Brake | Press | Braking time | Stop |
 | --- | --- | --- | --- |
 | 8 m/s² | 750 ms | 1.0 s | 8 m |
 | 4 m/s² | 750 ms | 2.0 s | 12 m |
