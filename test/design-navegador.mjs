@@ -115,6 +115,8 @@ async function fluxo(width){
     await p.keyboard.down('Space');
     await p.waitForTimeout(80);
     await p.keyboard.up('Space');
+    conferir('soltar apaga a instrução de soltar',
+      (await p.locator('.medidas').textContent()).includes('Solte para frear'),false);
     const duracao=Number(await p.inputValue('#gesto'));
     conferir('tecla repetida mantém o gesto',duracao>=200&&duracao<=1500,true);
     await acao('#zerar');

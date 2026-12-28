@@ -147,6 +147,7 @@ function garagem(){
     cancelar();
     campo('gesto').value=duracao;
     preparar(ler());
+    medidas.textContent=l('Released after ','Comando encerrado em ')+num(duracao,0)+' ms';
     tocar(inicio);
   }
   function pressionar(chave){
@@ -189,6 +190,7 @@ function garagem(){
   campo('repetir').onclick=()=>{
     cancelar();
     preparar(ler());
+    medidas.textContent=l('Replaying ','Repetindo ')+num(config.gesto,0)+' ms';
     tocar(performance.now());
   };
   return atualizar;
