@@ -45,6 +45,3 @@ export function relacionadas(link){
   return praticas.filter(p=>p.ligacoes.includes(link)).map(p=>
     `<a href="/design/${p.rota}#${p.id}">${p.nome} ↗</a>`).join(' ');
 }
-export function chaves(r){
-  return capitulos.filter(c=>porId(c.alvo).rota===r.id).map(c=>cap(c).toLowerCase()+'#'+c.alvo).join('|');
-}

@@ -1,17 +1,19 @@
-import {listar} from './lab/indice.js';
-import {observar} from './lab/painel.js';
+
+
 const pt=document.documentElement.lang==='pt-BR', raiz=pt?'/pt':'';
 const l=(en,br)=>pt?br:en;
 const um=s=>document.querySelector(s);
 const lista=s=>[...document.querySelectorAll(s)];
 const campo=um('.busca'), area=um('#area'), custo=um('#custo'), objetivo=um('#objetivo');
 const limpar=um('#limpar'), contador=um('#contador'), home=!!objetivo;
-const filtros=home?[objetivo,area,custo]:[area];
+const tipo=um('#tipo');
+const {listar}=home?{}:await import('./lab/indice.js');
+const filtros=home?[tipo,objetivo,area,custo]:[area];
 const normalizar=s=>s.normalize('NFD').replace(/\p{Diacritic}/gu,'').toLowerCase()
   .replace(/[^a-z0-9]+/g,' ').trim();
 const semPeso=new Set('a o as os um uma ao de da do das dos em no na nos nas por para com se que e ou como jogo meu minha quero esta fica adicionar implementar reduzir corrigir resolver otimizar mantendo the an of in on to for with my i is are and or it its when while how game want add fix reduce optimize keep keeping'.split(' '));
 const sinonimos={
-  grama:'capim',raizes:'raiz',fixas:'fixa',presas:'fixa',
+  sombras:'sombra',grama:'capim',raizes:'raiz',fixas:'fixa',presas:'fixa',
   chao:'piso',pisca:'piscando',piscam:'piscando',tremendo:'treme',cintilando:'cintila',
   travando:'trava',travamento:'trava',travamentos:'trava',engasga:'trava',lentidao:'lento',
   mata:'floresta',bosque:'floresta',arvores:'arvore',shaders:'shader',vertices:'vertice',fragmentos:'fragmento',
@@ -43,14 +45,15 @@ function pontuar(termos,titulo,detalhe) {
   if(termos.every(x=>(titulo+' '+detalhe).includes(x)))return 30+termos.filter(x=>palavras.includes(x)).length;
   return 0;
 }
-const glossario=lista(home?'.acertos a':'.verbetes details').map(el=>({
-  el,id:el.dataset.termo||el.id,grupo:el.parentElement,titulo:ajustar(home?el.textContent:el.querySelector('summary').textContent),
+const glossario=lista('.verbetes details').map(el=>({
+  el,id:el.id,grupo:el.parentElement,titulo:ajustar(el.querySelector('summary').textContent),
   outro:ajustar(el.dataset.outro),detalhe:ajustar(el.dataset.chaves),
-  contexto:home?'':ajustar(el.querySelector('.conceito').textContent)
+  contexto:ajustar(el.querySelector('.conceito').textContent)
 }));
-const fichas=lista('.card').map(el=>({
-  el,id:el.id.slice(2),titulo:ajustar(el.querySelector('h3 a').textContent+' '+el.querySelector('small').textContent),
-  outro:ajustar(el.dataset.outro),detalhe:ajustar(el.textContent+' '+el.dataset.busca+' '+el.dataset.outro)
+const acervo=lista('.cards>article').map(el=>({
+  el,id:el.id.replace(/^(t|hit)-/,''),kind:el.dataset.kind,
+  titulo:ajustar(el.querySelector('h3').textContent),outro:ajustar(el.querySelector('small').textContent),
+  detalhe:ajustar(el.textContent+' '+el.dataset.chaves),caps:el.dataset.caps?.split(' ')||[]
 }));
 const exemplos=[
   ['matsynth',l('Matsynth materials','Materiais do Matsynth'),['matsynth','mat','synth','material','materiais','piso','casca','materials','floor','bark'],['pbr','normal','parallax','deslocamento','veios','ruido','desgaste','splat'],['pbr','normal','aspereza','mascara','semente','uv','mipmaps']],
@@ -91,52 +94,108 @@ function resultados(termos,inicio){
   const exemplo=exemplos.find(([,,palavras])=>termos.length &&
     termos.some(p=>palavras.slice(0,2).includes(p))&&termos.every(p=>palavras.includes(p)));
   const [,,,prioridade,destaques]=exemplo||[];
+  if(home)return pesquisar(termos,prioridade,destaques,exemplo);
   const relevantes=glossario.map(t=>({...t,pontos:pontos(termos,t,destaques)}))
-    .filter(t=>t.pontos&&(home||!area.value||area.value===t.el.dataset.area))
+    .filter(t=>t.pontos&&(!area.value||area.value===t.el.dataset.area))
     .sort((a,b)=>b.pontos-a.pontos);
-  if(!home){
-    const painel=um('#correspondencias');
-    if(!termos.length&&painel.childElementCount){
-      for(const t of glossario)t.grupo.append(t.el);
-    }
-    exibir(relevantes,glossario,termos.length?painel:null);
-    for(const s of lista('.verbetes section'))s.hidden=!s.querySelector('details:not([hidden])');
-    listar(relevantes,!!termos.length||!!area.value,inicio);
-    return relevantes.length;
+  const painel=um('#correspondencias');
+  if(!termos.length&&painel.childElementCount){
+    for(const t of glossario)t.grupo.append(t.el);
   }
+  exibir(relevantes,glossario,termos.length?painel:null);
+  for(const s of lista('.verbetes section'))s.hidden=!s.querySelector('details:not([hidden])');
+  listar(relevantes,!!termos.length||!!area.value,inicio);
+  return relevantes.length;
+}
+
+// Match complete word sets, so an unrelated sentence containing "money" is not a diagnosis.
+const problemas=[
+  ['economia','economy economia dinheiro moedas moeda gold coins money cash', 'infinito infinita infinitas infinitos demais sobra sobram cresce dispara nunca acaba sem fim unlimited infinite endless much too keeps piling up runs away never ends', ['ciclos','saldo']],
+  ['atraso','stop stopping brake braking brakes delay lag parar para frear freio demora desliza derrapa atraso',
+    'slow takes too long character player car avatar movement control controls input respond slippery slides sliding keeps moving after release button buttonup late won t doesn personagem jogador carro muito demorar lento solto soltar botao continua andando comando responder resposta rapido demora pra parar', ['freio','previsao']],
+  ['salto','pulo pula pouso jump landing','wrong off feels miss missing short high far floaty character player erro errar erra alto baixo curto longe ruim personagem jogador plataforma plataforma flutua', ['margem']],
+  ['t-sombra','sombra shadow','serrilhada serrilhadas serrilhado dente dentes serra quadrada tremida pixelada jagged pixelated blocky edge rough stair stepped look looks', ['t-pcss','term-pcf','term-pcss']],
+  ['sorte','reward loot drops premio recompensa rng sorte','rare raro demora aparece never long wait too takes losing streak azar sequencia falhas', ['serie']],
+  ['contato','impacto golpe pancada hit impact','fraco fraca sem peso parece weak feels feel no feedback', ['peso']]
+].map(([id,principais,extras,mais])=>[id,principais.split(' '),extras.split(' '),mais]);
+function diagnostico(termos){
+  const caso=problemas.find(([,inicio,extra])=>termos.some(t=>inicio.includes(t))&&termos.every(t=>inicio.includes(t)||extra.includes(t)));
+  return caso?[caso[0],...caso[3]]:[];
+}
+function pesquisar(termos,prioridade,destaques,exemplo){
   const ids=objetivo.selectedOptions[0].dataset.ids?.split(' ')||[];
-  const grupo=fichas.filter(({el,id})=>(!area.value||el.classList.contains('c-'+area.value))&&
-    (!custo.value||custo.value===el.dataset.custo)&&(!ids.length||ids.includes(id)));
+  const visuais=objetivo.value||area.value||custo.value;
+  const modo=visuais?'visual':tipo.value;
+  const consulta=termos.join(' ');
+  const chave=ajustar(campo.value).replace(/\b(chapter|ch|capitulo|cap)\b/g,'').replace(/\s+/g,' ').trim();
+  const capitulo=chave.match(/^(?:steve |michael )?(swink|sellers) *(\d+)$/);
+  const destaque=diagnostico(termos);
+  const ordem=[];
   const conexoes=new Map();
-  const acertos=[];
-  if(termos.length)for(const t of relevantes){
-    const ligadas=t.el.dataset.ids.split(' ').filter(id=>grupo.some(g=>g.id===id));
-    if(!ligadas.length)continue;
-    acertos.push(t);
-    for(const id of ligadas)if(!conexoes.has(id))conexoes.set(id,t.pontos/2);
+  const peso=item=>{
+    const {id,kind,el,caps}=item;
+    if(capitulo)return caps.includes(capitulo.slice(1).join('-'))?300:0;
+    if(!termos.length)return 1;
+    if(kind==='book'&&consulta.length>1&&(item.titulo.includes(consulta)||item.detalhe.includes(consulta)))return 290;
+    if(kind==='lab'&&id==='matsynth'&&exemplo?.[0]==='matsynth')return 290;
+    const indice=destaque.indexOf(kind==='visual'?'t-'+id:id);
+    if(indice!==-1)return 250-indice;
+    if(kind==='term')return pontos(termos,{...item,id:el.dataset.termo},destaques);
+    if(kind==='visual'){
+      if(prioridade?.includes(id))return 150-prioridade.indexOf(id);
+      if(consulta===id)return 125;
+      return Math.max(consulta==='ao'?0:nota(termos,item),prioridade?0:conexoes.get(id)||0);
+    }
+    const valor=nota(termos,item);
+    return valor&&kind==='lab'?valor+10:valor;
+  };
+  // Collect related techniques only after matching the terms. A term is a result in its own right.
+  for(const item of acervo){
+    if(item.kind!=='term')continue;
+    const valor=peso(item);
+    if(!valor)continue;
+    if(termos.length)for(const id of item.el.dataset.ids.split(' ')){
+      conexoes.set(id,Math.max(conexoes.get(id)||0,valor/2));
+    }
+    if(modo==='term'||modo==='lab'||(!modo&&termos.length))ordem.push({...item,pontos:valor});
   }
-  const ordem=grupo.map(t=>{
-    const consulta=termos.join(' ');
-    const direto=consulta===t.id?120:consulta==='ao'?0:nota(termos,t);
-    const pontos=prioridade ? (prioridade.includes(t.id)?130-prioridade.indexOf(t.id):direto) :
-      Math.max(direto,conexoes.get(t.id)||0);
-    return {...t,pontos};
-  }).filter(t=>t.pontos).sort((a,b)=>b.pontos-a.pontos||ids.indexOf(a.id)-ids.indexOf(b.id));
-  exibir(ordem,fichas,um('.cards'));
-  exibir(acertos.slice(0,3),glossario,um('.acertos'));
-  const primeiro=ordem[0];
-  const sugerido=exemplo?.[0]||(primeiro?.pontos>=80?primeiro.id:acertos[0]?.el.dataset.pedido)||primeiro?.id;
+  for(const item of acervo){
+    const {id,kind,el}=item;
+    if(kind==='term'||(modo&&kind!==modo)||(!modo&&!termos.length&&kind!=='visual'))continue;
+    if(kind==='visual'&&((area.value&&!el.classList.contains('c-'+area.value))||
+      (custo.value&&custo.value!==el.dataset.custo)||(ids.length&&!ids.includes(id))))continue;
+    const valor=peso(item);
+    if(valor)ordem.push({...item,pontos:valor});
+  }
+  ordem.sort((a,b)=>b.pontos-a.pontos||Number(b.kind==='lab')-Number(a.kind==='lab')||ids.indexOf(a.id)-ids.indexOf(b.id));
+  exibir(ordem,acervo,um('.cards'));
+  const primeiro=ordem.find(t=>t.kind==='visual');
   const convite=um('.convite');
-  convite.hidden=!sugerido||!ordem.length;
+  convite.hidden=!termos.length||!primeiro;
   if(!convite.hidden){
-    convite.href=raiz+'/prompts#'+sugerido;
-    convite.textContent=l('Build a prompt','Montar prompt')+' · '+(exemplo?.[1]||ordem[0].el.querySelector('h3 a').textContent)+' →';
-    if(!exemplo&&sugerido!==ordem[0].id)convite.textContent=l('Build a prompt','Montar prompt')+' · '+acertos[0].el.dataset.nome+' →';
+    convite.href=raiz+'/prompts#'+(exemplo?.[0]||primeiro.id);
+    convite.textContent=l('Build a prompt','Montar prompt')+' ↗';
   }
-  um('.todos').hidden=!acertos.length;
-  um('.todos').href=raiz+'/glossario#q='+encodeURIComponent(campo.value.trim());
-  um('#sugestoes').hidden=!termos.length||!ordem.length;
+  um('#inicio').hidden=!!modo||!!termos.length;
+  um('#estimativa').hidden=!primeiro;
+  um('.cartas').hidden=!!termos.length||!!modo&&modo!=='visual';
+  um('.cards').classList.toggle('linhas',!!termos.length||!!modo&&modo!=='visual');
+  um('#vazio').hidden=!!ordem.length||!!modo;
   return ordem.length;
+}
+function atualizarFiltros(){
+  const box=um('#ativos>div');
+  box.replaceChildren();
+  for(const f of filtros.filter(f=>f.value)){
+    const b=document.createElement('button');
+    b.type='button';
+    b.dataset.remove=f.id;
+    const nome=f.selectedOptions[0].textContent;
+    b.textContent=nome+' ×';
+    b.setAttribute('aria-label',l('Remove ','Remover ')+nome);
+    b.onclick=()=>{f.value='';filtrar();campo.focus()};
+    box.append(b);
+  }
 }
 function filtrar(salvar=true) {
   const valor=campo.value.trim();
@@ -147,45 +206,42 @@ function filtrar(salvar=true) {
   if(valor)params.set('q',valor);
   for(const f of filtros)if(f.value)params.set(f.id,f.value);
   limpar.hidden=!params.size;
-  um('.guia-mat').hidden=!!params.size&&!/mat\s*synth/.test(ajustar(valor));
   if(home){
-    const guia=um('.entrada');
-    let achados=0;
-    const consulta=ajustar(valor).replace(/\b(chapter|ch|capitulo|cap) /,'');
-    for(const link of guia.querySelectorAll('[data-chaves]')){
-      const palavras=ajustar(link.dataset.chaves+' '+link.dataset.nome).split(' ');
-      const capitulos=link.dataset.indice.split('|');
-      const capitulo=capitulos.find(c=>c.split('#')[0]===consulta);
-      link.setAttribute('href',link.getAttribute('href').split('#')[0]+(capitulo?'#'+capitulo.split('#')[1]:''));
-      const livro=capitulos.some(c=>c.split(' ')[0]===consulta);
-      const bate=capitulo||livro||termos.length&&termos.every(t=>palavras.some(p=>p.startsWith(t)));
-      link.hidden=params.size?!bate:!link.dataset.lab;
-      link.textContent=params.size?link.dataset.nome:link.dataset.curto;
-      if(bate)achados++;
-    }
-    guia.hidden=!!params.size&&!achados;
-    guia.classList.toggle('achados',!!achados);
-    um('#exemplos').hidden=!!params.size;
-    um('#explorar').hidden=!!params.size;
-    observar(params.size?null:um('.laboratorio'));
+    const pagina=tipo.value==='visual'?'visual':tipo.value==='lab'?'lab':tipo.value==='term'?'engineering':'explore';
+    const ativo=um('[data-page="'+pagina+'"]');
+    for(const a of lista('[data-page]'))a.removeAttribute('aria-current');
+    ativo.setAttribute('aria-current','page');
+    um('h1').textContent=ativo.textContent;
+    atualizarFiltros();
+    const unidade=params.size?l('result','resultado')+(n>1?'s':''):l('visual techniques','técnicas visuais');
+    contador.textContent=n?n+' '+unidade:filtros.some(f=>f.value)?
+      l('No matches with these filters.','Nada com estes filtros.'):l('No results','Sem resultados');
+  }else{
+    um('.guia-mat').hidden=!!params.size&&!/mat\s*synth/.test(ajustar(valor));
+    contador.textContent=n?n+' '+l('term','termo')+(n>1?'s':''):l('No results. Try another term or remove a filter.','Sem resultados. Tente outro termo ou remova um filtro.');
   }
-  const item=home?l('technique','técnica'):l('term','termo');
-  contador.textContent=n?n+' '+item+(n>1?'s':''):l('No results. Try another term or remove a filter.','Sem resultados. Tente outro termo ou remova um filtro.');
-  if(home&&!n&&um('.entrada.achados'))contador.textContent=l('No matching graphics techniques.','Nenhuma técnica visual correspondente.');
   if(salvar)history.replaceState({passos:history.state?.passos||0},'',location.pathname+(params.size?'#'+params:''));
 }
 function carregar(){
   const chave=location.hash.slice(1);
   const params=new URLSearchParams(chave);
+  if(home&&chave==='visual')params.set('tipo','visual');
+  if(home&&chave==='engenharia')params.set('tipo','term');
+  if(home&&chave==='laboratorio')params.set('tipo','lab');
   campo.value=(params.get('q')||'').slice(0,150);
   for(const f of filtros)f.value=[...f.options].some(o=>o.value===params.get(f.id))?params.get(f.id):'';
   filtrar(false);
   const alvo=document.getElementById(chave);
+  if(home&&['visual','laboratorio','engenharia','explorar'].includes(chave))scrollTo(0,0);
   if(home&&alvo?.matches('details'))alvo.open=true;
+  if(home&&chave==='cenas'){
+    um('#menu [aria-current]')?.removeAttribute('aria-current');
+    um('[data-page=scenes]').setAttribute('aria-current','page');
+  }
   if(home&&alvo?.matches('.card,details,#cenas,#situacoes,#tecnicas'))alvo.scrollIntoView();
   if(history.state?.volta){
     const {y,foco,abertos}=history.state.volta;
-    for(const id of abertos)document.getElementById(id).open=true;
+    for(const id of abertos)if(document.getElementById(id))document.getElementById(id).open=true;
     document.getElementById(foco)?.querySelector('summary,a')?.focus({preventScroll:true});
     scrollTo(0,y);
   }
@@ -197,7 +253,7 @@ limpar.addEventListener('click',()=>{
   campo.focus();
 });
 campo.addEventListener('input',()=>filtrar());
-for(const f of filtros)f.addEventListener('change',()=>filtrar());
+if(!home)area.addEventListener('change',()=>filtrar());
 document.addEventListener('keydown',e=>{
   if(e.key==='/'&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!e.target.matches('input,select,textarea')){
     e.preventDefault();
@@ -213,17 +269,34 @@ document.addEventListener('click',e=>{
     abrirAncora(link.hash);
     return;
   }
-  const foco=link.closest('.card,details')?.id;
+  const foco=link.closest('article,details')?.id;
   const abertos=lista('details[id][open]').map(d=>d.id);
   history.replaceState({...history.state,volta:{y:scrollY,foco,abertos}},'',location.href);
 });
 function abrirAncora(hash){
   carregar();
-  if(hash.startsWith('#q='))campo.focus({preventScroll:true});
+  if(hash.startsWith('#q=')){scrollTo(0,0);campo.focus({preventScroll:true})}
   else document.getElementById(hash.slice(1))?.querySelector('summary,a')?.focus({preventScroll:true});
 }
 window.addEventListener('hashchange',carregar);
 window.addEventListener('pageshow',e=>{if(e.persisted)carregar()});
-for(const link of lista('.entrada [data-chaves]'))link.dataset.curto=link.textContent;
+if(home){
+  const painel=um('#filtros');
+  campo.addEventListener('keydown',e=>{
+    if(e.key==='Enter')um('.cards>article:not([hidden]) a')?.click();
+  });
+
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape'&&painel.open){painel.open=false;painel.querySelector('summary').focus()}
+  });
+  tipo.addEventListener('change',()=>{
+    if(tipo.value!=='visual')for(const f of [objetivo,area,custo])f.value='';
+    filtrar();
+  });
+  for(const f of [objetivo,area,custo])f.addEventListener('change',()=>{
+    if(f.value&&tipo.value!=='visual')tipo.value='';
+    filtrar();
+  });
+}
 carregar();
 for(const controle of [campo,...filtros])controle.disabled=false;

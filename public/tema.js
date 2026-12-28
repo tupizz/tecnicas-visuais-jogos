@@ -51,3 +51,21 @@
     });
   });
 })();
+document.addEventListener('DOMContentLoaded',()=>{
+  const menu=document.querySelector('[aria-controls=menu]');
+  const aberto=()=>menu.getAttribute('aria-expanded')==='true';
+  const fechar=()=>menu.setAttribute('aria-expanded','false');
+  menu.onclick=()=>menu.setAttribute('aria-expanded',String(!aberto()));
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape'&&aberto()){fechar();menu.focus()}
+  });
+  document.addEventListener('click',e=>{if(!menu.contains(e.target))fechar()});
+  function selecionar(){
+    if(!document.querySelector('#capitulos'))return;
+    const id=location.hash?'books':'design';
+    document.querySelector('#menu [aria-current]')?.removeAttribute('aria-current');
+    document.querySelector('[data-page="'+id+'"]').setAttribute('aria-current','page');
+  }
+  window.addEventListener('hashchange',selecionar);
+  selecionar();
+});

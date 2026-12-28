@@ -1,17 +1,15 @@
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import {
-  idioma, l, lang, cenas, oficina, exercicios, extras, DETALHES, TECNICAS, SITUACOES, GENEROS, EXTRAS, PESOS, ids,
-  outraFicha, outrosUsos
+  idioma, l, lang, cenas, oficina, exercicios, extras, DETALHES, TECNICAS, SITUACOES, GENEROS, EXTRAS, PESOS, ids
 } from './src/textos.js';
-import { acoes, cabecalho, descoberta, destaque, editor, glossario, termosDaFicha, voltar } from './src/guia.js';
-import { aprofundar, busca, galeria, leituras, miniatura, outras, paginaCena, prancha, videoCena } from './src/paginas.js';
+import { acoes, cabecalho, descoberta, editor, glossario, termosDaFicha, voltar } from './src/guia.js';
+import { aprofundar, galeria, leituras, outras, paginaCena, prancha, videoCena } from './src/paginas.js';
 import fs from 'node:fs';
 import { guias } from './src/design/guia.js';
 import { documentar } from './src/design/markdown.js';
-import { chaves } from './src/design/leitura.js';
-import { entrada } from './src/design/rotas.js';
-
+import { marca, simbolos } from './src/navegacao.js';
+import { problemas, resultados } from './src/biblioteca.js';
 // One run per language. English goes to public/ and Portuguese to public/pt/.
 if (!process.env.IDIOMA) {
   for (const IDIOMA of ['en','pt']) {
@@ -20,7 +18,7 @@ if (!process.env.IDIOMA) {
   process.exit();
 }
 const { matsynth } = await import(l('./src/en/','./src/')+'guia-matsynth.js');
-const titulo = l('Visual techniques for games','Técnicas visuais para jogos');
+const titulo = marca;
 
 const fonte = nome => fs.readFileSync(new URL('src/'+nome,import.meta.url),'utf8');
 const chips=s=>s.split(' ').map(k=>`<a class="chip" href="#t-${k}">${ids[k][2]}</a>`).join('');
@@ -46,14 +44,16 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
 ${fonte('cenas.css')}
 </style><link rel="stylesheet" href="/guia.css"><script src="/tema.js"></script></head><body><main class="biblioteca">
 ${cabecalho('/')}
-<h1>${titulo}</h1>
+${simbolos}
+<h1 id="explorar">${l('Explore','Explorar')}</h1>
 ${descoberta}
-${entrada(chaves)}
-<section id="explorar">${destaque}<h2>${l('Explore by scene','Explorar por cena')}</h2>
-${galeria}</section>
-<div class="resultado" id="lista"><h2 id="contador" role="status">${TECNICAS.length} ${l('techniques','técnicas')}</h2>
-<p class="mu">${l('Estimated on phones · “Saves” can free up resources.','Estimativa no celular · “Alivia” pode poupar recursos.')}</p></div>
-<div class="cards">${TECNICAS.map(d=>`<article class="card c-${d[1]}" id="t-${d[0]}" data-custo="${d[6]}" data-busca="${busca(d[0])} ${outrosUsos(d[0])}" data-outro="${outraFicha(d[0])}"><a class="im" href="/t/${d[0]}" aria-label="${l('How it works','Como funciona')}: ${d[2]}">${miniatura(d[0],d[2])}</a><div class="hd"><h3><a href="/t/${d[0]}">${d[2]}</a><small>${d[3]}</small></h3><span class="pe ${PESOS[d[6]][1]}">${PESOS[d[6]][0]}</span></div><dl><dt>Use</dt><dd>${d[4]}</dd><dt>${l('Avoid','Evite')}</dt><dd>${d[5]}</dd><dt>${l('Games','Jogos')}</dt><dd>${d[7]}</dd></dl><a class="mais" href="/t/${d[0]}">${l('How it works','Como funciona')}</a><a class="atalho-prompt" href="/prompts#${d[0]}">Prompt</a></article>`).join('')}</div>
+<div id="inicio">${problemas}
+<section class="galeria"><h2>${l('Explore by scene','Explorar por cena')}</h2>${galeria}</section></div>
+<div id="visual"><div class="resultado" id="lista"><h2 id="contador" role="status">${TECNICAS.length} ${l('visual techniques','técnicas visuais')}</h2>
+<a class="convite" hidden></a></div>
+<div id="vazio" hidden><p>${l('Try a shorter phrase or check the spelling.','Tente uma frase mais curta ou confira a grafia.')}</p></div>
+<div id="laboratorio"><div id="engenharia">${resultados}</div></div></div>
+<p class="mu" id="estimativa">${l('Estimated on phones. “Saves” can free up resources.','Estimativa no celular. “Alivia” pode poupar recursos.')}</p>
 <div class="cartas">
 <details id="situacoes"><summary>${l('Which one to use in each situation','Qual usar em cada situação')}</summary>
 <table class="st"><thead><tr><th style="width:27%">${l('The problem','O problema')}</th><th>Use</th><th style="width:30%">${l('Does not solve','Não resolve')}</th></tr></thead><tbody>${SITUACOES.map(s=>`<tr><td>${s[0]}</td><td>${chips(s[1])}</td><td data-l="${l('Does not solve','Não resolve')}" class="mu">${s[2]}</td></tr>`).join('')}</tbody></table></details>
@@ -91,7 +91,7 @@ dl{margin:0;display:grid;grid-template-columns:58px 1fr;gap:8px 10px}dt{color:va
 .cap{margin:8px 0 0}.nav{display:flex;justify-content:space-between;gap:20px;margin-top:40px;padding-top:18px;border-top:1px solid var(--border);font-weight:600}.nav a:last-child{text-align:right}
 @media(min-width:860px){.g2{grid-template-columns:1fr 1fr}}
 ${fonte('ficha.css')}
-</style><link rel="stylesheet" href="/guia.css"><script src="/tema.js"></script></head><body><main>${cabecalho()}<nav class="voltar">${voltar('/#t-'+id,l('All techniques','Todas as técnicas'))}<a class="topo" href="/prompts#${id}">${l('Build a prompt','Montar prompt')} →</a></nav>
+</style><link rel="stylesheet" href="/guia.css"><script src="/tema.js"></script></head><body><main class="tecnica">${cabecalho("/#visual")}<nav class="voltar">${voltar('/#t-'+id,l('All techniques','Todas as técnicas'))}<a class="topo" href="/prompts#${id}">${l('Build a prompt','Montar prompt')} →</a></nav>
 <h1>${nome}</h1><p class="en">${en}</p>
 <div class="g2"><div>
 ${prancha(id,nome)}
@@ -121,6 +121,7 @@ function publicar(rota, conteudo) {
     saida = saida.replace(/<a ([^>]*?)href="\/(?!pt\b)([^"]*)"/g,(tudo,antes,resto) =>
       antes.includes('data-idioma') ? tudo : `<a ${antes}href="/pt/${resto}"`);
   }
+  saida=saida.replace('</head>','<link rel="stylesheet" href="/biblioteca.css"></head>');
   const arquivo = new URL(rota+'.html',pasta);
   fs.mkdirSync(new URL('.',arquivo),{recursive:true});
   fs.writeFileSync(arquivo,saida);
@@ -150,7 +151,7 @@ fs.mkdirSync(new URL('public/design/',import.meta.url),{recursive:true});
 for(const arq of ['guia.css','modelos.js','simulador.js','indice.js']){
   fs.writeFileSync(new URL('public/design/'+arq,import.meta.url),fonte('design/'+arq));
 }
-for(const arq of ['comparar.js','ilustracoes.js','comum.js','busca.js','guia.css','tema.js','matsynth.css','matsynth.js']) {
+for(const arq of ['biblioteca.css','comparar.js','ilustracoes.js','comum.js','busca.js','guia.css','tema.js','matsynth.css','matsynth.js']) {
   fs.writeFileSync(new URL('public/'+arq,import.meta.url),fonte(arq));
 }
 fs.mkdirSync(new URL('public/lab/',import.meta.url),{recursive:true});

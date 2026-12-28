@@ -101,13 +101,13 @@ pratica('vetor','terreno','glossario#quaternion','','swink-7',
    'Virar para a base ainda pode levar a sonda para longe. Uma seta de rumo sozinha pode ensinar a frear errado.']);
 
 pratica('salto','piso','prompts#pulo glossario#colisao','celeste','swink-4 swink-8',
-  ['Test both edges of a jump','Teste as duas bordas do salto'],
+  ['Test how long to hold the jump button','Teste quanto tempo segurar o botão de salto'],
   ['The Super Mario Brothers study separates gesture length from the space available to land.',
    'O estudo de Super Mario Brothers separa a duração do gesto do espaço para pousar.'],
   ['Launch a bead with fixed upward speed. On early release, halve only its remaining upward speed. Test stronger downward gravity separately. Mark the legal landing interval for the centre of the bead after subtracting its radius at both edges.',
    'Lance uma esfera com velocidade vertical fixa. Ao soltar cedo, reduza pela metade só a velocidade de subida que resta. Teste à parte uma gravidade maior na descida. Para exigir apoio total, desconte o raio de cada borda e marque o intervalo válido para o centro.'],
   ['Compare 60 and 240 ms holds on two widths. Then try a six-tick grace window after leaving and a separate six-tick queue before landing. Test at ticks 5, 6 and 7 with an inclusive boundary. Consume once and clear on respawn.',
-   'Compare toques de 60 e 240 ms em duas larguras. Depois tente tolerar seis passos após a borda e guardar o toque por seis passos antes de pousar. Com limite inclusivo, teste nos passos 5, 6 e 7. Consuma uma vez e limpe ao renascer.'],
+   'Compare toques de 60 e 240 ms em plataformas de duas larguras. Depois, permita saltar até seis passos de simulação após sair da borda. Em outro teste, guarde o comando de salto por até seis passos antes de pousar. Nos dois casos, verifique os passos 5, 6 e 7. Aceite o sexto, execute o comando uma só vez e descarte o que ficou pendente quando o personagem renascer.'],
   ['These windows change legal actions and can open shortcuts. A trail changes what the player can see.',
    'Essas janelas mudam as ações permitidas e podem abrir atalhos. Um rastro muda a leitura do movimento.']);
 
