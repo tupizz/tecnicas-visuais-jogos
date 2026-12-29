@@ -7,6 +7,7 @@ const caminhos={
   engineering:'M7 7l-5 5 5 5M17 7l5 5-5 5M14 4l-4 16',
   lab:'M9 3h6M10 3v6L4 19q-1 2 1 2h14q2 0 1-2L14 9V3M8 14h8',
   books:'M3 4q6-1 9 2 3-3 9-2v15q-6-1-9 2-3-3-9-2zM12 6v15',
+  skills:'M12 3l2.5 5 5.5.8-4 3.9.9 5.5L12 15.6 7.1 18.2l.9-5.5-4-3.9 5.5-.8Z',
   scenes:'M3 5h18v15H3zM3 10h18M10 5l-4 5M17 5l-4 5',
   glossary:'M4 4h16v16H4zM8 9h8M8 13h5',
   prompts:'M5 6l6 6-6 6m8 0h7',filter:'M3 7h10m4 0h4M3 17h4m4 0h10M13 4v6M7 14v6',
@@ -20,6 +21,7 @@ const paginas=[
   ['engineering','/#engenharia',l('Game engineering','Engenharia de jogos')],
   ['lab','/#laboratorio',l('Lab','Laboratório')],
   ['books','/livros',l('Books','Livros')],
+  ['skills','/skills','Skills'],
   ['scenes','/#cenas',l('Scenes','Cenas')],
   ['glossary','/glossario',l('Glossary','Glossário')],
   ['prompts','/prompts','Prompts']
@@ -30,7 +32,7 @@ export const navegacao=ativa=>`<a href="/" class="marca-site"><svg viewBox="0 0 
   <span>${marca}</span></a>
   <button type="button" aria-label="Menu" aria-controls="menu" aria-expanded="false">${icon('menu')}</button>
   <div id="menu">${paginas.map(([id,href,nome])=>
-    `<a href="${href}" data-page="${id}"${ativa===href||ativa.startsWith('/design/')&&id==='design'||ativa.startsWith('/livros')&&id==='books'||ativa==='/matsynth'&&id==='lab'?' aria-current="page"':''}>${icon(id)}${nome}</a>`).join('')}</div>`;
+    `<a href="${href}" data-page="${id}"${ativa===href||ativa.startsWith('/design/')&&id==='design'||ativa.startsWith('/livros')&&id==='books'||ativa.startsWith('/skills')&&id==='skills'||ativa==='/matsynth'&&id==='lab'?' aria-current="page"':''}>${icon(id)}${nome}</a>`).join('')}</div>`;
 
 // Small diagrams drawn on a shared grid. A symbol is defined once, even for long result lists.
 const desenhos={

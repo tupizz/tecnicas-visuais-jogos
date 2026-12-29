@@ -1,0 +1,308 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Data Locality, SoA e Separação Quente/Frio em Cache · Agent Skill · Biblioteca de Desenvolvimento de Jogos</title>
+<meta name="description" content="Accelerate CPU hot loops 3-10x by arranging hot per-frame fields contiguously in Structure-of-Arrays (SoA) TypedArrays aligned to 64-byte CPU cache lines, separated from cold metadata. Use whenever culling, physics, animation, particles, or instancing iterate over hundreds or thousands of items per frame."><link rel="canonical" href="https://tecnicas-visuais-jogos.vercel.app/pt/skills/data-locality-soa-cache"><link rel="alternate" hreflang="en" href="https://tecnicas-visuais-jogos.vercel.app/skills/data-locality-soa-cache"><link rel="alternate" hreflang="pt-BR" href="https://tecnicas-visuais-jogos.vercel.app/pt/skills/data-locality-soa-cache"><link rel="alternate" hreflang="x-default" href="https://tecnicas-visuais-jogos.vercel.app/skills/data-locality-soa-cache">
+<link rel="alternate" type="text/markdown" href="https://tecnicas-visuais-jogos.vercel.app/skills/data-locality-soa-cache/SKILL.md">
+<meta property="og:title" content="Data Locality, SoA e Separação Quente/Frio em Cache · Agent Skill · Biblioteca de Desenvolvimento de Jogos"><meta property="og:description" content="Accelerate CPU hot loops 3-10x by arranging hot per-frame fields contiguously in Structure-of-Arrays (SoA) TypedArrays aligned to 64-byte CPU cache lines, separated from cold metadata. Use whenever culling, physics, animation, particles, or instancing iterate over hundreds or thousands of items per frame."><meta property="og:image" content="https://tecnicas-visuais-jogos.vercel.app/og.jpg"><meta property="og:url" content="https://tecnicas-visuais-jogos.vercel.app/pt/skills/data-locality-soa-cache"><meta property="og:locale" content="pt_BR"><meta property="og:locale:alternate" content="en_US"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
+<style>
+:root{color-scheme:light dark;--background:#fff;--foreground:#171717;--muted-foreground:#5f6368;--border:#dcdee1;--secondary:#eff1f3;--secondary-foreground:#171717;--accent:#e0e4e8;--accent-foreground:#171717;--primary:#171717;--primary-foreground:#fff;--ring:#2563eb;--radius:10px}
+@media(prefers-color-scheme:dark){:root{--background:#131517;--foreground:#eceef0;--muted-foreground:#a2a8ae;--border:#2f3438;--secondary:#24282c;--secondary-foreground:#eceef0;--accent:#343a40;--accent-foreground:#fff;--primary:#eceef0;--primary-foreground:#131517;--ring:#7aa7ff}}
+main{max-width:1160px;margin:0 auto;padding:28px 18px 56px}h1{font-size:clamp(26px,6vw,38px);line-height:1.12;margin:0 0 26px;letter-spacing:-.02em;text-wrap:balance}footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--border)}
+*{box-sizing:border-box}html,body{margin:0}body{background:var(--background,#fff);color:var(--foreground,#171717);font:15px/1.45 var(--font-sans,system-ui,sans-serif)}
+h2{font-size:19px;margin:34px 0 10px;line-height:1.25}h2:first-child{margin-top:0}p{margin:0 0 12px}.mu{color:var(--muted-foreground,#666)}
+a{color:inherit;text-underline-offset:3px;text-decoration-color:var(--muted-foreground,#888)}
+table{width:100%;border-collapse:collapse}th{text-align:left;font-size:13px;font-weight:600;color:var(--muted-foreground,#666);padding:6px 12px 6px 0;border-bottom:1px solid var(--border,#ddd)}td{padding:10px 12px 10px 0;border-bottom:1px solid var(--border,#ddd);vertical-align:top}td:first-child{font-weight:600}
+.chip{display:inline-block;margin:0 5px 5px 0;padding:3px 9px;border-radius:7px;background:var(--secondary,#f0f0f0);color:var(--secondary-foreground,#171717);text-decoration:none;font-size:13.5px;font-weight:500}.chip:hover{background:var(--accent,#e5e5e5);color:var(--accent-foreground,#171717)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:26px 20px}.card{min-width:0;scroll-margin-top:12px}.card:target h3{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.mais{display:inline-block;margin-top:9px;font-weight:600;font-size:14.5px}h3 a{text-decoration:none}h3 a:hover{text-decoration:underline}.im{display:block;position:relative;border-radius:var(--radius,10px);overflow:hidden;aspect-ratio:12/5}.im img{width:100%;height:100%;display:block;object-fit:cover}.im span{position:absolute;bottom:6px;background:rgba(0,0,0,.72);color:#fff;font-size:12px;padding:1px 7px;border-radius:5px}.im .a{left:6px}.im .b{left:calc(50% + 6px)}
+.hd{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:9px 0 5px}h3{font-size:16px;margin:0;line-height:1.3}h3 small{display:block;font-weight:400;font-size:13px;color:var(--muted-foreground,#666)}
+.pe{flex:none;font-size:12.5px;font-weight:600;padding:2px 8px;border-radius:6px}.g{background:#d5efdc;color:#11512a}.y{background:#fbe9b5;color:#5f4300}.r{background:#f9d3cd;color:#7a1c10}
+dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14px}dt{color:var(--muted-foreground,#666)}dd{margin:0}
+@media(max-width:560px){.st thead{display:none}.st tr{display:block;padding:10px 0;border-bottom:1px solid var(--border,#ddd)}.st td{display:block;border:0;padding:0 0 5px}.st td[data-l]:before{content:attr(data-l) ": ";color:var(--muted-foreground,#666);font-size:13px}}
+.atalhos{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px;font-weight:600;flex-wrap:wrap}
+#cenas{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+#cenas a{text-decoration:none;display:block;line-height:1.25}
+#cenas a:hover strong{text-decoration:underline}
+#cenas img{width:100%;aspect-ratio:6/5;object-fit:cover;height:auto;display:block;border-radius:var(--radius)}
+#cenas strong{display:block;margin:9px 0 4px;text-wrap:balance}
+#cenas .mu,.etapas .mu{font-size:13px}
+#tecnicas{scroll-margin-top:18px}
+.busca{width:min(100%,520px);font:inherit;padding:11px 12px;border:1px solid var(--border);border-radius:8px;color:inherit;background:var(--background);margin:0 0 12px}
+[hidden]{display:none!important}
+.cena{max-width:924px;font-size:16px;line-height:1.48}
+.cena h1{margin-bottom:12px}
+.cena>p{max-width:660px}
+.cena>p.mu{font-size:14px}
+.etapas{padding:0;margin:24px 0 40px;list-style:none;border-bottom:1px solid var(--border)}
+.etapas li{display:grid;grid-template-columns:minmax(0,44%) minmax(0,1fr);gap:28px;align-items:center;padding:24px 0;scroll-margin-top:12px;border-top:1px solid var(--border)}
+.etapas li:target h2{text-decoration:underline;text-underline-offset:4px}
+.etapas h2{margin:4px 0 6px;font-size:21px}
+.etapas p{margin:0 0 6px}
+.etapas .link{font-size:15px;margin-right:15px;padding:6px 0;display:inline-block;font-weight:600}
+@media(max-width:700px){
+  #cenas{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}
+  #cenas a:last-child{grid-column:span 2;display:grid;grid-template-columns:calc(50% - 6px) 1fr;gap:4px 12px}
+  #cenas a:last-child img{grid-row:span 2;aspect-ratio:1.8;height:100%}
+  #cenas a:last-child strong{align-self:end;margin-top:0}
+  #cenas img{aspect-ratio:1.56;height:auto}
+  .etapas li{grid-template-columns:1fr;gap:12px}
+  .cena{padding-top:20px}
+}
+
+</style><link rel="stylesheet" href="/guia.css"><script src="/tema.js"></script><link rel="stylesheet" href="/biblioteca.css"></head><body><main class="livros-hub skill-pagina">
+<nav class="principal" aria-label="Principal">
+  <a href="/pt/" class="marca-site"><svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true">
+  <path fill="#55eaa9" d="M2 12 20 2l18 10-18 10z"/><path fill="#21996a" d="M2 15l16.5 9v14L2 29Z"/>
+  <path fill="#3bc68e" d="m38 15-16.5 9v14L38 29Z"/><path fill="#14352c" d="m10 12 10-5 10 5-10 5Z"/></svg>
+  <span>Biblioteca de Desenvolvimento de Jogos</span></a>
+  <button type="button" aria-label="Menu" aria-controls="menu" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  <div id="menu"><a href="/pt/" data-page="explore"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM16 8l-2.5 5.5L8 16l2.5-5.5Z"/></svg>Explorar</a><a href="/pt/#visual" data-page="visual"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M3 5h18v14H3zM3 16l6-6 5 5 3-3 4 4M16 8h.01"/></svg>Técnicas visuais</a><a href="/pt/design" data-page="design"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 7h14l3 11-2 1-4-4H8l-4 4-2-1zM7 10v4m-2-2h4m7-1h.01M18 13h.01"/></svg>Game Design</a><a href="/pt/#engenharia" data-page="engineering"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M7 7l-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"/></svg>Engenharia de jogos</a><a href="/pt/#laboratorio" data-page="lab"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M9 3h6M10 3v6L4 19q-1 2 1 2h14q2 0 1-2L14 9V3M8 14h8"/></svg>Laboratório</a><a href="/pt/livros" data-page="books"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M3 4q6-1 9 2 3-3 9-2v15q-6-1-9 2-3-3-9-2zM12 6v15"/></svg>Livros</a><a href="/pt/skills" data-page="skills" aria-current="page"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M12 3l2.5 5 5.5.8-4 3.9.9 5.5L12 15.6 7.1 18.2l.9-5.5-4-3.9 5.5-.8Z"/></svg>Skills</a><a href="/pt/#cenas" data-page="scenes"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M3 5h18v15H3zM3 10h18M10 5l-4 5M17 5l-4 5"/></svg>Cenas</a><a href="/pt/glossario" data-page="glossary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M4 4h16v16H4zM8 9h8M8 13h5"/></svg>Glossário</a><a href="/pt/prompts" data-page="prompts"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 6l6 6-6 6m8 0h7"/></svg>Prompts</a></div>
+<a class="idioma" data-idioma="en" href="/skills/data-locality-soa-cache" hreflang="en" title="View in English" aria-label="EN, view in English" lang="en">EN</a>
+<button type="button" data-tema aria-label="Ativar tema claro" title="Ativar tema claro">
+  <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+    <g><circle cx="12" cy="12" r="4"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/></g>
+    <path d="M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12Z"/>
+  </svg></button>
+</nav>
+
+  <nav class="voltar"><a class="topo" data-volta href="/pt/skills">← Todas as 36 Agent Skills</a><a class="topo" href="/pt/livros/padroes#data-locality">Abrir capítulo do livro →</a></nav>
+  <p class="livro-meta">
+    <span class="pe g">agentskills.io · MIT</span>
+    <span class="pe">Game Programming Patterns · Cap. 17</span>
+    <span class="pe">Memória, Cache e Alocadores</span>
+    <span class="mu">pp. 274–295</span>
+  </p>
+  <h1>Data Locality, SoA e Separação Quente/Frio em Cache</h1>
+  <p class="skill-slug-lg"><code>skills/data-locality-soa-cache/SKILL.md</code></p>
+
+  <div class="skill-toolbar">
+    <button type="button" class="cop" data-copiar="---
+name: data-locality-soa-cache
+description: &quot;Accelerate CPU hot loops 3-10x by arranging hot per-frame fields contiguously in Structure-of-Arrays (SoA) TypedArrays aligned to 64-byte CPU cache lines, separated from cold metadata. Use whenever culling, physics, animation, particles, or instancing iterate over hundreds or thousands of items per frame.&quot;
+license: MIT
+metadata:
+  author: tupizz/tecnicas-visuais-jogos
+  version: &quot;1.0.0&quot;
+  source_book: &quot;Game Programming Patterns (Robert Nystrom)&quot;
+  source_chapter: &quot;Ch. 17: Data Locality&quot;
+  source_pages: &quot;pp. 274-295&quot;
+  domain: &quot;memory&quot;
+  part: &quot;VI · Optimization Patterns&quot;
+  canonical_url: &quot;https://tecnicas-visuais-jogos.vercel.app/skills/data-locality-soa-cache&quot;
+  raw_url: &quot;https://tecnicas-visuais-jogos.vercel.app/skills/data-locality-soa-cache/SKILL.md&quot;
+---
+
+# Data Locality, SoA &amp; Hot/Cold Cache Splitting
+
+&gt; Source: **Game Programming Patterns (Robert Nystrom)** — Ch. 17 (pp. 274-295).
+&gt; Load [references/chapter.md](references/chapter.md) only if you need the full chapter section map, trade-off decisions, or extended context.
+
+## Default recommendation
+
+Split every hot entity collection into packed parallel TypedArrays (`hotBounds = Float32Array[x,y,z,r,...]`) kept dense via swap-and-pop, storing cold metadata (strings, labels, UI refs) in a separate cold array.
+
+## Workflow checklist
+
+Progress:
+- [ ] Step 1: Profile first to confirm which loop actually dominates CPU frame time (&gt; 1 ms/frame).
+- [ ] Step 2: Separate fields read every frame (&quot;hot&quot;: x, y, z, radius, flags) from fields read rarely (&quot;cold&quot;: name, address, lore, mesh refs).
+- [ ] Step 3: Pack hot fields into flat `Float32Array` / `Int32Array` / `Uint16Array` buffers (4 spheres = 64 bytes = 1 L1 cache line).
+- [ ] Step 4: Keep active elements densely packed in `[0..activeCount - 1]` using O(1) swap-and-pop on removal (avoiding `if (alive)` branches and empty holes).
+- [ ] Step 5: Replace string keys in hot `Map` lookups with packed 32-bit integer hashes.
+
+## Structural blueprint
+
+```text
+// AoS (slow): [{ x,y,z,r, name, mesh, meta }, ...] -&gt; 1 item/cache line + GC churn
+// SoA Hot/Cold (fast):
+const bounds = new Float32Array(MAX * 4); // [x,y,z,r] -&gt; 4 items per 64B cache line!
+const coldMeta = new Array(MAX);          // touched ONLY on click/inspect
+```
+
+## Gotchas &amp; LLM anti-patterns
+
+- Creating one tiny `new Float32Array(16)` per tree/entity still causes pointer chasing and tens of thousands of JS heap objects — allocate ONE large shared slab!
+- Using SoA for cold UI menus or 10 config objects hurts readability with zero measurable gain.
+- Leaving dead holes in the middle of a contiguous array wastes cache bandwidth and breaks branch prediction.
+
+## Validation loop &amp; acceptance gate
+
+1. Apply the pattern behind a clean module boundary.
+2. Run verification: Benchmark the hot culling/simulation loop with 20,000+ entities and confirm p95 CPU time drops to `&lt; 1.5 ms` with zero per-frame allocations.
+3. If the gate fails, inspect the bottleneck or failing invariant, fix it, and re-run until green.
+
+## Why this matters in the AI era
+
+LLMs default to OOP arrays of objects; activating this skill consistently delivers 3-10x CPU speedups and huge mobile GC relief.
+
+## Related library references
+
+- Full interactive chapter: https://tecnicas-visuais-jogos.vercel.app/livros/padroes#data-locality
+- Detailed chapter reference: [references/chapter.md](references/chapter.md)
+
+### Visual techniques
+- [Instanced copies](https://tecnicas-visuais-jogos.vercel.app/t/instancia.md)
+- [Hidden object culling](https://tecnicas-visuais-jogos.vercel.app/t/culling.md)
+- [Particles](https://tecnicas-visuais-jogos.vercel.app/t/particulas.md)
+- [Plant scattering](https://tecnicas-visuais-jogos.vercel.app/t/dispersao.md)
+
+### Interactive glossary labs
+- Processor (https://tecnicas-visuais-jogos.vercel.app/glossario#cpu)
+- Performance analysis (https://tecnicas-visuais-jogos.vercel.app/glossario#perfil)
+- Instanced copies (https://tecnicas-visuais-jogos.vercel.app/glossario#instancing)
+- Visibility culling (https://tecnicas-visuais-jogos.vercel.app/glossario#culling)
+">Copiar SKILL.md</button>
+    <a class="btn-sec" href="/skills/data-locality-soa-cache/SKILL.md" download="SKILL.md" data-raw>Baixar SKILL.md</a>
+    <a class="btn-sec" href="/skills/data-locality-soa-cache/SKILL.md" data-raw>SKILL.md puro</a>
+    <a class="btn-sec" href="/skills/data-locality-soa-cache/references/chapter.md" data-raw>references/chapter.md</a>
+    <span class="mu status-cop" role="status"></span>
+  </div>
+
+  <figure class="diagrama-svg"><svg viewBox="0 0 680 190" role="img" aria-label="Uso da linha de cache de 64B comparando AoS com saltos de ponteiro versus SoA contiguo">
+        <text x="14" y="18" text-anchor="start" font-size="10.5" font-family="var(--mono)" font-weight="600" fill="var(--muted-foreground)">LENTO · AoS (1 objeto ocupa linha de 64B — 75% desperdicado com dados frios)</text>
+        <rect x="14" y="26" width="652" height="40" rx="4" fill="var(--panel)" stroke="var(--border)"/>
+        <rect x="20" y="32" width="136" height="28" rx="3" fill="var(--destaque)" stroke="var(--link)"/><text x="88" y="50" text-anchor="middle" font-size="11" font-family="var(--mono)" fill="var(--link)">x,y,z,r (16B hot)</text>
+        <rect x="162" y="32" width="160" height="28" rx="3" fill="var(--secondary)" stroke="var(--border)"/><text x="242" y="50" text-anchor="middle" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">name* (cold)</text>
+        <rect x="328" y="32" width="162" height="28" rx="3" fill="var(--secondary)" stroke="var(--border)"/><text x="409" y="50" text-anchor="middle" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">mesh* (cold)</text>
+        <rect x="496" y="32" width="164" height="28" rx="3" fill="var(--secondary)" stroke="var(--border)"/><text x="578" y="50" text-anchor="middle" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">meta / pad (cold)</text>
+
+        <text x="14" y="96" text-anchor="start" font-size="10.5" font-family="var(--mono)" font-weight="600" fill="var(--link)">RAPIDO · SoA Float32Array Quente (4 esferas em UMA linha de 64B — 100% util)</text>
+        <rect x="14" y="104" width="652" height="40" rx="4" fill="var(--panel)" stroke="var(--link)" stroke-width="1.4"/>
+        <rect x="20" y="110" width="155" height="28" rx="3" fill="var(--destaque)" stroke="var(--link)"/><text x="97" y="128" text-anchor="middle" font-size="11" font-family="var(--mono)" fill="var(--link)">#0 x,y,z,r (16B)</text><rect x="181" y="110" width="155" height="28" rx="3" fill="var(--destaque)" stroke="var(--link)"/><text x="258" y="128" text-anchor="middle" font-size="11" font-family="var(--mono)" fill="var(--link)">#1 x,y,z,r (16B)</text><rect x="342" y="110" width="155" height="28" rx="3" fill="var(--destaque)" stroke="var(--link)"/><text x="419" y="128" text-anchor="middle" font-size="11" font-family="var(--mono)" fill="var(--link)">#2 x,y,z,r (16B)</text><rect x="503" y="110" width="155" height="28" rx="3" fill="var(--destaque)" stroke="var(--link)"/><text x="580" y="128" text-anchor="middle" font-size="11" font-family="var(--mono)" fill="var(--link)">#3 x,y,z,r (16B)</text>
+        <text x="340" y="168" text-anchor="middle" font-size="10.5" font-family="var(--mono)" font-weight="600" fill="var(--muted-foreground)">Mantenha itens ativos compactados em [0..activeCount-1] com swap-and-pop</text>
+      </svg></figure>
+
+  <div class="conceito livro-conceito">
+    <h2>Descrição de ativação (frontmatter)</h2>
+    <p class="intencao">Accelerate CPU hot loops 3-10x by arranging hot per-frame fields contiguously in Structure-of-Arrays (SoA) TypedArrays aligned to 64-byte CPU cache lines, separated from cold metadata. Use whenever culling, physics, animation, particles, or instancing iterate over hundreds or thousands of items per frame.</p>
+
+    <h2>Recomendação padrão (default)</h2>
+    <p>Split every hot entity collection into packed parallel TypedArrays (<code>hotBounds = Float32Array[x,y,z,r,...]</code>) kept dense via swap-and-pop, storing cold metadata (strings, labels, UI refs) in a separate cold array.</p>
+
+    <h2>Checklist passo a passo</h2>
+    <ul class="skill-check"><li>Profile first to confirm which loop actually dominates CPU frame time (&gt; 1 ms/frame).</li><li>Separate fields read every frame ("hot": x, y, z, radius, flags) from fields read rarely ("cold": name, address, lore, mesh refs).</li><li>Pack hot fields into flat <code>Float32Array</code> / <code>Int32Array</code> / <code>Uint16Array</code> buffers (4 spheres = 64 bytes = 1 L1 cache line).</li><li>Keep active elements densely packed in <code>[0..activeCount - 1]</code> using O(1) swap-and-pop on removal (avoiding <code>if (alive)</code> branches and empty holes).</li><li>Replace string keys in hot <code>Map</code> lookups with packed 32-bit integer hashes.</li></ul>
+
+    <h2>Esqueleto estrutural</h2>
+    <pre class="esquema"><code>// AoS (slow): [{ x,y,z,r, name, mesh, meta }, ...] -&gt; 1 item/cache line + GC churn
+// SoA Hot/Cold (fast):
+const bounds = new Float32Array(MAX * 4); // [x,y,z,r] -&gt; 4 items per 64B cache line!
+const coldMeta = new Array(MAX);          // touched ONLY on click/inspect</code></pre>
+
+    <div class="livro-duas">
+      <div>
+        <h2>Armadilhas e erros típicos de LLMs</h2>
+        <ul class="skill-gotchas"><li>Creating one tiny <code>new Float32Array(16)</code> per tree/entity still causes pointer chasing and tens of thousands of JS heap objects — allocate ONE large shared slab!</li><li>Using SoA for cold UI menus or 10 config objects hurts readability with zero measurable gain.</li><li>Leaving dead holes in the middle of a contiguous array wastes cache bandwidth and breaks branch prediction.</li></ul>
+      </div>
+      <div>
+        <h2>Loop de validação e critério de aceite</h2>
+        <p>Benchmark the hot culling/simulation loop with 20,000+ entities and confirm p95 CPU time drops to <code>&lt; 1.5 ms</code> with zero per-frame allocations.</p>
+        <h3>Por que importa na era de IA</h3>
+        <p>LLMs default to OOP arrays of objects; activating this skill consistently delivers 3-10x CPU speedups and huge mobile GC relief.</p>
+      </div>
+    </div>
+
+    <h2>Instalar localmente (Claude Code, Codex, Cursor, Antigravity)</h2>
+    <div class="cmd-wrap">
+      <pre class="esquema"><code>mkdir -p ~/.agents/skills/data-locality-soa-cache/references &amp;&amp; \
+curl -fsSL https://tecnicas-visuais-jogos.vercel.app/skills/data-locality-soa-cache/SKILL.md -o ~/.agents/skills/data-locality-soa-cache/SKILL.md &amp;&amp; \
+curl -fsSL https://tecnicas-visuais-jogos.vercel.app/skills/data-locality-soa-cache/references/chapter.md -o ~/.agents/skills/data-locality-soa-cache/references/chapter.md</code></pre>
+      <button type="button" class="cop" data-copiar="mkdir -p ~/.agents/skills/data-locality-soa-cache/references &amp;&amp; \
+curl -fsSL https://tecnicas-visuais-jogos.vercel.app/skills/data-locality-soa-cache/SKILL.md -o ~/.agents/skills/data-locality-soa-cache/SKILL.md &amp;&amp; \
+curl -fsSL https://tecnicas-visuais-jogos.vercel.app/skills/data-locality-soa-cache/references/chapter.md -o ~/.agents/skills/data-locality-soa-cache/references/chapter.md">Copiar comando</button>
+      <span class="mu status-cop" role="status"></span>
+    </div>
+
+    <details class="raw-skill-box">
+      <summary>Ver SKILL.md completo em texto puro</summary>
+      <div class="raw-pre"><pre><code>---
+name: data-locality-soa-cache
+description: "Accelerate CPU hot loops 3-10x by arranging hot per-frame fields contiguously in Structure-of-Arrays (SoA) TypedArrays aligned to 64-byte CPU cache lines, separated from cold metadata. Use whenever culling, physics, animation, particles, or instancing iterate over hundreds or thousands of items per frame."
+license: MIT
+metadata:
+  author: tupizz/tecnicas-visuais-jogos
+  version: "1.0.0"
+  source_book: "Game Programming Patterns (Robert Nystrom)"
+  source_chapter: "Ch. 17: Data Locality"
+  source_pages: "pp. 274-295"
+  domain: "memory"
+  part: "VI · Optimization Patterns"
+  canonical_url: "https://tecnicas-visuais-jogos.vercel.app/skills/data-locality-soa-cache"
+  raw_url: "https://tecnicas-visuais-jogos.vercel.app/skills/data-locality-soa-cache/SKILL.md"
+---
+
+# Data Locality, SoA &amp; Hot/Cold Cache Splitting
+
+&gt; Source: **Game Programming Patterns (Robert Nystrom)** — Ch. 17 (pp. 274-295).
+&gt; Load [references/chapter.md](references/chapter.md) only if you need the full chapter section map, trade-off decisions, or extended context.
+
+## Default recommendation
+
+Split every hot entity collection into packed parallel TypedArrays (`hotBounds = Float32Array[x,y,z,r,...]`) kept dense via swap-and-pop, storing cold metadata (strings, labels, UI refs) in a separate cold array.
+
+## Workflow checklist
+
+Progress:
+- [ ] Step 1: Profile first to confirm which loop actually dominates CPU frame time (&gt; 1 ms/frame).
+- [ ] Step 2: Separate fields read every frame ("hot": x, y, z, radius, flags) from fields read rarely ("cold": name, address, lore, mesh refs).
+- [ ] Step 3: Pack hot fields into flat `Float32Array` / `Int32Array` / `Uint16Array` buffers (4 spheres = 64 bytes = 1 L1 cache line).
+- [ ] Step 4: Keep active elements densely packed in `[0..activeCount - 1]` using O(1) swap-and-pop on removal (avoiding `if (alive)` branches and empty holes).
+- [ ] Step 5: Replace string keys in hot `Map` lookups with packed 32-bit integer hashes.
+
+## Structural blueprint
+
+```text
+// AoS (slow): [{ x,y,z,r, name, mesh, meta }, ...] -&gt; 1 item/cache line + GC churn
+// SoA Hot/Cold (fast):
+const bounds = new Float32Array(MAX * 4); // [x,y,z,r] -&gt; 4 items per 64B cache line!
+const coldMeta = new Array(MAX);          // touched ONLY on click/inspect
+```
+
+## Gotchas &amp; LLM anti-patterns
+
+- Creating one tiny `new Float32Array(16)` per tree/entity still causes pointer chasing and tens of thousands of JS heap objects — allocate ONE large shared slab!
+- Using SoA for cold UI menus or 10 config objects hurts readability with zero measurable gain.
+- Leaving dead holes in the middle of a contiguous array wastes cache bandwidth and breaks branch prediction.
+
+## Validation loop &amp; acceptance gate
+
+1. Apply the pattern behind a clean module boundary.
+2. Run verification: Benchmark the hot culling/simulation loop with 20,000+ entities and confirm p95 CPU time drops to `&lt; 1.5 ms` with zero per-frame allocations.
+3. If the gate fails, inspect the bottleneck or failing invariant, fix it, and re-run until green.
+
+## Why this matters in the AI era
+
+LLMs default to OOP arrays of objects; activating this skill consistently delivers 3-10x CPU speedups and huge mobile GC relief.
+
+## Related library references
+
+- Full interactive chapter: https://tecnicas-visuais-jogos.vercel.app/livros/padroes#data-locality
+- Detailed chapter reference: [references/chapter.md](references/chapter.md)
+
+### Visual techniques
+- [Instanced copies](https://tecnicas-visuais-jogos.vercel.app/t/instancia.md)
+- [Hidden object culling](https://tecnicas-visuais-jogos.vercel.app/t/culling.md)
+- [Particles](https://tecnicas-visuais-jogos.vercel.app/t/particulas.md)
+- [Plant scattering](https://tecnicas-visuais-jogos.vercel.app/t/dispersao.md)
+
+### Interactive glossary labs
+- Processor (https://tecnicas-visuais-jogos.vercel.app/glossario#cpu)
+- Performance analysis (https://tecnicas-visuais-jogos.vercel.app/glossario#perfil)
+- Instanced copies (https://tecnicas-visuais-jogos.vercel.app/glossario#instancing)
+- Visibility culling (https://tecnicas-visuais-jogos.vercel.app/glossario#culling)
+</code></pre></div>
+    </details>
+
+    <h2>Recursos conectados na biblioteca</h2>
+    <div class="conexoes-livro">
+      <div><span class="trilha-rotulo">Capítulo no livro</span><a class="chip" href="/pt/livros/padroes#data-locality">Game Programming Patterns · Cap. 17 · Localidade de Dados</a></div>
+      <div><span class="trilha-rotulo">Skills complementares</span><a class="chip" href="/pt/skills/cpu-cache-memory-layout">cpu-cache-memory-layout</a><a class="chip" href="/pt/skills/custom-memory-allocators">custom-memory-allocators</a><a class="chip" href="/pt/skills/world-streaming-handles-updates">world-streaming-handles-updates</a></div>
+      <div><span class="trilha-rotulo">Técnicas visuais</span><a class="chip" href="/pt/t/instancia">Instâncias</a><a class="chip" href="/pt/t/culling">Descarte do que não se vê</a><a class="chip" href="/pt/t/particulas">Partículas</a><a class="chip" href="/pt/t/dispersao">Distribuição de plantas</a></div>
+      <div><span class="trilha-rotulo">Experimentos do glossário</span><a class="chip" href="/pt/glossario#cpu">Processador</a><a class="chip" href="/pt/glossario#perfil">Análise de desempenho</a><a class="chip" href="/pt/glossario#instancing">Repetição por instâncias</a><a class="chip" href="/pt/glossario#culling">Descarte por visibilidade</a></div>
+      <div><span class="trilha-rotulo">Roteiro de prompt</span><a class="chip" href="/pt/prompts#data-locality">Reorganizar dados quentes em SoA e cache →</a></div>
+    </div>
+  </div>
+
+  <nav class="nav">
+    <a href="/pt/skills/service-locator-testability">← Service Locator, Decoradores e Serviços Nulos</a>
+    <a href="/pt/skills/dirty-flag-lazy-eval">Dirty Flag e Recomposição Preguiçosa por Versão →</a>
+  </nav>
+<footer class="mu"><p>Todas as 36 skills seguem a especificação aberta <a href="https://agentskills.io/skill-creation/best-practices" target="_blank" rel="noopener">agentskills.io</a> (licença MIT). Para LLMs e agentes: <a href="/llms.txt" data-raw>llms.txt</a> · <a href="/llms-full.txt" data-raw>llms-full.txt</a> · <a href="/skills/manifest.json" data-raw>manifest.json</a>.</p></footer>
+</main><script src="/comum.js"></script><script type="module" src="/skills-busca.js"></script></body></html>

@@ -96,7 +96,7 @@ export const ENGINE = [
     foco: 'Core Optimization',
     resumo: 'Goes down to silicon reality: numeric formats, struct alignment, L1/L2/L3 cache hierarchies, superscalar instruction pipelines and why memory layout dominates modern performance.',
     secoes: [
-      ['3.1-3.2', 'Numeric representations and memory layout', 'IEEE-754 float/half-float, signed/unsigned integers, endianness, struct padding and alignment (reordering fields shrinks objects for free), stack vs. heap vs. static segments, and KB (10³) vs. KiB (2¹⁰).'],
+      ['3.1-3.2', 'Numeric representations and memory layout', 'IEEE-754 float/half-float, signed/unsigned integers, big vs. little endianness, virtual memory & paging, struct padding and alignment (reordering fields shrinks structs for free; 16-byte SIMD alignment), Load-Hit-Store (LHS) hazards, text/data/BSS/stack/heap segments, and KB (10³) vs. KiB (2¹⁰).'],
       ['3.3', 'Catching and handling errors', 'Separates programming bugs (caught loudly via assertions during development/testing) from runtime environment failures (corrupt files, dropped networks, WebGL context loss) requiring graceful recovery.'],
       ['3.4.1', 'The parallelism paradigm shift', 'Single-core clock scaling stalled; modern gains come from multicore parallelism, SIMD vectorization and reducing memory bandwidth bottlenecks.'],
       ['3.4.2', 'Memory caches (I-Cache & D-Cache)', 'An L1 hit takes ~3-4 cycles while RAM takes 150-300 cycles. Hardware fetches 64-byte cache lines and prefetches automatically when access is linear and predictable.'],
@@ -130,9 +130,9 @@ export const ENGINE = [
     resumo: 'Unifies practical 3D math for games: coordinate spaces, dot/cross products, transformation and normal matrices, quaternions and SQT, bounding volumes (AABB, OBB, spheres, frusta), SIMD intrinsics and deterministic PRNGs.',
     secoes: [
       ['4.1-4.2', 'Points, vectors and coordinate systems', 'Points vs. vectors, dot product (angles, projections, lighting), cross product (surface normals), linear interpolation (`lerp`) and left-handed vs. right-handed systems.'],
-      ['4.3', 'Matrices and coordinate spaces', 'Homogeneous 4x4 matrices, Model -> World -> View -> Clip transforms, fast orthonormal inverses, transforming normals via the **inverse transpose** (critical under non-uniform scale!) and row-major vs. column-major storage.'],
-      ['4.4-4.5', 'Quaternions, Euler, SQT & Dual Quaternions', 'Why Euler angles suffer *gimbal lock*, unit quaternions for 4-float rotations with shortest-arc `SLERP`/`NLERP`, and compact **SQT** (Scale + Quaternion + Translation) animation transforms.'],
-      ['4.6', 'Useful geometric primitives', 'Rays/segments, planes (`n·p + d = 0`), bounding spheres, AABBs (fast overlap), OBBs (tighter under rotation) and frusta (6 planes extracted from View-Projection for culling).'],
+      ['4.3', 'Matrices and coordinate spaces', 'Homogeneous 4x4 matrices (`w=1` points vs. `w=0` directions), Model -> World -> View -> Clip transforms, fast orthonormal inverses (`M^T`), Gram-Schmidt re-orthogonalization, transforming normals via the **inverse transpose `(M^-1)^T`** (critical under non-uniform scale!) and row-major vs. column-major storage.'],
+      ['4.4-4.5', 'Quaternions, Euler, SQT & Dual Quaternions', 'Why Euler pitch/yaw/roll suffers *gimbal lock*, unit quaternions for 4-float rotations (`v\' = q·v·q^-1`), shortest-arc hemisphere check (`if dot(q1,q2) < 0` negate one!) before `SLERP`/`NLERP`, Dual Quaternions for rigid transforms, and compact **SQT** (Scale + Quaternion + Translation) animation transforms.'],
+      ['4.6', 'Useful geometric primitives', 'Rays/segments (Moller-Trumbore ray-triangle), planes (`n·p + d = 0`), bounding spheres, AABBs (fast overlap), OBBs (tighter under rotation) and frusta (6 planes extracted directly via Gribb-Hartmann from View-Projection for culling).'],
       ['4.7-4.8', 'SIMD math and pseudo-random number generators', 'SSE/NEON processing 4 floats per instruction; fast deterministic PRNGs (LCG, Mersenne Twister, Xorshift) keyed by stable seeds.'],
     ],
     arquitetura: `3D space pipeline:
@@ -163,7 +163,7 @@ export const ENGINE = [
       ['5.2.1', 'High-performance custom allocators', 'Golden rule: never hit the general heap inside the frame loop. Use **Stack Allocators** (push level data, pop all at once), **Double-Ended Stacks**, **Pool Allocators** (fixed blocks `O(1)`), **Single-Frame Allocators** (reset pointer to zero every frame — zero `free`!) and **Double-Buffered Allocators** (data lives across frame N and N+1).'],
       ['5.2.2', 'Memory fragmentation & incremental defragmentation', 'Even with 100 MB free in total, tiny holes block a 10 MB contiguous request. Fight fragmentation with pools, lifetime grouping and **incremental relocation/compaction** (move a few live blocks per frame and update handles).'],
       ['5.3', 'Containers and real-world complexity', 'Big-O alone misleads: contiguous arrays crush linked lists in cache; open-addressing hash tables avoid pointer chasing; pre-reserve capacity to avoid silent vector reallocations.'],
-      ['5.4-5.5', 'Strings, Hashed String IDs (SIDs) & config', 'Dynamic strings compare slowly and fragment heaps. Use **String Interning** and **Hashed String IDs** (32/64-bit integers) at runtime, keeping text only for localization and debug views.'],
+      ['5.4-5.5', 'Strings, Hashed String IDs (SIDs) & config', 'Dynamic strings compare slowly and fragment heaps. Use **String Interning** and **Hashed String IDs** (CRC32 / FNV-1a 32/64-bit integers) at runtime, UTF-8 vs. UTF-16 localization tables for UI text, and layered config/CVar overrides.'],
     ],
     arquitetura: `Allocators matched to lifetime:
   [ Permanent (LSR) ] ──> Allocated once at startup
@@ -221,7 +221,7 @@ export const ENGINE = [
       ['7.1-7.3', 'Rendering loop & Game Loop styles', 'Engine-driven loops vs. platform callback loops (browser `requestAnimationFrame`) and window message pumps.'],
       ['7.4-7.5', 'Abstract timelines & measuring time', 'Separates **real time** (UI, fades, streaming) from **game time** (pausable, slow-motion, construction timeline) and **local timelines**; uses monotonic high-res timers (`performance.now()`), breakpoint clamping and clean rate-to-speed conversion.'],
       ['7.6.1-7.6.4', 'From Fork/Join & One-Thread-per-Subsystem to real scaling', 'Explains why dedicating one thread per subsystem leaves fast threads idle waiting on the slowest bottleneck.'],
-      ['7.6.5-7.6.6', 'Job Systems & asynchronous design', 'Splits work into small independent **jobs** drained by a fixed worker pool (1 per free core). Balances load naturally, expresses stage dependencies (DAG) and pairs on the Web with zero-copy `Transferable` `ArrayBuffer`s.'],
+      ['7.6.5-7.6.6', 'Job Systems & asynchronous design', 'Splits work into small independent **jobs** drained by a fixed worker pool (1 per free core) with work-stealing queues, atomic counters/DAG dependencies and 64-byte padding to avoid **false sharing** between cores; pairs on the Web with zero-copy `Transferable` `ArrayBuffer`s.'],
       ['7.7', 'Networked multiplayer loops', 'Overview of client-server vs. peer-to-peer synchronization (Quake II case study).'],
     ],
     arquitetura: `Scaling parallelism:
@@ -252,7 +252,7 @@ export const ENGINE = [
     resumo: 'Explains how to abstract keyboards, mice, touchscreens and gamepads into logical actions with dead zones, smoothing, gesture/sequence detection and input contexts.',
     secoes: [
       ['8.1-8.4', 'Device kinds, polling vs. events & outputs', 'Digital buttons, analog axes, pointers/touch and haptic feedback.'],
-      ['8.5', 'Game engine HID architecture', '**Dead zones** (eliminating stick drift and micro-jitter on touch taps), axis filtering, edge detection (`pressed`/`released`/`held`), **chords and sequences**, **physical-to-logical action mapping** and **input contexts** (menu vs. walking vs. inspection).'],
+      ['8.5', 'Game engine HID architecture', '**Scaled radial dead zones** (beating naive axial dead zones on analog sticks and eliminating micro-jitter on touch taps), framerate-independent exponential smoothing (`1 - exp(-k*dt)`), edge detection (`down`/`wasDown`/`wentDown`/`wentUp`), **chords and sequences**, **physical-to-logical action mapping** and **input context stacks** (menu vs. walking vs. inspection).'],
       ['8.6', 'HID in practice', 'Selectively disabling input during transitions, framerate-independent look sensitivity and honoring `prefers-reduced-motion`.'],
     ],
     arquitetura: `Hardware (Keyboard / Mouse / Touch / Gamepad)
@@ -310,11 +310,11 @@ export const ENGINE = [
     foco: 'Graphics & Performance',
     resumo: 'The centerpiece graphics chapter: depth-buffered rasterization, hardware texture compression, GPU pipeline (Early-Z, shaders, AA), application stage (frustum/occlusion culling, PVS, portals, state sorting, batching, instancing, LOD), PBR/IBL/HDR/GI/Deferred and post-processing.',
     secoes: [
-      ['10.1', 'Foundations of depth-buffered rasterization', 'Indexed meshes, winding, vertex formats, **hardware-compressed texture formats** (DXT/BC, ETC, ASTC — 4x less VRAM & bandwidth!), mipmaps, anisotropic filtering, lighting basics and **Z-buffer precision** (float Reversed-Z eliminates distant z-fighting).'],
-      ['10.2.1-10.2.7', 'GPU pipeline, programmable shaders & antialiasing', 'Vertex Shader -> Rasterizer -> **Early-Z** (rejects hidden fragments before pixel shading — disabled by excessive `discard`/alpha-test!) -> Fragment Shader -> ROP/Blending. Covers shader compilation/warm-up and AA (FSAA, MSAA, CSAA, MLAA/post).'],
+      ['10.1', 'Foundations of depth-buffered rasterization', 'Indexed meshes, CCW winding, post-transform vertex cache optimization, **hardware-compressed texture formats** (BC1-BC7, ETC2, ASTC 4x4-8x8 — 4x less VRAM & bandwidth!), mipmap chains (+33% memory), anisotropic filtering, Cook-Torrance PBR basics and **Z-buffer precision** (float **Reversed-Z** `near=1, far=0` eliminates distant z-fighting).'],
+      ['10.2.1-10.2.7', 'GPU pipeline, programmable shaders & antialiasing', 'Vertex Shader -> Rasterizer -> **Early-Z / Hi-Z** (rejects hidden fragments before pixel shading — disabled by excessive `discard`/alpha-test!) -> Fragment Shader -> ROP/Blending. Covers shader compilation/warm-up and AA (FSAA, MSAA, FXAA, MLAA, **TAA** with jitter + velocity + neighborhood clamping).'],
       ['10.2.8', 'The Application Stage (performance centerpiece)', '**Frustum Culling**, **Occlusion Culling** (PVS, Portals, Antiportals/Occlusion Volumes, Horizon), **State Sorting** (minimize shader/texture switches), **Batching / Multi-Draw / Instancing**, **front-to-back opaque sorting** (maximizes Early-Z) and back-to-front transparents, **Scene Graphs**, **Quadtrees/Octrees** and **LOD/HLOD**.'],
-      ['10.3', 'Advanced lighting & Global Illumination', '**IBL** (diffuse irradiance & roughness-prefiltered cubemaps), **HDR** linear lighting (> 1.0), **GI** (baked lightmaps vs. real-time), **Deferred Rendering** (G-Buffer for many lights, trade-offs with transparency/MSAA/bandwidth) and **PBR** (energy conservation, microfacets, Fresnel).'],
-      ['10.4', 'Visual effects, shadows & post-processing', 'Particles, decals, sky/haze/water, **Cascaded Shadow Maps**, gamma correction (compute in linear space, encode sRGB once on output) and full-screen post passes (bloom, ACES tone mapping, SSAO, DOF).'],
+      ['10.3', 'Advanced lighting & Global Illumination', '**IBL** (diffuse irradiance, roughness-prefiltered specular cubemaps + BRDF LUT), **HDR** linear lighting (> 1.0), **GI** (baked lightmaps vs. real-time), **Deferred Rendering** (G-Buffer) vs. **Forward+ / Clustered Forward** and **PBR** (GGX normal distribution, Smith geometry, Schlick Fresnel, energy conservation).'],
+      ['10.4', 'Visual effects, shadows & post-processing', 'Particles, decals, sky/haze/water, **Cascaded Shadow Maps** (with texel snapping to stop shadow swimming, PCF/PCSS), gamma correction (compute in linear space, encode sRGB once on output) and full-screen post passes (bloom, ACES filmic tone mapping, SSAO/GTAO, DOF).'],
     ],
     arquitetura: `Application Stage (CPU)                    GPU Pipeline
   Spatial Partition ─> Frustum Culling     Vertex Shader (compact 27B)
@@ -345,9 +345,9 @@ export const ENGINE = [
     resumo: 'Covers articulated character and object animation: hierarchical skeletons, SQT poses, clips, GPU matrix-palette skinning, linear/additive/partial blending, IK, curve compression and Action State Machines (ASM).',
     secoes: [
       ['11.1-11.4', 'Animation kinds, skeletons, poses & clips', 'Rigid-body animation, morph targets, skeletal hierarchies, local vs. model space, SQT poses and looping clips with meta-channels (footstep sound triggers).'],
-      ['11.5', 'Skinning & matrix palette generation', 'Weighted vertex blending across up to 4 joints in the Vertex Shader (Linear Blend Skinning or Dual Quaternion Skinning to prevent candy-wrapper twist collapse).'],
-      ['11.6-11.7', 'Blending & post-processing', 'Smooth cross-fades, 1D/2D speed-direction blends, partial-skeleton layers (upper vs. lower body), additive layers, inverse kinematics (IK) for uneven terrain and ragdoll.'],
-      ['11.8-11.12', 'Compression, parallel pipelines & Action State Machines', 'Smallest-three quaternion quantization, keyframe reduction, parallel job pose evaluation and transition graphs with hysteresis.'],
+      ['11.5', 'Skinning & matrix palette generation', 'Precomputed inverse bind-pose (`B_j^-1`) times current model pose (`M_j`) yields skinning matrix `K_j = M_j · B_j^-1`; weighted vertex blending across up to 4 joints in the Vertex Shader (Linear Blend Skinning or **Dual Quaternion Skinning** to prevent candy-wrapper twist collapse).'],
+      ['11.6-11.7', 'Blending & post-processing', 'Smooth cross-fades, 1D/2D Blend Spaces (speed x direction), partial-skeleton masked layers (upper vs. lower body), **additive blending** (`D = S · R^-1`), 2-bone analytic IK / FABRIK foot locking for uneven terrain and ragdoll physics handoff.'],
+      ['11.8-11.12', 'Compression, parallel pipelines & Action State Machines', '**Smallest-three quaternion quantization** (packs a 128-bit quaternion into 48 bits!), channel omission, curve keyframe reduction, parallel job pose evaluation and Action State Machines (ASM) with hysteresis and meta-channel triggers.'],
     ],
     arquitetura: `Compressed Clips ─> Blend Tree / ASM ─> Local Pose (SQT)
   ─> Global Pose + IK ─> Matrix Palette ─> Vertex Shader Skinning`,
@@ -373,10 +373,10 @@ export const ENGINE = [
     resumo: 'Explains how to build or integrate fast collision detection (Broadphase -> Midphase -> Narrowphase, analytical primitives, SAT/GJK, raycasts/sweeps) and stable rigid-body dynamics (integrators, impulses and constraints).',
     secoes: [
       ['12.1-12.2', 'Do you want physics & middleware survey', 'Evaluates whether you need full dynamics or dedicated geometric/kinematic collision (far cheaper and more predictable for walking and cameras), surveying Bullet, PhysX, Havok and ODE.'],
-      ['12.3.1-12.3.5', 'Collision primitives & analytical narrowphase', 'Spheres, capsules (gold standard for walking characters!), AABBs, OBBs, convex hulls and triangle meshes; exact tests via Separating Axis Theorem (**SAT**) and **GJK**.'],
-      ['12.3.6', 'Performance optimizations (Broadphase & Coherence)', 'Cuts `O(n²)` to near `O(n)` using **Sweep-and-Prune (SAP)**, **Spatial Hashing / Grids**, **BVH**, **temporal coherence** and **sleeping** for resting bodies.'],
-      ['12.3.7-12.3.8', 'Collision queries & filtering', '**Raycasts**, **shape casts (sweeps)** (preventing bullet tunneling or camera wall clipping) and 32-bit **layer/mask filtering**.'],
-      ['12.4-12.6', 'Rigid body dynamics & integration', 'Explicit vs. semi-implicit integrators (Symplectic Euler / Verlet), fixed timesteps, impulse contact resolution, constraints/joints and syncing bodies with game objects.'],
+      ['12.3.1-12.3.5', 'Collision primitives & analytical narrowphase', 'Spheres, capsules (gold standard for walking characters!), AABBs, OBBs, k-DOPs, convex hulls and triangle meshes; Minkowski difference + exact tests via Separating Axis Theorem (**SAT**) and **GJK + EPA** (for penetration depth and contact normal).'],
+      ['12.3.6', 'Performance optimizations (Broadphase & Coherence)', 'Cuts `O(n²)` to near `O(n)` using **Sweep-and-Prune (SAP)**, **Spatial Hashing / Grids**, **Dynamic BVH**, **temporal coherence** and **sleeping islands** for resting bodies.'],
+      ['12.3.7-12.3.8', 'Collision queries & filtering', '**Raycasts**, **shape casts / Continuous Collision Detection (CCD)** (preventing bullet tunneling or camera wall clipping) and 32-bit `categoryBits & maskBits` filtering.'],
+      ['12.4-12.6', 'Rigid body dynamics & integration', 'Explicit vs. semi-implicit integrators (**Symplectic Euler** / **Velocity Verlet**), fixed timesteps, impulse contact resolution + **Baumgarte stabilization**, friction cones, Sequential Impulse / PGS constraint solvers and ragdoll syncing.'],
     ],
     arquitetura: `Collision / Picking Pipeline:
   1. Broadphase (2D Grid / SAP / BVH)   ──> rejects 99% of candidates
@@ -406,7 +406,7 @@ export const ENGINE = [
     secoes: [
       ['13.1-13.3', 'Sound physics, signal math & digital audio', 'Frequency, logarithmic loudness (dB), PCM sampling (Nyquist theorem), compression (OGG/AAC/Opus) and LTI systems/filters.'],
       ['13.4', 'Rendering audio in 3D', 'Distance attenuation curves, stereo panning / HRTF, wall occlusion and obstruction, reverb zones (indoors vs. open street) and Doppler shift.'],
-      ['13.5-13.6', 'Audio engine architecture & game features', 'Virtual vs. physical voices (polyphony limits + priority), **Voice Bus -> Submix Buses (SFX, Ambience, Dialog, Music) -> Master Mixer**, streaming long tracks vs. RAM-resident short clips, ducking and interactive music.'],
+      ['13.5-13.6', 'Audio engine architecture & game features', 'Virtual vs. physical voices (polyphony limits + voice stealing: quietest/oldest/farthest), **Voice Bus -> Submix Buses (SFX, Ambience, Dialog, Music) -> Master Mixer** with limiter, streaming long tracks vs. RAM-resident short clips, sidechain ducking and interactive music (**vertical remixing** & **horizontal re-sequencing**).'],
     ],
     arquitetura: `3D Sources (footsteps, doors, street) ─> Priority / Polyphony
   ─> Submix Buses (Steps / Ambience / UI) + Filters/Reverb
@@ -498,8 +498,8 @@ Runtime World Chunks (binary, compact, self-contained, streaming-ready)`,
     foco: 'System Overview',
     resumo: 'Closes the book by linking low-level engine engineering back to perceived player experience — cameras, movement mechanics, AI, video and networking — emphasizing that architecture exists to serve fluidity and feel.',
     secoes: [
-      ['16.1', 'Additional engine subsystems', 'Real-time movie playback and multiplayer networking architecture (latency hiding, state sync, reconciliation).'],
-      ['16.2', 'Gameplay systems: Mechanics & Cameras', 'Camera control is one of the most delicate subsystems: collision avoidance (shape casts), smooth damping without motion sickness, mode transitions (aerial <-> street <-> inspect) and smart framing around UI overlays.'],
+      ['16.1', 'Additional engine subsystems', 'Real-time movie playback and multiplayer networking architecture (**Client-Side Prediction**, **Server Reconciliation**, **Entity Interpolation**, lag compensation and delta-compressed snapshot bitpacking).'],
+      ['16.2', 'Gameplay systems: Mechanics & Cameras', 'Camera control is one of the most delicate subsystems: spring-damper follow smoothing, collision avoidance (sphere/whisker shape casts), mode transitions (aerial <-> street <-> inspect) and smart framing around UI overlays.'],
     ],
     arquitetura: `Perceived player experience:
   Camera stability + Immediate input response

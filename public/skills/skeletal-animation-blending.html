@@ -1,0 +1,318 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Skeletal Animation, Skinning, Blending, IK &amp; Compression · Agent Skill · Game Development Library</title>
+<meta name="description" content="Implement efficient character and object animation: SQT poses, GPU matrix-palette skinning (`K_j = M_j * B_j^-1`), Dual Quaternion Skinning, LERP/Additive/Masked blend trees, 2-bone IK foot-locking, smallest-three quaternion compression, and distance Animation LOD. Use for animated characters, creatures, or procedural vertex motion."><link rel="canonical" href="https://tecnicas-visuais-jogos.vercel.app/skills/skeletal-animation-blending"><link rel="alternate" hreflang="en" href="https://tecnicas-visuais-jogos.vercel.app/skills/skeletal-animation-blending"><link rel="alternate" hreflang="pt-BR" href="https://tecnicas-visuais-jogos.vercel.app/pt/skills/skeletal-animation-blending"><link rel="alternate" hreflang="x-default" href="https://tecnicas-visuais-jogos.vercel.app/skills/skeletal-animation-blending">
+<link rel="alternate" type="text/markdown" href="https://tecnicas-visuais-jogos.vercel.app/skills/skeletal-animation-blending/SKILL.md">
+<meta property="og:title" content="Skeletal Animation, Skinning, Blending, IK &amp; Compression · Agent Skill · Game Development Library"><meta property="og:description" content="Implement efficient character and object animation: SQT poses, GPU matrix-palette skinning (`K_j = M_j * B_j^-1`), Dual Quaternion Skinning, LERP/Additive/Masked blend trees, 2-bone IK foot-locking, smallest-three quaternion compression, and distance Animation LOD. Use for animated characters, creatures, or procedural vertex motion."><meta property="og:image" content="https://tecnicas-visuais-jogos.vercel.app/og.jpg"><meta property="og:url" content="https://tecnicas-visuais-jogos.vercel.app/skills/skeletal-animation-blending"><meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
+<style>
+:root{color-scheme:light dark;--background:#fff;--foreground:#171717;--muted-foreground:#5f6368;--border:#dcdee1;--secondary:#eff1f3;--secondary-foreground:#171717;--accent:#e0e4e8;--accent-foreground:#171717;--primary:#171717;--primary-foreground:#fff;--ring:#2563eb;--radius:10px}
+@media(prefers-color-scheme:dark){:root{--background:#131517;--foreground:#eceef0;--muted-foreground:#a2a8ae;--border:#2f3438;--secondary:#24282c;--secondary-foreground:#eceef0;--accent:#343a40;--accent-foreground:#fff;--primary:#eceef0;--primary-foreground:#131517;--ring:#7aa7ff}}
+main{max-width:1160px;margin:0 auto;padding:28px 18px 56px}h1{font-size:clamp(26px,6vw,38px);line-height:1.12;margin:0 0 26px;letter-spacing:-.02em;text-wrap:balance}footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--border)}
+*{box-sizing:border-box}html,body{margin:0}body{background:var(--background,#fff);color:var(--foreground,#171717);font:15px/1.45 var(--font-sans,system-ui,sans-serif)}
+h2{font-size:19px;margin:34px 0 10px;line-height:1.25}h2:first-child{margin-top:0}p{margin:0 0 12px}.mu{color:var(--muted-foreground,#666)}
+a{color:inherit;text-underline-offset:3px;text-decoration-color:var(--muted-foreground,#888)}
+table{width:100%;border-collapse:collapse}th{text-align:left;font-size:13px;font-weight:600;color:var(--muted-foreground,#666);padding:6px 12px 6px 0;border-bottom:1px solid var(--border,#ddd)}td{padding:10px 12px 10px 0;border-bottom:1px solid var(--border,#ddd);vertical-align:top}td:first-child{font-weight:600}
+.chip{display:inline-block;margin:0 5px 5px 0;padding:3px 9px;border-radius:7px;background:var(--secondary,#f0f0f0);color:var(--secondary-foreground,#171717);text-decoration:none;font-size:13.5px;font-weight:500}.chip:hover{background:var(--accent,#e5e5e5);color:var(--accent-foreground,#171717)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:26px 20px}.card{min-width:0;scroll-margin-top:12px}.card:target h3{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.mais{display:inline-block;margin-top:9px;font-weight:600;font-size:14.5px}h3 a{text-decoration:none}h3 a:hover{text-decoration:underline}.im{display:block;position:relative;border-radius:var(--radius,10px);overflow:hidden;aspect-ratio:12/5}.im img{width:100%;height:100%;display:block;object-fit:cover}.im span{position:absolute;bottom:6px;background:rgba(0,0,0,.72);color:#fff;font-size:12px;padding:1px 7px;border-radius:5px}.im .a{left:6px}.im .b{left:calc(50% + 6px)}
+.hd{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:9px 0 5px}h3{font-size:16px;margin:0;line-height:1.3}h3 small{display:block;font-weight:400;font-size:13px;color:var(--muted-foreground,#666)}
+.pe{flex:none;font-size:12.5px;font-weight:600;padding:2px 8px;border-radius:6px}.g{background:#d5efdc;color:#11512a}.y{background:#fbe9b5;color:#5f4300}.r{background:#f9d3cd;color:#7a1c10}
+dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14px}dt{color:var(--muted-foreground,#666)}dd{margin:0}
+@media(max-width:560px){.st thead{display:none}.st tr{display:block;padding:10px 0;border-bottom:1px solid var(--border,#ddd)}.st td{display:block;border:0;padding:0 0 5px}.st td[data-l]:before{content:attr(data-l) ": ";color:var(--muted-foreground,#666);font-size:13px}}
+.atalhos{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px;font-weight:600;flex-wrap:wrap}
+#cenas{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+#cenas a{text-decoration:none;display:block;line-height:1.25}
+#cenas a:hover strong{text-decoration:underline}
+#cenas img{width:100%;aspect-ratio:6/5;object-fit:cover;height:auto;display:block;border-radius:var(--radius)}
+#cenas strong{display:block;margin:9px 0 4px;text-wrap:balance}
+#cenas .mu,.etapas .mu{font-size:13px}
+#tecnicas{scroll-margin-top:18px}
+.busca{width:min(100%,520px);font:inherit;padding:11px 12px;border:1px solid var(--border);border-radius:8px;color:inherit;background:var(--background);margin:0 0 12px}
+[hidden]{display:none!important}
+.cena{max-width:924px;font-size:16px;line-height:1.48}
+.cena h1{margin-bottom:12px}
+.cena>p{max-width:660px}
+.cena>p.mu{font-size:14px}
+.etapas{padding:0;margin:24px 0 40px;list-style:none;border-bottom:1px solid var(--border)}
+.etapas li{display:grid;grid-template-columns:minmax(0,44%) minmax(0,1fr);gap:28px;align-items:center;padding:24px 0;scroll-margin-top:12px;border-top:1px solid var(--border)}
+.etapas li:target h2{text-decoration:underline;text-underline-offset:4px}
+.etapas h2{margin:4px 0 6px;font-size:21px}
+.etapas p{margin:0 0 6px}
+.etapas .link{font-size:15px;margin-right:15px;padding:6px 0;display:inline-block;font-weight:600}
+@media(max-width:700px){
+  #cenas{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}
+  #cenas a:last-child{grid-column:span 2;display:grid;grid-template-columns:calc(50% - 6px) 1fr;gap:4px 12px}
+  #cenas a:last-child img{grid-row:span 2;aspect-ratio:1.8;height:100%}
+  #cenas a:last-child strong{align-self:end;margin-top:0}
+  #cenas img{aspect-ratio:1.56;height:auto}
+  .etapas li{grid-template-columns:1fr;gap:12px}
+  .cena{padding-top:20px}
+}
+
+</style><link rel="stylesheet" href="/guia.css"><script src="/tema.js"></script><link rel="stylesheet" href="/biblioteca.css"></head><body><main class="livros-hub skill-pagina">
+<nav class="principal" aria-label="Main">
+  <a href="/" class="marca-site"><svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true">
+  <path fill="#55eaa9" d="M2 12 20 2l18 10-18 10z"/><path fill="#21996a" d="M2 15l16.5 9v14L2 29Z"/>
+  <path fill="#3bc68e" d="m38 15-16.5 9v14L38 29Z"/><path fill="#14352c" d="m10 12 10-5 10 5-10 5Z"/></svg>
+  <span>Game Development Library</span></a>
+  <button type="button" aria-label="Menu" aria-controls="menu" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  <div id="menu"><a href="/" data-page="explore"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM16 8l-2.5 5.5L8 16l2.5-5.5Z"/></svg>Explore</a><a href="/#visual" data-page="visual"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M3 5h18v14H3zM3 16l6-6 5 5 3-3 4 4M16 8h.01"/></svg>Visual techniques</a><a href="/design" data-page="design"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 7h14l3 11-2 1-4-4H8l-4 4-2-1zM7 10v4m-2-2h4m7-1h.01M18 13h.01"/></svg>Game Design</a><a href="/#engenharia" data-page="engineering"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M7 7l-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"/></svg>Game engineering</a><a href="/#laboratorio" data-page="lab"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M9 3h6M10 3v6L4 19q-1 2 1 2h14q2 0 1-2L14 9V3M8 14h8"/></svg>Lab</a><a href="/livros" data-page="books"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M3 4q6-1 9 2 3-3 9-2v15q-6-1-9 2-3-3-9-2zM12 6v15"/></svg>Books</a><a href="/skills" data-page="skills" aria-current="page"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M12 3l2.5 5 5.5.8-4 3.9.9 5.5L12 15.6 7.1 18.2l.9-5.5-4-3.9 5.5-.8Z"/></svg>Skills</a><a href="/#cenas" data-page="scenes"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M3 5h18v15H3zM3 10h18M10 5l-4 5M17 5l-4 5"/></svg>Scenes</a><a href="/glossario" data-page="glossary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M4 4h16v16H4zM8 9h8M8 13h5"/></svg>Glossary</a><a href="/prompts" data-page="prompts"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 6l6 6-6 6m8 0h7"/></svg>Prompts</a></div>
+<a class="idioma" data-idioma="pt" href="/pt/skills/skeletal-animation-blending" hreflang="pt-BR" title="Ver em português" aria-label="PT, ver em português" lang="pt-BR">PT</a>
+<button type="button" data-tema aria-label="Use light theme" title="Use light theme">
+  <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+    <g><circle cx="12" cy="12" r="4"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/></g>
+    <path d="M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12Z"/>
+  </svg></button>
+</nav>
+
+  <nav class="voltar"><a class="topo" data-volta href="/skills">← All 36 Agent Skills</a><a class="topo" href="/livros/engine#sistema-animacao">Open book chapter →</a></nav>
+  <p class="livro-meta">
+    <span class="pe g">agentskills.io · MIT</span>
+    <span class="pe">Game Engine Architecture (2nd ed.) · Ch. 11</span>
+    <span class="pe">Loops, Parallelism, Feel & Profiling</span>
+    <span class="mu">pp. 543-646</span>
+  </p>
+  <h1>Skeletal Animation, Skinning, Blending, IK &amp; Compression</h1>
+  <p class="skill-slug-lg"><code>skills/skeletal-animation-blending/SKILL.md</code></p>
+
+  <div class="skill-toolbar">
+    <button type="button" class="cop" data-copiar="---
+name: skeletal-animation-blending
+description: &quot;Implement efficient character and object animation: SQT poses, GPU matrix-palette skinning (`K_j = M_j * B_j^-1`), Dual Quaternion Skinning, LERP/Additive/Masked blend trees, 2-bone IK foot-locking, smallest-three quaternion compression, and distance Animation LOD. Use for animated characters, creatures, or procedural vertex motion.&quot;
+license: MIT
+metadata:
+  author: tupizz/tecnicas-visuais-jogos
+  version: &quot;1.0.0&quot;
+  source_book: &quot;Game Engine Architecture, 2nd Ed. (Jason Gregory)&quot;
+  source_chapter: &quot;Ch. 11: Animation Systems&quot;
+  source_pages: &quot;pp. 543-646&quot;
+  domain: &quot;loops&quot;
+  part: &quot;III · Graphics, Motion and Sound&quot;
+  canonical_url: &quot;https://tecnicas-visuais-jogos.vercel.app/skills/skeletal-animation-blending&quot;
+  raw_url: &quot;https://tecnicas-visuais-jogos.vercel.app/skills/skeletal-animation-blending/SKILL.md&quot;
+---
+
+# Skeletal Animation, Skinning, Blending, IK &amp; Compression
+
+&gt; Source: **Game Engine Architecture, 2nd Ed. (Jason Gregory)** — Ch. 11 (pp. 543-646).
+&gt; Load [references/chapter.md](references/chapter.md) only if you need the full chapter section map, trade-off decisions, or extended context.
+
+## Default recommendation
+
+Use pure Vertex Shader procedural deformation for wind/foliage/crowds; for articulated rigs store compressed SQT clips (smallest-three 48-bit quaternions), evaluate blend trees in parallel jobs, throttle update rate by camera distance (Animation LOD), and trigger audio/VFX from clip meta-channels.
+
+## Workflow checklist
+
+Progress:
+- [ ] Step 1: Choose the cheapest animation representation: rigid transforms or Vertex Shader masks for foliage/flags/fish; full skeletal skinning only for articulated characters.
+- [ ] Step 2: Precompute inverse bind-pose matrices (`B_j^-1`) offline and compute skinning palette `K_j = M_j * B_j^-1` (use Dual Quaternion Skinning if joints suffer candy-wrapper twist).
+- [ ] Step 3: Separate blend layers cleanly: 1D/2D locomotion Blend Spaces, partial-skeleton masks (upper/lower body), and additive layers (`D = S * R^-1`).
+- [ ] Step 4: Compress animation clips via smallest-three quaternion quantization (48 bits vs. 128 bits) and omit static channels.
+- [ ] Step 5: Apply Animation LOD: step distant/off-screen characters at 15-30 Hz or freeze skinning when culled; add hysteresis to Action State Machine transitions.
+
+## Structural blueprint
+
+```text
+48-bit SQT Clips -&gt; Blend Tree / ASM (hysteresis) -&gt; Local SQT Pose
+  -&gt; Global Pose + 2-Bone IK -&gt; Skinning Palette (K_j = M_j * B_j^-1) -&gt; Vertex Shader (&lt;=4 joints/vert)
+```
+
+## Gotchas &amp; LLM anti-patterns
+
+- Evaluating 60 Hz full skeletal hierarchies for characters behind walls or 100 m away burns huge CPU time invisibly.
+- Forgetting shortest-arc hemisphere alignment (`dot(q1, q2) &lt; 0`) during clip cross-fades causes limbs to violently snap backwards.
+- Running Linear Blend Skinning on severe wrist/shoulder twists collapses mesh volume (&quot;candy-wrapper artifact&quot;).
+
+## Validation loop &amp; acceptance gate
+
+1. Apply the pattern behind a clean module boundary.
+2. Run verification: Verify zero limb flip glitches across blend transitions, confirm animation CPU cost scales down with distance LOD, and validate compressed clip memory savings.
+3. If the gate fails, inspect the bottleneck or failing invariant, fix it, and re-run until green.
+
+## Why this matters in the AI era
+
+Stops LLMs from animating 500 trees with CPU skeletons when a 10-line vertex shader runs 100x faster on the GPU.
+
+## Related library references
+
+- Full interactive chapter: https://tecnicas-visuais-jogos.vercel.app/livros/engine#sistema-animacao
+- Detailed chapter reference: [references/chapter.md](references/chapter.md)
+
+### Visual techniques
+- [Wind gusts in the grass](https://tecnicas-visuais-jogos.vercel.app/t/vento.md)
+- [Swimming koi](https://tecnicas-visuais-jogos.vercel.app/t/carpas.md)
+- [Rotation without gimbal lock](https://tecnicas-visuais-jogos.vercel.app/t/quaternion.md)
+
+### Interactive glossary labs
+- Moving the vertices (https://tecnicas-visuais-jogos.vercel.app/glossario#deformacao)
+- Animation transition (https://tecnicas-visuais-jogos.vercel.app/glossario#transicao)
+- Quaternion rotation (https://tecnicas-visuais-jogos.vercel.app/glossario#quaternion)
+- Finite state machine (https://tecnicas-visuais-jogos.vercel.app/glossario#fsm)
+">Copy SKILL.md</button>
+    <a class="btn-sec" href="/skills/skeletal-animation-blending/SKILL.md" download="SKILL.md" data-raw>Download SKILL.md</a>
+    <a class="btn-sec" href="/skills/skeletal-animation-blending/SKILL.md" data-raw>Raw SKILL.md</a>
+    <a class="btn-sec" href="/skills/skeletal-animation-blending/references/chapter.md" data-raw>references/chapter.md</a>
+    <span class="mu status-cop" role="status"></span>
+  </div>
+
+  <figure class="diagrama-svg"><svg viewBox="0 0 680 175" role="img" aria-label="Skeletal animation pipeline from compressed clips through blend trees and IK to GPU skinning">
+        
+  <rect x="12" y="30" width="118" height="54" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+  <text x="71" y="53" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">48-bit Clips</text>
+  <text x="71" y="69" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">Smallest-3 quat</text>
+        <line x1="130" y1="57" x2="147" y2="57" stroke="var(--link)" stroke-width="1.7"/>
+  <polygon points="152,57 145.7,60.0 145.7,54.0" fill="var(--link)"/>
+        
+  <rect x="154" y="30" width="134" height="54" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.6"/>
+  <text x="221" y="53" text-anchor="middle" font-size="12" font-weight="600" fill="var(--link)">Blend Tree / ASM</text>
+  <text x="221" y="69" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">LERP / Additive</text>
+        <line x1="288" y1="57" x2="305" y2="57" stroke="var(--link)" stroke-width="1.7"/>
+  <polygon points="310,57 303.7,60.0 303.7,54.0" fill="var(--link)"/>
+        
+  <rect x="312" y="30" width="116" height="54" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+  <text x="370" y="53" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">Local SQT + IK</text>
+  <text x="370" y="69" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">Foot locking</text>
+        <line x1="428" y1="57" x2="445" y2="57" stroke="var(--link)" stroke-width="1.7"/>
+  <polygon points="450,57 443.7,60.0 443.7,54.0" fill="var(--link)"/>
+        
+  <rect x="452" y="30" width="102" height="54" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.6"/>
+  <text x="503" y="53" text-anchor="middle" font-size="12" font-weight="600" fill="var(--link)">Palette K_j</text>
+  <text x="503" y="69" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">M_j · B_j^-1</text>
+        <line x1="554" y1="57" x2="571" y2="57" stroke="var(--link)" stroke-width="1.7"/>
+  <polygon points="576,57 569.7,60.0 569.7,54.0" fill="var(--link)"/>
+        
+  <rect x="578" y="30" width="90" height="54" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+  <text x="623" y="53" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">GPU Skin</text>
+  <text x="623" y="69" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">LBS / DQS</text>
+        <text x="340" y="126" text-anchor="middle" font-size="10.5" font-family="var(--mono)" font-weight="600" fill="var(--muted-foreground)">Throttle pose eval by distance (Animation LOD); use pure vertex shaders for wind &amp; foliage</text>
+      </svg></figure>
+
+  <div class="conceito livro-conceito">
+    <h2>Trigger description (frontmatter)</h2>
+    <p class="intencao">Implement efficient character and object animation: SQT poses, GPU matrix-palette skinning (`K_j = M_j * B_j^-1`), Dual Quaternion Skinning, LERP/Additive/Masked blend trees, 2-bone IK foot-locking, smallest-three quaternion compression, and distance Animation LOD. Use for animated characters, creatures, or procedural vertex motion.</p>
+
+    <h2>Default recommendation</h2>
+    <p>Use pure Vertex Shader procedural deformation for wind/foliage/crowds; for articulated rigs store compressed SQT clips (smallest-three 48-bit quaternions), evaluate blend trees in parallel jobs, throttle update rate by camera distance (Animation LOD), and trigger audio/VFX from clip meta-channels.</p>
+
+    <h2>Step-by-step workflow checklist</h2>
+    <ul class="skill-check"><li>Choose the cheapest animation representation: rigid transforms or Vertex Shader masks for foliage/flags/fish; full skeletal skinning only for articulated characters.</li><li>Precompute inverse bind-pose matrices (<code>B_j^-1</code>) offline and compute skinning palette <code>K_j = M_j * B_j^-1</code> (use Dual Quaternion Skinning if joints suffer candy-wrapper twist).</li><li>Separate blend layers cleanly: 1D/2D locomotion Blend Spaces, partial-skeleton masks (upper/lower body), and additive layers (<code>D = S * R^-1</code>).</li><li>Compress animation clips via smallest-three quaternion quantization (48 bits vs. 128 bits) and omit static channels.</li><li>Apply Animation LOD: step distant/off-screen characters at 15-30 Hz or freeze skinning when culled; add hysteresis to Action State Machine transitions.</li></ul>
+
+    <h2>Structural blueprint</h2>
+    <pre class="esquema"><code>48-bit SQT Clips -&gt; Blend Tree / ASM (hysteresis) -&gt; Local SQT Pose
+  -&gt; Global Pose + 2-Bone IK -&gt; Skinning Palette (K_j = M_j * B_j^-1) -&gt; Vertex Shader (&lt;=4 joints/vert)</code></pre>
+
+    <div class="livro-duas">
+      <div>
+        <h2>Gotchas & LLM anti-patterns</h2>
+        <ul class="skill-gotchas"><li>Evaluating 60 Hz full skeletal hierarchies for characters behind walls or 100 m away burns huge CPU time invisibly.</li><li>Forgetting shortest-arc hemisphere alignment (<code>dot(q1, q2) &lt; 0</code>) during clip cross-fades causes limbs to violently snap backwards.</li><li>Running Linear Blend Skinning on severe wrist/shoulder twists collapses mesh volume ("candy-wrapper artifact").</li></ul>
+      </div>
+      <div>
+        <h2>Validation loop & acceptance gate</h2>
+        <p>Verify zero limb flip glitches across blend transitions, confirm animation CPU cost scales down with distance LOD, and validate compressed clip memory savings.</p>
+        <h3>Why it matters in the AI era</h3>
+        <p>Stops LLMs from animating 500 trees with CPU skeletons when a 10-line vertex shader runs 100x faster on the GPU.</p>
+      </div>
+    </div>
+
+    <h2>Install locally (Claude Code, Codex, Cursor, Antigravity)</h2>
+    <div class="cmd-wrap">
+      <pre class="esquema"><code>mkdir -p ~/.agents/skills/skeletal-animation-blending/references &amp;&amp; \
+curl -fsSL https://tecnicas-visuais-jogos.vercel.app/skills/skeletal-animation-blending/SKILL.md -o ~/.agents/skills/skeletal-animation-blending/SKILL.md &amp;&amp; \
+curl -fsSL https://tecnicas-visuais-jogos.vercel.app/skills/skeletal-animation-blending/references/chapter.md -o ~/.agents/skills/skeletal-animation-blending/references/chapter.md</code></pre>
+      <button type="button" class="cop" data-copiar="mkdir -p ~/.agents/skills/skeletal-animation-blending/references &amp;&amp; \
+curl -fsSL https://tecnicas-visuais-jogos.vercel.app/skills/skeletal-animation-blending/SKILL.md -o ~/.agents/skills/skeletal-animation-blending/SKILL.md &amp;&amp; \
+curl -fsSL https://tecnicas-visuais-jogos.vercel.app/skills/skeletal-animation-blending/references/chapter.md -o ~/.agents/skills/skeletal-animation-blending/references/chapter.md">Copy install snippet</button>
+      <span class="mu status-cop" role="status"></span>
+    </div>
+
+    <details class="raw-skill-box">
+      <summary>Preview complete raw SKILL.md</summary>
+      <div class="raw-pre"><pre><code>---
+name: skeletal-animation-blending
+description: "Implement efficient character and object animation: SQT poses, GPU matrix-palette skinning (`K_j = M_j * B_j^-1`), Dual Quaternion Skinning, LERP/Additive/Masked blend trees, 2-bone IK foot-locking, smallest-three quaternion compression, and distance Animation LOD. Use for animated characters, creatures, or procedural vertex motion."
+license: MIT
+metadata:
+  author: tupizz/tecnicas-visuais-jogos
+  version: "1.0.0"
+  source_book: "Game Engine Architecture, 2nd Ed. (Jason Gregory)"
+  source_chapter: "Ch. 11: Animation Systems"
+  source_pages: "pp. 543-646"
+  domain: "loops"
+  part: "III · Graphics, Motion and Sound"
+  canonical_url: "https://tecnicas-visuais-jogos.vercel.app/skills/skeletal-animation-blending"
+  raw_url: "https://tecnicas-visuais-jogos.vercel.app/skills/skeletal-animation-blending/SKILL.md"
+---
+
+# Skeletal Animation, Skinning, Blending, IK &amp; Compression
+
+&gt; Source: **Game Engine Architecture, 2nd Ed. (Jason Gregory)** — Ch. 11 (pp. 543-646).
+&gt; Load [references/chapter.md](references/chapter.md) only if you need the full chapter section map, trade-off decisions, or extended context.
+
+## Default recommendation
+
+Use pure Vertex Shader procedural deformation for wind/foliage/crowds; for articulated rigs store compressed SQT clips (smallest-three 48-bit quaternions), evaluate blend trees in parallel jobs, throttle update rate by camera distance (Animation LOD), and trigger audio/VFX from clip meta-channels.
+
+## Workflow checklist
+
+Progress:
+- [ ] Step 1: Choose the cheapest animation representation: rigid transforms or Vertex Shader masks for foliage/flags/fish; full skeletal skinning only for articulated characters.
+- [ ] Step 2: Precompute inverse bind-pose matrices (`B_j^-1`) offline and compute skinning palette `K_j = M_j * B_j^-1` (use Dual Quaternion Skinning if joints suffer candy-wrapper twist).
+- [ ] Step 3: Separate blend layers cleanly: 1D/2D locomotion Blend Spaces, partial-skeleton masks (upper/lower body), and additive layers (`D = S * R^-1`).
+- [ ] Step 4: Compress animation clips via smallest-three quaternion quantization (48 bits vs. 128 bits) and omit static channels.
+- [ ] Step 5: Apply Animation LOD: step distant/off-screen characters at 15-30 Hz or freeze skinning when culled; add hysteresis to Action State Machine transitions.
+
+## Structural blueprint
+
+```text
+48-bit SQT Clips -&gt; Blend Tree / ASM (hysteresis) -&gt; Local SQT Pose
+  -&gt; Global Pose + 2-Bone IK -&gt; Skinning Palette (K_j = M_j * B_j^-1) -&gt; Vertex Shader (&lt;=4 joints/vert)
+```
+
+## Gotchas &amp; LLM anti-patterns
+
+- Evaluating 60 Hz full skeletal hierarchies for characters behind walls or 100 m away burns huge CPU time invisibly.
+- Forgetting shortest-arc hemisphere alignment (`dot(q1, q2) &lt; 0`) during clip cross-fades causes limbs to violently snap backwards.
+- Running Linear Blend Skinning on severe wrist/shoulder twists collapses mesh volume ("candy-wrapper artifact").
+
+## Validation loop &amp; acceptance gate
+
+1. Apply the pattern behind a clean module boundary.
+2. Run verification: Verify zero limb flip glitches across blend transitions, confirm animation CPU cost scales down with distance LOD, and validate compressed clip memory savings.
+3. If the gate fails, inspect the bottleneck or failing invariant, fix it, and re-run until green.
+
+## Why this matters in the AI era
+
+Stops LLMs from animating 500 trees with CPU skeletons when a 10-line vertex shader runs 100x faster on the GPU.
+
+## Related library references
+
+- Full interactive chapter: https://tecnicas-visuais-jogos.vercel.app/livros/engine#sistema-animacao
+- Detailed chapter reference: [references/chapter.md](references/chapter.md)
+
+### Visual techniques
+- [Wind gusts in the grass](https://tecnicas-visuais-jogos.vercel.app/t/vento.md)
+- [Swimming koi](https://tecnicas-visuais-jogos.vercel.app/t/carpas.md)
+- [Rotation without gimbal lock](https://tecnicas-visuais-jogos.vercel.app/t/quaternion.md)
+
+### Interactive glossary labs
+- Moving the vertices (https://tecnicas-visuais-jogos.vercel.app/glossario#deformacao)
+- Animation transition (https://tecnicas-visuais-jogos.vercel.app/glossario#transicao)
+- Quaternion rotation (https://tecnicas-visuais-jogos.vercel.app/glossario#quaternion)
+- Finite state machine (https://tecnicas-visuais-jogos.vercel.app/glossario#fsm)
+</code></pre></div>
+    </details>
+
+    <h2>Connected resources in this library</h2>
+    <div class="conexoes-livro">
+      <div><span class="trilha-rotulo">Source book chapter</span><a class="chip" href="/livros/engine#sistema-animacao">Game Engine Architecture (2nd ed.) · Ch. 11 · Animation Systems</a></div>
+      <div><span class="trilha-rotulo">Complementary skills</span><a class="chip" href="/skills/state-machines-hfsm">state-machines-hfsm</a><a class="chip" href="/skills/data-locality-soa-cache">data-locality-soa-cache</a></div>
+      <div><span class="trilha-rotulo">Visual techniques</span><a class="chip" href="/t/vento">Wind gusts in the grass</a><a class="chip" href="/t/carpas">Swimming koi</a><a class="chip" href="/t/quaternion">Rotation without gimbal lock</a></div>
+      <div><span class="trilha-rotulo">Interactive glossary labs</span><a class="chip" href="/glossario#deformacao">Moving the vertices</a><a class="chip" href="/glossario#transicao">Animation transition</a><a class="chip" href="/glossario#quaternion">Quaternion rotation</a><a class="chip" href="/glossario#fsm">Finite state machine</a></div>
+      <div><span class="trilha-rotulo">Prompt recipe</span><a class="chip" href="/prompts#camera">Camera that follows the player →</a></div>
+    </div>
+  </div>
+
+  <nav class="nav">
+    <a href="/skills/rendering-pipeline-culling-pbr">← Rendering Pipeline: Culling, Batching, Reversed-Z, ASTC &amp; PBR</a>
+    <a href="/skills/collision-broadphase-physics">Collision Pipeline (Broadphase/SAT/GJK) &amp; Stable Dynamics →</a>
+  </nav>
+<footer class="mu"><p>All 36 skills follow the open <a href="https://agentskills.io/skill-creation/best-practices" target="_blank" rel="noopener">agentskills.io</a> specification (MIT license). For LLMs &amp; crawlers: <a href="/llms.txt" data-raw>llms.txt</a> · <a href="/llms-full.txt" data-raw>llms-full.txt</a> · <a href="/skills/manifest.json" data-raw>manifest.json</a>.</p></footer>
+</main><script src="/comum.js"></script><script type="module" src="/skills-busca.js"></script></body></html>

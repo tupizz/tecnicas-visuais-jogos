@@ -1,0 +1,954 @@
+{
+  "spec": "https://agentskills.io/specification",
+  "bestPractices": "https://agentskills.io/skill-creation/best-practices",
+  "library": "https://tecnicas-visuais-jogos.vercel.app",
+  "count": 36,
+  "skills": [
+    {
+      "name": "game-architecture-tradeoffs",
+      "title": "Game Architecture & Coupling vs. Speed",
+      "titlePt": "Arquitetura de Jogos e Acoplamento vs. Velocidade",
+      "description": "Balance clean module boundaries with real-time game performance without premature abstractions or blind micro-optimizations. Use when structuring a new game codebase, refactoring tangled systems, or deciding whether to introduce an abstraction layer versus optimizing a hot loop.",
+      "book": "padroes",
+      "bookTitle": "Game Programming Patterns",
+      "chapter": 1,
+      "chapterId": "arquitetura-performance",
+      "pages": "pp. 17-27",
+      "domain": "architecture",
+      "skillUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/game-architecture-tradeoffs/SKILL.md",
+      "referenceUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/game-architecture-tradeoffs/references/chapter.md",
+      "pageUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/game-architecture-tradeoffs",
+      "chapterUrl": "https://tecnicas-visuais-jogos.vercel.app/livros/padroes#arquitetura-performance",
+      "relatedTechniques": [
+        "instancia",
+        "lod",
+        "culling"
+      ],
+      "relatedGlossary": [
+        "perfil",
+        "orcamento",
+        "cpu",
+        "gpu"
+      ]
+    },
+    {
+      "name": "command-pattern-replay",
+      "title": "Command Pattern for Input, Undo & Deterministic Replay",
+      "titlePt": "Padrão Command para Entrada, Undo e Replay Determinístico",
+      "description": "Encapsulate player actions, AI orders, editor edits, and GPU work as serializable Command records. Use when implementing remappable controls, undo/redo in editors, AI agent playtesting, deterministic replays, or budgeted frame command queues.",
+      "book": "padroes",
+      "bookTitle": "Game Programming Patterns",
+      "chapter": 2,
+      "chapterId": "command",
+      "pages": "pp. 28-39",
+      "domain": "architecture",
+      "skillUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/command-pattern-replay/SKILL.md",
+      "referenceUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/command-pattern-replay/references/chapter.md",
+      "pageUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/command-pattern-replay",
+      "chapterUrl": "https://tecnicas-visuais-jogos.vercel.app/livros/padroes#command",
+      "relatedTechniques": [
+        "quaternion",
+        "aa"
+      ],
+      "relatedGlossary": [
+        "loop",
+        "cadencia",
+        "pool"
+      ]
+    },
+    {
+      "name": "flyweight-shared-state",
+      "title": "Flyweight Shared Geometry, Materials & Instancing",
+      "titlePt": "Flyweight para Geometria, Materiais e Instancing",
+      "description": "Slash VRAM usage and GPU draw calls by splitting shared immutable intrinsic assets (meshes, textures, materials) from compact per-instance extrinsic buffers. Use when rendering forests, crowds, cities, tiles, bullets, or repeated props where draw calls exceed 100 or memory spikes.",
+      "book": "padroes",
+      "bookTitle": "Game Programming Patterns",
+      "chapter": 3,
+      "chapterId": "flyweight",
+      "pages": "pp. 40-49",
+      "domain": "memory",
+      "skillUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/flyweight-shared-state/SKILL.md",
+      "referenceUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/flyweight-shared-state/references/chapter.md",
+      "pageUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/flyweight-shared-state",
+      "chapterUrl": "https://tecnicas-visuais-jogos.vercel.app/livros/padroes#flyweight",
+      "relatedTechniques": [
+        "instancia",
+        "variacao",
+        "gramatica",
+        "recorte"
+      ],
+      "relatedGlossary": [
+        "instancing",
+        "batching",
+        "draw-call"
+      ]
+    },
+    {
+      "name": "observer-decoupled-events",
+      "title": "Observer Pattern with Leak-Safe Subscriptions",
+      "titlePt": "Padrão Observer com Assinaturas Livres de Vazamento",
+      "description": "Notify decoupled systems (audio, HUD, achievements, VFX, occluder invalidation) when gameplay state changes without backwards imports. Use when physics, streaming, or combat systems need to trigger secondary reactions while keeping dependencies one-way.",
+      "book": "padroes",
+      "bookTitle": "Game Programming Patterns",
+      "chapter": 4,
+      "chapterId": "observer",
+      "pages": "pp. 50-66",
+      "domain": "architecture",
+      "skillUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/observer-decoupled-events/SKILL.md",
+      "referenceUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/observer-decoupled-events/references/chapter.md",
+      "pageUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/observer-decoupled-events",
+      "chapterUrl": "https://tecnicas-visuais-jogos.vercel.app/livros/padroes#observer",
+      "relatedTechniques": [
+        "sombra",
+        "aa"
+      ],
+      "relatedGlossary": [
+        "loop",
+        "perfil"
+      ]
+    },
+    {
+      "name": "prototype-data-templates",
+      "title": "Prototype Cloning & Data-Template Delegation",
+      "titlePt": "Clonagem de Protótipo e Delegação por Templates de Dados",
+      "description": "Define variant game entities, building styles, species, or weapons by inheriting defaults from JSON/data prototypes with minimal overrides. Use when authoring families of related content without duplicating config blocks or building deep subclass trees.",
+      "book": "padroes",
+      "bookTitle": "Game Programming Patterns",
+      "chapter": 5,
+      "chapterId": "prototype",
+      "pages": "pp. 67-81",
+      "domain": "architecture",
+      "skillUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/prototype-data-templates/SKILL.md",
+      "referenceUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/prototype-data-templates/references/chapter.md",
+      "pageUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/prototype-data-templates",
+      "chapterUrl": "https://tecnicas-visuais-jogos.vercel.app/livros/padroes#prototype",
+      "relatedTechniques": [
+        "gramatica",
+        "variacao",
+        "fractal"
+      ],
+      "relatedGlossary": [
+        "semente"
+      ]
+    },
+    {
+      "name": "singleton-elimination",
+      "title": "Eliminating Global Singletons via Explicit Contexts",
+      "titlePt": "Eliminação de Singletons Globais via Contextos Explícitos",
+      "description": "Audit and remove hidden global Singletons and module-level mutable state that break parallel tests, Web Workers, and WebGL context recovery. Use when refactoring tangled globals, fixing flaky tests, preparing code for workers, or designing subsystem initialization.",
+      "book": "padroes",
+      "bookTitle": "Game Programming Patterns",
+      "chapter": 6,
+      "chapterId": "singleton",
+      "pages": "pp. 82-96",
+      "domain": "architecture",
+      "skillUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/singleton-elimination/SKILL.md",
+      "referenceUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/singleton-elimination/references/chapter.md",
+      "pageUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/singleton-elimination",
+      "chapterUrl": "https://tecnicas-visuais-jogos.vercel.app/livros/padroes#singleton",
+      "relatedTechniques": [
+        "culling"
+      ],
+      "relatedGlossary": [
+        "cpu"
+      ]
+    },
+    {
+      "name": "state-machines-hfsm",
+      "title": "Finite & Hierarchical State Machines (FSM / HFSM)",
+      "titlePt": "Máquinas de Estado Finitas e Hierárquicas (FSM / HFSM)",
+      "description": "Replace fragile boolean flag soup (`isLoading && !isFading && hasMesh`) with explicit Finite, Concurrent, or Hierarchical State Machines. Use for character locomotion, AI behaviors, chunk streaming lifecycles, camera modes, and adaptive quality governors.",
+      "book": "padroes",
+      "bookTitle": "Game Programming Patterns",
+      "chapter": 7,
+      "chapterId": "state",
+      "pages": "pp. 97-116",
+      "domain": "architecture",
+      "skillUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/state-machines-hfsm/SKILL.md",
+      "referenceUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/state-machines-hfsm/references/chapter.md",
+      "pageUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/state-machines-hfsm",
+      "chapterUrl": "https://tecnicas-visuais-jogos.vercel.app/livros/padroes#state",
+      "relatedTechniques": [
+        "carpas",
+        "quaternion",
+        "lod"
+      ],
+      "relatedGlossary": [
+        "fsm",
+        "transicao",
+        "streaming"
+      ]
+    },
+    {
+      "name": "double-buffer-atomic-swap",
+      "title": "Double Buffering & Atomic Multi-Frame Swaps",
+      "titlePt": "Double Buffer e Trocas Atômicas Multi-Quadro",
+      "description": "Eliminate mid-update tearing, order-dependent simulation bias, and multi-frame build artifacts using paired read/write buffers swapped atomically. Use for framebuffers, TAA history ping-pong, sliced shadow map redraws, cellular automata, and worker handoffs.",
+      "book": "padroes",
+      "bookTitle": "Game Programming Patterns",
+      "chapter": 8,
+      "chapterId": "double-buffer",
+      "pages": "pp. 117-132",
+      "domain": "rendering",
+      "skillUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/double-buffer-atomic-swap/SKILL.md",
+      "referenceUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/double-buffer-atomic-swap/references/chapter.md",
+      "pageUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/double-buffer-atomic-swap",
+      "chapterUrl": "https://tecnicas-visuais-jogos.vercel.app/livros/padroes#double-buffer",
+      "relatedTechniques": [
+        "aa",
+        "sombra",
+        "reflexo"
+      ],
+      "relatedGlossary": [
+        "framebuffer",
+        "taa",
+        "cadencia"
+      ]
+    },
+    {
+      "name": "game-loop-fixed-timestep",
+      "title": "Fixed-Timestep Game Loop & Render Interpolation",
+      "titlePt": "Game Loop de Passo Fixo e Interpolação de Renderização",
+      "description": "Decouple deterministic fixed-step simulation from variable display refresh rates (30/60/120/144 Hz) using a clamped accumulator and alpha interpolation. Use whenever writing a main loop, fixing refresh-rate-dependent jump/physics bugs, or preventing tab-switch tunneling.",
+      "book": "padroes",
+      "bookTitle": "Game Programming Patterns",
+      "chapter": 9,
+      "chapterId": "game-loop",
+      "pages": "pp. 133-147",
+      "domain": "loops",
+      "skillUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/game-loop-fixed-timestep/SKILL.md",
+      "referenceUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/game-loop-fixed-timestep/references/chapter.md",
+      "pageUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/game-loop-fixed-timestep",
+      "chapterUrl": "https://tecnicas-visuais-jogos.vercel.app/livros/padroes#game-loop",
+      "relatedTechniques": [
+        "quaternion",
+        "vento",
+        "carpas"
+      ],
+      "relatedGlossary": [
+        "loop",
+        "passo",
+        "interpolacao",
+        "orcamento",
+        "cadencia"
+      ]
+    },
+    {
+      "name": "update-method-batched",
+      "title": "Batched Subsystem Updates vs. Per-Entity Loops",
+      "titlePt": "Atualizações em Lote por Subsistema vs. Loop por Entidade",
+      "description": "Structure per-frame simulation updates by coherent subsystem phases over contiguous active arrays instead of polymorphic `entity.update(dt)` loops. Use when scaling beyond a few hundred entities or resolving subtle frame-order dependency bugs.",
+      "book": "padroes",
+      "bookTitle": "Game Programming Patterns",
+      "chapter": 10,
+      "chapterId": "update-method",
+      "pages": "pp. 148-163",
+      "domain": "loops",
+      "skillUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/update-method-batched/SKILL.md",
+      "referenceUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/update-method-batched/references/chapter.md",
+      "pageUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/update-method-batched",
+      "chapterUrl": "https://tecnicas-visuais-jogos.vercel.app/livros/padroes#update-method",
+      "relatedTechniques": [
+        "carpas",
+        "particulas"
+      ],
+      "relatedGlossary": [
+        "loop",
+        "cpu",
+        "passo"
+      ]
+    },
+    {
+      "name": "bytecode-behavior-vm",
+      "title": "Bytecode Stack VM for Sandboxed Data-Driven Rules",
+      "titlePt": "VM de Bytecode em Pilha para Regras Isoladas em Dados",
+      "description": "Encode dynamic game behaviors, spells, quests, or mod/AI-authored logic as compact, verifiable bytecode instructions executed on a tiny stack VM with strict execution limits. Use when untrusted mods, designers, or LLMs must author live behavior safely with instant hot-reload.",
+      "book": "padroes",
+      "bookTitle": "Game Programming Patterns",
+      "chapter": 11,
+      "chapterId": "bytecode",
+      "pages": "pp. 164-188",
+      "domain": "architecture",
+      "skillUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/bytecode-behavior-vm/SKILL.md",
+      "referenceUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/bytecode-behavior-vm/references/chapter.md",
+      "pageUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/bytecode-behavior-vm",
+      "chapterUrl": "https://tecnicas-visuais-jogos.vercel.app/livros/padroes#bytecode",
+      "relatedTechniques": [
+        "gramatica",
+        "wfc"
+      ],
+      "relatedGlossary": [
+        "cpu"
+      ]
+    },
+    {
+      "name": "subclass-sandbox-dsl",
+      "title": "Subclass Sandbox & Narrow Gameplay Primitives",
+      "titlePt": "Subclass Sandbox e Primitivas Estreitas de Gameplay",
+      "description": "Expose a narrow, curated set of high-level engine primitives (`spawnPooled`, `playSound`, `emitParticles`, `queryRadius`) so dozens of behaviors or LLM-authored scripts stay decoupled from engine internals. Use when many similar powers, NPCs, or quests share the same engine touchpoints.",
+      "book": "padroes",
+      "bookTitle": "Game Programming Patterns",
+      "chapter": 12,
+      "chapterId": "subclass-sandbox",
+      "pages": "pp. 189-201",
+      "domain": "architecture",
+      "skillUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/subclass-sandbox-dsl/SKILL.md",
+      "referenceUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/subclass-sandbox-dsl/references/chapter.md",
+      "pageUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/subclass-sandbox-dsl",
+      "chapterUrl": "https://tecnicas-visuais-jogos.vercel.app/livros/padroes#subclass-sandbox",
+      "relatedTechniques": [
+        "gramatica",
+        "particulas"
+      ],
+      "relatedGlossary": [
+        "fsm",
+        "particulas"
+      ]
+    },
+    {
+      "name": "type-object-archetypes",
+      "title": "Type Object Data-Driven Archetypes",
+      "titlePt": "Type Object para Arquétipos Orientados a Dados",
+      "description": "Replace rigid subclass explosions (`RedFastZombie`, `TallGlassTower`) with one generic runtime class backed by shared Type Object data records. Use when scaling enemy breeds, building families, plant species, vehicle classes, or item catalogs.",
+      "book": "padroes",
+      "bookTitle": "Game Programming Patterns",
+      "chapter": 13,
+      "chapterId": "type-object",
+      "pages": "pp. 202-218",
+      "domain": "architecture",
+      "skillUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/type-object-archetypes/SKILL.md",
+      "referenceUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/type-object-archetypes/references/chapter.md",
+      "pageUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/type-object-archetypes",
+      "chapterUrl": "https://tecnicas-visuais-jogos.vercel.app/livros/padroes#type-object",
+      "relatedTechniques": [
+        "gramatica",
+        "variacao",
+        "fractal",
+        "instancia"
+      ],
+      "relatedGlossary": [
+        "semente"
+      ]
+    },
+    {
+      "name": "component-ecs-composition",
+      "title": "Component Composition & Flat ECS Domains",
+      "titlePt": "Composição por Componentes e Domínios ECS Planos",
+      "description": "Break monolithic entity classes into small, orthogonal domain components (Transform, Physics, Render, Audio, AI) processed by pure systems. Use when entities span multiple unrelated subsystems or when inheritance hierarchies become painful to extend or test.",
+      "book": "padroes",
+      "bookTitle": "Game Programming Patterns",
+      "chapter": 14,
+      "chapterId": "component",
+      "pages": "pp. 219-239",
+      "domain": "architecture",
+      "skillUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/component-ecs-composition/SKILL.md",
+      "referenceUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/component-ecs-composition/references/chapter.md",
+      "pageUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/component-ecs-composition",
+      "chapterUrl": "https://tecnicas-visuais-jogos.vercel.app/livros/padroes#component",
+      "relatedTechniques": [
+        "instancia",
+        "culling"
+      ],
+      "relatedGlossary": [
+        "colisao",
+        "loop",
+        "cpu"
+      ]
+    },
+    {
+      "name": "event-queue-frame-budget",
+      "title": "Ring-Buffer Event Queue & Frame-Budget Draining",
+      "titlePt": "Fila de Eventos em Ring Buffer e Drenagem por Orçamento",
+      "description": "Decouple when work or notifications are produced from when they are processed using a fixed-capacity ring buffer with coalescing, priority, and per-frame time/byte budgets. Use for audio triggers, streaming/GPU upload queues, shadow invalidations, and worker messaging.",
+      "book": "padroes",
+      "bookTitle": "Game Programming Patterns",
+      "chapter": 15,
+      "chapterId": "event-queue",
+      "pages": "pp. 240-258",
+      "domain": "loops",
+      "skillUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/event-queue-frame-budget/SKILL.md",
+      "referenceUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/event-queue-frame-budget/references/chapter.md",
+      "pageUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/event-queue-frame-budget",
+      "chapterUrl": "https://tecnicas-visuais-jogos.vercel.app/livros/padroes#event-queue",
+      "relatedTechniques": [
+        "sombra",
+        "lod"
+      ],
+      "relatedGlossary": [
+        "streaming",
+        "orcamento",
+        "cadencia"
+      ]
+    },
+    {
+      "name": "service-locator-testability",
+      "title": "Service Locator, Decorators & Null Services",
+      "titlePt": "Service Locator, Decoradores e Serviços Nulos",
+      "description": "Abstract cross-cutting platform services (audio, telemetry, logging, storage) behind a swappable interface with a zero-cost Null Service for headless tests and Decorator wrappers for profiling. Use only for truly ambient services when explicit constructor injection is impractical.",
+      "book": "padroes",
+      "bookTitle": "Game Programming Patterns",
+      "chapter": 16,
+      "chapterId": "service-locator",
+      "pages": "pp. 259-273",
+      "domain": "architecture",
+      "skillUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/service-locator-testability/SKILL.md",
+      "referenceUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/service-locator-testability/references/chapter.md",
+      "pageUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/service-locator-testability",
+      "chapterUrl": "https://tecnicas-visuais-jogos.vercel.app/livros/padroes#service-locator",
+      "relatedTechniques": [
+        "aa"
+      ],
+      "relatedGlossary": [
+        "perfil"
+      ]
+    },
+    {
+      "name": "data-locality-soa-cache",
+      "title": "Data Locality, SoA & Hot/Cold Cache Splitting",
+      "titlePt": "Data Locality, SoA e Separação Quente/Frio em Cache",
+      "description": "Accelerate CPU hot loops 3-10x by arranging hot per-frame fields contiguously in Structure-of-Arrays (SoA) TypedArrays aligned to 64-byte CPU cache lines, separated from cold metadata. Use whenever culling, physics, animation, particles, or instancing iterate over hundreds or thousands of items per frame.",
+      "book": "padroes",
+      "bookTitle": "Game Programming Patterns",
+      "chapter": 17,
+      "chapterId": "data-locality",
+      "pages": "pp. 274-295",
+      "domain": "memory",
+      "skillUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/data-locality-soa-cache/SKILL.md",
+      "referenceUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/data-locality-soa-cache/references/chapter.md",
+      "pageUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/data-locality-soa-cache",
+      "chapterUrl": "https://tecnicas-visuais-jogos.vercel.app/livros/padroes#data-locality",
+      "relatedTechniques": [
+        "instancia",
+        "culling",
+        "particulas",
+        "dispersao"
+      ],
+      "relatedGlossary": [
+        "cpu",
+        "perfil",
+        "instancing",
+        "culling"
+      ]
+    },
+    {
+      "name": "dirty-flag-lazy-eval",
+      "title": "Dirty Flag & Version-Stamped Lazy Recomputation",
+      "titlePt": "Dirty Flag e Recomposição Preguiçosa por Versão",
+      "description": "Avoid redundant per-frame matrix cascades, frustum sorts, occlusion horizons, and chunk mesh rebuilds by tracking dirty bits or monotonic version numbers and recomputing lazily only when consumed. Use when expensive derived state is rebuilt even while inputs are static.",
+      "book": "padroes",
+      "bookTitle": "Game Programming Patterns",
+      "chapter": 18,
+      "chapterId": "dirty-flag",
+      "pages": "pp. 296-310",
+      "domain": "rendering",
+      "skillUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/dirty-flag-lazy-eval/SKILL.md",
+      "referenceUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/dirty-flag-lazy-eval/references/chapter.md",
+      "pageUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/dirty-flag-lazy-eval",
+      "chapterUrl": "https://tecnicas-visuais-jogos.vercel.app/livros/padroes#dirty-flag",
+      "relatedTechniques": [
+        "culling",
+        "lod",
+        "sombra"
+      ],
+      "relatedGlossary": [
+        "cpu",
+        "culling",
+        "cadencia"
+      ]
+    },
+    {
+      "name": "object-pool-zero-alloc",
+      "title": "Object Pool & Zero-Allocation Hot Loops",
+      "titlePt": "Object Pool e Loops Quentes com Zero Alocação",
+      "description": "Eliminate garbage-collector stutter and heap fragmentation by preallocating fixed pools of reusable objects, particles, GPU uniform slots, and scratch TypedArrays with O(1) free lists. Use in any real-time loop creating short-lived projectiles, VFX, streaming slots, or temporary math vectors.",
+      "book": "padroes",
+      "bookTitle": "Game Programming Patterns",
+      "chapter": 19,
+      "chapterId": "object-pool",
+      "pages": "pp. 311-324",
+      "domain": "memory",
+      "skillUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/object-pool-zero-alloc/SKILL.md",
+      "referenceUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/object-pool-zero-alloc/references/chapter.md",
+      "pageUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/object-pool-zero-alloc",
+      "chapterUrl": "https://tecnicas-visuais-jogos.vercel.app/livros/padroes#object-pool",
+      "relatedTechniques": [
+        "particulas",
+        "decal",
+        "instancia"
+      ],
+      "relatedGlossary": [
+        "pool",
+        "particulas",
+        "perfil",
+        "cadencia"
+      ]
+    },
+    {
+      "name": "spatial-partition-indexing",
+      "title": "Spatial Partitioning (Grid, Quadtree, Octree & BVH)",
+      "titlePt": "Partição Espacial (Grade, Quadtree, Octree e BVH)",
+      "description": "Turn O(N) frustum culling, raycasting, and O(N^2) collision/proximity queries into O(1) or O(log N) lookups by indexing entities by position. Use whenever scenes grow past ~200 objects, raycast picking traverses the whole scene graph, or collision checks slow down.",
+      "book": "padroes",
+      "bookTitle": "Game Programming Patterns",
+      "chapter": 20,
+      "chapterId": "spatial-partition",
+      "pages": "pp. 325-341",
+      "domain": "space",
+      "skillUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/spatial-partition-indexing/SKILL.md",
+      "referenceUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/spatial-partition-indexing/references/chapter.md",
+      "pageUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/spatial-partition-indexing",
+      "chapterUrl": "https://tecnicas-visuais-jogos.vercel.app/livros/padroes#spatial-partition",
+      "relatedTechniques": [
+        "culling",
+        "lod",
+        "dispersao",
+        "clipmap"
+      ],
+      "relatedGlossary": [
+        "culling",
+        "raio",
+        "colisao",
+        "streaming"
+      ]
+    },
+    {
+      "name": "runtime-engine-layers",
+      "title": "Layered Runtime Engine Stack & Offline Asset Boundary",
+      "titlePt": "Pilha em Camadas do Motor e Fronteira Offline de Ativos",
+      "description": "Structure a game engine into strict bottom-up runtime layers (Platform -> Core -> Resources -> Rendering/Physics/Audio -> Gameplay) and separate heavy offline Asset Conditioning from lean runtime loading. Use when designing an engine from scratch, auditing architecture, or stopping startup stalls caused by raw asset parsing.",
+      "book": "engine",
+      "bookTitle": "Game Engine Architecture",
+      "chapter": 1,
+      "chapterId": "arquitetura-runtime",
+      "pages": "pp. 3-62",
+      "domain": "architecture",
+      "skillUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/runtime-engine-layers/SKILL.md",
+      "referenceUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/runtime-engine-layers/references/chapter.md",
+      "pageUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/runtime-engine-layers",
+      "chapterUrl": "https://tecnicas-visuais-jogos.vercel.app/livros/engine#arquitetura-runtime",
+      "relatedTechniques": [
+        "instancia",
+        "lod",
+        "culling"
+      ],
+      "relatedGlossary": [
+        "cpu",
+        "gpu",
+        "streaming"
+      ]
+    },
+    {
+      "name": "profiling-benchmarking-discipline",
+      "title": "Scientific Profiling, Paired A/B Benchmarks & Leak Checks",
+      "titlePt": "Profiling Científico, Benchmarks Pareados A/B e Vazamentos",
+      "description": "Measure real CPU, GPU, and memory bottlenecks scientifically using optimized Release builds, deterministic routes, paired A/B runs, and comparative heap snapshots. Use before and after any performance optimization or when diagnosing frame hitches and memory growth.",
+      "book": "engine",
+      "bookTitle": "Game Engine Architecture",
+      "chapter": 2,
+      "chapterId": "ferramentas-perfil",
+      "pages": "pp. 63-96",
+      "domain": "loops",
+      "skillUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/profiling-benchmarking-discipline/SKILL.md",
+      "referenceUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/profiling-benchmarking-discipline/references/chapter.md",
+      "pageUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/profiling-benchmarking-discipline",
+      "chapterUrl": "https://tecnicas-visuais-jogos.vercel.app/livros/engine#ferramentas-perfil",
+      "relatedTechniques": [
+        "instancia",
+        "lod"
+      ],
+      "relatedGlossary": [
+        "perfil",
+        "orcamento",
+        "cadencia"
+      ]
+    },
+    {
+      "name": "cpu-cache-memory-layout",
+      "title": "CPU Cache Hierarchy, Struct Packing & Branchless Loops",
+      "titlePt": "Hierarquia de Cache de CPU, Empacotamento e Código Branchless",
+      "description": "Optimize low-level data structures for real silicon: 64-byte cache lines, struct field alignment, quantized vertex packing, branch prediction, and Load-Hit-Store avoidance. Use when tuning tight CPU loops, binary file formats, or GPU vertex layouts.",
+      "book": "engine",
+      "bookTitle": "Game Engine Architecture",
+      "chapter": 3,
+      "chapterId": "engenharia-cache",
+      "pages": "pp. 97-164",
+      "domain": "memory",
+      "skillUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/cpu-cache-memory-layout/SKILL.md",
+      "referenceUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/cpu-cache-memory-layout/references/chapter.md",
+      "pageUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/cpu-cache-memory-layout",
+      "chapterUrl": "https://tecnicas-visuais-jogos.vercel.app/livros/engine#engenharia-cache",
+      "relatedTechniques": [
+        "instancia",
+        "culling"
+      ],
+      "relatedGlossary": [
+        "cpu",
+        "perfil",
+        "vertices"
+      ]
+    },
+    {
+      "name": "3d-math-quaternions-frusta",
+      "title": "3D Math: Matrices, Quaternions, Frusta & Seeded PRNGs",
+      "titlePt": "Matemática 3D: Matrizes, Quatérnios, Frustums e PRNGs",
+      "description": "Apply exact, bug-free 3D game math: coordinate space chains, inverse-transpose normal matrices, shortest-arc unit quaternions (SLERP/NLERP), Gribb-Hartmann frustum culling planes, bounding volumes, and deterministic subsystem PRNGs. Use when writing camera controllers, shaders, culling, rotation, or procedural generation.",
+      "book": "engine",
+      "bookTitle": "Game Engine Architecture",
+      "chapter": 4,
+      "chapterId": "matematica-3d",
+      "pages": "pp. 165-228",
+      "domain": "space",
+      "skillUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/3d-math-quaternions-frusta/SKILL.md",
+      "referenceUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/3d-math-quaternions-frusta/references/chapter.md",
+      "pageUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/3d-math-quaternions-frusta",
+      "chapterUrl": "https://tecnicas-visuais-jogos.vercel.app/livros/engine#matematica-3d",
+      "relatedTechniques": [
+        "quaternion",
+        "culling",
+        "ruido"
+      ],
+      "relatedGlossary": [
+        "quaternion",
+        "semente",
+        "raio",
+        "culling"
+      ]
+    },
+    {
+      "name": "custom-memory-allocators",
+      "title": "Lifetime Allocators, Compaction & Hashed String IDs",
+      "titlePt": "Alocadores por Tempo de Vida, Compactação e String IDs",
+      "description": "Eliminate dynamic allocation stalls and memory fragmentation using Stack, Pool, Single-Frame, and Double-Buffered allocators, incremental defragmentation, and integer String IDs. Use when fixing memory fragmentation, GC churn, or mega-buffer GPU bloat.",
+      "book": "engine",
+      "bookTitle": "Game Engine Architecture",
+      "chapter": 5,
+      "chapterId": "sistemas-memoria",
+      "pages": "pp. 231-296",
+      "domain": "memory",
+      "skillUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/custom-memory-allocators/SKILL.md",
+      "referenceUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/custom-memory-allocators/references/chapter.md",
+      "pageUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/custom-memory-allocators",
+      "chapterUrl": "https://tecnicas-visuais-jogos.vercel.app/livros/engine#sistemas-memoria",
+      "relatedTechniques": [
+        "instancia",
+        "particulas",
+        "decal"
+      ],
+      "relatedGlossary": [
+        "pool",
+        "perfil",
+        "cpu"
+      ]
+    },
+    {
+      "name": "resource-manager-asset-pipeline",
+      "title": "Async Resource Manager, GUID Registry & Conditioning",
+      "titlePt": "Gerenciador de Recursos Assíncrono, Registry GUID e Condicionamento",
+      "description": "Design a production Resource Manager with offline Asset Conditioning, prioritized async I/O with cancellation, single-copy GUID Registry, reference counting, and deterministic GPU disposal. Use when loading meshes, textures, audio, or world chunks without blocking frames or leaking VRAM.",
+      "book": "engine",
+      "bookTitle": "Game Engine Architecture",
+      "chapter": 6,
+      "chapterId": "recursos-streaming",
+      "pages": "pp. 297-338",
+      "domain": "streaming",
+      "skillUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/resource-manager-asset-pipeline/SKILL.md",
+      "referenceUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/resource-manager-asset-pipeline/references/chapter.md",
+      "pageUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/resource-manager-asset-pipeline",
+      "chapterUrl": "https://tecnicas-visuais-jogos.vercel.app/livros/engine#recursos-streaming",
+      "relatedTechniques": [
+        "lod",
+        "clipmap",
+        "splat"
+      ],
+      "relatedGlossary": [
+        "streaming",
+        "mip-streaming"
+      ]
+    },
+    {
+      "name": "job-system-multicore-loop",
+      "title": "Multiprocessor Job Systems, Timelines & Zero-Copy Workers",
+      "titlePt": "Job Systems Multicore, Timelines e Workers Zero-Copy",
+      "description": "Scale work across CPU cores using a work-stealing Job System, abstract timelines (real vs. game clocks), and zero-copy Transferable workers instead of unbalanced one-thread-per-subsystem designs. Use when offloading chunk generation, decompression, culling, or animation across threads.",
+      "book": "engine",
+      "bookTitle": "Game Engine Architecture",
+      "chapter": 7,
+      "chapterId": "loop-multiprocessamento",
+      "pages": "pp. 339-380",
+      "domain": "loops",
+      "skillUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/job-system-multicore-loop/SKILL.md",
+      "referenceUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/job-system-multicore-loop/references/chapter.md",
+      "pageUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/job-system-multicore-loop",
+      "chapterUrl": "https://tecnicas-visuais-jogos.vercel.app/livros/engine#loop-multiprocessamento",
+      "relatedTechniques": [
+        "quaternion",
+        "vento",
+        "wfc"
+      ],
+      "relatedGlossary": [
+        "loop",
+        "passo",
+        "cadencia",
+        "orcamento"
+      ]
+    },
+    {
+      "name": "hid-input-contexts-gestures",
+      "title": "HID Abstraction: Radial Dead Zones, Smoothing & Contexts",
+      "titlePt": "Abstração HID: Zonas Mortas Radiais, Suavização e Contextos",
+      "description": "Translate raw keyboard, mouse, touch, and gamepad signals into crisp, framerate-independent logical actions with scaled radial dead zones, edge latching, gesture thresholds, and context stacks. Use when building responsive controls across desktop and mobile.",
+      "book": "engine",
+      "bookTitle": "Game Engine Architecture",
+      "chapter": 8,
+      "chapterId": "entrada-hid",
+      "pages": "pp. 381-410",
+      "domain": "loops",
+      "skillUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/hid-input-contexts-gestures/SKILL.md",
+      "referenceUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/hid-input-contexts-gestures/references/chapter.md",
+      "pageUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/hid-input-contexts-gestures",
+      "chapterUrl": "https://tecnicas-visuais-jogos.vercel.app/livros/engine#entrada-hid",
+      "relatedTechniques": [
+        "quaternion"
+      ],
+      "relatedGlossary": [
+        "loop",
+        "passo"
+      ]
+    },
+    {
+      "name": "in-game-debug-telemetry",
+      "title": "In-Game Telemetry HUD, Memory Buckets & Debug Draw",
+      "titlePt": "HUD de Telemetria In-Game, Baldes de Memória e Debug Draw",
+      "description": "Build zero-overhead-when-off internal observability: live on-device telemetry HUD (`?perf=1`), per-category VRAM/heap buckets, wireframe Debug Draw channels, detached debug camera, and deterministic capture modes. Use to diagnose real mobile hardware and give multimodal LLMs eyes into rendering internals.",
+      "book": "engine",
+      "bookTitle": "Game Engine Architecture",
+      "chapter": 9,
+      "chapterId": "depuracao-profiling",
+      "pages": "pp. 411-440",
+      "domain": "loops",
+      "skillUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/in-game-debug-telemetry/SKILL.md",
+      "referenceUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/in-game-debug-telemetry/references/chapter.md",
+      "pageUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/in-game-debug-telemetry",
+      "chapterUrl": "https://tecnicas-visuais-jogos.vercel.app/livros/engine#depuracao-profiling",
+      "relatedTechniques": [
+        "culling",
+        "lod",
+        "ao"
+      ],
+      "relatedGlossary": [
+        "perfil",
+        "orcamento",
+        "cadencia",
+        "cpu",
+        "gpu"
+      ]
+    },
+    {
+      "name": "rendering-pipeline-culling-pbr",
+      "title": "Rendering Pipeline: Culling, Batching, Reversed-Z, ASTC & PBR",
+      "titlePt": "Pipeline Gráfico: Culling, Batching, Reversed-Z, ASTC e PBR",
+      "description": "Optimize the full Application Stage and GPU Rasterization Pipeline: frustum and occlusion culling, front-to-back opaque sorting for Early-Z, Reversed-Z depth precision, hardware texture compression (ASTC/BC7), Cascaded Shadow Maps, PBR/IBL, shader warm-up, and TAA/ACES post-processing. Use when cutting GPU bottlenecks, draw calls, z-fighting, or mobile bandwidth.",
+      "book": "engine",
+      "bookTitle": "Game Engine Architecture",
+      "chapter": 10,
+      "chapterId": "motor-renderizacao",
+      "pages": "pp. 443-542",
+      "domain": "rendering",
+      "skillUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/rendering-pipeline-culling-pbr/SKILL.md",
+      "referenceUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/rendering-pipeline-culling-pbr/references/chapter.md",
+      "pageUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/rendering-pipeline-culling-pbr",
+      "chapterUrl": "https://tecnicas-visuais-jogos.vercel.app/livros/engine#motor-renderizacao",
+      "relatedTechniques": [
+        "culling",
+        "instancia",
+        "lod",
+        "pbr",
+        "ibl",
+        "sombra",
+        "aa",
+        "aces",
+        "ao",
+        "bloom",
+        "recorte",
+        "decal"
+      ],
+      "relatedGlossary": [
+        "gpu",
+        "draw-call",
+        "batching",
+        "instancing",
+        "culling",
+        "lod",
+        "overdraw",
+        "fill-rate",
+        "profundidade",
+        "z-fighting",
+        "pbr",
+        "ibl",
+        "hdr",
+        "tom",
+        "taa",
+        "msaa",
+        "mip-streaming"
+      ]
+    },
+    {
+      "name": "skeletal-animation-blending",
+      "title": "Skeletal Animation, Skinning, Blending, IK & Compression",
+      "titlePt": "Animação Esqueletal, Skinning, Blending, IK e Compressão",
+      "description": "Implement efficient character and object animation: SQT poses, GPU matrix-palette skinning (`K_j = M_j * B_j^-1`), Dual Quaternion Skinning, LERP/Additive/Masked blend trees, 2-bone IK foot-locking, smallest-three quaternion compression, and distance Animation LOD. Use for animated characters, creatures, or procedural vertex motion.",
+      "book": "engine",
+      "bookTitle": "Game Engine Architecture",
+      "chapter": 11,
+      "chapterId": "sistema-animacao",
+      "pages": "pp. 543-646",
+      "domain": "loops",
+      "skillUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/skeletal-animation-blending/SKILL.md",
+      "referenceUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/skeletal-animation-blending/references/chapter.md",
+      "pageUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/skeletal-animation-blending",
+      "chapterUrl": "https://tecnicas-visuais-jogos.vercel.app/livros/engine#sistema-animacao",
+      "relatedTechniques": [
+        "vento",
+        "carpas",
+        "quaternion"
+      ],
+      "relatedGlossary": [
+        "deformacao",
+        "transicao",
+        "quaternion",
+        "fsm"
+      ]
+    },
+    {
+      "name": "collision-broadphase-physics",
+      "title": "Collision Pipeline (Broadphase/SAT/GJK) & Stable Dynamics",
+      "titlePt": "Pipeline de Colisão (Broadphase/SAT/GJK) e Dinâmica Estável",
+      "description": "Build fast, tunnel-free collision detection and rigid-body physics using the 4-stage pipeline (Broadphase -> Bitmask -> Midphase -> Narrowphase), analytical primitives, Continuous Collision Detection (sweeps), and fixed-step Symplectic Euler/Verlet integration. Use for player movement, camera anti-clip, raycast picking, and physical interactions.",
+      "book": "engine",
+      "bookTitle": "Game Engine Architecture",
+      "chapter": 12,
+      "chapterId": "colisao-fisica",
+      "pages": "pp. 647-742",
+      "domain": "space",
+      "skillUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/collision-broadphase-physics/SKILL.md",
+      "referenceUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/collision-broadphase-physics/references/chapter.md",
+      "pageUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/collision-broadphase-physics",
+      "chapterUrl": "https://tecnicas-visuais-jogos.vercel.app/livros/engine#colisao-fisica",
+      "relatedTechniques": [
+        "deslocamento",
+        "culling",
+        "decal"
+      ],
+      "relatedGlossary": [
+        "colisao",
+        "raio",
+        "passo",
+        "interpolacao"
+      ]
+    },
+    {
+      "name": "3d-audio-dsp-mixer",
+      "title": "3D Spatial Audio, Voice Pooling & Submix Bus Architecture",
+      "titlePt": "Áudio Espacial 3D, Pool de Vozes e Arquitetura de Buses",
+      "description": "Design a clean, distortion-free 3D game audio system with virtual-to-physical voice pooling, distance attenuation, occlusion low-pass filters, submix buses, ducking, and subtle pitch/gain variation. Use when adding spatial sound, footsteps, ambience, or interactive music without clipping or mobile autoplay bugs.",
+      "book": "engine",
+      "bookTitle": "Game Engine Architecture",
+      "chapter": 13,
+      "chapterId": "sistema-audio",
+      "pages": "pp. 743-844",
+      "domain": "loops",
+      "skillUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/3d-audio-dsp-mixer/SKILL.md",
+      "referenceUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/3d-audio-dsp-mixer/references/chapter.md",
+      "pageUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/3d-audio-dsp-mixer",
+      "chapterUrl": "https://tecnicas-visuais-jogos.vercel.app/livros/engine#sistema-audio",
+      "relatedTechniques": [
+        "particulas"
+      ],
+      "relatedGlossary": [
+        "pool",
+        "loop"
+      ]
+    },
+    {
+      "name": "world-chunks-data-driven",
+      "title": "World Chunk Anatomy & Tool-vs-Runtime Data Schemas",
+      "titlePt": "Anatomia de World Chunks e Modelos Autoria vs. Runtime",
+      "description": "Partition large worlds into self-contained, order-independent spatial World Chunks while separating rich authoring/tool schemas from compact runtime binary layouts. Use when scaling maps beyond single-file RAM limits or merging measured and procedural world data.",
+      "book": "engine",
+      "bookTitle": "Game Engine Architecture",
+      "chapter": 14,
+      "chapterId": "anatomia-mundo",
+      "pages": "pp. 847-868",
+      "domain": "streaming",
+      "skillUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/world-chunks-data-driven/SKILL.md",
+      "referenceUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/world-chunks-data-driven/references/chapter.md",
+      "pageUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/world-chunks-data-driven",
+      "chapterUrl": "https://tecnicas-visuais-jogos.vercel.app/livros/engine#anatomia-mundo",
+      "relatedTechniques": [
+        "wfc",
+        "gramatica",
+        "clipmap"
+      ],
+      "relatedGlossary": [
+        "streaming",
+        "semente",
+        "checkpoint"
+      ]
+    },
+    {
+      "name": "world-streaming-handles-updates",
+      "title": "Seamless World Streaming, Generation Handles & LSR Rings",
+      "titlePt": "Streaming Contínuo de Mundos, Handles de Geração e Anéis LSR",
+      "description": "Stream massive open worlds seamlessly with a Load-and-Stay-Resident (LSR) core, predictive concentric LOD rings with eviction hysteresis, and 32-bit generation-tagged Handles. Use when building worlds larger than RAM/VRAM where sectors load and unload dynamically as the player moves.",
+      "book": "engine",
+      "bookTitle": "Game Engine Architecture",
+      "chapter": 15,
+      "chapterId": "gameplay-chunks",
+      "pages": "pp. 869-978",
+      "domain": "streaming",
+      "skillUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/world-streaming-handles-updates/SKILL.md",
+      "referenceUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/world-streaming-handles-updates/references/chapter.md",
+      "pageUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/world-streaming-handles-updates",
+      "chapterUrl": "https://tecnicas-visuais-jogos.vercel.app/livros/engine#gameplay-chunks",
+      "relatedTechniques": [
+        "lod",
+        "clipmap",
+        "culling",
+        "impostor"
+      ],
+      "relatedGlossary": [
+        "streaming",
+        "mip-streaming",
+        "checkpoint",
+        "pool"
+      ]
+    },
+    {
+      "name": "camera-feel-multiplayer-loop",
+      "title": "Camera Controllers, Anti-Clip Sweeps & Multiplayer Sync",
+      "titlePt": "Controladores de Câmera, Anti-Clip e Sincronização Multiplayer",
+      "description": "Engineer smooth, motion-sickness-free camera controllers (spring-damper follow, sphere-cast wall avoidance, mode FSM, UI framing) and responsive multiplayer loops (Client-Side Prediction, Server Reconciliation, Entity Interpolation, delta bitpacking). Use when polishing player feel, fixing camera wall clipping, or adding low-latency networking.",
+      "book": "engine",
+      "bookTitle": "Game Engine Architecture",
+      "chapter": 16,
+      "chapterId": "alem-do-motor",
+      "pages": "pp. 981-986",
+      "domain": "loops",
+      "skillUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/camera-feel-multiplayer-loop/SKILL.md",
+      "referenceUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/camera-feel-multiplayer-loop/references/chapter.md",
+      "pageUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/camera-feel-multiplayer-loop",
+      "chapterUrl": "https://tecnicas-visuais-jogos.vercel.app/livros/engine#alem-do-motor",
+      "relatedTechniques": [
+        "quaternion",
+        "foco",
+        "aa"
+      ],
+      "relatedGlossary": [
+        "quaternion",
+        "interpolacao",
+        "cadencia",
+        "navmesh"
+      ]
+    }
+  ]
+}

@@ -26,7 +26,9 @@ The examples and experiments are original teaching models.
 | Michael Sellers · Advanced Game Design | [12 chapters](docs/design/en/README.md#sellers) · [When does the second machine arrive?](docs/design/en/sellers-2.md) | [12 capítulos](docs/design/pt/README.md#sellers) · [Quando chega a segunda máquina?](docs/design/pt/sellers-2.md) |
 | Steve Swink · Game Feel | [19 chapters](docs/design/en/README.md#swink) · [Can a longer press clear the gap?](docs/design/en/swink-13.md) | [19 capítulos](docs/design/pt/README.md#swink) · [Segurar o botão basta para cruzar o vão?](docs/design/pt/swink-13.md) |
 
-Browse all four books and the six architecture problem tracks in the [Books hub](https://tecnicas-visuais-jogos.vercel.app/livros) ([em português](https://tecnicas-visuais-jogos.vercel.app/pt/livros)).
+Browse all four books and the six architecture problem tracks in the [Books hub](https://tecnicas-visuais-jogos.vercel.app/livros) ([em português](https://tecnicas-visuais-jogos.vercel.app/pt/livros)), or install any of the **36 shareable [Agent Skills](https://tecnicas-visuais-jogos.vercel.app/skills)** (`agentskills.io` format, each with `SKILL.md`, `references/chapter.md`, and inline SVG diagrams).
+
+For LLMs and AI agents, the library exposes [`/llms.txt`](https://tecnicas-visuais-jogos.vercel.app/llms.txt), [`/llms-full.txt`](https://tecnicas-visuais-jogos.vercel.app/llms-full.txt), [`/skills/manifest.json`](https://tecnicas-visuais-jogos.vercel.app/skills/manifest.json), and clean `.md` mirrors for every book, skill, glossary entry, and visual technique.
 
 Try [Sellers 8](docs/design/en/sellers-8.md) alongside [Swink 13](docs/design/en/swink-13.md).
 One explains when the game accepts a jump, the other how long the player can still shorten it.
@@ -113,7 +115,8 @@ This is what each part does.
 | `src/engenharia.js` | The glossary terms, linked to techniques and sources. |
 | `src/roteiros.js` | The prompts, with specific actions, constraints and checks. |
 | `src/cenas.js`, `src/fontes.js` | The steps of each scene and what each reference is useful for. |
-| `src/livros-padroes.js`, `src/livros-engine.js`, `src/livros.js`, `src/livros-busca.js` | Complete bilingual guides for *Game Programming Patterns* (20 chapters) and *Game Engine Architecture* (16 chapters), the `/livros` hub, problem tracks, and cross-links. |
+| `src/livros-padroes.js`, `src/livros-engine.js`, `src/livros-diagramas.js`, `src/livros.js`, `src/livros-busca.js` | Complete bilingual guides for *Game Programming Patterns* (20 chapters) and *Game Engine Architecture* (16 chapters), 38 inline SVG diagrams, the `/livros` hub, problem tracks, and cross-links. |
+| `src/skills-dados.js`, `src/skills.js`, `src/skills-busca.js` | Generator for 36 `agentskills.io` skills (`SKILL.md` + `references/chapter.md`), `/skills` pages, `manifest.json`, `/llms.txt`, `/llms-full.txt`, and `.md` twins. |
 | `src/en/` | The English text, in files with the same names. Links and ids come from the originals. |
 | `src/textos.js` | Picks the language for the build. |
 | `src/biblioteca.js`, `src/navegacao.js`, `src/guia.js`, `src/paginas.js`, `src/guia-matsynth.js` | Page templates. |
@@ -186,6 +189,7 @@ node --test test/modelos.mjs
 node test/design.mjs
 node test/livros.mjs
 IDIOMA=pt node test/livros.mjs
+node test/skills.mjs
 ```
 
 They check the links in both directions, the sources, the prompts and the text of every page.

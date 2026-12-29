@@ -7,6 +7,8 @@ import {
 import { cabecalho, voltar } from './guia.js';
 import { livros as livrosDesign } from './design/leitura.js';
 import { marca } from './navegacao.js';
+import { diagramaLivro } from './livros-diagramas.js';
+import { SKILL_BY_CHAPTER, SKILLS_DADOS } from './skills-dados.js';
 
 const URL_BASE = 'https://tecnicas-visuais-jogos.vercel.app';
 const TERMOS_MAP = Object.fromEntries(termos.map(t => [t.id, t]));
@@ -16,6 +18,15 @@ const fmt = s => esc(s)
   .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
   .replace(/(^|[\s(])\*([^*]+)\*/g, '$1<em>$2</em>');
 const nomePrompt = id => situacoes[id]?.[0] || ids[id]?.[2] || id;
+const isPt = () => lang === 'pt-BR';
+const skillBar = (book, chapterId) => {
+  const s = SKILL_BY_CHAPTER[`${book}:${chapterId}`];
+  if (!s) return '';
+  return `<div class="skill-strip"><span class="pe g">agentskills.io</span><code>${s.name}</code>
+    <a href="/skills/${s.name}">${l('Open Agent Skill →', 'Abrir Agent Skill →')}</a>
+    <a href="/skills/${s.name}/SKILL.md" data-raw>SKILL.md</a>
+    <a href="/skills/${s.name}/SKILL.md" download="${s.name}-SKILL.md" data-raw>${l('Download', 'Baixar')}</a></div>`;
+};
 
 export const TRILHAS = [
   {
@@ -125,17 +136,23 @@ export function livrosDaFicha(id) {
 
 function shellPagina({ rota, titulo, descricao, estilo, classe, conteudo, ativa }) {
   const canon = `${URL_BASE}/${rota}`;
+  const mdTwin = `${URL_BASE}/${rota}.md`;
   return `<!doctype html>
 <html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${titulo} · ${marca}</title>
 <meta name="description" content="${esc(descricao)}">
 <meta property="og:title" content="${esc(titulo)}"><meta property="og:url" content="${canon}">
 <link rel="canonical" href="${canon}">
+<link rel="alternate" type="text/markdown" href="${mdTwin}">
 <link rel="modulepreload" href="/livros-busca.js">
 <style>${estilo}</style><link rel="stylesheet" href="/guia.css"><script src="/tema.js"></script></head><body>
 <main class="${classe}">
 ${cabecalho(ativa)}
 ${conteudo}
+<footer class="mu"><p>${l(
+  'LLM &amp; Agent access: <a href="/llms.txt" data-raw>llms.txt</a> · <a href="/' + rota + '.md" data-raw>Raw Markdown</a> · <a href="/skills">36 Agent Skills (agentskills.io)</a>.',
+  'Acesso para LLMs e Agentes: <a href="/llms.txt" data-raw>llms.txt</a> · <a href="/' + rota + '.md" data-raw>Markdown puro</a> · <a href="/skills">36 Agent Skills (agentskills.io)</a>.'
+)}</p></footer>
 </main>
 <script src="/comum.js"></script><script type="module" src="/livros-busca.js"></script></body></html>`;
 }
@@ -179,7 +196,8 @@ export function paginaLivros(estilo) {
   )}</p>
 
   <h2 class="livros-secao-titulo">${l('Engine & programming architecture', 'Arquitetura de motores e padrões')}</h2>
-  <div class="livros-grade livros-destaque">
+  ${diagramaLivro('hub-livros', isPt())}
+  <div class="livros-grade livros-grade-3 livros-destaque">
     <a class="livro-cartao" href="/livros/padroes">
       <span class="livro-tag">${l(`Book 1 · ${PADROES.length} chapters · 19 patterns`, `Livro 1 · ${PADROES.length} capítulos · 19 padrões`)}</span>
       <strong>${LIVRO_PADROES.titulo}</strong>
@@ -191,6 +209,12 @@ export function paginaLivros(estilo) {
       <strong>${LIVRO_ENGINE.titulo}</strong>
       <span class="mu">${LIVRO_ENGINE.autor} · ${LIVRO_ENGINE.edicao}</span>
       <span class="livro-cta">${l('Open all 16 chapters →', 'Abrir todos os 16 capítulos →')}</span>
+    </a>
+    <a class="livro-cartao" href="/skills">
+      <span class="livro-tag">${l(`AI Agents · ${SKILLS_DADOS.length} SKILL.md files`, `Agentes IA · ${SKILLS_DADOS.length} arquivos SKILL.md`)}</span>
+      <strong>${l('Shareable Agent Skills', 'Agent Skills Compartilháveis')}</strong>
+      <span class="mu">${l('Every chapter packaged in agentskills.io format with triggers, gotchas, validation gates, SVG diagrams & llms.txt.', 'Cada capítulo empacotado no padrão agentskills.io com gatilhos, armadilhas, portões de validação, diagramas SVG e llms.txt.')}</span>
+      <span class="livro-cta">${l('Browse & download 36 skills →', 'Explorar e baixar 36 skills →')}</span>
     </a>
   </div>
 
@@ -265,7 +289,10 @@ export function paginaPadroes(estilo) {
     <summary><strong>${capPref} ${p.num} · ${p.pt}</strong> <span>${p.en} · ${p.paginas}</span></summary>
     <div class="conceito livro-conceito">
       <p class="livro-meta"><span class="pe g">${PARTES_PADROES[p.parte]}</span> <span class="pe">${p.foco}</span> <span class="mu">${p.paginas}</span></p>
+      ${skillBar('padroes', p.id)}
       <p class="intencao">${fmt(p.intencao)}</p>
+      <h3>${l('Visual architecture diagram', 'Diagrama visual da arquitetura')}</h3>
+      ${diagramaLivro(p.id, isPt())}
       <h3>${l('How it works in practice', 'Como funciona na prática')}</h3>
       ${p.comoFunciona.map(par => `<p>${fmt(par)}</p>`).join('')}
       <h3>${l('Structure & flow', 'Estrutura e fluxo')}</h3>
@@ -333,7 +360,10 @@ export function paginaEngine(estilo) {
     <summary><strong>${capPref} ${c.num} · ${c.pt}</strong> <span>${c.en} · ${c.paginas}</span></summary>
     <div class="conceito livro-conceito">
       <p class="livro-meta"><span class="pe g">${PARTES_ENGINE[c.parte]}</span> <span class="pe">${c.foco}</span> <span class="mu">${c.paginas}</span></p>
+      ${skillBar('engine', c.id)}
       <p class="intencao">${fmt(c.resumo)}</p>
+      <h3>${l('Visual subsystem diagram', 'Diagrama visual do subsistema')}</h3>
+      ${diagramaLivro(c.id, isPt())}
       <h3>${l('Section map & core concepts', 'Mapa das seções e conceitos-chave')}</h3>
       <dl class="secoes-livro">${c.secoes.map(([num, tit, desc]) => `<dt><code>${num}</code> ${fmt(tit)}</dt><dd>${fmt(desc)}</dd>`).join('')}</dl>
       <h3>${l('Subsystem architecture & flow', 'Arquitetura e fluxo do subsistema')}</h3>

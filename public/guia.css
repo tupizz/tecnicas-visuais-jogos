@@ -262,6 +262,7 @@ h2,.card h3,.biblioteca h2,.prompts h2,.glossario h2{font-weight:540}
 .livros-topo a,.livro-cta{font:500 13.5px var(--mono);color:var(--link);text-decoration:none}
 .livros-topo a:hover,.livro-cartao:hover .livro-cta{text-decoration:underline}
 .livros-grade{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:12px}
+.livros-grade-3{grid-template-columns:repeat(3,minmax(0,1fr))}
 .livro-cartao{display:flex;flex-direction:column;gap:6px;padding:18px;border:1px solid var(--border);border-radius:var(--radius);background:var(--panel);text-decoration:none;min-width:0}
 .livro-cartao:hover{border-color:var(--link);background:var(--destaque)}
 .livro-cartao strong{font-size:19px;font-weight:560;letter-spacing:-.02em;color:var(--foreground)}
@@ -305,11 +306,50 @@ h2,.card h3,.biblioteca h2,.prompts h2,.glossario h2{font-weight:540}
 .decisoes dd,.secoes-livro dd{margin:4px 0 0;color:var(--muted-foreground);font-size:15px;line-height:1.52}
 .conexoes-livro{display:flex;flex-direction:column;gap:8px;margin-bottom:14px}
 .livros-ficha{margin-top:20px}
+.diagrama-svg{margin:10px 0 18px;padding:12px;border:1px solid var(--border);border-radius:var(--radius);background:var(--panel);overflow-x:auto}
+.diagrama-svg svg{display:block;width:100%;height:auto;max-width:100%}
+.skill-strip{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 14px;padding:10px 12px;border:1px solid var(--border);border-radius:var(--radius);background:var(--panel);font-size:13.5px}
+.skill-strip a{min-height:32px;font:500 13px var(--mono);color:var(--link);text-decoration:none}
+.skill-strip a:hover{text-decoration:underline}
+.llm-caixa{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:20px 0 10px}
+.llm-col{border:1px solid var(--border);border-radius:var(--radius);background:var(--panel);padding:16px;min-width:0}
+.llm-col h2{font-size:17px;margin:0 0 8px}
+.llm-lista{margin:8px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:8px;font-size:14px;color:var(--muted-foreground)}
+.llm-lista a{color:var(--link);text-decoration:none}
+.llm-lista a:hover{text-decoration:underline}
+.cmd-wrap{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin-top:10px}
+.cmd-wrap .esquema{width:100%;margin:0}
+.lista-skills{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,355px),1fr));gap:14px;margin-top:12px}
+.skill-card{display:flex;flex-direction:column;gap:7px;padding:16px;border:1px solid var(--border);border-radius:var(--radius);background:var(--panel);min-width:0}
+.skill-card:hover{border-color:var(--link)}
+.skill-card h3{margin:0;font-size:16.5px;line-height:1.3}
+.skill-card h3 a{text-decoration:none;color:var(--foreground)}
+.skill-card h3 a:hover{color:var(--link);text-decoration:underline}
+.skill-slug,.skill-slug-lg{margin:0;font:12.5px var(--mono);color:var(--muted-foreground)}
+.skill-slug-lg{margin:-4px 0 14px;font-size:14px}
+.skill-acoes{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:auto;padding-top:6px}
+.skill-acoes .mais{margin:0 auto 0 0;min-height:36px}
+.skill-toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:0 0 18px}
+.skill-toolbar .cop,.cmd-wrap .cop{background:var(--primary);color:var(--primary-foreground);border:0;border-radius:var(--radius);padding:9px 14px;min-height:40px;font:600 14px var(--font-sans)}
+.btn-sec{display:inline-flex;align-items:center;min-height:40px;padding:0 12px;border:1px solid var(--border);border-radius:var(--radius);background:var(--secondary);color:var(--foreground);text-decoration:none;font:500 13px var(--mono)}
+.btn-sec:hover{border-color:var(--link);color:var(--link)}
+.status-cop{font:13px var(--mono);color:var(--link)}
+.skill-check,.skill-gotchas{margin:8px 0 16px;padding-left:20px;display:flex;flex-direction:column;gap:8px;color:var(--muted-foreground);font-size:15px;line-height:1.52}
+.skill-check li::marker{color:var(--link);font-weight:700}
+.raw-skill-box{margin:18px 0;border:1px solid var(--border);border-radius:var(--radius);padding:12px 14px;background:var(--panel)}
+.raw-skill-box summary{font:550 14.5px var(--mono);color:var(--link);min-height:36px;display:flex;align-items:center}
+.raw-pre pre{margin:10px 0 0;padding:14px 16px;border:1px solid var(--border);border-radius:var(--radius);background:var(--secondary);overflow-x:auto;font:12.5px/1.5 var(--mono);color:var(--foreground)}
+.raw-pre code{font-family:inherit;background:transparent;padding:0}
+.skill-pagina .voltar,.skills-hub .voltar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px}
+.skill-pagina .nav{display:flex;justify-content:space-between;gap:16px;margin-top:34px;padding-top:16px;border-top:1px solid var(--border);font-weight:600}
+.skill-pagina .nav a{color:var(--link);text-decoration:none}
+.skill-pagina .nav a:hover{text-decoration:underline}
 @media(max-width:940px){
+  .livros-grade-3,.llm-caixa{grid-template-columns:1fr}
   .livros-filtros{grid-template-columns:1fr 1fr}
   .livros-filtros .pesquisa{grid-column:1/-1}
 }
 @media(max-width:700px){
-  .livros-grade,.livro-duas,.livros-filtros,.livros-leitor-filtros{grid-template-columns:1fr}
+  .livros-grade,.livros-grade-3,.livro-duas,.livros-filtros,.livros-leitor-filtros{grid-template-columns:1fr}
   .esquema{font-size:12px;padding:11px 12px}
 }

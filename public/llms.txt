@@ -1,0 +1,121 @@
+# Game Development Library
+
+> Bilingual open reference for game graphics, engine architecture, programming patterns, game feel, and 36 installable agentskills.io Agent Skills.
+> Every skill, book chapter, visual technique, and glossary entry is available in clean Markdown with zero HTML chrome.
+
+## Full Digest & Machine Catalogs
+
+- [Complete Markdown digest (all books, skills, techniques & glossary)](https://tecnicas-visuais-jogos.vercel.app/llms-full.txt): Single-file knowledge corpus
+- [Agent Skills JSON manifest](https://tecnicas-visuais-jogos.vercel.app/skills/manifest.json): Machine-readable metadata for all 36 skills
+- [Agent Skills Markdown index](https://tecnicas-visuais-jogos.vercel.app/skills.md): All 36 skills grouped by book
+
+## Complete Book Guides (Markdown)
+
+- [Game Programming Patterns — Robert Nystrom (20 chapters)](https://tecnicas-visuais-jogos.vercel.app/livros/padroes.md): Full guide to all 19 patterns + architecture foundations
+- [Game Engine Architecture, 2nd Ed. — Jason Gregory (16 chapters)](https://tecnicas-visuais-jogos.vercel.app/livros/engine.md): Full guide to runtime layers, caches, allocators, streaming, Job Systems, GPU pipeline, animation, physics, audio & world chunks
+- [Books Hub](https://tecnicas-visuais-jogos.vercel.app/livros.md): Overview connecting engineering and game design books
+- [Engineering Glossary (61 terms)](https://tecnicas-visuais-jogos.vercel.app/glossario.md): Definitions, mechanics and game verification checks
+
+## Agent Skills — Game Programming Patterns (20 SKILL.md files)
+
+- [game-architecture-tradeoffs](https://tecnicas-visuais-jogos.vercel.app/skills/game-architecture-tradeoffs/SKILL.md): Game Architecture & Coupling vs. Speed (Ch. 1, pp. 17-27) — [chapter reference](https://tecnicas-visuais-jogos.vercel.app/skills/game-architecture-tradeoffs/references/chapter.md)
+- [command-pattern-replay](https://tecnicas-visuais-jogos.vercel.app/skills/command-pattern-replay/SKILL.md): Command Pattern for Input, Undo & Deterministic Replay (Ch. 2, pp. 28-39) — [chapter reference](https://tecnicas-visuais-jogos.vercel.app/skills/command-pattern-replay/references/chapter.md)
+- [flyweight-shared-state](https://tecnicas-visuais-jogos.vercel.app/skills/flyweight-shared-state/SKILL.md): Flyweight Shared Geometry, Materials & Instancing (Ch. 3, pp. 40-49) — [chapter reference](https://tecnicas-visuais-jogos.vercel.app/skills/flyweight-shared-state/references/chapter.md)
+- [observer-decoupled-events](https://tecnicas-visuais-jogos.vercel.app/skills/observer-decoupled-events/SKILL.md): Observer Pattern with Leak-Safe Subscriptions (Ch. 4, pp. 50-66) — [chapter reference](https://tecnicas-visuais-jogos.vercel.app/skills/observer-decoupled-events/references/chapter.md)
+- [prototype-data-templates](https://tecnicas-visuais-jogos.vercel.app/skills/prototype-data-templates/SKILL.md): Prototype Cloning & Data-Template Delegation (Ch. 5, pp. 67-81) — [chapter reference](https://tecnicas-visuais-jogos.vercel.app/skills/prototype-data-templates/references/chapter.md)
+- [singleton-elimination](https://tecnicas-visuais-jogos.vercel.app/skills/singleton-elimination/SKILL.md): Eliminating Global Singletons via Explicit Contexts (Ch. 6, pp. 82-96) — [chapter reference](https://tecnicas-visuais-jogos.vercel.app/skills/singleton-elimination/references/chapter.md)
+- [state-machines-hfsm](https://tecnicas-visuais-jogos.vercel.app/skills/state-machines-hfsm/SKILL.md): Finite & Hierarchical State Machines (FSM / HFSM) (Ch. 7, pp. 97-116) — [chapter reference](https://tecnicas-visuais-jogos.vercel.app/skills/state-machines-hfsm/references/chapter.md)
+- [double-buffer-atomic-swap](https://tecnicas-visuais-jogos.vercel.app/skills/double-buffer-atomic-swap/SKILL.md): Double Buffering & Atomic Multi-Frame Swaps (Ch. 8, pp. 117-132) — [chapter reference](https://tecnicas-visuais-jogos.vercel.app/skills/double-buffer-atomic-swap/references/chapter.md)
+- [game-loop-fixed-timestep](https://tecnicas-visuais-jogos.vercel.app/skills/game-loop-fixed-timestep/SKILL.md): Fixed-Timestep Game Loop & Render Interpolation (Ch. 9, pp. 133-147) — [chapter reference](https://tecnicas-visuais-jogos.vercel.app/skills/game-loop-fixed-timestep/references/chapter.md)
+- [update-method-batched](https://tecnicas-visuais-jogos.vercel.app/skills/update-method-batched/SKILL.md): Batched Subsystem Updates vs. Per-Entity Loops (Ch. 10, pp. 148-163) — [chapter reference](https://tecnicas-visuais-jogos.vercel.app/skills/update-method-batched/references/chapter.md)
+- [bytecode-behavior-vm](https://tecnicas-visuais-jogos.vercel.app/skills/bytecode-behavior-vm/SKILL.md): Bytecode Stack VM for Sandboxed Data-Driven Rules (Ch. 11, pp. 164-188) — [chapter reference](https://tecnicas-visuais-jogos.vercel.app/skills/bytecode-behavior-vm/references/chapter.md)
+- [subclass-sandbox-dsl](https://tecnicas-visuais-jogos.vercel.app/skills/subclass-sandbox-dsl/SKILL.md): Subclass Sandbox & Narrow Gameplay Primitives (Ch. 12, pp. 189-201) — [chapter reference](https://tecnicas-visuais-jogos.vercel.app/skills/subclass-sandbox-dsl/references/chapter.md)
+- [type-object-archetypes](https://tecnicas-visuais-jogos.vercel.app/skills/type-object-archetypes/SKILL.md): Type Object Data-Driven Archetypes (Ch. 13, pp. 202-218) — [chapter reference](https://tecnicas-visuais-jogos.vercel.app/skills/type-object-archetypes/references/chapter.md)
+- [component-ecs-composition](https://tecnicas-visuais-jogos.vercel.app/skills/component-ecs-composition/SKILL.md): Component Composition & Flat ECS Domains (Ch. 14, pp. 219-239) — [chapter reference](https://tecnicas-visuais-jogos.vercel.app/skills/component-ecs-composition/references/chapter.md)
+- [event-queue-frame-budget](https://tecnicas-visuais-jogos.vercel.app/skills/event-queue-frame-budget/SKILL.md): Ring-Buffer Event Queue & Frame-Budget Draining (Ch. 15, pp. 240-258) — [chapter reference](https://tecnicas-visuais-jogos.vercel.app/skills/event-queue-frame-budget/references/chapter.md)
+- [service-locator-testability](https://tecnicas-visuais-jogos.vercel.app/skills/service-locator-testability/SKILL.md): Service Locator, Decorators & Null Services (Ch. 16, pp. 259-273) — [chapter reference](https://tecnicas-visuais-jogos.vercel.app/skills/service-locator-testability/references/chapter.md)
+- [data-locality-soa-cache](https://tecnicas-visuais-jogos.vercel.app/skills/data-locality-soa-cache/SKILL.md): Data Locality, SoA & Hot/Cold Cache Splitting (Ch. 17, pp. 274-295) — [chapter reference](https://tecnicas-visuais-jogos.vercel.app/skills/data-locality-soa-cache/references/chapter.md)
+- [dirty-flag-lazy-eval](https://tecnicas-visuais-jogos.vercel.app/skills/dirty-flag-lazy-eval/SKILL.md): Dirty Flag & Version-Stamped Lazy Recomputation (Ch. 18, pp. 296-310) — [chapter reference](https://tecnicas-visuais-jogos.vercel.app/skills/dirty-flag-lazy-eval/references/chapter.md)
+- [object-pool-zero-alloc](https://tecnicas-visuais-jogos.vercel.app/skills/object-pool-zero-alloc/SKILL.md): Object Pool & Zero-Allocation Hot Loops (Ch. 19, pp. 311-324) — [chapter reference](https://tecnicas-visuais-jogos.vercel.app/skills/object-pool-zero-alloc/references/chapter.md)
+- [spatial-partition-indexing](https://tecnicas-visuais-jogos.vercel.app/skills/spatial-partition-indexing/SKILL.md): Spatial Partitioning (Grid, Quadtree, Octree & BVH) (Ch. 20, pp. 325-341) — [chapter reference](https://tecnicas-visuais-jogos.vercel.app/skills/spatial-partition-indexing/references/chapter.md)
+
+## Agent Skills — Game Engine Architecture (16 SKILL.md files)
+
+- [runtime-engine-layers](https://tecnicas-visuais-jogos.vercel.app/skills/runtime-engine-layers/SKILL.md): Layered Runtime Engine Stack & Offline Asset Boundary (Ch. 1, pp. 3-62) — [chapter reference](https://tecnicas-visuais-jogos.vercel.app/skills/runtime-engine-layers/references/chapter.md)
+- [profiling-benchmarking-discipline](https://tecnicas-visuais-jogos.vercel.app/skills/profiling-benchmarking-discipline/SKILL.md): Scientific Profiling, Paired A/B Benchmarks & Leak Checks (Ch. 2, pp. 63-96) — [chapter reference](https://tecnicas-visuais-jogos.vercel.app/skills/profiling-benchmarking-discipline/references/chapter.md)
+- [cpu-cache-memory-layout](https://tecnicas-visuais-jogos.vercel.app/skills/cpu-cache-memory-layout/SKILL.md): CPU Cache Hierarchy, Struct Packing & Branchless Loops (Ch. 3, pp. 97-164) — [chapter reference](https://tecnicas-visuais-jogos.vercel.app/skills/cpu-cache-memory-layout/references/chapter.md)
+- [3d-math-quaternions-frusta](https://tecnicas-visuais-jogos.vercel.app/skills/3d-math-quaternions-frusta/SKILL.md): 3D Math: Matrices, Quaternions, Frusta & Seeded PRNGs (Ch. 4, pp. 165-228) — [chapter reference](https://tecnicas-visuais-jogos.vercel.app/skills/3d-math-quaternions-frusta/references/chapter.md)
+- [custom-memory-allocators](https://tecnicas-visuais-jogos.vercel.app/skills/custom-memory-allocators/SKILL.md): Lifetime Allocators, Compaction & Hashed String IDs (Ch. 5, pp. 231-296) — [chapter reference](https://tecnicas-visuais-jogos.vercel.app/skills/custom-memory-allocators/references/chapter.md)
+- [resource-manager-asset-pipeline](https://tecnicas-visuais-jogos.vercel.app/skills/resource-manager-asset-pipeline/SKILL.md): Async Resource Manager, GUID Registry & Conditioning (Ch. 6, pp. 297-338) — [chapter reference](https://tecnicas-visuais-jogos.vercel.app/skills/resource-manager-asset-pipeline/references/chapter.md)
+- [job-system-multicore-loop](https://tecnicas-visuais-jogos.vercel.app/skills/job-system-multicore-loop/SKILL.md): Multiprocessor Job Systems, Timelines & Zero-Copy Workers (Ch. 7, pp. 339-380) — [chapter reference](https://tecnicas-visuais-jogos.vercel.app/skills/job-system-multicore-loop/references/chapter.md)
+- [hid-input-contexts-gestures](https://tecnicas-visuais-jogos.vercel.app/skills/hid-input-contexts-gestures/SKILL.md): HID Abstraction: Radial Dead Zones, Smoothing & Contexts (Ch. 8, pp. 381-410) — [chapter reference](https://tecnicas-visuais-jogos.vercel.app/skills/hid-input-contexts-gestures/references/chapter.md)
+- [in-game-debug-telemetry](https://tecnicas-visuais-jogos.vercel.app/skills/in-game-debug-telemetry/SKILL.md): In-Game Telemetry HUD, Memory Buckets & Debug Draw (Ch. 9, pp. 411-440) — [chapter reference](https://tecnicas-visuais-jogos.vercel.app/skills/in-game-debug-telemetry/references/chapter.md)
+- [rendering-pipeline-culling-pbr](https://tecnicas-visuais-jogos.vercel.app/skills/rendering-pipeline-culling-pbr/SKILL.md): Rendering Pipeline: Culling, Batching, Reversed-Z, ASTC & PBR (Ch. 10, pp. 443-542) — [chapter reference](https://tecnicas-visuais-jogos.vercel.app/skills/rendering-pipeline-culling-pbr/references/chapter.md)
+- [skeletal-animation-blending](https://tecnicas-visuais-jogos.vercel.app/skills/skeletal-animation-blending/SKILL.md): Skeletal Animation, Skinning, Blending, IK & Compression (Ch. 11, pp. 543-646) — [chapter reference](https://tecnicas-visuais-jogos.vercel.app/skills/skeletal-animation-blending/references/chapter.md)
+- [collision-broadphase-physics](https://tecnicas-visuais-jogos.vercel.app/skills/collision-broadphase-physics/SKILL.md): Collision Pipeline (Broadphase/SAT/GJK) & Stable Dynamics (Ch. 12, pp. 647-742) — [chapter reference](https://tecnicas-visuais-jogos.vercel.app/skills/collision-broadphase-physics/references/chapter.md)
+- [3d-audio-dsp-mixer](https://tecnicas-visuais-jogos.vercel.app/skills/3d-audio-dsp-mixer/SKILL.md): 3D Spatial Audio, Voice Pooling & Submix Bus Architecture (Ch. 13, pp. 743-844) — [chapter reference](https://tecnicas-visuais-jogos.vercel.app/skills/3d-audio-dsp-mixer/references/chapter.md)
+- [world-chunks-data-driven](https://tecnicas-visuais-jogos.vercel.app/skills/world-chunks-data-driven/SKILL.md): World Chunk Anatomy & Tool-vs-Runtime Data Schemas (Ch. 14, pp. 847-868) — [chapter reference](https://tecnicas-visuais-jogos.vercel.app/skills/world-chunks-data-driven/references/chapter.md)
+- [world-streaming-handles-updates](https://tecnicas-visuais-jogos.vercel.app/skills/world-streaming-handles-updates/SKILL.md): Seamless World Streaming, Generation Handles & LSR Rings (Ch. 15, pp. 869-978) — [chapter reference](https://tecnicas-visuais-jogos.vercel.app/skills/world-streaming-handles-updates/references/chapter.md)
+- [camera-feel-multiplayer-loop](https://tecnicas-visuais-jogos.vercel.app/skills/camera-feel-multiplayer-loop/SKILL.md): Camera Controllers, Anti-Clip Sweeps & Multiplayer Sync (Ch. 16, pp. 981-986) — [chapter reference](https://tecnicas-visuais-jogos.vercel.app/skills/camera-feel-multiplayer-loop/references/chapter.md)
+
+## Visual Techniques (59 Markdown pages)
+
+- [Procedural noise (Perlin noise · fBm)](https://tecnicas-visuais-jogos.vercel.app/t/ruido.md): Terrain, clouds, sand and stains that must not repeat.
+- [Hydraulic erosion (droplet simulation)](https://tecnicas-visuais-jogos.vercel.app/t/erosao.md): Mountains seen from afar or explored on foot.
+- [Wave function collapse (WFC · tile constraints)](https://tecnicas-visuais-jogos.vercel.app/t/wfc.md): Cities, villages and dungeons built from pieces that have to fit together.
+- [Blended ground textures (texture splatting)](https://tecnicas-visuais-jogos.vercel.app/t/splat.md): Ground with grass, dirt, rock and snow on the same terrain.
+- [Three-way projection (triplanar mapping)](https://tecnicas-visuais-jogos.vercel.app/t/triplanar.md): Cliffs, caves and rocks generated by code, where the texture stretches.
+- [Instanced copies (GPU instancing)](https://tecnicas-visuais-jogos.vercel.app/t/instancia.md): Many copies of the same piece: grass, trees, bricks, soldiers.
+- [Levels of detail (LOD)](https://tecnicas-visuais-jogos.vercel.app/t/lod.md): Objects seen both up close and far away.
+- [Ringed terrain mesh (geometry clipmaps)](https://tecnicas-visuais-jogos.vercel.app/t/clipmap.md): Huge terrain with an open horizon.
+- [Hidden object culling (frustum and occlusion culling)](https://tecnicas-visuais-jogos.vercel.app/t/culling.md): Cities, interiors and mazes, where walls hide a lot.
+- [Impostor (octahedral impostor)](https://tecnicas-visuais-jogos.vercel.app/t/impostor.md): Very distant trees and buildings become a card with a photo on it.
+- [Fake interior (interior mapping)](https://tecnicas-visuais-jogos.vercel.app/t/interior.md): Hundreds of windows the player never goes through.
+- [Relief from light (normal mapping)](https://tecnicas-visuais-jogos.vercel.app/t/normal.md): Plaster, brick, wood, fabric. It is the first step toward realism.
+- [Relief with depth (parallax occlusion)](https://tecnicas-visuais-jogos.vercel.app/t/parallax.md): Walls, cobblestones and trails seen up close and from the side.
+- [Decals (projected decals)](https://tecnicas-visuais-jogos.vercel.app/t/decal.md): Cracks, damp patches, posters, repairs, bullet marks. They break up repetition.
+- [Roughness and metal (PBR, roughness map)](https://tecnicas-visuais-jogos.vercel.app/t/pbr.md): Telling chrome, rust, concrete and puddles apart. The base of any realistic material.
+- [Light passing through (subsurface scattering)](https://tecnicas-visuais-jogos.vercel.app/t/sss.md): Leaves, skin, wax, flags and wave crests.
+- [Cartoon look (cel shading + outline)](https://tecnicas-visuais-jogos.vercel.app/t/toon.md): A style of your own that reads quickly on a small screen and ages well.
+- [Light from the surroundings (image-based lighting)](https://tecnicas-visuais-jogos.vercel.app/t/ibl.md): Every outdoor object, and metal always. Cheap, and it changes a lot.
+- [Bounced light (global illumination)](https://tecnicas-visuais-jogos.vercel.app/t/gi.md): Interiors and alleys. Baked into a texture it is light; live, it is heavy.
+- [Crevice shadows (ambient occlusion)](https://tecnicas-visuais-jogos.vercel.app/t/ao.md): When objects look detached from the floor and the wall.
+- [Soft sun shadows (soft shadow maps)](https://tecnicas-visuais-jogos.vercel.app/t/sombra.md): Whenever there is sun and there are objects on the ground.
+- [Rim light (Fresnel rim light)](https://tecnicas-visuais-jogos.vercel.app/t/fresnel.md): Making a character or an enemy stand out from a dark background.
+- [Water reflection (planar / screen space reflections)](https://tecnicas-visuais-jogos.vercel.app/t/reflexo.md): Calm lakes, wet floors, mirrors.
+- [Light patterns in water (caustics)](https://tecnicas-visuais-jogos.vercel.app/t/causticas.md): Swimming pools, shallow rivers and clear seabeds.
+- [Fog with volume (volumetric fog)](https://tecnicas-visuais-jogos.vercel.app/t/neblina.md): Atmosphere, street lamp and headlight beams, and hiding the distance.
+- [Sun rays (crepuscular rays)](https://tecnicas-visuais-jogos.vercel.app/t/raios.md): Forests, church windows, sunrise.
+- [The blue of distance (Rayleigh, aerial perspective)](https://tecnicas-visuais-jogos.vercel.app/t/rayleigh.md): Giving the world a sense of scale and separating the mountains.
+- [Particles (VFX: fire, steam, trails)](https://tecnicas-visuais-jogos.vercel.app/t/particulas.md): Fire, smoke, dust, magic, jet exhaust and wing trails.
+- [Glow that spills over (emissive bloom)](https://tecnicas-visuais-jogos.vercel.app/t/bloom.md): Neon, fire, lamps, magic, sun.
+- [Tone curve (ACES tone mapping)](https://tecnicas-visuais-jogos.vercel.app/t/aces.md): Scenes that mix sun and shade, fire, a night with lamps.
+- [Clean edges (anti-aliasing, MSAA, TAA)](https://tecnicas-visuais-jogos.vercel.app/t/aa.md): Wires, railings, roof tiles and leaves that shake as you walk.
+- [Rotation without gimbal lock (quaternion rotation)](https://tecnicas-visuais-jogos.vercel.app/t/quaternion.md): Airplanes, spaceships, free cameras, character bones.
+- [Shaded grass roots (grass root shading · vertex colors)](https://tecnicas-visuais-jogos.vercel.app/t/raiz.md): Grass clumps separated from the ground by a light line.
+- [Color per piece (per-instance color variation)](https://tecnicas-visuais-jogos.vercel.app/t/variacao.md): Repeated roof tiles, patches of green and dry leaves.
+- [Wind gusts in the grass (wind waves · vertex animation)](https://tecnicas-visuais-jogos.vercel.app/t/vento.md): Wind crossing a hillside or a crop field.
+- [Plant scattering (object scattering · Poisson disk)](https://tecnicas-visuais-jogos.vercel.app/t/dispersao.md): Filling a roadside while keeping the road clear.
+- [Leaves on cutout cards (leaf cards · alpha cutout / alpha test)](https://tecnicas-visuais-jogos.vercel.app/t/recorte.md): Branches and palm trees with many small gaps.
+- [Surface displacement (displacement mapping)](https://tecnicas-visuais-jogos.vercel.app/t/deslocamento.md): Rocks seen against the sky and cracks in the foreground.
+- [Worn paint and rust (wear mask · chipped paint)](https://tecnicas-visuais-jogos.vercel.app/t/desgaste.md): Doors that are touched often and wood exposed to rain.
+- [Glass and angled reflection (glass transmission · Fresnel)](https://tecnicas-visuais-jogos.vercel.app/t/vidro.md): Shop windows that show the interior and reflect the street.
+- [Wood grain (procedural texture)](https://tecnicas-visuais-jogos.vercel.app/t/veios.md): Long planks with fibers that follow the cut.
+- [Cloud layers (volumetric clouds)](https://tecnicas-visuais-jogos.vercel.app/t/nuvens.md): Open sky with masses of light and shadow.
+- [Distance haze (distance fog)](https://tecnicas-visuais-jogos.vercel.app/t/bruma.md): Separating mountains and lightening the road near the horizon.
+- [Depth of field (DOF · focus distance)](https://tecnicas-visuais-jogos.vercel.app/t/foco.md): Making the phone stand out from a busy road.
+- [Uniform blur (image filtering)](https://tecnicas-visuais-jogos.vercel.app/t/blur.md): Softening a background image or an effect layer.
+- [Reddish halo (film halation)](https://tecnicas-visuais-jogos.vercel.app/t/halation.md): Backlit outlines in an image that should look like film.
+- [Lens reflections (lens flare · ghosts)](https://tecnicas-visuais-jogos.vercel.app/t/flare.md): A low sun or a headlight in a camera that calls for lens reflections.
+- [Color adjustment (color grading · LUT)](https://tecnicas-visuais-jogos.vercel.app/t/cor.md): Unifying the tones of scenes made at different times.
+- [Film grain (animated noise)](https://tecnicas-visuais-jogos.vercel.app/t/grao.md): Tying together a composition with very smooth elements.
+- [Emissive material (self illumination)](https://tecnicas-visuais-jogos.vercel.app/t/emissao.md): Making the lantern visible even without outside light.
+- [Bioluminescent trail (bioluminescence · emissive wake)](https://tecnicas-visuais-jogos.vercel.app/t/bioluz.md): Highlighting the waves next to a hull at night.
+- [Space colonization (attraction points)](https://tecnicas-visuais-jogos.vercel.app/t/colonizacao.md): Guiding a treetop until it fills a region you drew.
+- [Branching tree (recursive branching · fractal trees)](https://tecnicas-visuais-jogos.vercel.app/t/fractal.md): Generating a family of trees with a similar silhouette.
+- [Shape grammar (CGA rules)](https://tecnicas-visuais-jogos.vercel.app/t/gramatica.md): Raising variations of a temple while keeping its proportions and joints.
+- [Water refraction (screen-space refraction)](https://tecnicas-visuais-jogos.vercel.app/t/refracao.md): Showing rocks or fish under a rippling surface.
+- [Swimming koi (fish swimming · vertex deformation)](https://tecnicas-visuais-jogos.vercel.app/t/carpas.md): Giving each fish body its own rhythm.
+- [Variable penumbra (percentage-closer soft shadows · PCSS)](https://tecnicas-visuais-jogos.vercel.app/t/pcss.md): Shadows of pillars or trees that start sharp at the ground.
+- [Horizon-based occlusion (ground-truth ambient occlusion · GTAO)](https://tecnicas-visuais-jogos.vercel.app/t/gtao.md): Strengthening the contact between moving pieces and the set.
+- [Flow map (directional flow)](https://tecnicas-visuais-jogos.vercel.app/t/fluxo.md): Carrying foam downriver and bending waves around rocks.

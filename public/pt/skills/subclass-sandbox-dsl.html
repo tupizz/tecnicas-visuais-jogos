@@ -1,0 +1,324 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Subclass Sandbox e Primitivas Estreitas de Gameplay · Agent Skill · Biblioteca de Desenvolvimento de Jogos</title>
+<meta name="description" content="Expose a narrow, curated set of high-level engine primitives (`spawnPooled`, `playSound`, `emitParticles`, `queryRadius`) so dozens of behaviors or LLM-authored scripts stay decoupled from engine internals. Use when many similar powers, NPCs, or quests share the same engine touchpoints."><link rel="canonical" href="https://tecnicas-visuais-jogos.vercel.app/pt/skills/subclass-sandbox-dsl"><link rel="alternate" hreflang="en" href="https://tecnicas-visuais-jogos.vercel.app/skills/subclass-sandbox-dsl"><link rel="alternate" hreflang="pt-BR" href="https://tecnicas-visuais-jogos.vercel.app/pt/skills/subclass-sandbox-dsl"><link rel="alternate" hreflang="x-default" href="https://tecnicas-visuais-jogos.vercel.app/skills/subclass-sandbox-dsl">
+<link rel="alternate" type="text/markdown" href="https://tecnicas-visuais-jogos.vercel.app/skills/subclass-sandbox-dsl/SKILL.md">
+<meta property="og:title" content="Subclass Sandbox e Primitivas Estreitas de Gameplay · Agent Skill · Biblioteca de Desenvolvimento de Jogos"><meta property="og:description" content="Expose a narrow, curated set of high-level engine primitives (`spawnPooled`, `playSound`, `emitParticles`, `queryRadius`) so dozens of behaviors or LLM-authored scripts stay decoupled from engine internals. Use when many similar powers, NPCs, or quests share the same engine touchpoints."><meta property="og:image" content="https://tecnicas-visuais-jogos.vercel.app/og.jpg"><meta property="og:url" content="https://tecnicas-visuais-jogos.vercel.app/pt/skills/subclass-sandbox-dsl"><meta property="og:locale" content="pt_BR"><meta property="og:locale:alternate" content="en_US"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
+<style>
+:root{color-scheme:light dark;--background:#fff;--foreground:#171717;--muted-foreground:#5f6368;--border:#dcdee1;--secondary:#eff1f3;--secondary-foreground:#171717;--accent:#e0e4e8;--accent-foreground:#171717;--primary:#171717;--primary-foreground:#fff;--ring:#2563eb;--radius:10px}
+@media(prefers-color-scheme:dark){:root{--background:#131517;--foreground:#eceef0;--muted-foreground:#a2a8ae;--border:#2f3438;--secondary:#24282c;--secondary-foreground:#eceef0;--accent:#343a40;--accent-foreground:#fff;--primary:#eceef0;--primary-foreground:#131517;--ring:#7aa7ff}}
+main{max-width:1160px;margin:0 auto;padding:28px 18px 56px}h1{font-size:clamp(26px,6vw,38px);line-height:1.12;margin:0 0 26px;letter-spacing:-.02em;text-wrap:balance}footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--border)}
+*{box-sizing:border-box}html,body{margin:0}body{background:var(--background,#fff);color:var(--foreground,#171717);font:15px/1.45 var(--font-sans,system-ui,sans-serif)}
+h2{font-size:19px;margin:34px 0 10px;line-height:1.25}h2:first-child{margin-top:0}p{margin:0 0 12px}.mu{color:var(--muted-foreground,#666)}
+a{color:inherit;text-underline-offset:3px;text-decoration-color:var(--muted-foreground,#888)}
+table{width:100%;border-collapse:collapse}th{text-align:left;font-size:13px;font-weight:600;color:var(--muted-foreground,#666);padding:6px 12px 6px 0;border-bottom:1px solid var(--border,#ddd)}td{padding:10px 12px 10px 0;border-bottom:1px solid var(--border,#ddd);vertical-align:top}td:first-child{font-weight:600}
+.chip{display:inline-block;margin:0 5px 5px 0;padding:3px 9px;border-radius:7px;background:var(--secondary,#f0f0f0);color:var(--secondary-foreground,#171717);text-decoration:none;font-size:13.5px;font-weight:500}.chip:hover{background:var(--accent,#e5e5e5);color:var(--accent-foreground,#171717)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:26px 20px}.card{min-width:0;scroll-margin-top:12px}.card:target h3{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.mais{display:inline-block;margin-top:9px;font-weight:600;font-size:14.5px}h3 a{text-decoration:none}h3 a:hover{text-decoration:underline}.im{display:block;position:relative;border-radius:var(--radius,10px);overflow:hidden;aspect-ratio:12/5}.im img{width:100%;height:100%;display:block;object-fit:cover}.im span{position:absolute;bottom:6px;background:rgba(0,0,0,.72);color:#fff;font-size:12px;padding:1px 7px;border-radius:5px}.im .a{left:6px}.im .b{left:calc(50% + 6px)}
+.hd{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:9px 0 5px}h3{font-size:16px;margin:0;line-height:1.3}h3 small{display:block;font-weight:400;font-size:13px;color:var(--muted-foreground,#666)}
+.pe{flex:none;font-size:12.5px;font-weight:600;padding:2px 8px;border-radius:6px}.g{background:#d5efdc;color:#11512a}.y{background:#fbe9b5;color:#5f4300}.r{background:#f9d3cd;color:#7a1c10}
+dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14px}dt{color:var(--muted-foreground,#666)}dd{margin:0}
+@media(max-width:560px){.st thead{display:none}.st tr{display:block;padding:10px 0;border-bottom:1px solid var(--border,#ddd)}.st td{display:block;border:0;padding:0 0 5px}.st td[data-l]:before{content:attr(data-l) ": ";color:var(--muted-foreground,#666);font-size:13px}}
+.atalhos{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px;font-weight:600;flex-wrap:wrap}
+#cenas{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+#cenas a{text-decoration:none;display:block;line-height:1.25}
+#cenas a:hover strong{text-decoration:underline}
+#cenas img{width:100%;aspect-ratio:6/5;object-fit:cover;height:auto;display:block;border-radius:var(--radius)}
+#cenas strong{display:block;margin:9px 0 4px;text-wrap:balance}
+#cenas .mu,.etapas .mu{font-size:13px}
+#tecnicas{scroll-margin-top:18px}
+.busca{width:min(100%,520px);font:inherit;padding:11px 12px;border:1px solid var(--border);border-radius:8px;color:inherit;background:var(--background);margin:0 0 12px}
+[hidden]{display:none!important}
+.cena{max-width:924px;font-size:16px;line-height:1.48}
+.cena h1{margin-bottom:12px}
+.cena>p{max-width:660px}
+.cena>p.mu{font-size:14px}
+.etapas{padding:0;margin:24px 0 40px;list-style:none;border-bottom:1px solid var(--border)}
+.etapas li{display:grid;grid-template-columns:minmax(0,44%) minmax(0,1fr);gap:28px;align-items:center;padding:24px 0;scroll-margin-top:12px;border-top:1px solid var(--border)}
+.etapas li:target h2{text-decoration:underline;text-underline-offset:4px}
+.etapas h2{margin:4px 0 6px;font-size:21px}
+.etapas p{margin:0 0 6px}
+.etapas .link{font-size:15px;margin-right:15px;padding:6px 0;display:inline-block;font-weight:600}
+@media(max-width:700px){
+  #cenas{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}
+  #cenas a:last-child{grid-column:span 2;display:grid;grid-template-columns:calc(50% - 6px) 1fr;gap:4px 12px}
+  #cenas a:last-child img{grid-row:span 2;aspect-ratio:1.8;height:100%}
+  #cenas a:last-child strong{align-self:end;margin-top:0}
+  #cenas img{aspect-ratio:1.56;height:auto}
+  .etapas li{grid-template-columns:1fr;gap:12px}
+  .cena{padding-top:20px}
+}
+
+</style><link rel="stylesheet" href="/guia.css"><script src="/tema.js"></script><link rel="stylesheet" href="/biblioteca.css"></head><body><main class="livros-hub skill-pagina">
+<nav class="principal" aria-label="Principal">
+  <a href="/pt/" class="marca-site"><svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true">
+  <path fill="#55eaa9" d="M2 12 20 2l18 10-18 10z"/><path fill="#21996a" d="M2 15l16.5 9v14L2 29Z"/>
+  <path fill="#3bc68e" d="m38 15-16.5 9v14L38 29Z"/><path fill="#14352c" d="m10 12 10-5 10 5-10 5Z"/></svg>
+  <span>Biblioteca de Desenvolvimento de Jogos</span></a>
+  <button type="button" aria-label="Menu" aria-controls="menu" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  <div id="menu"><a href="/pt/" data-page="explore"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM16 8l-2.5 5.5L8 16l2.5-5.5Z"/></svg>Explorar</a><a href="/pt/#visual" data-page="visual"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M3 5h18v14H3zM3 16l6-6 5 5 3-3 4 4M16 8h.01"/></svg>Técnicas visuais</a><a href="/pt/design" data-page="design"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 7h14l3 11-2 1-4-4H8l-4 4-2-1zM7 10v4m-2-2h4m7-1h.01M18 13h.01"/></svg>Game Design</a><a href="/pt/#engenharia" data-page="engineering"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M7 7l-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"/></svg>Engenharia de jogos</a><a href="/pt/#laboratorio" data-page="lab"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M9 3h6M10 3v6L4 19q-1 2 1 2h14q2 0 1-2L14 9V3M8 14h8"/></svg>Laboratório</a><a href="/pt/livros" data-page="books"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M3 4q6-1 9 2 3-3 9-2v15q-6-1-9 2-3-3-9-2zM12 6v15"/></svg>Livros</a><a href="/pt/skills" data-page="skills" aria-current="page"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M12 3l2.5 5 5.5.8-4 3.9.9 5.5L12 15.6 7.1 18.2l.9-5.5-4-3.9 5.5-.8Z"/></svg>Skills</a><a href="/pt/#cenas" data-page="scenes"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M3 5h18v15H3zM3 10h18M10 5l-4 5M17 5l-4 5"/></svg>Cenas</a><a href="/pt/glossario" data-page="glossary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M4 4h16v16H4zM8 9h8M8 13h5"/></svg>Glossário</a><a href="/pt/prompts" data-page="prompts"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 6l6 6-6 6m8 0h7"/></svg>Prompts</a></div>
+<a class="idioma" data-idioma="en" href="/skills/subclass-sandbox-dsl" hreflang="en" title="View in English" aria-label="EN, view in English" lang="en">EN</a>
+<button type="button" data-tema aria-label="Ativar tema claro" title="Ativar tema claro">
+  <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+    <g><circle cx="12" cy="12" r="4"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/></g>
+    <path d="M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12Z"/>
+  </svg></button>
+</nav>
+
+  <nav class="voltar"><a class="topo" data-volta href="/pt/skills">← Todas as 36 Agent Skills</a><a class="topo" href="/pt/livros/padroes#subclass-sandbox">Abrir capítulo do livro →</a></nav>
+  <p class="livro-meta">
+    <span class="pe g">agentskills.io · MIT</span>
+    <span class="pe">Game Programming Patterns · Cap. 12</span>
+    <span class="pe">Arquitetura e DSLs Seguros p/ IA</span>
+    <span class="mu">pp. 189–201</span>
+  </p>
+  <h1>Subclass Sandbox e Primitivas Estreitas de Gameplay</h1>
+  <p class="skill-slug-lg"><code>skills/subclass-sandbox-dsl/SKILL.md</code></p>
+
+  <div class="skill-toolbar">
+    <button type="button" class="cop" data-copiar="---
+name: subclass-sandbox-dsl
+description: &quot;Expose a narrow, curated set of high-level engine primitives (`spawnPooled`, `playSound`, `emitParticles`, `queryRadius`) so dozens of behaviors or LLM-authored scripts stay decoupled from engine internals. Use when many similar powers, NPCs, or quests share the same engine touchpoints.&quot;
+license: MIT
+metadata:
+  author: tupizz/tecnicas-visuais-jogos
+  version: &quot;1.0.0&quot;
+  source_book: &quot;Game Programming Patterns (Robert Nystrom)&quot;
+  source_chapter: &quot;Ch. 12: Subclass Sandbox&quot;
+  source_pages: &quot;pp. 189-201&quot;
+  domain: &quot;architecture&quot;
+  part: &quot;IV · Behavioral Patterns&quot;
+  canonical_url: &quot;https://tecnicas-visuais-jogos.vercel.app/skills/subclass-sandbox-dsl&quot;
+  raw_url: &quot;https://tecnicas-visuais-jogos.vercel.app/skills/subclass-sandbox-dsl/SKILL.md&quot;
+---
+
+# Subclass Sandbox &amp; Narrow Gameplay Primitives
+
+&gt; Source: **Game Programming Patterns (Robert Nystrom)** — Ch. 12 (pp. 189-201).
+&gt; Load [references/chapter.md](references/chapter.md) only if you need the full chapter section map, trade-off decisions, or extended context.
+
+## Default recommendation
+
+Limit the sandbox surface to 12-20 well-typed, pooled, side-effect-safe primitives; compose helper controllers internally instead of letting the base class bloat into a 2,000-line God Object.
+
+## Workflow checklist
+
+Progress:
+- [ ] Step 1: Audit what behaviors actually need from the engine and distill them into 12-20 atomic verbs.
+- [ ] Step 2: Inject engine dependencies into the sandbox base/context once — never expose raw renderer, audio graph, or heap allocators to behaviors.
+- [ ] Step 3: Ensure every primitive handles pooling, clamping, and error safety internally.
+- [ ] Step 4: Prevent sandbox bloat by delegating groups of primitives (audio, VFX, spatial queries) to tiny internal helper objects.
+- [ ] Step 5: Document each primitive with exact units (meters, seconds, radians) so LLMs and designers cannot mix units.
+
+## Structural blueprint
+
+```text
+// Narrow sandbox interface (all engine coupling stops here):
+interface GameplaySandbox {
+  spawnPooled(archetypeId: number, x: number, y: number, z: number): Handle;
+  playSound(soundId: number, x: number, y: number, z: number, gain?: number): void;
+  queryRadius(x: number, z: number, meters: number, mask: number, out: Int32Array): number;
+  pushEvent(kind: number, a: number, b: number): void;
+}
+```
+
+## Gotchas &amp; LLM anti-patterns
+
+- Adding &quot;just one more helper&quot; until the sandbox base class becomes a 3,000-line God Object that triggers full rebuilds on every tweak.
+- Passing raw engine handles (`WebGLRenderer`, `Scene`) through the sandbox leaks coupling back into every gameplay script.
+- Missing unit conventions (degrees vs. radians, ms vs. seconds) causes subtle bugs in LLM-generated behaviors.
+
+## Validation loop &amp; acceptance gate
+
+1. Apply the pattern behind a clean module boundary.
+2. Run verification: Verify behavior modules import only the sandbox contract (zero direct engine/renderer imports) and run cleanly against a mock sandbox in unit tests.
+3. If the gate fails, inspect the bottleneck or failing invariant, fix it, and re-run until green.
+
+## Why this matters in the AI era
+
+Restricting an LLM to 15 clean sandbox verbs dramatically boosts generation accuracy and makes hot-reloading gameplay trivial.
+
+## Related library references
+
+- Full interactive chapter: https://tecnicas-visuais-jogos.vercel.app/livros/padroes#subclass-sandbox
+- Detailed chapter reference: [references/chapter.md](references/chapter.md)
+
+### Visual techniques
+- [Shape grammar](https://tecnicas-visuais-jogos.vercel.app/t/gramatica.md)
+- [Particles](https://tecnicas-visuais-jogos.vercel.app/t/particulas.md)
+
+### Interactive glossary labs
+- Finite state machine (https://tecnicas-visuais-jogos.vercel.app/glossario#fsm)
+- Particle system (https://tecnicas-visuais-jogos.vercel.app/glossario#particulas)
+">Copiar SKILL.md</button>
+    <a class="btn-sec" href="/skills/subclass-sandbox-dsl/SKILL.md" download="SKILL.md" data-raw>Baixar SKILL.md</a>
+    <a class="btn-sec" href="/skills/subclass-sandbox-dsl/SKILL.md" data-raw>SKILL.md puro</a>
+    <a class="btn-sec" href="/skills/subclass-sandbox-dsl/references/chapter.md" data-raw>references/chapter.md</a>
+    <span class="mu status-cop" role="status"></span>
+  </div>
+
+  <figure class="diagrama-svg"><svg viewBox="0 0 680 175" role="img" aria-label="Subclass Sandbox isolando comportamentos atras de primitivas protegidas">
+        
+  <rect x="14" y="22" width="152" height="40" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+  <text x="90" y="38" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">Comportamento A</text>
+  <text x="90" y="54" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">Chama so sandbox</text>
+        
+  <rect x="14" y="70" width="152" height="40" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+  <text x="90" y="86" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">Comportamento B</text>
+  <text x="90" y="102" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">Zero import do motor</text>
+        
+  <rect x="14" y="118" width="152" height="40" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+  <text x="90" y="134" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">Script LLM / Mod</text>
+  <text x="90" y="150" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">Superficie segura</text>
+        <line x1="166" y1="42" x2="217.79410762311724" y2="75.2962120434325" stroke="var(--link)" stroke-width="1.7"/>
+  <polygon points="222,78 215.1,77.2 218.3,72.0" fill="var(--link)"/><line x1="166" y1="90" x2="217" y2="90" stroke="var(--link)" stroke-width="1.7"/>
+  <polygon points="222,90 215.7,93.0 215.7,87.0" fill="var(--link)"/><line x1="166" y1="138" x2="217.79410762311724" y2="104.7037879565675" stroke="var(--link)" stroke-width="1.7"/>
+  <polygon points="222,102 218.3,108.0 215.1,102.8" fill="var(--link)"/>
+        
+  <rect x="224" y="28" width="222" height="124" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.5"/>
+  <text x="236" y="48" font-size="11.5" font-weight="650" fill="var(--link)">Base Sandbox (12-20 Verbos)</text>
+  <text x="236" y="65" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">moveTo() · spawnPooled()</text><text x="236" y="80" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">playSound() · emitVfx()</text><text x="236" y="95" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">queryRadius() · pushEvent()</text><text x="236" y="110" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Todo acoplamento mora aqui</text>
+        <line x1="446" y1="90" x2="481" y2="90" stroke="var(--link)" stroke-width="1.7"/>
+  <polygon points="486,90 479.7,93.0 479.7,87.0" fill="var(--link)"/>
+        
+  <rect x="488" y="34" width="178" height="112" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+  <text x="577" y="86" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">Subsistemas do Motor</text>
+  <text x="577" y="102" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">Audio, Fisica, VFX, Pools</text>
+      </svg></figure>
+
+  <div class="conceito livro-conceito">
+    <h2>Descrição de ativação (frontmatter)</h2>
+    <p class="intencao">Expose a narrow, curated set of high-level engine primitives (`spawnPooled`, `playSound`, `emitParticles`, `queryRadius`) so dozens of behaviors or LLM-authored scripts stay decoupled from engine internals. Use when many similar powers, NPCs, or quests share the same engine touchpoints.</p>
+
+    <h2>Recomendação padrão (default)</h2>
+    <p>Limit the sandbox surface to 12-20 well-typed, pooled, side-effect-safe primitives; compose helper controllers internally instead of letting the base class bloat into a 2,000-line God Object.</p>
+
+    <h2>Checklist passo a passo</h2>
+    <ul class="skill-check"><li>Audit what behaviors actually need from the engine and distill them into 12-20 atomic verbs.</li><li>Inject engine dependencies into the sandbox base/context once — never expose raw renderer, audio graph, or heap allocators to behaviors.</li><li>Ensure every primitive handles pooling, clamping, and error safety internally.</li><li>Prevent sandbox bloat by delegating groups of primitives (audio, VFX, spatial queries) to tiny internal helper objects.</li><li>Document each primitive with exact units (meters, seconds, radians) so LLMs and designers cannot mix units.</li></ul>
+
+    <h2>Esqueleto estrutural</h2>
+    <pre class="esquema"><code>// Narrow sandbox interface (all engine coupling stops here):
+interface GameplaySandbox {
+  spawnPooled(archetypeId: number, x: number, y: number, z: number): Handle;
+  playSound(soundId: number, x: number, y: number, z: number, gain?: number): void;
+  queryRadius(x: number, z: number, meters: number, mask: number, out: Int32Array): number;
+  pushEvent(kind: number, a: number, b: number): void;
+}</code></pre>
+
+    <div class="livro-duas">
+      <div>
+        <h2>Armadilhas e erros típicos de LLMs</h2>
+        <ul class="skill-gotchas"><li>Adding "just one more helper" until the sandbox base class becomes a 3,000-line God Object that triggers full rebuilds on every tweak.</li><li>Passing raw engine handles (<code>WebGLRenderer</code>, <code>Scene</code>) through the sandbox leaks coupling back into every gameplay script.</li><li>Missing unit conventions (degrees vs. radians, ms vs. seconds) causes subtle bugs in LLM-generated behaviors.</li></ul>
+      </div>
+      <div>
+        <h2>Loop de validação e critério de aceite</h2>
+        <p>Verify behavior modules import only the sandbox contract (zero direct engine/renderer imports) and run cleanly against a mock sandbox in unit tests.</p>
+        <h3>Por que importa na era de IA</h3>
+        <p>Restricting an LLM to 15 clean sandbox verbs dramatically boosts generation accuracy and makes hot-reloading gameplay trivial.</p>
+      </div>
+    </div>
+
+    <h2>Instalar localmente (Claude Code, Codex, Cursor, Antigravity)</h2>
+    <div class="cmd-wrap">
+      <pre class="esquema"><code>mkdir -p ~/.agents/skills/subclass-sandbox-dsl/references &amp;&amp; \
+curl -fsSL https://tecnicas-visuais-jogos.vercel.app/skills/subclass-sandbox-dsl/SKILL.md -o ~/.agents/skills/subclass-sandbox-dsl/SKILL.md &amp;&amp; \
+curl -fsSL https://tecnicas-visuais-jogos.vercel.app/skills/subclass-sandbox-dsl/references/chapter.md -o ~/.agents/skills/subclass-sandbox-dsl/references/chapter.md</code></pre>
+      <button type="button" class="cop" data-copiar="mkdir -p ~/.agents/skills/subclass-sandbox-dsl/references &amp;&amp; \
+curl -fsSL https://tecnicas-visuais-jogos.vercel.app/skills/subclass-sandbox-dsl/SKILL.md -o ~/.agents/skills/subclass-sandbox-dsl/SKILL.md &amp;&amp; \
+curl -fsSL https://tecnicas-visuais-jogos.vercel.app/skills/subclass-sandbox-dsl/references/chapter.md -o ~/.agents/skills/subclass-sandbox-dsl/references/chapter.md">Copiar comando</button>
+      <span class="mu status-cop" role="status"></span>
+    </div>
+
+    <details class="raw-skill-box">
+      <summary>Ver SKILL.md completo em texto puro</summary>
+      <div class="raw-pre"><pre><code>---
+name: subclass-sandbox-dsl
+description: "Expose a narrow, curated set of high-level engine primitives (`spawnPooled`, `playSound`, `emitParticles`, `queryRadius`) so dozens of behaviors or LLM-authored scripts stay decoupled from engine internals. Use when many similar powers, NPCs, or quests share the same engine touchpoints."
+license: MIT
+metadata:
+  author: tupizz/tecnicas-visuais-jogos
+  version: "1.0.0"
+  source_book: "Game Programming Patterns (Robert Nystrom)"
+  source_chapter: "Ch. 12: Subclass Sandbox"
+  source_pages: "pp. 189-201"
+  domain: "architecture"
+  part: "IV · Behavioral Patterns"
+  canonical_url: "https://tecnicas-visuais-jogos.vercel.app/skills/subclass-sandbox-dsl"
+  raw_url: "https://tecnicas-visuais-jogos.vercel.app/skills/subclass-sandbox-dsl/SKILL.md"
+---
+
+# Subclass Sandbox &amp; Narrow Gameplay Primitives
+
+&gt; Source: **Game Programming Patterns (Robert Nystrom)** — Ch. 12 (pp. 189-201).
+&gt; Load [references/chapter.md](references/chapter.md) only if you need the full chapter section map, trade-off decisions, or extended context.
+
+## Default recommendation
+
+Limit the sandbox surface to 12-20 well-typed, pooled, side-effect-safe primitives; compose helper controllers internally instead of letting the base class bloat into a 2,000-line God Object.
+
+## Workflow checklist
+
+Progress:
+- [ ] Step 1: Audit what behaviors actually need from the engine and distill them into 12-20 atomic verbs.
+- [ ] Step 2: Inject engine dependencies into the sandbox base/context once — never expose raw renderer, audio graph, or heap allocators to behaviors.
+- [ ] Step 3: Ensure every primitive handles pooling, clamping, and error safety internally.
+- [ ] Step 4: Prevent sandbox bloat by delegating groups of primitives (audio, VFX, spatial queries) to tiny internal helper objects.
+- [ ] Step 5: Document each primitive with exact units (meters, seconds, radians) so LLMs and designers cannot mix units.
+
+## Structural blueprint
+
+```text
+// Narrow sandbox interface (all engine coupling stops here):
+interface GameplaySandbox {
+  spawnPooled(archetypeId: number, x: number, y: number, z: number): Handle;
+  playSound(soundId: number, x: number, y: number, z: number, gain?: number): void;
+  queryRadius(x: number, z: number, meters: number, mask: number, out: Int32Array): number;
+  pushEvent(kind: number, a: number, b: number): void;
+}
+```
+
+## Gotchas &amp; LLM anti-patterns
+
+- Adding "just one more helper" until the sandbox base class becomes a 3,000-line God Object that triggers full rebuilds on every tweak.
+- Passing raw engine handles (`WebGLRenderer`, `Scene`) through the sandbox leaks coupling back into every gameplay script.
+- Missing unit conventions (degrees vs. radians, ms vs. seconds) causes subtle bugs in LLM-generated behaviors.
+
+## Validation loop &amp; acceptance gate
+
+1. Apply the pattern behind a clean module boundary.
+2. Run verification: Verify behavior modules import only the sandbox contract (zero direct engine/renderer imports) and run cleanly against a mock sandbox in unit tests.
+3. If the gate fails, inspect the bottleneck or failing invariant, fix it, and re-run until green.
+
+## Why this matters in the AI era
+
+Restricting an LLM to 15 clean sandbox verbs dramatically boosts generation accuracy and makes hot-reloading gameplay trivial.
+
+## Related library references
+
+- Full interactive chapter: https://tecnicas-visuais-jogos.vercel.app/livros/padroes#subclass-sandbox
+- Detailed chapter reference: [references/chapter.md](references/chapter.md)
+
+### Visual techniques
+- [Shape grammar](https://tecnicas-visuais-jogos.vercel.app/t/gramatica.md)
+- [Particles](https://tecnicas-visuais-jogos.vercel.app/t/particulas.md)
+
+### Interactive glossary labs
+- Finite state machine (https://tecnicas-visuais-jogos.vercel.app/glossario#fsm)
+- Particle system (https://tecnicas-visuais-jogos.vercel.app/glossario#particulas)
+</code></pre></div>
+    </details>
+
+    <h2>Recursos conectados na biblioteca</h2>
+    <div class="conexoes-livro">
+      <div><span class="trilha-rotulo">Capítulo no livro</span><a class="chip" href="/pt/livros/padroes#subclass-sandbox">Game Programming Patterns · Cap. 12 · Caixa de Areia de Subclasse</a></div>
+      <div><span class="trilha-rotulo">Skills complementares</span><a class="chip" href="/pt/skills/world-streaming-handles-updates">world-streaming-handles-updates</a><a class="chip" href="/pt/skills/world-chunks-data-driven">world-chunks-data-driven</a></div>
+      <div><span class="trilha-rotulo">Técnicas visuais</span><a class="chip" href="/pt/t/gramatica">Gramática de formas</a><a class="chip" href="/pt/t/particulas">Partículas</a></div>
+      <div><span class="trilha-rotulo">Experimentos do glossário</span><a class="chip" href="/pt/glossario#fsm">Máquina de estados finitos</a><a class="chip" href="/pt/glossario#particulas">Sistema de partículas</a></div>
+      <div><span class="trilha-rotulo">Roteiro de prompt</span><a class="chip" href="/pt/prompts#desacoplar">Desacoplar entidades com Component, Type Object e FSM →</a></div>
+    </div>
+  </div>
+
+  <nav class="nav">
+    <a href="/pt/skills/bytecode-behavior-vm">← VM de Bytecode em Pilha para Regras Isoladas em Dados</a>
+    <a href="/pt/skills/type-object-archetypes">Type Object para Arquétipos Orientados a Dados →</a>
+  </nav>
+<footer class="mu"><p>Todas as 36 skills seguem a especificação aberta <a href="https://agentskills.io/skill-creation/best-practices" target="_blank" rel="noopener">agentskills.io</a> (licença MIT). Para LLMs e agentes: <a href="/llms.txt" data-raw>llms.txt</a> · <a href="/llms-full.txt" data-raw>llms-full.txt</a> · <a href="/skills/manifest.json" data-raw>manifest.json</a>.</p></footer>
+</main><script src="/comum.js"></script><script type="module" src="/skills-busca.js"></script></body></html>

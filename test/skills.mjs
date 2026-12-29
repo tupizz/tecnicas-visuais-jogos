@@ -1,0 +1,85 @@
+// Strict validator for all 36 agentskills.io skills, references/chapter.md,
+// inline SVG diagrams, manifest.json, llms.txt, llms-full.txt and .md twins.
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import { SKILLS_DADOS } from '../src/skills-dados.js';
+import { PADROES } from '../src/en/livros-padroes.js';
+import { ENGINE } from '../src/en/livros-engine.js';
+import { TECNICAS } from '../src/en/content.js';
+
+const pub = new URL('../public/', import.meta.url);
+const read = rel => fs.readFileSync(new URL(rel, pub), 'utf8');
+const exists = rel => fs.existsSync(new URL(rel, pub));
+
+// 1. 1-to-1 coverage of all 20 GPP + 16 GEA chapters = 36 skills
+assert.equal(SKILLS_DADOS.length, 36, 'Expected 36 skills (20 GPP + 16 GEA)');
+const gppSkills = SKILLS_DADOS.filter(s => s.book === 'padroes');
+const geaSkills = SKILLS_DADOS.filter(s => s.book === 'engine');
+assert.equal(gppSkills.length, PADROES.length);
+assert.equal(geaSkills.length, ENGINE.length);
+assert.deepEqual(new Set(gppSkills.map(s => s.chapterId)), new Set(PADROES.map(p => p.id)));
+assert.deepEqual(new Set(geaSkills.map(s => s.chapterId)), new Set(ENGINE.map(e => e.id)));
+
+// 2. Validate every SKILL.md against https://agentskills.io/specification & best-practices
+const NAME_RE = /^[a-z0-9]+(-[a-z0-9]+)*$/;
+for (const s of SKILLS_DADOS) {
+  assert(NAME_RE.test(s.name) && s.name.length <= 64, `Invalid agentskills.io name: ${s.name}`);
+  const skillPath = `skills/${s.name}/SKILL.md`;
+  const refPath = `skills/${s.name}/references/chapter.md`;
+  assert(exists(skillPath), `Missing ${skillPath}`);
+  assert(exists(refPath), `Missing ${refPath}`);
+
+  const raw = read(skillPath);
+  const fmMatch = raw.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
+  assert(fmMatch, `${skillPath} missing valid YAML frontmatter`);
+  const [, fm, body] = fmMatch;
+  assert(fm.includes(`name: ${s.name}\n`), `${skillPath} name must match parent directory`);
+  assert(fm.includes('description: "'), `${skillPath} missing description`);
+  assert(fm.includes('license: MIT'), `${skillPath} missing license`);
+  assert(s.description.length >= 60 && s.description.length <= 1024, `${s.name} description length out of spec`);
+  assert(/\bUse (?:when|whenever|for|in|before|to|only)\b/i.test(s.description), `${s.name} description must specify when to trigger`);
+
+  const lineCount = raw.split('\n').length;
+  assert(lineCount < 500, `${skillPath} exceeds 500-line progressive-disclosure limit (${lineCount})`);
+  assert(raw.length < 20000, `${skillPath} exceeds recommended token budget (${raw.length} chars)`);
+  assert(body.includes('- [ ] Step 1:'), `${skillPath} missing checklist workflow`);
+  assert(body.includes('## Gotchas'), `${skillPath} missing Gotchas section`);
+  assert(body.includes('## Validation loop'), `${skillPath} missing Validation loop`);
+  assert(body.includes('(references/chapter.md)'), `${skillPath} missing 1-level-deep reference link`);
+
+  const ref = read(refPath);
+  assert(ref.length > 500, `${refPath} reference too short`);
+
+  // Check both EN and PT HTML pages exist and contain inline SVG diagram + alternate markdown link
+  for (const prefix of ['', 'pt/']) {
+    const html = read(`${prefix}skills/${s.name}.html`);
+    assert(html.includes('<figure class="diagrama-svg"><svg '), `${prefix}skills/${s.name}.html missing SVG diagram`);
+    assert(html.includes('type="text/markdown"'), `${prefix}skills/${s.name}.html missing markdown alternate link`);
+    assert(!html.includes('undefined'), `${prefix}skills/${s.name}.html contains undefined`);
+  }
+}
+
+// 3. Validate inline SVG diagrams in both book readers (EN + PT)
+for (const prefix of ['', 'pt/']) {
+  const gppHtml = read(`${prefix}livros/padroes.html`);
+  const geaHtml = read(`${prefix}livros/engine.html`);
+  assert.equal((gppHtml.match(/<figure class="diagrama-svg">/g) || []).length, 20, `${prefix}livros/padroes.html expected 20 SVGs`);
+  assert.equal((geaHtml.match(/<figure class="diagrama-svg">/g) || []).length, 16, `${prefix}livros/engine.html expected 16 SVGs`);
+}
+
+// 4. Validate manifest.json, llms.txt, llms-full.txt and .md twins
+const manifest = JSON.parse(read('skills/manifest.json'));
+assert.equal(manifest.count, 36);
+assert.equal(manifest.skills.length, 36);
+
+for (const f of ['llms.txt', 'llms-full.txt', 'skills.md', 'livros.md', 'livros/padroes.md', 'livros/engine.md', 'glossario.md']) {
+  assert(exists(f) && read(f).length > 200, `Missing or empty ${f}`);
+}
+const llms = read('llms.txt');
+for (const s of SKILLS_DADOS) assert(llms.includes(`/skills/${s.name}/SKILL.md`), `llms.txt missing ${s.name}`);
+for (const [id] of TECNICAS) {
+  assert(exists(`t/${id}.md`) && read(`t/${id}.md`).length > 200, `Missing t/${id}.md`);
+  assert(llms.includes(`/t/${id}.md`), `llms.txt missing t/${id}.md`);
+}
+
+console.log(`skills OK: 36 agentskills.io SKILL.md + 36 references + 38 SVG diagrams + llms.txt + llms-full.txt + ${TECNICAS.length} technique .md twins verified.`);

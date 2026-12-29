@@ -1,0 +1,653 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Game Dev Agent Skills (36 agentskills.io Skills) · Game Development Library</title>
+<meta name="description" content="36 shareable, agentskills.io-compliant Agent Skills distilled from Game Programming Patterns and Game Engine Architecture, with inline SVG diagrams and llms.txt."><link rel="canonical" href="https://tecnicas-visuais-jogos.vercel.app/skills"><link rel="alternate" hreflang="en" href="https://tecnicas-visuais-jogos.vercel.app/skills"><link rel="alternate" hreflang="pt-BR" href="https://tecnicas-visuais-jogos.vercel.app/pt/skills"><link rel="alternate" hreflang="x-default" href="https://tecnicas-visuais-jogos.vercel.app/skills">
+<link rel="alternate" type="text/markdown" href="https://tecnicas-visuais-jogos.vercel.app/skills.md">
+<meta property="og:title" content="Game Dev Agent Skills (36 agentskills.io Skills) · Game Development Library"><meta property="og:description" content="36 shareable, agentskills.io-compliant Agent Skills distilled from Game Programming Patterns and Game Engine Architecture, with inline SVG diagrams and llms.txt."><meta property="og:image" content="https://tecnicas-visuais-jogos.vercel.app/og.jpg"><meta property="og:url" content="https://tecnicas-visuais-jogos.vercel.app/skills"><meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
+<style>
+:root{color-scheme:light dark;--background:#fff;--foreground:#171717;--muted-foreground:#5f6368;--border:#dcdee1;--secondary:#eff1f3;--secondary-foreground:#171717;--accent:#e0e4e8;--accent-foreground:#171717;--primary:#171717;--primary-foreground:#fff;--ring:#2563eb;--radius:10px}
+@media(prefers-color-scheme:dark){:root{--background:#131517;--foreground:#eceef0;--muted-foreground:#a2a8ae;--border:#2f3438;--secondary:#24282c;--secondary-foreground:#eceef0;--accent:#343a40;--accent-foreground:#fff;--primary:#eceef0;--primary-foreground:#131517;--ring:#7aa7ff}}
+main{max-width:1160px;margin:0 auto;padding:28px 18px 56px}h1{font-size:clamp(26px,6vw,38px);line-height:1.12;margin:0 0 26px;letter-spacing:-.02em;text-wrap:balance}footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--border)}
+*{box-sizing:border-box}html,body{margin:0}body{background:var(--background,#fff);color:var(--foreground,#171717);font:15px/1.45 var(--font-sans,system-ui,sans-serif)}
+h2{font-size:19px;margin:34px 0 10px;line-height:1.25}h2:first-child{margin-top:0}p{margin:0 0 12px}.mu{color:var(--muted-foreground,#666)}
+a{color:inherit;text-underline-offset:3px;text-decoration-color:var(--muted-foreground,#888)}
+table{width:100%;border-collapse:collapse}th{text-align:left;font-size:13px;font-weight:600;color:var(--muted-foreground,#666);padding:6px 12px 6px 0;border-bottom:1px solid var(--border,#ddd)}td{padding:10px 12px 10px 0;border-bottom:1px solid var(--border,#ddd);vertical-align:top}td:first-child{font-weight:600}
+.chip{display:inline-block;margin:0 5px 5px 0;padding:3px 9px;border-radius:7px;background:var(--secondary,#f0f0f0);color:var(--secondary-foreground,#171717);text-decoration:none;font-size:13.5px;font-weight:500}.chip:hover{background:var(--accent,#e5e5e5);color:var(--accent-foreground,#171717)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:26px 20px}.card{min-width:0;scroll-margin-top:12px}.card:target h3{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.mais{display:inline-block;margin-top:9px;font-weight:600;font-size:14.5px}h3 a{text-decoration:none}h3 a:hover{text-decoration:underline}.im{display:block;position:relative;border-radius:var(--radius,10px);overflow:hidden;aspect-ratio:12/5}.im img{width:100%;height:100%;display:block;object-fit:cover}.im span{position:absolute;bottom:6px;background:rgba(0,0,0,.72);color:#fff;font-size:12px;padding:1px 7px;border-radius:5px}.im .a{left:6px}.im .b{left:calc(50% + 6px)}
+.hd{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:9px 0 5px}h3{font-size:16px;margin:0;line-height:1.3}h3 small{display:block;font-weight:400;font-size:13px;color:var(--muted-foreground,#666)}
+.pe{flex:none;font-size:12.5px;font-weight:600;padding:2px 8px;border-radius:6px}.g{background:#d5efdc;color:#11512a}.y{background:#fbe9b5;color:#5f4300}.r{background:#f9d3cd;color:#7a1c10}
+dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14px}dt{color:var(--muted-foreground,#666)}dd{margin:0}
+@media(max-width:560px){.st thead{display:none}.st tr{display:block;padding:10px 0;border-bottom:1px solid var(--border,#ddd)}.st td{display:block;border:0;padding:0 0 5px}.st td[data-l]:before{content:attr(data-l) ": ";color:var(--muted-foreground,#666);font-size:13px}}
+.atalhos{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px;font-weight:600;flex-wrap:wrap}
+#cenas{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+#cenas a{text-decoration:none;display:block;line-height:1.25}
+#cenas a:hover strong{text-decoration:underline}
+#cenas img{width:100%;aspect-ratio:6/5;object-fit:cover;height:auto;display:block;border-radius:var(--radius)}
+#cenas strong{display:block;margin:9px 0 4px;text-wrap:balance}
+#cenas .mu,.etapas .mu{font-size:13px}
+#tecnicas{scroll-margin-top:18px}
+.busca{width:min(100%,520px);font:inherit;padding:11px 12px;border:1px solid var(--border);border-radius:8px;color:inherit;background:var(--background);margin:0 0 12px}
+[hidden]{display:none!important}
+.cena{max-width:924px;font-size:16px;line-height:1.48}
+.cena h1{margin-bottom:12px}
+.cena>p{max-width:660px}
+.cena>p.mu{font-size:14px}
+.etapas{padding:0;margin:24px 0 40px;list-style:none;border-bottom:1px solid var(--border)}
+.etapas li{display:grid;grid-template-columns:minmax(0,44%) minmax(0,1fr);gap:28px;align-items:center;padding:24px 0;scroll-margin-top:12px;border-top:1px solid var(--border)}
+.etapas li:target h2{text-decoration:underline;text-underline-offset:4px}
+.etapas h2{margin:4px 0 6px;font-size:21px}
+.etapas p{margin:0 0 6px}
+.etapas .link{font-size:15px;margin-right:15px;padding:6px 0;display:inline-block;font-weight:600}
+@media(max-width:700px){
+  #cenas{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}
+  #cenas a:last-child{grid-column:span 2;display:grid;grid-template-columns:calc(50% - 6px) 1fr;gap:4px 12px}
+  #cenas a:last-child img{grid-row:span 2;aspect-ratio:1.8;height:100%}
+  #cenas a:last-child strong{align-self:end;margin-top:0}
+  #cenas img{aspect-ratio:1.56;height:auto}
+  .etapas li{grid-template-columns:1fr;gap:12px}
+  .cena{padding-top:20px}
+}
+
+</style><link rel="stylesheet" href="/guia.css"><script src="/tema.js"></script><link rel="stylesheet" href="/biblioteca.css"></head><body><main class="livros-hub skills-hub">
+<nav class="principal" aria-label="Main">
+  <a href="/" class="marca-site"><svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true">
+  <path fill="#55eaa9" d="M2 12 20 2l18 10-18 10z"/><path fill="#21996a" d="M2 15l16.5 9v14L2 29Z"/>
+  <path fill="#3bc68e" d="m38 15-16.5 9v14L38 29Z"/><path fill="#14352c" d="m10 12 10-5 10 5-10 5Z"/></svg>
+  <span>Game Development Library</span></a>
+  <button type="button" aria-label="Menu" aria-controls="menu" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  <div id="menu"><a href="/" data-page="explore"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM16 8l-2.5 5.5L8 16l2.5-5.5Z"/></svg>Explore</a><a href="/#visual" data-page="visual"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M3 5h18v14H3zM3 16l6-6 5 5 3-3 4 4M16 8h.01"/></svg>Visual techniques</a><a href="/design" data-page="design"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 7h14l3 11-2 1-4-4H8l-4 4-2-1zM7 10v4m-2-2h4m7-1h.01M18 13h.01"/></svg>Game Design</a><a href="/#engenharia" data-page="engineering"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M7 7l-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"/></svg>Game engineering</a><a href="/#laboratorio" data-page="lab"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M9 3h6M10 3v6L4 19q-1 2 1 2h14q2 0 1-2L14 9V3M8 14h8"/></svg>Lab</a><a href="/livros" data-page="books"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M3 4q6-1 9 2 3-3 9-2v15q-6-1-9 2-3-3-9-2zM12 6v15"/></svg>Books</a><a href="/skills" data-page="skills" aria-current="page"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M12 3l2.5 5 5.5.8-4 3.9.9 5.5L12 15.6 7.1 18.2l.9-5.5-4-3.9 5.5-.8Z"/></svg>Skills</a><a href="/#cenas" data-page="scenes"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M3 5h18v15H3zM3 10h18M10 5l-4 5M17 5l-4 5"/></svg>Scenes</a><a href="/glossario" data-page="glossary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M4 4h16v16H4zM8 9h8M8 13h5"/></svg>Glossary</a><a href="/prompts" data-page="prompts"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 6l6 6-6 6m8 0h7"/></svg>Prompts</a></div>
+<a class="idioma" data-idioma="pt" href="/pt/skills" hreflang="pt-BR" title="Ver em português" aria-label="PT, ver em português" lang="pt-BR">PT</a>
+<button type="button" data-tema aria-label="Use light theme" title="Use light theme">
+  <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+    <g><circle cx="12" cy="12" r="4"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/></g>
+    <path d="M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12Z"/>
+  </svg></button>
+</nav>
+
+  <nav class="voltar"><a class="topo" data-volta href="/livros">← Books & architecture</a><a class="topo" href="/llms.txt" data-raw>llms.txt (LLM Index) →</a></nav>
+  <h1>Game Dev Agent Skills (agentskills.io)</h1>
+  <p class="intro-livros">Every chapter from <strong>Game Programming Patterns</strong> (20 skills) and <strong>Game Engine Architecture, 2nd ed.</strong> (16 skills) distilled into <strong>36 shareable, spec-compliant Agent Skills</strong> — with intent-driven triggers, checklists, LLM gotchas, measurable gates, inline SVG diagrams and clean Markdown twins.</p>
+
+  <figure class="diagrama-svg"><svg viewBox="0 0 680 195" role="img" aria-label="From 2 game engineering books to 36 progressive-disclosure Agent Skills">
+        <text x="12" y="18" text-anchor="start" font-size="10.5" font-family="var(--mono)" font-weight="600" fill="var(--muted-foreground)">1 · SOURCE BOOKS</text>
+        <text x="226" y="18" text-anchor="start" font-size="10.5" font-family="var(--mono)" font-weight="600" fill="var(--link)">2 · AGENTSKILLS.IO SPEC</text>
+        <text x="474" y="18" text-anchor="start" font-size="10.5" font-family="var(--mono)" font-weight="600" fill="var(--muted-foreground)">3 · RUNTIME &amp; HUMANS</text>
+        
+  <rect x="12" y="28" width="188" height="68" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+  <text x="24" y="48" font-size="11.5" font-weight="650" fill="var(--foreground)">Game Prog. Patterns</text>
+  <text x="24" y="65" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">20 ch. · 19 patterns</text><text x="24" y="80" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Design, Loop, Memory</text>
+        
+  <rect x="12" y="108" width="188" height="68" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+  <text x="24" y="128" font-size="11.5" font-weight="650" fill="var(--foreground)">Game Engine Arch.</text>
+  <text x="24" y="145" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">16 ch. · 1,018 pp</text><text x="24" y="160" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Cache, GPU, Streaming</text>
+        <line x1="200" y1="62" x2="219.8397485283108" y2="75.22649901887385" stroke="var(--link)" stroke-width="1.7"/>
+  <polygon points="224,78 217.1,77.0 220.4,72.0" fill="var(--link)"/><line x1="200" y1="142" x2="219.8397485283108" y2="128.77350098112615" stroke="var(--link)" stroke-width="1.7"/>
+  <polygon points="224,126 220.4,132.0 217.1,127.0" fill="var(--link)"/>
+        
+  <rect x="226" y="28" width="220" height="148" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.5"/>
+  <text x="238" y="48" font-size="11.5" font-weight="650" fill="var(--link)">skills/&lt;slug&gt;/</text>
+  <text x="238" y="65" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">SKILL.md (&lt;300 lines)</text><text x="238" y="80" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">  frontmatter triggers</text><text x="238" y="95" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">  checklists &amp; gotchas</text><text x="238" y="110" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">  validation gate</text><text x="238" y="125" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">references/chapter.md</text><text x="238" y="140" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">  loaded only on demand</text>
+        <line x1="446" y1="70" x2="467.22110495639026" y2="63.47042924418761" stroke="var(--link)" stroke-width="1.7"/>
+  <polygon points="472,62 466.9,66.8 465.1,60.9" fill="var(--link)"/><line x1="446" y1="134" x2="467.22110495639026" y2="140.5295707558124" stroke="var(--link)" stroke-width="1.7"/>
+  <polygon points="472,142 465.1,143.1 466.9,137.2" fill="var(--link)"/>
+        
+  <rect x="474" y="28" width="194" height="68" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.5"/>
+  <text x="486" y="48" font-size="11.5" font-weight="650" fill="var(--link)">AI Agents (LLMs)</text>
+  <text x="486" y="65" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">llms.txt + raw SKILL.md</text><text x="486" y="80" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Zero-alloc, high FPS</text>
+        
+  <rect x="474" y="108" width="194" height="68" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+  <text x="486" y="128" font-size="11.5" font-weight="650" fill="var(--foreground)">Human Engineers</text>
+  <text x="486" y="145" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">36 SVG mental models</text><text x="486" y="160" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">ADRs &amp; measurable proofs</text>
+      </svg></figure>
+
+  <section class="llm-caixa" aria-label="Quick install & LLM endpoints">
+    <div class="llm-col">
+      <h2>Install any skill in 1 command</h2>
+      <p class="mu">Compatible with Claude Code, Codex, Cursor, Antigravity and any tool supporting the open Agent Skills standard (progressive disclosure: ~80 tokens metadata, full SKILL.md on trigger, references/chapter.md on demand).</p>
+      <div class="cmd-wrap">
+        <pre class="esquema"><code>mkdir -p ~/.agents/skills/data-locality-soa-cache/references
+curl -fsSL https://tecnicas-visuais-jogos.vercel.app/skills/data-locality-soa-cache/SKILL.md -o ~/.agents/skills/data-locality-soa-cache/SKILL.md
+curl -fsSL https://tecnicas-visuais-jogos.vercel.app/skills/data-locality-soa-cache/references/chapter.md -o ~/.agents/skills/data-locality-soa-cache/references/chapter.md</code></pre>
+        <button type="button" class="cop" data-copiar="mkdir -p ~/.agents/skills/data-locality-soa-cache/references
+curl -fsSL https://tecnicas-visuais-jogos.vercel.app/skills/data-locality-soa-cache/SKILL.md -o ~/.agents/skills/data-locality-soa-cache/SKILL.md
+curl -fsSL https://tecnicas-visuais-jogos.vercel.app/skills/data-locality-soa-cache/references/chapter.md -o ~/.agents/skills/data-locality-soa-cache/references/chapter.md">Copy command</button>
+        <span class="mu status-cop" role="status"></span>
+      </div>
+    </div>
+    <div class="llm-col">
+      <h2>Direct LLM & Agent endpoints</h2>
+      <ul class="llm-lista">
+        <li><a href="/llms.txt" data-raw><code>/llms.txt</code></a> — Complete Markdown discovery index (llmstxt.org)</li>
+        <li><a href="/llms-full.txt" data-raw><code>/llms-full.txt</code></a> — Single-fetch Markdown digest of all 36 chapters, 36 skills, 59 visuals & 61 terms</li>
+        <li><a href="/skills/manifest.json" data-raw><code>/skills/manifest.json</code></a> — Machine-readable JSON catalog of all 36 skills & URLs</li>
+        <li><a href="/skills.md" data-raw><code>/skills.md</code></a> · <a href="/livros/padroes.md" data-raw><code>/livros/padroes.md</code></a> · <a href="/livros/engine.md" data-raw><code>/livros/engine.md</code></a> — Clean Markdown mirrors</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="catalogo-livros">
+    <h2>Browse & filter all 36 Agent Skills</h2>
+    <div class="filtros livros-filtros">
+      <div class="pesquisa">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+        <input disabled class="busca" type="search" autocomplete="off" maxlength="150" aria-label="Search skills by name, symptom, pattern or subsystem" placeholder="Search skills (e.g. cache, pool, ASTC, replay, sandbox, quaternion, streaming)">
+        <kbd aria-hidden="true">/</kbd>
+      </div>
+      <select disabled id="livro" aria-label="Source book">
+        <option value="">Both books (36 skills)</option>
+        <option value="padroes">Game Programming Patterns (20)</option>
+        <option value="engine">Game Engine Architecture (16)</option>
+      </select>
+      <select disabled id="dominio" aria-label="Engineering domain">
+        <option value="">All 6 domains</option>
+        <option value="memory">Memory, Cache & Allocators</option><option value="rendering">Rendering, GPU & Visuals</option><option value="space">Space, Math & Physics</option><option value="streaming">World Chunks & Streaming</option><option value="architecture">Architecture & LLM-Safe DSLs</option><option value="loops">Loops, Parallelism, Feel & Profiling</option>
+      </select>
+    </div>
+    <div class="resultado"><span id="contador" role="status">36 skills</span><button type="button" id="limpar" hidden>Clear search and filters</button></div>
+    <div class="lista-skills"><article class="skill-card" data-livro="padroes" data-dominio="architecture" data-chaves="game-architecture-tradeoffs Game Architecture &amp; Coupling vs. Speed Arquitetura de Jogos e Acoplamento vs. Velocidade Balance clean module boundaries with real-time game performance without premature abstractions or blind micro-optimizations. Use when structuring a new game codebase, refactoring tangled systems, or deciding whether to introduce an abstraction layer versus optimizing a hot loop. Separate pure simulation/rules from rendering and I/O behind thin plain-data boundaries; ship the simplest readable design first and optimize only the ~10% hotspot proven by a profiler. Architecture, Performance, and Games Foundations · Coupling vs. Speed architecture coupling decoupling premature optimization abstraction trade-off performance clean code architecture">
+      <div class="cap-meta">
+        <span class="pe g">GPP Ch. 1</span>
+        <span class="pe">Architecture & LLM-Safe DSLs</span>
+        <span class="mu">pp. 17-27</span>
+      </div>
+      <h3><a href="/skills/game-architecture-tradeoffs">Game Architecture &amp; Coupling vs. Speed</a></h3>
+      <p class="skill-slug"><code>game-architecture-tradeoffs/SKILL.md</code></p>
+      <p class="cap-resumo">Balance clean module boundaries with real-time game performance without premature abstractions or blind micro-optimizations. Use when structuring a new game codebase, refactoring tangled systems, or deciding whether to introduce an abstraction layer versus optimizing a hot loop.</p>
+      <div class="skill-acoes">
+        <a class="mais" href="/skills/game-architecture-tradeoffs">Open skill & diagram →</a>
+        <a class="chip" href="/skills/game-architecture-tradeoffs/SKILL.md" data-raw>SKILL.md</a>
+        <a class="chip" href="/skills/game-architecture-tradeoffs/SKILL.md" download="game-architecture-tradeoffs-SKILL.md" data-raw>Download</a>
+      </div>
+    </article><article class="skill-card" data-livro="padroes" data-dominio="architecture" data-chaves="command-pattern-replay Command Pattern for Input, Undo &amp; Deterministic Replay Padrão Command para Entrada, Undo e Replay Determinístico Encapsulate player actions, AI orders, editor edits, and GPU work as serializable Command records. Use when implementing remappable controls, undo/redo in editors, AI agent playtesting, deterministic replays, or budgeted frame command queues. Store commands as flat, pooled plain-data records (`{ tick, kind, actorId, payload, priorState }`) in a ring buffer rather than allocating polymorphic `new Command()` classes every frame. Command Reified Actions · Input, Undo &amp; Replay command input remapping controls undo redo replay ai action queue architecture">
+      <div class="cap-meta">
+        <span class="pe g">GPP Ch. 2</span>
+        <span class="pe">Architecture & LLM-Safe DSLs</span>
+        <span class="mu">pp. 28-39</span>
+      </div>
+      <h3><a href="/skills/command-pattern-replay">Command Pattern for Input, Undo &amp; Deterministic Replay</a></h3>
+      <p class="skill-slug"><code>command-pattern-replay/SKILL.md</code></p>
+      <p class="cap-resumo">Encapsulate player actions, AI orders, editor edits, and GPU work as serializable Command records. Use when implementing remappable controls, undo/redo in editors, AI agent playtesting, deterministic replays, or budgeted frame command queues.</p>
+      <div class="skill-acoes">
+        <a class="mais" href="/skills/command-pattern-replay">Open skill & diagram →</a>
+        <a class="chip" href="/skills/command-pattern-replay/SKILL.md" data-raw>SKILL.md</a>
+        <a class="chip" href="/skills/command-pattern-replay/SKILL.md" download="command-pattern-replay-SKILL.md" data-raw>Download</a>
+      </div>
+    </article><article class="skill-card" data-livro="padroes" data-dominio="memory" data-chaves="flyweight-shared-state Flyweight Shared Geometry, Materials &amp; Instancing Flyweight para Geometria, Materiais e Instancing Slash VRAM usage and GPU draw calls by splitting shared immutable intrinsic assets (meshes, textures, materials) from compact per-instance extrinsic buffers. Use when rendering forests, crowds, cities, tiles, bullets, or repeated props where draw calls exceed 100 or memory spikes. Keep exactly one immutable mesh/material/atlas per visual archetype and pack per-instance transforms, tints, and seeds into a single contiguous `Float32Array` or `InstancedMesh` / `DataTexture`. Flyweight Intrinsic vs. Extrinsic Shared State flyweight intrinsic extrinsic shared mesh material table instancing memory vram memory">
+      <div class="cap-meta">
+        <span class="pe g">GPP Ch. 3</span>
+        <span class="pe">Memory, Cache & Allocators</span>
+        <span class="mu">pp. 40-49</span>
+      </div>
+      <h3><a href="/skills/flyweight-shared-state">Flyweight Shared Geometry, Materials &amp; Instancing</a></h3>
+      <p class="skill-slug"><code>flyweight-shared-state/SKILL.md</code></p>
+      <p class="cap-resumo">Slash VRAM usage and GPU draw calls by splitting shared immutable intrinsic assets (meshes, textures, materials) from compact per-instance extrinsic buffers. Use when rendering forests, crowds, cities, tiles, bullets, or repeated props where draw calls exceed 100 or memory spikes.</p>
+      <div class="skill-acoes">
+        <a class="mais" href="/skills/flyweight-shared-state">Open skill & diagram →</a>
+        <a class="chip" href="/skills/flyweight-shared-state/SKILL.md" data-raw>SKILL.md</a>
+        <a class="chip" href="/skills/flyweight-shared-state/SKILL.md" download="flyweight-shared-state-SKILL.md" data-raw>Download</a>
+      </div>
+    </article><article class="skill-card" data-livro="padroes" data-dominio="architecture" data-chaves="observer-decoupled-events Observer Pattern with Leak-Safe Subscriptions Padrão Observer com Assinaturas Livres de Vazamento Notify decoupled systems (audio, HUD, achievements, VFX, occluder invalidation) when gameplay state changes without backwards imports. Use when physics, streaming, or combat systems need to trigger secondary reactions while keeping dependencies one-way. Keep subject notifications synchronous only for lightweight listeners; return an explicit `unsubscribe()` handle for every registration and tear it down deterministically on entity/scene unload. Observer Synchronous Event Notification observer events pub sub signals callback listener memory leak decoupling architecture">
+      <div class="cap-meta">
+        <span class="pe g">GPP Ch. 4</span>
+        <span class="pe">Architecture & LLM-Safe DSLs</span>
+        <span class="mu">pp. 50-66</span>
+      </div>
+      <h3><a href="/skills/observer-decoupled-events">Observer Pattern with Leak-Safe Subscriptions</a></h3>
+      <p class="skill-slug"><code>observer-decoupled-events/SKILL.md</code></p>
+      <p class="cap-resumo">Notify decoupled systems (audio, HUD, achievements, VFX, occluder invalidation) when gameplay state changes without backwards imports. Use when physics, streaming, or combat systems need to trigger secondary reactions while keeping dependencies one-way.</p>
+      <div class="skill-acoes">
+        <a class="mais" href="/skills/observer-decoupled-events">Open skill & diagram →</a>
+        <a class="chip" href="/skills/observer-decoupled-events/SKILL.md" data-raw>SKILL.md</a>
+        <a class="chip" href="/skills/observer-decoupled-events/SKILL.md" download="observer-decoupled-events-SKILL.md" data-raw>Download</a>
+      </div>
+    </article><article class="skill-card" data-livro="padroes" data-dominio="architecture" data-chaves="prototype-data-templates Prototype Cloning &amp; Data-Template Delegation Clonagem de Protótipo e Delegação por Templates de Dados Define variant game entities, building styles, species, or weapons by inheriting defaults from JSON/data prototypes with minimal overrides. Use when authoring families of related content without duplicating config blocks or building deep subclass trees. Use declarative data-template delegation (`{ extends: &quot;base_id&quot;, overrides... }`) resolved once at load/build time; never deep-clone GPU geometries or large TypedArrays at runtime. Prototype Cloning &amp; Data-Driven Delegation prototype clone template data inheritance json prefab family variants architecture">
+      <div class="cap-meta">
+        <span class="pe g">GPP Ch. 5</span>
+        <span class="pe">Architecture & LLM-Safe DSLs</span>
+        <span class="mu">pp. 67-81</span>
+      </div>
+      <h3><a href="/skills/prototype-data-templates">Prototype Cloning &amp; Data-Template Delegation</a></h3>
+      <p class="skill-slug"><code>prototype-data-templates/SKILL.md</code></p>
+      <p class="cap-resumo">Define variant game entities, building styles, species, or weapons by inheriting defaults from JSON/data prototypes with minimal overrides. Use when authoring families of related content without duplicating config blocks or building deep subclass trees.</p>
+      <div class="skill-acoes">
+        <a class="mais" href="/skills/prototype-data-templates">Open skill & diagram →</a>
+        <a class="chip" href="/skills/prototype-data-templates/SKILL.md" data-raw>SKILL.md</a>
+        <a class="chip" href="/skills/prototype-data-templates/SKILL.md" download="prototype-data-templates-SKILL.md" data-raw>Download</a>
+      </div>
+    </article><article class="skill-card" data-livro="padroes" data-dominio="architecture" data-chaves="singleton-elimination Eliminating Global Singletons via Explicit Contexts Eliminação de Singletons Globais via Contextos Explícitos Audit and remove hidden global Singletons and module-level mutable state that break parallel tests, Web Workers, and WebGL context recovery. Use when refactoring tangled globals, fixing flaky tests, preparing code for workers, or designing subsystem initialization. Pass explicit dependencies via factory/constructor arguments (`createScene({ light, audio, clock })`) or a single scoped `EngineContext` object — never expose global `Manager.getInstance()` accessors. Singleton (and Why to Avoid It) Global State Anti-Pattern singleton global anti-pattern hidden state coupling initialization context loss architecture">
+      <div class="cap-meta">
+        <span class="pe g">GPP Ch. 6</span>
+        <span class="pe">Architecture & LLM-Safe DSLs</span>
+        <span class="mu">pp. 82-96</span>
+      </div>
+      <h3><a href="/skills/singleton-elimination">Eliminating Global Singletons via Explicit Contexts</a></h3>
+      <p class="skill-slug"><code>singleton-elimination/SKILL.md</code></p>
+      <p class="cap-resumo">Audit and remove hidden global Singletons and module-level mutable state that break parallel tests, Web Workers, and WebGL context recovery. Use when refactoring tangled globals, fixing flaky tests, preparing code for workers, or designing subsystem initialization.</p>
+      <div class="skill-acoes">
+        <a class="mais" href="/skills/singleton-elimination">Open skill & diagram →</a>
+        <a class="chip" href="/skills/singleton-elimination/SKILL.md" data-raw>SKILL.md</a>
+        <a class="chip" href="/skills/singleton-elimination/SKILL.md" download="singleton-elimination-SKILL.md" data-raw>Download</a>
+      </div>
+    </article><article class="skill-card" data-livro="padroes" data-dominio="architecture" data-chaves="state-machines-hfsm Finite &amp; Hierarchical State Machines (FSM / HFSM) Máquinas de Estado Finitas e Hierárquicas (FSM / HFSM) Replace fragile boolean flag soup (`isLoading &amp;&amp; !isFading &amp;&amp; hasMesh`) with explicit Finite, Concurrent, or Hierarchical State Machines. Use for character locomotion, AI behaviors, chunk streaming lifecycles, camera modes, and adaptive quality governors. Model mutually exclusive lifecycles as an explicit state enum + transition table with mandatory `onEnter` / `onExit` hooks; split orthogonal concerns (e.g. movement vs. weapon) into concurrent FSMs instead of multiplying states. State &amp; Finite State Machines FSM, Concurrent, Hierarchical (HFSM) &amp; Pushdown state fsm finite state machine hfsm hierarchical pushdown stack transitions lifecycle ai architecture">
+      <div class="cap-meta">
+        <span class="pe g">GPP Ch. 7</span>
+        <span class="pe">Architecture & LLM-Safe DSLs</span>
+        <span class="mu">pp. 97-116</span>
+      </div>
+      <h3><a href="/skills/state-machines-hfsm">Finite &amp; Hierarchical State Machines (FSM / HFSM)</a></h3>
+      <p class="skill-slug"><code>state-machines-hfsm/SKILL.md</code></p>
+      <p class="cap-resumo">Replace fragile boolean flag soup (`isLoading &amp;&amp; !isFading &amp;&amp; hasMesh`) with explicit Finite, Concurrent, or Hierarchical State Machines. Use for character locomotion, AI behaviors, chunk streaming lifecycles, camera modes, and adaptive quality governors.</p>
+      <div class="skill-acoes">
+        <a class="mais" href="/skills/state-machines-hfsm">Open skill & diagram →</a>
+        <a class="chip" href="/skills/state-machines-hfsm/SKILL.md" data-raw>SKILL.md</a>
+        <a class="chip" href="/skills/state-machines-hfsm/SKILL.md" download="state-machines-hfsm-SKILL.md" data-raw>Download</a>
+      </div>
+    </article><article class="skill-card" data-livro="padroes" data-dominio="rendering" data-chaves="double-buffer-atomic-swap Double Buffering &amp; Atomic Multi-Frame Swaps Double Buffer e Trocas Atômicas Multi-Quadro Eliminate mid-update tearing, order-dependent simulation bias, and multi-frame build artifacts using paired read/write buffers swapped atomically. Use for framebuffers, TAA history ping-pong, sliced shadow map redraws, cellular automata, and worker handoffs. Keep readers pointed strictly at the stable front buffer while writers populate the back buffer across 1 or N frames; flip references in O(1) only when the back buffer is 100% complete. Double Buffer Atomic Swap &amp; Ping-Pong Buffers double buffer ping pong swap chain tearing taa shadow atomic two buffers rendering">
+      <div class="cap-meta">
+        <span class="pe g">GPP Ch. 8</span>
+        <span class="pe">Rendering, GPU & Visuals</span>
+        <span class="mu">pp. 117-132</span>
+      </div>
+      <h3><a href="/skills/double-buffer-atomic-swap">Double Buffering &amp; Atomic Multi-Frame Swaps</a></h3>
+      <p class="skill-slug"><code>double-buffer-atomic-swap/SKILL.md</code></p>
+      <p class="cap-resumo">Eliminate mid-update tearing, order-dependent simulation bias, and multi-frame build artifacts using paired read/write buffers swapped atomically. Use for framebuffers, TAA history ping-pong, sliced shadow map redraws, cellular automata, and worker handoffs.</p>
+      <div class="skill-acoes">
+        <a class="mais" href="/skills/double-buffer-atomic-swap">Open skill & diagram →</a>
+        <a class="chip" href="/skills/double-buffer-atomic-swap/SKILL.md" data-raw>SKILL.md</a>
+        <a class="chip" href="/skills/double-buffer-atomic-swap/SKILL.md" download="double-buffer-atomic-swap-SKILL.md" data-raw>Download</a>
+      </div>
+    </article><article class="skill-card" data-livro="padroes" data-dominio="loops" data-chaves="game-loop-fixed-timestep Fixed-Timestep Game Loop &amp; Render Interpolation Game Loop de Passo Fixo e Interpolação de Renderização Decouple deterministic fixed-step simulation from variable display refresh rates (30/60/120/144 Hz) using a clamped accumulator and alpha interpolation. Use whenever writing a main loop, fixing refresh-rate-dependent jump/physics bugs, or preventing tab-switch tunneling. Step simulation with a constant `FIXED_DT = 1/60`, clamp incoming frame deltas to `&lt;= 0.1s` (preventing the spiral of death), and render `lerp(prevState, currState, lag / FIXED_DT)`. Game Loop Fixed Timestep, Interpolation &amp; Pacing game loop timestep fixed delta time interpolation requestanimationframe spiral of death pacing loops">
+      <div class="cap-meta">
+        <span class="pe g">GPP Ch. 9</span>
+        <span class="pe">Loops, Parallelism, Feel & Profiling</span>
+        <span class="mu">pp. 133-147</span>
+      </div>
+      <h3><a href="/skills/game-loop-fixed-timestep">Fixed-Timestep Game Loop &amp; Render Interpolation</a></h3>
+      <p class="skill-slug"><code>game-loop-fixed-timestep/SKILL.md</code></p>
+      <p class="cap-resumo">Decouple deterministic fixed-step simulation from variable display refresh rates (30/60/120/144 Hz) using a clamped accumulator and alpha interpolation. Use whenever writing a main loop, fixing refresh-rate-dependent jump/physics bugs, or preventing tab-switch tunneling.</p>
+      <div class="skill-acoes">
+        <a class="mais" href="/skills/game-loop-fixed-timestep">Open skill & diagram →</a>
+        <a class="chip" href="/skills/game-loop-fixed-timestep/SKILL.md" data-raw>SKILL.md</a>
+        <a class="chip" href="/skills/game-loop-fixed-timestep/SKILL.md" download="game-loop-fixed-timestep-SKILL.md" data-raw>Download</a>
+      </div>
+    </article><article class="skill-card" data-livro="padroes" data-dominio="loops" data-chaves="update-method-batched Batched Subsystem Updates vs. Per-Entity Loops Atualizações em Lote por Subsistema vs. Loop por Entidade Structure per-frame simulation updates by coherent subsystem phases over contiguous active arrays instead of polymorphic `entity.update(dt)` loops. Use when scaling beyond a few hundred entities or resolving subtle frame-order dependency bugs. Group updates into ordered subsystem phases (`Input -&gt; Physics -&gt; Animation -&gt; Culling -&gt; Render`) iterating packed active arrays; keep per-entity `update(dt)` only for small counts (&lt; 200) of bespoke actors. Update Method Per-Frame Cooperative Simulation update method simulate entities per frame coroutine time slicing dormant loops">
+      <div class="cap-meta">
+        <span class="pe g">GPP Ch. 10</span>
+        <span class="pe">Loops, Parallelism, Feel & Profiling</span>
+        <span class="mu">pp. 148-163</span>
+      </div>
+      <h3><a href="/skills/update-method-batched">Batched Subsystem Updates vs. Per-Entity Loops</a></h3>
+      <p class="skill-slug"><code>update-method-batched/SKILL.md</code></p>
+      <p class="cap-resumo">Structure per-frame simulation updates by coherent subsystem phases over contiguous active arrays instead of polymorphic `entity.update(dt)` loops. Use when scaling beyond a few hundred entities or resolving subtle frame-order dependency bugs.</p>
+      <div class="skill-acoes">
+        <a class="mais" href="/skills/update-method-batched">Open skill & diagram →</a>
+        <a class="chip" href="/skills/update-method-batched/SKILL.md" data-raw>SKILL.md</a>
+        <a class="chip" href="/skills/update-method-batched/SKILL.md" download="update-method-batched-SKILL.md" data-raw>Download</a>
+      </div>
+    </article><article class="skill-card" data-livro="padroes" data-dominio="architecture" data-chaves="bytecode-behavior-vm Bytecode Stack VM for Sandboxed Data-Driven Rules VM de Bytecode em Pilha para Regras Isoladas em Dados Encode dynamic game behaviors, spells, quests, or mod/AI-authored logic as compact, verifiable bytecode instructions executed on a tiny stack VM with strict execution limits. Use when untrusted mods, designers, or LLMs must author live behavior safely with instant hot-reload. Use a tiny stack-based VM (`Uint8Array` opcodes + fixed operand stack + instruction gas limit) ONLY when data-driven behavior needs runtime loops/branching safely sandboxed; for simple tuning use Type Object JSON instead. Bytecode (Virtual Machine) Data-Encoded Instructions &amp; Stack VM bytecode vm virtual machine stack opcodes scripting executable data rules architecture">
+      <div class="cap-meta">
+        <span class="pe g">GPP Ch. 11</span>
+        <span class="pe">Architecture & LLM-Safe DSLs</span>
+        <span class="mu">pp. 164-188</span>
+      </div>
+      <h3><a href="/skills/bytecode-behavior-vm">Bytecode Stack VM for Sandboxed Data-Driven Rules</a></h3>
+      <p class="skill-slug"><code>bytecode-behavior-vm/SKILL.md</code></p>
+      <p class="cap-resumo">Encode dynamic game behaviors, spells, quests, or mod/AI-authored logic as compact, verifiable bytecode instructions executed on a tiny stack VM with strict execution limits. Use when untrusted mods, designers, or LLMs must author live behavior safely with instant hot-reload.</p>
+      <div class="skill-acoes">
+        <a class="mais" href="/skills/bytecode-behavior-vm">Open skill & diagram →</a>
+        <a class="chip" href="/skills/bytecode-behavior-vm/SKILL.md" data-raw>SKILL.md</a>
+        <a class="chip" href="/skills/bytecode-behavior-vm/SKILL.md" download="bytecode-behavior-vm-SKILL.md" data-raw>Download</a>
+      </div>
+    </article><article class="skill-card" data-livro="padroes" data-dominio="architecture" data-chaves="subclass-sandbox-dsl Subclass Sandbox &amp; Narrow Gameplay Primitives Subclass Sandbox e Primitivas Estreitas de Gameplay Expose a narrow, curated set of high-level engine primitives (`spawnPooled`, `playSound`, `emitParticles`, `queryRadius`) so dozens of behaviors or LLM-authored scripts stay decoupled from engine internals. Use when many similar powers, NPCs, or quests share the same engine touchpoints. Limit the sandbox surface to 12-20 well-typed, pooled, side-effect-safe primitives; compose helper controllers internally instead of letting the base class bloat into a 2,000-line God Object. Subclass Sandbox Protected Base Operations subclass sandbox inheritance base class primitives powers behaviors architecture">
+      <div class="cap-meta">
+        <span class="pe g">GPP Ch. 12</span>
+        <span class="pe">Architecture & LLM-Safe DSLs</span>
+        <span class="mu">pp. 189-201</span>
+      </div>
+      <h3><a href="/skills/subclass-sandbox-dsl">Subclass Sandbox &amp; Narrow Gameplay Primitives</a></h3>
+      <p class="skill-slug"><code>subclass-sandbox-dsl/SKILL.md</code></p>
+      <p class="cap-resumo">Expose a narrow, curated set of high-level engine primitives (`spawnPooled`, `playSound`, `emitParticles`, `queryRadius`) so dozens of behaviors or LLM-authored scripts stay decoupled from engine internals. Use when many similar powers, NPCs, or quests share the same engine touchpoints.</p>
+      <div class="skill-acoes">
+        <a class="mais" href="/skills/subclass-sandbox-dsl">Open skill & diagram →</a>
+        <a class="chip" href="/skills/subclass-sandbox-dsl/SKILL.md" data-raw>SKILL.md</a>
+        <a class="chip" href="/skills/subclass-sandbox-dsl/SKILL.md" download="subclass-sandbox-dsl-SKILL.md" data-raw>Download</a>
+      </div>
+    </article><article class="skill-card" data-livro="padroes" data-dominio="architecture" data-chaves="type-object-archetypes Type Object Data-Driven Archetypes Type Object para Arquétipos Orientados a Dados Replace rigid subclass explosions (`RedFastZombie`, `TallGlassTower`) with one generic runtime class backed by shared Type Object data records. Use when scaling enemy breeds, building families, plant species, vehicle classes, or item catalogs. Define one runtime entity struct holding a `typeId` index into an immutable archetype table loaded from validated JSON/binary data — never create a subclass solely to change numbers or asset IDs. Type Object Data-Defined Archetypes &amp; Families type object species families data driven catalog config table archetypes architecture">
+      <div class="cap-meta">
+        <span class="pe g">GPP Ch. 13</span>
+        <span class="pe">Architecture & LLM-Safe DSLs</span>
+        <span class="mu">pp. 202-218</span>
+      </div>
+      <h3><a href="/skills/type-object-archetypes">Type Object Data-Driven Archetypes</a></h3>
+      <p class="skill-slug"><code>type-object-archetypes/SKILL.md</code></p>
+      <p class="cap-resumo">Replace rigid subclass explosions (`RedFastZombie`, `TallGlassTower`) with one generic runtime class backed by shared Type Object data records. Use when scaling enemy breeds, building families, plant species, vehicle classes, or item catalogs.</p>
+      <div class="skill-acoes">
+        <a class="mais" href="/skills/type-object-archetypes">Open skill & diagram →</a>
+        <a class="chip" href="/skills/type-object-archetypes/SKILL.md" data-raw>SKILL.md</a>
+        <a class="chip" href="/skills/type-object-archetypes/SKILL.md" download="type-object-archetypes-SKILL.md" data-raw>Download</a>
+      </div>
+    </article><article class="skill-card" data-livro="padroes" data-dominio="architecture" data-chaves="component-ecs-composition Component Composition &amp; Flat ECS Domains Composição por Componentes e Domínios ECS Planos Break monolithic entity classes into small, orthogonal domain components (Transform, Physics, Render, Audio, AI) processed by pure systems. Use when entities span multiple unrelated subsystems or when inheritance hierarchies become painful to extend or test. Decompose entities by domain into flat component stores keyed by integer entity ID (stepping toward SoA/ECS for hot components); communicate across components via shared data or queued events, not tangled direct pointers. Component Domain Composition &amp; ECS Roots component ecs composition domains physics render audio decouple architecture">
+      <div class="cap-meta">
+        <span class="pe g">GPP Ch. 14</span>
+        <span class="pe">Architecture & LLM-Safe DSLs</span>
+        <span class="mu">pp. 219-239</span>
+      </div>
+      <h3><a href="/skills/component-ecs-composition">Component Composition &amp; Flat ECS Domains</a></h3>
+      <p class="skill-slug"><code>component-ecs-composition/SKILL.md</code></p>
+      <p class="cap-resumo">Break monolithic entity classes into small, orthogonal domain components (Transform, Physics, Render, Audio, AI) processed by pure systems. Use when entities span multiple unrelated subsystems or when inheritance hierarchies become painful to extend or test.</p>
+      <div class="skill-acoes">
+        <a class="mais" href="/skills/component-ecs-composition">Open skill & diagram →</a>
+        <a class="chip" href="/skills/component-ecs-composition/SKILL.md" data-raw>SKILL.md</a>
+        <a class="chip" href="/skills/component-ecs-composition/SKILL.md" download="component-ecs-composition-SKILL.md" data-raw>Download</a>
+      </div>
+    </article><article class="skill-card" data-livro="padroes" data-dominio="loops" data-chaves="event-queue-frame-budget Ring-Buffer Event Queue &amp; Frame-Budget Draining Fila de Eventos em Ring Buffer e Drenagem por Orçamento Decouple when work or notifications are produced from when they are processed using a fixed-capacity ring buffer with coalescing, priority, and per-frame time/byte budgets. Use for audio triggers, streaming/GPU upload queues, shadow invalidations, and worker messaging. Use a preallocated fixed-size ring buffer (zero dynamic resizing), coalesce duplicate events within the same frame, cancel obsolete requests (e.g. out-of-range chunks), and drain only until the frame budget (e.g. 2 ms or 4 MB GPU upload) is spent. Event Queue Ring Buffers, Coalescing &amp; Frame Budgets event queue ring buffer async coalescing messages audio gpu upload budget loops">
+      <div class="cap-meta">
+        <span class="pe g">GPP Ch. 15</span>
+        <span class="pe">Loops, Parallelism, Feel & Profiling</span>
+        <span class="mu">pp. 240-258</span>
+      </div>
+      <h3><a href="/skills/event-queue-frame-budget">Ring-Buffer Event Queue &amp; Frame-Budget Draining</a></h3>
+      <p class="skill-slug"><code>event-queue-frame-budget/SKILL.md</code></p>
+      <p class="cap-resumo">Decouple when work or notifications are produced from when they are processed using a fixed-capacity ring buffer with coalescing, priority, and per-frame time/byte budgets. Use for audio triggers, streaming/GPU upload queues, shadow invalidations, and worker messaging.</p>
+      <div class="skill-acoes">
+        <a class="mais" href="/skills/event-queue-frame-budget">Open skill & diagram →</a>
+        <a class="chip" href="/skills/event-queue-frame-budget/SKILL.md" data-raw>SKILL.md</a>
+        <a class="chip" href="/skills/event-queue-frame-budget/SKILL.md" download="event-queue-frame-budget-SKILL.md" data-raw>Download</a>
+      </div>
+    </article><article class="skill-card" data-livro="padroes" data-dominio="architecture" data-chaves="service-locator-testability Service Locator, Decorators &amp; Null Services Service Locator, Decoradores e Serviços Nulos Abstract cross-cutting platform services (audio, telemetry, logging, storage) behind a swappable interface with a zero-cost Null Service for headless tests and Decorator wrappers for profiling. Use only for truly ambient services when explicit constructor injection is impractical. Prefer explicit dependency injection first; use a Service Locator only for ambient cross-cutting services (telemetry/audio/logger), always initialized to a safe Null Service so calls never crash with null-pointer checks. Service Locator Abstract Services, Decorators &amp; Null Service service locator null service decorator audio logger profiler dependency architecture">
+      <div class="cap-meta">
+        <span class="pe g">GPP Ch. 16</span>
+        <span class="pe">Architecture & LLM-Safe DSLs</span>
+        <span class="mu">pp. 259-273</span>
+      </div>
+      <h3><a href="/skills/service-locator-testability">Service Locator, Decorators &amp; Null Services</a></h3>
+      <p class="skill-slug"><code>service-locator-testability/SKILL.md</code></p>
+      <p class="cap-resumo">Abstract cross-cutting platform services (audio, telemetry, logging, storage) behind a swappable interface with a zero-cost Null Service for headless tests and Decorator wrappers for profiling. Use only for truly ambient services when explicit constructor injection is impractical.</p>
+      <div class="skill-acoes">
+        <a class="mais" href="/skills/service-locator-testability">Open skill & diagram →</a>
+        <a class="chip" href="/skills/service-locator-testability/SKILL.md" data-raw>SKILL.md</a>
+        <a class="chip" href="/skills/service-locator-testability/SKILL.md" download="service-locator-testability-SKILL.md" data-raw>Download</a>
+      </div>
+    </article><article class="skill-card" data-livro="padroes" data-dominio="memory" data-chaves="data-locality-soa-cache Data Locality, SoA &amp; Hot/Cold Cache Splitting Data Locality, SoA e Separação Quente/Frio em Cache Accelerate CPU hot loops 3-10x by arranging hot per-frame fields contiguously in Structure-of-Arrays (SoA) TypedArrays aligned to 64-byte CPU cache lines, separated from cold metadata. Use whenever culling, physics, animation, particles, or instancing iterate over hundreds or thousands of items per frame. Split every hot entity collection into packed parallel TypedArrays (`hotBounds = Float32Array[x,y,z,r,...]`) kept dense via swap-and-pop, storing cold metadata (strings, labels, UI refs) in a separate cold array. Data Locality CPU Cache, SoA &amp; Hot/Cold Splitting data locality cache miss l1 l2 soa aos hot cold splitting typedarray gc swap and pop memory">
+      <div class="cap-meta">
+        <span class="pe g">GPP Ch. 17</span>
+        <span class="pe">Memory, Cache & Allocators</span>
+        <span class="mu">pp. 274-295</span>
+      </div>
+      <h3><a href="/skills/data-locality-soa-cache">Data Locality, SoA &amp; Hot/Cold Cache Splitting</a></h3>
+      <p class="skill-slug"><code>data-locality-soa-cache/SKILL.md</code></p>
+      <p class="cap-resumo">Accelerate CPU hot loops 3-10x by arranging hot per-frame fields contiguously in Structure-of-Arrays (SoA) TypedArrays aligned to 64-byte CPU cache lines, separated from cold metadata. Use whenever culling, physics, animation, particles, or instancing iterate over hundreds or thousands of items per frame.</p>
+      <div class="skill-acoes">
+        <a class="mais" href="/skills/data-locality-soa-cache">Open skill & diagram →</a>
+        <a class="chip" href="/skills/data-locality-soa-cache/SKILL.md" data-raw>SKILL.md</a>
+        <a class="chip" href="/skills/data-locality-soa-cache/SKILL.md" download="data-locality-soa-cache-SKILL.md" data-raw>Download</a>
+      </div>
+    </article><article class="skill-card" data-livro="padroes" data-dominio="rendering" data-chaves="dirty-flag-lazy-eval Dirty Flag &amp; Version-Stamped Lazy Recomputation Dirty Flag e Recomposição Preguiçosa por Versão Avoid redundant per-frame matrix cascades, frustum sorts, occlusion horizons, and chunk mesh rebuilds by tracking dirty bits or monotonic version numbers and recomputing lazily only when consumed. Use when expensive derived state is rebuilt even while inputs are static. Store a monotonic integer `version` (or `dirty` bit + movement threshold epsilon) on inputs and skip recomputation whenever `cachedVersion === inputVersion`, evaluating at most once per frame right before render. Dirty Flag Lazy Recompute &amp; Version Caching dirty flag lazy recompute cache scene graph matrices frustum shadow version rendering">
+      <div class="cap-meta">
+        <span class="pe g">GPP Ch. 18</span>
+        <span class="pe">Rendering, GPU & Visuals</span>
+        <span class="mu">pp. 296-310</span>
+      </div>
+      <h3><a href="/skills/dirty-flag-lazy-eval">Dirty Flag &amp; Version-Stamped Lazy Recomputation</a></h3>
+      <p class="skill-slug"><code>dirty-flag-lazy-eval/SKILL.md</code></p>
+      <p class="cap-resumo">Avoid redundant per-frame matrix cascades, frustum sorts, occlusion horizons, and chunk mesh rebuilds by tracking dirty bits or monotonic version numbers and recomputing lazily only when consumed. Use when expensive derived state is rebuilt even while inputs are static.</p>
+      <div class="skill-acoes">
+        <a class="mais" href="/skills/dirty-flag-lazy-eval">Open skill & diagram →</a>
+        <a class="chip" href="/skills/dirty-flag-lazy-eval/SKILL.md" data-raw>SKILL.md</a>
+        <a class="chip" href="/skills/dirty-flag-lazy-eval/SKILL.md" download="dirty-flag-lazy-eval-SKILL.md" data-raw>Download</a>
+      </div>
+    </article><article class="skill-card" data-livro="padroes" data-dominio="memory" data-chaves="object-pool-zero-alloc Object Pool &amp; Zero-Allocation Hot Loops Object Pool e Loops Quentes com Zero Alocação Eliminate garbage-collector stutter and heap fragmentation by preallocating fixed pools of reusable objects, particles, GPU uniform slots, and scratch TypedArrays with O(1) free lists. Use in any real-time loop creating short-lived projectiles, VFX, streaming slots, or temporary math vectors. Preallocate fixed-capacity pools and scratch buffers outside `tick()`, recycle indices in O(1) via an intrusive free list, reset every field on release, and tag slots with a generation counter to catch stale handles. Object Pool Preallocated Slots &amp; O(1) Free Lists object pool pooling free list allocation garbage collector fragmentation particles slots memory">
+      <div class="cap-meta">
+        <span class="pe g">GPP Ch. 19</span>
+        <span class="pe">Memory, Cache & Allocators</span>
+        <span class="mu">pp. 311-324</span>
+      </div>
+      <h3><a href="/skills/object-pool-zero-alloc">Object Pool &amp; Zero-Allocation Hot Loops</a></h3>
+      <p class="skill-slug"><code>object-pool-zero-alloc/SKILL.md</code></p>
+      <p class="cap-resumo">Eliminate garbage-collector stutter and heap fragmentation by preallocating fixed pools of reusable objects, particles, GPU uniform slots, and scratch TypedArrays with O(1) free lists. Use in any real-time loop creating short-lived projectiles, VFX, streaming slots, or temporary math vectors.</p>
+      <div class="skill-acoes">
+        <a class="mais" href="/skills/object-pool-zero-alloc">Open skill & diagram →</a>
+        <a class="chip" href="/skills/object-pool-zero-alloc/SKILL.md" data-raw>SKILL.md</a>
+        <a class="chip" href="/skills/object-pool-zero-alloc/SKILL.md" download="object-pool-zero-alloc-SKILL.md" data-raw>Download</a>
+      </div>
+    </article><article class="skill-card" data-livro="padroes" data-dominio="space" data-chaves="spatial-partition-indexing Spatial Partitioning (Grid, Quadtree, Octree &amp; BVH) Partição Espacial (Grade, Quadtree, Octree e BVH) Turn O(N) frustum culling, raycasting, and O(N^2) collision/proximity queries into O(1) or O(log N) lookups by indexing entities by position. Use whenever scenes grow past ~200 objects, raycast picking traverses the whole scene graph, or collision checks slow down. Default to a 2D Uniform Grid (cell size ~1.5-2x average query/object radius, packed integer cell keys) for roughly uniform maps like cities and battlefields; use Quadtree/Octree for highly clustered worlds and BVH for 3D raycasting/static triangles. Spatial Partition Uniform Grid, Quadtree, Octree, BVH &amp; k-d Tree spatial partition grid uniform quadtree octree bvh kd tree bsp broadphase raycast frustum space">
+      <div class="cap-meta">
+        <span class="pe g">GPP Ch. 20</span>
+        <span class="pe">Space, Math & Physics</span>
+        <span class="mu">pp. 325-341</span>
+      </div>
+      <h3><a href="/skills/spatial-partition-indexing">Spatial Partitioning (Grid, Quadtree, Octree &amp; BVH)</a></h3>
+      <p class="skill-slug"><code>spatial-partition-indexing/SKILL.md</code></p>
+      <p class="cap-resumo">Turn O(N) frustum culling, raycasting, and O(N^2) collision/proximity queries into O(1) or O(log N) lookups by indexing entities by position. Use whenever scenes grow past ~200 objects, raycast picking traverses the whole scene graph, or collision checks slow down.</p>
+      <div class="skill-acoes">
+        <a class="mais" href="/skills/spatial-partition-indexing">Open skill & diagram →</a>
+        <a class="chip" href="/skills/spatial-partition-indexing/SKILL.md" data-raw>SKILL.md</a>
+        <a class="chip" href="/skills/spatial-partition-indexing/SKILL.md" download="spatial-partition-indexing-SKILL.md" data-raw>Download</a>
+      </div>
+    </article><article class="skill-card" data-livro="engine" data-dominio="architecture" data-chaves="runtime-engine-layers Layered Runtime Engine Stack &amp; Offline Asset Boundary Pilha em Camadas do Motor e Fronteira Offline de Ativos Structure a game engine into strict bottom-up runtime layers (Platform -&gt; Core -&gt; Resources -&gt; Rendering/Physics/Audio -&gt; Gameplay) and separate heavy offline Asset Conditioning from lean runtime loading. Use when designing an engine from scratch, auditing architecture, or stopping startup stalls caused by raw asset parsing. Enforce strict downward-only dependencies across engine layers and move every expensive format conversion (mesh welding, normal computation, texture block compression, hashing) into an offline build step. Introduction &amp; Runtime Engine Architecture Layered Runtime Stack &amp; Asset Pipeline architecture layers runtime asset conditioning pipeline dcc engines unreal unity naughty dog soft real time architecture">
+      <div class="cap-meta">
+        <span class="pe g">GEA Ch. 1</span>
+        <span class="pe">Architecture & LLM-Safe DSLs</span>
+        <span class="mu">pp. 3-62</span>
+      </div>
+      <h3><a href="/skills/runtime-engine-layers">Layered Runtime Engine Stack &amp; Offline Asset Boundary</a></h3>
+      <p class="skill-slug"><code>runtime-engine-layers/SKILL.md</code></p>
+      <p class="cap-resumo">Structure a game engine into strict bottom-up runtime layers (Platform -&gt; Core -&gt; Resources -&gt; Rendering/Physics/Audio -&gt; Gameplay) and separate heavy offline Asset Conditioning from lean runtime loading. Use when designing an engine from scratch, auditing architecture, or stopping startup stalls caused by raw asset parsing.</p>
+      <div class="skill-acoes">
+        <a class="mais" href="/skills/runtime-engine-layers">Open skill & diagram →</a>
+        <a class="chip" href="/skills/runtime-engine-layers/SKILL.md" data-raw>SKILL.md</a>
+        <a class="chip" href="/skills/runtime-engine-layers/SKILL.md" download="runtime-engine-layers-SKILL.md" data-raw>Download</a>
+      </div>
+    </article><article class="skill-card" data-livro="engine" data-dominio="loops" data-chaves="profiling-benchmarking-discipline Scientific Profiling, Paired A/B Benchmarks &amp; Leak Checks Profiling Científico, Benchmarks Pareados A/B e Vazamentos Measure real CPU, GPU, and memory bottlenecks scientifically using optimized Release builds, deterministic routes, paired A/B runs, and comparative heap snapshots. Use before and after any performance optimization or when diagnosing frame hitches and memory growth. Never benchmark Debug builds or trust average FPS — run paired alternating A/B tests on real target hardware along a fixed deterministic route, grading on median, p95/p99 frame time, GPU timings, and post-GC memory. Tools of the Trade &amp; Profiling Version Control, Builds, Profilers &amp; Leak Detection profiler profiling sampling instrumentation memory leak benchmark build release loops">
+      <div class="cap-meta">
+        <span class="pe g">GEA Ch. 2</span>
+        <span class="pe">Loops, Parallelism, Feel & Profiling</span>
+        <span class="mu">pp. 63-96</span>
+      </div>
+      <h3><a href="/skills/profiling-benchmarking-discipline">Scientific Profiling, Paired A/B Benchmarks &amp; Leak Checks</a></h3>
+      <p class="skill-slug"><code>profiling-benchmarking-discipline/SKILL.md</code></p>
+      <p class="cap-resumo">Measure real CPU, GPU, and memory bottlenecks scientifically using optimized Release builds, deterministic routes, paired A/B runs, and comparative heap snapshots. Use before and after any performance optimization or when diagnosing frame hitches and memory growth.</p>
+      <div class="skill-acoes">
+        <a class="mais" href="/skills/profiling-benchmarking-discipline">Open skill & diagram →</a>
+        <a class="chip" href="/skills/profiling-benchmarking-discipline/SKILL.md" data-raw>SKILL.md</a>
+        <a class="chip" href="/skills/profiling-benchmarking-discipline/SKILL.md" download="profiling-benchmarking-discipline-SKILL.md" data-raw>Download</a>
+      </div>
+    </article><article class="skill-card" data-livro="engine" data-dominio="memory" data-chaves="cpu-cache-memory-layout CPU Cache Hierarchy, Struct Packing &amp; Branchless Loops Hierarquia de Cache de CPU, Empacotamento e Código Branchless Optimize low-level data structures for real silicon: 64-byte cache lines, struct field alignment, quantized vertex packing, branch prediction, and Load-Hit-Store avoidance. Use when tuning tight CPU loops, binary file formats, or GPU vertex layouts. Order struct fields largest-to-smallest to eliminate padding waste, pack GPU vertices into 24-28 bytes using quantized integers/half-floats, access arrays sequentially for hardware prefetch, and eliminate unpredictable branches in inner loops. Data, Memory, Pipelines &amp; CPU Caches Fundamentals of Software Engineering · Memory &amp; Caches cache l1 l2 l3 ram cache line padding alignment half float pipeline branch misprediction simd memory">
+      <div class="cap-meta">
+        <span class="pe g">GEA Ch. 3</span>
+        <span class="pe">Memory, Cache & Allocators</span>
+        <span class="mu">pp. 97-164</span>
+      </div>
+      <h3><a href="/skills/cpu-cache-memory-layout">CPU Cache Hierarchy, Struct Packing &amp; Branchless Loops</a></h3>
+      <p class="skill-slug"><code>cpu-cache-memory-layout/SKILL.md</code></p>
+      <p class="cap-resumo">Optimize low-level data structures for real silicon: 64-byte cache lines, struct field alignment, quantized vertex packing, branch prediction, and Load-Hit-Store avoidance. Use when tuning tight CPU loops, binary file formats, or GPU vertex layouts.</p>
+      <div class="skill-acoes">
+        <a class="mais" href="/skills/cpu-cache-memory-layout">Open skill & diagram →</a>
+        <a class="chip" href="/skills/cpu-cache-memory-layout/SKILL.md" data-raw>SKILL.md</a>
+        <a class="chip" href="/skills/cpu-cache-memory-layout/SKILL.md" download="cpu-cache-memory-layout-SKILL.md" data-raw>Download</a>
+      </div>
+    </article><article class="skill-card" data-livro="engine" data-dominio="space" data-chaves="3d-math-quaternions-frusta 3D Math: Matrices, Quaternions, Frusta &amp; Seeded PRNGs Matemática 3D: Matrizes, Quatérnios, Frustums e PRNGs Apply exact, bug-free 3D game math: coordinate space chains, inverse-transpose normal matrices, shortest-arc unit quaternions (SLERP/NLERP), Gribb-Hartmann frustum culling planes, bounding volumes, and deterministic subsystem PRNGs. Use when writing camera controllers, shaders, culling, rotation, or procedural generation. Represent runtime rotations as unit quaternions (checking `dot(q1, q2) &lt; 0` for shortest arc before SLERP/NLERP), transform normals by `(M^-1)^T`, extract 6 frustum planes directly from `P * V`, and isolate deterministic PRNGs per spatial entity ID. 3D Math, Bounding Volumes &amp; SIMD Vectors, Matrices, Quaternions, Frusta &amp; PRNGs 3d math vectors matrices dot cross quaternion slerp nlerp gimbal lock aabb obb frustum simd prng seed space">
+      <div class="cap-meta">
+        <span class="pe g">GEA Ch. 4</span>
+        <span class="pe">Space, Math & Physics</span>
+        <span class="mu">pp. 165-228</span>
+      </div>
+      <h3><a href="/skills/3d-math-quaternions-frusta">3D Math: Matrices, Quaternions, Frusta &amp; Seeded PRNGs</a></h3>
+      <p class="skill-slug"><code>3d-math-quaternions-frusta/SKILL.md</code></p>
+      <p class="cap-resumo">Apply exact, bug-free 3D game math: coordinate space chains, inverse-transpose normal matrices, shortest-arc unit quaternions (SLERP/NLERP), Gribb-Hartmann frustum culling planes, bounding volumes, and deterministic subsystem PRNGs. Use when writing camera controllers, shaders, culling, rotation, or procedural generation.</p>
+      <div class="skill-acoes">
+        <a class="mais" href="/skills/3d-math-quaternions-frusta">Open skill & diagram →</a>
+        <a class="chip" href="/skills/3d-math-quaternions-frusta/SKILL.md" data-raw>SKILL.md</a>
+        <a class="chip" href="/skills/3d-math-quaternions-frusta/SKILL.md" download="3d-math-quaternions-frusta-SKILL.md" data-raw>Download</a>
+      </div>
+    </article><article class="skill-card" data-livro="engine" data-dominio="memory" data-chaves="custom-memory-allocators Lifetime Allocators, Compaction &amp; Hashed String IDs Alocadores por Tempo de Vida, Compactação e String IDs Eliminate dynamic allocation stalls and memory fragmentation using Stack, Pool, Single-Frame, and Double-Buffered allocators, incremental defragmentation, and integer String IDs. Use when fixing memory fragmentation, GC churn, or mega-buffer GPU bloat. Match every allocation to its lifetime tier (Permanent LSR -&gt; Level Stack -&gt; Pool + incremental compaction -&gt; Single-Frame O(1) scratch buffer) and replace hot-path strings with 32/64-bit hashed String IDs (SIDs). Start-Up, Memory Allocators &amp; Containers Engine Support Systems · Custom Allocators &amp; Fragmentation memory allocator stack pool single frame double buffered fragmentation defragmentation compaction string hash sid container memory">
+      <div class="cap-meta">
+        <span class="pe g">GEA Ch. 5</span>
+        <span class="pe">Memory, Cache & Allocators</span>
+        <span class="mu">pp. 231-296</span>
+      </div>
+      <h3><a href="/skills/custom-memory-allocators">Lifetime Allocators, Compaction &amp; Hashed String IDs</a></h3>
+      <p class="skill-slug"><code>custom-memory-allocators/SKILL.md</code></p>
+      <p class="cap-resumo">Eliminate dynamic allocation stalls and memory fragmentation using Stack, Pool, Single-Frame, and Double-Buffered allocators, incremental defragmentation, and integer String IDs. Use when fixing memory fragmentation, GC churn, or mega-buffer GPU bloat.</p>
+      <div class="skill-acoes">
+        <a class="mais" href="/skills/custom-memory-allocators">Open skill & diagram →</a>
+        <a class="chip" href="/skills/custom-memory-allocators/SKILL.md" data-raw>SKILL.md</a>
+        <a class="chip" href="/skills/custom-memory-allocators/SKILL.md" download="custom-memory-allocators-SKILL.md" data-raw>Download</a>
+      </div>
+    </article><article class="skill-card" data-livro="engine" data-dominio="streaming" data-chaves="resource-manager-asset-pipeline Async Resource Manager, GUID Registry &amp; Conditioning Gerenciador de Recursos Assíncrono, Registry GUID e Condicionamento Design a production Resource Manager with offline Asset Conditioning, prioritized async I/O with cancellation, single-copy GUID Registry, reference counting, and deterministic GPU disposal. Use when loading meshes, textures, audio, or world chunks without blocking frames or leaking VRAM. Condition assets offline into compact platform-native binary packages (ASTC/BC7 textures + binary geometry + content hash), deduplicate at runtime via a GUID Registry with RefCounting, and free CPU backing buffers immediately after sliced GPU upload. File System &amp; Resource Manager Async I/O, Asset Conditioning, GUIDs &amp; Streaming resource manager files async io streaming guid registry refcount asset pipeline dispose cache vram streaming">
+      <div class="cap-meta">
+        <span class="pe g">GEA Ch. 6</span>
+        <span class="pe">World Chunks & Streaming</span>
+        <span class="mu">pp. 297-338</span>
+      </div>
+      <h3><a href="/skills/resource-manager-asset-pipeline">Async Resource Manager, GUID Registry &amp; Conditioning</a></h3>
+      <p class="skill-slug"><code>resource-manager-asset-pipeline/SKILL.md</code></p>
+      <p class="cap-resumo">Design a production Resource Manager with offline Asset Conditioning, prioritized async I/O with cancellation, single-copy GUID Registry, reference counting, and deterministic GPU disposal. Use when loading meshes, textures, audio, or world chunks without blocking frames or leaking VRAM.</p>
+      <div class="skill-acoes">
+        <a class="mais" href="/skills/resource-manager-asset-pipeline">Open skill & diagram →</a>
+        <a class="chip" href="/skills/resource-manager-asset-pipeline/SKILL.md" data-raw>SKILL.md</a>
+        <a class="chip" href="/skills/resource-manager-asset-pipeline/SKILL.md" download="resource-manager-asset-pipeline-SKILL.md" data-raw>Download</a>
+      </div>
+    </article><article class="skill-card" data-livro="engine" data-dominio="loops" data-chaves="job-system-multicore-loop Multiprocessor Job Systems, Timelines &amp; Zero-Copy Workers Job Systems Multicore, Timelines e Workers Zero-Copy Scale work across CPU cores using a work-stealing Job System, abstract timelines (real vs. game clocks), and zero-copy Transferable workers instead of unbalanced one-thread-per-subsystem designs. Use when offloading chunk generation, decompression, culling, or animation across threads. Split heavy background work into small stateless jobs drained by a fixed worker pool (1 lean worker on mobile iOS to avoid RAM duplication; 2-4 workers on desktop), transferring flat `ArrayBuffer`s zero-copy and guarding against stale replies via generation tokens. Game Loop, Time &amp; Multiprocessor Job Systems Abstract Timelines, Clocks &amp; Parallel Jobs game loop clock timeline multiprocessor threads workers job system fork join parallel async transferable loops">
+      <div class="cap-meta">
+        <span class="pe g">GEA Ch. 7</span>
+        <span class="pe">Loops, Parallelism, Feel & Profiling</span>
+        <span class="mu">pp. 339-380</span>
+      </div>
+      <h3><a href="/skills/job-system-multicore-loop">Multiprocessor Job Systems, Timelines &amp; Zero-Copy Workers</a></h3>
+      <p class="skill-slug"><code>job-system-multicore-loop/SKILL.md</code></p>
+      <p class="cap-resumo">Scale work across CPU cores using a work-stealing Job System, abstract timelines (real vs. game clocks), and zero-copy Transferable workers instead of unbalanced one-thread-per-subsystem designs. Use when offloading chunk generation, decompression, culling, or animation across threads.</p>
+      <div class="skill-acoes">
+        <a class="mais" href="/skills/job-system-multicore-loop">Open skill & diagram →</a>
+        <a class="chip" href="/skills/job-system-multicore-loop/SKILL.md" data-raw>SKILL.md</a>
+        <a class="chip" href="/skills/job-system-multicore-loop/SKILL.md" download="job-system-multicore-loop-SKILL.md" data-raw>Download</a>
+      </div>
+    </article><article class="skill-card" data-livro="engine" data-dominio="loops" data-chaves="hid-input-contexts-gestures HID Abstraction: Radial Dead Zones, Smoothing &amp; Contexts Abstração HID: Zonas Mortas Radiais, Suavização e Contextos Translate raw keyboard, mouse, touch, and gamepad signals into crisp, framerate-independent logical actions with scaled radial dead zones, edge latching, gesture thresholds, and context stacks. Use when building responsive controls across desktop and mobile. Map raw hardware through Scaled Radial Dead Zones -&gt; framerate-independent exponential smoothing (`1 - exp(-k * dt)`) -&gt; active Input Context Stack -&gt; logical actions, latching edge transitions across fixed simulation ticks. Human Interface Devices (HID) Dead Zones, Filtering, Gestures &amp; Input Contexts hid input keyboard mouse touch dead zone gesture context gamepad loops">
+      <div class="cap-meta">
+        <span class="pe g">GEA Ch. 8</span>
+        <span class="pe">Loops, Parallelism, Feel & Profiling</span>
+        <span class="mu">pp. 381-410</span>
+      </div>
+      <h3><a href="/skills/hid-input-contexts-gestures">HID Abstraction: Radial Dead Zones, Smoothing &amp; Contexts</a></h3>
+      <p class="skill-slug"><code>hid-input-contexts-gestures/SKILL.md</code></p>
+      <p class="cap-resumo">Translate raw keyboard, mouse, touch, and gamepad signals into crisp, framerate-independent logical actions with scaled radial dead zones, edge latching, gesture thresholds, and context stacks. Use when building responsive controls across desktop and mobile.</p>
+      <div class="skill-acoes">
+        <a class="mais" href="/skills/hid-input-contexts-gestures">Open skill & diagram →</a>
+        <a class="chip" href="/skills/hid-input-contexts-gestures/SKILL.md" data-raw>SKILL.md</a>
+        <a class="chip" href="/skills/hid-input-contexts-gestures/SKILL.md" download="hid-input-contexts-gestures-SKILL.md" data-raw>Download</a>
+      </div>
+    </article><article class="skill-card" data-livro="engine" data-dominio="loops" data-chaves="in-game-debug-telemetry In-Game Telemetry HUD, Memory Buckets &amp; Debug Draw HUD de Telemetria In-Game, Baldes de Memória e Debug Draw Build zero-overhead-when-off internal observability: live on-device telemetry HUD (`?perf=1`), per-category VRAM/heap buckets, wireframe Debug Draw channels, detached debug camera, and deterministic capture modes. Use to diagnose real mobile hardware and give multimodal LLMs eyes into rendering internals. Ship an opt-in `?perf=1` HUD and `?debug=bounds|chunks|overdraw` wireframe channels that cost 0 bytes/ms when off, exposing p95 ms, draw calls, triangles, active streaming slots, and memory buckets directly on physical devices. Debugging, Profiling &amp; Memory Stats Debug Drawing, In-Game Profiling &amp; Leak Telemetry debug profiling telemetry hud memory stats leak free camera capture logging loops">
+      <div class="cap-meta">
+        <span class="pe g">GEA Ch. 9</span>
+        <span class="pe">Loops, Parallelism, Feel & Profiling</span>
+        <span class="mu">pp. 411-440</span>
+      </div>
+      <h3><a href="/skills/in-game-debug-telemetry">In-Game Telemetry HUD, Memory Buckets &amp; Debug Draw</a></h3>
+      <p class="skill-slug"><code>in-game-debug-telemetry/SKILL.md</code></p>
+      <p class="cap-resumo">Build zero-overhead-when-off internal observability: live on-device telemetry HUD (`?perf=1`), per-category VRAM/heap buckets, wireframe Debug Draw channels, detached debug camera, and deterministic capture modes. Use to diagnose real mobile hardware and give multimodal LLMs eyes into rendering internals.</p>
+      <div class="skill-acoes">
+        <a class="mais" href="/skills/in-game-debug-telemetry">Open skill & diagram →</a>
+        <a class="chip" href="/skills/in-game-debug-telemetry/SKILL.md" data-raw>SKILL.md</a>
+        <a class="chip" href="/skills/in-game-debug-telemetry/SKILL.md" download="in-game-debug-telemetry-SKILL.md" data-raw>Download</a>
+      </div>
+    </article><article class="skill-card" data-livro="engine" data-dominio="rendering" data-chaves="rendering-pipeline-culling-pbr Rendering Pipeline: Culling, Batching, Reversed-Z, ASTC &amp; PBR Pipeline Gráfico: Culling, Batching, Reversed-Z, ASTC e PBR Optimize the full Application Stage and GPU Rasterization Pipeline: frustum and occlusion culling, front-to-back opaque sorting for Early-Z, Reversed-Z depth precision, hardware texture compression (ASTC/BC7), Cascaded Shadow Maps, PBR/IBL, shader warm-up, and TAA/ACES post-processing. Use when cutting GPU bottlenecks, draw calls, z-fighting, or mobile bandwidth. Use lean Forward rendering on mobile/WebGL with float Reversed-Z, hardware-compressed KTX2/ASTC textures, front-to-back opaque submission (avoiding `discard` where possible), spatial+occlusion culling, instancing/multi-draw, and precompiled shader warm-up. The Rendering Engine Pipeline, Culling, Batching, Instancing, LOD, PBR &amp; Post rendering pipeline rasterization z buffer reversed depth early z frustum occlusion pvs portals batching instancing multi draw lod pbr ibl hdr deferred shadow maps astc texture rendering">
+      <div class="cap-meta">
+        <span class="pe g">GEA Ch. 10</span>
+        <span class="pe">Rendering, GPU & Visuals</span>
+        <span class="mu">pp. 443-542</span>
+      </div>
+      <h3><a href="/skills/rendering-pipeline-culling-pbr">Rendering Pipeline: Culling, Batching, Reversed-Z, ASTC &amp; PBR</a></h3>
+      <p class="skill-slug"><code>rendering-pipeline-culling-pbr/SKILL.md</code></p>
+      <p class="cap-resumo">Optimize the full Application Stage and GPU Rasterization Pipeline: frustum and occlusion culling, front-to-back opaque sorting for Early-Z, Reversed-Z depth precision, hardware texture compression (ASTC/BC7), Cascaded Shadow Maps, PBR/IBL, shader warm-up, and TAA/ACES post-processing. Use when cutting GPU bottlenecks, draw calls, z-fighting, or mobile bandwidth.</p>
+      <div class="skill-acoes">
+        <a class="mais" href="/skills/rendering-pipeline-culling-pbr">Open skill & diagram →</a>
+        <a class="chip" href="/skills/rendering-pipeline-culling-pbr/SKILL.md" data-raw>SKILL.md</a>
+        <a class="chip" href="/skills/rendering-pipeline-culling-pbr/SKILL.md" download="rendering-pipeline-culling-pbr-SKILL.md" data-raw>Download</a>
+      </div>
+    </article><article class="skill-card" data-livro="engine" data-dominio="loops" data-chaves="skeletal-animation-blending Skeletal Animation, Skinning, Blending, IK &amp; Compression Animação Esqueletal, Skinning, Blending, IK e Compressão Implement efficient character and object animation: SQT poses, GPU matrix-palette skinning (`K_j = M_j * B_j^-1`), Dual Quaternion Skinning, LERP/Additive/Masked blend trees, 2-bone IK foot-locking, smallest-three quaternion compression, and distance Animation LOD. Use for animated characters, creatures, or procedural vertex motion. Use pure Vertex Shader procedural deformation for wind/foliage/crowds; for articulated rigs store compressed SQT clips (smallest-three 48-bit quaternions), evaluate blend trees in parallel jobs, throttle update rate by camera distance (Animation LOD), and trigger audio/VFX from clip meta-channels. Animation Systems Skeletons, Skinning, Blending, IK &amp; Action State Machines animation skeleton skinning blend sqt ik inverse kinematics compression action state machine asm loops">
+      <div class="cap-meta">
+        <span class="pe g">GEA Ch. 11</span>
+        <span class="pe">Loops, Parallelism, Feel & Profiling</span>
+        <span class="mu">pp. 543-646</span>
+      </div>
+      <h3><a href="/skills/skeletal-animation-blending">Skeletal Animation, Skinning, Blending, IK &amp; Compression</a></h3>
+      <p class="skill-slug"><code>skeletal-animation-blending/SKILL.md</code></p>
+      <p class="cap-resumo">Implement efficient character and object animation: SQT poses, GPU matrix-palette skinning (`K_j = M_j * B_j^-1`), Dual Quaternion Skinning, LERP/Additive/Masked blend trees, 2-bone IK foot-locking, smallest-three quaternion compression, and distance Animation LOD. Use for animated characters, creatures, or procedural vertex motion.</p>
+      <div class="skill-acoes">
+        <a class="mais" href="/skills/skeletal-animation-blending">Open skill & diagram →</a>
+        <a class="chip" href="/skills/skeletal-animation-blending/SKILL.md" data-raw>SKILL.md</a>
+        <a class="chip" href="/skills/skeletal-animation-blending/SKILL.md" download="skeletal-animation-blending-SKILL.md" data-raw>Download</a>
+      </div>
+    </article><article class="skill-card" data-livro="engine" data-dominio="space" data-chaves="collision-broadphase-physics Collision Pipeline (Broadphase/SAT/GJK) &amp; Stable Dynamics Pipeline de Colisão (Broadphase/SAT/GJK) e Dinâmica Estável Build fast, tunnel-free collision detection and rigid-body physics using the 4-stage pipeline (Broadphase -&gt; Bitmask -&gt; Midphase -&gt; Narrowphase), analytical primitives, Continuous Collision Detection (sweeps), and fixed-step Symplectic Euler/Verlet integration. Use for player movement, camera anti-clip, raycast picking, and physical interactions. Use dedicated kinematic geometric collision (capsule + 2D/3D grid broadphase + swept shape casts) for walking/cameras rather than a full rigid-body engine; when full physics is needed, run Symplectic Euler on a fixed timestep with 32-bit `category &amp; mask` filters and sleeping islands. Collision &amp; Rigid Body Dynamics Broadphase, SAT/GJK, Raycasts &amp; Numerical Integration collision physics broadphase narrowphase bvh sweep and prune sat gjk raycast shape cast capsule bitmask integration space">
+      <div class="cap-meta">
+        <span class="pe g">GEA Ch. 12</span>
+        <span class="pe">Space, Math & Physics</span>
+        <span class="mu">pp. 647-742</span>
+      </div>
+      <h3><a href="/skills/collision-broadphase-physics">Collision Pipeline (Broadphase/SAT/GJK) &amp; Stable Dynamics</a></h3>
+      <p class="skill-slug"><code>collision-broadphase-physics/SKILL.md</code></p>
+      <p class="cap-resumo">Build fast, tunnel-free collision detection and rigid-body physics using the 4-stage pipeline (Broadphase -&gt; Bitmask -&gt; Midphase -&gt; Narrowphase), analytical primitives, Continuous Collision Detection (sweeps), and fixed-step Symplectic Euler/Verlet integration. Use for player movement, camera anti-clip, raycast picking, and physical interactions.</p>
+      <div class="skill-acoes">
+        <a class="mais" href="/skills/collision-broadphase-physics">Open skill & diagram →</a>
+        <a class="chip" href="/skills/collision-broadphase-physics/SKILL.md" data-raw>SKILL.md</a>
+        <a class="chip" href="/skills/collision-broadphase-physics/SKILL.md" download="collision-broadphase-physics-SKILL.md" data-raw>Download</a>
+      </div>
+    </article><article class="skill-card" data-livro="engine" data-dominio="loops" data-chaves="3d-audio-dsp-mixer 3D Spatial Audio, Voice Pooling &amp; Submix Bus Architecture Áudio Espacial 3D, Pool de Vozes e Arquitetura de Buses Design a clean, distortion-free 3D game audio system with virtual-to-physical voice pooling, distance attenuation, occlusion low-pass filters, submix buses, ducking, and subtle pitch/gain variation. Use when adding spatial sound, footsteps, ambience, or interactive music without clipping or mobile autoplay bugs. Keep short latency-sensitive clips decoded in RAM, stream long ambience/music, route all sounds through `Voice Pool (polyphony cap) -&gt; Submix Buses (SFX/Ambience/Dialog/Music) -&gt; Master Limiter`, and randomize pitch +/-3-5% to kill repetition. Audio Technology &amp; Architecture Sound Physics, DSP, 3D Acoustics &amp; Mixer Buses audio sound 3d dsp mixer bus voice polyphony reverb occlusion footsteps webaudio loops">
+      <div class="cap-meta">
+        <span class="pe g">GEA Ch. 13</span>
+        <span class="pe">Loops, Parallelism, Feel & Profiling</span>
+        <span class="mu">pp. 743-844</span>
+      </div>
+      <h3><a href="/skills/3d-audio-dsp-mixer">3D Spatial Audio, Voice Pooling &amp; Submix Bus Architecture</a></h3>
+      <p class="skill-slug"><code>3d-audio-dsp-mixer/SKILL.md</code></p>
+      <p class="cap-resumo">Design a clean, distortion-free 3D game audio system with virtual-to-physical voice pooling, distance attenuation, occlusion low-pass filters, submix buses, ducking, and subtle pitch/gain variation. Use when adding spatial sound, footsteps, ambience, or interactive music without clipping or mobile autoplay bugs.</p>
+      <div class="skill-acoes">
+        <a class="mais" href="/skills/3d-audio-dsp-mixer">Open skill & diagram →</a>
+        <a class="chip" href="/skills/3d-audio-dsp-mixer/SKILL.md" data-raw>SKILL.md</a>
+        <a class="chip" href="/skills/3d-audio-dsp-mixer/SKILL.md" download="3d-audio-dsp-mixer-SKILL.md" data-raw>Download</a>
+      </div>
+    </article><article class="skill-card" data-livro="engine" data-dominio="streaming" data-chaves="world-chunks-data-driven World Chunk Anatomy &amp; Tool-vs-Runtime Data Schemas Anatomia de World Chunks e Modelos Autoria vs. Runtime Partition large worlds into self-contained, order-independent spatial World Chunks while separating rich authoring/tool schemas from compact runtime binary layouts. Use when scaling maps beyond single-file RAM limits or merging measured and procedural world data. Never share one object model between authoring tools and runtime — condition rich versioned source schemas offline into compact self-contained spatial chunks whose deterministic seeds depend strictly on spatial identity, never array load order. Anatomy of a Game World &amp; Data-Driven Engines World Elements, World Chunks &amp; Tool vs. Runtime Models anatomy world chunks sectors data driven editor runtime schema streaming">
+      <div class="cap-meta">
+        <span class="pe g">GEA Ch. 14</span>
+        <span class="pe">World Chunks & Streaming</span>
+        <span class="mu">pp. 847-868</span>
+      </div>
+      <h3><a href="/skills/world-chunks-data-driven">World Chunk Anatomy &amp; Tool-vs-Runtime Data Schemas</a></h3>
+      <p class="skill-slug"><code>world-chunks-data-driven/SKILL.md</code></p>
+      <p class="cap-resumo">Partition large worlds into self-contained, order-independent spatial World Chunks while separating rich authoring/tool schemas from compact runtime binary layouts. Use when scaling maps beyond single-file RAM limits or merging measured and procedural world data.</p>
+      <div class="skill-acoes">
+        <a class="mais" href="/skills/world-chunks-data-driven">Open skill & diagram →</a>
+        <a class="chip" href="/skills/world-chunks-data-driven/SKILL.md" data-raw>SKILL.md</a>
+        <a class="chip" href="/skills/world-chunks-data-driven/SKILL.md" download="world-chunks-data-driven-SKILL.md" data-raw>Download</a>
+      </div>
+    </article><article class="skill-card" data-livro="engine" data-dominio="streaming" data-chaves="world-streaming-handles-updates Seamless World Streaming, Generation Handles &amp; LSR Rings Streaming Contínuo de Mundos, Handles de Geração e Anéis LSR Stream massive open worlds seamlessly with a Load-and-Stay-Resident (LSR) core, predictive concentric LOD rings with eviction hysteresis, and 32-bit generation-tagged Handles. Use when building worlds larger than RAM/VRAM where sectors load and unload dynamically as the player moves. Keep a tiny LSR core (horizon + main roads + catalogs) always resident, stream concentric Near/Mid/Far rings prioritized by velocity lookahead + view cone with eviction hysteresis (e.g. load at 150 m, drop at 175 m), and reference dynamic entities strictly via 32-bit `(index | generation)` Handles. World Streaming, Handles, Batched Updates &amp; Events Runtime Gameplay Foundation · Chunks, Handles &amp; Parallel Updates streaming world chunks lsr binary object image handles pointers batched updates property centric ecs air lock hysteresis streaming">
+      <div class="cap-meta">
+        <span class="pe g">GEA Ch. 15</span>
+        <span class="pe">World Chunks & Streaming</span>
+        <span class="mu">pp. 869-978</span>
+      </div>
+      <h3><a href="/skills/world-streaming-handles-updates">Seamless World Streaming, Generation Handles &amp; LSR Rings</a></h3>
+      <p class="skill-slug"><code>world-streaming-handles-updates/SKILL.md</code></p>
+      <p class="cap-resumo">Stream massive open worlds seamlessly with a Load-and-Stay-Resident (LSR) core, predictive concentric LOD rings with eviction hysteresis, and 32-bit generation-tagged Handles. Use when building worlds larger than RAM/VRAM where sectors load and unload dynamically as the player moves.</p>
+      <div class="skill-acoes">
+        <a class="mais" href="/skills/world-streaming-handles-updates">Open skill & diagram →</a>
+        <a class="chip" href="/skills/world-streaming-handles-updates/SKILL.md" data-raw>SKILL.md</a>
+        <a class="chip" href="/skills/world-streaming-handles-updates/SKILL.md" download="world-streaming-handles-updates-SKILL.md" data-raw>Download</a>
+      </div>
+    </article><article class="skill-card" data-livro="engine" data-dominio="loops" data-chaves="camera-feel-multiplayer-loop Camera Controllers, Anti-Clip Sweeps &amp; Multiplayer Sync Controladores de Câmera, Anti-Clip e Sincronização Multiplayer Engineer smooth, motion-sickness-free camera controllers (spring-damper follow, sphere-cast wall avoidance, mode FSM, UI framing) and responsive multiplayer loops (Client-Side Prediction, Server Reconciliation, Entity Interpolation, delta bitpacking). Use when polishing player feel, fixing camera wall clipping, or adding low-latency networking. Isolate camera modes inside a dedicated controller with critically damped spring smoothing (`1 - exp(-k*dt)`) and sphere-cast wall avoidance; for real-time multiplayer, run Client-Side Prediction locally, reconcile against authoritative server ticks via Command replay, and interpolate remote entities ~100 ms behind. Additional Systems &amp; Gameplay Layers You Mean There Is More? · Cameras, Mechanics &amp; Networking camera mechanics movement gameplay experience networking video loops">
+      <div class="cap-meta">
+        <span class="pe g">GEA Ch. 16</span>
+        <span class="pe">Loops, Parallelism, Feel & Profiling</span>
+        <span class="mu">pp. 981-986</span>
+      </div>
+      <h3><a href="/skills/camera-feel-multiplayer-loop">Camera Controllers, Anti-Clip Sweeps &amp; Multiplayer Sync</a></h3>
+      <p class="skill-slug"><code>camera-feel-multiplayer-loop/SKILL.md</code></p>
+      <p class="cap-resumo">Engineer smooth, motion-sickness-free camera controllers (spring-damper follow, sphere-cast wall avoidance, mode FSM, UI framing) and responsive multiplayer loops (Client-Side Prediction, Server Reconciliation, Entity Interpolation, delta bitpacking). Use when polishing player feel, fixing camera wall clipping, or adding low-latency networking.</p>
+      <div class="skill-acoes">
+        <a class="mais" href="/skills/camera-feel-multiplayer-loop">Open skill & diagram →</a>
+        <a class="chip" href="/skills/camera-feel-multiplayer-loop/SKILL.md" data-raw>SKILL.md</a>
+        <a class="chip" href="/skills/camera-feel-multiplayer-loop/SKILL.md" download="camera-feel-multiplayer-loop-SKILL.md" data-raw>Download</a>
+      </div>
+    </article></div>
+  </section>
+<footer class="mu"><p>All 36 skills follow the open <a href="https://agentskills.io/skill-creation/best-practices" target="_blank" rel="noopener">agentskills.io</a> specification (MIT license). For LLMs &amp; crawlers: <a href="/llms.txt" data-raw>llms.txt</a> · <a href="/llms-full.txt" data-raw>llms-full.txt</a> · <a href="/skills/manifest.json" data-raw>manifest.json</a>.</p></footer>
+</main><script src="/comum.js"></script><script type="module" src="/skills-busca.js"></script></body></html>

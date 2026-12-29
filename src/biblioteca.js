@@ -25,9 +25,9 @@ const destaques=[
 export const problemas=`<section class="problemas"><h2>${l('What’s going wrong?','O que está dando errado?')}</h2><div class="dupla">
   ${destaques.map(([id,url,nome,acao])=>`<a href="/${url}">${['sombra','vento'].includes(id)?`<img class="arte" width="80" height="56" src="/thumb/${id}-com.webp" alt="">`:arte(id)}<span><strong>${nome}</strong>${acao}</span>${icon('next')}</a>`).join('')}
 </div></section>`;
-export const livrosEngenharia=`<section class="livros-home" aria-label="${l('Architecture & engineering books','Livros de arquitetura e engenharia')}">
-  <div class="livros-topo"><h2>${l('Architecture & engineering books','Livros de arquitetura e engenharia')}</h2><a href="/livros">${l('All 4 books & tracks →','Todos os 4 livros e trilhas →')}</a></div>
-  <div class="livros-grade">
+export const livrosEngenharia=`<section class="livros-home" aria-label="${l('Architecture, engineering books & AI skills','Livros de arquitetura e Agent Skills')}">
+  <div class="livros-topo"><h2>${l('Engineering books & AI Agent Skills','Livros de engenharia e Agent Skills')}</h2><a href="/livros">${l('All 4 books & tracks →','Todos os 4 livros e trilhas →')}</a></div>
+  <div class="livros-grade livros-grade-3">
     <a class="livro-cartao" href="/livros/padroes">
       <span class="livro-tag">${l('20 chapters · 19 patterns','20 capítulos · 19 padrões')}</span>
       <strong>${LIVRO_PADROES.titulo}</strong>
@@ -37,6 +37,11 @@ export const livrosEngenharia=`<section class="livros-home" aria-label="${l('Arc
       <span class="livro-tag">${l('16 chapters · 5 parts','16 capítulos · 5 partes')}</span>
       <strong>${LIVRO_ENGINE.titulo} (${l('2nd ed.','2ª ed.')})</strong>
       <span class="mu">${LIVRO_ENGINE.autor} · ${l('Memory allocators, CPU caches, streaming, Job Systems, Rendering Pipeline, collision, audio & World Chunks.','Alocadores de memória, cache de CPU, streaming, Job Systems, Rendering Pipeline, colisão, áudio e World Chunks.')}</span>
+    </a>
+    <a class="livro-cartao" href="/skills">
+      <span class="livro-tag">${l('36 skills · agentskills.io','36 skills · agentskills.io')}</span>
+      <strong>${l('Agent Skills & llms.txt','Agent Skills e llms.txt')}</strong>
+      <span class="mu">${l('Downloadable SKILL.md files for Claude Code, Codex, Cursor & Antigravity — with checklists, LLM gotchas & SVG diagrams.','Arquivos SKILL.md prontos para Claude Code, Codex, Cursor e Antigravity — com checklists, armadilhas e diagramas SVG.')}</span>
     </a>
   </div>
 </section>`;

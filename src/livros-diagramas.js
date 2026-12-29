@@ -1,0 +1,686 @@
+// Theme-aware, zero-ID-collision inline SVG diagrams for all 36 chapters
+// (20 Game Programming Patterns + 16 Game Engine Architecture) and hub overviews.
+// Every label is localized so English pages pass strict English-only validation.
+
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const W = 680;
+
+const box = (x, y, w, h, title, sub = '', hi = false) => `
+  <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="${hi ? 'var(--destaque)' : 'var(--secondary)'}" stroke="${hi ? 'var(--link)' : 'var(--border)'}" stroke-width="${hi ? 1.6 : 1}"/>
+  <text x="${x + w / 2}" y="${sub ? y + h / 2 - 4 : y + h / 2 + 4}" text-anchor="middle" font-size="12" font-weight="600" fill="${hi ? 'var(--link)' : 'var(--foreground)'}">${esc(title)}</text>
+  ${sub ? `<text x="${x + w / 2}" y="${y + h / 2 + 12}" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">${esc(sub)}</text>` : ''}`;
+
+const lbox = (x, y, w, h, title, lines = [], hi = false) => `
+  <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="${hi ? 'var(--destaque)' : 'var(--secondary)'}" stroke="${hi ? 'var(--link)' : 'var(--border)'}" stroke-width="${hi ? 1.5 : 1}"/>
+  <text x="${x + 12}" y="${y + 20}" font-size="11.5" font-weight="650" fill="${hi ? 'var(--link)' : 'var(--foreground)'}">${esc(title)}</text>
+  ${lines.map((ln, i) => `<text x="${x + 12}" y="${y + 37 + i * 15}" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">${esc(ln)}</text>`).join('')}`;
+
+// Arrow from (x1,y1) to (x2,y2) with inline triangular head (zero <defs> IDs = zero collisions)
+const arr = (x1, y1, x2, y2, hi = false, dashed = false) => {
+  const ang = Math.atan2(y2 - y1, x2 - x1);
+  const s = 7;
+  const ax = x2 - s * Math.cos(ang - 0.45), ay = y2 - s * Math.sin(ang - 0.45);
+  const bx = x2 - s * Math.cos(ang + 0.45), by = y2 - s * Math.sin(ang + 0.45);
+  const col = hi ? 'var(--link)' : 'var(--muted-foreground)';
+  return `<line x1="${x1}" y1="${y1}" x2="${x2 - 5 * Math.cos(ang)}" y2="${y2 - 5 * Math.sin(ang)}" stroke="${col}" stroke-width="${hi ? 1.7 : 1.3}"${dashed ? ' stroke-dasharray="4 3"' : ''}/>
+  <polygon points="${x2},${y2} ${ax.toFixed(1)},${ay.toFixed(1)} ${bx.toFixed(1)},${by.toFixed(1)}" fill="${col}"/>`;
+};
+
+const tag = (x, y, txt, hi = false, anchor = 'start') =>
+  `<text x="${x}" y="${y}" text-anchor="${anchor}" font-size="10.5" font-family="var(--mono)" font-weight="600" fill="${hi ? 'var(--link)' : 'var(--muted-foreground)'}">${esc(txt)}</text>`;
+
+const wrap = (h, label, body) =>
+  `<figure class="diagrama-svg"><svg viewBox="0 0 ${W} ${h}" role="img" aria-label="${esc(label)}">${body}</svg></figure>`;
+
+export function diagramaLivro(id, pt = false) {
+  const t = (en, br) => (pt ? br : en);
+
+  switch (id) {
+    // ── HUB DIAGRAMS ──
+    case 'hub-skills':
+      return wrap(195, t('From 2 game engineering books to 36 progressive-disclosure Agent Skills', 'De 2 livros de engenharia de jogos a 36 Agent Skills com carga progressiva'), `
+        ${tag(12, 18, t('1 · SOURCE BOOKS', '1 · LIVROS-FONTE'))}
+        ${tag(226, 18, t('2 · AGENTSKILLS.IO SPEC', '2 · PADRAO AGENTSKILLS.IO'), true)}
+        ${tag(474, 18, t('3 · RUNTIME & HUMANS', '3 · EXECUCAO E HUMANOS'))}
+        ${lbox(12, 28, 188, 68, 'Game Prog. Patterns', [t('20 ch. · 19 patterns', '20 caps. · 19 padroes'), t('Design, Loop, Memory', 'Design, Loop, Memoria')])}
+        ${lbox(12, 108, 188, 68, 'Game Engine Arch.', [t('16 ch. · 1,018 pp', '16 caps. · 1.018 pp'), t('Cache, GPU, Streaming', 'Cache, GPU, Streaming')])}
+        ${arr(200, 62, 224, 78, true)}${arr(200, 142, 224, 126, true)}
+        ${lbox(226, 28, 220, 148, 'skills/<slug>/', [
+          'SKILL.md (<300 lines)',
+          t('  frontmatter triggers', '  gatilhos no frontmatter'),
+          t('  checklists & gotchas', '  checklists e armadilhas'),
+          t('  validation gate', '  portao de validacao'),
+          'references/chapter.md',
+          t('  loaded only on demand', '  carregado sob demanda'),
+        ], true)}
+        ${arr(446, 70, 472, 62, true)}${arr(446, 134, 472, 142, true)}
+        ${lbox(474, 28, 194, 68, t('AI Agents (LLMs)', 'Agentes IA (LLMs)'), [t('llms.txt + raw SKILL.md', 'llms.txt + SKILL.md puro'), t('Zero-alloc, high FPS', 'Zero-alloc, alto FPS')], true)}
+        ${lbox(474, 108, 194, 68, t('Human Engineers', 'Engenheiros Humanos'), [t('36 SVG mental models', '36 modelos visuais SVG'), t('ADRs & measurable proofs', 'ADRs e provas medidas')])}
+      `);
+
+    case 'hub-livros':
+      return wrap(170, t('How the four books connect across architecture, engine systems, feel and visuals', 'Como os quatro livros se conectam entre arquitetura, motor, sensacao e graficos'), `
+        ${lbox(12, 18, 204, 134, t('Engineering Books (36 ch.)', 'Livros de Engenharia (36 caps.)'), [
+          'Game Programming Patterns',
+          t('  20 ch · code structure', '  20 caps · estrutura'),
+          'Game Engine Architecture',
+          t('  16 ch · hardware & GPU', '  16 caps · hardware e GPU'),
+          t('-> 36 installable Skills', '-> 36 Skills instalaveis'),
+        ], true)}
+        ${arr(216, 85, 246, 85, true)}
+        ${lbox(248, 18, 188, 134, t('Interactive Library', 'Biblioteca Interativa'), [
+          t('59 Visual Techniques', '59 Tecnicas Visuais'),
+          t('61 Glossary Labs', '61 Labs do Glossario'),
+          t('19 Prompt Recipes', '19 Roteiros de Prompt'),
+          t('6 Engineering Tracks', '6 Trilhas de Engenharia'),
+          'llms.txt + .md mirrors',
+        ])}
+        ${arr(436, 85, 466, 85)}
+        ${lbox(468, 18, 200, 134, t('Game Design Books (31 ch.)', 'Livros de Design (31 caps.)'), [
+          'Advanced Game Design',
+          t('  12 ch · systems/loops', '  12 caps · sistemas'),
+          'Game Feel (Swink)',
+          t('  19 ch · latency/control', '  19 caps · controle'),
+          t('-> 31 playable studies', '-> 31 estudos jogaveis'),
+        ])}
+      `);
+
+    // ── GAME PROGRAMMING PATTERNS (20 CHAPTERS) ──
+    case 'arquitetura-performance':
+      return wrap(170, t('Balance loop between clean architecture and profiled optimization', 'Ciclo de equilibrio entre arquitetura limpa e otimizacao medida'), `
+        ${box(14, 24, 146, 54, t('1. Clean Boundary', '1. Fronteira Limpa'), t('Pure rules != Render', 'Regras != Render'))}
+        ${arr(160, 51, 186, 51, true)}
+        ${box(188, 24, 146, 54, t('2. Ship Simplest', '2. Entregar Simples'), t('Fast iteration', 'Iteracao rapida'))}
+        ${arr(334, 51, 360, 51, true)}
+        ${box(362, 24, 146, 54, t('3. Profile Target', '3. Medir no Alvo'), t('p95 ms + Heap + Calls', 'p95 ms + Heap + Calls'), true)}
+        ${arr(508, 51, 534, 51, true)}
+        ${box(536, 24, 130, 54, t('4. Optimize 10%', '4. Otimizar 10%'), t('Behind stable API', 'Sob API estavel'), true)}
+        <path d="M 601 78 L 601 124 L 87 124 L 87 84" fill="none" stroke="var(--muted-foreground)" stroke-width="1.3" stroke-dasharray="4 3"/>
+        <polygon points="87,78 83,85 91,85" fill="var(--muted-foreground)"/>
+        ${tag(340, 146, t('Rule: 90% of frame time lives in ~10% of code — keep the other 90% readable', 'Regra: 90% do tempo de quadro esta em ~10% do codigo — mantenha os outros 90% legiveis'), false, 'middle')}
+      `);
+
+    case 'command':
+      return wrap(180, t('Command pattern decoupling input sources from execution, undo and replay', 'Padrao Command desacoplando entrada da execucao, undo e replay'), `
+        ${box(12, 22, 136, 44, t('Player Input', 'Entrada Jogador'), t('Keys / Touch / Pad', 'Teclas / Toque'))}
+        ${box(12, 86, 136, 44, t('AI / Replay Log', 'IA / Log Replay'), t('Deterministic seed', 'Semente fixa'))}
+        ${arr(148, 44, 198, 72, true)}${arr(148, 108, 198, 84, true)}
+        ${lbox(200, 32, 210, 96, t('Command Data Record', 'Registro Command'), ['{ kind, actorId,', '  payload, priorState,', '  tick }', t('Pooled / zero alloc', 'Em pool / zero alloc')], true)}
+        ${arr(410, 56, 462, 42, true)}${arr(410, 80, 462, 84)}${arr(410, 104, 462, 126)}
+        ${box(464, 20, 202, 38, 'execute(actor)', t('Mutates world state', 'Aplica no ator'), true)}
+        ${box(464, 66, 202, 38, 'undo()', t('Restores priorState', 'Restaura priorState'))}
+        ${box(464, 112, 202, 38, 'serialize()', t('Replay, net, GPU queue', 'Replay, rede, fila GPU'))}
+      `);
+
+    case 'flyweight':
+      return wrap(185, t('Flyweight splitting shared intrinsic state from compact per-instance extrinsic buffers', 'Flyweight separando estado intrinseco compartilhado de buffers extrinsecos por instancia'), `
+        ${lbox(12, 22, 250, 136, t('Intrinsic State (Stored 1x)', 'Estado Intrinseco (1 copia)'), [
+          t('Shared Mesh Geometry (VBO)', 'Malha Base Compartilhada'),
+          t('Shared Material + ASTC Atlas', 'Material + Atlas ASTC'),
+          t('Species / Facade Table', 'Tabela de Especies/Fachada'),
+          t('Read-only & immutable', 'Somente leitura e imutavel'),
+        ], true)}
+        ${arr(262, 90, 314, 90, true)}
+        ${lbox(316, 22, 352, 136, t('Extrinsic State (10,000 Instances in 1 Buffer)', 'Estado Extrinseco (10.000 Instancias em 1 Buffer)'), [
+          '#0  [ mat4 | tint | seed | lod ] -> 64 B',
+          '#1  [ mat4 | tint | seed | lod ] -> 64 B',
+          '#2  [ mat4 | tint | seed | lod ] -> 64 B',
+          t('... 1 GPU Instanced Draw Call total!', '... apenas 1 Draw Call instanciado na GPU!'),
+        ])}
+      `);
+
+    case 'observer':
+      return wrap(175, t('Observer pattern notifying decoupled listeners without backward imports', 'Padrao Observer notificando ouvintes desacoplados sem imports reversos'), `
+        ${lbox(16, 40, 210, 90, t('Subject (Physics / World)', 'Sujeito (Fisica / Mundo)'), [
+          t('Zero imports of UI/Audio', 'Zero import de UI/Audio'),
+          'emit(EVENT_LANDED, data)',
+          t('Unregister on dispose()', 'Remover no dispose()'),
+        ], true)}
+        ${arr(226, 65, 318, 38, true)}${arr(226, 85, 318, 86, true)}${arr(226, 105, 318, 134, true)}
+        ${box(320, 18, 165, 40, t('Audio Listener', 'Ouvinte de Audio'), t('Plays footstep', 'Toca passo'))}
+        ${box(320, 66, 165, 40, t('HUD / Achievements', 'HUD / Conquistas'), t('Updates badge', 'Atualiza placa'))}
+        ${box(320, 114, 165, 40, t('VFX / Occluders', 'VFX / Oclusores'), t('Spawns dust / dirty', 'Poeira / dirty'))}
+        ${lbox(504, 34, 164, 102, t('Gotcha Guard', 'Cuidado'), [
+          t('Remove listeners', 'Remover ouvintes'),
+          t('on unload to', 'ao descarregar'),
+          t('prevent closure', 'para nao vazar'),
+          t('memory leaks!', 'memoria!'),
+        ])}
+      `);
+
+    case 'prototype':
+      return wrap(170, t('Prototype cloning and data delegation templates', 'Clonagem de Prototipo e delegacao por dados'), `
+        ${lbox(14, 24, 210, 116, t('Base Prototype (JSON)', 'Prototipo Base (JSON)'), [
+          'id: "colonial_house"',
+          'floors: 1, roof: "clay"',
+          'wallFinish: "stucco"',
+          'windowRatio: 0.28',
+        ], true)}
+        ${arr(224, 62, 276, 52, true)}${arr(224, 102, 276, 112, true)}
+        ${lbox(278, 18, 182, 62, t('Variant A (Override)', 'Variante A (Sobrescreve)'), ['proto: "colonial_house"', 'floors: 2, tint: #d9b'])}
+        ${lbox(278, 90, 182, 62, t('Variant B (Override)', 'Variante B (Sobrescreve)'), ['proto: "colonial_house"', 'roof: "metal", wear: 0.7'])}
+        ${arr(460, 49, 502, 75)}${arr(460, 121, 502, 95)}
+        ${box(504, 48, 164, 70, t('Shared Assets', 'Ativos Compart.'), t('Clone refs, never buffers', 'Clona refs, nao buffers'), true)}
+      `);
+
+    case 'singleton':
+      return wrap(170, t('Why global Singletons tangle code versus explicit dependency injection', 'Por que Singletons globais acoplam o codigo vs injecao explicita'), `
+        ${lbox(14, 20, 290, 130, t('AVOID: Hidden Global Singleton', 'EVITAR: Singleton Global Oculto'), [
+          'Audio.get()  <-- Physics, UI, AI, Net',
+          t('Hidden coupling across every module', 'Acoplamento oculto em todo modulo'),
+          t('Breaks parallel tests & workers', 'Quebra testes paralelos e workers'),
+          t('Survives WebGL context reset!', 'Sobrevive a reset de contexto!'),
+        ])}
+        ${arr(306, 85, 356, 85, true)}
+        ${lbox(358, 20, 310, 130, t('PREFER: Explicit Injection / Context', 'PREFERIR: Injecao Explicita / Contexto'), [
+          'createWorld({ audio, light, clock })',
+          t('Every dependency visible in signature', 'Dependencia explicita na assinatura'),
+          t('Trivial headless Node tests (Null impl)', 'Teste headless facil (servico nulo)'),
+          t('Clean teardown on scene reload', 'Descarte limpo ao recarregar cena'),
+        ], true)}
+      `);
+
+    case 'state':
+      return wrap(175, t('Hierarchical Finite State Machine with clean enter and exit transitions', 'Maquina de Estados Finitos com entradas e saidas limpas'), `
+        ${box(14, 58, 112, 48, 'UNLOADED', t('0 B VRAM', '0 B VRAM'))}
+        ${arr(126, 82, 152, 82, true)}
+        ${box(154, 58, 118, 48, 'FETCHING', t('AbortController', 'AbortController'))}
+        ${arr(272, 82, 298, 82, true)}
+        ${box(300, 58, 122, 48, 'UPLOADING', t('Sliced <=2ms', 'Fatiado <=2ms'), true)}
+        ${arr(422, 82, 448, 82, true)}
+        ${box(450, 58, 116, 48, 'RESIDENT', t('Visible + Fade', 'Visivel + Fade'), true)}
+        ${arr(566, 82, 592, 82)}
+        ${box(594, 58, 76, 48, 'EVICT', 'dispose()')}
+        <path d="M 632 106 L 632 142 L 70 142 L 70 112" fill="none" stroke="var(--muted-foreground)" stroke-width="1.3" stroke-dasharray="4 3"/>
+        <polygon points="70,106 66,113 74,113" fill="var(--muted-foreground)"/>
+        ${tag(340, 26, t('Every transition runs onExit() -> onEnter() (no orphan timers or leaked buffers)', 'Cada transicao roda onExit() -> onEnter() (sem timers orfaos nem buffers vazados)'), true, 'middle')}
+        ${tag(350, 160, t('Cancel / Evict returns deterministically to UNLOADED', 'Cancelamento / Descarte volta de forma deterministica para UNLOADED'), false, 'middle')}
+      `);
+
+    case 'double-buffer':
+      return wrap(170, t('Double Buffer atomic swap preventing partial frame artifacts', 'Double Buffer com troca atomica evitando quadros pela metade'), `
+        ${lbox(16, 22, 210, 108, t('Buffer A (Read / Display)', 'Buffer A (Leitura / Tela)'), [
+          t('GPU / Reader reads complete', 'GPU / Leitor le quadro'),
+          t('consistent frame N', 'completo e estavel N'),
+          t('Never mutated mid-scan', 'Nunca alterado no meio'),
+        ], true)}
+        ${lbox(254, 22, 210, 108, t('Buffer B (Write / Next)', 'Buffer B (Escrita / Proximo)'), [
+          t('CPU / Worker builds frame N+1', 'CPU / Worker monta N+1'),
+          t('Or multi-frame shadow slice', 'Ou sombra em varios frames'),
+          t('Hidden until 100% ready', 'Oculto ate estar 100% pronto'),
+        ])}
+        ${arr(226, 62, 252, 62, true)}${arr(252, 92, 226, 92, true)}
+        ${box(494, 40, 174, 72, t('Atomic Pointer Swap', 'Troca Atomica (O(1))'), t('0-cost ref flip at sync', 'Inverte refs no sync'), true)}
+        ${arr(464, 76, 492, 76, true)}
+        ${tag(340, 152, t('Used in framebuffers, TAA history, sliced shadow maps & worker handoffs', 'Usado em framebuffers, historico TAA, shadow maps fatiados e workers'), false, 'middle')}
+      `);
+
+    case 'game-loop':
+      return wrap(175, t('Fixed-timestep accumulator game loop with interpolated rendering', 'Game Loop de passo fixo com acumulador e renderizacao interpolada'), `
+        ${tag(14, 20, t('FIXED SIMULATION TICKS (dt = 16.67 ms — deterministic at 30 / 60 / 144 Hz)', 'PASSOS FIXOS DE SIMULACAO (dt = 16,67 ms — deterministico em 30 / 60 / 144 Hz)'), true)}
+        <line x1="20" y1="68" x2="660" y2="68" stroke="var(--border)" stroke-width="2"/>
+        ${[50, 170, 290, 410, 530, 640].map((x, i) => `
+          <line x1="${x}" y1="50" x2="${x}" y2="86" stroke="var(--link)" stroke-width="2"/>
+          <text x="${x}" y="102" text-anchor="middle" font-size="10.5" font-family="var(--mono)" fill="var(--link)">t${i}</text>
+        `).join('')}
+        ${[122, 260, 382, 488, 595].map(x => `<circle cx="${x}" cy="68" r="5" fill="var(--foreground)"/>`).join('')}
+        ${tag(340, 42, t('Circles = Variable Render Frames -> render(lerp(prev, curr, lag / FIXED_DT))', 'Circulos = Quadros Variaveis -> render(lerp(prev, curr, lag / FIXED_DT))'), false, 'middle')}
+        ${box(24, 118, 296, 42, t('Clamp frameTime <= 0.1s', 'Limitar frameTime <= 0,1s'), t('Prevents spiral of death on tab switch', 'Evita espiral da morte ao trocar aba'))}
+        ${box(356, 118, 304, 42, t('Idle Throttling / Frame Budget', 'Reducao em Repouso / Orcamento'), t('Saves battery & caps upload ms/frame', 'Poupa bateria e limita upload ms/frame'), true)}
+      `);
+
+    case 'update-method':
+      return wrap(170, t('Comparing polymorphic per-entity update against cache-friendly batched subsystem updates', 'Comparacao entre update polimorfico por entidade e updates em lote por subsistema'), `
+        ${lbox(14, 20, 292, 128, t('SLOW: Polymorphic Entity Loop', 'LENTO: Loop Polimorfico por Entidade'), [
+          'for (e of entities) e.update(dt);',
+          t('Virtual dispatch + random heap jumps', 'Dispatch virtual + saltos na heap'),
+          t('Order bugs between A -> B -> A', 'Bugs de ordem entre A -> B -> A'),
+          t('Cache misses on every object', 'Cache miss em cada objeto'),
+        ])}
+        ${arr(306, 84, 354, 84, true)}
+        ${lbox(356, 20, 310, 128, t('FAST: Phased Batched Subsystems', 'RAPIDO: Fases em Lote por Subsistema'), [
+          '1. physics.stepAll(FIXED_DT)',
+          '2. animation.evalAll(dt)',
+          '3. culling.gatherVisible(eye)',
+          '4. renderer.submitBatches()',
+        ], true)}
+      `);
+
+    case 'bytecode':
+      return wrap(175, t('Safe stack-based Bytecode VM executing data-driven game rules', 'VM de Bytecode em pilha executando regras orientadas a dados com seguranca'), `
+        ${lbox(14, 24, 178, 122, t('Author / LLM Recipe', 'Receita / LLM'), [
+          'PUSH_TARGET self',
+          'PUSH_NUM 25',
+          'ADD_HEALTH',
+          'PLAY_FX "heal"',
+          t('Data, not native code', 'Dados, nao codigo nativo'),
+        ])}
+        ${arr(192, 85, 232, 85, true)}
+        ${lbox(234, 24, 218, 122, t('Bytecode Stack VM', 'VM de Pilha (Bytecode)'), [
+          'switch (op = code[ip++])',
+          t('Operand Stack [self, 25]', 'Pilha de Operandos [self, 25]'),
+          t('Instruction gas cap <= 256', 'Limite de ops <= 256'),
+          t('100% sandboxed, hot-reload', '100% isolada, hot-reload'),
+        ], true)}
+        ${arr(452, 85, 490, 85, true)}
+        ${box(492, 46, 174, 78, t('Engine Primitives', 'Primitivas do Motor'), t('Whitelisted verbs only', 'So verbos permitidos'))}
+      `);
+
+    case 'subclass-sandbox':
+      return wrap(175, t('Subclass Sandbox isolating gameplay behaviors behind protected engine primitives', 'Subclass Sandbox isolando comportamentos atras de primitivas protegidas'), `
+        ${box(14, 22, 152, 40, t('Behavior A', 'Comportamento A'), t('Calls sandbox only', 'Chama so sandbox'))}
+        ${box(14, 70, 152, 40, t('Behavior B', 'Comportamento B'), t('Zero engine imports', 'Zero import do motor'))}
+        ${box(14, 118, 152, 40, t('LLM / Mod Script', 'Script LLM / Mod'), t('Narrow safe surface', 'Superficie segura'))}
+        ${arr(166, 42, 222, 78, true)}${arr(166, 90, 222, 90, true)}${arr(166, 138, 222, 102, true)}
+        ${lbox(224, 28, 222, 124, t('Sandbox Base (12-20 Verbs)', 'Base Sandbox (12-20 Verbos)'), [
+          'moveTo() · spawnPooled()',
+          'playSound() · emitVfx()',
+          'queryRadius() · pushEvent()',
+          t('All engine coupling lives here', 'Todo acoplamento mora aqui'),
+        ], true)}
+        ${arr(446, 90, 486, 90, true)}
+        ${box(488, 34, 178, 112, t('Engine Subsystems', 'Subsistemas do Motor'), t('Audio, Physics, VFX, Pools', 'Audio, Fisica, VFX, Pools'))}
+      `);
+
+    case 'type-object':
+      return wrap(175, t('Type Object replacing deep class hierarchies with shared archetype data', 'Type Object substituindo heranca profunda por dados de arquetipo'), `
+        ${lbox(14, 22, 240, 126, t('Archetype Table (Type Objects)', 'Tabela de Arquetipos (Type Objects)'), [
+          'grid60  { floors:6, bay:4.2 }',
+          'deco30  { floors:3, crown:1 }',
+          'oakTree { height:12, leaf:2 }',
+          t('Loaded from JSON / Schema', 'Carregado de JSON / Schema'),
+        ], true)}
+        ${arr(254, 62, 314, 52, true)}${arr(254, 92, 314, 92, true)}${arr(254, 122, 314, 132, true)}
+        ${box(316, 26, 166, 40, t('Instance #1', 'Instancia #1'), 'typeId = grid60, pos')}
+        ${box(316, 72, 166, 40, t('Instance #2', 'Instancia #2'), 'typeId = grid60, pos')}
+        ${box(316, 118, 166, 40, t('Instance #3', 'Instancia #3'), 'typeId = oakTree, pos')}
+        ${lbox(500, 34, 168, 104, t('1 Generic Class', '1 Classe Generica'), [
+          t('0 copy-paste subclasses', '0 subclasses repetidas'),
+          t('New content = 1 JSON', 'Novo conteudo = 1 JSON'),
+          t('Validated at build', 'Validado no build'),
+        ])}
+      `);
+
+    case 'component':
+      return wrap(175, t('Component composition splitting monolithic entities into orthogonal domain slices', 'Composicao por Componentes dividindo entidades monoliticas em dominios ortogonais'), `
+        ${box(14, 58, 120, 56, t('Entity ID #42', 'Entidade ID #42'), t('Just an integer!', 'Apenas um inteiro!'), true)}
+        ${arr(134, 72, 198, 42, true)}${arr(134, 86, 198, 86, true)}${arr(134, 100, 198, 130, true)}
+        ${box(200, 20, 180, 40, t('Transform Array', 'Array Transform'), 'pos[42], rot[42]')}
+        ${box(200, 66, 180, 40, t('Physics / Collider', 'Fisica / Colisor'), 'vel[42], aabb[42]')}
+        ${box(200, 112, 180, 40, t('Render / Visual', 'Render / Visual'), 'meshId[42], lod[42]')}
+        ${arr(380, 40, 434, 40)}${arr(380, 86, 434, 86)}${arr(380, 132, 434, 132)}
+        ${lbox(436, 20, 232, 132, t('Pure Domain Systems', 'Sistemas Puros de Dominio'), [
+          t('Small files fit LLM context', 'Arquivos curtos cabem no LLM'),
+          t('Zero cross-domain imports', 'Zero import cruzado'),
+          t('Unload visual != lose physics', 'Descarrega visual != fisica'),
+          t('Ready for SoA & Workers', 'Pronto para SoA e Workers'),
+        ], true)}
+      `);
+
+    case 'event-queue':
+      return wrap(175, t('Ring-buffer Event Queue with coalescing and per-frame budget draining', 'Fila de Eventos em ring buffer com coalescencia e drenagem por orcamento'), `
+        ${box(12, 26, 134, 42, t('Producers', 'Produtores'), t('Camera / Physics', 'Camera / Fisica'))}
+        ${box(12, 84, 134, 42, t('Duplicates', 'Duplicados'), t('Coalesced -> 1x', 'Mesclados -> 1x'))}
+        ${arr(146, 47, 192, 68, true)}${arr(146, 105, 192, 88, true)}
+        <rect x="194" y="34" width="246" height="86" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.5"/>
+        ${tag(317, 54, t('FIXED RING BUFFER (head -> tail)', 'RING BUFFER FIXO (head -> tail)'), true, 'middle')}
+        ${[0, 1, 2, 3, 4, 5].map(i => `<rect x="${206 + i * 37}" y="64" width="33" height="28" rx="3" fill="${i < 4 ? 'var(--secondary)' : 'var(--panel)'}" stroke="${i < 4 ? 'var(--link)' : 'var(--border)'}"/><text x="${222 + i * 37}" y="82" text-anchor="middle" font-size="10" font-family="var(--mono)" fill="var(--foreground)">${i < 4 ? 'E' + (i + 1) : '--'}</text>`).join('')}
+        ${tag(317, 110, t('0 allocs · cancel stale · priority sort', '0 allocs · cancela obsoletos · prioridade'), false, 'middle')}
+        ${arr(440, 77, 482, 77, true)}
+        ${lbox(484, 34, 184, 86, t('Budgeted Consumer', 'Consumidor c/ Teto'), [
+          t('Drain while ms < 2.0', 'Drena ate ms < 2.0'),
+          t('Cap GPU uploads/frame', 'Limita uploads/frame'),
+          t('Next frame resumes', 'Continua no proximo'),
+        ])}
+        ${tag(340, 152, t('Decouples WHEN work is requested from WHEN the frame budget can pay for it', 'Desacopla QUANDO o trabalho surge de QUANDO o orcamento do quadro pode paga-lo'), false, 'middle')}
+      `);
+
+    case 'service-locator':
+      return wrap(170, t('Service Locator swapping real, logged and Null services without changing callers', 'Service Locator trocando servico real, logado e nulo sem alterar chamadores'), `
+        ${box(14, 54, 144, 58, t('Gameplay Code', 'Codigo de Jogo'), t('Calls interface only', 'Chama so interface'))}
+        ${arr(158, 83, 214, 83, true)}
+        ${box(216, 54, 154, 58, t('Service Locator', 'Service Locator'), t('Returns active impl', 'Devolve impl ativa'), true)}
+        ${arr(370, 68, 444, 38, true)}${arr(370, 83, 444, 84)}${arr(370, 98, 444, 130)}
+        ${box(446, 18, 220, 38, t('Production Audio / Telemetry', 'Audio / Telemetria Real'), t('Live WebAudio / HUD', 'WebAudio / HUD ao vivo'), true)}
+        ${box(446, 65, 220, 38, t('Decorator (Logged / Timed)', 'Decorador (Log / Tempo)'), t('Wraps calls for profiling', 'Envolve para perfilar'))}
+        ${box(446, 112, 220, 38, t('Null Service (No-Op)', 'Servico Nulo (No-Op)'), t('Headless CI & Node tests', 'Testes headless / CI'))}
+      `);
+
+    case 'data-locality':
+      return wrap(190, t('64-byte CPU cache line utilization comparing AoS pointer chasing versus SoA hot arrays', 'Uso da linha de cache de 64B comparando AoS com saltos de ponteiro versus SoA contiguo'), `
+        ${tag(14, 18, t('SLOW · AoS (1 object fills 64B cache line — 75% cold wasted bytes)', 'LENTO · AoS (1 objeto ocupa linha de 64B — 75% desperdicado com dados frios)'))}
+        <rect x="14" y="26" width="652" height="40" rx="4" fill="var(--panel)" stroke="var(--border)"/>
+        <rect x="20" y="32" width="136" height="28" rx="3" fill="var(--destaque)" stroke="var(--link)"/><text x="88" y="50" text-anchor="middle" font-size="11" font-family="var(--mono)" fill="var(--link)">x,y,z,r (16B hot)</text>
+        <rect x="162" y="32" width="160" height="28" rx="3" fill="var(--secondary)" stroke="var(--border)"/><text x="242" y="50" text-anchor="middle" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">name* (cold)</text>
+        <rect x="328" y="32" width="162" height="28" rx="3" fill="var(--secondary)" stroke="var(--border)"/><text x="409" y="50" text-anchor="middle" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">mesh* (cold)</text>
+        <rect x="496" y="32" width="164" height="28" rx="3" fill="var(--secondary)" stroke="var(--border)"/><text x="578" y="50" text-anchor="middle" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">meta / pad (cold)</text>
+
+        ${tag(14, 96, t('FAST · SoA Hot Float32Array (4 spheres packed in ONE 64B line — 100% hit)', 'RAPIDO · SoA Float32Array Quente (4 esferas em UMA linha de 64B — 100% util)'), true)}
+        <rect x="14" y="104" width="652" height="40" rx="4" fill="var(--panel)" stroke="var(--link)" stroke-width="1.4"/>
+        ${[0, 1, 2, 3].map(i => `<rect x="${20 + i * 161}" y="110" width="155" height="28" rx="3" fill="var(--destaque)" stroke="var(--link)"/><text x="${97 + i * 161}" y="128" text-anchor="middle" font-size="11" font-family="var(--mono)" fill="var(--link)">#${i} x,y,z,r (16B)</text>`).join('')}
+        ${tag(340, 168, t('Keep active items packed at [0..activeCount-1] via swap-and-pop on removal', 'Mantenha itens ativos compactados em [0..activeCount-1] com swap-and-pop'), false, 'middle')}
+      `);
+
+    case 'dirty-flag':
+      return wrap(170, t('Dirty Flag deferring expensive world-matrix and culling recomputation until inputs actually change', 'Dirty Flag adiando recomputacao cara de matrizes e culling ate a entrada mudar'), `
+        ${box(14, 24, 154, 48, t('Input Mutation', 'Mudanca na Entrada'), t('Move / Rotate / Edit', 'Mover / Girar / Editar'))}
+        ${arr(168, 48, 206, 48, true)}
+        ${box(208, 24, 140, 48, 'version++', t('Mark dirty = true', 'Marca dirty = true'), true)}
+        ${arr(348, 48, 386, 48, true)}
+        ${lbox(388, 18, 278, 126, t('Render / Query Check (Once/Frame)', 'Checagem no Render (1x/Quadro)'), [
+          'if (lastVer === currentVer)',
+          t('  -> Reuse cached result (0 ms!)', '  -> Reusa cache salvo (0 ms!)'),
+          'else',
+          t('  -> Recompute ONCE & clear flag', '  -> Recalcula 1x e limpa flag'),
+        ], true)}
+        ${box(14, 96, 334, 48, t('50 mutations in 1 frame = 1 rebuild', '50 mudancas no mesmo frame = 1 calculo'), t('Static camera / TAA settle = 0 rebuilds', 'Camera parada / TAA = 0 recalculos'))}
+      `);
+
+    case 'object-pool':
+      return wrap(175, t('Object Pool preallocated slots with O(1) intrusive free list and zero GC', 'Object Pool com slots pre-alocados, free list O(1) e zero GC'), `
+        ${tag(14, 20, t('PREALLOCATED CONTIGUOUS POOL (size N allocated once at startup)', 'POOL CONTIGUO PRE-ALOCADO (tamanho N alocado 1x na abertura)'), true)}
+        ${[0, 1, 2, 3, 4, 5, 6, 7].map(i => {
+          const used = [0, 1, 3, 5, 6].includes(i);
+          return `<rect x="${14 + i * 82}" y="32" width="76" height="52" rx="4" fill="${used ? 'var(--destaque)' : 'var(--secondary)'}" stroke="${used ? 'var(--link)' : 'var(--border)'}"/>
+            <text x="${52 + i * 82}" y="53" text-anchor="middle" font-size="11" font-family="var(--mono)" font-weight="650" fill="${used ? 'var(--link)' : 'var(--muted-foreground)'}">#${i}</text>
+            <text x="${52 + i * 82}" y="71" text-anchor="middle" font-size="10" fill="var(--muted-foreground)">${used ? t('ACTIVE', 'ATIVO') : t('FREE', 'LIVRE')}</text>`;
+        }).join('')}
+        ${box(14, 104, 316, 52, t('Intrusive Free List: head -> #2 -> #4 -> #7', 'Free List Intrusiva: head -> #2 -> #4 -> #7'), t('Acquire / Release in O(1) — zero heap allocs', 'Adquirir / Soltar em O(1) — zero alocacao'), true)}
+        ${box(350, 104, 316, 52, t('Reset + Generation Counter', 'Reset + Contador de Geracao'), t('Stops stale handles from reusing old slots', 'Impede handles antigos lerem slot novo'))}
+      `);
+
+    case 'spatial-partition':
+      return wrap(185, t('Spatial Partition uniform 2D grid rejecting 90 percent of off-frustum cells', 'Particao Espacial em grade 2D descartando 90 por cento das celulas fora do frustum'), `
+        ${tag(14, 18, t('2D SPATIAL GRID (Frustum tests cells first, then objects inside hit cells)', 'GRADE ESPACIAL 2D (Frustum testa celulas primeiro, depois so os objetos dentro)'), true)}
+        ${Array.from({ length: 4 }, (_, r) => Array.from({ length: 6 }, (_, c) => {
+          const hit = (r === 1 || r === 2) && (c === 2 || c === 3 || c === 4);
+          return `<rect x="${16 + c * 54}" y="${28 + r * 34}" width="50" height="30" rx="3" fill="${hit ? 'var(--destaque)' : 'var(--secondary)'}" stroke="${hit ? 'var(--link)' : 'var(--border)'}"/>
+            <text x="${41 + c * 54}" y="${47 + r * 34}" text-anchor="middle" font-size="9.5" font-family="var(--mono)" fill="${hit ? 'var(--link)' : 'var(--muted-foreground)'}">${hit ? t('HIT', 'OK') : '·'}</text>`;
+        }).join('')).join('')}
+        <polygon points="116,96 290,52 290,140" fill="none" stroke="var(--link)" stroke-width="1.6" stroke-dasharray="4 3"/>
+        ${lbox(364, 28, 304, 134, t('Choose Structure by Distribution', 'Escolha pelo Padrao de Dados'), [
+          t('Uniform Grid : uniform density (city)', 'Grade Uniforme: densidade regular'),
+          t('Quad/Octree  : clustered density', 'Quad/Octree   : objetos agrupados'),
+          t('BVH          : tight raycast / 3D', 'BVH           : raycast / malhas 3D'),
+          t('Result: O(N) -> O(visible cells)', 'Resultado: O(N) -> O(celulas visiveis)'),
+        ], true)}
+      `);
+
+    // ── GAME ENGINE ARCHITECTURE (16 CHAPTERS) ──
+    case 'arquitetura-runtime':
+      return wrap(205, t('Layered runtime game engine architecture from hardware up to game logic', 'Arquitetura em camadas de um motor de jogo do hardware ate o gameplay'), `
+        ${box(14, 12, 652, 30, t('Game-Specific Subsystems (Rules, Camera, AI, HUD)', 'Subsistemas do Jogo (Regras, Camera, IA, HUD)'), '', true)}
+        ${box(14, 48, 652, 30, t('Gameplay Foundation (Entities, World Chunks, Streaming, Events, Scripting)', 'Fundacao de Gameplay (Entidades, Chunks, Streaming, Eventos, Scripting)'))}
+        ${box(14, 84, 158, 34, t('Rendering Engine', 'Renderizacao'), 'GPU / PBR / LOD', true)}
+        ${box(178, 84, 158, 34, t('Collision & Physics', 'Colisao e Fisica'), 'Broadphase / SAT')}
+        ${box(342, 84, 158, 34, t('Animation', 'Animacao'), 'Skinning / ASM')}
+        ${box(506, 84, 160, 34, t('Audio & HID', 'Audio e HID'), '3D DSP / Input')}
+        ${box(14, 124, 322, 32, t('Resource Manager & Async Streaming', 'Resource Manager e Streaming Assincrono'))}
+        ${box(342, 124, 324, 32, t('Core Systems (Allocators, 3D Math, Job System)', 'Nucleo (Alocadores, Math 3D, Job System)'))}
+        ${box(14, 162, 652, 30, t('Platform Layer · OS / Browser · Graphics Drivers · CPU / GPU Hardware', 'Camada de Plataforma · SO / Navegador · Drivers · Hardware CPU / GPU'))}
+      `);
+
+    case 'ferramentas-perfil':
+      return wrap(170, t('Reliable paired A/B profiling discipline on target hardware', 'Disciplina de profiling pareado A/B no hardware alvo'), `
+        ${box(14, 28, 146, 56, t('1. Release Build', '1. Build Release'), t('Never profile Debug!', 'Nunca medir Debug!'))}
+        ${arr(160, 56, 186, 56, true)}
+        ${box(188, 28, 150, 56, t('2. Fixed Route', '2. Rota Fixa'), t('Same camera & seed', 'Mesma camera/semente'))}
+        ${arr(338, 56, 364, 56, true)}
+        ${box(366, 28, 144, 56, t('3. Paired A/B', '3. Pareado A/B'), t('A-B-A-B alternating', 'Alternando A-B-A-B'), true)}
+        ${arr(510, 56, 536, 56, true)}
+        ${box(538, 28, 130, 56, t('4. Gate p95/MB', '4. Portao p95/MB'), t('Not avg FPS!', 'Nao FPS medio!'), true)}
+        ${lbox(14, 102, 654, 54, t('Two Profiler Modes', 'Dois Modos de Profiler'), [
+          t('Sampling (low overhead -> find real hotspots)  |  Instrumentation (performance.mark on coarse phases)', 'Amostragem (baixo overhead -> acha hotspot real) | Instrumentacao (performance.mark em fases macro)'),
+        ])}
+      `);
+
+    case 'engenharia-cache':
+      return wrap(185, t('CPU memory hierarchy latency staircase from registers to main RAM', 'Escada de latencia de memoria na CPU dos registradores ate a RAM principal'), `
+        ${tag(14, 18, t('RELATIVE MEMORY ACCESS LATENCY (CPU CYCLES)', 'LATENCIA RELATIVA DE ACESSO NA CPU (CICLOS)'), true)}
+        ${[
+          ['Registers', '~1 cyc', 18, true],
+          ['L1 Cache (32-64 KB)', '~4 cyc', 42, true],
+          ['L2 Cache (256-512 KB)', '~12 cyc', 86, false],
+          ['L3 Cache (8-32 MB)', '~40 cyc', 175, false],
+          ['Main RAM (Cache Miss!)', '~250 cyc', 440, false],
+        ].map(([name, cyc, w, hi], i) => `
+          <text x="14" y="${46 + i * 28}" font-size="11" font-family="var(--mono)" fill="var(--foreground)">${name}</text>
+          <rect x="190" y="${33 + i * 28}" width="${w}" height="18" rx="3" fill="${hi ? 'var(--link)' : 'var(--secondary)'}" stroke="${hi ? 'var(--link)' : 'var(--border)'}"/>
+          <text x="${198 + w}" y="${46 + i * 28}" font-size="10.5" font-family="var(--mono)" fill="${hi ? 'var(--link)' : 'var(--muted-foreground)'}">${cyc}</text>
+        `).join('')}
+        ${tag(14, 175, t('1 RAM cache miss wastes ~250 cycles — pack vertices (~24-28B) & stream linearly', '1 cache miss na RAM custa ~250 ciclos — compacte vertices (~24-28B) e leia linearmente'))}
+      `);
+
+    case 'matematica-3d':
+      return wrap(175, t('3D coordinate space transform pipeline and frustum plane extraction', 'Cadeia de transformacao de espacos 3D e extracao dos planos do frustum'), `
+        ${box(10, 32, 92, 50, 'Local', 'Model')}
+        ${arr(102, 57, 126, 57, true)}
+        ${box(128, 32, 92, 50, 'World', 'M')}
+        ${arr(220, 57, 244, 57, true)}
+        ${box(246, 32, 92, 50, 'View', 'V')}
+        ${arr(338, 57, 362, 57, true)}
+        ${box(364, 32, 92, 50, 'Clip', 'P · V · M', true)}
+        ${arr(456, 57, 480, 57, true)}
+        ${box(482, 32, 82, 50, 'NDC', '÷ w')}
+        ${arr(564, 57, 588, 57, true)}
+        ${box(590, 32, 80, 50, t('Screen', 'Tela'), 'Viewport', true)}
+        ${lbox(10, 102, 328, 58, t('Normal Matrix & Quaternions', 'Matriz Normal e Quaternios'), ['Normal: (M^-1)^T   |   Rot: q·v·q^-1', t('Check dot(q1,q2) < 0 before SLERP/NLERP', 'Cheque dot(q1,q2) < 0 antes de SLERP/NLERP')])}
+        ${lbox(350, 102, 320, 58, t('Frustum Culling (Gribb-Hartmann)', 'Frustum Culling (Gribb-Hartmann)'), [t('Extract 6 planes directly from P · V', 'Extrai 6 planos direto da matriz P · V'), t('Sphere test = 6 dot products', 'Teste de esfera = 6 produtos escalares')], true)}
+      `);
+
+    case 'sistemas-memoria':
+      return wrap(180, t('Custom lifetime-matched game engine memory allocators eliminating heap fragmentation', 'Alocadores de memoria por tempo de vida eliminando fragmentacao de heap'), `
+        ${tag(14, 18, t('MATCH ALLOCATOR TO OBJECT LIFETIME — NEVER CALL GENERAL HEAP IN TICK()', 'COMBINE O ALOCADOR COM O TEMPO DE VIDA — NUNCA ALOQUE NA HEAP NO TICK()'), true)}
+        ${lbox(14, 28, 206, 134, t('1. Stack / Level Allocator', '1. Stack Allocator (Nivel)'), [
+          t('Push level assets linearly', 'Empilha ativos do nivel'),
+          t('Pop to marker on unload', 'Desempilha no marcador'),
+          t('O(1) alloc · 0 fragments', 'O(1) alloc · 0 fragmentos'),
+          'Double-Ended Stack',
+        ])}
+        ${lbox(236, 28, 208, 134, t('2. Pool + Compaction', '2. Pool + Compactacao'), [
+          t('Fixed block size (O(1))', 'Blocos fixos em O(1)'),
+          t('Intrusive free list', 'Free list intrusiva'),
+          t('Incremental defrag', 'Defrag incremental'),
+          t('Update handles on move', 'Atualiza handles ao mover'),
+        ], true)}
+        ${lbox(460, 28, 206, 134, t('3. Single-Frame Scratch', '3. Scratch de 1 Quadro'), [
+          t('Temp culling/sort arrays', 'Arrays temporarios/sort'),
+          'offset = 0 every frame!',
+          t('Zero free() / zero GC', 'Zero free() / zero GC'),
+          t('Double-Buf for N -> N+1', 'Double-Buf p/ N -> N+1'),
+        ], true)}
+      `);
+
+    case 'recursos-streaming':
+      return wrap(175, t('Offline Asset Conditioning Pipeline feeding runtime Resource Manager and GPU streaming', 'Asset Conditioning Pipeline offline alimentando Resource Manager e streaming na GPU'), `
+        ${tag(14, 18, t('OFFLINE BUILD (CONDITIONING)', 'BUILD OFFLINE (CONDICIONAMENTO)'))}
+        ${tag(264, 18, t('RUNTIME RESOURCE MANAGER (ASYNC)', 'RESOURCE MANAGER EM RUNTIME (ASSINCRONO)'), true)}
+        ${box(14, 30, 102, 54, t('DCC Source', 'Fonte DCC'), 'PNG/OBJ/JSON')}
+        ${arr(116, 57, 140, 57)}
+        ${box(142, 30, 104, 54, t('Condition', 'Condicionar'), 'ASTC/Bin/Hash')}
+        ${arr(246, 57, 270, 57, true)}
+        ${box(272, 30, 104, 54, t('Async I/O', 'I/O Assinc.'), t('Priority queue', 'Fila prioridade'), true)}
+        ${arr(376, 57, 400, 57, true)}
+        ${box(402, 30, 126, 54, t('GUID Registry', 'Registry GUID'), t('1 copy + RefCount', '1 copia + RefCount'), true)}
+        ${arr(528, 57, 552, 57, true)}
+        ${box(554, 30, 114, 54, t('GPU Sliced', 'GPU Fatiado'), 'dispose(ref=0)')}
+        ${lbox(14, 102, 654, 56, t('Golden Rules', 'Regras de Ouro'), [
+          t('Free CPU ArrayBuffer after GPU upload  ·  Cancel stale AbortController fetches  ·  Enforce hard VRAM LRU ceiling', 'Liberar ArrayBuffer apos upload GPU · Cancelar fetches obsoletos · Impor teto rigido de VRAM por LRU'),
+        ])}
+      `);
+
+    case 'loop-multiprocessamento':
+      return wrap(185, t('Comparing unbalanced one-thread-per-subsystem against a work-stealing Job System', 'Comparacao entre uma thread por subsistema e um Job System com balanceamento'), `
+        ${tag(14, 18, t('UNBALANCED · 1 Thread per Subsystem (fast cores sit idle)', 'DESBALANCEADO · 1 Thread por Subsistema (nucleos ociosos)'))}
+        <rect x="14" y="26" width="380" height="22" rx="3" fill="var(--secondary)" stroke="var(--border)"/><text x="204" y="41" text-anchor="middle" font-size="10.5" font-family="var(--mono)" fill="var(--foreground)">Render Thread (14 ms bottleneck)</text>
+        <rect x="14" y="52" width="110" height="22" rx="3" fill="var(--secondary)" stroke="var(--border)"/><text x="69" y="67" text-anchor="middle" font-size="10" font-family="var(--mono)" fill="var(--muted-foreground)">Physics 4ms</text>
+        <rect x="128" y="52" width="266" height="22" rx="3" fill="none" stroke="var(--border)" stroke-dasharray="3 3"/><text x="261" y="67" text-anchor="middle" font-size="10" font-family="var(--mono)" fill="var(--muted-foreground)">IDLE waiting on Render...</text>
+
+        ${tag(14, 98, t('BALANCED · Work-Stealing Job System + Zero-Copy Transferables', 'BALANCEADO · Job System + Transferables Zero-Copy'), true)}
+        ${['W1', 'W2', 'W3'].map((w, r) => {
+          const jobs = [['ChunkA', 'Cull', 'Mesh1'], ['ChunkB', 'Decode', 'LOD'], ['Plants', 'Mesh2', 'Shadow']][r];
+          return `<text x="14" y="${123 + r * 24}" font-size="11" font-family="var(--mono)" font-weight="700" fill="var(--link)">${w}</text>` +
+            jobs.map((j, c) => `<rect x="${44 + c * 145}" y="${108 + r * 24}" width="140" height="20" rx="3" fill="var(--destaque)" stroke="var(--link)"/><text x="${114 + c * 145}" y="${122 + r * 24}" text-anchor="middle" font-size="10" font-family="var(--mono)" fill="var(--foreground)">${j}</text>`).join('');
+        }).join('')}
+        ${lbox(494, 104, 174, 72, t('Web / Mobile Note', 'Nota Web / Mobile'), [t('Pad 64B (false share)', 'Padding 64B'), t('1 lean worker on iOS', '1 worker leve no iOS')])}
+      `);
+
+    case 'entrada-hid':
+      return wrap(170, t('HID pipeline from raw hardware signals through scaled radial dead zones and contexts to logical actions', 'Pipeline HID do sinal bruto passando por zona morta radial e contextos ate acoes logicas'), `
+        ${box(12, 34, 128, 60, t('Raw Hardware', 'Hardware Bruto'), t('Keys / Touch / Pad', 'Teclas/Toque/Pad'))}
+        ${arr(140, 64, 168, 64, true)}
+        ${box(170, 34, 154, 60, t('Dead Zone & Filter', 'Zona Morta e Filtro'), t('Radial + exp(-k*dt)', 'Radial + exp(-k*dt)'), true)}
+        ${arr(324, 64, 352, 64, true)}
+        ${box(354, 34, 144, 60, t('Context Stack', 'Pilha de Contexto'), t('Menu / Walk / Orbit', 'Menu / Rua / Aereo'))}
+        ${arr(498, 64, 526, 64, true)}
+        ${box(528, 34, 140, 60, t('Logical Actions', 'Acoes Logicas'), t('Move / Pick / Jump', 'Mover / Tocar / Pular'), true)}
+        ${tag(340, 134, t('Edge flags (down / wentDown / wentUp) buffered across fixed ticks so fast taps never drop', 'Bordas (down / wentDown / wentUp) salvas entre passos fixos para nao perder toques curtos'), false, 'middle')}
+      `);
+
+    case 'depuracao-profiling':
+      return wrap(175, t('In-game observability architecture combining telemetry HUD, memory buckets and debug draw', 'Arquitetura de observabilidade unindo HUD de telemetria, baldes de memoria e desenho de debug'), `
+        ${lbox(14, 20, 212, 134, t('Live Telemetry HUD (?perf=1)', 'HUD de Telemetria (?perf=1)'), [
+          'FPS  60  | p95  12.4 ms',
+          'CPU 4.1ms | GPU  7.8 ms',
+          'Calls: 64 | Tris: 185k',
+          'Slots: 42 / 96 active',
+        ], true)}
+        ${lbox(240, 20, 204, 134, t('VRAM & Heap Buckets', 'Baldes VRAM e Heap'), [
+          'Textures   :  38 MB',
+          'Geometry   :  24 MB',
+          'Targets    :  18 MB',
+          'JS Heap    :  62 MB',
+        ])}
+        ${lbox(458, 20, 208, 134, t('Visual Debug Channels', 'Canais Visuais de Debug'), [
+          t('Wireframe AABBs & Frusta', 'AABBs e Frustum aramado'),
+          t('Chunk streaming heatmap', 'Mapa de aneis de chunks'),
+          t('Clay / Overdraw modes', 'Modos cinza / Overdraw'),
+          t('0 runtime cost when off', '0 custo quando desligado'),
+        ], true)}
+      `);
+
+    case 'motor-renderizacao':
+      return wrap(200, t('End-to-end Application Stage and GPU Rasterization Pipeline with Early-Z and PBR', 'Pipeline completo do Estagio de Aplicacao ate a Rasterizacao na GPU com Early-Z e PBR'), `
+        ${tag(14, 18, t('APPLICATION STAGE (CPU — CULLING & BATCHING)', 'ESTAGIO DE APLICACAO (CPU — CULLING E LOTE)'), true)}
+        ${box(14, 26, 118, 46, t('Spatial Grid', 'Grade Espacial'), t('Frustum cull', 'Frustum cull'))}
+        ${arr(132, 49, 152, 49, true)}
+        ${box(154, 26, 126, 46, t('Occlusion', 'Oclusao'), t('PVS / Horizon', 'PVS / Horizonte'))}
+        ${arr(280, 49, 300, 49, true)}
+        ${box(302, 26, 146, 46, t('LOD + State Sort', 'LOD + Ordem'), t('Opaque front->back', 'Opacos frente->tras'), true)}
+        ${arr(448, 49, 468, 49, true)}
+        ${box(470, 26, 196, 46, t('Instancing / Multi-Draw', 'Instancing / Multi-Draw'), t('Minimize state switches', 'Menos trocas de estado'), true)}
+
+        ${arr(568, 72, 568, 102, true)}
+
+        ${tag(14, 98, t('GPU HARDWARE PIPELINE (REVERSED-Z + EARLY-Z + ASTC)', 'PIPELINE DA GPU (REVERSED-Z + EARLY-Z + ASTC)'), true)}
+        ${box(14, 108, 118, 50, 'Vertex Shader', t('24-28B packed', '24-28B compacto'))}
+        ${arr(132, 133, 152, 133, true)}
+        ${box(154, 108, 122, 50, 'Early-Z / Hi-Z', t('Skip hidden px!', 'Pula px oculto!'), true)}
+        ${arr(276, 133, 296, 133, true)}
+        ${box(298, 108, 174, 50, 'Fragment (PBR/IBL)', t('ASTC tex + CSM shadows', 'ASTC + sombras CSM'))}
+        ${arr(472, 133, 492, 133, true)}
+        ${box(494, 108, 172, 50, 'HDR Post -> sRGB', 'TAA · Bloom · ACES', true)}
+        ${tag(340, 184, t('Warning: alpha-test discard breaks Early-Z/HSR on mobile tile GPUs; warm up shaders upfront', 'Aviso: discard quebra Early-Z/HSR em GPUs mobile; pre-compile shaders antes do gameplay'), false, 'middle')}
+      `);
+
+    case 'sistema-animacao':
+      return wrap(175, t('Skeletal animation pipeline from compressed clips through blend trees and IK to GPU skinning', 'Pipeline de animacao esqueletal de clipes comprimidos ate skinning na GPU'), `
+        ${box(12, 30, 118, 54, t('48-bit Clips', 'Clipes 48-bit'), t('Smallest-3 quat', 'Quat menor-3'))}
+        ${arr(130, 57, 152, 57, true)}
+        ${box(154, 30, 134, 54, 'Blend Tree / ASM', t('LERP / Additive', 'LERP / Aditivo'), true)}
+        ${arr(288, 57, 310, 57, true)}
+        ${box(312, 30, 116, 54, 'Local SQT + IK', t('Foot locking', 'Pes no chao'))}
+        ${arr(428, 57, 450, 57, true)}
+        ${box(452, 30, 102, 54, 'Palette K_j', 'M_j · B_j^-1', true)}
+        ${arr(554, 57, 576, 57, true)}
+        ${box(578, 30, 90, 54, 'GPU Skin', 'LBS / DQS')}
+        ${tag(340, 126, t('Throttle pose eval by distance (Animation LOD); use pure vertex shaders for wind & foliage', 'Reduza taxa de pose por distancia (LOD de animacao); use vertex shader puro para vento/folhas'), false, 'middle')}
+      `);
+
+    case 'colisao-fisica':
+      return wrap(180, t('Four-stage collision and raycast funnel from Broadphase to Narrowphase', 'Funil de colisao e raycast em quatro estagios da Broadphase ate Narrowphase'), `
+        ${box(12, 32, 150, 58, t('1. Broadphase', '1. Broadphase'), t('Grid / SAP / BVH', 'Grade / SAP / BVH'), true)}
+        ${arr(162, 61, 184, 61, true)}
+        ${box(186, 32, 138, 58, t('2. Bitmask', '2. Bitmask'), 'cat & mask != 0')}
+        ${arr(324, 61, 346, 61, true)}
+        ${box(348, 32, 140, 58, t('3. Midphase', '3. Midphase'), t('Local tri BVH', 'BVH local tris'))}
+        ${arr(488, 61, 510, 61, true)}
+        ${box(512, 32, 156, 58, t('4. Narrowphase', '4. Narrowphase'), 'Capsule / SAT / GJK', true)}
+        ${lbox(12, 108, 656, 56, t('Dynamics & Stability', 'Dinamica e Estabilidade'), [
+          t('Symplectic Euler / Verlet on fixed dt  ·  CCD sweeps stop tunneling  ·  Sleeping islands skip resting bodies', 'Symplectic Euler / Verlet em dt fixo · Sweeps CCD evitam tunel · Sleeping pula corpos em repouso'),
+        ])}
+      `);
+
+    case 'sistema-audio':
+      return wrap(175, t('3D audio engine architecture from virtual voices through submix buses to master limiter', 'Arquitetura de motor de audio 3D de vozes virtuais e submix buses ate o limitador master'), `
+        ${box(12, 24, 146, 48, t('3D Sources', 'Fontes 3D'), t('HRTF · Occlusion', 'HRTF · Oclusao'))}
+        ${box(12, 84, 146, 48, t('Voice Stealing', 'Roubo de Voz'), t('Virtual -> Physical', 'Virtual -> Fisica'), true)}
+        ${arr(158, 48, 206, 68, true)}${arr(158, 108, 206, 88, true)}
+        ${box(208, 20, 140, 34, 'SFX Bus', t('Pitch +/-4% var', 'Pitch +/-4%'))}
+        ${box(208, 62, 140, 34, t('Ambience Bus', 'Bus Ambiente'), t('Reverb zones', 'Zonas reverb'))}
+        ${box(208, 104, 140, 34, t('Dialog / Music', 'Dialogo / Musica'), t('Sidechain duck', 'Ducking auto'))}
+        ${arr(348, 37, 404, 72, true)}${arr(348, 79, 404, 79, true)}${arr(348, 121, 404, 86, true)}
+        ${box(406, 44, 134, 70, t('Master Mixer', 'Mixer Master'), t('Brickwall Limiter', 'Limitador'), true)}
+        ${arr(540, 79, 570, 79, true)}
+        ${box(572, 44, 96, 70, t('Output', 'Saida'), 'WebAudio')}
+        ${tag(340, 160, t('Short clips decoded in RAM (0 ms latency) · Long tracks streamed · Unlock on user gesture', 'Clipes curtos na RAM (latencia 0 ms) · Faixas longas em stream · Desbloqueio por gesto'), false, 'middle')}
+      `);
+
+    case 'anatomia-mundo':
+      return wrap(170, t('Decoupling authoring tool schemas from compact binary runtime world chunks', 'Desacoplando modelos de ferramenta dos chunks binarios compactos de runtime'), `
+        ${lbox(14, 22, 210, 118, t('Tool / Authoring Model', 'Modelo de Autoria'), [
+          t('Rich JSON / Geo / Editor', 'JSON rico / Geo / Editor'),
+          t('Human-readable & diffable', 'Legivel e versionavel'),
+          t('Measured + inferred flags', 'Flags medido + inferido'),
+        ])}
+        ${arr(224, 81, 266, 81, true)}
+        ${box(268, 44, 140, 74, t('Conditioning', 'Condicionamento'), t('Strip cold meta + pack', 'Remove meta + empacota'), true)}
+        ${arr(408, 81, 450, 81, true)}
+        ${lbox(452, 22, 214, 118, t('Runtime World Chunks', 'World Chunks de Runtime'), [
+          t('Compact binary sectors', 'Setores binarios enxutos'),
+          t('Seeded by spatial ID', 'Semente por ID espacial'),
+          t('Order-independent load', 'Independe da ordem'),
+        ], true)}
+      `);
+
+    case 'gameplay-chunks':
+      return wrap(195, t('Concentric world streaming rings and 32-bit generation-tagged Handle layout', 'Aneis concentricos de streaming de mundo e layout de Handle 32-bit com geracao'), `
+        <!-- Concentric streaming rings -->
+        <circle cx="150" cy="98" r="82" fill="var(--secondary)" stroke="var(--border)"/>
+        <circle cx="150" cy="98" r="56" fill="var(--panel)" stroke="var(--border)"/>
+        <circle cx="150" cy="98" r="30" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.6"/>
+        <text x="150" y="95" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--link)">NEAR</text>
+        <text x="150" y="107" text-anchor="middle" font-size="8.5" font-family="var(--mono)" fill="var(--foreground)">&lt;=150m</text>
+        <text x="150" y="54" text-anchor="middle" font-size="9" font-family="var(--mono)" fill="var(--muted-foreground)">MID (LOD)</text>
+        <text x="150" y="29" text-anchor="middle" font-size="9" font-family="var(--mono)" fill="var(--muted-foreground)">FAR (HLOD / LSR)</text>
+
+        ${lbox(264, 16, 404, 82, t('32-Bit Safe Handle (Solves Dangling Indices)', 'Handle Seguro 32-Bit (Elimina Indices Obsoletos)'), [
+          '[ tableIndex : 16 bits ] | [ generation : 16 bits ]',
+          t('O(1) lookup -> reject immediately if slot.gen != handle.gen', 'Busca O(1) -> rejeita na hora se slot.gen != handle.gen'),
+        ], true)}
+        ${lbox(264, 108, 404, 74, t('Predictive Streaming + Hysteresis', 'Streaming Preditivo + Histerese'), [
+          t('Priority = dist - dot(dir, look) * velocityLookahead', 'Prioridade = dist - dot(dir, olhar) * velocidade'),
+          t('Load at 150m, evict at 175m (prevents border thrashing)', 'Carrega a 150m, descarta a 175m (evita oscilacao)'),
+        ])}
+      `);
+
+    case 'alem-do-motor':
+      return wrap(175, t('Camera anti-clip pipeline and multiplayer client-side prediction with server reconciliation', 'Pipeline de camera sem clipping e predicao no cliente com reconciliacao do servidor'), `
+        ${lbox(14, 20, 314, 134, t('Dedicated Camera Controller', 'Controlador Dedicado de Camera'), [
+          t('Spring-damper smoothing (no sickness)', 'Suavizacao mola-amortecedor'),
+          t('Sphere-cast whiskers (never clips wall)', 'Sphere-cast (nao atravessa parede)'),
+          t('Mode FSM: Orbit <-> Street <-> Inspect', 'FSM: Aereo <-> Rua <-> Inspecao'),
+          t('UI framing offset + LOD hysteresis', 'Recuo de UI + histerese de LOD'),
+        ], true)}
+        ${lbox(346, 20, 322, 134, t('Multiplayer State Sync', 'Sincronizacao Multiplayer'), [
+          t('Client-Side Prediction (0ms local feel)', 'Predicao local (resposta 0ms)'),
+          t('Server Reconciliation (replay inputs)', 'Reconciliacao (reexecuta comandos)'),
+          t('Entity Interpolation (smooth remotes)', 'Interpolacao de entidades remotas'),
+          t('Delta-compressed snapshot bitpacks', 'Snapshots compactados por delta'),
+        ])}
+      `);
+
+    default:
+      return '';
+  }
+}

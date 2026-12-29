@@ -4,6 +4,7 @@
 <meta name="description" content="Todos os 20 capítulos e 19 padrões de Game Programming Patterns (Robert Nystrom) detalhados em português com decisões de design, custos e conexões técnicas.">
 <meta property="og:title" content="Game Programming Patterns · 20 capítulos"><meta property="og:url" content="https://tecnicas-visuais-jogos.vercel.app/pt/livros/padroes"><meta property="og:locale" content="pt_BR"><meta property="og:locale:alternate" content="en_US">
 <link rel="canonical" href="https://tecnicas-visuais-jogos.vercel.app/pt/livros/padroes"><link rel="alternate" hreflang="en" href="https://tecnicas-visuais-jogos.vercel.app/livros/padroes"><link rel="alternate" hreflang="pt-BR" href="https://tecnicas-visuais-jogos.vercel.app/pt/livros/padroes"><link rel="alternate" hreflang="x-default" href="https://tecnicas-visuais-jogos.vercel.app/livros/padroes">
+<link rel="alternate" type="text/markdown" href="https://tecnicas-visuais-jogos.vercel.app/livros/padroes.md">
 <link rel="modulepreload" href="/livros-busca.js">
 <style>
 :root{color-scheme:light dark;--background:#fff;--foreground:#171717;--muted-foreground:#5f6368;--border:#dcdee1;--secondary:#eff1f3;--secondary-foreground:#171717;--accent:#e0e4e8;--accent-foreground:#171717;--primary:#171717;--primary-foreground:#fff;--ring:#2563eb;--radius:10px}
@@ -58,7 +59,7 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
   <path fill="#3bc68e" d="m38 15-16.5 9v14L38 29Z"/><path fill="#14352c" d="m10 12 10-5 10 5-10 5Z"/></svg>
   <span>Biblioteca de Desenvolvimento de Jogos</span></a>
   <button type="button" aria-label="Menu" aria-controls="menu" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
-  <div id="menu"><a href="/pt/" data-page="explore"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM16 8l-2.5 5.5L8 16l2.5-5.5Z"/></svg>Explorar</a><a href="/pt/#visual" data-page="visual"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M3 5h18v14H3zM3 16l6-6 5 5 3-3 4 4M16 8h.01"/></svg>Técnicas visuais</a><a href="/pt/design" data-page="design"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 7h14l3 11-2 1-4-4H8l-4 4-2-1zM7 10v4m-2-2h4m7-1h.01M18 13h.01"/></svg>Game Design</a><a href="/pt/#engenharia" data-page="engineering"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M7 7l-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"/></svg>Engenharia de jogos</a><a href="/pt/#laboratorio" data-page="lab"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M9 3h6M10 3v6L4 19q-1 2 1 2h14q2 0 1-2L14 9V3M8 14h8"/></svg>Laboratório</a><a href="/pt/livros" data-page="books" aria-current="page"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M3 4q6-1 9 2 3-3 9-2v15q-6-1-9 2-3-3-9-2zM12 6v15"/></svg>Livros</a><a href="/pt/#cenas" data-page="scenes"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M3 5h18v15H3zM3 10h18M10 5l-4 5M17 5l-4 5"/></svg>Cenas</a><a href="/pt/glossario" data-page="glossary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M4 4h16v16H4zM8 9h8M8 13h5"/></svg>Glossário</a><a href="/pt/prompts" data-page="prompts"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 6l6 6-6 6m8 0h7"/></svg>Prompts</a></div>
+  <div id="menu"><a href="/pt/" data-page="explore"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM16 8l-2.5 5.5L8 16l2.5-5.5Z"/></svg>Explorar</a><a href="/pt/#visual" data-page="visual"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M3 5h18v14H3zM3 16l6-6 5 5 3-3 4 4M16 8h.01"/></svg>Técnicas visuais</a><a href="/pt/design" data-page="design"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 7h14l3 11-2 1-4-4H8l-4 4-2-1zM7 10v4m-2-2h4m7-1h.01M18 13h.01"/></svg>Game Design</a><a href="/pt/#engenharia" data-page="engineering"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M7 7l-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"/></svg>Engenharia de jogos</a><a href="/pt/#laboratorio" data-page="lab"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M9 3h6M10 3v6L4 19q-1 2 1 2h14q2 0 1-2L14 9V3M8 14h8"/></svg>Laboratório</a><a href="/pt/livros" data-page="books" aria-current="page"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M3 4q6-1 9 2 3-3 9-2v15q-6-1-9 2-3-3-9-2zM12 6v15"/></svg>Livros</a><a href="/pt/skills" data-page="skills"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M12 3l2.5 5 5.5.8-4 3.9.9 5.5L12 15.6 7.1 18.2l.9-5.5-4-3.9 5.5-.8Z"/></svg>Skills</a><a href="/pt/#cenas" data-page="scenes"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M3 5h18v15H3zM3 10h18M10 5l-4 5M17 5l-4 5"/></svg>Cenas</a><a href="/pt/glossario" data-page="glossary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M4 4h16v16H4zM8 9h8M8 13h5"/></svg>Glossário</a><a href="/pt/prompts" data-page="prompts"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 6l6 6-6 6m8 0h7"/></svg>Prompts</a></div>
 <a class="idioma" data-idioma="en" href="/livros/padroes" hreflang="en" title="View in English" aria-label="EN, view in English" lang="en">EN</a>
 <button type="button" data-tema aria-label="Ativar tema claro" title="Ativar tema claro">
   <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
@@ -89,7 +90,39 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
     <summary><strong>Cap. 1 · Arquitetura, desempenho e jogos</strong> <span>Architecture, Performance, and Games · pp. 17–27</span></summary>
     <div class="conceito livro-conceito">
       <p class="livro-meta"><span class="pe g">I · Introdução</span> <span class="pe">Fundação</span> <span class="mu">pp. 17–27</span></p>
+      <div class="skill-strip"><span class="pe g">agentskills.io</span><code>game-architecture-tradeoffs</code>
+    <a href="/pt/skills/game-architecture-tradeoffs">Abrir Agent Skill →</a>
+    <a href="/skills/game-architecture-tradeoffs/SKILL.md" data-raw>SKILL.md</a>
+    <a href="/skills/game-architecture-tradeoffs/SKILL.md" download="game-architecture-tradeoffs-SKILL.md" data-raw>Baixar</a></div>
       <p class="intencao">Equilibrar clareza para mudar rápido com desempenho real em tempo de execução — sem abstrações especulativas nem otimização cega antes de medir.</p>
+      <h3>Diagrama visual da arquitetura</h3>
+      <figure class="diagrama-svg"><svg viewBox="0 0 680 170" role="img" aria-label="Ciclo de equilibrio entre arquitetura limpa e otimizacao medida">
+        
+  <rect x="14" y="24" width="146" height="54" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+  <text x="87" y="47" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">1. Fronteira Limpa</text>
+  <text x="87" y="63" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">Regras != Render</text>
+        <line x1="160" y1="51" x2="181" y2="51" stroke="var(--link)" stroke-width="1.7"/>
+  <polygon points="186,51 179.7,54.0 179.7,48.0" fill="var(--link)"/>
+        
+  <rect x="188" y="24" width="146" height="54" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+  <text x="261" y="47" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">2. Entregar Simples</text>
+  <text x="261" y="63" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">Iteracao rapida</text>
+        <line x1="334" y1="51" x2="355" y2="51" stroke="var(--link)" stroke-width="1.7"/>
+  <polygon points="360,51 353.7,54.0 353.7,48.0" fill="var(--link)"/>
+        
+  <rect x="362" y="24" width="146" height="54" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.6"/>
+  <text x="435" y="47" text-anchor="middle" font-size="12" font-weight="600" fill="var(--link)">3. Medir no Alvo</text>
+  <text x="435" y="63" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">p95 ms + Heap + Calls</text>
+        <line x1="508" y1="51" x2="529" y2="51" stroke="var(--link)" stroke-width="1.7"/>
+  <polygon points="534,51 527.7,54.0 527.7,48.0" fill="var(--link)"/>
+        
+  <rect x="536" y="24" width="130" height="54" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.6"/>
+  <text x="601" y="47" text-anchor="middle" font-size="12" font-weight="600" fill="var(--link)">4. Otimizar 10%</text>
+  <text x="601" y="63" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">Sob API estavel</text>
+        <path d="M 601 78 L 601 124 L 87 124 L 87 84" fill="none" stroke="var(--muted-foreground)" stroke-width="1.3" stroke-dasharray="4 3"/>
+        <polygon points="87,78 83,85 91,85" fill="var(--muted-foreground)"/>
+        <text x="340" y="146" text-anchor="middle" font-size="10.5" font-family="var(--mono)" font-weight="600" fill="var(--muted-foreground)">Regra: 90% do tempo de quadro esta em ~10% do codigo — mantenha os outros 90% legiveis</text>
+      </svg></figure>
       <h3>Como funciona na prática</h3>
       <p>Boa arquitetura de software serve para reduzir quanto código você precisa carregar na cabeça antes de fazer uma mudança segura. Quanto menos acoplamento entre subsistemas, menor o risco de quebrar algo distante.</p><p>Desempenho e desacoplamento vivem em tensão: abstrações acrescentam indireção (ponteiros, despacho dinâmico, cópias) que atrapalha o cache da CPU. Otimizar cedo demais engessa o código; abstrair demais deixa o jogo lento.</p><p>A estratégia prática para jogos é manter fronteiras limpas e simples, prototipar rápido e concentrar a engenharia pesada nos 10% do código onde o profiler mostra que 90% do tempo realmente vai embora.</p>
       <h3>Estrutura e fluxo</h3>
@@ -123,7 +156,45 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
     <summary><strong>Cap. 2 · Comando</strong> <span>Command · pp. 28–39</span></summary>
     <div class="conceito livro-conceito">
       <p class="livro-meta"><span class="pe g">II · Padrões de projeto revisitados</span> <span class="pe">Desacoplamento</span> <span class="mu">pp. 28–39</span></p>
+      <div class="skill-strip"><span class="pe g">agentskills.io</span><code>command-pattern-replay</code>
+    <a href="/pt/skills/command-pattern-replay">Abrir Agent Skill →</a>
+    <a href="/skills/command-pattern-replay/SKILL.md" data-raw>SKILL.md</a>
+    <a href="/skills/command-pattern-replay/SKILL.md" download="command-pattern-replay-SKILL.md" data-raw>Baixar</a></div>
       <p class="intencao">Transformar uma chamada de método ou pedido de ação em um objeto/registro de dados de primeira classe, permitindo enfileirar, remapear, gravar, reproduzir e desfazer ações.</p>
+      <h3>Diagrama visual da arquitetura</h3>
+      <figure class="diagrama-svg"><svg viewBox="0 0 680 180" role="img" aria-label="Padrao Command desacoplando entrada da execucao, undo e replay">
+        
+  <rect x="12" y="22" width="136" height="44" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+  <text x="80" y="40" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">Entrada Jogador</text>
+  <text x="80" y="56" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">Teclas / Toque</text>
+        
+  <rect x="12" y="86" width="136" height="44" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+  <text x="80" y="104" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">IA / Log Replay</text>
+  <text x="80" y="120" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">Semente fixa</text>
+        <line x1="148" y1="44" x2="193.6374699202514" y2="69.55698315534079" stroke="var(--link)" stroke-width="1.7"/>
+  <polygon points="198,72 191.0,71.6 194.0,66.3" fill="var(--link)"/><line x1="148" y1="108" x2="193.49238471265863" y2="86.16365533792386" stroke="var(--link)" stroke-width="1.7"/>
+  <polygon points="198,84 193.6,89.5 191.0,84.0" fill="var(--link)"/>
+        
+  <rect x="200" y="32" width="210" height="96" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.5"/>
+  <text x="212" y="52" font-size="11.5" font-weight="650" fill="var(--link)">Registro Command</text>
+  <text x="212" y="69" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">{ kind, actorId,</text><text x="212" y="84" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">  payload, priorState,</text><text x="212" y="99" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">  tick }</text><text x="212" y="114" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Em pool / zero alloc</text>
+        <line x1="410" y1="56" x2="457.1719212073967" y2="43.299867367239365" stroke="var(--link)" stroke-width="1.7"/>
+  <polygon points="462,42 456.7,46.6 455.1,40.7" fill="var(--link)"/><line x1="410" y1="80" x2="457.0147275724921" y2="83.61651750557631" stroke="var(--muted-foreground)" stroke-width="1.3"/>
+  <polygon points="462,84 455.5,86.6 455.9,80.5" fill="var(--muted-foreground)"/><line x1="410" y1="104" x2="457.3951637446572" y2="124.0518000458165" stroke="var(--muted-foreground)" stroke-width="1.3"/>
+  <polygon points="462,126 455.0,126.3 457.4,120.7" fill="var(--muted-foreground)"/>
+        
+  <rect x="464" y="20" width="202" height="38" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.6"/>
+  <text x="565" y="35" text-anchor="middle" font-size="12" font-weight="600" fill="var(--link)">execute(actor)</text>
+  <text x="565" y="51" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">Aplica no ator</text>
+        
+  <rect x="464" y="66" width="202" height="38" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+  <text x="565" y="81" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">undo()</text>
+  <text x="565" y="97" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">Restaura priorState</text>
+        
+  <rect x="464" y="112" width="202" height="38" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+  <text x="565" y="127" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">serialize()</text>
+  <text x="565" y="143" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">Replay, rede, fila GPU</text>
+      </svg></figure>
       <h3>Como funciona na prática</h3>
       <p>Em vez de amarrar diretamente uma tecla ou botão a <code>pular()</code>, o sistema de entrada produz ou devolve um comando parametrizado (<code>Executar(ator)</code>).</p><p>Como o comando é um valor de dados, o mesmo fluxo serve para controle do jogador, IA, replays determinísticos, rede (lockstep/input stream) e fila de operações com desfazer/refazer (<code>undo</code>/<code>redo</code>).</p><p>Para desfazer, cada comando guarda o estado anterior mínimo necessário (ex.: posição prévia antes de mover uma unidade) e implementa <code>desfazer()</code>.</p>
       <h3>Estrutura e fluxo</h3>
@@ -157,7 +228,24 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
     <summary><strong>Cap. 3 · Peso-mosca</strong> <span>Flyweight · pp. 40–49</span></summary>
     <div class="conceito livro-conceito">
       <p class="livro-meta"><span class="pe g">II · Padrões de projeto revisitados</span> <span class="pe">Memória e GPU</span> <span class="mu">pp. 40–49</span></p>
+      <div class="skill-strip"><span class="pe g">agentskills.io</span><code>flyweight-shared-state</code>
+    <a href="/pt/skills/flyweight-shared-state">Abrir Agent Skill →</a>
+    <a href="/skills/flyweight-shared-state/SKILL.md" data-raw>SKILL.md</a>
+    <a href="/skills/flyweight-shared-state/SKILL.md" download="flyweight-shared-state-SKILL.md" data-raw>Baixar</a></div>
       <p class="intencao">Reduzir drasticamente memória e chamadas de desenho separando o estado intrínseco (compartilhado e imutável) do estado extrínseco (único por instância).</p>
+      <h3>Diagrama visual da arquitetura</h3>
+      <figure class="diagrama-svg"><svg viewBox="0 0 680 185" role="img" aria-label="Flyweight separando estado intrinseco compartilhado de buffers extrinsecos por instancia">
+        
+  <rect x="12" y="22" width="250" height="136" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.5"/>
+  <text x="24" y="42" font-size="11.5" font-weight="650" fill="var(--link)">Estado Intrinseco (1 copia)</text>
+  <text x="24" y="59" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Malha Base Compartilhada</text><text x="24" y="74" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Material + Atlas ASTC</text><text x="24" y="89" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Tabela de Especies/Fachada</text><text x="24" y="104" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Somente leitura e imutavel</text>
+        <line x1="262" y1="90" x2="309" y2="90" stroke="var(--link)" stroke-width="1.7"/>
+  <polygon points="314,90 307.7,93.0 307.7,87.0" fill="var(--link)"/>
+        
+  <rect x="316" y="22" width="352" height="136" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+  <text x="328" y="42" font-size="11.5" font-weight="650" fill="var(--foreground)">Estado Extrinseco (10.000 Instancias em 1 Buffer)</text>
+  <text x="328" y="59" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">#0  [ mat4 | tint | seed | lod ] -&gt; 64 B</text><text x="328" y="74" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">#1  [ mat4 | tint | seed | lod ] -&gt; 64 B</text><text x="328" y="89" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">#2  [ mat4 | tint | seed | lod ] -&gt; 64 B</text><text x="328" y="104" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">... apenas 1 Draw Call instanciado na GPU!</text>
+      </svg></figure>
       <h3>Como funciona na prática</h3>
       <p>Uma floresta com 10.000 árvores não guarda 10.000 cópias de malha, casca e folhas: todas apontam para um único modelo compartilhado (estado intrínseco).</p><p>Cada ocorrência guarda apenas o que muda de uma árvore para outra — posição, escala, rotação, matiz e semente (estado extrínseco) — enviado em um buffer compacto ou textura de instâncias.</p><p>O mesmo princípio vale para terreno em grade: em vez de duplicar propriedades de grama, rio ou asfalto em cada célula, cada célula guarda um ponteiro ou índice pequeno (1 byte) para uma tabela de tipos de terreno.</p>
       <h3>Estrutura e fluxo</h3>
@@ -192,7 +280,38 @@ Extrínseco (N× compacto em TypedArray / InstanceBuffer):
     <summary><strong>Cap. 4 · Observador</strong> <span>Observer · pp. 50–66</span></summary>
     <div class="conceito livro-conceito">
       <p class="livro-meta"><span class="pe g">II · Padrões de projeto revisitados</span> <span class="pe">Desacoplamento</span> <span class="mu">pp. 50–66</span></p>
+      <div class="skill-strip"><span class="pe g">agentskills.io</span><code>observer-decoupled-events</code>
+    <a href="/pt/skills/observer-decoupled-events">Abrir Agent Skill →</a>
+    <a href="/skills/observer-decoupled-events/SKILL.md" data-raw>SKILL.md</a>
+    <a href="/skills/observer-decoupled-events/SKILL.md" download="observer-decoupled-events-SKILL.md" data-raw>Baixar</a></div>
       <p class="intencao">Permitir que um sistema notifique outros interessados quando algo acontece sem que o emissor precise conhecer quem está escutando.</p>
+      <h3>Diagrama visual da arquitetura</h3>
+      <figure class="diagrama-svg"><svg viewBox="0 0 680 175" role="img" aria-label="Padrao Observer notificando ouvintes desacoplados sem imports reversos">
+        
+  <rect x="16" y="40" width="210" height="90" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.5"/>
+  <text x="28" y="60" font-size="11.5" font-weight="650" fill="var(--link)">Sujeito (Fisica / Mundo)</text>
+  <text x="28" y="77" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Zero import de UI/Audio</text><text x="28" y="92" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">emit(EVENT_LANDED, data)</text><text x="28" y="107" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Remover no dispose()</text>
+        <line x1="226" y1="65" x2="313.2023429337481" y2="39.408008052052175" stroke="var(--link)" stroke-width="1.7"/>
+  <polygon points="318,38 312.8,42.7 311.1,36.9" fill="var(--link)"/><line x1="226" y1="85" x2="313.0002953424498" y2="85.94565538415706" stroke="var(--link)" stroke-width="1.7"/>
+  <polygon points="318,86 311.7,89.0 311.7,82.9" fill="var(--link)"/><line x1="226" y1="105" x2="313.2313039395301" y2="132.49682406789535" stroke="var(--link)" stroke-width="1.7"/>
+  <polygon points="318,134 311.1,135.0 312.9,129.2" fill="var(--link)"/>
+        
+  <rect x="320" y="18" width="165" height="40" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+  <text x="402.5" y="34" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">Ouvinte de Audio</text>
+  <text x="402.5" y="50" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">Toca passo</text>
+        
+  <rect x="320" y="66" width="165" height="40" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+  <text x="402.5" y="82" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">HUD / Conquistas</text>
+  <text x="402.5" y="98" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">Atualiza placa</text>
+        
+  <rect x="320" y="114" width="165" height="40" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+  <text x="402.5" y="130" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">VFX / Oclusores</text>
+  <text x="402.5" y="146" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">Poeira / dirty</text>
+        
+  <rect x="504" y="34" width="164" height="102" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+  <text x="516" y="54" font-size="11.5" font-weight="650" fill="var(--foreground)">Cuidado</text>
+  <text x="516" y="71" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Remover ouvintes</text><text x="516" y="86" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">ao descarregar</text><text x="516" y="101" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">para nao vazar</text><text x="516" y="116" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">memoria!</text>
+      </svg></figure>
       <h3>Como funciona na prática</h3>
       <p>O sujeito (ex.: física, sistema de clima ou jogador) mantém uma lista de observadores e dispara <code>notificar(evento)</code> quando muda de estado.</p><p>Subsistemas como áudio, conquistas, HUD ou invalidação de mapas de sombra se inscrevem no sujeito e reagem sem poluir o código do emissor com dependências cruzadas.</p><p>Em jogos de alto desempenho, Nystrom destaca a lista encadeada intrusiva de observadores (zero alocação dinâmica ao adicionar/remover ouvintes) ou um pool fixo de nós de assinatura.</p>
       <h3>Estrutura e fluxo</h3>
@@ -224,7 +343,36 @@ Extrínseco (N× compacto em TypedArray / InstanceBuffer):
     <summary><strong>Cap. 5 · Protótipo</strong> <span>Prototype · pp. 67–81</span></summary>
     <div class="conceito livro-conceito">
       <p class="livro-meta"><span class="pe g">II · Padrões de projeto revisitados</span> <span class="pe">Modelagem de dados</span> <span class="mu">pp. 67–81</span></p>
+      <div class="skill-strip"><span class="pe g">agentskills.io</span><code>prototype-data-templates</code>
+    <a href="/pt/skills/prototype-data-templates">Abrir Agent Skill →</a>
+    <a href="/skills/prototype-data-templates/SKILL.md" data-raw>SKILL.md</a>
+    <a href="/skills/prototype-data-templates/SKILL.md" download="prototype-data-templates-SKILL.md" data-raw>Baixar</a></div>
       <p class="intencao">Especificar tipos de objetos usando uma instância modelo (ou template de dados com delegação) e criar novos objetos clonando ou herdando atributos desse protótipo.</p>
+      <h3>Diagrama visual da arquitetura</h3>
+      <figure class="diagrama-svg"><svg viewBox="0 0 680 170" role="img" aria-label="Clonagem de Prototipo e delegacao por dados">
+        
+  <rect x="14" y="24" width="210" height="116" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.5"/>
+  <text x="26" y="44" font-size="11.5" font-weight="650" fill="var(--link)">Prototipo Base (JSON)</text>
+  <text x="26" y="61" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">id: "colonial_house"</text><text x="26" y="76" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">floors: 1, roof: "clay"</text><text x="26" y="91" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">wallFinish: "stucco"</text><text x="26" y="106" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">windowRatio: 0.28</text>
+        <line x1="224" y1="62" x2="271.0899677650968" y2="52.94423696825062" stroke="var(--link)" stroke-width="1.7"/>
+  <polygon points="276,52 270.4,56.2 269.2,50.2" fill="var(--link)"/><line x1="224" y1="102" x2="271.0899677650968" y2="111.05576303174938" stroke="var(--link)" stroke-width="1.7"/>
+  <polygon points="276,112 269.2,113.8 270.4,107.8" fill="var(--link)"/>
+        
+  <rect x="278" y="18" width="182" height="62" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+  <text x="290" y="38" font-size="11.5" font-weight="650" fill="var(--foreground)">Variante A (Sobrescreve)</text>
+  <text x="290" y="55" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">proto: "colonial_house"</text><text x="290" y="70" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">floors: 2, tint: #d9b</text>
+        
+  <rect x="278" y="90" width="182" height="62" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+  <text x="290" y="110" font-size="11.5" font-weight="650" fill="var(--foreground)">Variante B (Sobrescreve)</text>
+  <text x="290" y="127" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">proto: "colonial_house"</text><text x="290" y="142" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">roof: "metal", wear: 0.7</text>
+        <line x1="460" y1="49" x2="497.74867426656067" y2="72.36822692691852" stroke="var(--muted-foreground)" stroke-width="1.3"/>
+  <polygon points="502,75 495.0,74.3 498.2,69.1" fill="var(--muted-foreground)"/><line x1="460" y1="121" x2="497.74867426656067" y2="97.63177307308148" stroke="var(--muted-foreground)" stroke-width="1.3"/>
+  <polygon points="502,95 498.2,100.9 495.0,95.7" fill="var(--muted-foreground)"/>
+        
+  <rect x="504" y="48" width="164" height="70" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.6"/>
+  <text x="586" y="79" text-anchor="middle" font-size="12" font-weight="600" fill="var(--link)">Ativos Compart.</text>
+  <text x="586" y="95" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">Clona refs, nao buffers</text>
+      </svg></figure>
       <h3>Como funciona na prática</h3>
       <p>Em vez de codificar dezenas de fábricas (<code>CriarFantasmaVerde</code>, <code>CriarFantasmaAzul</code>), um gerador recebe um protótipo configurado e clona suas propriedades.</p><p>Na prática de motores modernos, Nystrom mostra que o valor real do padrão está na <strong>modelagem de dados por protótipos</strong> (ex.: arquivos JSON/YAML onde um inimigo ou prédio herda campos de um <code>"prototype": "torre-anos-80"</code> e sobrescreve apenas o que muda).</p><p>Isso reduz drasticamente a duplicação de dados de design sem criar hierarquias rígidas de classes em código.</p>
       <h3>Estrutura e fluxo</h3>
@@ -256,7 +404,24 @@ Variacao ("torre_anos_70"): { prototype: "residencial_padrao", andares: 12, bris
     <summary><strong>Cap. 6 · Singleton (e por que evitar)</strong> <span>Singleton · pp. 82–96</span></summary>
     <div class="conceito livro-conceito">
       <p class="livro-meta"><span class="pe g">II · Padrões de projeto revisitados</span> <span class="pe">Antipadrão</span> <span class="mu">pp. 82–96</span></p>
+      <div class="skill-strip"><span class="pe g">agentskills.io</span><code>singleton-elimination</code>
+    <a href="/pt/skills/singleton-elimination">Abrir Agent Skill →</a>
+    <a href="/skills/singleton-elimination/SKILL.md" data-raw>SKILL.md</a>
+    <a href="/skills/singleton-elimination/SKILL.md" download="singleton-elimination-SKILL.md" data-raw>Baixar</a></div>
       <p class="intencao">Garantir uma única instância global de uma classe com acesso global — capítulo dedicado a mostrar por que quase sempre causa mais dano do que benefício em jogos.</p>
+      <h3>Diagrama visual da arquitetura</h3>
+      <figure class="diagrama-svg"><svg viewBox="0 0 680 170" role="img" aria-label="Por que Singletons globais acoplam o codigo vs injecao explicita">
+        
+  <rect x="14" y="20" width="290" height="130" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+  <text x="26" y="40" font-size="11.5" font-weight="650" fill="var(--foreground)">EVITAR: Singleton Global Oculto</text>
+  <text x="26" y="57" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Audio.get()  &lt;-- Physics, UI, AI, Net</text><text x="26" y="72" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Acoplamento oculto em todo modulo</text><text x="26" y="87" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Quebra testes paralelos e workers</text><text x="26" y="102" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Sobrevive a reset de contexto!</text>
+        <line x1="306" y1="85" x2="351" y2="85" stroke="var(--link)" stroke-width="1.7"/>
+  <polygon points="356,85 349.7,88.0 349.7,82.0" fill="var(--link)"/>
+        
+  <rect x="358" y="20" width="310" height="130" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.5"/>
+  <text x="370" y="40" font-size="11.5" font-weight="650" fill="var(--link)">PREFERIR: Injecao Explicita / Contexto</text>
+  <text x="370" y="57" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">createWorld({ audio, light, clock })</text><text x="370" y="72" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Dependencia explicita na assinatura</text><text x="370" y="87" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Teste headless facil (servico nulo)</text><text x="370" y="102" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Descarte limpo ao recarregar cena</text>
+      </svg></figure>
       <h3>Como funciona na prática</h3>
       <p>O Singleton mistura duas responsabilidades distintas: limitar o número de instâncias a 1 e expor um ponto global de acesso. Quase sempre o código só queria o segundo, mas paga o preço dos dois.</p><p>Como é uma variável global disfarçada, esconde dependências, impede paralelismo seguro (Web Workers / threads), dificulta testes isolados e cria bugs sutis ao recarregar níveis ou recuperar perda de contexto gráfico.</p><p>Nystrom apresenta alternativas superiores: passar dependências por parâmetro/construtor, obter a partir de um objeto pai existente, usar variáveis estáticas privadas para garantir unicidade sem expor acesso global, ou usar Service Locator com escopo controlado.</p>
       <h3>Estrutura e fluxo</h3>
@@ -287,7 +452,46 @@ Prefira: function criarCena({ renderer, luz }) (injeção explícita, múltiplas
     <summary><strong>Cap. 7 · Estado e Máquinas de Estados</strong> <span>State · FSM, HFSM & Pushdown Automata · pp. 97–116</span></summary>
     <div class="conceito livro-conceito">
       <p class="livro-meta"><span class="pe g">II · Padrões de projeto revisitados</span> <span class="pe">Controle de fluxo</span> <span class="mu">pp. 97–116</span></p>
+      <div class="skill-strip"><span class="pe g">agentskills.io</span><code>state-machines-hfsm</code>
+    <a href="/pt/skills/state-machines-hfsm">Abrir Agent Skill →</a>
+    <a href="/skills/state-machines-hfsm/SKILL.md" data-raw>SKILL.md</a>
+    <a href="/skills/state-machines-hfsm/SKILL.md" download="state-machines-hfsm-SKILL.md" data-raw>Baixar</a></div>
       <p class="intencao">Permitir que um objeto altere seu comportamento conforme seu estado interno usando Máquinas de Estados Finitos (FSM), estados concorrentes, hierárquicos (HFSM) ou pilha (Pushdown).</p>
+      <h3>Diagrama visual da arquitetura</h3>
+      <figure class="diagrama-svg"><svg viewBox="0 0 680 175" role="img" aria-label="Maquina de Estados Finitos com entradas e saidas limpas">
+        
+  <rect x="14" y="58" width="112" height="48" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+  <text x="70" y="78" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">UNLOADED</text>
+  <text x="70" y="94" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">0 B VRAM</text>
+        <line x1="126" y1="82" x2="147" y2="82" stroke="var(--link)" stroke-width="1.7"/>
+  <polygon points="152,82 145.7,85.0 145.7,79.0" fill="var(--link)"/>
+        
+  <rect x="154" y="58" width="118" height="48" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+  <text x="213" y="78" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">FETCHING</text>
+  <text x="213" y="94" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">AbortController</text>
+        <line x1="272" y1="82" x2="293" y2="82" stroke="var(--link)" stroke-width="1.7"/>
+  <polygon points="298,82 291.7,85.0 291.7,79.0" fill="var(--link)"/>
+        
+  <rect x="300" y="58" width="122" height="48" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.6"/>
+  <text x="361" y="78" text-anchor="middle" font-size="12" font-weight="600" fill="var(--link)">UPLOADING</text>
+  <text x="361" y="94" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">Fatiado &lt;=2ms</text>
+        <line x1="422" y1="82" x2="443" y2="82" stroke="var(--link)" stroke-width="1.7"/>
+  <polygon points="448,82 441.7,85.0 441.7,79.0" fill="var(--link)"/>
+        
+  <rect x="450" y="58" width="116" height="48" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.6"/>
+  <text x="508" y="78" text-anchor="middle" font-size="12" font-weight="600" fill="var(--link)">RESIDENT</text>
+  <text x="508" y="94" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">Visivel + Fade</text>
+        <line x1="566" y1="82" x2="587" y2="82" stroke="var(--muted-foreground)" stroke-width="1.3"/>
+  <polygon points="592,82 585.7,85.0 585.7,79.0" fill="var(--muted-foreground)"/>
+        
+  <rect x="594" y="58" width="76" height="48" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+  <text x="632" y="78" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">EVICT</text>
+  <text x="632" y="94" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">dispose()</text>
+        <path d="M 632 106 L 632 142 L 70 142 L 70 112" fill="none" stroke="var(--muted-foreground)" stroke-width="1.3" stroke-dasharray="4 3"/>
+        <polygon points="70,106 66,113 74,113" fill="var(--muted-foreground)"/>
+        <text x="340" y="26" text-anchor="middle" font-size="10.5" font-family="var(--mono)" font-weight="600" fill="var(--link)">Cada transicao roda onExit() -&gt; onEnter() (sem timers orfaos nem buffers vazados)</text>
+        <text x="350" y="160" text-anchor="middle" font-size="10.5" font-family="var(--mono)" font-weight="600" fill="var(--muted-foreground)">Cancelamento / Descarte volta de forma deterministica para UNLOADED</text>
+      </svg></figure>
       <h3>Como funciona na prática</h3>
       <p>Em vez de dezenas de flags booleanas (<code>estaPulando</code>, <code>estaAgachado</code>, <code>estaCarregando</code>) que permitem combinações impossíveis, uma FSM garante que o sistema esteja em exatamente um estado válido por vez.</p><p>Cada estado encapsula sua lógica de entrada (<code>entrar</code>), atualização (<code>atualizar</code>) e saída (<code>sair</code>), garantindo limpeza determinística (ex.: cancelar fetch/timer e liberar VRAM ao sair do estado <code>CARREGANDO</code>).</p><p>Para domínios maiores, o capítulo estende FSM básica para: (1) Máquinas Concorrentes (movimento separado de equipamento/arma), (2) HFSM (subestados herdam transições comuns de um superestado como <code>NoChao</code>) e (3) Autômato de Pilha (empilha <code>Pausa</code> ou <code>Atirando</code> e volta exatamente ao estado anterior ao desempilhar).</p>
       <h3>Estrutura e fluxo</h3>
@@ -321,7 +525,32 @@ Prefira: function criarCena({ renderer, luz }) (injeção explícita, múltiplas
     <summary><strong>Cap. 8 · Buffer Duplo</strong> <span>Double Buffer · pp. 117–132</span></summary>
     <div class="conceito livro-conceito">
       <p class="livro-meta"><span class="pe g">III · Padrões de sequência</span> <span class="pe">Sequência e Render</span> <span class="mu">pp. 117–132</span></p>
+      <div class="skill-strip"><span class="pe g">agentskills.io</span><code>double-buffer-atomic-swap</code>
+    <a href="/pt/skills/double-buffer-atomic-swap">Abrir Agent Skill →</a>
+    <a href="/skills/double-buffer-atomic-swap/SKILL.md" data-raw>SKILL.md</a>
+    <a href="/skills/double-buffer-atomic-swap/SKILL.md" download="double-buffer-atomic-swap-SKILL.md" data-raw>Baixar</a></div>
       <p class="intencao">Fazer com que uma sequência de operações parciais e demoradas apareça para quem lê como se tivesse acontecido de forma instantânea e atômica.</p>
+      <h3>Diagrama visual da arquitetura</h3>
+      <figure class="diagrama-svg"><svg viewBox="0 0 680 170" role="img" aria-label="Double Buffer com troca atomica evitando quadros pela metade">
+        
+  <rect x="16" y="22" width="210" height="108" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.5"/>
+  <text x="28" y="42" font-size="11.5" font-weight="650" fill="var(--link)">Buffer A (Leitura / Tela)</text>
+  <text x="28" y="59" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">GPU / Leitor le quadro</text><text x="28" y="74" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">completo e estavel N</text><text x="28" y="89" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Nunca alterado no meio</text>
+        
+  <rect x="254" y="22" width="210" height="108" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+  <text x="266" y="42" font-size="11.5" font-weight="650" fill="var(--foreground)">Buffer B (Escrita / Proximo)</text>
+  <text x="266" y="59" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">CPU / Worker monta N+1</text><text x="266" y="74" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Ou sombra em varios frames</text><text x="266" y="89" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Oculto ate estar 100% pronto</text>
+        <line x1="226" y1="62" x2="247" y2="62" stroke="var(--link)" stroke-width="1.7"/>
+  <polygon points="252,62 245.7,65.0 245.7,59.0" fill="var(--link)"/><line x1="252" y1="92" x2="231" y2="92" stroke="var(--link)" stroke-width="1.7"/>
+  <polygon points="226,92 232.3,89.0 232.3,95.0" fill="var(--link)"/>
+        
+  <rect x="494" y="40" width="174" height="72" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.6"/>
+  <text x="581" y="72" text-anchor="middle" font-size="12" font-weight="600" fill="var(--link)">Troca Atomica (O(1))</text>
+  <text x="581" y="88" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">Inverte refs no sync</text>
+        <line x1="464" y1="76" x2="487" y2="76" stroke="var(--link)" stroke-width="1.7"/>
+  <polygon points="492,76 485.7,79.0 485.7,73.0" fill="var(--link)"/>
+        <text x="340" y="152" text-anchor="middle" font-size="10.5" font-family="var(--mono)" font-weight="600" fill="var(--muted-foreground)">Usado em framebuffers, historico TAA, shadow maps fatiados e workers</text>
+      </svg></figure>
       <h3>Como funciona na prática</h3>
       <p>A classe mantém dois buffers idênticos: um buffer <strong>atual</strong> (somente leitura pelo leitor/tela) e um <strong>próximo</strong> buffer (somente escrita pelo produtor).</p><p>Enquanto o produtor escreve pixel por pixel, atualiza estados de agentes ou constrói um mapa de sombras ao longo de vários quadros, o leitor continua vendo o buffer atual intacto — sem "rasgos" (tearing) nem estado pela metade.</p><p>Ao final da escrita, <code>trocar()</code> alterna apenas os ponteiros/referências dos dois buffers em tempo <code>O(1)</code>, sem copiar os dados.</p>
       <h3>Estrutura e fluxo</h3>
@@ -355,7 +584,45 @@ Quadro N+1: [Buffer B: exibindo/lendo]   [Buffer A: pronto para próxima escrita
     <summary><strong>Cap. 9 · Laço de Jogo</strong> <span>Game Loop · pp. 133–147</span></summary>
     <div class="conceito livro-conceito">
       <p class="livro-meta"><span class="pe g">III · Padrões de sequência</span> <span class="pe">Tempo e Cadência</span> <span class="mu">pp. 133–147</span></p>
+      <div class="skill-strip"><span class="pe g">agentskills.io</span><code>game-loop-fixed-timestep</code>
+    <a href="/pt/skills/game-loop-fixed-timestep">Abrir Agent Skill →</a>
+    <a href="/skills/game-loop-fixed-timestep/SKILL.md" data-raw>SKILL.md</a>
+    <a href="/skills/game-loop-fixed-timestep/SKILL.md" download="game-loop-fixed-timestep-SKILL.md" data-raw>Baixar</a></div>
       <p class="intencao">Desacoplar a progressão do tempo da simulação tanto da entrada do usuário quanto da velocidade real do processador e da taxa de atualização da tela.</p>
+      <h3>Diagrama visual da arquitetura</h3>
+      <figure class="diagrama-svg"><svg viewBox="0 0 680 175" role="img" aria-label="Game Loop de passo fixo com acumulador e renderizacao interpolada">
+        <text x="14" y="20" text-anchor="start" font-size="10.5" font-family="var(--mono)" font-weight="600" fill="var(--link)">PASSOS FIXOS DE SIMULACAO (dt = 16,67 ms — deterministico em 30 / 60 / 144 Hz)</text>
+        <line x1="20" y1="68" x2="660" y2="68" stroke="var(--border)" stroke-width="2"/>
+        
+          <line x1="50" y1="50" x2="50" y2="86" stroke="var(--link)" stroke-width="2"/>
+          <text x="50" y="102" text-anchor="middle" font-size="10.5" font-family="var(--mono)" fill="var(--link)">t0</text>
+        
+          <line x1="170" y1="50" x2="170" y2="86" stroke="var(--link)" stroke-width="2"/>
+          <text x="170" y="102" text-anchor="middle" font-size="10.5" font-family="var(--mono)" fill="var(--link)">t1</text>
+        
+          <line x1="290" y1="50" x2="290" y2="86" stroke="var(--link)" stroke-width="2"/>
+          <text x="290" y="102" text-anchor="middle" font-size="10.5" font-family="var(--mono)" fill="var(--link)">t2</text>
+        
+          <line x1="410" y1="50" x2="410" y2="86" stroke="var(--link)" stroke-width="2"/>
+          <text x="410" y="102" text-anchor="middle" font-size="10.5" font-family="var(--mono)" fill="var(--link)">t3</text>
+        
+          <line x1="530" y1="50" x2="530" y2="86" stroke="var(--link)" stroke-width="2"/>
+          <text x="530" y="102" text-anchor="middle" font-size="10.5" font-family="var(--mono)" fill="var(--link)">t4</text>
+        
+          <line x1="640" y1="50" x2="640" y2="86" stroke="var(--link)" stroke-width="2"/>
+          <text x="640" y="102" text-anchor="middle" font-size="10.5" font-family="var(--mono)" fill="var(--link)">t5</text>
+        
+        <circle cx="122" cy="68" r="5" fill="var(--foreground)"/><circle cx="260" cy="68" r="5" fill="var(--foreground)"/><circle cx="382" cy="68" r="5" fill="var(--foreground)"/><circle cx="488" cy="68" r="5" fill="var(--foreground)"/><circle cx="595" cy="68" r="5" fill="var(--foreground)"/>
+        <text x="340" y="42" text-anchor="middle" font-size="10.5" font-family="var(--mono)" font-weight="600" fill="var(--muted-foreground)">Circulos = Quadros Variaveis -&gt; render(lerp(prev, curr, lag / FIXED_DT))</text>
+        
+  <rect x="24" y="118" width="296" height="42" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+  <text x="172" y="135" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">Limitar frameTime &lt;= 0,1s</text>
+  <text x="172" y="151" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">Evita espiral da morte ao trocar aba</text>
+        
+  <rect x="356" y="118" width="304" height="42" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.6"/>
+  <text x="508" y="135" text-anchor="middle" font-size="12" font-weight="600" fill="var(--link)">Reducao em Repouso / Orcamento</text>
+  <text x="508" y="151" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">Poupa bateria e limita upload ms/frame</text>
+      </svg></figure>
       <h3>Como funciona na prática</h3>
       <p>Um laço contínuo mede o tempo real decorrido (<code>elapsed</code>), acumula em <code>lag</code>, avança a simulação em passos fixos determinísticos (<code>MS_PER_UPDATE</code>, ex.: 16 ms) enquanto houver tempo acumulado, e renderiza o estado interpolado usando o resto (<code>lag / MS_PER_UPDATE</code>).</p><p>Passo fixo garante que saltos, física e colisões tenham exatamente o mesmo resultado em monitores de 30, 60 ou 120 Hz, evitando instabilidade numérica de <code>dt</code> variável.</p><p>Um limite máximo para <code>elapsed</code> (clamping, ex.: 100–250 ms) evita a "espiral da morte" quando a aba fica em segundo plano ou um quadro sofre um travamento.</p>
       <h3>Estrutura e fluxo</h3>
@@ -389,7 +656,24 @@ renderizar(interpolacao = acumulador / PASSO_FIXO)</code></pre>
     <summary><strong>Cap. 10 · Método de Atualização</strong> <span>Update Method · pp. 148–163</span></summary>
     <div class="conceito livro-conceito">
       <p class="livro-meta"><span class="pe g">III · Padrões de sequência</span> <span class="pe">Simulação</span> <span class="mu">pp. 148–163</span></p>
+      <div class="skill-strip"><span class="pe g">agentskills.io</span><code>update-method-batched</code>
+    <a href="/pt/skills/update-method-batched">Abrir Agent Skill →</a>
+    <a href="/skills/update-method-batched/SKILL.md" data-raw>SKILL.md</a>
+    <a href="/skills/update-method-batched/SKILL.md" download="update-method-batched-SKILL.md" data-raw>Baixar</a></div>
       <p class="intencao">Simular uma coleção de objetos independentes instruindo cada um a avançar exatamente um pequeno passo de comportamento por quadro.</p>
+      <h3>Diagrama visual da arquitetura</h3>
+      <figure class="diagrama-svg"><svg viewBox="0 0 680 170" role="img" aria-label="Comparacao entre update polimorfico por entidade e updates em lote por subsistema">
+        
+  <rect x="14" y="20" width="292" height="128" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+  <text x="26" y="40" font-size="11.5" font-weight="650" fill="var(--foreground)">LENTO: Loop Polimorfico por Entidade</text>
+  <text x="26" y="57" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">for (e of entities) e.update(dt);</text><text x="26" y="72" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Dispatch virtual + saltos na heap</text><text x="26" y="87" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Bugs de ordem entre A -&gt; B -&gt; A</text><text x="26" y="102" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Cache miss em cada objeto</text>
+        <line x1="306" y1="84" x2="349" y2="84" stroke="var(--link)" stroke-width="1.7"/>
+  <polygon points="354,84 347.7,87.0 347.7,81.0" fill="var(--link)"/>
+        
+  <rect x="356" y="20" width="310" height="128" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.5"/>
+  <text x="368" y="40" font-size="11.5" font-weight="650" fill="var(--link)">RAPIDO: Fases em Lote por Subsistema</text>
+  <text x="368" y="57" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">1. physics.stepAll(FIXED_DT)</text><text x="368" y="72" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">2. animation.evalAll(dt)</text><text x="368" y="87" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">3. culling.gatherVisible(eye)</text><text x="368" y="102" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">4. renderer.submitBatches()</text>
+      </svg></figure>
       <h3>Como funciona na prática</h3>
       <p>O mundo mantém uma coleção de entidades ativas e, a cada iteração do Game Loop, chama <code>atualizar(dt)</code> em cada uma para que avance um passo sem bloquear as demais.</p><p>Como cada entidade executa apenas uma fatia curta por quadro, tarefas longas (patrulhar, construir uma malha em fatias, abrir uma porta) precisam guardar seu progresso explícito entre quadros (ou usar geradores cooperativos/corrotinas).</p><p>Atenção crítica: inserir ou remover entidades durante a iteração pode pular itens ou atualizar um recém-criado no mesmo quadro; adie adições/remoções para o fim da passagem.</p>
       <h3>Estrutura e fluxo</h3>
@@ -421,7 +705,30 @@ aplicarAdicoesERemocoesPendentes()</code></pre>
     <summary><strong>Cap. 11 · Bytecode (Máquina Virtual)</strong> <span>Bytecode · pp. 164–188</span></summary>
     <div class="conceito livro-conceito">
       <p class="livro-meta"><span class="pe g">IV · Padrões de comportamento</span> <span class="pe">Dados executáveis</span> <span class="mu">pp. 164–188</span></p>
+      <div class="skill-strip"><span class="pe g">agentskills.io</span><code>bytecode-behavior-vm</code>
+    <a href="/pt/skills/bytecode-behavior-vm">Abrir Agent Skill →</a>
+    <a href="/skills/bytecode-behavior-vm/SKILL.md" data-raw>SKILL.md</a>
+    <a href="/skills/bytecode-behavior-vm/SKILL.md" download="bytecode-behavior-vm-SKILL.md" data-raw>Baixar</a></div>
       <p class="intencao">Dar ao comportamento a flexibilidade de dados codificando-o como instruções compactas executadas por uma máquina virtual simples e isolada.</p>
+      <h3>Diagrama visual da arquitetura</h3>
+      <figure class="diagrama-svg"><svg viewBox="0 0 680 175" role="img" aria-label="VM de Bytecode em pilha executando regras orientadas a dados com seguranca">
+        
+  <rect x="14" y="24" width="178" height="122" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+  <text x="26" y="44" font-size="11.5" font-weight="650" fill="var(--foreground)">Receita / LLM</text>
+  <text x="26" y="61" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">PUSH_TARGET self</text><text x="26" y="76" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">PUSH_NUM 25</text><text x="26" y="91" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">ADD_HEALTH</text><text x="26" y="106" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">PLAY_FX "heal"</text><text x="26" y="121" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Dados, nao codigo nativo</text>
+        <line x1="192" y1="85" x2="227" y2="85" stroke="var(--link)" stroke-width="1.7"/>
+  <polygon points="232,85 225.7,88.0 225.7,82.0" fill="var(--link)"/>
+        
+  <rect x="234" y="24" width="218" height="122" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.5"/>
+  <text x="246" y="44" font-size="11.5" font-weight="650" fill="var(--link)">VM de Pilha (Bytecode)</text>
+  <text x="246" y="61" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">switch (op = code[ip++])</text><text x="246" y="76" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Pilha de Operandos [self, 25]</text><text x="246" y="91" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Limite de ops &lt;= 256</text><text x="246" y="106" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">100% isolada, hot-reload</text>
+        <line x1="452" y1="85" x2="485" y2="85" stroke="var(--link)" stroke-width="1.7"/>
+  <polygon points="490,85 483.7,88.0 483.7,82.0" fill="var(--link)"/>
+        
+  <rect x="492" y="46" width="174" height="78" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+  <text x="579" y="81" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">Primitivas do Motor</text>
+  <text x="579" y="97" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">So verbos permitidos</text>
+      </svg></figure>
       <h3>Como funciona na prática</h3>
       <p>Define-se um conjunto pequeno de opcodes (<code>OP_SOMAR</code>, <code>OP_TOCAR_SOM</code>, <code>OP_DANO</code>) armazenados em um array contíguo de bytes.</p><p>Uma VM baseada em pilha (<em>stack-based VM</em>) lê instrução por instrução, desempilha operandos, executa a primitiva segura da engine e empilha o resultado.</p><p>Como o bytecode é compacto, sandboxed e linear na memória, roda muito mais rápido que árvores de objetos (Interpreter) e permite atualizar regras/magias/habilidades sem recompilar o binário.</p>
       <h3>Estrutura e fluxo</h3>
@@ -452,7 +759,40 @@ VM (pilha): push(10) ─▶ push(vida) ─▶ push(10+vida) ─▶ aplicar()</co
     <summary><strong>Cap. 12 · Caixa de Areia de Subclasse</strong> <span>Subclass Sandbox · pp. 189–201</span></summary>
     <div class="conceito livro-conceito">
       <p class="livro-meta"><span class="pe g">IV · Padrões de comportamento</span> <span class="pe">Comportamento</span> <span class="mu">pp. 189–201</span></p>
+      <div class="skill-strip"><span class="pe g">agentskills.io</span><code>subclass-sandbox-dsl</code>
+    <a href="/pt/skills/subclass-sandbox-dsl">Abrir Agent Skill →</a>
+    <a href="/skills/subclass-sandbox-dsl/SKILL.md" data-raw>SKILL.md</a>
+    <a href="/skills/subclass-sandbox-dsl/SKILL.md" download="subclass-sandbox-dsl-SKILL.md" data-raw>Baixar</a></div>
       <p class="intencao">Definir comportamentos variados em muitas subclasses usando apenas um conjunto restrito e protegido de operações de alto nível fornecidas pela classe base.</p>
+      <h3>Diagrama visual da arquitetura</h3>
+      <figure class="diagrama-svg"><svg viewBox="0 0 680 175" role="img" aria-label="Subclass Sandbox isolando comportamentos atras de primitivas protegidas">
+        
+  <rect x="14" y="22" width="152" height="40" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+  <text x="90" y="38" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">Comportamento A</text>
+  <text x="90" y="54" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">Chama so sandbox</text>
+        
+  <rect x="14" y="70" width="152" height="40" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+  <text x="90" y="86" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">Comportamento B</text>
+  <text x="90" y="102" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">Zero import do motor</text>
+        
+  <rect x="14" y="118" width="152" height="40" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+  <text x="90" y="134" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">Script LLM / Mod</text>
+  <text x="90" y="150" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">Superficie segura</text>
+        <line x1="166" y1="42" x2="217.79410762311724" y2="75.2962120434325" stroke="var(--link)" stroke-width="1.7"/>
+  <polygon points="222,78 215.1,77.2 218.3,72.0" fill="var(--link)"/><line x1="166" y1="90" x2="217" y2="90" stroke="var(--link)" stroke-width="1.7"/>
+  <polygon points="222,90 215.7,93.0 215.7,87.0" fill="var(--link)"/><line x1="166" y1="138" x2="217.79410762311724" y2="104.7037879565675" stroke="var(--link)" stroke-width="1.7"/>
+  <polygon points="222,102 218.3,108.0 215.1,102.8" fill="var(--link)"/>
+        
+  <rect x="224" y="28" width="222" height="124" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.5"/>
+  <text x="236" y="48" font-size="11.5" font-weight="650" fill="var(--link)">Base Sandbox (12-20 Verbos)</text>
+  <text x="236" y="65" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">moveTo() · spawnPooled()</text><text x="236" y="80" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">playSound() · emitVfx()</text><text x="236" y="95" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">queryRadius() · pushEvent()</text><text x="236" y="110" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Todo acoplamento mora aqui</text>
+        <line x1="446" y1="90" x2="481" y2="90" stroke="var(--link)" stroke-width="1.7"/>
+  <polygon points="486,90 479.7,93.0 479.7,87.0" fill="var(--link)"/>
+        
+  <rect x="488" y="34" width="178" height="112" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+  <text x="577" y="86" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">Subsistemas do Motor</text>
+  <text x="577" y="102" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">Audio, Fisica, VFX, Pools</text>
+      </svg></figure>
       <h3>Como funciona na prática</h3>
       <p>A classe base (ex.: <code>Superpoder</code> ou <code>GeradorDeBloco</code>) declara um método abstrato <code>ativar()</code> e expõe operações seguras (<code>mover()</code>, <code>tocarSom()</code>, <code>criarParticulas()</code>).</p><p>Dezenas de subclasses implementam <code>ativar()</code> combinando só essas primitivas, mantendo o resto do motor completamente isolado das subclasses.</p><p>Quando o sistema de áudio ou partículas muda, apenas a classe base precisa ser atualizada — as dezenas de subclasses continuam intactas.</p>
       <h3>Estrutura e fluxo</h3>
@@ -485,7 +825,38 @@ VM (pilha): push(10) ─▶ push(vida) ─▶ push(10+vida) ─▶ aplicar()</co
     <summary><strong>Cap. 13 · Objeto de Tipo</strong> <span>Type Object · pp. 202–218</span></summary>
     <div class="conceito livro-conceito">
       <p class="livro-meta"><span class="pe g">IV · Padrões de comportamento</span> <span class="pe">Orientação a dados</span> <span class="mu">pp. 202–218</span></p>
+      <div class="skill-strip"><span class="pe g">agentskills.io</span><code>type-object-archetypes</code>
+    <a href="/pt/skills/type-object-archetypes">Abrir Agent Skill →</a>
+    <a href="/skills/type-object-archetypes/SKILL.md" data-raw>SKILL.md</a>
+    <a href="/skills/type-object-archetypes/SKILL.md" download="type-object-archetypes-SKILL.md" data-raw>Baixar</a></div>
       <p class="intencao">Permitir a criação flexível de novos "tipos" em dados sem criar novas classes em código, usando uma classe genérica onde cada instância aponta para um objeto descritor de tipo.</p>
+      <h3>Diagrama visual da arquitetura</h3>
+      <figure class="diagrama-svg"><svg viewBox="0 0 680 175" role="img" aria-label="Type Object substituindo heranca profunda por dados de arquetipo">
+        
+  <rect x="14" y="22" width="240" height="126" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.5"/>
+  <text x="26" y="42" font-size="11.5" font-weight="650" fill="var(--link)">Tabela de Arquetipos (Type Objects)</text>
+  <text x="26" y="59" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">grid60  { floors:6, bay:4.2 }</text><text x="26" y="74" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">deco30  { floors:3, crown:1 }</text><text x="26" y="89" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">oakTree { height:12, leaf:2 }</text><text x="26" y="104" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Carregado de JSON / Schema</text>
+        <line x1="254" y1="62" x2="309.0680303808393" y2="52.821994936526785" stroke="var(--link)" stroke-width="1.7"/>
+  <polygon points="314,52 308.3,56.0 307.3,50.0" fill="var(--link)"/><line x1="254" y1="92" x2="309" y2="92" stroke="var(--link)" stroke-width="1.7"/>
+  <polygon points="314,92 307.7,95.0 307.7,89.0" fill="var(--link)"/><line x1="254" y1="122" x2="309.0680303808393" y2="131.17800506347322" stroke="var(--link)" stroke-width="1.7"/>
+  <polygon points="314,132 307.3,134.0 308.3,128.0" fill="var(--link)"/>
+        
+  <rect x="316" y="26" width="166" height="40" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+  <text x="399" y="42" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">Instancia #1</text>
+  <text x="399" y="58" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">typeId = grid60, pos</text>
+        
+  <rect x="316" y="72" width="166" height="40" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+  <text x="399" y="88" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">Instancia #2</text>
+  <text x="399" y="104" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">typeId = grid60, pos</text>
+        
+  <rect x="316" y="118" width="166" height="40" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+  <text x="399" y="134" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">Instancia #3</text>
+  <text x="399" y="150" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">typeId = oakTree, pos</text>
+        
+  <rect x="500" y="34" width="168" height="104" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+  <text x="512" y="54" font-size="11.5" font-weight="650" fill="var(--foreground)">1 Classe Generica</text>
+  <text x="512" y="71" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">0 subclasses repetidas</text><text x="512" y="86" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Novo conteudo = 1 JSON</text><text x="512" y="101" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Validado no build</text>
+      </svg></figure>
       <h3>Como funciona na prática</h3>
       <p>Em vez de criar classes <code>Carvalho</code>, <code>Palmeira</code>, <code>Ipe</code> ou <code>Torre60</code>, <code>LojaDeco</code>, cria-se apenas <code>Especie</code> (o Type Object) e <code>Planta</code> (a instância que guarda uma referência para sua <code>Especie</code>).</p><p>Novas espécies, tipos de carros, famílias de prédios ou raças de monstros são adicionados apenas editando tabelas/JSON, sem compilar código novo nem explodir hierarquias.</p><p>O padrão suporta inclusive herança entre tipos (cada <code>Especie</code> pode apontar para um <code>pai</code> e herdar valores não preenchidos — unindo-se ao Prototype).</p>
       <h3>Estrutura e fluxo</h3>
@@ -517,7 +888,42 @@ Instâncias (muitas):          Planta { especie: ref(Especie), x, y, idade, seme
     <summary><strong>Cap. 14 · Componente</strong> <span>Component · pp. 219–239</span></summary>
     <div class="conceito livro-conceito">
       <p class="livro-meta"><span class="pe g">V · Padrões de desacoplamento</span> <span class="pe">Desacoplamento</span> <span class="mu">pp. 219–239</span></p>
+      <div class="skill-strip"><span class="pe g">agentskills.io</span><code>component-ecs-composition</code>
+    <a href="/pt/skills/component-ecs-composition">Abrir Agent Skill →</a>
+    <a href="/skills/component-ecs-composition/SKILL.md" data-raw>SKILL.md</a>
+    <a href="/skills/component-ecs-composition/SKILL.md" download="component-ecs-composition-SKILL.md" data-raw>Baixar</a></div>
       <p class="intencao">Permitir que uma única entidade participe de vários domínios independentes (entrada, física, renderização, áudio) sem acoplar esses domínios entre si.</p>
+      <h3>Diagrama visual da arquitetura</h3>
+      <figure class="diagrama-svg"><svg viewBox="0 0 680 175" role="img" aria-label="Composicao por Componentes dividindo entidades monoliticas em dominios ortogonais">
+        
+  <rect x="14" y="58" width="120" height="56" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.6"/>
+  <text x="74" y="82" text-anchor="middle" font-size="12" font-weight="600" fill="var(--link)">Entidade ID #42</text>
+  <text x="74" y="98" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">Apenas um inteiro!</text>
+        <line x1="134" y1="72" x2="193.47270532020565" y2="44.1221693811536" stroke="var(--link)" stroke-width="1.7"/>
+  <polygon points="198,42 193.6,47.4 191.0,41.9" fill="var(--link)"/><line x1="134" y1="86" x2="193" y2="86" stroke="var(--link)" stroke-width="1.7"/>
+  <polygon points="198,86 191.7,89.0 191.7,83.0" fill="var(--link)"/><line x1="134" y1="100" x2="193.47270532020565" y2="127.8778306188464" stroke="var(--link)" stroke-width="1.7"/>
+  <polygon points="198,130 191.0,130.1 193.6,124.6" fill="var(--link)"/>
+        
+  <rect x="200" y="20" width="180" height="40" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+  <text x="290" y="36" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">Array Transform</text>
+  <text x="290" y="52" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">pos[42], rot[42]</text>
+        
+  <rect x="200" y="66" width="180" height="40" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+  <text x="290" y="82" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">Fisica / Colisor</text>
+  <text x="290" y="98" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">vel[42], aabb[42]</text>
+        
+  <rect x="200" y="112" width="180" height="40" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+  <text x="290" y="128" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">Render / Visual</text>
+  <text x="290" y="144" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">meshId[42], lod[42]</text>
+        <line x1="380" y1="40" x2="429" y2="40" stroke="var(--muted-foreground)" stroke-width="1.3"/>
+  <polygon points="434,40 427.7,43.0 427.7,37.0" fill="var(--muted-foreground)"/><line x1="380" y1="86" x2="429" y2="86" stroke="var(--muted-foreground)" stroke-width="1.3"/>
+  <polygon points="434,86 427.7,89.0 427.7,83.0" fill="var(--muted-foreground)"/><line x1="380" y1="132" x2="429" y2="132" stroke="var(--muted-foreground)" stroke-width="1.3"/>
+  <polygon points="434,132 427.7,135.0 427.7,129.0" fill="var(--muted-foreground)"/>
+        
+  <rect x="436" y="20" width="232" height="132" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.5"/>
+  <text x="448" y="40" font-size="11.5" font-weight="650" fill="var(--link)">Sistemas Puros de Dominio</text>
+  <text x="448" y="57" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Arquivos curtos cabem no LLM</text><text x="448" y="72" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Zero import cruzado</text><text x="448" y="87" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Descarrega visual != fisica</text><text x="448" y="102" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Pronto para SoA e Workers</text>
+      </svg></figure>
       <h3>Como funciona na prática</h3>
       <p>Em vez de uma classe monolítica <code>Jogador</code> de 3.000 linhas misturando física, shaders, som e controles, a entidade vira um contêiner enxuto (ou apenas um ID inteiro em ECS) ligado a componentes especializados.</p><p>Cada domínio evolui no seu próprio módulo (<code>Fisica</code>, <code>Render</code>, <code>Audio</code>, <code>Entrada</code>) e pode ser reaproveitado livremente em combinações diferentes (ex.: uma casa pode ter renderização + colisão + áudio de piso, sem IA).</p><p>Quando os componentes do mesmo tipo são armazenados juntos em arrays contíguos por domínio, Component se junta a Data Locality e nasce o modelo ECS (Entity-Component-System).</p>
       <h3>Estrutura e fluxo</h3>
@@ -551,7 +957,36 @@ Instâncias (muitas):          Planta { especie: ref(Especie), x, y, idade, seme
     <summary><strong>Cap. 15 · Fila de Eventos</strong> <span>Event Queue · pp. 240–258</span></summary>
     <div class="conceito livro-conceito">
       <p class="livro-meta"><span class="pe g">V · Padrões de desacoplamento</span> <span class="pe">Assincronia e Orçamento</span> <span class="mu">pp. 240–258</span></p>
+      <div class="skill-strip"><span class="pe g">agentskills.io</span><code>event-queue-frame-budget</code>
+    <a href="/pt/skills/event-queue-frame-budget">Abrir Agent Skill →</a>
+    <a href="/skills/event-queue-frame-budget/SKILL.md" data-raw>SKILL.md</a>
+    <a href="/skills/event-queue-frame-budget/SKILL.md" download="event-queue-frame-budget-SKILL.md" data-raw>Baixar</a></div>
       <p class="intencao">Desacoplar <strong>quando</strong> uma mensagem ou trabalho é enviado de <strong>quando</strong> ele é processado, usando um buffer FIFO (frequentemente circular / ring buffer).</p>
+      <h3>Diagrama visual da arquitetura</h3>
+      <figure class="diagrama-svg"><svg viewBox="0 0 680 175" role="img" aria-label="Fila de Eventos em ring buffer com coalescencia e drenagem por orcamento">
+        
+  <rect x="12" y="26" width="134" height="42" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+  <text x="79" y="43" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">Produtores</text>
+  <text x="79" y="59" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">Camera / Fisica</text>
+        
+  <rect x="12" y="84" width="134" height="42" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+  <text x="79" y="101" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">Duplicados</text>
+  <text x="79" y="117" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">Mesclados -&gt; 1x</text>
+        <line x1="146" y1="47" x2="187.45155998068483" y2="65.92353825205177" stroke="var(--link)" stroke-width="1.7"/>
+  <polygon points="192,68 185.0,68.2 187.5,62.6" fill="var(--link)"/><line x1="146" y1="105" x2="187.31002750585444" y2="89.73325070435814" stroke="var(--link)" stroke-width="1.7"/>
+  <polygon points="192,88 187.1,93.0 185.0,87.3" fill="var(--link)"/>
+        <rect x="194" y="34" width="246" height="86" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.5"/>
+        <text x="317" y="54" text-anchor="middle" font-size="10.5" font-family="var(--mono)" font-weight="600" fill="var(--link)">RING BUFFER FIXO (head -&gt; tail)</text>
+        <rect x="206" y="64" width="33" height="28" rx="3" fill="var(--secondary)" stroke="var(--link)"/><text x="222" y="82" text-anchor="middle" font-size="10" font-family="var(--mono)" fill="var(--foreground)">E1</text><rect x="243" y="64" width="33" height="28" rx="3" fill="var(--secondary)" stroke="var(--link)"/><text x="259" y="82" text-anchor="middle" font-size="10" font-family="var(--mono)" fill="var(--foreground)">E2</text><rect x="280" y="64" width="33" height="28" rx="3" fill="var(--secondary)" stroke="var(--link)"/><text x="296" y="82" text-anchor="middle" font-size="10" font-family="var(--mono)" fill="var(--foreground)">E3</text><rect x="317" y="64" width="33" height="28" rx="3" fill="var(--secondary)" stroke="var(--link)"/><text x="333" y="82" text-anchor="middle" font-size="10" font-family="var(--mono)" fill="var(--foreground)">E4</text><rect x="354" y="64" width="33" height="28" rx="3" fill="var(--panel)" stroke="var(--border)"/><text x="370" y="82" text-anchor="middle" font-size="10" font-family="var(--mono)" fill="var(--foreground)">--</text><rect x="391" y="64" width="33" height="28" rx="3" fill="var(--panel)" stroke="var(--border)"/><text x="407" y="82" text-anchor="middle" font-size="10" font-family="var(--mono)" fill="var(--foreground)">--</text>
+        <text x="317" y="110" text-anchor="middle" font-size="10.5" font-family="var(--mono)" font-weight="600" fill="var(--muted-foreground)">0 allocs · cancela obsoletos · prioridade</text>
+        <line x1="440" y1="77" x2="477" y2="77" stroke="var(--link)" stroke-width="1.7"/>
+  <polygon points="482,77 475.7,80.0 475.7,74.0" fill="var(--link)"/>
+        
+  <rect x="484" y="34" width="184" height="86" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+  <text x="496" y="54" font-size="11.5" font-weight="650" fill="var(--foreground)">Consumidor c/ Teto</text>
+  <text x="496" y="71" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Drena ate ms &lt; 2.0</text><text x="496" y="86" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Limita uploads/frame</text><text x="496" y="101" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Continua no proximo</text>
+        <text x="340" y="152" text-anchor="middle" font-size="10.5" font-family="var(--mono)" font-weight="600" fill="var(--muted-foreground)">Desacopla QUANDO o trabalho surge de QUANDO o orcamento do quadro pode paga-lo</text>
+      </svg></figure>
       <h3>Como funciona na prática</h3>
       <p>Produtores empurram mensagens curtas de dados na cauda da fila e retornam imediatamente, sem esperar execução nem alocar memória dinâmica se usarem um ring buffer de tamanho fixo.</p><p>O consumidor drena a fila no momento certo do quadro, respeitando um orçamento de tempo ou bytes (time-slicing), podendo priorizar, mesclar duplicatas (<em>coalescing</em>) ou descartar pedidos obsoletos.</p><p>Exemplo clássico do livro: fila de pedidos de áudio que agrega 5 colisões simultâneas no mesmo quadro em 1 único som com o maior volume, em vez de saturar os canais.</p>
       <h3>Estrutura e fluxo</h3>
@@ -585,7 +1020,40 @@ Consumidor: processa N itens dentro do orçamento do frame</code></pre>
     <summary><strong>Cap. 16 · Localizador de Serviços</strong> <span>Service Locator · pp. 259–273</span></summary>
     <div class="conceito livro-conceito">
       <p class="livro-meta"><span class="pe g">V · Padrões de desacoplamento</span> <span class="pe">Desacoplamento</span> <span class="mu">pp. 259–273</span></p>
+      <div class="skill-strip"><span class="pe g">agentskills.io</span><code>service-locator-testability</code>
+    <a href="/pt/skills/service-locator-testability">Abrir Agent Skill →</a>
+    <a href="/skills/service-locator-testability/SKILL.md" data-raw>SKILL.md</a>
+    <a href="/skills/service-locator-testability/SKILL.md" download="service-locator-testability-SKILL.md" data-raw>Baixar</a></div>
       <p class="intencao">Fornecer um ponto central de acesso a um serviço por trás de uma interface abstrata, sem acoplar os chamadores à implementação concreta.</p>
+      <h3>Diagrama visual da arquitetura</h3>
+      <figure class="diagrama-svg"><svg viewBox="0 0 680 170" role="img" aria-label="Service Locator trocando servico real, logado e nulo sem alterar chamadores">
+        
+  <rect x="14" y="54" width="144" height="58" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+  <text x="86" y="79" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">Codigo de Jogo</text>
+  <text x="86" y="95" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">Chama so interface</text>
+        <line x1="158" y1="83" x2="209" y2="83" stroke="var(--link)" stroke-width="1.7"/>
+  <polygon points="214,83 207.7,86.0 207.7,80.0" fill="var(--link)"/>
+        
+  <rect x="216" y="54" width="154" height="58" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.6"/>
+  <text x="293" y="79" text-anchor="middle" font-size="12" font-weight="600" fill="var(--link)">Service Locator</text>
+  <text x="293" y="95" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">Devolve impl ativa</text>
+        <line x1="370" y1="68" x2="439.366303658883" y2="39.87852554369609" stroke="var(--link)" stroke-width="1.7"/>
+  <polygon points="444,38 439.3,43.2 437.0,37.5" fill="var(--link)"/><line x1="370" y1="83" x2="439.00045647510024" y2="83.93243860101487" stroke="var(--muted-foreground)" stroke-width="1.3"/>
+  <polygon points="444,84 437.7,87.0 437.7,80.9" fill="var(--muted-foreground)"/><line x1="370" y1="98" x2="439.4107148201993" y2="128.01544424657266" stroke="var(--muted-foreground)" stroke-width="1.3"/>
+  <polygon points="444,130 437.0,130.3 439.4,124.7" fill="var(--muted-foreground)"/>
+        
+  <rect x="446" y="18" width="220" height="38" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.6"/>
+  <text x="556" y="33" text-anchor="middle" font-size="12" font-weight="600" fill="var(--link)">Audio / Telemetria Real</text>
+  <text x="556" y="49" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">WebAudio / HUD ao vivo</text>
+        
+  <rect x="446" y="65" width="220" height="38" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+  <text x="556" y="80" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">Decorador (Log / Tempo)</text>
+  <text x="556" y="96" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">Envolve para perfilar</text>
+        
+  <rect x="446" y="112" width="220" height="38" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+  <text x="556" y="127" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">Servico Nulo (No-Op)</text>
+  <text x="556" y="143" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">Testes headless / CI</text>
+      </svg></figure>
       <h3>Como funciona na prática</h3>
       <p>Um objeto <code>Localizador</code> guarda uma referência para a interface de um serviço (ex.: <code>Audio</code>, <code>Profiler</code>, <code>Logger</code>), registrada na inicialização da engine.</p><p>Isso permite trocar implementações em runtime sem alterar quem chama — por exemplo, envolver o serviço num <strong>Decorator</strong> que registra logs/métricas, ou instalar um <strong>Null Service</strong> silencioso quando o áudio falha ou em testes automatizados.</p><p>Diferente do Singleton, a classe concreta não se impõe como única e pode ser substituída livremente.</p>
       <h3>Estrutura e fluxo</h3>
@@ -618,7 +1086,25 @@ Consumidor: processa N itens dentro do orçamento do frame</code></pre>
     <summary><strong>Cap. 17 · Localidade de Dados</strong> <span>Data Locality · Cache, SoA & Hot/Cold Splitting · pp. 274–295</span></summary>
     <div class="conceito livro-conceito">
       <p class="livro-meta"><span class="pe g">VI · Padrões de otimização</span> <span class="pe">Otimização crítica</span> <span class="mu">pp. 274–295</span></p>
+      <div class="skill-strip"><span class="pe g">agentskills.io</span><code>data-locality-soa-cache</code>
+    <a href="/pt/skills/data-locality-soa-cache">Abrir Agent Skill →</a>
+    <a href="/skills/data-locality-soa-cache/SKILL.md" data-raw>SKILL.md</a>
+    <a href="/skills/data-locality-soa-cache/SKILL.md" download="data-locality-soa-cache-SKILL.md" data-raw>Baixar</a></div>
       <p class="intencao">Acelerar dramaticamente o acesso à memória organizando dados contiguamente para aproveitar as linhas de cache L1/L2 da CPU.</p>
+      <h3>Diagrama visual da arquitetura</h3>
+      <figure class="diagrama-svg"><svg viewBox="0 0 680 190" role="img" aria-label="Uso da linha de cache de 64B comparando AoS com saltos de ponteiro versus SoA contiguo">
+        <text x="14" y="18" text-anchor="start" font-size="10.5" font-family="var(--mono)" font-weight="600" fill="var(--muted-foreground)">LENTO · AoS (1 objeto ocupa linha de 64B — 75% desperdicado com dados frios)</text>
+        <rect x="14" y="26" width="652" height="40" rx="4" fill="var(--panel)" stroke="var(--border)"/>
+        <rect x="20" y="32" width="136" height="28" rx="3" fill="var(--destaque)" stroke="var(--link)"/><text x="88" y="50" text-anchor="middle" font-size="11" font-family="var(--mono)" fill="var(--link)">x,y,z,r (16B hot)</text>
+        <rect x="162" y="32" width="160" height="28" rx="3" fill="var(--secondary)" stroke="var(--border)"/><text x="242" y="50" text-anchor="middle" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">name* (cold)</text>
+        <rect x="328" y="32" width="162" height="28" rx="3" fill="var(--secondary)" stroke="var(--border)"/><text x="409" y="50" text-anchor="middle" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">mesh* (cold)</text>
+        <rect x="496" y="32" width="164" height="28" rx="3" fill="var(--secondary)" stroke="var(--border)"/><text x="578" y="50" text-anchor="middle" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">meta / pad (cold)</text>
+
+        <text x="14" y="96" text-anchor="start" font-size="10.5" font-family="var(--mono)" font-weight="600" fill="var(--link)">RAPIDO · SoA Float32Array Quente (4 esferas em UMA linha de 64B — 100% util)</text>
+        <rect x="14" y="104" width="652" height="40" rx="4" fill="var(--panel)" stroke="var(--link)" stroke-width="1.4"/>
+        <rect x="20" y="110" width="155" height="28" rx="3" fill="var(--destaque)" stroke="var(--link)"/><text x="97" y="128" text-anchor="middle" font-size="11" font-family="var(--mono)" fill="var(--link)">#0 x,y,z,r (16B)</text><rect x="181" y="110" width="155" height="28" rx="3" fill="var(--destaque)" stroke="var(--link)"/><text x="258" y="128" text-anchor="middle" font-size="11" font-family="var(--mono)" fill="var(--link)">#1 x,y,z,r (16B)</text><rect x="342" y="110" width="155" height="28" rx="3" fill="var(--destaque)" stroke="var(--link)"/><text x="419" y="128" text-anchor="middle" font-size="11" font-family="var(--mono)" fill="var(--link)">#2 x,y,z,r (16B)</text><rect x="503" y="110" width="155" height="28" rx="3" fill="var(--destaque)" stroke="var(--link)"/><text x="580" y="128" text-anchor="middle" font-size="11" font-family="var(--mono)" fill="var(--link)">#3 x,y,z,r (16B)</text>
+        <text x="340" y="168" text-anchor="middle" font-size="10.5" font-family="var(--mono)" font-weight="600" fill="var(--muted-foreground)">Mantenha itens ativos compactados em [0..activeCount-1] com swap-and-pop</text>
+      </svg></figure>
       <h3>Como funciona na prática</h3>
       <p>A CPU moderna é centenas de vezes mais rápida que a RAM. Quando lê um endereço fora do cache (<em>cache miss</em>), ela fica parada esperando uma linha inteira (geralmente 64 bytes) viajar da RAM.</p><p>Estruturas orientadas a objetos clássicas espalham instâncias pela heap e obrigam a CPU a seguir ponteiros (<em>pointer chasing</em>), desperdiçando quase toda linha de cache trazida.</p><p>Três técnicas centrais do capítulo resolvem isso: (1) <strong>Arrays contíguos</strong> de componentes homogêneos (sem ponteiros), (2) <strong>Arrays densos de ativos</strong> (compactar ativos no início usando <em>swap-and-pop</em> ao desativar) e (3) <strong>Hot/Cold Splitting</strong> e <strong>SoA (Structure of Arrays)</strong>, separando os poucos números lidos todo quadro (ex.: <code>x, y, z, raio</code>) dos metadados frios (ex.: nome, descrição, semente).</p>
       <h3>Estrutura e fluxo</h3>
@@ -653,7 +1139,34 @@ SoA + Hot/Cold (rápido — 4 caixas por linha de cache de 64B):
     <summary><strong>Cap. 18 · Marcador de Sujo (Dirty Flag)</strong> <span>Dirty Flag · pp. 296–310</span></summary>
     <div class="conceito livro-conceito">
       <p class="livro-meta"><span class="pe g">VI · Padrões de otimização</span> <span class="pe">Otimização crítica</span> <span class="mu">pp. 296–310</span></p>
+      <div class="skill-strip"><span class="pe g">agentskills.io</span><code>dirty-flag-lazy-eval</code>
+    <a href="/pt/skills/dirty-flag-lazy-eval">Abrir Agent Skill →</a>
+    <a href="/skills/dirty-flag-lazy-eval/SKILL.md" data-raw>SKILL.md</a>
+    <a href="/skills/dirty-flag-lazy-eval/SKILL.md" download="dirty-flag-lazy-eval-SKILL.md" data-raw>Baixar</a></div>
       <p class="intencao">Evitar trabalho derivado caro adiando seu recálculo até que o resultado seja realmente necessário — e apenas quando os dados de entrada mudaram.</p>
+      <h3>Diagrama visual da arquitetura</h3>
+      <figure class="diagrama-svg"><svg viewBox="0 0 680 170" role="img" aria-label="Dirty Flag adiando recomputacao cara de matrizes e culling ate a entrada mudar">
+        
+  <rect x="14" y="24" width="154" height="48" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+  <text x="91" y="44" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">Mudanca na Entrada</text>
+  <text x="91" y="60" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">Mover / Girar / Editar</text>
+        <line x1="168" y1="48" x2="201" y2="48" stroke="var(--link)" stroke-width="1.7"/>
+  <polygon points="206,48 199.7,51.0 199.7,45.0" fill="var(--link)"/>
+        
+  <rect x="208" y="24" width="140" height="48" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.6"/>
+  <text x="278" y="44" text-anchor="middle" font-size="12" font-weight="600" fill="var(--link)">version++</text>
+  <text x="278" y="60" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">Marca dirty = true</text>
+        <line x1="348" y1="48" x2="381" y2="48" stroke="var(--link)" stroke-width="1.7"/>
+  <polygon points="386,48 379.7,51.0 379.7,45.0" fill="var(--link)"/>
+        
+  <rect x="388" y="18" width="278" height="126" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.5"/>
+  <text x="400" y="38" font-size="11.5" font-weight="650" fill="var(--link)">Checagem no Render (1x/Quadro)</text>
+  <text x="400" y="55" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">if (lastVer === currentVer)</text><text x="400" y="70" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">  -&gt; Reusa cache salvo (0 ms!)</text><text x="400" y="85" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">else</text><text x="400" y="100" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">  -&gt; Recalcula 1x e limpa flag</text>
+        
+  <rect x="14" y="96" width="334" height="48" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+  <text x="181" y="116" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">50 mudancas no mesmo frame = 1 calculo</text>
+  <text x="181" y="132" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">Camera parada / TAA = 0 recalculos</text>
+      </svg></figure>
       <h3>Como funciona na prática</h3>
       <p>Um conjunto de dados primários (ex.: transformações locais de uma hierarquia de cena, posição da câmera ou geometria de um lote) muda com frequência, e deles deriva um dado caro (matriz mundial, lista ordenada de multi-draw, mapa de sombras ou skyline de oclusão).</p><p>Toda mudança nos dados primários apenas liga uma flag booleana <code>sujo = true</code> (ou incrementa um contador de versão), sem recalcular nada na hora.</p><p>Quando o consumidor precisa do resultado derivado (ex.: na hora de renderizar), verifica a flag: se estiver limpa, reaproveita o resultado em cache em <code>O(1)</code>; se estiver suja, recalcula uma única vez e limpa a flag.</p>
       <h3>Estrutura e fluxo</h3>
@@ -686,7 +1199,40 @@ na hora de desenhar: se (!sujo) usarCache()
     <summary><strong>Cap. 19 · Reserva de Objetos (Object Pool)</strong> <span>Object Pool · pp. 311–324</span></summary>
     <div class="conceito livro-conceito">
       <p class="livro-meta"><span class="pe g">VI · Padrões de otimização</span> <span class="pe">Otimização crítica</span> <span class="mu">pp. 311–324</span></p>
+      <div class="skill-strip"><span class="pe g">agentskills.io</span><code>object-pool-zero-alloc</code>
+    <a href="/pt/skills/object-pool-zero-alloc">Abrir Agent Skill →</a>
+    <a href="/skills/object-pool-zero-alloc/SKILL.md" data-raw>SKILL.md</a>
+    <a href="/skills/object-pool-zero-alloc/SKILL.md" download="object-pool-zero-alloc-SKILL.md" data-raw>Baixar</a></div>
       <p class="intencao">Melhorar desempenho e previsibilidade de memória pré-alocando um bloco fixo de objetos ou buffers reutilizáveis em vez de criar e destruir dinamicamente.</p>
+      <h3>Diagrama visual da arquitetura</h3>
+      <figure class="diagrama-svg"><svg viewBox="0 0 680 175" role="img" aria-label="Object Pool com slots pre-alocados, free list O(1) e zero GC">
+        <text x="14" y="20" text-anchor="start" font-size="10.5" font-family="var(--mono)" font-weight="600" fill="var(--link)">POOL CONTIGUO PRE-ALOCADO (tamanho N alocado 1x na abertura)</text>
+        <rect x="14" y="32" width="76" height="52" rx="4" fill="var(--destaque)" stroke="var(--link)"/>
+            <text x="52" y="53" text-anchor="middle" font-size="11" font-family="var(--mono)" font-weight="650" fill="var(--link)">#0</text>
+            <text x="52" y="71" text-anchor="middle" font-size="10" fill="var(--muted-foreground)">ATIVO</text><rect x="96" y="32" width="76" height="52" rx="4" fill="var(--destaque)" stroke="var(--link)"/>
+            <text x="134" y="53" text-anchor="middle" font-size="11" font-family="var(--mono)" font-weight="650" fill="var(--link)">#1</text>
+            <text x="134" y="71" text-anchor="middle" font-size="10" fill="var(--muted-foreground)">ATIVO</text><rect x="178" y="32" width="76" height="52" rx="4" fill="var(--secondary)" stroke="var(--border)"/>
+            <text x="216" y="53" text-anchor="middle" font-size="11" font-family="var(--mono)" font-weight="650" fill="var(--muted-foreground)">#2</text>
+            <text x="216" y="71" text-anchor="middle" font-size="10" fill="var(--muted-foreground)">LIVRE</text><rect x="260" y="32" width="76" height="52" rx="4" fill="var(--destaque)" stroke="var(--link)"/>
+            <text x="298" y="53" text-anchor="middle" font-size="11" font-family="var(--mono)" font-weight="650" fill="var(--link)">#3</text>
+            <text x="298" y="71" text-anchor="middle" font-size="10" fill="var(--muted-foreground)">ATIVO</text><rect x="342" y="32" width="76" height="52" rx="4" fill="var(--secondary)" stroke="var(--border)"/>
+            <text x="380" y="53" text-anchor="middle" font-size="11" font-family="var(--mono)" font-weight="650" fill="var(--muted-foreground)">#4</text>
+            <text x="380" y="71" text-anchor="middle" font-size="10" fill="var(--muted-foreground)">LIVRE</text><rect x="424" y="32" width="76" height="52" rx="4" fill="var(--destaque)" stroke="var(--link)"/>
+            <text x="462" y="53" text-anchor="middle" font-size="11" font-family="var(--mono)" font-weight="650" fill="var(--link)">#5</text>
+            <text x="462" y="71" text-anchor="middle" font-size="10" fill="var(--muted-foreground)">ATIVO</text><rect x="506" y="32" width="76" height="52" rx="4" fill="var(--destaque)" stroke="var(--link)"/>
+            <text x="544" y="53" text-anchor="middle" font-size="11" font-family="var(--mono)" font-weight="650" fill="var(--link)">#6</text>
+            <text x="544" y="71" text-anchor="middle" font-size="10" fill="var(--muted-foreground)">ATIVO</text><rect x="588" y="32" width="76" height="52" rx="4" fill="var(--secondary)" stroke="var(--border)"/>
+            <text x="626" y="53" text-anchor="middle" font-size="11" font-family="var(--mono)" font-weight="650" fill="var(--muted-foreground)">#7</text>
+            <text x="626" y="71" text-anchor="middle" font-size="10" fill="var(--muted-foreground)">LIVRE</text>
+        
+  <rect x="14" y="104" width="316" height="52" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.6"/>
+  <text x="172" y="126" text-anchor="middle" font-size="12" font-weight="600" fill="var(--link)">Free List Intrusiva: head -&gt; #2 -&gt; #4 -&gt; #7</text>
+  <text x="172" y="142" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">Adquirir / Soltar em O(1) — zero alocacao</text>
+        
+  <rect x="350" y="104" width="316" height="52" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+  <text x="508" y="126" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">Reset + Contador de Geracao</text>
+  <text x="508" y="142" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">Impede handles antigos lerem slot novo</text>
+      </svg></figure>
       <h3>Como funciona na prática</h3>
       <p>A reserva aloca um array contíguo de <code>N</code> slots na inicialização. Cada slot sabe se está em uso ou livre.</p><p>Para encontrar um slot livre em <code>O(1)</code> (sem varrer o array inteiro), o padrão usa uma **lista livre intrusiva (<em>free list</em>)**: cada objeto inativo guarda no próprio espaço livre o índice/ponteiro do próximo slot livre.</p><p>Ao descartar, o objeto apenas volta para o topo da <em>free list</em> — zero chamada ao alocador do SO, zero fragmentação de heap e zero pausas de Garbage Collector.</p>
       <h3>Estrutura e fluxo</h3>
@@ -719,7 +1265,45 @@ na hora de desenhar: se (!sujo) usarCache()
     <summary><strong>Cap. 20 · Partição Espacial</strong> <span>Spatial Partition · Grid, Quadtree, Octree, BVH & k-d Tree · pp. 325–341</span></summary>
     <div class="conceito livro-conceito">
       <p class="livro-meta"><span class="pe g">VI · Padrões de otimização</span> <span class="pe">Otimização crítica</span> <span class="mu">pp. 325–341</span></p>
+      <div class="skill-strip"><span class="pe g">agentskills.io</span><code>spatial-partition-indexing</code>
+    <a href="/pt/skills/spatial-partition-indexing">Abrir Agent Skill →</a>
+    <a href="/skills/spatial-partition-indexing/SKILL.md" data-raw>SKILL.md</a>
+    <a href="/skills/spatial-partition-indexing/SKILL.md" download="spatial-partition-indexing-SKILL.md" data-raw>Baixar</a></div>
       <p class="intencao">Localizar objetos por posição de forma eficiente armazenando-os em uma estrutura de dados organizada pelo espaço, transformando buscas <code>O(n)</code> ou <code>O(n²)</code> em <code>O(1)</code> ou <code>O(log n)</code>.</p>
+      <h3>Diagrama visual da arquitetura</h3>
+      <figure class="diagrama-svg"><svg viewBox="0 0 680 185" role="img" aria-label="Particao Espacial em grade 2D descartando 90 por cento das celulas fora do frustum">
+        <text x="14" y="18" text-anchor="start" font-size="10.5" font-family="var(--mono)" font-weight="600" fill="var(--link)">GRADE ESPACIAL 2D (Frustum testa celulas primeiro, depois so os objetos dentro)</text>
+        <rect x="16" y="28" width="50" height="30" rx="3" fill="var(--secondary)" stroke="var(--border)"/>
+            <text x="41" y="47" text-anchor="middle" font-size="9.5" font-family="var(--mono)" fill="var(--muted-foreground)">·</text><rect x="70" y="28" width="50" height="30" rx="3" fill="var(--secondary)" stroke="var(--border)"/>
+            <text x="95" y="47" text-anchor="middle" font-size="9.5" font-family="var(--mono)" fill="var(--muted-foreground)">·</text><rect x="124" y="28" width="50" height="30" rx="3" fill="var(--secondary)" stroke="var(--border)"/>
+            <text x="149" y="47" text-anchor="middle" font-size="9.5" font-family="var(--mono)" fill="var(--muted-foreground)">·</text><rect x="178" y="28" width="50" height="30" rx="3" fill="var(--secondary)" stroke="var(--border)"/>
+            <text x="203" y="47" text-anchor="middle" font-size="9.5" font-family="var(--mono)" fill="var(--muted-foreground)">·</text><rect x="232" y="28" width="50" height="30" rx="3" fill="var(--secondary)" stroke="var(--border)"/>
+            <text x="257" y="47" text-anchor="middle" font-size="9.5" font-family="var(--mono)" fill="var(--muted-foreground)">·</text><rect x="286" y="28" width="50" height="30" rx="3" fill="var(--secondary)" stroke="var(--border)"/>
+            <text x="311" y="47" text-anchor="middle" font-size="9.5" font-family="var(--mono)" fill="var(--muted-foreground)">·</text><rect x="16" y="62" width="50" height="30" rx="3" fill="var(--secondary)" stroke="var(--border)"/>
+            <text x="41" y="81" text-anchor="middle" font-size="9.5" font-family="var(--mono)" fill="var(--muted-foreground)">·</text><rect x="70" y="62" width="50" height="30" rx="3" fill="var(--secondary)" stroke="var(--border)"/>
+            <text x="95" y="81" text-anchor="middle" font-size="9.5" font-family="var(--mono)" fill="var(--muted-foreground)">·</text><rect x="124" y="62" width="50" height="30" rx="3" fill="var(--destaque)" stroke="var(--link)"/>
+            <text x="149" y="81" text-anchor="middle" font-size="9.5" font-family="var(--mono)" fill="var(--link)">OK</text><rect x="178" y="62" width="50" height="30" rx="3" fill="var(--destaque)" stroke="var(--link)"/>
+            <text x="203" y="81" text-anchor="middle" font-size="9.5" font-family="var(--mono)" fill="var(--link)">OK</text><rect x="232" y="62" width="50" height="30" rx="3" fill="var(--destaque)" stroke="var(--link)"/>
+            <text x="257" y="81" text-anchor="middle" font-size="9.5" font-family="var(--mono)" fill="var(--link)">OK</text><rect x="286" y="62" width="50" height="30" rx="3" fill="var(--secondary)" stroke="var(--border)"/>
+            <text x="311" y="81" text-anchor="middle" font-size="9.5" font-family="var(--mono)" fill="var(--muted-foreground)">·</text><rect x="16" y="96" width="50" height="30" rx="3" fill="var(--secondary)" stroke="var(--border)"/>
+            <text x="41" y="115" text-anchor="middle" font-size="9.5" font-family="var(--mono)" fill="var(--muted-foreground)">·</text><rect x="70" y="96" width="50" height="30" rx="3" fill="var(--secondary)" stroke="var(--border)"/>
+            <text x="95" y="115" text-anchor="middle" font-size="9.5" font-family="var(--mono)" fill="var(--muted-foreground)">·</text><rect x="124" y="96" width="50" height="30" rx="3" fill="var(--destaque)" stroke="var(--link)"/>
+            <text x="149" y="115" text-anchor="middle" font-size="9.5" font-family="var(--mono)" fill="var(--link)">OK</text><rect x="178" y="96" width="50" height="30" rx="3" fill="var(--destaque)" stroke="var(--link)"/>
+            <text x="203" y="115" text-anchor="middle" font-size="9.5" font-family="var(--mono)" fill="var(--link)">OK</text><rect x="232" y="96" width="50" height="30" rx="3" fill="var(--destaque)" stroke="var(--link)"/>
+            <text x="257" y="115" text-anchor="middle" font-size="9.5" font-family="var(--mono)" fill="var(--link)">OK</text><rect x="286" y="96" width="50" height="30" rx="3" fill="var(--secondary)" stroke="var(--border)"/>
+            <text x="311" y="115" text-anchor="middle" font-size="9.5" font-family="var(--mono)" fill="var(--muted-foreground)">·</text><rect x="16" y="130" width="50" height="30" rx="3" fill="var(--secondary)" stroke="var(--border)"/>
+            <text x="41" y="149" text-anchor="middle" font-size="9.5" font-family="var(--mono)" fill="var(--muted-foreground)">·</text><rect x="70" y="130" width="50" height="30" rx="3" fill="var(--secondary)" stroke="var(--border)"/>
+            <text x="95" y="149" text-anchor="middle" font-size="9.5" font-family="var(--mono)" fill="var(--muted-foreground)">·</text><rect x="124" y="130" width="50" height="30" rx="3" fill="var(--secondary)" stroke="var(--border)"/>
+            <text x="149" y="149" text-anchor="middle" font-size="9.5" font-family="var(--mono)" fill="var(--muted-foreground)">·</text><rect x="178" y="130" width="50" height="30" rx="3" fill="var(--secondary)" stroke="var(--border)"/>
+            <text x="203" y="149" text-anchor="middle" font-size="9.5" font-family="var(--mono)" fill="var(--muted-foreground)">·</text><rect x="232" y="130" width="50" height="30" rx="3" fill="var(--secondary)" stroke="var(--border)"/>
+            <text x="257" y="149" text-anchor="middle" font-size="9.5" font-family="var(--mono)" fill="var(--muted-foreground)">·</text><rect x="286" y="130" width="50" height="30" rx="3" fill="var(--secondary)" stroke="var(--border)"/>
+            <text x="311" y="149" text-anchor="middle" font-size="9.5" font-family="var(--mono)" fill="var(--muted-foreground)">·</text>
+        <polygon points="116,96 290,52 290,140" fill="none" stroke="var(--link)" stroke-width="1.6" stroke-dasharray="4 3"/>
+        
+  <rect x="364" y="28" width="304" height="134" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.5"/>
+  <text x="376" y="48" font-size="11.5" font-weight="650" fill="var(--link)">Escolha pelo Padrao de Dados</text>
+  <text x="376" y="65" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Grade Uniforme: densidade regular</text><text x="376" y="80" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Quad/Octree   : objetos agrupados</text><text x="376" y="95" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">BVH           : raycast / malhas 3D</text><text x="376" y="110" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Resultado: O(N) -&gt; O(celulas visiveis)</text>
+      </svg></figure>
       <h3>Como funciona na prática</h3>
       <p>Sem partição espacial, encontrar vizinhos, testar colisões, fazer raycast de toque ou descartar árvores/casas fora da câmera obriga a percorrer todos os objetos do mundo inteiro.</p><p>Na forma mais direta — a <strong>grade uniforme 2D</strong> — divide-se o mapa em células de tamanho fixo (ex.: 32 m ou 62,5 m). A célula de qualquer ponto <code>(x, z)</code> é obtida em <code>O(1)</code> por <code>floor(x / tamanho)</code> e <code>floor(z / tamanho)</code>.</p><p>Para mundos com densidade muito desigual (deserto vazio + centro denso) ou consulta de raios/frustum em múltiplas escalas, usam-se estruturas hierárquicas: <strong>Quadtree (2D)</strong>, <strong>Octree (3D)</strong>, <strong>BVH (Bounding Volume Hierarchy)</strong>, <strong>BSP</strong> ou <strong>k-d tree</strong>.</p>
       <h3>Estrutura e fluxo</h3>
@@ -754,5 +1338,6 @@ na hora de desenhar: se (!sujo) usarCache()
   </details></section>
     </div>
   </div>
+<footer class="mu"><p>Acesso para LLMs e Agentes: <a href="/llms.txt" data-raw>llms.txt</a> · <a href="/livros/padroes.md" data-raw>Markdown puro</a> · <a href="/pt/skills">36 Agent Skills (agentskills.io)</a>.</p></footer>
 </main>
 <script src="/comum.js"></script><script type="module" src="/livros-busca.js"></script></body></html>

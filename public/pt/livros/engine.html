@@ -4,6 +4,7 @@
 <meta name="description" content="Todos os 16 capítulos e seções críticas de Game Engine Architecture 2ª Edição (Jason Gregory) detalhados em português com diagramas, trade-offs e conexões práticas.">
 <meta property="og:title" content="Game Engine Architecture · 16 capítulos"><meta property="og:url" content="https://tecnicas-visuais-jogos.vercel.app/pt/livros/engine"><meta property="og:locale" content="pt_BR"><meta property="og:locale:alternate" content="en_US">
 <link rel="canonical" href="https://tecnicas-visuais-jogos.vercel.app/pt/livros/engine"><link rel="alternate" hreflang="en" href="https://tecnicas-visuais-jogos.vercel.app/livros/engine"><link rel="alternate" hreflang="pt-BR" href="https://tecnicas-visuais-jogos.vercel.app/pt/livros/engine"><link rel="alternate" hreflang="x-default" href="https://tecnicas-visuais-jogos.vercel.app/livros/engine">
+<link rel="alternate" type="text/markdown" href="https://tecnicas-visuais-jogos.vercel.app/livros/engine.md">
 <link rel="modulepreload" href="/livros-busca.js">
 <style>
 :root{color-scheme:light dark;--background:#fff;--foreground:#171717;--muted-foreground:#5f6368;--border:#dcdee1;--secondary:#eff1f3;--secondary-foreground:#171717;--accent:#e0e4e8;--accent-foreground:#171717;--primary:#171717;--primary-foreground:#fff;--ring:#2563eb;--radius:10px}
@@ -58,7 +59,7 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
   <path fill="#3bc68e" d="m38 15-16.5 9v14L38 29Z"/><path fill="#14352c" d="m10 12 10-5 10 5-10 5Z"/></svg>
   <span>Biblioteca de Desenvolvimento de Jogos</span></a>
   <button type="button" aria-label="Menu" aria-controls="menu" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
-  <div id="menu"><a href="/pt/" data-page="explore"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM16 8l-2.5 5.5L8 16l2.5-5.5Z"/></svg>Explorar</a><a href="/pt/#visual" data-page="visual"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M3 5h18v14H3zM3 16l6-6 5 5 3-3 4 4M16 8h.01"/></svg>Técnicas visuais</a><a href="/pt/design" data-page="design"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 7h14l3 11-2 1-4-4H8l-4 4-2-1zM7 10v4m-2-2h4m7-1h.01M18 13h.01"/></svg>Game Design</a><a href="/pt/#engenharia" data-page="engineering"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M7 7l-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"/></svg>Engenharia de jogos</a><a href="/pt/#laboratorio" data-page="lab"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M9 3h6M10 3v6L4 19q-1 2 1 2h14q2 0 1-2L14 9V3M8 14h8"/></svg>Laboratório</a><a href="/pt/livros" data-page="books" aria-current="page"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M3 4q6-1 9 2 3-3 9-2v15q-6-1-9 2-3-3-9-2zM12 6v15"/></svg>Livros</a><a href="/pt/#cenas" data-page="scenes"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M3 5h18v15H3zM3 10h18M10 5l-4 5M17 5l-4 5"/></svg>Cenas</a><a href="/pt/glossario" data-page="glossary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M4 4h16v16H4zM8 9h8M8 13h5"/></svg>Glossário</a><a href="/pt/prompts" data-page="prompts"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 6l6 6-6 6m8 0h7"/></svg>Prompts</a></div>
+  <div id="menu"><a href="/pt/" data-page="explore"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM16 8l-2.5 5.5L8 16l2.5-5.5Z"/></svg>Explorar</a><a href="/pt/#visual" data-page="visual"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M3 5h18v14H3zM3 16l6-6 5 5 3-3 4 4M16 8h.01"/></svg>Técnicas visuais</a><a href="/pt/design" data-page="design"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 7h14l3 11-2 1-4-4H8l-4 4-2-1zM7 10v4m-2-2h4m7-1h.01M18 13h.01"/></svg>Game Design</a><a href="/pt/#engenharia" data-page="engineering"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M7 7l-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"/></svg>Engenharia de jogos</a><a href="/pt/#laboratorio" data-page="lab"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M9 3h6M10 3v6L4 19q-1 2 1 2h14q2 0 1-2L14 9V3M8 14h8"/></svg>Laboratório</a><a href="/pt/livros" data-page="books" aria-current="page"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M3 4q6-1 9 2 3-3 9-2v15q-6-1-9 2-3-3-9-2zM12 6v15"/></svg>Livros</a><a href="/pt/skills" data-page="skills"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M12 3l2.5 5 5.5.8-4 3.9.9 5.5L12 15.6 7.1 18.2l.9-5.5-4-3.9 5.5-.8Z"/></svg>Skills</a><a href="/pt/#cenas" data-page="scenes"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M3 5h18v15H3zM3 10h18M10 5l-4 5M17 5l-4 5"/></svg>Cenas</a><a href="/pt/glossario" data-page="glossary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M4 4h16v16H4zM8 9h8M8 13h5"/></svg>Glossário</a><a href="/pt/prompts" data-page="prompts"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 6l6 6-6 6m8 0h7"/></svg>Prompts</a></div>
 <a class="idioma" data-idioma="en" href="/livros/engine" hreflang="en" title="View in English" aria-label="EN, view in English" lang="en">EN</a>
 <button type="button" data-tema aria-label="Ativar tema claro" title="Ativar tema claro">
   <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
@@ -89,7 +90,50 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
     <summary><strong>Cap. 1 · Introdução e arquitetura de runtime</strong> <span>Introduction & Runtime Engine Architecture · pp. 3–62</span></summary>
     <div class="conceito livro-conceito">
       <p class="livro-meta"><span class="pe g">I · Fundações</span> <span class="pe">Visão de sistema</span> <span class="mu">pp. 3–62</span></p>
+      <div class="skill-strip"><span class="pe g">agentskills.io</span><code>runtime-engine-layers</code>
+    <a href="/pt/skills/runtime-engine-layers">Abrir Agent Skill →</a>
+    <a href="/skills/runtime-engine-layers/SKILL.md" data-raw>SKILL.md</a>
+    <a href="/skills/runtime-engine-layers/SKILL.md" download="runtime-engine-layers-SKILL.md" data-raw>Baixar</a></div>
       <p class="intencao">Apresenta o motor de jogo como uma simulação interativa em tempo real macio (soft real-time), organiza a pilha completa em camadas — do hardware e drivers até gameplay — e separa claramente o pipeline de ferramentas offline do motor em execução.</p>
+      <h3>Diagrama visual do subsistema</h3>
+      <figure class="diagrama-svg"><svg viewBox="0 0 680 205" role="img" aria-label="Arquitetura em camadas de um motor de jogo do hardware ate o gameplay">
+        
+  <rect x="14" y="12" width="652" height="30" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.6"/>
+  <text x="340" y="31" text-anchor="middle" font-size="12" font-weight="600" fill="var(--link)">Subsistemas do Jogo (Regras, Camera, IA, HUD)</text>
+  
+        
+  <rect x="14" y="48" width="652" height="30" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+  <text x="340" y="67" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">Fundacao de Gameplay (Entidades, Chunks, Streaming, Eventos, Scripting)</text>
+  
+        
+  <rect x="14" y="84" width="158" height="34" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.6"/>
+  <text x="93" y="97" text-anchor="middle" font-size="12" font-weight="600" fill="var(--link)">Renderizacao</text>
+  <text x="93" y="113" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">GPU / PBR / LOD</text>
+        
+  <rect x="178" y="84" width="158" height="34" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+  <text x="257" y="97" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">Colisao e Fisica</text>
+  <text x="257" y="113" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">Broadphase / SAT</text>
+        
+  <rect x="342" y="84" width="158" height="34" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+  <text x="421" y="97" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">Animacao</text>
+  <text x="421" y="113" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">Skinning / ASM</text>
+        
+  <rect x="506" y="84" width="160" height="34" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+  <text x="586" y="97" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">Audio e HID</text>
+  <text x="586" y="113" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">3D DSP / Input</text>
+        
+  <rect x="14" y="124" width="322" height="32" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+  <text x="175" y="144" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">Resource Manager e Streaming Assincrono</text>
+  
+        
+  <rect x="342" y="124" width="324" height="32" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+  <text x="504" y="144" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">Nucleo (Alocadores, Math 3D, Job System)</text>
+  
+        
+  <rect x="14" y="162" width="652" height="30" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+  <text x="340" y="181" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">Camada de Plataforma · SO / Navegador · Drivers · Hardware CPU / GPU</text>
+  
+      </svg></figure>
       <h3>Mapa das seções e conceitos-chave</h3>
       <dl class="secoes-livro"><dt><code>1.1–1.3</code> Equipe, jogo e motor</dt><dd>Separa funções (engenheiros, artistas, designers) e define jogos como simulações 3D em tempo real onde perder o prazo de um quadro degrada fluidez sem invalidar o sistema (soft real-time).</dd><dt><code>1.4–1.5</code> Diferenças por gênero e panorama de engines</dt><dd>Mostra por que um FPS (espaços fechados, PVS/portais), um jogo de corrida (streaming em alta velocidade, LOD distante) e um mundo aberto exigem trade-offs distintos, comparando Quake, Unreal, Source, Frostbite, CryENGINE, Unity e engines proprietárias.</dd><dt><code>1.6</code> Arquitetura em camadas de runtime</dt><dd>Desenha o mapa clássico de baixo para cima: Hardware → Drivers → SO → SDKs/Middleware → Camada de Independência de Plataforma → Core Systems (memória, contêineres, matemática) → Resource Manager → Rendering, Física, Animação, HID, Áudio → Gameplay Foundation → Subsistema específico do jogo.</dd><dt><code>1.7</code> Ferramentas e Asset Conditioning Pipeline</dt><dd>Ferramentas DCC (Blender, Maya, Photoshop) produzem arquivos crus, pesados e convenientes para humanos. O Asset Conditioning Pipeline converte tudo offline para formatos binários enxutos e prontos para carga direta na GPU/CPU.</dd></dl>
       <h3>Arquitetura e fluxo do subsistema</h3>
@@ -123,7 +167,40 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
     <summary><strong>Cap. 2 · Ferramentas, profilers e vazamentos</strong> <span>Tools of the Trade & Profiling · pp. 63–96</span></summary>
     <div class="conceito livro-conceito">
       <p class="livro-meta"><span class="pe g">I · Fundações</span> <span class="pe">Engenharia</span> <span class="mu">pp. 63–96</span></p>
+      <div class="skill-strip"><span class="pe g">agentskills.io</span><code>profiling-benchmarking-discipline</code>
+    <a href="/pt/skills/profiling-benchmarking-discipline">Abrir Agent Skill →</a>
+    <a href="/skills/profiling-benchmarking-discipline/SKILL.md" data-raw>SKILL.md</a>
+    <a href="/skills/profiling-benchmarking-discipline/SKILL.md" download="profiling-benchmarking-discipline-SKILL.md" data-raw>Baixar</a></div>
       <p class="intencao">Cobre o ferramental indispensável para desenvolver motores robustos: controle de versão (incluindo ativos binários grandes), builds/compilação, profilers de CPU/GPU e detectores de vazamento e corrupção de memória.</p>
+      <h3>Diagrama visual do subsistema</h3>
+      <figure class="diagrama-svg"><svg viewBox="0 0 680 170" role="img" aria-label="Disciplina de profiling pareado A/B no hardware alvo">
+        
+  <rect x="14" y="28" width="146" height="56" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+  <text x="87" y="52" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">1. Build Release</text>
+  <text x="87" y="68" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">Nunca medir Debug!</text>
+        <line x1="160" y1="56" x2="181" y2="56" stroke="var(--link)" stroke-width="1.7"/>
+  <polygon points="186,56 179.7,59.0 179.7,53.0" fill="var(--link)"/>
+        
+  <rect x="188" y="28" width="150" height="56" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+  <text x="263" y="52" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">2. Rota Fixa</text>
+  <text x="263" y="68" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">Mesma camera/semente</text>
+        <line x1="338" y1="56" x2="359" y2="56" stroke="var(--link)" stroke-width="1.7"/>
+  <polygon points="364,56 357.7,59.0 357.7,53.0" fill="var(--link)"/>
+        
+  <rect x="366" y="28" width="144" height="56" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.6"/>
+  <text x="438" y="52" text-anchor="middle" font-size="12" font-weight="600" fill="var(--link)">3. Pareado A/B</text>
+  <text x="438" y="68" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">Alternando A-B-A-B</text>
+        <line x1="510" y1="56" x2="531" y2="56" stroke="var(--link)" stroke-width="1.7"/>
+  <polygon points="536,56 529.7,59.0 529.7,53.0" fill="var(--link)"/>
+        
+  <rect x="538" y="28" width="130" height="56" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.6"/>
+  <text x="603" y="52" text-anchor="middle" font-size="12" font-weight="600" fill="var(--link)">4. Portao p95/MB</text>
+  <text x="603" y="68" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">Nao FPS medio!</text>
+        
+  <rect x="14" y="102" width="654" height="54" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+  <text x="26" y="122" font-size="11.5" font-weight="650" fill="var(--foreground)">Dois Modos de Profiler</text>
+  <text x="26" y="139" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Amostragem (baixo overhead -&gt; acha hotspot real) | Instrumentacao (performance.mark em fases macro)</text>
+      </svg></figure>
       <h3>Mapa das seções e conceitos-chave</h3>
       <dl class="secoes-livro"><dt><code>2.1–2.2</code> Controle de versão e configuração de build</dt><dd>Diferencia código-fonte de ativos binários pesados, explica branches/merges seguros e configurações de build (Debug, Profile/Release otimizado com símbolos — nunca meça desempenho em modo Debug!).</dd><dt><code>2.3</code> Ferramentas de Profiling</dt><dd>Distingue profilers por instrumentação (precisos por escopo, mas com overhead em funções minúsculas) e por amostragem estatística (baixo overhead, revelam hotspots reais de CPU), além de profilers de GPU (RenderDoc, PIX, Metal/Xcode, timer queries).</dd><dt><code>2.4–2.5</code> Detecção de vazamento e corrupção de memória</dt><dd>Rastreamento de alocações sem <code>free</code>/<code>dispose</code>, heap snapshots comparativos (abrir e fechar uma cena N vezes), guard bytes e detecção de uso após liberação.</dd></dl>
       <h3>Arquitetura e fluxo do subsistema</h3>
@@ -151,9 +228,39 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
     <summary><strong>Cap. 3 · Dados, memória, pipelines e cache de CPU</strong> <span>Fundamentals of Software Engineering · Pipelines & Caches · pp. 97–164</span></summary>
     <div class="conceito livro-conceito">
       <p class="livro-meta"><span class="pe g">I · Fundações</span> <span class="pe">Otimização crítica</span> <span class="mu">pp. 97–164</span></p>
+      <div class="skill-strip"><span class="pe g">agentskills.io</span><code>cpu-cache-memory-layout</code>
+    <a href="/pt/skills/cpu-cache-memory-layout">Abrir Agent Skill →</a>
+    <a href="/skills/cpu-cache-memory-layout/SKILL.md" data-raw>SKILL.md</a>
+    <a href="/skills/cpu-cache-memory-layout/SKILL.md" download="cpu-cache-memory-layout-SKILL.md" data-raw>Baixar</a></div>
       <p class="intencao">Desce ao nível do silício para explicar representação numérica, alinhamento em memória, hierarquia de caches (L1/L2/L3), pipelines de instruções superescalares e por que o layout dos dados domina a performance moderna.</p>
+      <h3>Diagrama visual do subsistema</h3>
+      <figure class="diagrama-svg"><svg viewBox="0 0 680 185" role="img" aria-label="Escada de latencia de memoria na CPU dos registradores ate a RAM principal">
+        <text x="14" y="18" text-anchor="start" font-size="10.5" font-family="var(--mono)" font-weight="600" fill="var(--link)">LATENCIA RELATIVA DE ACESSO NA CPU (CICLOS)</text>
+        
+          <text x="14" y="46" font-size="11" font-family="var(--mono)" fill="var(--foreground)">Registers</text>
+          <rect x="190" y="33" width="18" height="18" rx="3" fill="var(--link)" stroke="var(--link)"/>
+          <text x="216" y="46" font-size="10.5" font-family="var(--mono)" fill="var(--link)">~1 cyc</text>
+        
+          <text x="14" y="74" font-size="11" font-family="var(--mono)" fill="var(--foreground)">L1 Cache (32-64 KB)</text>
+          <rect x="190" y="61" width="42" height="18" rx="3" fill="var(--link)" stroke="var(--link)"/>
+          <text x="240" y="74" font-size="10.5" font-family="var(--mono)" fill="var(--link)">~4 cyc</text>
+        
+          <text x="14" y="102" font-size="11" font-family="var(--mono)" fill="var(--foreground)">L2 Cache (256-512 KB)</text>
+          <rect x="190" y="89" width="86" height="18" rx="3" fill="var(--secondary)" stroke="var(--border)"/>
+          <text x="284" y="102" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">~12 cyc</text>
+        
+          <text x="14" y="130" font-size="11" font-family="var(--mono)" fill="var(--foreground)">L3 Cache (8-32 MB)</text>
+          <rect x="190" y="117" width="175" height="18" rx="3" fill="var(--secondary)" stroke="var(--border)"/>
+          <text x="373" y="130" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">~40 cyc</text>
+        
+          <text x="14" y="158" font-size="11" font-family="var(--mono)" fill="var(--foreground)">Main RAM (Cache Miss!)</text>
+          <rect x="190" y="145" width="440" height="18" rx="3" fill="var(--secondary)" stroke="var(--border)"/>
+          <text x="638" y="158" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">~250 cyc</text>
+        
+        <text x="14" y="175" text-anchor="start" font-size="10.5" font-family="var(--mono)" font-weight="600" fill="var(--muted-foreground)">1 cache miss na RAM custa ~250 ciclos — compacte vertices (~24-28B) e leia linearmente</text>
+      </svg></figure>
       <h3>Mapa das seções e conceitos-chave</h3>
-      <dl class="secoes-livro"><dt><code>3.1–3.2</code> Representação de dados e layout de memória</dt><dd>IEEE-754 float/half-float, inteiros com/sem sinal, endianness, padding e alinhamento de structs (reordenar campos reduz tamanho do objeto sem perder dados), stack vs. heap vs. segmento estático, e KB (10³) vs. KiB (2¹⁰).</dd><dt><code>3.3</code> Detecção e tratamento de erros</dt><dd>Diferencia erros de programação (bugs detectados por <code>assert</code> em desenvolvimento) de erros de ambiente/runtime (arquivo corrompido, queda de rede, perda de contexto gráfico) que exigem recuperação graciosa.</dd><dt><code>3.4.1</code> A mudança de paradigma para paralelismo</dt><dd>O clock individual estagnou; o ganho vem de múltiplos núcleos, vetorização SIMD e evitar gargalos de banda de memória.</dd><dt><code>3.4.2</code> Caches de memória (I-Cache e D-Cache)</dt><dd>Um acerto no L1 leva ~3–4 ciclos; uma busca na RAM leva 150–300 ciclos. O hardware traz blocos inteiros (cache lines de 64 B) e faz prefetch automático quando o acesso é linear e previsível.</dd><dt><code>3.4.3</code> Pipelining de instruções e CPUs superescalares</dt><dd>Desvios imprevisíveis (<code>if</code> dependente de dados aleatórios) causam <em>branch misprediction</em> e esvaziam o pipeline da CPU; código branchless ou ordenado reduz stalls drasticamente.</dd></dl>
+      <dl class="secoes-livro"><dt><code>3.1–3.2</code> Representação de dados e layout de memória</dt><dd>IEEE-754 float/half-float, inteiros com/sem sinal, big vs. little endianness, memória virtual e paginação, padding e alinhamento de structs (reordenar campos encolhe structs de graça; alinhamento de 16 B para SIMD), Load-Hit-Store (LHS), segmentos text/data/BSS/stack/heap e KB (10³) vs. KiB (2¹⁰).</dd><dt><code>3.3</code> Detecção e tratamento de erros</dt><dd>Diferencia erros de programação (bugs detectados por <code>assert</code> em desenvolvimento) de erros de ambiente/runtime (arquivo corrompido, queda de rede, perda de contexto gráfico) que exigem recuperação graciosa.</dd><dt><code>3.4.1</code> A mudança de paradigma para paralelismo</dt><dd>O clock individual estagnou; o ganho vem de múltiplos núcleos, vetorização SIMD e evitar gargalos de banda de memória.</dd><dt><code>3.4.2</code> Caches de memória (I-Cache e D-Cache)</dt><dd>Um acerto no L1 leva ~3–4 ciclos; uma busca na RAM leva 150–300 ciclos. O hardware traz blocos inteiros (cache lines de 64 B) e faz prefetch automático quando o acesso é linear e previsível.</dd><dt><code>3.4.3</code> Pipelining de instruções e CPUs superescalares</dt><dd>Desvios imprevisíveis (<code>if</code> dependente de dados aleatórios) causam <em>branch misprediction</em> e esvaziam o pipeline da CPU; código branchless ou ordenado reduz stalls drasticamente.</dd></dl>
       <h3>Arquitetura e fluxo do subsistema</h3>
       <pre class="esquema"><code>Custo relativo de acesso na CPU:
   Registrador  ~ 1 ciclo    ▓
@@ -180,9 +287,58 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
     <summary><strong>Cap. 4 · Matemática 3D, volumes e SIMD</strong> <span>3D Math for Games · Vectors, Matrices, Quaternions & SIMD · pp. 165–228</span></summary>
     <div class="conceito livro-conceito">
       <p class="livro-meta"><span class="pe g">I · Fundações</span> <span class="pe">Matemática</span> <span class="mu">pp. 165–228</span></p>
+      <div class="skill-strip"><span class="pe g">agentskills.io</span><code>3d-math-quaternions-frusta</code>
+    <a href="/pt/skills/3d-math-quaternions-frusta">Abrir Agent Skill →</a>
+    <a href="/skills/3d-math-quaternions-frusta/SKILL.md" data-raw>SKILL.md</a>
+    <a href="/skills/3d-math-quaternions-frusta/SKILL.md" download="3d-math-quaternions-frusta-SKILL.md" data-raw>Baixar</a></div>
       <p class="intencao">Consolida a álgebra linear aplicada a jogos: sistemas de coordenadas, produtos escalar e vetorial, matrizes de transformação e normais, quatérnios e SQT, volumes envoltórios (AABB, OBB, esferas, frustums), SIMD e PRNGs determinísticos.</p>
+      <h3>Diagrama visual do subsistema</h3>
+      <figure class="diagrama-svg"><svg viewBox="0 0 680 175" role="img" aria-label="Cadeia de transformacao de espacos 3D e extracao dos planos do frustum">
+        
+  <rect x="10" y="32" width="92" height="50" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+  <text x="56" y="53" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">Local</text>
+  <text x="56" y="69" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">Model</text>
+        <line x1="102" y1="57" x2="121" y2="57" stroke="var(--link)" stroke-width="1.7"/>
+  <polygon points="126,57 119.7,60.0 119.7,54.0" fill="var(--link)"/>
+        
+  <rect x="128" y="32" width="92" height="50" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+  <text x="174" y="53" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">World</text>
+  <text x="174" y="69" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">M</text>
+        <line x1="220" y1="57" x2="239" y2="57" stroke="var(--link)" stroke-width="1.7"/>
+  <polygon points="244,57 237.7,60.0 237.7,54.0" fill="var(--link)"/>
+        
+  <rect x="246" y="32" width="92" height="50" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+  <text x="292" y="53" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">View</text>
+  <text x="292" y="69" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">V</text>
+        <line x1="338" y1="57" x2="357" y2="57" stroke="var(--link)" stroke-width="1.7"/>
+  <polygon points="362,57 355.7,60.0 355.7,54.0" fill="var(--link)"/>
+        
+  <rect x="364" y="32" width="92" height="50" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.6"/>
+  <text x="410" y="53" text-anchor="middle" font-size="12" font-weight="600" fill="var(--link)">Clip</text>
+  <text x="410" y="69" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">P · V · M</text>
+        <line x1="456" y1="57" x2="475" y2="57" stroke="var(--link)" stroke-width="1.7"/>
+  <polygon points="480,57 473.7,60.0 473.7,54.0" fill="var(--link)"/>
+        
+  <rect x="482" y="32" width="82" height="50" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+  <text x="523" y="53" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">NDC</text>
+  <text x="523" y="69" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">÷ w</text>
+        <line x1="564" y1="57" x2="583" y2="57" stroke="var(--link)" stroke-width="1.7"/>
+  <polygon points="588,57 581.7,60.0 581.7,54.0" fill="var(--link)"/>
+        
+  <rect x="590" y="32" width="80" height="50" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.6"/>
+  <text x="630" y="53" text-anchor="middle" font-size="12" font-weight="600" fill="var(--link)">Tela</text>
+  <text x="630" y="69" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">Viewport</text>
+        
+  <rect x="10" y="102" width="328" height="58" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+  <text x="22" y="122" font-size="11.5" font-weight="650" fill="var(--foreground)">Matriz Normal e Quaternios</text>
+  <text x="22" y="139" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Normal: (M^-1)^T   |   Rot: q·v·q^-1</text><text x="22" y="154" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Cheque dot(q1,q2) &lt; 0 antes de SLERP/NLERP</text>
+        
+  <rect x="350" y="102" width="320" height="58" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.5"/>
+  <text x="362" y="122" font-size="11.5" font-weight="650" fill="var(--link)">Frustum Culling (Gribb-Hartmann)</text>
+  <text x="362" y="139" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Extrai 6 planos direto da matriz P · V</text><text x="362" y="154" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Teste de esfera = 6 produtos escalares</text>
+      </svg></figure>
       <h3>Mapa das seções e conceitos-chave</h3>
-      <dl class="secoes-livro"><dt><code>4.1–4.2</code> Pontos, vetores e espaços</dt><dd>Diferença entre ponto e vetor, produto escalar (<code>dot</code> para ângulos, projeções e iluminação), produto vetorial (<code>cross</code> para normais), interpolação linear (<code>lerp</code>) e sistemas mão esquerda vs. mão direita.</dd><dt><code>4.3</code> Matrizes e espaços de coordenadas</dt><dd>Coordenadas homogêneas (4×4), composição Modelo → Mundo → Visão → Clip, inversão rápida de matrizes ortonormais, transformação correta de normais pela <strong>inversa transposta</strong> (essencial quando há escala não uniforme!) e layout row-major vs. column-major.</dd><dt><code>4.4–4.5</code> Quatérnios, Euler, SQT e Dual Quaternions</dt><dd>Por que ângulos de Euler sofrem <em>gimbal lock</em>, como quatérnios unitários representam rotações em 4 floats com <code>SLERP</code>/<code>NLERP</code> suave no arco curto, e o formato compacto <strong>SQT</strong> (Scale + Quaternion + Translation) para poses de animação.</dd><dt><code>4.6</code> Objetos geométricos úteis</dt><dd>Raios/segmentos, planos (<code>n·p + d = 0</code>), esferas envoltórias, AABBs (rápidos de testar), OBBs (mais justos sob rotação) e frustums (6 planos extraídos da matriz View-Projection para culling).</dd><dt><code>4.7–4.8</code> SIMD e geradores pseudoaleatórios (PRNG)</dt><dd>Vetorização SSE/NEON operando 4 floats numa única instrução; PRNGs rápidos e reproduzíveis (LCG, Mersenne Twister, Xorshift) ancorados em sementes estáveis.</dd></dl>
+      <dl class="secoes-livro"><dt><code>4.1–4.2</code> Pontos, vetores e espaços</dt><dd>Diferença entre ponto e vetor, produto escalar (<code>dot</code> para ângulos, projeções e iluminação), produto vetorial (<code>cross</code> para normais), interpolação linear (<code>lerp</code>) e sistemas mão esquerda vs. mão direita.</dd><dt><code>4.3</code> Matrizes e espaços de coordenadas</dt><dd>Coordenadas homogêneas 4×4 (<code>w=1</code> ponto vs. <code>w=0</code> direção), composição Modelo → Mundo → Visão → Clip, inversão rápida ortonormal (<code>M^T</code>), re-ortogonalização de Gram-Schmidt, transformação correta de normais pela <strong>inversa transposta <code>(M⁻¹)^T</code></strong> (essencial sob escala não uniforme!) e row-major vs. column-major.</dd><dt><code>4.4–4.5</code> Quatérnios, Euler, SQT e Dual Quaternions</dt><dd>Por que ângulos de Euler sofrem <em>gimbal lock</em>, quatérnios unitários (<code>v' = q·v·q⁻¹</code>), checagem de hemisfério no arco curto (<code>dot(q1,q2) &lt; 0</code> nega um!) antes de <code>SLERP</code>/<code>NLERP</code>, Dual Quaternions para transformações rígidas e formato compacto <strong>SQT</strong> (Scale + Quaternion + Translation).</dd><dt><code>4.6</code> Objetos geométricos úteis</dt><dd>Raios/segmentos (interseção raio-triângulo de Möller-Trumbore), planos (<code>n·p + d = 0</code>), esferas envoltórias, AABBs (rápidos), OBBs (justos sob rotação) e frustums (6 planos extraídos via Gribb-Hartmann direto da matriz View-Projection).</dd><dt><code>4.7–4.8</code> SIMD e geradores pseudoaleatórios (PRNG)</dt><dd>Vetorização SSE/NEON operando 4 floats numa única instrução; PRNGs rápidos e reproduzíveis (LCG, Mersenne Twister, Xorshift) ancorados em sementes estáveis.</dd></dl>
       <h3>Arquitetura e fluxo do subsistema</h3>
       <pre class="esquema"><code>Cadeia de espaços 3D:
   Local (Model) ─[M]─▶ Mundo (World) ─[V]─▶ Câmera (View) ─[P]─▶ Clip ─[÷w]─▶ NDC ─▶ Tela
@@ -206,9 +362,29 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
     <summary><strong>Cap. 5 · Inicialização, alocadores de memória e contêineres</strong> <span>Engine Support Systems · Memory Management, Containers & Strings · pp. 231–296</span></summary>
     <div class="conceito livro-conceito">
       <p class="livro-meta"><span class="pe g">II · Sistemas de baixo nível</span> <span class="pe">Otimização crítica</span> <span class="mu">pp. 231–296</span></p>
+      <div class="skill-strip"><span class="pe g">agentskills.io</span><code>custom-memory-allocators</code>
+    <a href="/pt/skills/custom-memory-allocators">Abrir Agent Skill →</a>
+    <a href="/skills/custom-memory-allocators/SKILL.md" data-raw>SKILL.md</a>
+    <a href="/skills/custom-memory-allocators/SKILL.md" download="custom-memory-allocators-SKILL.md" data-raw>Baixar</a></div>
       <p class="intencao">Explica como motores reais eliminam lentidão e fragmentação de memória com alocadores sob medida (Stack, Pool, Single-Frame, Double-Buffered), contêineres amigáveis ao cache e identificadores numéricos no lugar de strings.</p>
+      <h3>Diagrama visual do subsistema</h3>
+      <figure class="diagrama-svg"><svg viewBox="0 0 680 180" role="img" aria-label="Alocadores de memoria por tempo de vida eliminando fragmentacao de heap">
+        <text x="14" y="18" text-anchor="start" font-size="10.5" font-family="var(--mono)" font-weight="600" fill="var(--link)">COMBINE O ALOCADOR COM O TEMPO DE VIDA — NUNCA ALOQUE NA HEAP NO TICK()</text>
+        
+  <rect x="14" y="28" width="206" height="134" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+  <text x="26" y="48" font-size="11.5" font-weight="650" fill="var(--foreground)">1. Stack Allocator (Nivel)</text>
+  <text x="26" y="65" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Empilha ativos do nivel</text><text x="26" y="80" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Desempilha no marcador</text><text x="26" y="95" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">O(1) alloc · 0 fragmentos</text><text x="26" y="110" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Double-Ended Stack</text>
+        
+  <rect x="236" y="28" width="208" height="134" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.5"/>
+  <text x="248" y="48" font-size="11.5" font-weight="650" fill="var(--link)">2. Pool + Compactacao</text>
+  <text x="248" y="65" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Blocos fixos em O(1)</text><text x="248" y="80" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Free list intrusiva</text><text x="248" y="95" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Defrag incremental</text><text x="248" y="110" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Atualiza handles ao mover</text>
+        
+  <rect x="460" y="28" width="206" height="134" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.5"/>
+  <text x="472" y="48" font-size="11.5" font-weight="650" fill="var(--link)">3. Scratch de 1 Quadro</text>
+  <text x="472" y="65" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Arrays temporarios/sort</text><text x="472" y="80" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">offset = 0 every frame!</text><text x="472" y="95" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Zero free() / zero GC</text><text x="472" y="110" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Double-Buf p/ N -&gt; N+1</text>
+      </svg></figure>
       <h3>Mapa das seções e conceitos-chave</h3>
-      <dl class="secoes-livro"><dt><code>5.1</code> Start-up e Shut-down determinísticos</dt><dd>Nunca dependa da ordem implícita de inicialização estática; inicialize subsistemas explicitamente em ordem de dependência e encerre na ordem exatamente inversa.</dd><dt><code>5.2.1</code> Alocadores customizados de alto desempenho</dt><dd>Regra de ouro: nunca alocar da heap geral no loop de quadro. Usa <strong>Stack Allocators</strong> (empilha dados de nível e libera tudo de uma vez), <strong>Double-Ended Stack</strong> (dois lados crescem em direções opostas), <strong>Pool Allocators</strong> (blocos fixos <code>O(1)</code>), <strong>Single-Frame Allocators</strong> (ponteiro volta a zero no fim de todo frame — zero <code>free</code>!) e <strong>Double-Buffered Allocators</strong> (dados válidos do quadro N até N+1).</dd><dt><code>5.2.2</code> Fragmentação de memória e realocação/compactação</dt><dd>Mesmo havendo 100 MB livres somados, buracos pequenos impedem alocar 10 MB contíguos. Combate-se com pools, alocação por vida útil semelhante e <strong>defragmentação incremental</strong> (mover alguns blocos por frame atualizando handles).</dd><dt><code>5.3</code> Contêineres e complexidade algorítmica</dt><dd>Entender custo real (não só Big-O, mas localidade de cache): arrays contíguos superam listas encadeadas na prática; tabelas hash com endereçamento aberto evitam ponteiros; cuidado com realocações ocultas ao crescer vetores.</dd><dt><code>5.4–5.5</code> Strings, Hashed String IDs (SIDs) e configuração</dt><dd>Strings são lentas para comparar e fragmentam a heap. Engines usam <strong>String Interning</strong> e <strong>Hashed String IDs</strong> (inteiros de 32/64 bits) em runtime, mantendo o texto legível apenas para UI/localização e debug.</dd></dl>
+      <dl class="secoes-livro"><dt><code>5.1</code> Start-up e Shut-down determinísticos</dt><dd>Nunca dependa da ordem implícita de inicialização estática; inicialize subsistemas explicitamente em ordem de dependência e encerre na ordem exatamente inversa.</dd><dt><code>5.2.1</code> Alocadores customizados de alto desempenho</dt><dd>Regra de ouro: nunca alocar da heap geral no loop de quadro. Usa <strong>Stack Allocators</strong> (empilha dados de nível e libera tudo de uma vez), <strong>Double-Ended Stack</strong> (dois lados crescem em direções opostas), <strong>Pool Allocators</strong> (blocos fixos <code>O(1)</code>), <strong>Single-Frame Allocators</strong> (ponteiro volta a zero no fim de todo frame — zero <code>free</code>!) e <strong>Double-Buffered Allocators</strong> (dados válidos do quadro N até N+1).</dd><dt><code>5.2.2</code> Fragmentação de memória e realocação/compactação</dt><dd>Mesmo havendo 100 MB livres somados, buracos pequenos impedem alocar 10 MB contíguos. Combate-se com pools, alocação por vida útil semelhante e <strong>defragmentação incremental</strong> (mover alguns blocos por frame atualizando handles).</dd><dt><code>5.3</code> Contêineres e complexidade algorítmica</dt><dd>Entender custo real (não só Big-O, mas localidade de cache): arrays contíguos superam listas encadeadas na prática; tabelas hash com endereçamento aberto evitam ponteiros; cuidado com realocações ocultas ao crescer vetores.</dd><dt><code>5.4–5.5</code> Strings, Hashed String IDs (SIDs) e configuração</dt><dd>Strings são lentas para comparar e fragmentam a heap. Engines usam <strong>String Interning</strong> e <strong>Hashed String IDs</strong> (CRC32 / FNV-1a de 32/64 bits) em runtime, tabelas de localização UTF-8/UTF-16 para UI e configuração em camadas/CVars.</dd></dl>
       <h3>Arquitetura e fluxo do subsistema</h3>
       <pre class="esquema"><code>Mapa de Alocadores por Tempo de Vida:
   [ Permanentes (LSR) ] ──▶ Alocados 1× na abertura
@@ -233,7 +409,48 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
     <summary><strong>Cap. 6 · Sistema de arquivos e Gerenciador de Recursos</strong> <span>Resources and the File System · Async I/O & Resource Manager · pp. 297–338</span></summary>
     <div class="conceito livro-conceito">
       <p class="livro-meta"><span class="pe g">II · Sistemas de baixo nível</span> <span class="pe">Carregamento e Streaming</span> <span class="mu">pp. 297–338</span></p>
+      <div class="skill-strip"><span class="pe g">agentskills.io</span><code>resource-manager-asset-pipeline</code>
+    <a href="/pt/skills/resource-manager-asset-pipeline">Abrir Agent Skill →</a>
+    <a href="/skills/resource-manager-asset-pipeline/SKILL.md" data-raw>SKILL.md</a>
+    <a href="/skills/resource-manager-asset-pipeline/SKILL.md" download="resource-manager-asset-pipeline-SKILL.md" data-raw>Baixar</a></div>
       <p class="intencao">Detalha como organizar, empacotar, identificar, carregar de forma assíncrona, manter em cache e descartar deterministically todos os ativos de um jogo (malhas, texturas, áudio, chunks de mundo).</p>
+      <h3>Diagrama visual do subsistema</h3>
+      <figure class="diagrama-svg"><svg viewBox="0 0 680 175" role="img" aria-label="Asset Conditioning Pipeline offline alimentando Resource Manager e streaming na GPU">
+        <text x="14" y="18" text-anchor="start" font-size="10.5" font-family="var(--mono)" font-weight="600" fill="var(--muted-foreground)">BUILD OFFLINE (CONDICIONAMENTO)</text>
+        <text x="264" y="18" text-anchor="start" font-size="10.5" font-family="var(--mono)" font-weight="600" fill="var(--link)">RESOURCE MANAGER EM RUNTIME (ASSINCRONO)</text>
+        
+  <rect x="14" y="30" width="102" height="54" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+  <text x="65" y="53" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">Fonte DCC</text>
+  <text x="65" y="69" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">PNG/OBJ/JSON</text>
+        <line x1="116" y1="57" x2="135" y2="57" stroke="var(--muted-foreground)" stroke-width="1.3"/>
+  <polygon points="140,57 133.7,60.0 133.7,54.0" fill="var(--muted-foreground)"/>
+        
+  <rect x="142" y="30" width="104" height="54" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+  <text x="194" y="53" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">Condicionar</text>
+  <text x="194" y="69" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">ASTC/Bin/Hash</text>
+        <line x1="246" y1="57" x2="265" y2="57" stroke="var(--link)" stroke-width="1.7"/>
+  <polygon points="270,57 263.7,60.0 263.7,54.0" fill="var(--link)"/>
+        
+  <rect x="272" y="30" width="104" height="54" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.6"/>
+  <text x="324" y="53" text-anchor="middle" font-size="12" font-weight="600" fill="var(--link)">I/O Assinc.</text>
+  <text x="324" y="69" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">Fila prioridade</text>
+        <line x1="376" y1="57" x2="395" y2="57" stroke="var(--link)" stroke-width="1.7"/>
+  <polygon points="400,57 393.7,60.0 393.7,54.0" fill="var(--link)"/>
+        
+  <rect x="402" y="30" width="126" height="54" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.6"/>
+  <text x="465" y="53" text-anchor="middle" font-size="12" font-weight="600" fill="var(--link)">Registry GUID</text>
+  <text x="465" y="69" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">1 copia + RefCount</text>
+        <line x1="528" y1="57" x2="547" y2="57" stroke="var(--link)" stroke-width="1.7"/>
+  <polygon points="552,57 545.7,60.0 545.7,54.0" fill="var(--link)"/>
+        
+  <rect x="554" y="30" width="114" height="54" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+  <text x="611" y="53" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">GPU Fatiado</text>
+  <text x="611" y="69" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">dispose(ref=0)</text>
+        
+  <rect x="14" y="102" width="654" height="56" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+  <text x="26" y="122" font-size="11.5" font-weight="650" fill="var(--foreground)">Regras de Ouro</text>
+  <text x="26" y="139" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Liberar ArrayBuffer apos upload GPU · Cancelar fetches obsoletos · Impor teto rigido de VRAM por LRU</text>
+      </svg></figure>
       <h3>Mapa das seções e conceitos-chave</h3>
       <dl class="secoes-livro"><dt><code>6.1</code> Sistema de arquivos e I/O Assíncrono</dt><dd>Separação entre caminhos lógicos e físicos, leitura em pacotes contíguos (menos seeks/requests HTTP) e <strong>I/O assíncrono com prioridades e callbacks/cancelamento</strong> para jamais travar a thread principal esperando disco ou rede.</dd><dt><code>6.2.1</code> Gerenciamento offline e banco de recursos</dt><dd>Asset Conditioning Pipeline, controle de dependências entre ativos (se uma textura muda, só os pacotes afetados recompilam), geração de formatos nativos por plataforma (ASTC/BC7/ETC2) e validação determinística (hashes).</dd><dt><code>6.2.2</code> Gerenciador de recursos em runtime</dt><dd><strong>Resource GUIDs</strong> (identificadores únicos estáveis), <strong>Resource Registry</strong> (garante que cada recurso exista 1 única vez na RAM/VRAM), <strong>contagem de referências (refcounting)</strong> para tempo de vida e descarte seguro, <strong>streaming por prioridade</strong> e <strong>inicialização pós-carga</strong> (fix-up de referências e upload fatiado para a GPU).</dd></dl>
       <h3>Arquitetura e fluxo do subsistema</h3>
@@ -259,9 +476,27 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
     <summary><strong>Cap. 7 · Laço de jogo, tempo e multiprocessamento</strong> <span>The Game Loop, Real-Time Simulation & Multiprocessor Job Systems · pp. 339–380</span></summary>
     <div class="conceito livro-conceito">
       <p class="livro-meta"><span class="pe g">II · Sistemas de baixo nível</span> <span class="pe">Paralelismo e Cadência</span> <span class="mu">pp. 339–380</span></p>
+      <div class="skill-strip"><span class="pe g">agentskills.io</span><code>job-system-multicore-loop</code>
+    <a href="/pt/skills/job-system-multicore-loop">Abrir Agent Skill →</a>
+    <a href="/skills/job-system-multicore-loop/SKILL.md" data-raw>SKILL.md</a>
+    <a href="/skills/job-system-multicore-loop/SKILL.md" download="job-system-multicore-loop-SKILL.md" data-raw>Baixar</a></div>
       <p class="intencao">Aprofunda o gerenciamento de múltiplas linhas do tempo (tempo real, tempo de jogo, relógios locais pausáveis), medição de tempo de alta resolução e arquiteturas paralelas modernas — culminando em Job Systems.</p>
+      <h3>Diagrama visual do subsistema</h3>
+      <figure class="diagrama-svg"><svg viewBox="0 0 680 185" role="img" aria-label="Comparacao entre uma thread por subsistema e um Job System com balanceamento">
+        <text x="14" y="18" text-anchor="start" font-size="10.5" font-family="var(--mono)" font-weight="600" fill="var(--muted-foreground)">DESBALANCEADO · 1 Thread por Subsistema (nucleos ociosos)</text>
+        <rect x="14" y="26" width="380" height="22" rx="3" fill="var(--secondary)" stroke="var(--border)"/><text x="204" y="41" text-anchor="middle" font-size="10.5" font-family="var(--mono)" fill="var(--foreground)">Render Thread (14 ms bottleneck)</text>
+        <rect x="14" y="52" width="110" height="22" rx="3" fill="var(--secondary)" stroke="var(--border)"/><text x="69" y="67" text-anchor="middle" font-size="10" font-family="var(--mono)" fill="var(--muted-foreground)">Physics 4ms</text>
+        <rect x="128" y="52" width="266" height="22" rx="3" fill="none" stroke="var(--border)" stroke-dasharray="3 3"/><text x="261" y="67" text-anchor="middle" font-size="10" font-family="var(--mono)" fill="var(--muted-foreground)">IDLE waiting on Render...</text>
+
+        <text x="14" y="98" text-anchor="start" font-size="10.5" font-family="var(--mono)" font-weight="600" fill="var(--link)">BALANCEADO · Job System + Transferables Zero-Copy</text>
+        <text x="14" y="123" font-size="11" font-family="var(--mono)" font-weight="700" fill="var(--link)">W1</text><rect x="44" y="108" width="140" height="20" rx="3" fill="var(--destaque)" stroke="var(--link)"/><text x="114" y="122" text-anchor="middle" font-size="10" font-family="var(--mono)" fill="var(--foreground)">ChunkA</text><rect x="189" y="108" width="140" height="20" rx="3" fill="var(--destaque)" stroke="var(--link)"/><text x="259" y="122" text-anchor="middle" font-size="10" font-family="var(--mono)" fill="var(--foreground)">Cull</text><rect x="334" y="108" width="140" height="20" rx="3" fill="var(--destaque)" stroke="var(--link)"/><text x="404" y="122" text-anchor="middle" font-size="10" font-family="var(--mono)" fill="var(--foreground)">Mesh1</text><text x="14" y="147" font-size="11" font-family="var(--mono)" font-weight="700" fill="var(--link)">W2</text><rect x="44" y="132" width="140" height="20" rx="3" fill="var(--destaque)" stroke="var(--link)"/><text x="114" y="146" text-anchor="middle" font-size="10" font-family="var(--mono)" fill="var(--foreground)">ChunkB</text><rect x="189" y="132" width="140" height="20" rx="3" fill="var(--destaque)" stroke="var(--link)"/><text x="259" y="146" text-anchor="middle" font-size="10" font-family="var(--mono)" fill="var(--foreground)">Decode</text><rect x="334" y="132" width="140" height="20" rx="3" fill="var(--destaque)" stroke="var(--link)"/><text x="404" y="146" text-anchor="middle" font-size="10" font-family="var(--mono)" fill="var(--foreground)">LOD</text><text x="14" y="171" font-size="11" font-family="var(--mono)" font-weight="700" fill="var(--link)">W3</text><rect x="44" y="156" width="140" height="20" rx="3" fill="var(--destaque)" stroke="var(--link)"/><text x="114" y="170" text-anchor="middle" font-size="10" font-family="var(--mono)" fill="var(--foreground)">Plants</text><rect x="189" y="156" width="140" height="20" rx="3" fill="var(--destaque)" stroke="var(--link)"/><text x="259" y="170" text-anchor="middle" font-size="10" font-family="var(--mono)" fill="var(--foreground)">Mesh2</text><rect x="334" y="156" width="140" height="20" rx="3" fill="var(--destaque)" stroke="var(--link)"/><text x="404" y="170" text-anchor="middle" font-size="10" font-family="var(--mono)" fill="var(--foreground)">Shadow</text>
+        
+  <rect x="494" y="104" width="174" height="72" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+  <text x="506" y="124" font-size="11.5" font-weight="650" fill="var(--foreground)">Nota Web / Mobile</text>
+  <text x="506" y="141" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Padding 64B</text><text x="506" y="156" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">1 worker leve no iOS</text>
+      </svg></figure>
       <h3>Mapa das seções e conceitos-chave</h3>
-      <dl class="secoes-livro"><dt><code>7.1–7.3</code> Estilos arquiteturais de Game Loop</dt><dd>Loops dirigidos pelo motor vs. orientados a callbacks da plataforma (como o navegador) e bombas de mensagens de janela.</dd><dt><code>7.4–7.5</code> Linhas do tempo abstratas e medição de tempo</dt><dd>Separa <strong>tempo real</strong> (UI, fades de câmera, streaming) de <strong>tempo de jogo</strong> (pausável, câmera lenta, linha do tempo da obra) e <strong>relógios locais</strong>; usa timers monotônicos de alta resolução (<code>performance.now()</code>), clamping de breakpoints e conversão correta de taxa para velocidade.</dd><dt><code>7.6.1–7.6.4</code> De Fork/Join e One-Thread-per-Subsystem ao paralelismo real</dt><dd>Explica por que "1 thread por subsistema" (render numa, física noutra, áudio noutra) costuma deixar núcleos ociosos esperando o subsistema mais lento.</dd><dt><code>7.6.5–7.6.6</code> Job Systems e design assíncrono</dt><dd>Quebra o trabalho em tarefas pequenas e independentes (<strong>jobs</strong>) executadas por um pool fixo de workers (1 por núcleo livre). Elimina desbalanceamento, facilita dependência entre estágios (DAG) e, na Web, casa com transferência zero-copy (<code>Transferable</code> <code>ArrayBuffer</code>).</dd><dt><code>7.7</code> Loops em rede (Client-Server e Peer-to-Peer)</dt><dd>Visão geral de sincronização em rede (estado autoritativo, predição no cliente, caso Quake II).</dd></dl>
+      <dl class="secoes-livro"><dt><code>7.1–7.3</code> Estilos arquiteturais de Game Loop</dt><dd>Loops dirigidos pelo motor vs. orientados a callbacks da plataforma (como o navegador) e bombas de mensagens de janela.</dd><dt><code>7.4–7.5</code> Linhas do tempo abstratas e medição de tempo</dt><dd>Separa <strong>tempo real</strong> (UI, fades de câmera, streaming) de <strong>tempo de jogo</strong> (pausável, câmera lenta, linha do tempo da obra) e <strong>relógios locais</strong>; usa timers monotônicos de alta resolução (<code>performance.now()</code>), clamping de breakpoints e conversão correta de taxa para velocidade.</dd><dt><code>7.6.1–7.6.4</code> De Fork/Join e One-Thread-per-Subsystem ao paralelismo real</dt><dd>Explica por que "1 thread por subsistema" (render numa, física noutra, áudio noutra) costuma deixar núcleos ociosos esperando o subsistema mais lento.</dd><dt><code>7.6.5–7.6.6</code> Job Systems e design assíncrono</dt><dd>Quebra o trabalho em tarefas pequenas e independentes (<strong>jobs</strong>) drenadas por um pool fixo de workers (1 por núcleo livre) com work-stealing, contadores atômicos/DAG de dependências e padding de 64 B contra <strong>false sharing</strong> entre núcleos; na Web, casa com transferência zero-copy (<code>Transferable</code> <code>ArrayBuffer</code>).</dd><dt><code>7.7</code> Loops em rede (Client-Server e Peer-to-Peer)</dt><dd>Visão geral de sincronização em rede (estado autoritativo, predição no cliente, caso Quake II).</dd></dl>
       <h3>Arquitetura e fluxo do subsistema</h3>
       <pre class="esquema"><code>Evolução do Paralelismo:
   Ruim:  [Thread A: 14ms] [Thread B: 3ms (ociosa)] [Thread C: 2ms (ociosa)]
@@ -288,9 +523,39 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
     <summary><strong>Cap. 8 · Dispositivos de entrada (HID)</strong> <span>Human Interface Devices (HID) · pp. 381–410</span></summary>
     <div class="conceito livro-conceito">
       <p class="livro-meta"><span class="pe g">II · Sistemas de baixo nível</span> <span class="pe">Interação</span> <span class="mu">pp. 381–410</span></p>
+      <div class="skill-strip"><span class="pe g">agentskills.io</span><code>hid-input-contexts-gestures</code>
+    <a href="/pt/skills/hid-input-contexts-gestures">Abrir Agent Skill →</a>
+    <a href="/skills/hid-input-contexts-gestures/SKILL.md" data-raw>SKILL.md</a>
+    <a href="/skills/hid-input-contexts-gestures/SKILL.md" download="hid-input-contexts-gestures-SKILL.md" data-raw>Baixar</a></div>
       <p class="intencao">Mostra como abstrair teclado, mouse, toque e controles analógicos em ações lógicas limpas, tratando zonas mortas, filtragem de ruído, detecção de gestos/sequências e troca de contexto de entrada.</p>
+      <h3>Diagrama visual do subsistema</h3>
+      <figure class="diagrama-svg"><svg viewBox="0 0 680 170" role="img" aria-label="Pipeline HID do sinal bruto passando por zona morta radial e contextos ate acoes logicas">
+        
+  <rect x="12" y="34" width="128" height="60" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+  <text x="76" y="60" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">Hardware Bruto</text>
+  <text x="76" y="76" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">Teclas/Toque/Pad</text>
+        <line x1="140" y1="64" x2="163" y2="64" stroke="var(--link)" stroke-width="1.7"/>
+  <polygon points="168,64 161.7,67.0 161.7,61.0" fill="var(--link)"/>
+        
+  <rect x="170" y="34" width="154" height="60" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.6"/>
+  <text x="247" y="60" text-anchor="middle" font-size="12" font-weight="600" fill="var(--link)">Zona Morta e Filtro</text>
+  <text x="247" y="76" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">Radial + exp(-k*dt)</text>
+        <line x1="324" y1="64" x2="347" y2="64" stroke="var(--link)" stroke-width="1.7"/>
+  <polygon points="352,64 345.7,67.0 345.7,61.0" fill="var(--link)"/>
+        
+  <rect x="354" y="34" width="144" height="60" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+  <text x="426" y="60" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">Pilha de Contexto</text>
+  <text x="426" y="76" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">Menu / Rua / Aereo</text>
+        <line x1="498" y1="64" x2="521" y2="64" stroke="var(--link)" stroke-width="1.7"/>
+  <polygon points="526,64 519.7,67.0 519.7,61.0" fill="var(--link)"/>
+        
+  <rect x="528" y="34" width="140" height="60" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.6"/>
+  <text x="598" y="60" text-anchor="middle" font-size="12" font-weight="600" fill="var(--link)">Acoes Logicas</text>
+  <text x="598" y="76" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">Mover / Tocar / Pular</text>
+        <text x="340" y="134" text-anchor="middle" font-size="10.5" font-family="var(--mono)" font-weight="600" fill="var(--muted-foreground)">Bordas (down / wentDown / wentUp) salvas entre passos fixos para nao perder toques curtos</text>
+      </svg></figure>
       <h3>Mapa das seções e conceitos-chave</h3>
-      <dl class="secoes-livro"><dt><code>8.1–8.4</code> Tipos de dispositivos, polling vs. eventos e saídas</dt><dd>Entradas digitais, analógicas (eixos 1D/2D), ponteiros/toque e saídas hápticas/vibração.</dd><dt><code>8.5</code> Arquitetura de um sistema de HID</dt><dd><strong>Dead zones</strong> (eliminar drift analógico e micro-movimentos de toque ao tocar para selecionar), filtragem/suavização de eixos, detecção de borda (<code>pressionou</code>/<code>soltou</code>/<code>segurou</code>), <strong>detecção de acordes e sequências</strong>, <strong>mapeamento de controle físico → ação lógica</strong> e <strong>contextos de entrada</strong> (menu vs. caminhada vs. inspeção).</dd><dt><code>8.6</code> HID na prática</dt><dd>Desabilitar entradas seletivamente (ex.: ao abrir um modal ou durante transição), sensibilidade independente de FPS e respeito a acessibilidade (<code>prefers-reduced-motion</code>).</dd></dl>
+      <dl class="secoes-livro"><dt><code>8.1–8.4</code> Tipos de dispositivos, polling vs. eventos e saídas</dt><dd>Entradas digitais, analógicas (eixos 1D/2D), ponteiros/toque e saídas hápticas/vibração.</dd><dt><code>8.5</code> Arquitetura de um sistema de HID</dt><dd><strong>Dead zones radiais escaladas</strong> (muito superiores às axiais em analógicos e essenciais contra micro-jitter no toque), suavização exponencial independente de FPS (<code>1 - exp(-k*dt)</code>), detecção de borda (<code>down</code>/<code>wasDown</code>/<code>wentDown</code>/<code>wentUp</code>), <strong>acordes e sequências</strong>, <strong>mapeamento físico → ação lógica</strong> e <strong>pilha de contextos</strong> (menu vs. caminhada vs. inspeção).</dd><dt><code>8.6</code> HID na prática</dt><dd>Desabilitar entradas seletivamente (ex.: ao abrir um modal ou durante transição), sensibilidade independente de FPS e respeito a acessibilidade (<code>prefers-reduced-motion</code>).</dd></dl>
       <h3>Arquitetura e fluxo do subsistema</h3>
       <pre class="esquema"><code>Hardware (Teclado/Mouse/Toque/Gamepad)
    ─▶ Normalização &amp; Dead Zone (ex.: arraste &gt; 8px ≠ toque)
@@ -315,7 +580,26 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
     <summary><strong>Cap. 9 · Depuração, visualização técnica e telemetria in-game</strong> <span>Tools for Debugging and Development · In-Game Profiling & Memory Stats · pp. 411–440</span></summary>
     <div class="conceito livro-conceito">
       <p class="livro-meta"><span class="pe g">II · Sistemas de baixo nível</span> <span class="pe">Observabilidade</span> <span class="mu">pp. 411–440</span></p>
+      <div class="skill-strip"><span class="pe g">agentskills.io</span><code>in-game-debug-telemetry</code>
+    <a href="/pt/skills/in-game-debug-telemetry">Abrir Agent Skill →</a>
+    <a href="/skills/in-game-debug-telemetry/SKILL.md" data-raw>SKILL.md</a>
+    <a href="/skills/in-game-debug-telemetry/SKILL.md" download="in-game-debug-telemetry-SKILL.md" data-raw>Baixar</a></div>
       <p class="intencao">Reúne as ferramentas internas que toda engine madura embute para enxergar bugs invisíveis: desenho de debug (caixas, raios, vetores), câmera livre, captura determinística, profiler hierárquico e contadores de memória por subsistema.</p>
+      <h3>Diagrama visual do subsistema</h3>
+      <figure class="diagrama-svg"><svg viewBox="0 0 680 175" role="img" aria-label="Arquitetura de observabilidade unindo HUD de telemetria, baldes de memoria e desenho de debug">
+        
+  <rect x="14" y="20" width="212" height="134" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.5"/>
+  <text x="26" y="40" font-size="11.5" font-weight="650" fill="var(--link)">HUD de Telemetria (?perf=1)</text>
+  <text x="26" y="57" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">FPS  60  | p95  12.4 ms</text><text x="26" y="72" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">CPU 4.1ms | GPU  7.8 ms</text><text x="26" y="87" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Calls: 64 | Tris: 185k</text><text x="26" y="102" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Slots: 42 / 96 active</text>
+        
+  <rect x="240" y="20" width="204" height="134" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+  <text x="252" y="40" font-size="11.5" font-weight="650" fill="var(--foreground)">Baldes VRAM e Heap</text>
+  <text x="252" y="57" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Textures   :  38 MB</text><text x="252" y="72" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Geometry   :  24 MB</text><text x="252" y="87" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Targets    :  18 MB</text><text x="252" y="102" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">JS Heap    :  62 MB</text>
+        
+  <rect x="458" y="20" width="208" height="134" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.5"/>
+  <text x="470" y="40" font-size="11.5" font-weight="650" fill="var(--link)">Canais Visuais de Debug</text>
+  <text x="470" y="57" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">AABBs e Frustum aramado</text><text x="470" y="72" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Mapa de aneis de chunks</text><text x="470" y="87" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Modos cinza / Overdraw</text><text x="470" y="102" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">0 custo quando desligado</text>
+      </svg></figure>
       <h3>Mapa das seções e conceitos-chave</h3>
       <dl class="secoes-livro"><dt><code>9.1–9.2</code> Logging por canais/verbosidade e Debug Drawing</dt><dd>Canais filtráveis para não inundar o console; API leve de desenho de debug (linhas, esferas, AABBs, frustums, normais, raios) essencial para auditar culling, colisão e LOD visualmente.</dd><dt><code>9.3–9.7</code> Menus de debug, console, câmera livre e capturas</dt><dd>Alternar efeitos individualmente em runtime (ex.: <code>?off=mirror,shadow</code>), câmera livre para inspecionar culling de fora, congelar relógio/vento para comparações pixel a pixel e capturas automatizadas.</dd><dt><code>9.8</code> Profiling embutido (In-Game Profiling)</dt><dd>Cronometragem hierárquica de quadros diretamente na tela (CPU por subsistema, GPU timer queries, p95, contagem de draw calls e triângulos) — vital em dispositivos onde o DevTools não conecta facilmente (como iPhone real).</dd><dt><code>9.9</code> Estatísticas de memória e detecção de vazamentos</dt><dd>Orçamentos explícitos por categoria (Texturas, Geometria, Render Targets, Shadow Maps, Heap JS) exibidos ao vivo para detectar crescimento contínuo em caminhadas longas.</dd></dl>
       <h3>Arquitetura e fluxo do subsistema</h3>
@@ -342,9 +626,67 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
     <summary><strong>Cap. 10 · O Motor de Renderização</strong> <span>The Rendering Engine · Pipeline, Culling, Batching, Lighting & Post · pp. 443–542</span></summary>
     <div class="conceito livro-conceito">
       <p class="livro-meta"><span class="pe g">III · Gráficos, movimento e som</span> <span class="pe">Gráficos e Performance</span> <span class="mu">pp. 443–542</span></p>
+      <div class="skill-strip"><span class="pe g">agentskills.io</span><code>rendering-pipeline-culling-pbr</code>
+    <a href="/pt/skills/rendering-pipeline-culling-pbr">Abrir Agent Skill →</a>
+    <a href="/skills/rendering-pipeline-culling-pbr/SKILL.md" data-raw>SKILL.md</a>
+    <a href="/skills/rendering-pipeline-culling-pbr/SKILL.md" download="rendering-pipeline-culling-pbr-SKILL.md" data-raw>Baixar</a></div>
       <p class="intencao">O capítulo central de gráficos do livro: rasterização com Z-buffer, compressão de texturas, pipeline da GPU (Early-Z, shaders, MSAA/TAA), estágio de aplicação (frustum/occlusion culling, PVS, portais, ordenação de estado, batching, instancing, LOD), PBR/IBL/HDR/GI/Deferred e pós-processamento.</p>
+      <h3>Diagrama visual do subsistema</h3>
+      <figure class="diagrama-svg"><svg viewBox="0 0 680 200" role="img" aria-label="Pipeline completo do Estagio de Aplicacao ate a Rasterizacao na GPU com Early-Z e PBR">
+        <text x="14" y="18" text-anchor="start" font-size="10.5" font-family="var(--mono)" font-weight="600" fill="var(--link)">ESTAGIO DE APLICACAO (CPU — CULLING E LOTE)</text>
+        
+  <rect x="14" y="26" width="118" height="46" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+  <text x="73" y="45" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">Grade Espacial</text>
+  <text x="73" y="61" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">Frustum cull</text>
+        <line x1="132" y1="49" x2="147" y2="49" stroke="var(--link)" stroke-width="1.7"/>
+  <polygon points="152,49 145.7,52.0 145.7,46.0" fill="var(--link)"/>
+        
+  <rect x="154" y="26" width="126" height="46" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+  <text x="217" y="45" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">Oclusao</text>
+  <text x="217" y="61" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">PVS / Horizonte</text>
+        <line x1="280" y1="49" x2="295" y2="49" stroke="var(--link)" stroke-width="1.7"/>
+  <polygon points="300,49 293.7,52.0 293.7,46.0" fill="var(--link)"/>
+        
+  <rect x="302" y="26" width="146" height="46" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.6"/>
+  <text x="375" y="45" text-anchor="middle" font-size="12" font-weight="600" fill="var(--link)">LOD + Ordem</text>
+  <text x="375" y="61" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">Opacos frente-&gt;tras</text>
+        <line x1="448" y1="49" x2="463" y2="49" stroke="var(--link)" stroke-width="1.7"/>
+  <polygon points="468,49 461.7,52.0 461.7,46.0" fill="var(--link)"/>
+        
+  <rect x="470" y="26" width="196" height="46" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.6"/>
+  <text x="568" y="45" text-anchor="middle" font-size="12" font-weight="600" fill="var(--link)">Instancing / Multi-Draw</text>
+  <text x="568" y="61" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">Menos trocas de estado</text>
+
+        <line x1="568" y1="72" x2="568" y2="97" stroke="var(--link)" stroke-width="1.7"/>
+  <polygon points="568,102 565.0,95.7 571.0,95.7" fill="var(--link)"/>
+
+        <text x="14" y="98" text-anchor="start" font-size="10.5" font-family="var(--mono)" font-weight="600" fill="var(--link)">PIPELINE DA GPU (REVERSED-Z + EARLY-Z + ASTC)</text>
+        
+  <rect x="14" y="108" width="118" height="50" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+  <text x="73" y="129" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">Vertex Shader</text>
+  <text x="73" y="145" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">24-28B compacto</text>
+        <line x1="132" y1="133" x2="147" y2="133" stroke="var(--link)" stroke-width="1.7"/>
+  <polygon points="152,133 145.7,136.0 145.7,130.0" fill="var(--link)"/>
+        
+  <rect x="154" y="108" width="122" height="50" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.6"/>
+  <text x="215" y="129" text-anchor="middle" font-size="12" font-weight="600" fill="var(--link)">Early-Z / Hi-Z</text>
+  <text x="215" y="145" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">Pula px oculto!</text>
+        <line x1="276" y1="133" x2="291" y2="133" stroke="var(--link)" stroke-width="1.7"/>
+  <polygon points="296,133 289.7,136.0 289.7,130.0" fill="var(--link)"/>
+        
+  <rect x="298" y="108" width="174" height="50" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+  <text x="385" y="129" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">Fragment (PBR/IBL)</text>
+  <text x="385" y="145" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">ASTC + sombras CSM</text>
+        <line x1="472" y1="133" x2="487" y2="133" stroke="var(--link)" stroke-width="1.7"/>
+  <polygon points="492,133 485.7,136.0 485.7,130.0" fill="var(--link)"/>
+        
+  <rect x="494" y="108" width="172" height="50" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.6"/>
+  <text x="580" y="129" text-anchor="middle" font-size="12" font-weight="600" fill="var(--link)">HDR Post -&gt; sRGB</text>
+  <text x="580" y="145" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">TAA · Bloom · ACES</text>
+        <text x="340" y="184" text-anchor="middle" font-size="10.5" font-family="var(--mono)" font-weight="600" fill="var(--muted-foreground)">Aviso: discard quebra Early-Z/HSR em GPUs mobile; pre-compile shaders antes do gameplay</text>
+      </svg></figure>
       <h3>Mapa das seções e conceitos-chave</h3>
-      <dl class="secoes-livro"><dt><code>10.1</code> Fundações da rasterização com Depth Buffer</dt><dd>Malhas indexadas, winding, atributos de vértice, <strong>formatos de textura comprimidos em hardware</strong> (DXT/BC, ETC, ASTC — 4× menos VRAM e banda!), mipmaps, filtragem anisotrópica, modelos de iluminação e <strong>precisão do Z-buffer</strong> (Reversed-Z em float elimina z-fighting distante).</dd><dt><code>10.2.1–10.2.7</code> O Pipeline da GPU, Shaders e Antialiasing</dt><dd>Vertex Shader → Rasterização → <strong>Early-Z</strong> (descarta fragmentos ocultos antes do pixel shader — quebrado se usar <code>discard</code>/alpha-test em excesso!) → Fragment Shader → ROP/Blending. Cobre shaders programáveis, recompilação/warm-up e técnicas de AA (FSAA, MSAA, CSAA, MLAA/pós).</dd><dt><code>10.2.8</code> Estágio de Aplicação (o coração da performance)</dt><dd><strong>Frustum Culling</strong>, <strong>Occlusion Culling</strong> (PVS, Portais, Antiportals/Volumes de Oclusão, Horizonte), <strong>State Sorting</strong> (minimizar trocas de shader/textura), <strong>Batching / Multi-Draw / Instancing</strong>, <strong>ordenação frente-para-trás</strong> de opacos (maximiza Early-Z) e trás-para-frente de transparentes, <strong>Scene Graphs</strong>, <strong>Quadtrees/Octrees</strong> e <strong>LOD/HLOD</strong>.</dd><dt><code>10.3</code> Iluminação avançada e Global Illumination</dt><dd><strong>IBL</strong> (cubemaps de irradiância e pré-filtrados por aspereza), <strong>HDR</strong> (valores lineares &gt; 1.0), <strong>GI</strong> (baked lightmaps vs. dinâmica), <strong>Deferred Rendering</strong> (G-Buffer para muitas luzes, trade-off com transparência/MSAA/banda) e <strong>PBR</strong> (conservação de energia, microfacetas, Fresnel).</dd><dt><code>10.4</code> Efeitos visuais, sombras e pós-processamento</dt><dd>Partículas, decals, céu/neblina/água, <strong>Cascaded Shadow Maps</strong>, correção gamma (trabalhar sempre em espaço linear e converter para sRGB só na saída) e cadeia de pós-efeitos (bloom, tone mapping ACES, SSAO, DOF).</dd></dl>
+      <dl class="secoes-livro"><dt><code>10.1</code> Fundações da rasterização com Depth Buffer</dt><dd>Malhas indexadas, winding CCW, otimização de cache pós-transformação de vértices, <strong>formatos de textura comprimidos em hardware</strong> (BC1–BC7, ETC2, ASTC 4×4–8×8 — 4× menos VRAM e banda!), cadeia de mipmaps (+33% de memória), filtragem anisotrópica, bases de PBR Cook-Torrance e <strong>precisão do Z-buffer</strong> (<strong>Reversed-Z</strong> em float <code>near=1, far=0</code> elimina z-fighting distante).</dd><dt><code>10.2.1–10.2.7</code> O Pipeline da GPU, Shaders e Antialiasing</dt><dd>Vertex Shader → Rasterização → <strong>Early-Z / Hi-Z</strong> (descarta fragmentos ocultos antes do pixel shader — quebrado se usar <code>discard</code>/alpha-test em excesso!) → Fragment Shader → ROP/Blending. Cobre compilação/warm-up de shaders e AA (FSAA, MSAA, FXAA, MLAA, <strong>TAA</strong> com jitter + velocity buffer + neighborhood clamping).</dd><dt><code>10.2.8</code> Estágio de Aplicação (o coração da performance)</dt><dd><strong>Frustum Culling</strong>, <strong>Occlusion Culling</strong> (PVS, Portais, Antiportals/Volumes de Oclusão, Horizonte), <strong>State Sorting</strong> (minimizar trocas de shader/textura), <strong>Batching / Multi-Draw / Instancing</strong>, <strong>ordenação frente-para-trás</strong> de opacos (maximiza Early-Z) e trás-para-frente de transparentes, <strong>Scene Graphs</strong>, <strong>Quadtrees/Octrees</strong> e <strong>LOD/HLOD</strong>.</dd><dt><code>10.3</code> Iluminação avançada e Global Illumination</dt><dd><strong>IBL</strong> (irradiância difusa, cubemaps pré-filtrados por aspereza + BRDF LUT), <strong>HDR</strong> linear (&gt; 1.0), <strong>GI</strong> (baked lightmaps vs. dinâmica), <strong>Deferred Rendering</strong> (G-Buffer) vs. <strong>Forward+ / Clustered Forward</strong> e <strong>PBR</strong> (GGX, Smith, Fresnel de Schlick, conservação de energia).</dd><dt><code>10.4</code> Efeitos visuais, sombras e pós-processamento</dt><dd>Partículas, decals, céu/neblina/água, <strong>Cascaded Shadow Maps</strong> (com texel snapping contra tremor de sombras, PCF/PCSS), correção gamma (calcular em espaço linear e codificar sRGB uma única vez na saída) e pós-efeitos (bloom, tone mapping ACES, SSAO/GTAO, DOF).</dd></dl>
       <h3>Arquitetura e fluxo do subsistema</h3>
       <pre class="esquema"><code>Estágio de Aplicação (CPU)                 Pipeline da GPU
   Spatial Partition ─▶ Frustum Culling      Vertex Shader (27B compacto)
@@ -371,9 +713,45 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
     <summary><strong>Cap. 11 · Sistemas de Animação</strong> <span>Animation Systems · Skeletons, Skinning, Blending & State Machines · pp. 543–646</span></summary>
     <div class="conceito livro-conceito">
       <p class="livro-meta"><span class="pe g">III · Gráficos, movimento e som</span> <span class="pe">Movimento</span> <span class="mu">pp. 543–646</span></p>
+      <div class="skill-strip"><span class="pe g">agentskills.io</span><code>skeletal-animation-blending</code>
+    <a href="/pt/skills/skeletal-animation-blending">Abrir Agent Skill →</a>
+    <a href="/skills/skeletal-animation-blending/SKILL.md" data-raw>SKILL.md</a>
+    <a href="/skills/skeletal-animation-blending/SKILL.md" download="skeletal-animation-blending-SKILL.md" data-raw>Baixar</a></div>
       <p class="intencao">Cobre animação de personagens e objetos articulados: esqueletos hierárquicos, poses em SQT, clipes temporais, skinning por paleta de matrizes na GPU, blending linear/aditivo/parcial, IK, compressão de curvas e Máquinas de Estado de Ação (ASM).</p>
+      <h3>Diagrama visual do subsistema</h3>
+      <figure class="diagrama-svg"><svg viewBox="0 0 680 175" role="img" aria-label="Pipeline de animacao esqueletal de clipes comprimidos ate skinning na GPU">
+        
+  <rect x="12" y="30" width="118" height="54" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+  <text x="71" y="53" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">Clipes 48-bit</text>
+  <text x="71" y="69" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">Quat menor-3</text>
+        <line x1="130" y1="57" x2="147" y2="57" stroke="var(--link)" stroke-width="1.7"/>
+  <polygon points="152,57 145.7,60.0 145.7,54.0" fill="var(--link)"/>
+        
+  <rect x="154" y="30" width="134" height="54" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.6"/>
+  <text x="221" y="53" text-anchor="middle" font-size="12" font-weight="600" fill="var(--link)">Blend Tree / ASM</text>
+  <text x="221" y="69" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">LERP / Aditivo</text>
+        <line x1="288" y1="57" x2="305" y2="57" stroke="var(--link)" stroke-width="1.7"/>
+  <polygon points="310,57 303.7,60.0 303.7,54.0" fill="var(--link)"/>
+        
+  <rect x="312" y="30" width="116" height="54" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+  <text x="370" y="53" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">Local SQT + IK</text>
+  <text x="370" y="69" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">Pes no chao</text>
+        <line x1="428" y1="57" x2="445" y2="57" stroke="var(--link)" stroke-width="1.7"/>
+  <polygon points="450,57 443.7,60.0 443.7,54.0" fill="var(--link)"/>
+        
+  <rect x="452" y="30" width="102" height="54" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.6"/>
+  <text x="503" y="53" text-anchor="middle" font-size="12" font-weight="600" fill="var(--link)">Palette K_j</text>
+  <text x="503" y="69" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">M_j · B_j^-1</text>
+        <line x1="554" y1="57" x2="571" y2="57" stroke="var(--link)" stroke-width="1.7"/>
+  <polygon points="576,57 569.7,60.0 569.7,54.0" fill="var(--link)"/>
+        
+  <rect x="578" y="30" width="90" height="54" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+  <text x="623" y="53" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">GPU Skin</text>
+  <text x="623" y="69" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">LBS / DQS</text>
+        <text x="340" y="126" text-anchor="middle" font-size="10.5" font-family="var(--mono)" font-weight="600" fill="var(--muted-foreground)">Reduza taxa de pose por distancia (LOD de animacao); use vertex shader puro para vento/folhas</text>
+      </svg></figure>
       <h3>Mapa das seções e conceitos-chave</h3>
-      <dl class="secoes-livro"><dt><code>11.1–11.4</code> Tipos de animação, esqueletos, poses e clipes</dt><dd>Animação rígida, morph targets, animação esqueletal, espaço local vs. modelo, poses em SQT e loops de clipes com meta-canais (eventos de passos/sons).</dd><dt><code>11.5</code> Skinning e paleta de matrizes</dt><dd>Transformação de vértices ponderada por até 4 ossos no Vertex Shader (Linear Blend Skinning ou Dual Quaternion Skinning para evitar colapso em torções).</dd><dt><code>11.6–11.7</code> Blending de animações e pós-processamento</dt><dd>Cross-fade suave, blends 1D/2D por velocidade e direção, camadas parciais (tronco vs. pernas), blending aditivo, cinemática inversa (IK) para pés no terreno e ragdoll.</dd><dt><code>11.8–11.12</code> Compressão, pipeline paralelo e Action State Machines</dt><dd>Quantização de quatérnios (menor 3 componentes), remoção de chaves redundantes, avaliação de poses em jobs paralelos e grafos de transição com histerese.</dd></dl>
+      <dl class="secoes-livro"><dt><code>11.1–11.4</code> Tipos de animação, esqueletos, poses e clipes</dt><dd>Animação rígida, morph targets, animação esqueletal, espaço local vs. modelo, poses em SQT e loops de clipes com meta-canais (eventos de passos/sons).</dd><dt><code>11.5</code> Skinning e paleta de matrizes</dt><dd>Inversa da bind-pose (<code>B_j⁻¹</code>) multiplicada pela pose atual (<code>M_j</code>) produz a matriz de skinning <code>K_j = M_j · B_j⁻¹</code>; mistura ponderada por até 4 ossos no Vertex Shader (Linear Blend Skinning ou <strong>Dual Quaternion Skinning</strong> para evitar colapso em torções).</dd><dt><code>11.6–11.7</code> Blending de animações e pós-processamento</dt><dd>Cross-fade suave, Blend Spaces 1D/2D (velocidade × direção), camadas parciais com máscara (tronco vs. pernas), <strong>blending aditivo</strong> (<code>D = S · R⁻¹</code>), IK analítico de 2 ossos / FABRIK com travamento de pés em terreno irregular e transição para ragdoll.</dd><dt><code>11.8–11.12</code> Compressão, pipeline paralelo e Action State Machines</dt><dd><strong>Quantização smallest-three de quatérnios</strong> (comprime 128 bits em 48 bits!), omissão de canais estáticos, redução de keyframes, avaliação de poses em jobs paralelos e Action State Machines (ASM) com histerese e meta-canais de eventos.</dd></dl>
       <h3>Arquitetura e fluxo do subsistema</h3>
       <pre class="esquema"><code>Clipes (comprimidos) ─▶ Árvore de Blend / ASM ─▶ Pose Local (SQT)
   ─▶ Pose Global + IK ─▶ Paleta de Matrizes ─▶ Vertex Shader Skinning</code></pre>
@@ -396,9 +774,42 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
     <summary><strong>Cap. 12 · Colisão e Dinâmica de Corpos Rígidos</strong> <span>Collision and Rigid Body Dynamics · Broadphase, Queries & Integration · pp. 647–742</span></summary>
     <div class="conceito livro-conceito">
       <p class="livro-meta"><span class="pe g">III · Gráficos, movimento e som</span> <span class="pe">Física e Espaço</span> <span class="mu">pp. 647–742</span></p>
+      <div class="skill-strip"><span class="pe g">agentskills.io</span><code>collision-broadphase-physics</code>
+    <a href="/pt/skills/collision-broadphase-physics">Abrir Agent Skill →</a>
+    <a href="/skills/collision-broadphase-physics/SKILL.md" data-raw>SKILL.md</a>
+    <a href="/skills/collision-broadphase-physics/SKILL.md" download="collision-broadphase-physics-SKILL.md" data-raw>Baixar</a></div>
       <p class="intencao">Explica como construir ou integrar detecção de colisão rápida (pipeline Broadphase → Midphase → Narrowphase, primitivas analíticas, SAT/GJK, raycasts/sweeps) e simulação física estável (integração numérica, impulsos e restrições).</p>
+      <h3>Diagrama visual do subsistema</h3>
+      <figure class="diagrama-svg"><svg viewBox="0 0 680 180" role="img" aria-label="Funil de colisao e raycast em quatro estagios da Broadphase ate Narrowphase">
+        
+  <rect x="12" y="32" width="150" height="58" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.6"/>
+  <text x="87" y="57" text-anchor="middle" font-size="12" font-weight="600" fill="var(--link)">1. Broadphase</text>
+  <text x="87" y="73" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">Grade / SAP / BVH</text>
+        <line x1="162" y1="61" x2="179" y2="61" stroke="var(--link)" stroke-width="1.7"/>
+  <polygon points="184,61 177.7,64.0 177.7,58.0" fill="var(--link)"/>
+        
+  <rect x="186" y="32" width="138" height="58" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+  <text x="255" y="57" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">2. Bitmask</text>
+  <text x="255" y="73" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">cat &amp; mask != 0</text>
+        <line x1="324" y1="61" x2="341" y2="61" stroke="var(--link)" stroke-width="1.7"/>
+  <polygon points="346,61 339.7,64.0 339.7,58.0" fill="var(--link)"/>
+        
+  <rect x="348" y="32" width="140" height="58" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+  <text x="418" y="57" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">3. Midphase</text>
+  <text x="418" y="73" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">BVH local tris</text>
+        <line x1="488" y1="61" x2="505" y2="61" stroke="var(--link)" stroke-width="1.7"/>
+  <polygon points="510,61 503.7,64.0 503.7,58.0" fill="var(--link)"/>
+        
+  <rect x="512" y="32" width="156" height="58" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.6"/>
+  <text x="590" y="57" text-anchor="middle" font-size="12" font-weight="600" fill="var(--link)">4. Narrowphase</text>
+  <text x="590" y="73" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">Capsule / SAT / GJK</text>
+        
+  <rect x="12" y="108" width="656" height="56" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+  <text x="24" y="128" font-size="11.5" font-weight="650" fill="var(--foreground)">Dinamica e Estabilidade</text>
+  <text x="24" y="145" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Symplectic Euler / Verlet em dt fixo · Sweeps CCD evitam tunel · Sleeping pula corpos em repouso</text>
+      </svg></figure>
       <h3>Mapa das seções e conceitos-chave</h3>
-      <dl class="secoes-livro"><dt><code>12.1–12.2</code> Quando usar física e middleware</dt><dd>Avalia se o jogo precisa de dinâmica completa ou apenas detecção geométrica/colisão cinemática (muito mais previsível e barata para caminhada e câmera), comparando Bullet, PhysX, Havok e ODE.</dd><dt><code>12.3.1–12.3.5</code> Primitivas e testes analíticos (Narrowphase)</dt><dd>Esferas, cápsulas (padrão ouro para personagem caminhando!), AABBs, OBBs, cascos convexos e malhas; testes exatos como Teorema do Eixo Separador (<strong>SAT</strong>) e algoritmo <strong>GJK</strong>.</dd><dt><code>12.3.6</code> Otimizações de desempenho (Broadphase &amp; Coerência)</dt><dd>Reduz <code>O(n²)</code> para quase <code>O(n)</code> usando <strong>Sweep-and-Prune (SAP)</strong>, <strong>Spatial Hashing / Grade</strong>, <strong>BVH</strong> e <strong>coerência temporal</strong> (objetos se movem pouco de um quadro para o outro) + <strong>sleeping</strong> para corpos parados.</dd><dt><code>12.3.7–12.3.8</code> Consultas espaciais e filtragem</dt><dd><strong>Raycasts</strong>, <strong>shape casts (sweeps)</strong> (para evitar túnel em projéteis ou câmera que não atravessa paredes) e <strong>camadas/máscaras de colisão</strong> (bitmasks de 32 bits).</dd><dt><code>12.4–12.6</code> Dinâmica de corpos rígidos e integração</dt><dd>Integração explícita vs. semi-implícita (Symplectic Euler / Verlet), passo fixo, resolução de contatos por impulsos, restrições/juntas e sincronização limpa entre corpo físico e objeto visual.</dd></dl>
+      <dl class="secoes-livro"><dt><code>12.1–12.2</code> Quando usar física e middleware</dt><dd>Avalia se o jogo precisa de dinâmica completa ou apenas detecção geométrica/colisão cinemática (muito mais previsível e barata para caminhada e câmera), comparando Bullet, PhysX, Havok e ODE.</dd><dt><code>12.3.1–12.3.5</code> Primitivas e testes analíticos (Narrowphase)</dt><dd>Esferas, cápsulas (padrão ouro para personagem caminhando!), AABBs, OBBs, k-DOPs, cascos convexos e malhas; diferença de Minkowski + testes exatos via Teorema do Eixo Separador (<strong>SAT</strong>) e <strong>GJK + EPA</strong> (profundidade e normal de penetração).</dd><dt><code>12.3.6</code> Otimizações de desempenho (Broadphase &amp; Coerência)</dt><dd>Reduz <code>O(n²)</code> para quase <code>O(n)</code> usando <strong>Sweep-and-Prune (SAP)</strong>, <strong>Spatial Hashing / Grade</strong>, <strong>BVH dinâmico</strong>, <strong>coerência temporal</strong> e <strong>sleeping islands</strong> para corpos em repouso.</dd><dt><code>12.3.7–12.3.8</code> Consultas espaciais e filtragem</dt><dd><strong>Raycasts</strong>, <strong>shape casts / Continuous Collision Detection (CCD)</strong> (contra túnel em projéteis ou câmera atravessando paredes) e filtragem de 32 bits (<code>categoryBits &amp; maskBits</code>).</dd><dt><code>12.4–12.6</code> Dinâmica de corpos rígidos e integração</dt><dd>Integradores explícitos vs. semi-implícitos (<strong>Symplectic Euler</strong> / <strong>Velocity Verlet</strong>), passo fixo, resolução por impulsos + <strong>estabilização de Baumgarte</strong>, cone de atrito, solvers Sequential Impulse / PGS e sincronização de ragdolls.</dd></dl>
       <h3>Arquitetura e fluxo do subsistema</h3>
       <pre class="esquema"><code>Pipeline de Colisão / Picking:
   1. Broadphase (Grid 2D / SAP / BVH)     ──▶ descarta 99% dos pares/objetos
@@ -424,9 +835,54 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
     <summary><strong>Cap. 13 · Tecnologia e Arquitetura de Áudio</strong> <span>Audio · Physics, DSP, 3D Sound & Engine Architecture · pp. 743–844</span></summary>
     <div class="conceito livro-conceito">
       <p class="livro-meta"><span class="pe g">III · Gráficos, movimento e som</span> <span class="pe">Áudio</span> <span class="mu">pp. 743–844</span></p>
+      <div class="skill-strip"><span class="pe g">agentskills.io</span><code>3d-audio-dsp-mixer</code>
+    <a href="/pt/skills/3d-audio-dsp-mixer">Abrir Agent Skill →</a>
+    <a href="/skills/3d-audio-dsp-mixer/SKILL.md" data-raw>SKILL.md</a>
+    <a href="/skills/3d-audio-dsp-mixer/SKILL.md" download="3d-audio-dsp-mixer-SKILL.md" data-raw>Baixar</a></div>
       <p class="intencao">Capítulo introduzido na 2ª edição: cobre física e percepção sonora (decibéis, localização binaural), matemática de sinais/DSP (convolução, filtros, Fourier), renderização 3D (atenuação, pan, reverberação, Doppler) e arquitetura de mixagem por barramentos (buses).</p>
+      <h3>Diagrama visual do subsistema</h3>
+      <figure class="diagrama-svg"><svg viewBox="0 0 680 175" role="img" aria-label="Arquitetura de motor de audio 3D de vozes virtuais e submix buses ate o limitador master">
+        
+  <rect x="12" y="24" width="146" height="48" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+  <text x="85" y="44" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">Fontes 3D</text>
+  <text x="85" y="60" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">HRTF · Oclusao</text>
+        
+  <rect x="12" y="84" width="146" height="48" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.6"/>
+  <text x="85" y="104" text-anchor="middle" font-size="12" font-weight="600" fill="var(--link)">Roubo de Voz</text>
+  <text x="85" y="120" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">Virtual -&gt; Fisica</text>
+        <line x1="158" y1="48" x2="201.3846153846154" y2="66.07692307692308" stroke="var(--link)" stroke-width="1.7"/>
+  <polygon points="206,68 199.0,68.4 201.4,62.8" fill="var(--link)"/><line x1="158" y1="108" x2="201.3846153846154" y2="89.92307692307692" stroke="var(--link)" stroke-width="1.7"/>
+  <polygon points="206,88 201.4,93.2 199.0,87.6" fill="var(--link)"/>
+        
+  <rect x="208" y="20" width="140" height="34" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+  <text x="278" y="33" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">SFX Bus</text>
+  <text x="278" y="49" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">Pitch +/-4%</text>
+        
+  <rect x="208" y="62" width="140" height="34" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+  <text x="278" y="75" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">Bus Ambiente</text>
+  <text x="278" y="91" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">Zonas reverb</text>
+        
+  <rect x="208" y="104" width="140" height="34" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+  <text x="278" y="117" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">Dialogo / Musica</text>
+  <text x="278" y="133" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">Ducking auto</text>
+        <line x1="348" y1="37" x2="399.76000847997454" y2="69.3500052999841" stroke="var(--link)" stroke-width="1.7"/>
+  <polygon points="404,72 397.0,71.2 400.3,66.1" fill="var(--link)"/><line x1="348" y1="79" x2="399" y2="79" stroke="var(--link)" stroke-width="1.7"/>
+  <polygon points="404,79 397.7,82.0 397.7,76.0" fill="var(--link)"/><line x1="348" y1="121" x2="399.76000847997454" y2="88.6499947000159" stroke="var(--link)" stroke-width="1.7"/>
+  <polygon points="404,86 400.3,91.9 397.0,86.8" fill="var(--link)"/>
+        
+  <rect x="406" y="44" width="134" height="70" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.6"/>
+  <text x="473" y="75" text-anchor="middle" font-size="12" font-weight="600" fill="var(--link)">Mixer Master</text>
+  <text x="473" y="91" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">Limitador</text>
+        <line x1="540" y1="79" x2="565" y2="79" stroke="var(--link)" stroke-width="1.7"/>
+  <polygon points="570,79 563.7,82.0 563.7,76.0" fill="var(--link)"/>
+        
+  <rect x="572" y="44" width="96" height="70" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+  <text x="620" y="75" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">Saida</text>
+  <text x="620" y="91" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">WebAudio</text>
+        <text x="340" y="160" text-anchor="middle" font-size="10.5" font-family="var(--mono)" font-weight="600" fill="var(--muted-foreground)">Clipes curtos na RAM (latencia 0 ms) · Faixas longas em stream · Desbloqueio por gesto</text>
+      </svg></figure>
       <h3>Mapa das seções e conceitos-chave</h3>
-      <dl class="secoes-livro"><dt><code>13.1–13.3</code> Física, matemática e tecnologia digital do som</dt><dd>Frequência, amplitude em escala logarítmica (dB), amostragem PCM (Teorema de Nyquist), compressão (OGG/AAC/Opus) e sistemas LTI/filtros.</dd><dt><code>13.4</code> Renderização de áudio em 3D</dt><dd>Curvas de atenuação por distância, panning estéreo/HRTF, oclusão/obstrução por paredes, zonas de reverberação (acústica de interior vs. rua aberta) e efeito Doppler.</dd><dt><code>13.5–13.6</code> Arquitetura de motor de áudio e recursos de jogo</dt><dd>Vozes virtuais vs. vozes físicas (limite de polifonia + prioridade), <strong>Voice Bus → Submix Buses (SFX, Ambiente, Diálogo, Música) → Master Mixer</strong>, streaming de faixas longas vs. sons curtos em RAM, ducking automático e música interativa.</dd></dl>
+      <dl class="secoes-livro"><dt><code>13.1–13.3</code> Física, matemática e tecnologia digital do som</dt><dd>Frequência, amplitude em escala logarítmica (dB), amostragem PCM (Teorema de Nyquist), compressão (OGG/AAC/Opus) e sistemas LTI/filtros.</dd><dt><code>13.4</code> Renderização de áudio em 3D</dt><dd>Curvas de atenuação por distância, panning estéreo/HRTF, oclusão/obstrução por paredes, zonas de reverberação (acústica de interior vs. rua aberta) e efeito Doppler.</dd><dt><code>13.5–13.6</code> Arquitetura de motor de áudio e recursos de jogo</dt><dd>Vozes virtuais vs. vozes físicas (limite de polifonia + roubo de voz: mais baixa/antiga/distante), <strong>Voice Bus → Submix Buses (SFX, Ambiente, Diálogo, Música) → Master Mixer</strong> com limitador, streaming de faixas longas vs. sons curtos em RAM, sidechain ducking e música interativa (<strong>remixagem vertical</strong> e <strong>re-sequenciamento horizontal</strong>).</dd></dl>
       <h3>Arquitetura e fluxo do subsistema</h3>
       <pre class="esquema"><code>Fontes 3D (passos, portas, ambiente) ─▶ Prioridade/Polifonia
   ─▶ Submix Buses (Passos / Ambiente / UI) + Filtros/Reverb
@@ -450,7 +906,30 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
     <summary><strong>Cap. 14 · Anatomia do mundo e motores orientados a dados</strong> <span>Introduction to Gameplay Systems · World Chunks & Data-Driven Design · pp. 847–868</span></summary>
     <div class="conceito livro-conceito">
       <p class="livro-meta"><span class="pe g">IV · Gameplay e mundos</span> <span class="pe">Arquitetura de mundo</span> <span class="mu">pp. 847–868</span></p>
+      <div class="skill-strip"><span class="pe g">agentskills.io</span><code>world-chunks-data-driven</code>
+    <a href="/pt/skills/world-chunks-data-driven">Abrir Agent Skill →</a>
+    <a href="/skills/world-chunks-data-driven/SKILL.md" data-raw>SKILL.md</a>
+    <a href="/skills/world-chunks-data-driven/SKILL.md" download="world-chunks-data-driven-SKILL.md" data-raw>Baixar</a></div>
       <p class="intencao">Faz a ponte entre o motor de baixo nível e o mundo do jogo: classifica elementos estáticos e dinâmicos, define a divisão espacial em <strong>World Chunks</strong> e estabelece os princípios de motores orientados a dados (Data-Driven).</p>
+      <h3>Diagrama visual do subsistema</h3>
+      <figure class="diagrama-svg"><svg viewBox="0 0 680 170" role="img" aria-label="Desacoplando modelos de ferramenta dos chunks binarios compactos de runtime">
+        
+  <rect x="14" y="22" width="210" height="118" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+  <text x="26" y="42" font-size="11.5" font-weight="650" fill="var(--foreground)">Modelo de Autoria</text>
+  <text x="26" y="59" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">JSON rico / Geo / Editor</text><text x="26" y="74" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Legivel e versionavel</text><text x="26" y="89" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Flags medido + inferido</text>
+        <line x1="224" y1="81" x2="261" y2="81" stroke="var(--link)" stroke-width="1.7"/>
+  <polygon points="266,81 259.7,84.0 259.7,78.0" fill="var(--link)"/>
+        
+  <rect x="268" y="44" width="140" height="74" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.6"/>
+  <text x="338" y="77" text-anchor="middle" font-size="12" font-weight="600" fill="var(--link)">Condicionamento</text>
+  <text x="338" y="93" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">Remove meta + empacota</text>
+        <line x1="408" y1="81" x2="445" y2="81" stroke="var(--link)" stroke-width="1.7"/>
+  <polygon points="450,81 443.7,84.0 443.7,78.0" fill="var(--link)"/>
+        
+  <rect x="452" y="22" width="214" height="118" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.5"/>
+  <text x="464" y="42" font-size="11.5" font-weight="650" fill="var(--link)">World Chunks de Runtime</text>
+  <text x="464" y="59" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Setores binarios enxutos</text><text x="464" y="74" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Semente por ID espacial</text><text x="464" y="89" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Independe da ordem</text>
+      </svg></figure>
       <h3>Mapa das seções e conceitos-chave</h3>
       <dl class="secoes-livro"><dt><code>14.1</code> Anatomia de um mundo de jogo e World Chunks</dt><dd>Separa geometria de fundo estática, props, objetos dinâmicos, gatilhos e dados de navegação; explica como mundos maiores que a RAM são particionados em <strong>chunks</strong> (setores espaciais autocontidos).</dd><dt><code>14.2</code> Modelo de objetos em ferramenta vs. runtime</dt><dd>O modelo no editor/preparação precisa ser rico, legível e flexível; o modelo em runtime precisa ser enxuto, plano e otimizado para memória e cache — nunca force os dois a terem a mesma estrutura interna!</dd><dt><code>14.3–14.4</code> Motores orientados a dados e editor de mundo</dt><dd>Mover regras, catálogos, posicionamento e parâmetros para dados versionados permite iterar muito mais rápido e separar código do motor do conteúdo de cada região/bairro.</dd></dl>
       <h3>Arquitetura e fluxo do subsistema</h3>
@@ -478,7 +957,31 @@ World Chunks de Runtime (binários, compactos, autocontidos, prontos para stream
     <summary><strong>Cap. 15 · Streaming de mundos, handles, updates em lote e eventos</strong> <span>Runtime Gameplay Foundation · Streaming, Handles, Batched Updates & Scripting · pp. 869–978</span></summary>
     <div class="conceito livro-conceito">
       <p class="livro-meta"><span class="pe g">IV · Gameplay e mundos</span> <span class="pe">Escala e Streaming</span> <span class="mu">pp. 869–978</span></p>
+      <div class="skill-strip"><span class="pe g">agentskills.io</span><code>world-streaming-handles-updates</code>
+    <a href="/pt/skills/world-streaming-handles-updates">Abrir Agent Skill →</a>
+    <a href="/skills/world-streaming-handles-updates/SKILL.md" data-raw>SKILL.md</a>
+    <a href="/skills/world-streaming-handles-updates/SKILL.md" download="world-streaming-handles-updates-SKILL.md" data-raw>Baixar</a></div>
       <p class="intencao">O guia definitivo de engenharia de mundos vivos: compara modelos de objeto, formatos binários de chunks, carregamento contínuo (<strong>Game World Streaming</strong>), referências seguras por <strong>Handles</strong>, atualizações em lote paralelizáveis, mensageria e scripting.</p>
+      <h3>Diagrama visual do subsistema</h3>
+      <figure class="diagrama-svg"><svg viewBox="0 0 680 195" role="img" aria-label="Aneis concentricos de streaming de mundo e layout de Handle 32-bit com geracao">
+        <!-- Concentric streaming rings -->
+        <circle cx="150" cy="98" r="82" fill="var(--secondary)" stroke="var(--border)"/>
+        <circle cx="150" cy="98" r="56" fill="var(--panel)" stroke="var(--border)"/>
+        <circle cx="150" cy="98" r="30" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.6"/>
+        <text x="150" y="95" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--link)">NEAR</text>
+        <text x="150" y="107" text-anchor="middle" font-size="8.5" font-family="var(--mono)" fill="var(--foreground)">&lt;=150m</text>
+        <text x="150" y="54" text-anchor="middle" font-size="9" font-family="var(--mono)" fill="var(--muted-foreground)">MID (LOD)</text>
+        <text x="150" y="29" text-anchor="middle" font-size="9" font-family="var(--mono)" fill="var(--muted-foreground)">FAR (HLOD / LSR)</text>
+
+        
+  <rect x="264" y="16" width="404" height="82" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.5"/>
+  <text x="276" y="36" font-size="11.5" font-weight="650" fill="var(--link)">Handle Seguro 32-Bit (Elimina Indices Obsoletos)</text>
+  <text x="276" y="53" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">[ tableIndex : 16 bits ] | [ generation : 16 bits ]</text><text x="276" y="68" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Busca O(1) -&gt; rejeita na hora se slot.gen != handle.gen</text>
+        
+  <rect x="264" y="108" width="404" height="74" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+  <text x="276" y="128" font-size="11.5" font-weight="650" fill="var(--foreground)">Streaming Preditivo + Histerese</text>
+  <text x="276" y="145" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Prioridade = dist - dot(dir, olhar) * velocidade</text><text x="276" y="160" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Carrega a 150m, descarta a 175m (evita oscilacao)</text>
+      </svg></figure>
       <h3>Mapa das seções e conceitos-chave</h3>
       <dl class="secoes-livro"><dt><code>15.2</code> Arquitetura Object-Centric vs. Property-Centric</dt><dd>Object-Centric agrupa tudo no objeto (fácil de entender, ruim de cache); Property-Centric armazena cada propriedade em arrays homogêneos por tipo (base do ECS e do Data-Oriented Design).</dd><dt><code>15.3</code> Formatos de dados de World Chunks</dt><dd>Compara <strong>Binary Object Images</strong> (espelho direto da memória, carga quase instantânea com fix-up mínimo), descrições serializadas e <strong>Spawners com Type Schemas</strong> (dados compactos que instanciam tipos conhecidos).</dd><dt><code>15.4</code> Carregamento e Streaming de Mundos</dt><dd>Evolução de telas de loading simples → <strong>Air Locks</strong> (corredores/portas que escondem trocas) → <strong>Game World Streaming contínuo</strong> (dados <strong>LSR — Load-and-Stay-Resident</strong> sempre em RAM + zonas carregadas/descarregadas por distância, velocidade e direção do olhar, com memória plana ao revisitar áreas).</dd><dt><code>15.5</code> Referências de objetos: Ponteiros vs. Handles</dt><dd>Em mundos com streaming, objetos somem e voltam em outros endereços. <strong>Handles</strong> (índice na tabela + contador de geração/salt) resolvem em <code>O(1)</code> e detectam com segurança se o objeto original já foi descarregado, evitando apontar para o lote errado!</dd><dt><code>15.6</code> Atualização em tempo real: Batched Updates e paralelismo</dt><dd>Mostra por que o loop ingênuo <code>for (obj) obj.update()</code> quebra cache e interdependências; resolve com <strong>atualizações em lote por subsistema/fase</strong> (ex.: Física → Animação → Culling → Render) projetadas para rodar em paralelo.</dd><dt><code>15.7–15.9</code> Eventos, Scripting e fluxo de jogo</dt><dd>Encapsulamento de eventos, enfileiramento vs. envio imediato, arquiteturas de scripting (VM embarcada, hot-reload) e controle de estado global/saves.</dd></dl>
       <h3>Arquitetura e fluxo do subsistema</h3>
@@ -508,9 +1011,24 @@ World Chunks de Runtime (binários, compactos, autocontidos, prontos para stream
     <summary><strong>Cap. 16 · Sistemas adicionais e camadas de gameplay</strong> <span>You Mean There’s More? · Cameras, Mechanics & Networking · pp. 981–986</span></summary>
     <div class="conceito livro-conceito">
       <p class="livro-meta"><span class="pe g">V · Conclusão e além</span> <span class="pe">Visão de sistema</span> <span class="mu">pp. 981–986</span></p>
+      <div class="skill-strip"><span class="pe g">agentskills.io</span><code>camera-feel-multiplayer-loop</code>
+    <a href="/pt/skills/camera-feel-multiplayer-loop">Abrir Agent Skill →</a>
+    <a href="/skills/camera-feel-multiplayer-loop/SKILL.md" data-raw>SKILL.md</a>
+    <a href="/skills/camera-feel-multiplayer-loop/SKILL.md" download="camera-feel-multiplayer-loop-SKILL.md" data-raw>Baixar</a></div>
       <p class="intencao">Fecha o livro conectando o motor às camadas de experiência percebida pelo jogador — sistemas de câmera, mecânicas de movimento, IA, vídeo e rede — reforçando que a arquitetura existe para servir à fluidez e clareza da experiência.</p>
+      <h3>Diagrama visual do subsistema</h3>
+      <figure class="diagrama-svg"><svg viewBox="0 0 680 175" role="img" aria-label="Pipeline de camera sem clipping e predicao no cliente com reconciliacao do servidor">
+        
+  <rect x="14" y="20" width="314" height="134" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.5"/>
+  <text x="26" y="40" font-size="11.5" font-weight="650" fill="var(--link)">Controlador Dedicado de Camera</text>
+  <text x="26" y="57" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Suavizacao mola-amortecedor</text><text x="26" y="72" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Sphere-cast (nao atravessa parede)</text><text x="26" y="87" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">FSM: Aereo &lt;-&gt; Rua &lt;-&gt; Inspecao</text><text x="26" y="102" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Recuo de UI + histerese de LOD</text>
+        
+  <rect x="346" y="20" width="322" height="134" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+  <text x="358" y="40" font-size="11.5" font-weight="650" fill="var(--foreground)">Sincronizacao Multiplayer</text>
+  <text x="358" y="57" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Predicao local (resposta 0ms)</text><text x="358" y="72" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Reconciliacao (reexecuta comandos)</text><text x="358" y="87" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Interpolacao de entidades remotas</text><text x="358" y="102" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Snapshots compactados por delta</text>
+      </svg></figure>
       <h3>Mapa das seções e conceitos-chave</h3>
-      <dl class="secoes-livro"><dt><code>16.1</code> Subsistemas complementares do motor</dt><dd>Reprodução de vídeo em tempo real e arquitetura de rede multiplayer (latência, sincronização de estado, reconciliação).</dd><dt><code>16.2</code> Sistemas de Gameplay: Mecânicas e Câmeras</dt><dd>A câmera é um dos subsistemas mais sensíveis do jogo: exige prevenção de colisões com paredes (shape cast), suavização temporal sem enjoo, transições entre modos (aéreo ↔ rua ↔ inspeção) e enquadramento inteligente junto à interface.</dd></dl>
+      <dl class="secoes-livro"><dt><code>16.1</code> Subsistemas complementares do motor</dt><dd>Reprodução de vídeo em tempo real e arquitetura de rede multiplayer (<strong>Client-Side Prediction</strong>, <strong>Server Reconciliation</strong>, <strong>Entity Interpolation</strong>, compensação de lag e empacotamento delta de snapshots).</dd><dt><code>16.2</code> Sistemas de Gameplay: Mecânicas e Câmeras</dt><dd>A câmera é um dos subsistemas mais sensíveis do jogo: suavização mola-amortecedor (<em>spring-damper</em>), prevenção de colisão com paredes (sphere/whisker casts), transições entre modos (aéreo ↔ rua ↔ inspeção) e enquadramento inteligente junto à interface.</dd></dl>
       <h3>Arquitetura e fluxo do subsistema</h3>
       <pre class="esquema"><code>Experiência percebida pelo jogador:
   Estabilidade de câmera + Resposta imediata de entrada
@@ -533,5 +1051,6 @@ World Chunks de Runtime (binários, compactos, autocontidos, prontos para stream
   </details></section>
     </div>
   </div>
+<footer class="mu"><p>Acesso para LLMs e Agentes: <a href="/llms.txt" data-raw>llms.txt</a> · <a href="/livros/engine.md" data-raw>Markdown puro</a> · <a href="/pt/skills">36 Agent Skills (agentskills.io)</a>.</p></footer>
 </main>
 <script src="/comum.js"></script><script type="module" src="/livros-busca.js"></script></body></html>

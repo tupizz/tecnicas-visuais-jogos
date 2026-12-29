@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 // IDIOMA=pt confere as páginas em português. Sem a variável, confere as páginas em inglês.
 import { l, lang, TECNICAS, ids, cenas, reelURL, oficina, fontes } from '../src/textos.js';
+import { SKILLS_DADOS } from '../src/skills-dados.js';
 const raiz = l('','/pt');
 
 const page = path => fs.readFileSync(new URL('../public/'+l('','pt/')+path+'.html', import.meta.url),'utf8');
@@ -42,7 +43,7 @@ for (const [id] of TECNICAS) {
 console.log(TECNICAS.length+' fichas, '+usados.size+' ligadas às cenas, '+cenas.length+' cenas.');
 
 const capitulos=['sellers','swink'].flatMap((id,i)=>Array.from({length:i?19:12},(_,n)=>'design/'+id+'-'+(n+1)));
-const arquivos = ['index','design',...capitulos,...['atraso','controle','impacto','economia','sorte','teste'].map(id=>'design/'+id),'glossario','prompts','matsynth','livros','livros/padroes','livros/engine',...cenas.map(c=>'cenas/'+c.id),...TECNICAS.map(d=>'t/'+d[0])];
+const arquivos = ['index','design',...capitulos,...['atraso','controle','impacto','economia','sorte','teste'].map(id=>'design/'+id),'glossario','prompts','matsynth','livros','livros/padroes','livros/engine','skills',...SKILLS_DADOS.map(s=>'skills/'+s.name),...cenas.map(c=>'cenas/'+c.id),...TECNICAS.map(d=>'t/'+d[0])];
 const paginas = new Map(arquivos.map(rota=>[rota,page(rota)]));
 for (const [rota,html] of paginas) {
   assert(html.includes('<html lang="'+lang+'">'),rota);
@@ -55,7 +56,7 @@ for (const [rota,html] of paginas) {
     if(!link.startsWith('/')&&!link.startsWith('#')) continue;
     if(link===outra)continue;
     let [arquivo,id]=link.split('#');
-    if(arquivo.endsWith('.webp')||arquivo.endsWith('.jpg')||arquivo.endsWith('.js')||arquivo.endsWith('.css')) {
+    if(arquivo.endsWith('.webp')||arquivo.endsWith('.jpg')||arquivo.endsWith('.js')||arquivo.endsWith('.css')||arquivo.endsWith('.md')||arquivo.endsWith('.txt')||arquivo.endsWith('.json')) {
       assert(fs.statSync(new URL('../public'+arquivo,import.meta.url)).size>0,link);
       continue;
     }

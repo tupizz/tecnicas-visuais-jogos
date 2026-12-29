@@ -16,6 +16,7 @@ if(retorno && origem && history.length>1) {
     retorno.textContent='← '+(pagina(url)==='/'?l('Back to the library','Voltar à biblioteca'):
       pagina(url)==='/glossario'?l('Back to the glossary','Voltar ao glossário'):pagina(url)==='/prompts'?l('Back to the prompt','Voltar ao prompt'):
       pagina(url)==='/livros'?l('Back to books','Voltar aos livros'):pagina(url)==='/livros/padroes'?'Game Programming Patterns':pagina(url)==='/livros/engine'?'Game Engine Architecture':
+      pagina(url)==='/skills'?l('Back to Agent Skills','Voltar às Agent Skills'):pagina(url).startsWith('/skills/')?l('Back to skill','Voltar à skill'):
       pagina(url).startsWith('/design')?'Game Design':
       pagina(url)==='/matsynth'?l('Back to Matsynth','Voltar ao Matsynth'):pagina(url).startsWith('/cenas/')?l('Back to the scene','Voltar à cena'):l('Back to the technique','Voltar à técnica'));
     retorno.addEventListener('click',e=>{
@@ -31,8 +32,10 @@ if(retorno && origem && history.length>1) {
 }
 
 for(const botao of document.querySelectorAll('.cop')){
+  const caixa=botao.closest('.previa,.ped');
+  if(!caixa)continue;
   const alvo=botao.dataset.alvo?document.getElementById(botao.dataset.alvo):botao.previousElementSibling;
-  const status=botao.closest('.previa,.ped').querySelector('[role=status]');
+  const status=caixa.querySelector('[role=status]');
   botao.addEventListener('click',async()=>{
     const texto=alvo.textContent;
     try {

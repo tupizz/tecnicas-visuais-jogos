@@ -1,0 +1,325 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Spatial Partitioning (Grid, Quadtree, Octree &amp; BVH) · Agent Skill · Game Development Library</title>
+<meta name="description" content="Turn O(N) frustum culling, raycasting, and O(N^2) collision/proximity queries into O(1) or O(log N) lookups by indexing entities by position. Use whenever scenes grow past ~200 objects, raycast picking traverses the whole scene graph, or collision checks slow down."><link rel="canonical" href="https://tecnicas-visuais-jogos.vercel.app/skills/spatial-partition-indexing"><link rel="alternate" hreflang="en" href="https://tecnicas-visuais-jogos.vercel.app/skills/spatial-partition-indexing"><link rel="alternate" hreflang="pt-BR" href="https://tecnicas-visuais-jogos.vercel.app/pt/skills/spatial-partition-indexing"><link rel="alternate" hreflang="x-default" href="https://tecnicas-visuais-jogos.vercel.app/skills/spatial-partition-indexing">
+<link rel="alternate" type="text/markdown" href="https://tecnicas-visuais-jogos.vercel.app/skills/spatial-partition-indexing/SKILL.md">
+<meta property="og:title" content="Spatial Partitioning (Grid, Quadtree, Octree &amp; BVH) · Agent Skill · Game Development Library"><meta property="og:description" content="Turn O(N) frustum culling, raycasting, and O(N^2) collision/proximity queries into O(1) or O(log N) lookups by indexing entities by position. Use whenever scenes grow past ~200 objects, raycast picking traverses the whole scene graph, or collision checks slow down."><meta property="og:image" content="https://tecnicas-visuais-jogos.vercel.app/og.jpg"><meta property="og:url" content="https://tecnicas-visuais-jogos.vercel.app/skills/spatial-partition-indexing"><meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
+<style>
+:root{color-scheme:light dark;--background:#fff;--foreground:#171717;--muted-foreground:#5f6368;--border:#dcdee1;--secondary:#eff1f3;--secondary-foreground:#171717;--accent:#e0e4e8;--accent-foreground:#171717;--primary:#171717;--primary-foreground:#fff;--ring:#2563eb;--radius:10px}
+@media(prefers-color-scheme:dark){:root{--background:#131517;--foreground:#eceef0;--muted-foreground:#a2a8ae;--border:#2f3438;--secondary:#24282c;--secondary-foreground:#eceef0;--accent:#343a40;--accent-foreground:#fff;--primary:#eceef0;--primary-foreground:#131517;--ring:#7aa7ff}}
+main{max-width:1160px;margin:0 auto;padding:28px 18px 56px}h1{font-size:clamp(26px,6vw,38px);line-height:1.12;margin:0 0 26px;letter-spacing:-.02em;text-wrap:balance}footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--border)}
+*{box-sizing:border-box}html,body{margin:0}body{background:var(--background,#fff);color:var(--foreground,#171717);font:15px/1.45 var(--font-sans,system-ui,sans-serif)}
+h2{font-size:19px;margin:34px 0 10px;line-height:1.25}h2:first-child{margin-top:0}p{margin:0 0 12px}.mu{color:var(--muted-foreground,#666)}
+a{color:inherit;text-underline-offset:3px;text-decoration-color:var(--muted-foreground,#888)}
+table{width:100%;border-collapse:collapse}th{text-align:left;font-size:13px;font-weight:600;color:var(--muted-foreground,#666);padding:6px 12px 6px 0;border-bottom:1px solid var(--border,#ddd)}td{padding:10px 12px 10px 0;border-bottom:1px solid var(--border,#ddd);vertical-align:top}td:first-child{font-weight:600}
+.chip{display:inline-block;margin:0 5px 5px 0;padding:3px 9px;border-radius:7px;background:var(--secondary,#f0f0f0);color:var(--secondary-foreground,#171717);text-decoration:none;font-size:13.5px;font-weight:500}.chip:hover{background:var(--accent,#e5e5e5);color:var(--accent-foreground,#171717)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:26px 20px}.card{min-width:0;scroll-margin-top:12px}.card:target h3{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.mais{display:inline-block;margin-top:9px;font-weight:600;font-size:14.5px}h3 a{text-decoration:none}h3 a:hover{text-decoration:underline}.im{display:block;position:relative;border-radius:var(--radius,10px);overflow:hidden;aspect-ratio:12/5}.im img{width:100%;height:100%;display:block;object-fit:cover}.im span{position:absolute;bottom:6px;background:rgba(0,0,0,.72);color:#fff;font-size:12px;padding:1px 7px;border-radius:5px}.im .a{left:6px}.im .b{left:calc(50% + 6px)}
+.hd{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:9px 0 5px}h3{font-size:16px;margin:0;line-height:1.3}h3 small{display:block;font-weight:400;font-size:13px;color:var(--muted-foreground,#666)}
+.pe{flex:none;font-size:12.5px;font-weight:600;padding:2px 8px;border-radius:6px}.g{background:#d5efdc;color:#11512a}.y{background:#fbe9b5;color:#5f4300}.r{background:#f9d3cd;color:#7a1c10}
+dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14px}dt{color:var(--muted-foreground,#666)}dd{margin:0}
+@media(max-width:560px){.st thead{display:none}.st tr{display:block;padding:10px 0;border-bottom:1px solid var(--border,#ddd)}.st td{display:block;border:0;padding:0 0 5px}.st td[data-l]:before{content:attr(data-l) ": ";color:var(--muted-foreground,#666);font-size:13px}}
+.atalhos{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px;font-weight:600;flex-wrap:wrap}
+#cenas{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+#cenas a{text-decoration:none;display:block;line-height:1.25}
+#cenas a:hover strong{text-decoration:underline}
+#cenas img{width:100%;aspect-ratio:6/5;object-fit:cover;height:auto;display:block;border-radius:var(--radius)}
+#cenas strong{display:block;margin:9px 0 4px;text-wrap:balance}
+#cenas .mu,.etapas .mu{font-size:13px}
+#tecnicas{scroll-margin-top:18px}
+.busca{width:min(100%,520px);font:inherit;padding:11px 12px;border:1px solid var(--border);border-radius:8px;color:inherit;background:var(--background);margin:0 0 12px}
+[hidden]{display:none!important}
+.cena{max-width:924px;font-size:16px;line-height:1.48}
+.cena h1{margin-bottom:12px}
+.cena>p{max-width:660px}
+.cena>p.mu{font-size:14px}
+.etapas{padding:0;margin:24px 0 40px;list-style:none;border-bottom:1px solid var(--border)}
+.etapas li{display:grid;grid-template-columns:minmax(0,44%) minmax(0,1fr);gap:28px;align-items:center;padding:24px 0;scroll-margin-top:12px;border-top:1px solid var(--border)}
+.etapas li:target h2{text-decoration:underline;text-underline-offset:4px}
+.etapas h2{margin:4px 0 6px;font-size:21px}
+.etapas p{margin:0 0 6px}
+.etapas .link{font-size:15px;margin-right:15px;padding:6px 0;display:inline-block;font-weight:600}
+@media(max-width:700px){
+  #cenas{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}
+  #cenas a:last-child{grid-column:span 2;display:grid;grid-template-columns:calc(50% - 6px) 1fr;gap:4px 12px}
+  #cenas a:last-child img{grid-row:span 2;aspect-ratio:1.8;height:100%}
+  #cenas a:last-child strong{align-self:end;margin-top:0}
+  #cenas img{aspect-ratio:1.56;height:auto}
+  .etapas li{grid-template-columns:1fr;gap:12px}
+  .cena{padding-top:20px}
+}
+
+</style><link rel="stylesheet" href="/guia.css"><script src="/tema.js"></script><link rel="stylesheet" href="/biblioteca.css"></head><body><main class="livros-hub skill-pagina">
+<nav class="principal" aria-label="Main">
+  <a href="/" class="marca-site"><svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true">
+  <path fill="#55eaa9" d="M2 12 20 2l18 10-18 10z"/><path fill="#21996a" d="M2 15l16.5 9v14L2 29Z"/>
+  <path fill="#3bc68e" d="m38 15-16.5 9v14L38 29Z"/><path fill="#14352c" d="m10 12 10-5 10 5-10 5Z"/></svg>
+  <span>Game Development Library</span></a>
+  <button type="button" aria-label="Menu" aria-controls="menu" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  <div id="menu"><a href="/" data-page="explore"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM16 8l-2.5 5.5L8 16l2.5-5.5Z"/></svg>Explore</a><a href="/#visual" data-page="visual"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M3 5h18v14H3zM3 16l6-6 5 5 3-3 4 4M16 8h.01"/></svg>Visual techniques</a><a href="/design" data-page="design"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 7h14l3 11-2 1-4-4H8l-4 4-2-1zM7 10v4m-2-2h4m7-1h.01M18 13h.01"/></svg>Game Design</a><a href="/#engenharia" data-page="engineering"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M7 7l-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"/></svg>Game engineering</a><a href="/#laboratorio" data-page="lab"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M9 3h6M10 3v6L4 19q-1 2 1 2h14q2 0 1-2L14 9V3M8 14h8"/></svg>Lab</a><a href="/livros" data-page="books"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M3 4q6-1 9 2 3-3 9-2v15q-6-1-9 2-3-3-9-2zM12 6v15"/></svg>Books</a><a href="/skills" data-page="skills" aria-current="page"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M12 3l2.5 5 5.5.8-4 3.9.9 5.5L12 15.6 7.1 18.2l.9-5.5-4-3.9 5.5-.8Z"/></svg>Skills</a><a href="/#cenas" data-page="scenes"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M3 5h18v15H3zM3 10h18M10 5l-4 5M17 5l-4 5"/></svg>Scenes</a><a href="/glossario" data-page="glossary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M4 4h16v16H4zM8 9h8M8 13h5"/></svg>Glossary</a><a href="/prompts" data-page="prompts"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 6l6 6-6 6m8 0h7"/></svg>Prompts</a></div>
+<a class="idioma" data-idioma="pt" href="/pt/skills/spatial-partition-indexing" hreflang="pt-BR" title="Ver em português" aria-label="PT, ver em português" lang="pt-BR">PT</a>
+<button type="button" data-tema aria-label="Use light theme" title="Use light theme">
+  <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+    <g><circle cx="12" cy="12" r="4"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/></g>
+    <path d="M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12Z"/>
+  </svg></button>
+</nav>
+
+  <nav class="voltar"><a class="topo" data-volta href="/skills">← All 36 Agent Skills</a><a class="topo" href="/livros/padroes#spatial-partition">Open book chapter →</a></nav>
+  <p class="livro-meta">
+    <span class="pe g">agentskills.io · MIT</span>
+    <span class="pe">Game Programming Patterns · Ch. 20</span>
+    <span class="pe">Space, Math & Physics</span>
+    <span class="mu">pp. 325-341</span>
+  </p>
+  <h1>Spatial Partitioning (Grid, Quadtree, Octree &amp; BVH)</h1>
+  <p class="skill-slug-lg"><code>skills/spatial-partition-indexing/SKILL.md</code></p>
+
+  <div class="skill-toolbar">
+    <button type="button" class="cop" data-copiar="---
+name: spatial-partition-indexing
+description: &quot;Turn O(N) frustum culling, raycasting, and O(N^2) collision/proximity queries into O(1) or O(log N) lookups by indexing entities by position. Use whenever scenes grow past ~200 objects, raycast picking traverses the whole scene graph, or collision checks slow down.&quot;
+license: MIT
+metadata:
+  author: tupizz/tecnicas-visuais-jogos
+  version: &quot;1.0.0&quot;
+  source_book: &quot;Game Programming Patterns (Robert Nystrom)&quot;
+  source_chapter: &quot;Ch. 20: Spatial Partition&quot;
+  source_pages: &quot;pp. 325-341&quot;
+  domain: &quot;space&quot;
+  part: &quot;VI · Optimization Patterns&quot;
+  canonical_url: &quot;https://tecnicas-visuais-jogos.vercel.app/skills/spatial-partition-indexing&quot;
+  raw_url: &quot;https://tecnicas-visuais-jogos.vercel.app/skills/spatial-partition-indexing/SKILL.md&quot;
+---
+
+# Spatial Partitioning (Grid, Quadtree, Octree &amp; BVH)
+
+&gt; Source: **Game Programming Patterns (Robert Nystrom)** — Ch. 20 (pp. 325-341).
+&gt; Load [references/chapter.md](references/chapter.md) only if you need the full chapter section map, trade-off decisions, or extended context.
+
+## Default recommendation
+
+Default to a 2D Uniform Grid (cell size ~1.5-2x average query/object radius, packed integer cell keys) for roughly uniform maps like cities and battlefields; use Quadtree/Octree for highly clustered worlds and BVH for 3D raycasting/static triangles.
+
+## Workflow checklist
+
+Progress:
+- [ ] Step 1: Measure spatial distribution: choose Uniform Grid (uniform density, O(1) cell lookup), Quadtree/Octree (huge empty voids + dense clusters), or BVH (raycasts &amp; tight 3D bounds).
+- [ ] Step 2: Tune cell size so most objects span 1-2 cells and empty cells cost near-zero memory (spatial hash or flat 2D array).
+- [ ] Step 3: Store per-cell AABBs so frustum culling rejects entire cells before touching individual items.
+- [ ] Step 4: Step raycasts/picking via 2D/3D DDA grid traversal (testing only the 2-5 intersected cells) instead of `scene.traverse()`.
+- [ ] Step 5: Track each dynamic object’s cell index and update the grid only when it crosses a cell boundary.
+
+## Structural blueprint
+
+```text
+// Zero-allocation packed integer cell key (replaces &quot;${ix} ${iy}&quot; strings!):
+const cellKey = (ix, iy) =&gt; ((ix + 32768) &lt;&lt; 16) | ((iy + 32768) &amp; 0xffff);
+// Frustum / DDA raycast tests only cells overlapping view or ray -&gt; O(visible).
+```
+
+## Gotchas &amp; LLM anti-patterns
+
+- Building string cell keys like `` `${Math.floor(x/64)} ${Math.floor(z/64)}` `` every frame allocates millions of garbage strings.
+- Testing `raycaster.intersectObjects(scene.children, true)` scales linearly with the whole world and freezes clicks in large cities.
+- Forgetting objects that straddle cell boundaries causes missed collisions or pop-out at cell seams — either check neighbor cells or insert into all overlapped cells.
+
+## Validation loop &amp; acceptance gate
+
+1. Apply the pattern behind a clean module boundary.
+2. Run verification: Verify &gt;= 70% of off-screen geometry is rejected in `&lt; 0.8 ms/frame` and click/raycast latency stays `&lt; 0.2 ms` even when total world objects grow 10x.
+3. If the gate fails, inspect the bottleneck or failing invariant, fix it, and re-run until green.
+
+## Why this matters in the AI era
+
+Spatial partitioning is the single highest-leverage fix when an LLM prototype works on 1 block but collapses on an entire city.
+
+## Related library references
+
+- Full interactive chapter: https://tecnicas-visuais-jogos.vercel.app/livros/padroes#spatial-partition
+- Detailed chapter reference: [references/chapter.md](references/chapter.md)
+
+### Visual techniques
+- [Hidden object culling](https://tecnicas-visuais-jogos.vercel.app/t/culling.md)
+- [Levels of detail](https://tecnicas-visuais-jogos.vercel.app/t/lod.md)
+- [Plant scattering](https://tecnicas-visuais-jogos.vercel.app/t/dispersao.md)
+- [Ringed terrain mesh](https://tecnicas-visuais-jogos.vercel.app/t/clipmap.md)
+
+### Interactive glossary labs
+- Visibility culling (https://tecnicas-visuais-jogos.vercel.app/glossario#culling)
+- Ray query (https://tecnicas-visuais-jogos.vercel.app/glossario#raio)
+- Collision layers (https://tecnicas-visuais-jogos.vercel.app/glossario#colisao)
+- Loading on demand (https://tecnicas-visuais-jogos.vercel.app/glossario#streaming)
+">Copy SKILL.md</button>
+    <a class="btn-sec" href="/skills/spatial-partition-indexing/SKILL.md" download="SKILL.md" data-raw>Download SKILL.md</a>
+    <a class="btn-sec" href="/skills/spatial-partition-indexing/SKILL.md" data-raw>Raw SKILL.md</a>
+    <a class="btn-sec" href="/skills/spatial-partition-indexing/references/chapter.md" data-raw>references/chapter.md</a>
+    <span class="mu status-cop" role="status"></span>
+  </div>
+
+  <figure class="diagrama-svg"><svg viewBox="0 0 680 185" role="img" aria-label="Spatial Partition uniform 2D grid rejecting 90 percent of off-frustum cells">
+        <text x="14" y="18" text-anchor="start" font-size="10.5" font-family="var(--mono)" font-weight="600" fill="var(--link)">2D SPATIAL GRID (Frustum tests cells first, then objects inside hit cells)</text>
+        <rect x="16" y="28" width="50" height="30" rx="3" fill="var(--secondary)" stroke="var(--border)"/>
+            <text x="41" y="47" text-anchor="middle" font-size="9.5" font-family="var(--mono)" fill="var(--muted-foreground)">·</text><rect x="70" y="28" width="50" height="30" rx="3" fill="var(--secondary)" stroke="var(--border)"/>
+            <text x="95" y="47" text-anchor="middle" font-size="9.5" font-family="var(--mono)" fill="var(--muted-foreground)">·</text><rect x="124" y="28" width="50" height="30" rx="3" fill="var(--secondary)" stroke="var(--border)"/>
+            <text x="149" y="47" text-anchor="middle" font-size="9.5" font-family="var(--mono)" fill="var(--muted-foreground)">·</text><rect x="178" y="28" width="50" height="30" rx="3" fill="var(--secondary)" stroke="var(--border)"/>
+            <text x="203" y="47" text-anchor="middle" font-size="9.5" font-family="var(--mono)" fill="var(--muted-foreground)">·</text><rect x="232" y="28" width="50" height="30" rx="3" fill="var(--secondary)" stroke="var(--border)"/>
+            <text x="257" y="47" text-anchor="middle" font-size="9.5" font-family="var(--mono)" fill="var(--muted-foreground)">·</text><rect x="286" y="28" width="50" height="30" rx="3" fill="var(--secondary)" stroke="var(--border)"/>
+            <text x="311" y="47" text-anchor="middle" font-size="9.5" font-family="var(--mono)" fill="var(--muted-foreground)">·</text><rect x="16" y="62" width="50" height="30" rx="3" fill="var(--secondary)" stroke="var(--border)"/>
+            <text x="41" y="81" text-anchor="middle" font-size="9.5" font-family="var(--mono)" fill="var(--muted-foreground)">·</text><rect x="70" y="62" width="50" height="30" rx="3" fill="var(--secondary)" stroke="var(--border)"/>
+            <text x="95" y="81" text-anchor="middle" font-size="9.5" font-family="var(--mono)" fill="var(--muted-foreground)">·</text><rect x="124" y="62" width="50" height="30" rx="3" fill="var(--destaque)" stroke="var(--link)"/>
+            <text x="149" y="81" text-anchor="middle" font-size="9.5" font-family="var(--mono)" fill="var(--link)">HIT</text><rect x="178" y="62" width="50" height="30" rx="3" fill="var(--destaque)" stroke="var(--link)"/>
+            <text x="203" y="81" text-anchor="middle" font-size="9.5" font-family="var(--mono)" fill="var(--link)">HIT</text><rect x="232" y="62" width="50" height="30" rx="3" fill="var(--destaque)" stroke="var(--link)"/>
+            <text x="257" y="81" text-anchor="middle" font-size="9.5" font-family="var(--mono)" fill="var(--link)">HIT</text><rect x="286" y="62" width="50" height="30" rx="3" fill="var(--secondary)" stroke="var(--border)"/>
+            <text x="311" y="81" text-anchor="middle" font-size="9.5" font-family="var(--mono)" fill="var(--muted-foreground)">·</text><rect x="16" y="96" width="50" height="30" rx="3" fill="var(--secondary)" stroke="var(--border)"/>
+            <text x="41" y="115" text-anchor="middle" font-size="9.5" font-family="var(--mono)" fill="var(--muted-foreground)">·</text><rect x="70" y="96" width="50" height="30" rx="3" fill="var(--secondary)" stroke="var(--border)"/>
+            <text x="95" y="115" text-anchor="middle" font-size="9.5" font-family="var(--mono)" fill="var(--muted-foreground)">·</text><rect x="124" y="96" width="50" height="30" rx="3" fill="var(--destaque)" stroke="var(--link)"/>
+            <text x="149" y="115" text-anchor="middle" font-size="9.5" font-family="var(--mono)" fill="var(--link)">HIT</text><rect x="178" y="96" width="50" height="30" rx="3" fill="var(--destaque)" stroke="var(--link)"/>
+            <text x="203" y="115" text-anchor="middle" font-size="9.5" font-family="var(--mono)" fill="var(--link)">HIT</text><rect x="232" y="96" width="50" height="30" rx="3" fill="var(--destaque)" stroke="var(--link)"/>
+            <text x="257" y="115" text-anchor="middle" font-size="9.5" font-family="var(--mono)" fill="var(--link)">HIT</text><rect x="286" y="96" width="50" height="30" rx="3" fill="var(--secondary)" stroke="var(--border)"/>
+            <text x="311" y="115" text-anchor="middle" font-size="9.5" font-family="var(--mono)" fill="var(--muted-foreground)">·</text><rect x="16" y="130" width="50" height="30" rx="3" fill="var(--secondary)" stroke="var(--border)"/>
+            <text x="41" y="149" text-anchor="middle" font-size="9.5" font-family="var(--mono)" fill="var(--muted-foreground)">·</text><rect x="70" y="130" width="50" height="30" rx="3" fill="var(--secondary)" stroke="var(--border)"/>
+            <text x="95" y="149" text-anchor="middle" font-size="9.5" font-family="var(--mono)" fill="var(--muted-foreground)">·</text><rect x="124" y="130" width="50" height="30" rx="3" fill="var(--secondary)" stroke="var(--border)"/>
+            <text x="149" y="149" text-anchor="middle" font-size="9.5" font-family="var(--mono)" fill="var(--muted-foreground)">·</text><rect x="178" y="130" width="50" height="30" rx="3" fill="var(--secondary)" stroke="var(--border)"/>
+            <text x="203" y="149" text-anchor="middle" font-size="9.5" font-family="var(--mono)" fill="var(--muted-foreground)">·</text><rect x="232" y="130" width="50" height="30" rx="3" fill="var(--secondary)" stroke="var(--border)"/>
+            <text x="257" y="149" text-anchor="middle" font-size="9.5" font-family="var(--mono)" fill="var(--muted-foreground)">·</text><rect x="286" y="130" width="50" height="30" rx="3" fill="var(--secondary)" stroke="var(--border)"/>
+            <text x="311" y="149" text-anchor="middle" font-size="9.5" font-family="var(--mono)" fill="var(--muted-foreground)">·</text>
+        <polygon points="116,96 290,52 290,140" fill="none" stroke="var(--link)" stroke-width="1.6" stroke-dasharray="4 3"/>
+        
+  <rect x="364" y="28" width="304" height="134" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.5"/>
+  <text x="376" y="48" font-size="11.5" font-weight="650" fill="var(--link)">Choose Structure by Distribution</text>
+  <text x="376" y="65" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Uniform Grid : uniform density (city)</text><text x="376" y="80" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Quad/Octree  : clustered density</text><text x="376" y="95" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">BVH          : tight raycast / 3D</text><text x="376" y="110" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Result: O(N) -&gt; O(visible cells)</text>
+      </svg></figure>
+
+  <div class="conceito livro-conceito">
+    <h2>Trigger description (frontmatter)</h2>
+    <p class="intencao">Turn O(N) frustum culling, raycasting, and O(N^2) collision/proximity queries into O(1) or O(log N) lookups by indexing entities by position. Use whenever scenes grow past ~200 objects, raycast picking traverses the whole scene graph, or collision checks slow down.</p>
+
+    <h2>Default recommendation</h2>
+    <p>Default to a 2D Uniform Grid (cell size ~1.5-2x average query/object radius, packed integer cell keys) for roughly uniform maps like cities and battlefields; use Quadtree/Octree for highly clustered worlds and BVH for 3D raycasting/static triangles.</p>
+
+    <h2>Step-by-step workflow checklist</h2>
+    <ul class="skill-check"><li>Measure spatial distribution: choose Uniform Grid (uniform density, O(1) cell lookup), Quadtree/Octree (huge empty voids + dense clusters), or BVH (raycasts &amp; tight 3D bounds).</li><li>Tune cell size so most objects span 1-2 cells and empty cells cost near-zero memory (spatial hash or flat 2D array).</li><li>Store per-cell AABBs so frustum culling rejects entire cells before touching individual items.</li><li>Step raycasts/picking via 2D/3D DDA grid traversal (testing only the 2-5 intersected cells) instead of <code>scene.traverse()</code>.</li><li>Track each dynamic object’s cell index and update the grid only when it crosses a cell boundary.</li></ul>
+
+    <h2>Structural blueprint</h2>
+    <pre class="esquema"><code>// Zero-allocation packed integer cell key (replaces "${ix} ${iy}" strings!):
+const cellKey = (ix, iy) =&gt; ((ix + 32768) &lt;&lt; 16) | ((iy + 32768) &amp; 0xffff);
+// Frustum / DDA raycast tests only cells overlapping view or ray -&gt; O(visible).</code></pre>
+
+    <div class="livro-duas">
+      <div>
+        <h2>Gotchas & LLM anti-patterns</h2>
+        <ul class="skill-gotchas"><li>Building string cell keys like `<code> </code>${Math.floor(x/64)} ${Math.floor(z/64)}<code> </code>` every frame allocates millions of garbage strings.</li><li>Testing <code>raycaster.intersectObjects(scene.children, true)</code> scales linearly with the whole world and freezes clicks in large cities.</li><li>Forgetting objects that straddle cell boundaries causes missed collisions or pop-out at cell seams — either check neighbor cells or insert into all overlapped cells.</li></ul>
+      </div>
+      <div>
+        <h2>Validation loop & acceptance gate</h2>
+        <p>Verify &gt;= 70% of off-screen geometry is rejected in <code>&lt; 0.8 ms/frame</code> and click/raycast latency stays <code>&lt; 0.2 ms</code> even when total world objects grow 10x.</p>
+        <h3>Why it matters in the AI era</h3>
+        <p>Spatial partitioning is the single highest-leverage fix when an LLM prototype works on 1 block but collapses on an entire city.</p>
+      </div>
+    </div>
+
+    <h2>Install locally (Claude Code, Codex, Cursor, Antigravity)</h2>
+    <div class="cmd-wrap">
+      <pre class="esquema"><code>mkdir -p ~/.agents/skills/spatial-partition-indexing/references &amp;&amp; \
+curl -fsSL https://tecnicas-visuais-jogos.vercel.app/skills/spatial-partition-indexing/SKILL.md -o ~/.agents/skills/spatial-partition-indexing/SKILL.md &amp;&amp; \
+curl -fsSL https://tecnicas-visuais-jogos.vercel.app/skills/spatial-partition-indexing/references/chapter.md -o ~/.agents/skills/spatial-partition-indexing/references/chapter.md</code></pre>
+      <button type="button" class="cop" data-copiar="mkdir -p ~/.agents/skills/spatial-partition-indexing/references &amp;&amp; \
+curl -fsSL https://tecnicas-visuais-jogos.vercel.app/skills/spatial-partition-indexing/SKILL.md -o ~/.agents/skills/spatial-partition-indexing/SKILL.md &amp;&amp; \
+curl -fsSL https://tecnicas-visuais-jogos.vercel.app/skills/spatial-partition-indexing/references/chapter.md -o ~/.agents/skills/spatial-partition-indexing/references/chapter.md">Copy install snippet</button>
+      <span class="mu status-cop" role="status"></span>
+    </div>
+
+    <details class="raw-skill-box">
+      <summary>Preview complete raw SKILL.md</summary>
+      <div class="raw-pre"><pre><code>---
+name: spatial-partition-indexing
+description: "Turn O(N) frustum culling, raycasting, and O(N^2) collision/proximity queries into O(1) or O(log N) lookups by indexing entities by position. Use whenever scenes grow past ~200 objects, raycast picking traverses the whole scene graph, or collision checks slow down."
+license: MIT
+metadata:
+  author: tupizz/tecnicas-visuais-jogos
+  version: "1.0.0"
+  source_book: "Game Programming Patterns (Robert Nystrom)"
+  source_chapter: "Ch. 20: Spatial Partition"
+  source_pages: "pp. 325-341"
+  domain: "space"
+  part: "VI · Optimization Patterns"
+  canonical_url: "https://tecnicas-visuais-jogos.vercel.app/skills/spatial-partition-indexing"
+  raw_url: "https://tecnicas-visuais-jogos.vercel.app/skills/spatial-partition-indexing/SKILL.md"
+---
+
+# Spatial Partitioning (Grid, Quadtree, Octree &amp; BVH)
+
+&gt; Source: **Game Programming Patterns (Robert Nystrom)** — Ch. 20 (pp. 325-341).
+&gt; Load [references/chapter.md](references/chapter.md) only if you need the full chapter section map, trade-off decisions, or extended context.
+
+## Default recommendation
+
+Default to a 2D Uniform Grid (cell size ~1.5-2x average query/object radius, packed integer cell keys) for roughly uniform maps like cities and battlefields; use Quadtree/Octree for highly clustered worlds and BVH for 3D raycasting/static triangles.
+
+## Workflow checklist
+
+Progress:
+- [ ] Step 1: Measure spatial distribution: choose Uniform Grid (uniform density, O(1) cell lookup), Quadtree/Octree (huge empty voids + dense clusters), or BVH (raycasts &amp; tight 3D bounds).
+- [ ] Step 2: Tune cell size so most objects span 1-2 cells and empty cells cost near-zero memory (spatial hash or flat 2D array).
+- [ ] Step 3: Store per-cell AABBs so frustum culling rejects entire cells before touching individual items.
+- [ ] Step 4: Step raycasts/picking via 2D/3D DDA grid traversal (testing only the 2-5 intersected cells) instead of `scene.traverse()`.
+- [ ] Step 5: Track each dynamic object’s cell index and update the grid only when it crosses a cell boundary.
+
+## Structural blueprint
+
+```text
+// Zero-allocation packed integer cell key (replaces "${ix} ${iy}" strings!):
+const cellKey = (ix, iy) =&gt; ((ix + 32768) &lt;&lt; 16) | ((iy + 32768) &amp; 0xffff);
+// Frustum / DDA raycast tests only cells overlapping view or ray -&gt; O(visible).
+```
+
+## Gotchas &amp; LLM anti-patterns
+
+- Building string cell keys like `` `${Math.floor(x/64)} ${Math.floor(z/64)}` `` every frame allocates millions of garbage strings.
+- Testing `raycaster.intersectObjects(scene.children, true)` scales linearly with the whole world and freezes clicks in large cities.
+- Forgetting objects that straddle cell boundaries causes missed collisions or pop-out at cell seams — either check neighbor cells or insert into all overlapped cells.
+
+## Validation loop &amp; acceptance gate
+
+1. Apply the pattern behind a clean module boundary.
+2. Run verification: Verify &gt;= 70% of off-screen geometry is rejected in `&lt; 0.8 ms/frame` and click/raycast latency stays `&lt; 0.2 ms` even when total world objects grow 10x.
+3. If the gate fails, inspect the bottleneck or failing invariant, fix it, and re-run until green.
+
+## Why this matters in the AI era
+
+Spatial partitioning is the single highest-leverage fix when an LLM prototype works on 1 block but collapses on an entire city.
+
+## Related library references
+
+- Full interactive chapter: https://tecnicas-visuais-jogos.vercel.app/livros/padroes#spatial-partition
+- Detailed chapter reference: [references/chapter.md](references/chapter.md)
+
+### Visual techniques
+- [Hidden object culling](https://tecnicas-visuais-jogos.vercel.app/t/culling.md)
+- [Levels of detail](https://tecnicas-visuais-jogos.vercel.app/t/lod.md)
+- [Plant scattering](https://tecnicas-visuais-jogos.vercel.app/t/dispersao.md)
+- [Ringed terrain mesh](https://tecnicas-visuais-jogos.vercel.app/t/clipmap.md)
+
+### Interactive glossary labs
+- Visibility culling (https://tecnicas-visuais-jogos.vercel.app/glossario#culling)
+- Ray query (https://tecnicas-visuais-jogos.vercel.app/glossario#raio)
+- Collision layers (https://tecnicas-visuais-jogos.vercel.app/glossario#colisao)
+- Loading on demand (https://tecnicas-visuais-jogos.vercel.app/glossario#streaming)
+</code></pre></div>
+    </details>
+
+    <h2>Connected resources in this library</h2>
+    <div class="conexoes-livro">
+      <div><span class="trilha-rotulo">Source book chapter</span><a class="chip" href="/livros/padroes#spatial-partition">Game Programming Patterns · Ch. 20 · Spatial Partition</a></div>
+      <div><span class="trilha-rotulo">Complementary skills</span><a class="chip" href="/skills/rendering-pipeline-culling-pbr">rendering-pipeline-culling-pbr</a><a class="chip" href="/skills/collision-broadphase-physics">collision-broadphase-physics</a><a class="chip" href="/skills/world-streaming-handles-updates">world-streaming-handles-updates</a></div>
+      <div><span class="trilha-rotulo">Visual techniques</span><a class="chip" href="/t/culling">Hidden object culling</a><a class="chip" href="/t/lod">Levels of detail</a><a class="chip" href="/t/dispersao">Plant scattering</a><a class="chip" href="/t/clipmap">Ringed terrain mesh</a></div>
+      <div><span class="trilha-rotulo">Interactive glossary labs</span><a class="chip" href="/glossario#culling">Visibility culling</a><a class="chip" href="/glossario#raio">Ray query</a><a class="chip" href="/glossario#colisao">Collision layers</a><a class="chip" href="/glossario#streaming">Loading on demand</a></div>
+      <div><span class="trilha-rotulo">Prompt recipe</span><a class="chip" href="/prompts#spatial-partition">2D/3D spatial index (grid, quadtree or BVH) →</a></div>
+    </div>
+  </div>
+
+  <nav class="nav">
+    <a href="/skills/object-pool-zero-alloc">← Object Pool &amp; Zero-Allocation Hot Loops</a>
+    <a href="/skills/runtime-engine-layers">Layered Runtime Engine Stack &amp; Offline Asset Boundary →</a>
+  </nav>
+<footer class="mu"><p>All 36 skills follow the open <a href="https://agentskills.io/skill-creation/best-practices" target="_blank" rel="noopener">agentskills.io</a> specification (MIT license). For LLMs &amp; crawlers: <a href="/llms.txt" data-raw>llms.txt</a> · <a href="/llms-full.txt" data-raw>llms-full.txt</a> · <a href="/skills/manifest.json" data-raw>manifest.json</a>.</p></footer>
+</main><script src="/comum.js"></script><script type="module" src="/skills-busca.js"></script></body></html>
