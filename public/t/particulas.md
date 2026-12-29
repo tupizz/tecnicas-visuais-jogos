@@ -28,3 +28,4 @@ Create the jet fire in layers: white center, orange flame and bluish edge, with 
 - [object-pool-zero-alloc](https://tecnicas-visuais-jogos.vercel.app/skills/object-pool-zero-alloc/SKILL.md)
 - [custom-memory-allocators](https://tecnicas-visuais-jogos.vercel.app/skills/custom-memory-allocators/SKILL.md)
 - [3d-audio-dsp-mixer](https://tecnicas-visuais-jogos.vercel.app/skills/3d-audio-dsp-mixer/SKILL.md)
+- [acoustic-portals-dialog-music](https://tecnicas-visuais-jogos.vercel.app/skills/acoustic-portals-dialog-music/SKILL.md)

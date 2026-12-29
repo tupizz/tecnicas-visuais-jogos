@@ -17,14 +17,18 @@ The world holds a list of active entities and invokes `update(dt)` on each durin
 
 Long-running behaviors (patrolling, time-sliced mesh building, opening doors) save explicit progress across frames or use cooperative generators/coroutines.
 
-Never mutate the active list mid-iteration directly: defer additions and removals until after the pass so entities are neither skipped nor double-updated.
+Nystrom flags two subtle mid-loop mutation bugs: (1) **spawning a new entity at the tail** makes it update on the exact frame it was born before ever rendering — fix by looping only up to `initialCount`; (2) **deleting an earlier entity** shifts the array left and **silently skips the next entity** — defer removals until after the pass.
+
+For thousands of dormant/sleeping objects (distant props or idle enemies), packing active elements at the front of the array or keeping a separate awake list avoids burning cache on `if (active)` checks.
 
 ## Structure & flow
 
 ```text
-for each entity in world.active (or batched by subsystem):
-  entity.update(dt)
-flushPendingSpawnsAndRemovals()
+const initialCount = world.active.length;
+for (let i = 0; i < initialCount; i++) {
+  world.active[i].update(dt);  // newly spawned items sit past initialCount
+}
+flushPendingRemovalsAndSpawns();
 ```
 
 ## When to use
@@ -39,11 +43,15 @@ Polymorphic per-object `update()` calls across tens of thousands of static or do
 
 ### Where does `update()` live?
 
-On the entity (simple), on homogeneous component arrays (cache-friendly), or in batched subsystem managers.
+On the entity (simple, invites deep inheritance), on homogeneous component arrays (cache-friendly), or in batched subsystem managers.
 
 ### How should dormant objects be handled?
 
-Pack active objects at the front of the array (Data Locality) or keep a separate active list instead of testing `if (active)` on thousands of idle items.
+Testing `if (!active) continue` pollutes cache and branch prediction; pack active elements in `[0..activeCount)` or keep a separate awake list.
+
+### How do you handle mid-loop spawning and destruction?
+
+Snapshot `initialCount` before iterating and queue removals until the end of the phase so nothing is skipped or double-ticked.
 
 ## Cost & verification
 

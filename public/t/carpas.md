@@ -26,3 +26,4 @@ Animate two koi in the same lake with smooth paths and independent phases. Keep 
 - [game-loop-fixed-timestep](https://tecnicas-visuais-jogos.vercel.app/skills/game-loop-fixed-timestep/SKILL.md)
 - [update-method-batched](https://tecnicas-visuais-jogos.vercel.app/skills/update-method-batched/SKILL.md)
 - [skeletal-animation-blending](https://tecnicas-visuais-jogos.vercel.app/skills/skeletal-animation-blending/SKILL.md)
+- [animation-blend-trees-ik](https://tecnicas-visuais-jogos.vercel.app/skills/animation-blend-trees-ik/SKILL.md)

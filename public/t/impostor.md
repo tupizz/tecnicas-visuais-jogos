@@ -23,3 +23,4 @@ Generate octahedral impostors for the trees, with 8 by 8 angles, color and norma
 ## Related Agent Skills
 
 - [world-streaming-handles-updates](https://tecnicas-visuais-jogos.vercel.app/skills/world-streaming-handles-updates/SKILL.md)
+- [save-games-phased-updates](https://tecnicas-visuais-jogos.vercel.app/skills/save-games-phased-updates/SKILL.md)

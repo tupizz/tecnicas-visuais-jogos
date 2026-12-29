@@ -33,3 +33,6 @@ Draw the grass with GPU instancing (InstancedMesh in three.js), split into 10-me
 - [cpu-cache-memory-layout](https://tecnicas-visuais-jogos.vercel.app/skills/cpu-cache-memory-layout/SKILL.md)
 - [custom-memory-allocators](https://tecnicas-visuais-jogos.vercel.app/skills/custom-memory-allocators/SKILL.md)
 - [rendering-pipeline-culling-pbr](https://tecnicas-visuais-jogos.vercel.app/skills/rendering-pipeline-culling-pbr/SKILL.md)
+- [large-world-floating-origin](https://tecnicas-visuais-jogos.vercel.app/skills/large-world-floating-origin/SKILL.md)
+- [occlusion-visibility-culling](https://tecnicas-visuais-jogos.vercel.app/skills/occlusion-visibility-culling/SKILL.md)
+- [pbr-linear-shadows-lighting](https://tecnicas-visuais-jogos.vercel.app/skills/pbr-linear-shadows-lighting/SKILL.md)

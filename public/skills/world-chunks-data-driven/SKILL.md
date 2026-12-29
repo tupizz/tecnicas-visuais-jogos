@@ -6,7 +6,7 @@ metadata:
   author: tupizz/tecnicas-visuais-jogos
   version: "1.0.0"
   source_book: "Game Engine Architecture, 2nd Ed. (Jason Gregory)"
-  source_chapter: "Ch. 14: Anatomy of a Game World & Data-Driven Engines"
+  source_chapter: "Ch. 14: Anatomy of a Game World, Editors & Data-Driven Engines"
   source_pages: "pp. 847-868"
   domain: "streaming"
   part: "IV · Gameplay"

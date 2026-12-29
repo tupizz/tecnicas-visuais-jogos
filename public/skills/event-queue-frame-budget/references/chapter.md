@@ -13,11 +13,13 @@ Decouple **when** a message or job is sent from **when** it is processed, using 
 
 ## How it works in practice
 
-Producers push compact records to the tail of the queue and return immediately, with zero dynamic allocations when backed by a fixed ring buffer.
+Producers push compact records to the tail of the queue and return immediately, with zero dynamic allocations when backed by a fixed **ring buffer** (`tail = (tail + 1) % MAX`).
 
 Consumers drain the queue at the right point in the frame under a strict time or byte budget (time-slicing), prioritizing, **coalescing** duplicates and canceling stale entries.
 
-Classic example from the book: an audio queue merges 5 simultaneous collisions in one frame into 1 sound at the loudest volume instead of clipping channels.
+In Nystrom’s classic audio example, 5 simultaneous collisions in one frame merge in the queue into **1 sound** at the loudest volume instead of distorting channels.
+
+The chapter warns against global queues: feedback loops where handling A enqueues B and B enqueues A surface late and are hard to trace; keep queues narrow and directed.
 
 ## Structure & flow
 
@@ -25,8 +27,8 @@ Classic example from the book: an audio queue merges 5 simultaneous collisions i
 Fixed Ring Buffer: [ ev3 | ev4 | ev5 |  -  |  -  | ev1 | ev2 ]
                                  ▲                 ▲
                                tail              head
-Producer: enqueue(ev) in O(1) (or coalesce duplicate)
-Consumer: drain N items within the frame ms / MB budget
+Producer: enqueue(ev) in O(1) (or coalesce duplicate already queued)
+Consumer: drain N items within the frame budget (e.g. <= 2 ms / <= 4 MB)
 ```
 
 ## When to use
@@ -39,13 +41,30 @@ As a blanket replacement for simple direct calls: queues hide control flow, add 
 
 ## Design decisions in the chapter
 
-### Events (broadcast) or messages/jobs (single consumer)?
+### Events (past fact) or messages/jobs (request)?
 
-Events allow multiple listeners; directed job queues simplify worker and GPU upload pipelines.
+Events broadcast "something happened" to many listeners; messages/jobs tell one target subsystem "do this" (audio, GPU upload).
 
-### How do you handle bursts and staleness?
+### Who can read from the queue?
 
-Use **coalescing** (upgrade priority instead of duplicating a pending request) and **cancellation** (drop chunks that left view before finishing).
+Three topologies: **Single-cast** (1 reader — simplest), **Broadcast** (all listeners receive — watch copies) or **Work Queue** (multiple workers pull 1 job each — needs synchronization).
+
+### Who can write to the queue?
+
+A single producer needs no locks; multiple producers across threads/workers need thread safety (mutex or lock-free MPSC ring buffer).
+
+### What is the lifetime / ownership of queued objects?
+
+Copy small structs by value directly inside the ring buffer (best cache, zero heap!); for large payloads, transfer ownership (`move`/`Transferable`) or refcount.
+
+## Async Queue Topologies vs. Synchronous Observer
+
+| Topology | Readers | Latency | Best fit |
+| --- | --- | --- | --- |
+| Observer (sync) | Many | 0 frames (inline call) | Lightweight immediate reactions (HUD, flags) |
+| Single-Cast Queue | 1 consumer | 1+ frames (budgeted) | Audio mixer, GPU upload queue |
+| Broadcast Queue | All subscribers | 1+ frames | Global gameplay/achievement events |
+| Work Queue | Worker pool | Async parallel | Chunk decode, pathfinding, generation |
 
 ## Cost & verification
 

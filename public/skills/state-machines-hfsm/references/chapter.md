@@ -13,11 +13,13 @@ Let an object change behavior cleanly based on internal state using FSMs, concur
 
 ## How it works in practice
 
-Instead of tangled booleans (`isJumping`, `isDucking`, `isLoading`) that permit impossible combinations, an FSM enforces exactly one valid state at a time.
+Nystrom opens with 4 real bug hunts: boolean flags (`isJumping`, `isDucking`) invite impossible bugs like air-jumping or releasing duck mid-dive to stand up in mid-air. An FSM replaces flag soup with exactly one valid state at a time.
 
 Each state owns `onEnter()`, `update()` and `onExit()` hooks, guaranteeing deterministic cleanup (such as aborting fetches and calling `geometry.dispose()` when leaving `LOADING`).
 
-Beyond basic FSMs, the chapter introduces: (1) **Concurrent FSMs** (movement independent from equipment), (2) **HFSM** (substates inherit shared transitions from a superstate like `OnGround`) and (3) **Pushdown Automata** (push `Paused` or `Firing` and pop right back to the previous state).
+To scale past flat FSM limits, the chapter adds 3 extensions: (1) **Concurrent FSMs** (movement independent from weapon state, preventing M x N state explosion), (2) **HFSM** (substates `Standing`/`Ducking` delegate shared inputs to superstate `OnGround`) and (3) **Pushdown Automata** (push `Firing` or `Paused` and pop right back to the exact prior state).
+
+He also states the honest boundary of FSMs: when tactical AI needs dynamic planning or dozens of interacting conditions, graduate to Behavior Trees or planning systems (GOAP).
 
 ## Structure & flow
 
@@ -27,11 +29,15 @@ Streaming chunk lifecycle (FSM):
       ▲         │          │           │            │           │
       └─────────┴──────────┴───────────┴────────────┴──(leave)──┘
             onExit() guarantees AbortController + deterministic dispose()
+
+HFSM:  Superstate [OnGround] ──(Jump)──> [Jumping]
+         ├── Substate [Standing]
+         └── Substate [Ducking]   (both inherit OnGround transitions)
 ```
 
 ## When to use
 
-Character/AI behavior, streaming chunk lifecycles, adaptive quality governors, UI screens and game flow.
+Character/AI behavior, streaming chunk lifecycles, adaptive quality governors, camera modes, UI screens and game flow.
 
 ## When to avoid & pitfalls
 
@@ -39,13 +45,27 @@ Purely continuous mathematical behavior (interpolation/physics) or deep tactical
 
 ## Design decisions in the chapter
 
+### Enum + `switch` or State objects?
+
+Enum + `switch` is tiny and zero-alloc for 3-6 simple states without internal fields; State objects win when states hold timers, sub-behaviors or rich `onEnter`/`onExit` hooks.
+
 ### Static Flyweight states or allocated per transition?
 
 Stateless states can be shared statically (0 allocation). Stateful ones should store timers on the owner or allocate from a pool.
 
 ### Where do enter/exit side effects belong?
 
-Always inside `onEnter()` / `onExit()` on the state itself so no transition can forget to clean up timers, sounds or GPU handles.
+Always inside `onEnter()` / `onExit()` on the state itself so no transition can forget to swap sprites, stop loops or abort fetches.
+
+## State Machine Variants Compared
+
+| Variant | Solves which limit? | Memory / Cost | Best fit |
+| --- | --- | --- | --- |
+| Enum + switch | Kills boolean flag soup | Minimal (1 integer) | 3-6 simple states with no internal data |
+| Static State FSM | Encapsulates enter/exit hooks | 0 alloc (Flyweight) | Stateless states with distinct behaviors |
+| Concurrent FSM | Prevents M x N state explosion | 2+ state pointers | Orthogonal axes (locomotion x weapon) |
+| HFSM (Hierarchical) | Eliminates duplicated transitions | Delegation chain | Substates sharing parent rules (OnGround) |
+| Pushdown Stack | Remembers exact prior state | Small fixed stack | Pause, temporary firing, nested menus |
 
 ## Cost & verification
 

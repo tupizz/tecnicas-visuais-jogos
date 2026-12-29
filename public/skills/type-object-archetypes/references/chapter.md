@@ -13,18 +13,21 @@ Create new object "types" flexibly in data without adding new code classes, by g
 
 ## How it works in practice
 
-Instead of coding subclasses `Oak`, `Palm`, `Tower60s`, `ArtDecoShop`, define one `Species`/`Family` Type Object and one generic instance pointing to its descriptor.
+Instead of coding subclasses `Oak`, `Palm`, `Tower60s` or `TrollArcher`, define one `Species`/`Breed` Type Object and one generic instance pointing to its descriptor.
 
 Adding new plant species, vehicle kinds, building families or monster breeds becomes a pure data edit — no new class hierarchy or shader explosion.
 
-Type Objects can even inherit defaults from a parent Type Object, blending cleanly with Prototype.
+For single-inheritance defaults between types (`parent`), Nystrom contrasts **copy-down delegation** (copy inherited fields from parent at load time — `O(1)` runtime reads with zero pointer chains) vs. **dynamic delegation** (walk parent links on lookup — great for live editors).
+
+Putting a factory method on the Type Object (`breed.newMonster()`) also lets the type control pooling and guarantee every instance starts validly initialized.
 
 ## Structure & flow
 
 ```text
-Type (shared data):  Species { name, avgHeight, crownShape, palette, stiffness }
-                         ▲
+Type (shared data):  Species { parent?, name, avgHeight, crownShape, palette }
+                         ▲  (copy-down on load OR dynamic delegation)
 Instances (many):    Plant { species: ref(Species), x, y, age, seed }
+Factory on type:     const p = species.spawn(x, y);
 ```
 
 ## When to use
@@ -39,11 +42,19 @@ When every type needs radically different algorithmic code (combine with Strateg
 
 ### Encapsulate or expose the type object?
 
-Encapsulating lets instances override attributes dynamically (e.g. a dry tree shifting tint without mutating the species); exposing keeps read-only lookups simple.
+Encapsulating lets instances override attributes dynamically (e.g. a dry tree shifting tint without mutating the species); exposing keeps read-only lookups and debugging simple.
+
+### How are typed objects created?
+
+Via constructor `new Monster(breed)` (caller controls memory) or a factory method `breed.newMonster()` (the type controls pooling and setup).
 
 ### Can an instance change type at runtime?
 
-With Type Object, changing type is swapping one reference/index — trivial compared to reconstructing a new subclass.
+Yes — polymorphing an enemy or renovating a building is swapping one reference/index, just remember to revalidate derived fields like max HP.
+
+### Copy-down or dynamic delegation for type inheritance?
+
+Copy-down on load gives `O(1)` reads with zero pointer hops; dynamic delegation only pays off when designers edit parent types live.
 
 ## Cost & verification
 

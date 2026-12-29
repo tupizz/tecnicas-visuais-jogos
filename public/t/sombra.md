@@ -27,3 +27,5 @@ Use a 2048-pixel shadow map for the sun with a PCF filter, covering only 40 mete
 - [event-queue-frame-budget](https://tecnicas-visuais-jogos.vercel.app/skills/event-queue-frame-budget/SKILL.md)
 - [dirty-flag-lazy-eval](https://tecnicas-visuais-jogos.vercel.app/skills/dirty-flag-lazy-eval/SKILL.md)
 - [rendering-pipeline-culling-pbr](https://tecnicas-visuais-jogos.vercel.app/skills/rendering-pipeline-culling-pbr/SKILL.md)
+- [occlusion-visibility-culling](https://tecnicas-visuais-jogos.vercel.app/skills/occlusion-visibility-culling/SKILL.md)
+- [pbr-linear-shadows-lighting](https://tecnicas-visuais-jogos.vercel.app/skills/pbr-linear-shadows-lighting/SKILL.md)

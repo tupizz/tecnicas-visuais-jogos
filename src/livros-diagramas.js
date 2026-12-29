@@ -1,5 +1,5 @@
 // Theme-aware, zero-ID-collision inline SVG diagrams for all 36 chapters
-// (20 Game Programming Patterns + 16 Game Engine Architecture) and hub overviews.
+// (20 Game Programming Patterns + 16 Game Engine Architecture), 8 deep-dive specialty skills, and 2 hub overviews (46 SVGs).
 // Every label is localized so English pages pass strict English-only validation.
 
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -38,16 +38,16 @@ export function diagramaLivro(id, pt = false) {
   switch (id) {
     // ── HUB DIAGRAMS ──
     case 'hub-skills':
-      return wrap(195, t('From 2 game engineering books to 36 progressive-disclosure Agent Skills', 'De 2 livros de engenharia de jogos a 36 Agent Skills com carga progressiva'), `
+      return wrap(195, t('From 2 game engineering books to 44 progressive-disclosure Agent Skills', 'De 2 livros de engenharia de jogos a 44 Agent Skills com carga progressiva'), `
         ${tag(12, 18, t('1 · SOURCE BOOKS', '1 · LIVROS-FONTE'))}
         ${tag(226, 18, t('2 · AGENTSKILLS.IO SPEC', '2 · PADRAO AGENTSKILLS.IO'), true)}
         ${tag(474, 18, t('3 · RUNTIME & HUMANS', '3 · EXECUCAO E HUMANOS'))}
         ${lbox(12, 28, 188, 68, 'Game Prog. Patterns', [t('20 ch. · 19 patterns', '20 caps. · 19 padroes'), t('Design, Loop, Memory', 'Design, Loop, Memoria')])}
         ${lbox(12, 108, 188, 68, 'Game Engine Arch.', [t('16 ch. · 1,018 pp', '16 caps. · 1.018 pp'), t('Cache, GPU, Streaming', 'Cache, GPU, Streaming')])}
         ${arr(200, 62, 224, 78, true)}${arr(200, 142, 224, 126, true)}
-        ${lbox(226, 28, 220, 148, 'skills/<slug>/', [
+        ${lbox(226, 28, 220, 148, 'skills/<slug>/ (44)', [
           'SKILL.md (<300 lines)',
-          t('  frontmatter triggers', '  gatilhos no frontmatter'),
+          t('  36 ch. + 8 deep-dives', '  36 caps. + 8 avancadas'),
           t('  checklists & gotchas', '  checklists e armadilhas'),
           t('  validation gate', '  portao de validacao'),
           'references/chapter.md',
@@ -55,7 +55,7 @@ export function diagramaLivro(id, pt = false) {
         ], true)}
         ${arr(446, 70, 472, 62, true)}${arr(446, 134, 472, 142, true)}
         ${lbox(474, 28, 194, 68, t('AI Agents (LLMs)', 'Agentes IA (LLMs)'), [t('llms.txt + raw SKILL.md', 'llms.txt + SKILL.md puro'), t('Zero-alloc, high FPS', 'Zero-alloc, alto FPS')], true)}
-        ${lbox(474, 108, 194, 68, t('Human Engineers', 'Engenheiros Humanos'), [t('36 SVG mental models', '36 modelos visuais SVG'), t('ADRs & measurable proofs', 'ADRs e provas medidas')])}
+        ${lbox(474, 108, 194, 68, t('Human Engineers', 'Engenheiros Humanos'), [t('46 SVG mental models', '46 modelos visuais SVG'), t('ADRs & measurable proofs', 'ADRs e provas medidas')])}
       `);
 
     case 'hub-livros':
@@ -65,7 +65,7 @@ export function diagramaLivro(id, pt = false) {
           t('  20 ch · code structure', '  20 caps · estrutura'),
           'Game Engine Architecture',
           t('  16 ch · hardware & GPU', '  16 caps · hardware e GPU'),
-          t('-> 36 installable Skills', '-> 36 Skills instalaveis'),
+          t('-> 44 installable Skills', '-> 44 Skills instalaveis'),
         ], true)}
         ${arr(216, 85, 246, 85, true)}
         ${lbox(248, 18, 188, 134, t('Interactive Library', 'Biblioteca Interativa'), [
@@ -678,6 +678,162 @@ export function diagramaLivro(id, pt = false) {
           t('Entity Interpolation (smooth remotes)', 'Interpolacao de entidades remotas'),
           t('Delta-compressed snapshot bitpacks', 'Snapshots compactados por delta'),
         ])}
+      `);
+
+    // ── 8 DEEP-DIVE SPECIALTY SKILL DIAGRAMS (GEA 100-PAGE CHAPTERS) ──
+    case 'large-world-floating-origin':
+      return wrap(175, t('Floating origin camera-relative Float64-to-Float32 transform and 64-bit integer game clock', 'Origem flutuante Float64 para Float32 relativo a camera e relogio inteiro de 64 bits'), `
+        ${lbox(14, 18, 204, 92, t('Authoritative World (64-bit)', 'Mundo Autoritativo (64-bit)'), [
+          'obj = (52400.125, 2.0, 81900.5)',
+          'cam = (52395.000, 2.0, 81896.0)',
+          t('Zero 10km precision loss', 'Zero perda a 10 km'),
+        ])}
+        ${arr(218, 64, 246, 64, true)}
+        ${box(248, 30, 168, 68, t('Subtract on CPU', 'Subtrai na CPU'), 'float32(obj - cam)', true)}
+        ${arr(416, 64, 444, 64, true)}
+        ${lbox(446, 18, 220, 92, t('GPU Shader Space (near 0)', 'Espaco GPU (perto de 0)'), [
+          'rel = (+5.125, 0.0, +4.500)',
+          t('Full 23-bit Float32 accuracy', 'Precisao total de 23 bits'),
+          t('0 vertex / shadow wobble', '0 tremor em vertice/sombra'),
+        ], true)}
+        ${lbox(14, 122, 652, 42, t('Clock Safety (GEA 7.5.4.4): store int64 hardware ticks -> convert ONLY small frame dt to float32 (0 drift after hours!)', 'Relogio Seguro (GEA 7.5.4.4): guarde ticks int64 -> converta SO o pequeno dt para float32 (0 drift apos horas!)'), [])}
+      `);
+
+    case 'occlusion-visibility-culling':
+      return wrap(185, t('Layered visibility funnel from frustum and occlusion culling to 64-bit state and depth sort keys', 'Funil de visibilidade do frustum e oclusao ate chaves de ordenacao de 64 bits'), `
+        ${box(14, 20, 134, 58, t('1. Spatial Grid', '1. Grade Espacial'), t('Frustum culls cells', 'Frustum corta celulas'))}
+        ${arr(148, 49, 174, 49, true)}
+        ${box(176, 20, 150, 58, t('2. Occlusion Cull', '2. Oclusao'), t('Portals/PVS/Hi-Z', 'Portais/PVS/Hi-Z'), true)}
+        ${arr(326, 49, 352, 49, true)}
+        ${box(354, 20, 154, 58, t('3. 64-bit Sort Key', '3. Chave 64-bit'), t('State + Front->Back', 'Estado + Frente->Tras'), true)}
+        ${arr(508, 49, 534, 49, true)}
+        ${box(536, 20, 130, 58, t('4. GPU Early-Z', '4. GPU Early-Z'), t('Skips hidden pixels', 'Pula pixels ocultos'))}
+        ${lbox(14, 98, 652, 72, t('Packed 64-Bit Draw Sort Key (1 integer sort minimizes shader switches + maximizes Early-Z)', 'Chave de Ordenacao 64-Bit (1 sort minimiza trocas de shader e maximiza Early-Z)'), [
+          'Opaque:      [ Pass:4 | 0:2 | Shader:12 | Material:16 | Depth Front->Back:30 ]',
+          'Transparent: [ Pass:4 | 1:2 | Depth Back->Front:30    | Shader:12 | Mat:16 ]',
+        ])}
+      `);
+
+    case 'pbr-linear-shadows-lighting':
+      return wrap(185, t('Linear PBR color space pipeline with TBN normals, texel-snapped CSM shadows and single ACES sRGB encode', 'Pipeline PBR linear com normais TBN, sombras CSM com texel snap e codificacao sRGB unica'), `
+        ${lbox(14, 18, 178, 62, t('Albedo / Emissive', 'Albedo / Emissivo'), ['sRGB -> decode Linear'])}
+        ${lbox(14, 92, 178, 62, t('Normal / Rough / AO', 'Normal / Rough / AO'), [t('RAW Linear (0 gamma!)', 'Linear PURO (0 gamma!)')], true)}
+        ${arr(192, 49, 232, 72, true)}${arr(192, 123, 232, 100, true)}
+        ${lbox(234, 24, 236, 124, t('HDR Linear Shading', 'Iluminacao Linear HDR'), [
+          'Cook-Torrance (GGX/Smith)',
+          'IBL Irradiance + Specular',
+          'TBN Tangent Normal Map',
+          'CSM + Texel Snap (0 swim)',
+          'Slope + Normal Bias',
+        ], true)}
+        ${arr(470, 86, 502, 86, true)}
+        ${lbox(504, 34, 162, 104, t('Final Output (1x)', 'Saida Final (1x)'), [
+          'ACES Filmic Tone Map',
+          'Linear -> sRGB encode',
+          t('Crisp midtones', 'Meios-tons fieis'),
+        ])}
+        ${tag(340, 172, t('Never gamma-decode Normal/Roughness maps · Snap CSM frustum to whole texels', 'Nunca aplique gamma em Normal/Roughness · Alinhe CSM a texels inteiros'), false, 'middle')}
+      `);
+
+    case 'animation-blend-trees-ik':
+      return wrap(185, t('Character animation blend tree with normalized phase sync, masked and additive layers, root motion and 2-bone IK', 'Blend tree com sincronizacao de fase, camadas mascaradas e aditivas, root motion e IK de 2 ossos'), `
+        ${lbox(14, 16, 178, 72, t('Locomotion Blend Space', 'Blend Space Locomocao'), [t('Walk/Run phase u [0..1]', 'Fase u [0..1] sincron.'), t('2D Delaunay triangles', 'Triangulos Delaunay 2D')], true)}
+        ${lbox(14, 98, 178, 72, t('Masked + Additive', 'Parcial + Aditivo'), [t('Upper body mask', 'Mascara no tronco'), 'Add: D = S * R^-1'])}
+        ${arr(192, 52, 234, 78, true)}${arr(192, 134, 234, 108, true)}
+        ${box(236, 54, 134, 74, t('Transition Matrix', 'Matriz Transicao'), t('Smooth / Frozen fade', 'Fade suave / fixo'), true)}
+        ${arr(370, 91, 398, 91, true)}
+        ${box(400, 54, 126, 74, 'Root Motion', t('Delta -> Capsule', 'Delta -> Capsula'))}
+        ${arr(526, 91, 552, 91, true)}
+        ${box(554, 54, 112, 74, '2-Bone IK', t('Foot & hand lock', 'Trava pes e maos'), true)}
+      `);
+
+    case 'rigid-body-integrators-constraints':
+      return wrap(180, t('Rigid body physics step: Symplectic Euler, world inertia tensor, PGS constraint solver and edge welding', 'Passo de fisica: Symplectic Euler, tensor de inercia mundial, solver PGS e edge welding'), `
+        ${lbox(14, 18, 200, 96, t('1. Symplectic Euler (Fixed dt)', '1. Symplectic Euler (dt Fixo)'), [
+          'v += (F / m) * dt',
+          'I_w = R * I_body * R^T',
+          'p += v * dt  (v first!)',
+        ], true)}
+        ${arr(214, 66, 242, 66, true)}
+        ${lbox(244, 18, 212, 96, t('2. PGS Solver & Welding', '2. Solver PGS e Welding'), [
+          t('Sequential Impulse + friction', 'Impulso sequencial + atrito'),
+          t('Baumgarte penetration fix', 'Estabilizacao Baumgarte'),
+          t('Edge Welding (0 floor snags)', 'Edge Welding (0 enroscos)'),
+        ], true)}
+        ${arr(456, 66, 484, 66, true)}
+        ${lbox(486, 18, 180, 96, t('3. Islands & Character', '3. Ilhas e Personagem'), [
+          t('Sleep resting islands (0 CPU)', 'Sleep em repouso (0 CPU)'),
+          t('Player = Kinematic Capsule', 'Jogador = Capsula Cinem.'),
+          t('Collide-and-slide sweeps', 'Sweeps collide-and-slide'),
+        ])}
+        ${tag(340, 146, t('Never use Explicit Euler (adds phantom energy) or raw dynamic rigid bodies for walking players', 'Nunca use Explicit Euler (explode molas) nem corpo rigido puro para caminhada do jogador'), false, 'middle')}
+      `);
+
+    case 'acoustic-portals-dialog-music':
+      return wrap(185, t('Environmental acoustics with obstruction, occlusion, sound portals, dialog priority and interactive music', 'Acustica ambiental com obstrucao, oclusao, portais sonoros, prioridade de dialogo e musica interativa'), `
+        ${lbox(14, 18, 216, 148, t('Acoustic Propagation', 'Propagacao Acustica'), [
+          t('Obstruction: Dry LPF only', 'Obstrucao: so LPF no Dry'),
+          t('Occlusion: Dry + Wet LPF', 'Oclusao: LPF em Dry + Wet'),
+          t('Sound Portals: doorway path', 'Portais: som pela porta'),
+          t('Pan: Constant-Power (-3dB)', 'Pan: Potencia Const. (-3dB)'),
+          t('Mix Snapshots (150-500ms)', 'Mix Snapshots suaves'),
+        ], true)}
+        ${arr(230, 92, 258, 92, true)}
+        ${lbox(260, 18, 198, 148, t('Dialog Director', 'Diretor de Dialogo'), [
+          t('1 line/speaker (exclusive)', 'Exclusividade por ator'),
+          t('Story > Combat Bark', 'Historia > Bark combate'),
+          t('Cooldown deduplication', 'Cooldown anti-repeticao'),
+          t('Auto-ducks Music bus', 'Ducking automatico'),
+        ])}
+        ${arr(458, 92, 486, 92)}
+        ${lbox(488, 18, 178, 148, t('Interactive Music', 'Musica Interativa'), [
+          t('Vertical: fade stems', 'Vertical: liga camadas'),
+          t('  drums / brass / choir', '  bateria / metais / coro'),
+          t('Horizontal: bar-synced', 'Horizontal: no compasso'),
+          t('  zero abrupt cuts', '  sem cortes bruscos'),
+        ], true)}
+      `);
+
+    case 'save-games-phased-updates':
+      return wrap(185, t('Bucketed phased updates preventing one-frame lag and versioned atomic save game format', 'Updates em baldes eliminando lag de 1 quadro e formato atomico de save versionado'), `
+        ${tag(14, 18, t('PHASED & BUCKETED UPDATES (ZERO 1-FRAME LAG)', 'UPDATES EM FASES E BALDES (ZERO LAG DE 1 QUADRO)'), true)}
+        ${box(14, 28, 148, 54, t('Bucket 0: Parents', 'Balde 0: Pais'), t('Vehicles / Platforms', 'Veiculos / Plataformas'))}
+        ${arr(162, 55, 190, 55, true)}
+        ${box(192, 28, 160, 54, t('Bucket 1: Riders', 'Balde 1: Anexos'), t('Players / Weapons', 'Jogadores / Armas'), true)}
+        ${arr(352, 55, 380, 55, true)}
+        ${box(382, 28, 138, 54, t('Bucket 2: Camera', 'Balde 2: Camera'), t('Reads fresh pose', 'Le pose atual'), true)}
+        ${arr(520, 55, 548, 55, true)}
+        ${box(550, 28, 116, 54, t('Render', 'Render'), t('0 lag jitter', '0 tremor'))}
+        ${lbox(14, 100, 652, 72, t('Patch-Proof Save Architecture (GEA 15.4.5): Checkpoints vs. Save Anywhere', 'Arquitetura de Save Anti-Patch (GEA 15.4.5): Checkpoints vs. Save Anywhere'), [
+          t('Header: { magic, schemaVersion, crc32 } -> Migrations (v1 -> v2 -> v3) -> Atomic Temp+Rename', 'Cabecalho: { magic, schemaVersion, crc32 } -> Migracoes (v1 -> v2 -> v3) -> Escrita Atomica'),
+          t('Never save raw array indices or pointers — remap persistent GUIDs / Generation Handles on load', 'Jamais salve indices crus ou ponteiros — remapeie GUIDs persistentes / Handles ao carregar'),
+        ])}
+      `);
+
+    case 'multiplayer-prediction-lag-comp':
+      return wrap(185, t('Client-side prediction, server reconciliation, entity interpolation and server hitbox rewind lag compensation', 'Predicao no cliente, reconciliacao do servidor, interpolacao de entidades e lag compensation'), `
+        ${lbox(14, 18, 206, 104, t('Local Client (0 ms feel)', 'Cliente Local (0 ms)'), [
+          'Input(seq=42) -> Predict',
+          t('Buffer pending commands', 'Guarda fila pendente'),
+          t('On Ack(39): snap + replay', 'No Ack(39): reexecuta'),
+          '  seq 40, 41, 42',
+        ], true)}
+        ${arr(220, 54, 254, 54, true)}
+        ${arr(254, 86, 220, 86, true)}
+        ${lbox(256, 18, 200, 104, t('Authoritative Server', 'Servidor Autoritativo'), [
+          t('Validates Commands', 'Valida comandos'),
+          t('250ms hitbox ring buffer', 'Ring de hitboxes 250ms'),
+          t('Lag Comp: rewind shots', 'Lag Comp: rebobina tiro'),
+          t('Delta bitpack snapshots', 'Snapshots delta em bits'),
+        ], true)}
+        ${arr(456, 70, 488, 70, true)}
+        ${lbox(490, 18, 176, 104, t('Remote Entities', 'Entidades Remotas'), [
+          t('Snapshot buffer', 'Buffer de snapshots'),
+          t('Render at (now - 100ms)', 'Render em (agora - 100ms)'),
+          t('Smooth interpolation', 'Interpolacao suave'),
+          t('0 jittery extrapolation', '0 extrapolacao tremida'),
+        ])}
+        ${tag(340, 154, t('Action/FPS -> Authoritative Client-Server  ·  1,000+ Unit RTS -> Deterministic Lockstep Commands', 'Acao/FPS -> Client-Server Autoritativo · RTS 1.000+ unidades -> Lockstep Deterministico'), false, 'middle')}
       `);
 
     default:

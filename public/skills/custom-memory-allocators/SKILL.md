@@ -6,7 +6,7 @@ metadata:
   author: tupizz/tecnicas-visuais-jogos
   version: "1.0.0"
   source_book: "Game Engine Architecture, 2nd Ed. (Jason Gregory)"
-  source_chapter: "Ch. 5: Start-Up, Memory Allocators & Containers"
+  source_chapter: "Ch. 5: Start-Up, Memory Allocators, Containers & Strings"
   source_pages: "pp. 231-296"
   domain: "memory"
   part: "II · Low-Level Engine Systems"

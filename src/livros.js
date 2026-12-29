@@ -8,7 +8,7 @@ import { cabecalho, voltar } from './guia.js';
 import { livros as livrosDesign } from './design/leitura.js';
 import { marca } from './navegacao.js';
 import { diagramaLivro } from './livros-diagramas.js';
-import { SKILL_BY_CHAPTER, SKILLS_DADOS } from './skills-dados.js';
+import { SKILL_BY_CHAPTER, SKILLS_BY_CHAPTER, SKILLS_DADOS } from './skills-dados.js';
 
 const URL_BASE = 'https://tecnicas-visuais-jogos.vercel.app';
 const TERMOS_MAP = Object.fromEntries(termos.map(t => [t.id, t]));
@@ -20,13 +20,18 @@ const fmt = s => esc(s)
 const nomePrompt = id => situacoes[id]?.[0] || ids[id]?.[2] || id;
 const isPt = () => lang === 'pt-BR';
 const skillBar = (book, chapterId) => {
-  const s = SKILL_BY_CHAPTER[`${book}:${chapterId}`];
-  if (!s) return '';
-  return `<div class="skill-strip"><span class="pe g">agentskills.io</span><code>${s.name}</code>
+  const list = SKILLS_BY_CHAPTER[`${book}:${chapterId}`] || [];
+  if (!list.length) return '';
+  return list.map(s => `<div class="skill-strip"><span class="pe g">${s.specialty ? l('Deep-Dive Skill', 'Skill Avançada') : 'agentskills.io'}</span><code>${s.name}</code>
     <a href="/skills/${s.name}">${l('Open Agent Skill →', 'Abrir Agent Skill →')}</a>
     <a href="/skills/${s.name}/SKILL.md" data-raw>SKILL.md</a>
-    <a href="/skills/${s.name}/SKILL.md" download="${s.name}-SKILL.md" data-raw>${l('Download', 'Baixar')}</a></div>`;
+    <a href="/skills/${s.name}/SKILL.md" download="${s.name}-SKILL.md" data-raw>${l('Download', 'Baixar')}</a></div>`).join('');
 };
+const renderTabela = tab => tab ? `<h3>${fmt(tab.titulo)}</h3>
+  <div class="livro-tabela-wrap"><table class="livro-tabela">
+    <thead><tr>${tab.colunas.map(col => `<th>${fmt(col)}</th>`).join('')}</tr></thead>
+    <tbody>${tab.linhas.map(row => `<tr>${row.map(cell => `<td>${fmt(cell)}</td>`).join('')}</tr>`).join('')}</tbody>
+  </table></div>` : '';
 
 export const TRILHAS = [
   {
@@ -141,11 +146,11 @@ export function barraMestriaFicha(id) {
   const top = candidatos[0];
   const skill = top ? SKILL_BY_CHAPTER[`${top.book}:${top.item.id}`] : null;
   const items = [
-    `<span class="mestria-passo ativo">${l('1. Visual diff', '1. Visual')}</span>`,
-    termo ? `<a class="mestria-passo" href="/glossario#${termo.id}">${l('2. Lab', '2. Lab')}: ${termo.pt}</a>` : '',
-    top ? `<a class="mestria-passo" href="${top.href}">${l('3. Book', '3. Livro')}: ${top.label}</a>` : '',
-    skill ? `<a class="mestria-passo" href="/skills/${skill.name}">${l('4. AI Skill', '4. Skill IA')}: ${skill.name}</a>` : '',
-    `<a class="mestria-passo" href="/prompts#${id}">${l('5. Prompt', '5. Prompt')} →</a>`,
+    `<span class="mestria-passo ativo"><span class="m-num">1</span>${l('Visual diff', 'Visual')}</span>`,
+    termo ? `<a class="mestria-passo" href="/glossario#${termo.id}"><span class="m-num">2</span>${l('Lab', 'Lab')}: ${termo.pt}</a>` : '',
+    top ? `<a class="mestria-passo" href="${top.href}"><span class="m-num">3</span>${l('Book', 'Livro')}: ${top.label}</a>` : '',
+    skill ? `<a class="mestria-passo" href="/skills/${skill.name}"><span class="m-num">4</span>${l('AI Skill', 'Skill IA')}: ${skill.name}</a>` : '',
+    `<a class="mestria-passo" href="/prompts#${id}"><span class="m-num">5</span>${l('Prompt', 'Prompt')} →</a>`,
   ].filter(Boolean);
   return `<nav class="barra-mestria" aria-label="${l('Learning and implementation path', 'Caminho de estudo e implementação')}">${items.join('')}</nav>`;
 }
@@ -177,8 +182,8 @@ function shellPagina({ rota, titulo, descricao, estilo, classe, conteudo, ativa 
 ${cabecalho(ativa)}
 ${conteudo}
 <footer class="mu"><p>${l(
-  'LLM &amp; Agent access: <a href="/llms.txt" data-raw>llms.txt</a> · <a href="/' + rota + '.md" data-raw>Raw Markdown</a> · <a href="/skills">36 Agent Skills (agentskills.io)</a>.',
-  'Acesso para LLMs e Agentes: <a href="/llms.txt" data-raw>llms.txt</a> · <a href="/' + rota + '.md" data-raw>Markdown puro</a> · <a href="/skills">36 Agent Skills (agentskills.io)</a>.'
+  'LLM &amp; Agent access: <a href="/llms.txt" data-raw>llms.txt</a> · <a href="/' + rota + '.md" data-raw>Raw Markdown</a> · <a href="/skills">' + SKILLS_DADOS.length + ' Agent Skills (agentskills.io)</a>.',
+  'Acesso para LLMs e Agentes: <a href="/llms.txt" data-raw>llms.txt</a> · <a href="/' + rota + '.md" data-raw>Markdown puro</a> · <a href="/skills">' + SKILLS_DADOS.length + ' Agent Skills (agentskills.io)</a>.'
 )}</p></footer>
 </main>
 <script src="/comum.js"></script><script type="module" src="/livros-busca.js"></script></body></html>`;
@@ -241,7 +246,7 @@ export function paginaLivros(estilo) {
       <span class="livro-tag">${l(`AI Agents · ${SKILLS_DADOS.length} SKILL.md files`, `Agentes IA · ${SKILLS_DADOS.length} arquivos SKILL.md`)}</span>
       <strong>${l('Shareable Agent Skills', 'Agent Skills Compartilháveis')}</strong>
       <span class="mu">${l('Every chapter packaged in agentskills.io format with triggers, gotchas, validation gates, SVG diagrams & llms.txt.', 'Cada capítulo empacotado no padrão agentskills.io com gatilhos, armadilhas, portões de validação, diagramas SVG e llms.txt.')}</span>
-      <span class="livro-cta">${l('Browse & download 36 skills →', 'Explorar e baixar 36 skills →')}</span>
+      <span class="livro-cta">${l(`Browse & download ${SKILLS_DADOS.length} skills →`, `Explorar e baixar ${SKILLS_DADOS.length} skills →`)}</span>
     </a>
   </div>
 
@@ -330,6 +335,7 @@ export function paginaPadroes(estilo) {
       </div>
       <h3>${l('Design decisions in the chapter', 'Decisões de design do capítulo')}</h3>
       <dl class="decisoes">${p.decisoes.map(([q, r]) => `<dt>${fmt(q)}</dt><dd>${fmt(r)}</dd>`).join('')}</dl>
+      ${renderTabela(p.tabela)}
       <div class="livro-duas">
         <div><h3>${l('Cost & trade-off', 'Custo e trade-off')}</h3><p>${fmt(p.custo)}</p></div>
         <div><h3>${l('How to verify in your game', 'Como conferir no jogo')}</h3><p>${fmt(p.verNoJogo)}</p></div>
@@ -397,6 +403,7 @@ export function paginaEngine(estilo) {
       <pre class="esquema"><code>${esc(c.arquitetura)}</code></pre>
       <h3>${l('Production architecture decisions', 'Decisões arquiteturais de produção')}</h3>
       <dl class="decisoes">${c.decisoes.map(([q, r]) => `<dt>${fmt(q)}</dt><dd>${fmt(r)}</dd>`).join('')}</dl>
+      ${renderTabela(c.tabela)}
       <h3>${l('Classic production pitfalls', 'Armadilhas clássicas em produção')}</h3>
       <p>${fmt(c.armadilhas)}</p>
       <h3>${l('Connections in the library', 'Conexões na biblioteca')}</h3>

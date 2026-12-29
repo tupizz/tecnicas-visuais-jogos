@@ -23,3 +23,4 @@ Really displace the rock with a height map. Compare the silhouette at a low angl
 ## Related Agent Skills
 
 - [collision-broadphase-physics](https://tecnicas-visuais-jogos.vercel.app/skills/collision-broadphase-physics/SKILL.md)
+- [rigid-body-integrators-constraints](https://tecnicas-visuais-jogos.vercel.app/skills/rigid-body-integrators-constraints/SKILL.md)

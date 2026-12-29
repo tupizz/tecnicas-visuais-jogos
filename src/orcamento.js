@@ -16,7 +16,7 @@ export function paginaOrcamento(estilo) {
   );
 
   const conteudo = `
-  <nav class="voltar">${voltar('/', l('Library', 'Biblioteca'))}<a class="topo" href="/skills">${l('All 36 Agent Skills', 'Todas as 36 Agent Skills')} →</a></nav>
+  <nav class="voltar">${voltar('/', l('Library', 'Biblioteca'))}<a class="topo" href="/skills">${l('All 44 Agent Skills', 'Todas as 44 Agent Skills')} →</a></nav>
   <h1>${titulo}</h1>
   <p class="intro-livros">${l(
     'Stress-test your frame time and GPU texture memory before writing code, or diagnose your primary bottleneck to get a tailored visual + book + <code>agentskills.io</code> action stack.',
@@ -32,11 +32,11 @@ export function paginaOrcamento(estilo) {
       <div class="orc-controles">
         <label class="orc-campo">${l('Target hardware & refresh rate', 'Hardware alvo e taxa de quadros')}
           <select id="orc-tgt">
-            <option value="mobile60">${l('Mobile / iPhone · 60 FPS (16.6 ms, 180 MB tex cap)', 'Celular / iPhone · 60 FPS (16,6 ms, teto 180 MB tex)')}</option>
-            <option value="mobile30">${l('Mobile Heavy / Battery · 30 FPS (33.3 ms, 180 MB tex cap)', 'Celular Pesado · 30 FPS (33,3 ms, teto 180 MB tex)')}</option>
-            <option value="desktop60">${l('Desktop Mid-Range · 60 FPS (16.6 ms, 600 MB tex cap)', 'Desktop Médio · 60 FPS (16,6 ms, teto 600 MB tex)')}</option>
-            <option value="desktop120">${l('Desktop / ProMotion · 120 FPS (8.3 ms, 600 MB tex cap)', 'Desktop / ProMotion · 120 FPS (8,3 ms, teto 600 MB tex)')}</option>
-            <option value="vr90">${l('Standalone VR · 90 FPS (11.1 ms, 250 MB tex cap)', 'VR Standalone · 90 FPS (11,1 ms, teto 250 MB tex)')}</option>
+            <option value="mobile60">${l('Mobile / iPhone · 60 FPS (16.6 ms)', 'Celular / iPhone · 60 FPS (16,6 ms)')}</option>
+            <option value="mobile30">${l('Mobile Heavy · 30 FPS (33.3 ms)', 'Celular Pesado · 30 FPS (33,3 ms)')}</option>
+            <option value="desktop60">${l('Desktop Mid · 60 FPS (16.6 ms)', 'Desktop Médio · 60 FPS (16,6 ms)')}</option>
+            <option value="desktop120">${l('Desktop / ProMotion · 120 FPS (8.3 ms)', 'Desktop / ProMotion · 120 FPS (8,3 ms)')}</option>
+            <option value="vr90">${l('Standalone VR · 90 FPS (11.1 ms)', 'VR Standalone · 90 FPS (11,1 ms)')}</option>
           </select>
         </label>
 
@@ -54,8 +54,8 @@ export function paginaOrcamento(estilo) {
 
         <label class="orc-campo">${l('GPU Texture Compression', 'Compressão de Textura na GPU')}
           <select id="orc-fmt">
-            <option value="rgba">${l('Uncompressed RGBA8 (raw PNG/WebP decoded — 4 B/px)', 'RGBA8 sem compressão (PNG/WebP cru — 4 B/px)')}</option>
-            <option value="astc">${l('Block Compressed ASTC 4×4 / BC7 (KTX2 — 1 B/px, 4× smaller)', 'Compressão de Bloco ASTC 4×4 / BC7 (KTX2 — 1 B/px, 4× menor)')}</option>
+            <option value="rgba">${l('RGBA8 Uncompressed (PNG/WebP · 4 B/px)', 'RGBA8 sem compressão (PNG/WebP · 4 B/px)')}</option>
+            <option value="astc">${l('ASTC 4×4 / BC7 (KTX2 · 1 B/px, 4× less)', 'ASTC 4×4 / BC7 (KTX2 · 1 B/px, 4× menor)')}</option>
           </select>
         </label>
 
@@ -71,8 +71,8 @@ export function paginaOrcamento(estilo) {
           </label>
           <label class="orc-campo">${l('Post & Framebuffer', 'Pós e Framebuffer')}
             <select id="orc-post">
-              <option value="ldr">${l('Lean LDR (UnsignedByte)', 'LDR Enxuto (UnsignedByte)')}</option>
-              <option value="hdr" selected>${l('HDR HalfFloat + TAA + Bloom', 'HDR HalfFloat + TAA + Bloom')}</option>
+              <option value="ldr">${l('Lean LDR (8-bit)', 'LDR Enxuto (8-bit)')}</option>
+              <option value="hdr" selected>${l('HDR + TAA + Bloom', 'HDR + TAA + Bloom')}</option>
             </select>
           </label>
         </div>

@@ -190,6 +190,11 @@ function pesquisar(termos,prioridade,destaques,exemplo){
   um('.cartas').hidden=!!termos.length||!!modo&&modo!=='visual';
   um('.cards').classList.toggle('linhas',!!termos.length||!!modo&&modo!=='visual');
   um('#vazio').hidden=!!ordem.length||!!modo;
+  const catBar=um('.cat-pilulas');
+  if(catBar){
+    catBar.hidden=!!termos.length||(!!modo&&modo!=='visual');
+    for(const b of catBar.querySelectorAll('button[data-cat]'))b.setAttribute('aria-pressed',String(b.dataset.cat===area.value));
+  }
   return ordem.length;
 }
 function atualizarFiltros(){
@@ -316,6 +321,11 @@ if(home){
   });
   for(const f of [objetivo,area,custo])f.addEventListener('change',()=>{
     if(f.value&&tipo.value!=='visual')tipo.value='';
+    filtrar();
+  });
+  for(const b of lista('.cat-pilulas button[data-cat]'))b.addEventListener('click',()=>{
+    area.value=b.dataset.cat;
+    if(area.value&&tipo.value!=='visual')tipo.value='';
     filtrar();
   });
 }

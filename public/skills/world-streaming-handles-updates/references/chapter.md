@@ -1,4 +1,4 @@
-# Ch. 15: World Streaming, Handles, Batched Updates & Events
+# Ch. 15: World Streaming, Handles, Saves, Phased Updates & Scripting
 
 - **Book:** Game Engine Architecture (2nd ed.) — Jason Gregory
 - **Part:** IV · Gameplay
@@ -9,33 +9,45 @@
 
 ## Chapter summary
 
-The production playbook for huge worlds: compares runtime object models, binary chunk formats, seamless **Game World Streaming**, safe **Handles**, parallelizable **Batched Updates**, messaging and scripting.
+The 110-page production playbook for living worlds: compares runtime object models (OOP -> ECS), chunk binary formats, seamless streaming & **Saved Games**, generation **Handles**, **Phased/Bucketed Updates** (killing 1-frame lag!), events/visual scripting and runtime scripting languages.
 
 ## Section map & key mechanics
 
-### 15.2 — Object-Centric vs. Property-Centric architectures
+### 15.2 — Runtime Object Models: Object-Centric vs. Property-Centric (ECS)
 
-Object-Centric groups fields per object (intuitive, poor cache); Property-Centric stores each property in contiguous per-type arrays (foundation of ECS and Data-Oriented Design).
+Traces the full evolution: monolithic OOP hierarchies (hit the *Deadly Diamond of Death* and rigidity) -> composition -> generic components -> pure components -> **Property-Centric** (every property stored in contiguous per-type arrays — the foundation of ECS and Data-Oriented Design).
 
 ### 15.3 — World Chunk data formats
 
-Compares **Binary Object Images** (direct memory image, near-instant load with minimal fix-up), serialized descriptions and **Spawners with Type Schemas** (compact data spawning known types).
+Compares **Binary Object Images** (direct memory image with minimal pointer fix-up — near-instant load), serialized text descriptions (slow to parse) and **Spawners with Type Schemas** (compact records inheriting defaults from schemas).
 
-### 15.4 — Loading & Streaming Game Worlds
+### 15.4.1-15.4.4 — Loading, Air Locks, Game World Streaming & Spawning Memory
 
-Progression from simple level loads -> **Air Locks** (corridors/doors masking loads) -> seamless **Game World Streaming** (**LSR — Load-and-Stay-Resident** core always in RAM + zones streamed in/out by distance, velocity and look direction, with flat memory on return visits).
+Progression: loading screens -> **Air Locks** (elevators/corridors masking loads) -> seamless **Game World Streaming** (**LSR — Load-and-Stay-Resident** core always in RAM + zones prioritized by distance/velocity/look, PS4 PlayGo) backed by pre-budgeted spawn pools.
 
-### 15.5 — Object references: Pointers vs. Handles
+### 15.4.5 — Saved Games: Checkpoints vs. Save Anywhere
 
-In streamed worlds, objects unload and reload at new addresses. **Handles** (table index + generation/salt counter) resolve in `O(1)` and safely detect unloaded targets instead of pointing at the wrong lot!
+**Checkpoints** store tiny progression deltas (checkpoint ID, inventory, world flags — simple and resilient across patches!); **Save Anywhere** must serialize hundreds of live objects, remap handles/pointers and maintain **backward-compatible schema versioning** across game updates!
 
-### 15.6 — Updating in real time: Batched Updates & parallelism
+### 15.5 — Object References (Pointers vs. Handles) & World Queries
 
-Shows why naive `for (obj) obj.update()` breaks cache and interdependencies; solves it with **phased batched subsystem updates** (Physics -> Animation -> Culling -> Render) built for multicore execution.
+In streamed worlds, objects unload and reload at new addresses. **Handles** (`generation | tableIndex`) resolve in `O(1)` and safely reject stale references instead of targeting the wrong lot, paired with spatial, SID/name and type queries.
 
-### 15.7-15.9 — Events, Scripting & high-level game flow
+### 15.6.1-15.6.3 — Batched, Phased & Bucketed Updates & Eliminating 1-Frame Lag
 
-Event encapsulation, queued vs. immediate dispatch, scripting architectures (embedded VM, hot reload) and save/load flow.
+Shows why `for (obj) obj.update()` breaks cache and ordering: fixes it with **Phased Updates** (Pre-Physics -> Physics -> Post-Physics -> Anim -> Post-Anim), **Bucketed Updates** (update parent vehicles BEFORE mounted passengers!), **Object State Caching** (reading frozen prior-tick state eliminates **one-frame-off lag**!) and **Time-Stamping** (lazy update once per frame on demand).
+
+### 15.6.4 — Parallelizing Gameplay & Concurrent Subsystems
+
+Distributing independent update buckets across parallel jobs and queuing commands into concurrent physics/animation/audio subsystems safely.
+
+### 15.7 — Events, Chains of Responsibility & Visual Scripting (Data Pathways)
+
+Encapsulated events with variant/key-value arguments, **Chains of Responsibility** (input flowing UI -> camera -> player), **queued vs. immediate dispatch trade-offs**, and a candid look at **visual node graphs** (Blueprints/Kismet: rapid designer prototyping, hard to diff/merge or scale to large logic).
+
+### 15.8-15.9 — Runtime Scripting & High-Level Game Flow
+
+Contrasts data-definition vs. runtime scripting (Lua, UnrealScript, QuakeC, Python, Pawn), **Native <-> Script binding**, **scripted FSMs**, **coroutines / yielding scripts** across frames without stalling the loop, and top-level game-flow state machines.
 
 ## Architecture & data flow
 
@@ -46,23 +58,37 @@ Seamless World Streaming:
   [Mid Ring  <=700m: simplified roof boxes]          (light, ~40 tris/lot)
   [Far Ring   >700m: HLOD super-blocks]              (minimal VRAM)
 
-  Safe Handle = (tableIndex : 16 bits) | (generation : 16 bits)
+  Safe Handle = (generation : 16 bits) | (tableIndex : 16 bits)
+  Phased + Bucketed Update: [Vehicles/Parents] ─> [Passengers/Attachments] ─> [Camera] (0 one-frame lag!)
 ```
 
 ## Key engineering decisions
 
 ### Why use Handles in streamed worlds?
 
-When a square unloads and another reuses its array slot, raw indices point to the wrong house on tap. A generation-tagged handle catches stale references instantly.
+When a chunk unloads and another reuses its array slot, raw indices point to the wrong house on tap. A generation-tagged handle rejects stale references in `O(1)`.
 
-### Predictive streaming priority
+### Checkpoints vs. Save Anywhere?
 
-Project camera velocity a few seconds ahead and weight chunks in the look direction (`dot(dir, look)`), adding hysteresis on eviction (load at 150 m, drop at 175 m).
+Favor **Checkpoints** whenever design allows (few KB, immune to mid-frame state bugs); if shipping Save Anywhere, build schema versioning and migration from day one.
 
-### Phased batched updates
+### How do you eliminate 1-frame-off lag between vehicles, riders and cameras?
 
-Running updates per domain (`roads.update`, `pages.gather`, `cars.update`, `plants.show`) fits cleanly inside a frame budget and avoids circular object dependencies.
+Use **Bucketed Updates** (parent vehicles in bucket 0, riders/weapons in bucket 1, camera last) or **Object State Caching** for consistent reads.
+
+### Predictive streaming priority & hysteresis
+
+Project camera velocity ahead and weight chunks in the look direction (`dot(dir, look)`), adding hysteresis on eviction (load at 150 m, drop at 175 m).
+
+## Runtime Game Object Models Compared (Section 15.2)
+
+| Architecture | Flexibility | CPU Cache | Primary Risk |
+| --- | --- | --- | --- |
+| Monolithic OOP Hierarchy | Low (rigid) | Poor | Deadly Diamond of Death; code bubbles up to root |
+| Composition + Generic Components | High | Medium | Pointer lookup overhead if components scatter in heap |
+| Pure Components (no base) | Very high | Med-High | Needs clear cross-component communication rules |
+| Property-Centric (ECS / DOD) | Maximum | Excellent (SoA) | Learning curve; requires handle and phase discipline |
 
 ## Common pitfalls
 
-Uploading an entire chunk to the GPU in one frame (visible hitch), forgetting generation checks after unload, or letting VRAM climb on every new street visited due to asymmetric cleanup.
+Uploading an entire chunk to the GPU in one frame (hitch), forgetting generation checks after unload, updating the camera before the player (1-frame lag!) or breaking old save files on every patch.

@@ -13,23 +13,29 @@ Define object archetypes with a template instance (or delegating data record) an
 
 ## How it works in practice
 
-Instead of coding separate factory classes (`SpawnGreenGhost`, `SpawnBlueGhost`), one spawner takes a configured prototype and clones its properties.
+Instead of coding separate factory classes (`GhostSpawner`, `DemonSpawner`), one spawner takes a configured prototype and calls `prototype.clone()`.
 
-In modern engines, Nystrom emphasizes **prototype-based data modeling**: JSON/YAML records where a building or enemy sets `"prototype": "tower-70s"` and overrides only what differs.
+Nystrom gives an honest critique in C++: writing `clone()` on every subclass is nearly as tedious as writing factories — **spawn callback functions** (`spawnGhost`) or class templates (`SpawnerFor<Ghost>`) are often cleaner in code.
 
-This removes massive data duplication across catalogs without building brittle class hierarchies.
+Where Prototype truly shines in modern games is **data modeling** (inspired by Self/JavaScript prototype chains): JSON files where `"goblin_archer"` sets `"prototype": "goblin_base"` and overrides only weapon and HP.
+
+This eliminates massive data duplication across enemy, weapon and building catalogs without freezing the engine into brittle class hierarchies.
 
 ## Structure & flow
 
 ```text
-BasePrototype ("residential_base"): { floorHeight: 3.0, setback: 2.5, window: "slider" }
-        ▲ delegates missing fields
-Variant ("tower_1970s"): { prototype: "residential_base", floors: 12, louver: true }
+In code (lighter alternatives to clone()):
+  SpawnFn = () => new Ghost(...)   or   SpawnerFor<Ghost>
+
+In data (prototype delegation):
+  BasePrototype ("residential_base"): { floorHeight: 3.0, setback: 2.5, window: "slider" }
+          ▲ delegates missing fields
+  Variant ("tower_1970s"): { prototype: "residential_base", floors: 12, louver: true }
 ```
 
 ## When to use
 
-Species catalogs, architectural families, vehicle presets, enemy archetypes and item databases.
+Species catalogs, architectural families, vehicle presets, enemy archetypes and item databases with many subtle variants.
 
 ## When to avoid & pitfalls
 
@@ -37,15 +43,19 @@ Deep-cloning heavy geometries, textures or large TypedArrays at runtime: clone l
 
 ## Design decisions in the chapter
 
-### Resolve inheritance at runtime or build time?
+### `clone()` method or spawn functions / templates?
 
-Flattening prototype chains during the offline Asset Conditioning step gives fast, flat runtime records with zero lookup cost.
+In typed languages, passing a spawn function or generic template eliminates maintaining error-prone `clone()` overrides on every subclass.
 
-### Live delegation or copy-on-load?
+### Resolve data inheritance at build time or runtime?
 
-Copy-on-load keeps runtime lookups O(1); live delegation is mainly useful inside editors.
+Flattening prototype chains during offline Asset Conditioning yields `O(1)` runtime records and catches cycles before launch.
+
+### Live delegation (JS-style) or copy-on-load?
+
+Live delegation propagates edits instantly inside editors; copy-on-load avoids walking prototype chains inside hot loops.
 
 ## Cost & verification
 
-- **Cost / trade-off:** Near-zero if flattened at load/build time; watch out for accidental deep copies of large buffers.
-- **How to verify:** Edit one field on a base family prototype and verify every child variant inherits the change without duplicating files.
+- **Cost / trade-off:** Near-zero if flattened at load/build time; watch out for accidental shallow copies sharing mutable nested sub-objects.
+- **How to verify:** Edit one field on a base family prototype and verify every child variant inherits the change cleanly with cycle detection.

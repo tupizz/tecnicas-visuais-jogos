@@ -28,3 +28,6 @@ Turn on MSAA 4x. For leaves and railings, use alpha to coverage. Generate mipmap
 - [service-locator-testability](https://tecnicas-visuais-jogos.vercel.app/skills/service-locator-testability/SKILL.md)
 - [rendering-pipeline-culling-pbr](https://tecnicas-visuais-jogos.vercel.app/skills/rendering-pipeline-culling-pbr/SKILL.md)
 - [camera-feel-multiplayer-loop](https://tecnicas-visuais-jogos.vercel.app/skills/camera-feel-multiplayer-loop/SKILL.md)
+- [occlusion-visibility-culling](https://tecnicas-visuais-jogos.vercel.app/skills/occlusion-visibility-culling/SKILL.md)
+- [pbr-linear-shadows-lighting](https://tecnicas-visuais-jogos.vercel.app/skills/pbr-linear-shadows-lighting/SKILL.md)
+- [multiplayer-prediction-lag-comp](https://tecnicas-visuais-jogos.vercel.app/skills/multiplayer-prediction-lag-comp/SKILL.md)

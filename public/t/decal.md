@@ -26,3 +26,6 @@ Spread decals on the wall with a reason for each: drips below the edge, moisture
 - [custom-memory-allocators](https://tecnicas-visuais-jogos.vercel.app/skills/custom-memory-allocators/SKILL.md)
 - [rendering-pipeline-culling-pbr](https://tecnicas-visuais-jogos.vercel.app/skills/rendering-pipeline-culling-pbr/SKILL.md)
 - [collision-broadphase-physics](https://tecnicas-visuais-jogos.vercel.app/skills/collision-broadphase-physics/SKILL.md)
+- [occlusion-visibility-culling](https://tecnicas-visuais-jogos.vercel.app/skills/occlusion-visibility-culling/SKILL.md)
+- [pbr-linear-shadows-lighting](https://tecnicas-visuais-jogos.vercel.app/skills/pbr-linear-shadows-lighting/SKILL.md)
+- [rigid-body-integrators-constraints](https://tecnicas-visuais-jogos.vercel.app/skills/rigid-body-integrators-constraints/SKILL.md)

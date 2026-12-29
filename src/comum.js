@@ -64,3 +64,19 @@ if(sumario){
   destacar();
   window.addEventListener('hashchange',destacar);
 }
+// Thin reading progress rail on long technical pages (respects reduced motion).
+if(document.querySelector('main.tecnica,main.livro-leitor,main.skill-pagina,main.cena,main.design')){
+  const bar=document.createElement('div');
+  bar.className='progresso-leitura';
+  bar.setAttribute('aria-hidden','true');
+  document.body.append(bar);
+  let raf=0;
+  const sync=()=>{
+    raf=0;
+    const max=document.documentElement.scrollHeight-innerHeight;
+    bar.style.transform=`scaleX(${max>240?Math.min(1,Math.max(0,scrollY/max)):0})`;
+  };
+  addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(sync)},{passive:true});
+  addEventListener('resize',sync,{passive:true});
+  sync();
+}

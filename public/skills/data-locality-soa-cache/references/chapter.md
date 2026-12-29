@@ -13,11 +13,13 @@ Accelerate memory access dramatically by laying out data contiguously to ride CP
 
 ## How it works in practice
 
-Modern CPUs are hundreds of times faster than RAM. On every *cache miss*, the CPU stalls waiting for a full 64-byte cache line to arrive from main memory.
+The memory wall: CPUs scaled hundreds of times faster than RAM. On every *cache miss*, the CPU stalls ~150-300 cycles waiting for a full 64-byte cache line from main memory — even if it only needed 4 bytes.
 
-Classic object-oriented layouts scatter instances across the heap and force *pointer chasing*, wasting almost every fetched cache line.
+Classic OOP layouts scatter instances across the heap and force *pointer chasing*, defeating the hardware prefetcher and wasting almost every fetched cache line.
 
-Three core remedies: (1) **Contiguous arrays** of homogeneous components, (2) **Packed active arrays** (compacting active elements at the front with *swap-and-pop* on removal) and (3) **Hot/Cold Splitting** & **SoA (Structure of Arrays)**, separating the few hot floats read every frame (`x, y, z, radius`) from cold metadata.
+The chapter provides three concrete remedies: (1) **Contiguous arrays** of homogeneous components (no pointer hops), (2) **Packed active arrays** (`numActive_` kept dense at the front via `O(1)` *swap-and-pop*, removing `if (active)` branches) and (3) **Hot/Cold Splitting** & **SoA (Structure of Arrays)** separating hot per-frame floats (`x, y, z, radius`) from cold metadata.
+
+When polymorphism or inheritance breaks contiguity via virtual pointers, the data-oriented fix is storing each concrete type in its own contiguous collection or using Type Object + homogeneous component arrays.
 
 ## Structure & flow
 
@@ -25,9 +27,12 @@ Three core remedies: (1) **Contiguous arrays** of homogeneous components, (2) **
 AoS (slow culling — drags cold metadata into cache):
   [{ x,y,z,r, name, text, color, walls, ... }, { ... }]
 
-SoA + Hot/Cold (fast — 4 bounds per 64B cache line):
+SoA + Hot/Cold (fast — 4 spheres per 64B cache line):
   hotBounds  = Float32Array [ x0,y0,z0,r0, x1,y1,z1,r1, ... ]  // read every frame
   coldDetail = [ ... ]                                         // read only if visible
+
+Swap-and-Pop (keeps array dense in O(1)):
+  remove(i): hot[i] = hot[--activeCount];   // zero holes, zero if(active)!
 ```
 
 ## When to use
@@ -46,7 +51,11 @@ Swap the removed element with the last active element (`swap-and-pop`) and decre
 
 ### How do you handle polymorphism without losing cache?
 
-Store homogeneous collections per concrete type (trees in one array, herbs in another) instead of mixed arrays of virtual pointers.
+Store homogeneous collections per concrete type (trees in one array, herbs in another) or use Type Object + data flags instead of mixed arrays of virtual pointers.
+
+### How are game entities defined in this layout?
+
+Each entity becomes a lightweight integer ID indexing parallel slots across contiguous subsystem arrays — the root of modern ECS.
 
 ### What about JavaScript / WebGL?
 

@@ -15,9 +15,11 @@ Make a sequence of slow incremental writes appear instantaneous and atomic to re
 
 Maintain two identical buffers: a **current** buffer (read-only for display or queries) and a **next** buffer (write-only for the producer).
 
-While the producer writes pixels, updates cellular agents or renders a shadow cascade across several frames, readers keep seeing the intact current buffer with zero tearing or half-baked state.
+In classic graphics, while rendering writes pixels to the backbuffer, the display scans out the intact frontbuffer — eliminating tearing. `swap()` flips only the two pointers in `O(1)`.
 
-When writing completes, `swap()` flips only the two references in `O(1)` time without copying data.
+In Nystrom’s famous AI slapstick example (three actors slapping each other on stage), mutating actors in-place causes **order bias**: Actor 0 slapping Actor 1 cascades across the entire room in a single tick depending purely on array order! Double-buffering `currentSlapped` / `nextSlapped` lets every actor read the prior tick and write the next tick simultaneously.
+
+The exact same pattern hides multi-frame work: draw a shadow cascade across 4 frames or compact a vertex page into a spare buffer, then swap atomically on completion.
 
 ## Structure & flow
 
@@ -27,11 +29,14 @@ Frame N:   [Buffer A: reading/displaying]   [Buffer B: writing in slices...]
                      swap() (flip pointers in O(1))
                                   ▼
 Frame N+1: [Buffer B: reading/displaying]   [Buffer A: ready for next write]
+
+Order-independent AI / Cellular Automata:
+  read(currentState[neighbor]) ──> write(nextState[self]) ──> swap() at tick end
 ```
 
 ## When to use
 
-Swap chains, TAA history ping-pong targets, multi-frame spread shadow maps, incremental vertex-page compaction, simulation step isolation and worker handoffs.
+Swap chains, TAA history ping-pong targets, multi-frame spread shadow maps, incremental vertex-page compaction, AI/cellular automata and worker handoffs.
 
 ## When to avoid & pitfalls
 
@@ -41,11 +46,15 @@ When doubling a huge mobile VRAM target pushes total GPU memory past the device 
 
 ### Swap pointers or copy buffer contents?
 
-Swapping pointers is `O(1)` and instant, but requires overwriting or clearing the entire next buffer (or ping-ponging with history).
+Swapping pointers is `O(1)` and instant, but requires overwriting or clearing the entire next buffer (or ping-ponging history).
 
 ### What granularity should be buffered?
 
-Either one monolithic buffer (framebuffer, shadow map) or per-entity `current`/`next` fields.
+Either one monolithic buffer (framebuffer, shadow map) or per-entity `current`/`next` fields swapped together at tick end.
+
+### What if 2x memory hurts mobile VRAM?
+
+On high-DPR phones, size auxiliary ping-pong targets at half resolution or update only dirty sub-regions.
 
 ## Cost & verification
 

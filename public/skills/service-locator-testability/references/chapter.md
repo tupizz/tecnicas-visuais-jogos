@@ -13,19 +13,21 @@ Provide a central lookup point for an abstract service without coupling callers 
 
 ## How it works in practice
 
-A `Locator` stores a reference to a service interface (`Audio`, `Profiler`, `Logger`) registered during startup.
+A `Locator` stores a reference to a service interface (`Audio`, `Profiler`, `Logger`) registered during startup without exposing the concrete class.
 
-Implementations can be swapped at runtime — wrapping a service in a logging/profiling **Decorator**, or binding a silent **Null Service** when hardware is unavailable or during headless tests.
+It shines with two classic pairings: (1) always defaulting to a silent **Null Service** (eliminates `if (audio != null)` checks everywhere and enables headless tests), and (2) wrapping the real service in a **Decorator** (`LoggedAudio`) at runtime for profiling or debugging without editing any caller.
 
-Unlike Singleton, the concrete class never enforces global uniqueness and can be replaced freely.
+Unlike Singleton, the concrete class never enforces global uniqueness and can be swapped freely for mocks, stubs or platform backends.
+
+Nystrom notes the trade-off: concrete wiring is deferred to runtime, hiding dependencies — prefer explicit parameter injection for core domain collaborators.
 
 ## Structure & flow
 
 ```text
 Caller ──> Locator.audio() ──> Audio Interface
                                   ├── RealAudio (production)
-                                  ├── LoggedAudio (decorator)
-                                  └── NullAudio (fallback / headless test)
+                                  ├── LoggedAudio (runtime Decorator)
+                                  └── NullAudio (default / headless test)
 ```
 
 ## When to use
@@ -38,13 +40,17 @@ As an excuse to hide core domain dependencies; explicit parameter injection is c
 
 ## Design decisions in the chapter
 
+### How is the service located?
+
+Three options: (1) runtime registration via `provide()` (best for tests/decorators), (2) compile-time binding via `#if` (zero virtual call, rigid) or (3) config-file loading at startup.
+
 ### What if no service is registered?
 
-Initialize the locator with a **Null Service** so callers never scatter `if (audio != null)` checks everywhere.
+Initialize the locator with a **Null Service** so callers never scatter null checks; optionally assert in debug builds to catch missing registration.
 
 ### Global scope or restricted scope?
 
-Restricting lookup to a subsystem base class reduces global coupling.
+Global access is convenient but widens coupling; restricting lookup to a subsystem base class keeps the blast radius small.
 
 ## Cost & verification
 

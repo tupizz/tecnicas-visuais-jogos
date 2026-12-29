@@ -6,7 +6,7 @@ metadata:
   author: tupizz/tecnicas-visuais-jogos
   version: "1.0.0"
   source_book: "Game Engine Architecture, 2nd Ed. (Jason Gregory)"
-  source_chapter: "Ch. 16: Additional Systems & Gameplay Layers"
+  source_chapter: "Ch. 16: Cameras, Mechanics, AI & Multiplayer Networking"
   source_pages: "pp. 981-986"
   domain: "loops"
   part: "V · Conclusion"

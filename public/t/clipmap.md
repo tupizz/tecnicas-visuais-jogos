@@ -26,3 +26,4 @@ Draw the terrain with geometry clipmaps: 6 rings centered on the camera, each wi
 - [resource-manager-asset-pipeline](https://tecnicas-visuais-jogos.vercel.app/skills/resource-manager-asset-pipeline/SKILL.md)
 - [world-chunks-data-driven](https://tecnicas-visuais-jogos.vercel.app/skills/world-chunks-data-driven/SKILL.md)
 - [world-streaming-handles-updates](https://tecnicas-visuais-jogos.vercel.app/skills/world-streaming-handles-updates/SKILL.md)
+- [save-games-phased-updates](https://tecnicas-visuais-jogos.vercel.app/skills/save-games-phased-updates/SKILL.md)

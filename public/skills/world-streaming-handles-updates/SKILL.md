@@ -6,7 +6,7 @@ metadata:
   author: tupizz/tecnicas-visuais-jogos
   version: "1.0.0"
   source_book: "Game Engine Architecture, 2nd Ed. (Jason Gregory)"
-  source_chapter: "Ch. 15: World Streaming, Handles, Batched Updates & Events"
+  source_chapter: "Ch. 15: World Streaming, Handles, Saves, Phased Updates & Scripting"
   source_pages: "pp. 869-978"
   domain: "streaming"
   part: "IV · Gameplay"

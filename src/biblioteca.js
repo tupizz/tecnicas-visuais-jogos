@@ -1,5 +1,5 @@
 import {
-  l,termos,outroTermo,cenas,TECNICAS,PESOS,outraFicha,outrosUsos,
+  l,termos,outroTermo,cenas,TECNICAS,CATEGORIAS,PESOS,outraFicha,outrosUsos,
   LIVRO_PADROES,PADROES,LIVRO_ENGINE,ENGINE
 } from './textos.js';
 import {praticas} from './design/praticas.js';
@@ -26,24 +26,28 @@ const destaques=[
 ];
 export const bancadaAtalhos=`<section class="bancada-atalhos" aria-label="${l('Core game-dev tools','Ferramentas principais')}">
   <a class="atalho-ferramenta destaque" href="/orcamento">
-    ${icon('budget')}
+    <span class="atalho-ic">${icon('budget')}</span>
     <div><strong>${l('Frame Budget & Triage','Orçamento e Diagnóstico')}</strong><span>${l('16.6 ms waterfall, mobile VRAM & guided fix stack','Cascata 16,6 ms, VRAM mobile e diagnóstico guiado')}</span></div>
   </a>
   <a class="atalho-ferramenta destaque" href="/skills">
-    ${icon('skills')}
-    <div><strong>${l('36 Agent Skills','36 Agent Skills')}</strong><span>${l('Build a 1-command SKILL.md pack for your AI agent','Monte um pacote SKILL.md em 1 comando para sua IA')}</span></div>
+    <span class="atalho-ic">${icon('skills')}</span>
+    <div><strong>${l('44 Agent Skills','44 Agent Skills')}</strong><span>${l('Build a 1-command SKILL.md pack for your AI agent','Monte um pacote SKILL.md em 1 comando para sua IA')}</span></div>
   </a>
   <a class="atalho-ferramenta" href="/#laboratorio">
-    ${icon('lab')}
+    <span class="atalho-ic">${icon('lab')}</span>
     <div><strong>${l('65 Interactive Labs','65 Labs Interativos')}</strong><span>${l('Live sliders for shaders, physics, braking & economy','Controles ao vivo para shaders, física, freio e economia')}</span></div>
   </a>
   <a class="atalho-ferramenta" href="/prompts">
-    ${icon('prompts')}
+    <span class="atalho-ic">${icon('prompts')}</span>
     <div><strong>${l('AI Prompt Builder','Editor de Prompts')}</strong><span>${l('Engine-specific specs for Three.js, Unity, Godot, Unreal','Pedidos por motor para Three.js, Unity, Godot e Unreal')}</span></div>
   </a>
 </section>`;
+export const categoriasBarra=`<div class="cat-pilulas" role="group" aria-label="${l('Filter visual techniques by area','Filtrar técnicas visuais por área')}">
+  <button type="button" data-cat="" aria-pressed="true">${l('All','Todas')} <span>${TECNICAS.length}</span></button>
+  ${Object.entries(CATEGORIAS).map(([k,nome])=>`<button type="button" data-cat="${k}" aria-pressed="false">${nome} <span>${TECNICAS.filter(t=>t[1]===k).length}</span></button>`).join('')}
+</div>`;
 export const problemas=`<section class="problemas"><h2>${l('What’s going wrong?','O que está dando errado?')}</h2><div class="dupla">
-  ${destaques.map(([id,url,nome,acao])=>`<a href="/${url}">${['sombra','vento'].includes(id)?`<img class="arte" width="80" height="56" src="/thumb/${id}-com.webp" alt="">`:id==='hitches'||id==='vram'?`<span class="arte-icone">${icon(id==='vram'?'budget':'skills')}</span>`:arte(id)}<span><strong>${nome}</strong>${acao}</span>${icon('next')}</a>`).join('')}
+  ${destaques.map(([id,url,nome,acao])=>`<a href="/${url}">${['sombra','vento'].includes(id)?`<img class="arte" width="80" height="56" src="/thumb/${id}-com.webp" alt="">`:arte(id)}<span><strong>${nome}</strong>${acao}</span>${icon('next')}</a>`).join('')}
 </div></section>`;
 export const livrosEngenharia=`<section class="livros-home" aria-label="${l('Architecture, engineering books & AI skills','Livros de arquitetura e Agent Skills')}">
   <div class="livros-topo"><h2>${l('Engineering books & AI Agent Skills','Livros de engenharia e Agent Skills')}</h2><a href="/livros">${l('All 4 books & tracks →','Todos os 4 livros e trilhas →')}</a></div>
@@ -59,7 +63,7 @@ export const livrosEngenharia=`<section class="livros-home" aria-label="${l('Arc
       <span class="mu">${LIVRO_ENGINE.autor} · ${l('Memory allocators, CPU caches, streaming, Job Systems, Rendering Pipeline, collision, audio & World Chunks.','Alocadores de memória, cache de CPU, streaming, Job Systems, Rendering Pipeline, colisão, áudio e World Chunks.')}</span>
     </a>
     <a class="livro-cartao" href="/skills">
-      <span class="livro-tag">${l('36 skills · agentskills.io','36 skills · agentskills.io')}</span>
+      <span class="livro-tag">${l('44 skills · agentskills.io','44 skills · agentskills.io')}</span>
       <strong>${l('Agent Skills & llms.txt','Agent Skills e llms.txt')}</strong>
       <span class="mu">${l('Downloadable SKILL.md files for Claude Code, Codex, Cursor & Antigravity — with checklists, LLM gotchas & SVG diagrams.','Arquivos SKILL.md prontos para Claude Code, Codex, Cursor e Antigravity — com checklists, armadilhas e diagramas SVG.')}</span>
     </a>

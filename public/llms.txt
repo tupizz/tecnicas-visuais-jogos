@@ -1,13 +1,13 @@
 # Game Development Library
 
-> Bilingual open reference for game graphics, engine architecture, programming patterns, game feel, and 36 installable agentskills.io Agent Skills.
+> Bilingual open reference for game graphics, engine architecture, programming patterns, game feel, and 44 installable agentskills.io Agent Skills.
 > Every skill, book chapter, visual technique, and glossary entry is available in clean Markdown with zero HTML chrome.
 
 ## Full Digest & Machine Catalogs
 
 - [Complete Markdown digest (all books, skills, techniques & glossary)](https://tecnicas-visuais-jogos.vercel.app/llms-full.txt): Single-file knowledge corpus
-- [Agent Skills JSON manifest](https://tecnicas-visuais-jogos.vercel.app/skills/manifest.json): Machine-readable metadata for all 36 skills
-- [Agent Skills Markdown index](https://tecnicas-visuais-jogos.vercel.app/skills.md): All 36 skills grouped by book
+- [Agent Skills JSON manifest](https://tecnicas-visuais-jogos.vercel.app/skills/manifest.json): Machine-readable metadata for all 44 skills
+- [Agent Skills Markdown index](https://tecnicas-visuais-jogos.vercel.app/skills.md): All 44 skills grouped by book
 - [Frame Budget & Diagnostics Reference](https://tecnicas-visuais-jogos.vercel.app/orcamento.md): Production FPS, draw-call, VRAM & symptom triage targets
 - [Global Search Index JSON](https://tecnicas-visuais-jogos.vercel.app/search-index.json): Structured index of all 240+ techniques, skills, books, labs & prompts
 
@@ -41,7 +41,7 @@
 - [object-pool-zero-alloc](https://tecnicas-visuais-jogos.vercel.app/skills/object-pool-zero-alloc/SKILL.md): Object Pool & Zero-Allocation Hot Loops (Ch. 19, pp. 311-324) — [chapter reference](https://tecnicas-visuais-jogos.vercel.app/skills/object-pool-zero-alloc/references/chapter.md)
 - [spatial-partition-indexing](https://tecnicas-visuais-jogos.vercel.app/skills/spatial-partition-indexing/SKILL.md): Spatial Partitioning (Grid, Quadtree, Octree & BVH) (Ch. 20, pp. 325-341) — [chapter reference](https://tecnicas-visuais-jogos.vercel.app/skills/spatial-partition-indexing/references/chapter.md)
 
-## Agent Skills — Game Engine Architecture (16 SKILL.md files)
+## Agent Skills — Game Engine Architecture (16 chapter + 8 deep-dive SKILL.md files)
 
 - [runtime-engine-layers](https://tecnicas-visuais-jogos.vercel.app/skills/runtime-engine-layers/SKILL.md): Layered Runtime Engine Stack & Offline Asset Boundary (Ch. 1, pp. 3-62) — [chapter reference](https://tecnicas-visuais-jogos.vercel.app/skills/runtime-engine-layers/references/chapter.md)
 - [profiling-benchmarking-discipline](https://tecnicas-visuais-jogos.vercel.app/skills/profiling-benchmarking-discipline/SKILL.md): Scientific Profiling, Paired A/B Benchmarks & Leak Checks (Ch. 2, pp. 63-96) — [chapter reference](https://tecnicas-visuais-jogos.vercel.app/skills/profiling-benchmarking-discipline/references/chapter.md)
@@ -59,6 +59,14 @@
 - [world-chunks-data-driven](https://tecnicas-visuais-jogos.vercel.app/skills/world-chunks-data-driven/SKILL.md): World Chunk Anatomy & Tool-vs-Runtime Data Schemas (Ch. 14, pp. 847-868) — [chapter reference](https://tecnicas-visuais-jogos.vercel.app/skills/world-chunks-data-driven/references/chapter.md)
 - [world-streaming-handles-updates](https://tecnicas-visuais-jogos.vercel.app/skills/world-streaming-handles-updates/SKILL.md): Seamless World Streaming, Generation Handles & LSR Rings (Ch. 15, pp. 869-978) — [chapter reference](https://tecnicas-visuais-jogos.vercel.app/skills/world-streaming-handles-updates/references/chapter.md)
 - [camera-feel-multiplayer-loop](https://tecnicas-visuais-jogos.vercel.app/skills/camera-feel-multiplayer-loop/SKILL.md): Camera Controllers, Anti-Clip Sweeps & Multiplayer Sync (Ch. 16, pp. 981-986) — [chapter reference](https://tecnicas-visuais-jogos.vercel.app/skills/camera-feel-multiplayer-loop/references/chapter.md)
+- [large-world-floating-origin](https://tecnicas-visuais-jogos.vercel.app/skills/large-world-floating-origin/SKILL.md): Large-World Floating Origin & 64-Bit Clocks (Deep-Dive · Ch. 3, pp. 97-164) — [chapter reference](https://tecnicas-visuais-jogos.vercel.app/skills/large-world-floating-origin/references/chapter.md)
+- [occlusion-visibility-culling](https://tecnicas-visuais-jogos.vercel.app/skills/occlusion-visibility-culling/SKILL.md): Occlusion Culling, PVS/Portals & 64-Bit Render Sort Keys (Deep-Dive · Ch. 10, pp. 443-542) — [chapter reference](https://tecnicas-visuais-jogos.vercel.app/skills/occlusion-visibility-culling/references/chapter.md)
+- [pbr-linear-shadows-lighting](https://tecnicas-visuais-jogos.vercel.app/skills/pbr-linear-shadows-lighting/SKILL.md): Linear PBR Workflow, TBN Normals & Texel-Snapped CSM Shadows (Deep-Dive · Ch. 10, pp. 443-542) — [chapter reference](https://tecnicas-visuais-jogos.vercel.app/skills/pbr-linear-shadows-lighting/references/chapter.md)
+- [animation-blend-trees-ik](https://tecnicas-visuais-jogos.vercel.app/skills/animation-blend-trees-ik/SKILL.md): Blend Trees, Phase Sync, Additive Aim, Root Motion & 2-Bone IK (Deep-Dive · Ch. 11, pp. 543-646) — [chapter reference](https://tecnicas-visuais-jogos.vercel.app/skills/animation-blend-trees-ik/references/chapter.md)
+- [rigid-body-integrators-constraints](https://tecnicas-visuais-jogos.vercel.app/skills/rigid-body-integrators-constraints/SKILL.md): Physics Integrators, Inertia Tensor, PGS Solvers & Edge Welding (Deep-Dive · Ch. 12, pp. 647-742) — [chapter reference](https://tecnicas-visuais-jogos.vercel.app/skills/rigid-body-integrators-constraints/references/chapter.md)
+- [acoustic-portals-dialog-music](https://tecnicas-visuais-jogos.vercel.app/skills/acoustic-portals-dialog-music/SKILL.md): Constant-Power Pan, Acoustic Portals, Dialog & Interactive Music (Deep-Dive · Ch. 13, pp. 743-844) — [chapter reference](https://tecnicas-visuais-jogos.vercel.app/skills/acoustic-portals-dialog-music/references/chapter.md)
+- [save-games-phased-updates](https://tecnicas-visuais-jogos.vercel.app/skills/save-games-phased-updates/SKILL.md): Versioned Save Games & Phased/Bucketed Updates (0-Frame Lag) (Deep-Dive · Ch. 15, pp. 869-978) — [chapter reference](https://tecnicas-visuais-jogos.vercel.app/skills/save-games-phased-updates/references/chapter.md)
+- [multiplayer-prediction-lag-comp](https://tecnicas-visuais-jogos.vercel.app/skills/multiplayer-prediction-lag-comp/SKILL.md): Multiplayer Netcode: Prediction, Reconciliation & Lag Comp (Deep-Dive · Ch. 16, pp. 981-986) — [chapter reference](https://tecnicas-visuais-jogos.vercel.app/skills/multiplayer-prediction-lag-comp/references/chapter.md)
 
 ## Visual Techniques (59 Markdown pages)
 

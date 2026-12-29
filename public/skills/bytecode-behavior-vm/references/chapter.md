@@ -9,26 +9,31 @@
 
 ## Core intent
 
-Give behavior the flexibility of data by encoding it as compact instructions executed by a lightweight sandboxed virtual machine.
+Give behavior the flexibility of data by encoding it as compact instructions executed by a lightweight, safe, sandboxed virtual machine.
 
 ## How it works in practice
 
-Define a small instruction set (`OP_ADD`, `OP_PLAY_SOUND`, `OP_DAMAGE`) stored in a contiguous byte array.
+Whereas the classic GoF Interpreter builds pointer-heavy AST object trees that thrash CPU caches, Bytecode flattens behavior into a dense linear byte array (`Uint8Array`) streamed sequentially.
 
-A stack-based VM reads opcodes sequentially, pops operands, executes safe engine primitives and pushes results.
+A stack-based VM reads opcodes in order, pops operands, invokes safe engine primitives (`OP_ADD`, `OP_PLAY_SOUND`, `OP_DAMAGE`) and pushes results — running inside a strict sandbox with an instruction cap ("gas limit") against infinite loops.
 
-Because bytecode is dense, linear in memory and sandboxed, it outperforms tree-walking interpreters and lets designers ship rules or spells without recompiling native code.
+For stack values, Nystrom compares three representations: (1) single uniform type (all `int` or `double` — simplest), (2) a **tagged union** `{ type, union { int, double, str } }` for mixed types, and (3) NaN-boxing in full scripting VMs.
+
+A practical instruction set spans 4 groups: literals/stack ops, arithmetic/comparisons, conditional jumps (`JMP`/`JZ`) and domain primitives — always emitted by a visual node editor or text compiler, never hand-assembled.
 
 ## Structure & flow
 
 ```text
 Data:     [OP_LITERAL, 10, OP_GET_HP, OP_ADD, OP_SET_HP]
-Stack VM: push(10) ─> push(hp) ─> push(10+hp) ─> apply()
+Stack VM (gas cap 256): push(10) ─> push(hp) ─> push(10+hp) ─> apply()
+
+Typed stack value (Tagged Union):
+  struct Value { ValueType type; union { int i; double d; const char* s; }; }
 ```
 
 ## When to use
 
-Games requiring designer-authored or modded composable behaviors (spells, card rules, safe sandboxes) where embedding Lua is too heavy.
+Games requiring designer-authored, modded or AI-authored composable behaviors (spells, card rules, safe sandboxes) where embedding Lua is too heavy.
 
 ## When to avoid & pitfalls
 
@@ -38,13 +43,21 @@ Most Web/JS projects (where the runtime already has a JIT) or cases where simple
 
 ### Stack VM or register VM?
 
-Stack VMs are much simpler to write and emit smaller bytecode; register VMs execute fewer instructions per expression.
+Stack VMs are much simpler to write and emit smaller bytecode; register VMs (like Lua 5+) execute fewer instructions per expression.
+
+### How are values represented on the stack?
+
+Stick to one numeric type (`double`/`int32`) if your domain allows; add a tagged union when you need mixed strings, booleans and entity handles.
+
+### Which instructions should you expose?
+
+Only high-level game primitives plus basic math and bounded jumps; never expose raw pointers or unrestricted allocation.
 
 ### How is bytecode authored?
 
-Never hand-edit bytes: build a small visual node graph or text compiler that validates errors before emitting bytecode.
+Build a small visual node graph or text compiler that catches syntax and type errors before emitting bytes.
 
 ## Cost & verification
 
-- **Cost / trade-off:** Fast linear cache execution, but high tooling cost for compiler, debugger and error diagnostics.
-- **How to verify:** Confirm a simple data table (Type Object) cannot solve the problem before investing in a custom VM.
+- **Cost / trade-off:** Fast linear cache execution and full sandboxing, but high tooling cost for compiler, debugger and error diagnostics.
+- **How to verify:** Confirm a simple Type Object table or Lua cannot solve the problem first; if you ship a VM, fuzz-test 1,000 random programs against crashes and infinite loops.

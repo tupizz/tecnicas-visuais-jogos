@@ -9,41 +9,54 @@
 
 ## Chapter summary
 
-Explains how to abstract keyboards, mice, touchscreens and gamepads into logical actions with dead zones, smoothing, gesture/sequence detection and input contexts.
+Explains how to abstract keyboards, mice, touchscreens, accelerometers and gamepads into clean logical actions covering polling vs. interrupts, radial dead zones, signal filtering, chords/combos, multiplayer pads and context stacks.
 
 ## Section map & key mechanics
 
-### 8.1-8.4 — Device kinds, polling vs. events & outputs
+### 8.1-8.2 — HID kinds & interfacing (Polling vs. Interrupts)
 
-Digital buttons, analog axes, pointers/touch and haptic feedback.
+Separates per-frame *polling* (current analog stick/key state) from *interrupt-driven* events (brief taps, clicks, wireless disconnects) that must be latched so they never vanish between frames.
 
-### 8.5 — Game engine HID architecture
+### 8.3-8.4 — Inputs (digital, analog, relative, sensors) & Haptic outputs
 
-**Scaled radial dead zones** (beating naive axial dead zones on analog sticks and eliminating micro-jitter on touch taps), framerate-independent exponential smoothing (`1 - exp(-k*dt)`), edge detection (`down`/`wasDown`/`wentDown`/`wentUp`), **chords and sequences**, **physical-to-logical action mapping** and **input context stacks** (menu vs. walking vs. inspection).
+Digital buttons, absolute analog axes (sticks/triggers), relative axes (mouse/trackpad), accelerometers/gyros and haptic outputs (low/high rumble and force-feedback).
 
-### 8.6 — HID in practice
+### 8.5.1-8.5.3 — Dead Zones (Axial vs. Scaled Radial) & Analog Filtering
 
-Selectively disabling input during transitions, framerate-independent look sensitivity and honoring `prefers-reduced-motion`.
+Explains why axial dead zones create clunky cardinal snapping; a **Scaled Radial Dead Zone** smoothly remaps magnitude from `dz..1` onto `0..1`. Adds **low-pass filtering** (moving average or `1 - exp(-k*dt)` smoothing) to kill jitter without sluggish lag.
+
+### 8.5.4 — Edges, Chords & Sequences / Combos
+
+Tracks 4 states (`down`, `wasDown`, `wentDown`, `wentUp`), detects **chords** (simultaneous buttons with a forgiving ~50 ms tolerance window) and **sequences/combos/gestures** via a ring buffer of timestamped inputs (e.g. quarter-circle + punch).
+
+### 8.5.5-8.6 — Multiple Players, Remapping, Contexts & Disabling Input
+
+Manages multiple local controllers (including clean pause on wireless disconnect!), physical-to-logical remapping, **input context stacks** (Modal > Inspect > Walk > Aerial), selective cutscene disabling and honoring `prefers-reduced-motion`.
 
 ## Architecture & data flow
 
 ```text
 Hardware (Keyboard / Mouse / Touch / Gamepad)
-   ─> Normalization & Dead Zone (e.g. drag > 8px != tap)
-   ─> Active Context (Walk / Orbit / Inspect)
-   ─> Logical Action (Move, Look, Pick, Back)
+   ─> Scaled Radial Dead Zone + Low-Pass Filter (1 - exp(-k*dt))
+   ─> Edge / Chord / Combo Sequence Ring Buffer
+   ─> Input Context Stack (Modal > Inspect > Walk > Aerial)
+   ─> Logical Action (Move, Look, Jump, Pick, Back)
 ```
 
 ## Key engineering decisions
 
 ### Tap vs. drag on touchscreens
 
-Combine a distance threshold (<= 8 px) and duration cap (<= 600 ms) to separate selection taps from camera drags, clearing state on `pointercancel`.
+Combine a distance threshold (<= 8 px) and duration cap (<= 600 ms) to separate selection taps from camera drags, clearing state on `pointercancel` and window `blur`.
 
-### Input contexts
+### Framerate-independent smoothing
 
-Scope key/gesture bindings to the active mode so `Escape`, arrows or taps never trigger conflicting actions across layers.
+Never write `x = lerp(x, target, 0.1)` (runs 2x faster at 120 Hz than 60 Hz); always use `alpha = 1 - Math.exp(-speed * dt)`.
+
+### How do you never drop brief clicks under fixed timesteps?
+
+Latch interrupt `wentDown` edges until the next fixed simulation step consumes them (and add 80-120 ms input buffering for jumps/attacks).
 
 ## Common pitfalls
 
-Hardcoding raw key codes inside camera/character logic, or dropping brief button presses that occur between two fixed physics steps.
+Hardcoding raw key codes inside camera/character logic, using axial dead zones, forgetting `blur`/`pointercancel` (permanently stuck keys) or letting look sensitivity vary between 60 and 120 Hz.

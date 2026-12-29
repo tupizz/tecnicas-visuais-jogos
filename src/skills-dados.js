@@ -1,6 +1,6 @@
-// Complete catalog of 36 shareable, agentskills.io-compliant Agent Skills
-// distilled from "Game Programming Patterns" (20 chapters) and
-// "Game Engine Architecture, 2nd Ed." (16 chapters).
+// Complete catalog of 44 shareable, agentskills.io-compliant Agent Skills
+// distilled from "Game Programming Patterns" (20 chapter skills) and
+// "Game Engine Architecture, 2nd Ed." (16 chapter skills + 8 deep-dive specialty skills).
 // Every entry strictly follows https://agentskills.io/skill-creation/best-practices:
 // - Intent-driven trigger description (what + when to use)
 // - Defaults over menus (calibrated control)
@@ -1042,7 +1042,257 @@ Multiplayer loop: Local Input -> Predict (0ms) + Send(seq) -> Server Ack(seq, st
     validation: 'Sweep camera through tight corners (0 wall clipping), test transitions across 30/60/120 Hz, and in networked games simulate 120 ms RTT + 3% packet loss to confirm smooth reconciliation.',
     aiEraTip: 'Even a 60 FPS engine feels amateur without proper camera damping and anti-clip; this skill bakes AAA camera polish in from day one.',
   },
+
+  // ═══════════════════════════════════════════════════════════════
+  // DEEP-DIVE SPECIALTY SKILLS FROM GEA 100-PAGE CHAPTERS (8 SKILLS)
+  // ═══════════════════════════════════════════════════════════════
+  {
+    name: 'large-world-floating-origin',
+    book: 'engine',
+    chapterId: 'engenharia-cache',
+    specialty: true,
+    diagramId: 'large-world-floating-origin',
+    domain: 'space',
+    title: 'Large-World Floating Origin & 64-Bit Clocks',
+    titlePt: 'Origem Flutuante em Mundos Grandes e Relógios 64-Bit',
+    description: 'Eliminate distant IEEE-754 float32 vertex/shadow jitter in large worlds (> 4-8 km) and sub-millisecond float32 clock drift in long sessions. Use when building cities, open worlds, flight/space sims, or long-running servers where distant meshes wobble or animations stutter after hours.',
+    defaultRule: 'Store authoritative world coordinates in `float64` (or integer sector ID + local `float32` offset), render camera-relative (`posWorld - cameraWorld`) before casting to `float32` for GPU shaders, and store game clocks as 64-bit integer hardware ticks.',
+    checklist: [
+      'Audit all world-space positions: any world spanning > 4 km from `(0, 0, 0)` loses sub-millimeter precision in `float32` (23-bit mantissa).',
+      'Represent authoritative positions as `float64` or `(sectorX: Int32, sectorZ: Int32, localX: Float32, localZ: Float32)`.',
+      'Shift the rendering origin to the camera (camera-relative rendering: `modelViewPos = float32(objWorld64 - camWorld64)`) on the CPU before uploading matrices to the GPU.',
+      'Re-center physics/streaming origin whenever the player travels > 2 km from the current local origin ("floating origin shift").',
+      'Store all accumulated simulation/real-time clocks as 64-bit integer ticks (microseconds or BigInt), converting only small per-frame `dt` deltas to `float32`.',
+    ],
+    blueprint: `// Camera-relative rendering kills 10 km vertex & shadow wobble:
+const relX = objWorld64.x - camWorld64.x; // computed in Float64 on CPU!
+const relZ = objWorld64.z - camWorld64.z; // near 0 -> full 23-bit Float32 precision on GPU!
+// Clock safety: int64_t ticks += deltaTicks; float dt = deltaTicks * tickPeriod;`,
+    gotchas: [
+      'Sending `x = 120000.0` directly into a `Float32` vertex shader leaves ~1 cm quantization steps, making walls, shadows and UI markers violently jitter as the camera rotates.',
+      'Accumulating `elapsedSeconds += dt` inside a `float32` shader uniform or C++ `float` degrades animation/wave shaders into choppy steps after just a few hours.',
+      'Shifting the floating origin without also shifting active particle systems, shadow cascade bounds and physics islands tears visuals for one frame.',
+    ],
+    validation: 'Place the camera at `(50000, 2, 50000)` and `(0, 2, 0)`, compare fine bevel/shadow stability pixel-by-pixel, and simulate a 24-hour clock offset to verify smooth `dt` and shader waves.',
+    aiEraTip: 'LLMs default to raw single-precision world coordinates and float elapsed timers — this skill prevents invisible bugs that only explode when a map grows past one block.',
+  },
+  {
+    name: 'occlusion-visibility-culling',
+    book: 'engine',
+    chapterId: 'motor-renderizacao',
+    specialty: true,
+    diagramId: 'occlusion-visibility-culling',
+    domain: 'rendering',
+    title: 'Occlusion Culling, PVS/Portals & 64-Bit Render Sort Keys',
+    titlePt: 'Occlusion Culling, Portais/PVS e Chaves de Ordenação 64-Bit',
+    description: 'Cut GPU overdraw and draw-state switches by layering Frustum Culling, Portal/PVS/Horizon/Hi-Z Occlusion Culling, packed 64-bit state+depth sort keys, and front-to-back opaque submission. Use when dense streets, interiors, or forests submit > 50% hidden triangles to the GPU.',
+    defaultRule: 'Pair spatial frustum culling with environment-matched occlusion culling (Portals/PVS indoors, 2D Horizon/Antiportals in cities, Hi-Z on GPU), sort draw commands via a single 64-bit key (`layer | shader | material | depth`), and keep visibility trees separate from gameplay hierarchies.',
+    checklist: [
+      'Measure real overdraw first: capture visible triangles vs. submitted triangles from a street/corridor view (urban views routinely waste 80-90% behind the first wall!).',
+      'Pick the right occlusion method: Portals/Cells for interiors, Precomputed PVS for static maps, CPU FOV-scoped Horizon/Antiportals for cities, or GPU Hi-Z depth pyramid for dynamic worlds.',
+      'Build a packed 64-bit sort key per draw item (`[pass:4][translucency:2][shader:12][material:16][depth:30]`) — front-to-back for opaques (Early-Z win), back-to-front for transparents.',
+      'Separate visibility structures (Grid/BVH/Octree) from your gameplay/transform Scene Graph (GEA Section 10.2.8.5).',
+      'Verify occlusion culling with a detached free debug camera to prove zero popping on fast camera turns.',
+    ],
+    blueprint: `64-bit Sort Key (single radix/int sort handles passes, state & Early-Z!):
+  Opaque:      [ pass | 0 | shaderId | materialId | depthFrontToBack ]
+  Transparent: [ pass | 1 | depthBackToFront      | shaderId | matId ]`,
+    gotchas: [
+      'Rebuilding a full 360-degree CPU occlusion horizon every frame burns 3+ ms when you only need the camera FOV and can skip rebuilds while rotating in place (Dirty Flag).',
+      'Using GPU Hardware Occlusion Queries naively without predication causes 1-frame pop-in when turning quickly around corners.',
+      'Sorting transparents by object pivot alone still glitches on overlapping large meshes; split or use Order-Independent Transparency / dithering where needed.',
+    ],
+    validation: 'Audit street/corridor camera views and confirm occluded triangle submission drops >= 50%, state switches drop via 64-bit sort keys, and detached debug camera shows zero false culling.',
+    aiEraTip: 'Gives AI agents the exact AAA visibility toolkit from Gregory Section 10.2.8 instead of relying on frustum culling alone.',
+  },
+  {
+    name: 'pbr-linear-shadows-lighting',
+    book: 'engine',
+    chapterId: 'motor-renderizacao',
+    specialty: true,
+    diagramId: 'pbr-linear-shadows-lighting',
+    domain: 'rendering',
+    title: 'Linear PBR Workflow, TBN Normals & Texel-Snapped CSM Shadows',
+    titlePt: 'Fluxo Linear PBR, Normais TBN e Sombras CSM sem Tremor',
+    description: 'Implement physically consistent lighting and artifact-free shadows: strict linear-space shading with single final sRGB encode, Tangent-Space TBN normal mapping, Cook-Torrance PBR + IBL, and Cascaded Shadow Maps with texel snapping and balanced acne/peter-panning bias. Use when lighting looks muddy, shiny metals look plastic, or shadows swim and flicker.',
+    defaultRule: 'Decode sRGB color textures to linear on sample, keep normal/roughness/metallic/AO maps strictly linear (never sRGB!), shade Cook-Torrance PBR + IBL in HDR linear space, snap Cascaded Shadow Map projections to whole texel increments, and apply ACES tone mapping + sRGB encode once at the final pass.',
+    checklist: [
+      'Verify texture color spaces: Albedo/Emissive = `sRGB` decoded to linear; Normal/Roughness/Metallic/AO/Height = `Linear` (never gamma-decoded!).',
+      'Validate Tangent-Space TBN normal maps (orthogonal tangent/bitangent/normal, consistent OpenGL `+Y` vs. DirectX `-Y` green channel convention).',
+      'Compute energy-conserving PBR (GGX NDF, Smith Geometry, Schlick Fresnel) plus split-sum IBL (irradiance + roughness-mip specular cubemap + BRDF LUT) in HDR linear buffers.',
+      'Eliminate CSM artifacts: apply slope-scaled + normal-offset bias (stops shadow acne without peter-panning) and snap each cascade center to integer texel steps in light space (stops shadow swimming!).',
+      'Apply filmic tone mapping (ACES) and encode linear -> sRGB exactly once at output.',
+    ],
+    blueprint: `Texture Space Gate:
+  Albedo / Emissive -> sRGB -> decode to Linear -> HDR PBR + IBL + CSM -> ACES -> sRGB (1x!)
+  Normal / Roughness / Metal / AO -> RAW Linear (0 gamma conversion!)
+CSM Texel Snap:
+  lightOrigin.xy = floor(lightOrigin.xy / texelSizeWorld) * texelSizeWorld;`,
+    gotchas: [
+      'Marking a Normal or Roughness map as `SRGBColorSpace` shifts normals off-axis and ruins material roughness across the entire scene.',
+      'Double gamma-encoding (converting to sRGB in both lighting shader and post-processing) washes out every shadow into milky grey.',
+      'Moving a directional shadow camera smoothly in world space without texel snapping makes every shadow edge shimmer continuously as the player walks.',
+    ],
+    validation: 'Inspect a reference Macbeth/clay + chrome/rough sphere calibration scene under walking camera motion: verify zero shadow swimming, zero acne/peter-panning and accurate mid-grey linear reflectance.',
+    aiEraTip: 'Fixes the #1 reason AI-generated 3D scenes look "plastic" or flicker on shadows — wrong color-space tags and unsnapped shadow frustums.',
+  },
+  {
+    name: 'animation-blend-trees-ik',
+    book: 'engine',
+    chapterId: 'sistema-animacao',
+    specialty: true,
+    diagramId: 'animation-blend-trees-ik',
+    domain: 'loops',
+    title: 'Blend Trees, Phase Sync, Additive Aim, Root Motion & 2-Bone IK',
+    titlePt: 'Blend Trees, Sincronização de Fase, Aditivo, Root Motion e IK',
+    description: 'Build natural, skate-free character locomotion and upper-body actions using normalized phase sync (`u in [0,1]`), 1D/2D Delaunay Blend Spaces, Masked vs. Additive (`D = S * R^-1`) layers, Root Motion extraction, Transition Matrices, and 2-bone IK foot locking. Use when character feet slide, walk-to-run blends look broken, or aiming overrides locomotion.',
+    defaultRule: 'Synchronize locomotion cycles via normalized phase `u in [0, 1]`, separate full-body locomotion (Blend Space + Root Motion) from upper-body actions (Masked or Additive layers), organize transitions via an explicit Transition Matrix, and lock feet to slopes post-blend with 2-bone analytic IK.',
+    checklist: [
+      'Synchronize walk/jog/run clips in 1D/2D Delaunay Blend Spaces using normalized phase `u in [0, 1]` and sync markers (left-foot-down, right-foot-down).',
+      'Pick the right layering math: **Masked Partial Blending** to replace upper body (reloading) vs. **Additive Blending (`D = S * R^-1`)** to layer breathing, recoil, or aim offsets on top of base motion.',
+      'Use **Root Motion Extraction** (subtracting root-bone delta from the pose and feeding it into the character controller) whenever grounded foot contact matters.',
+      'Organize N x N clip transitions with a **Transition Matrix** specifying cross-fade duration, ease curve and sync mode (smooth vs. frozen).',
+      'Run 2-bone analytic IK post-blend to plant feet onto uneven stairs/slopes and register hands onto doors/weapons.',
+    ],
+    blueprint: `Locomotion Blend Space (phase-synced u)
+  + Masked Upper-Body Layer (reload/carry)
+  + Additive Layer (D = S * R^-1: aim/look-at/flinch)
+  -> Root Motion Delta -> Character Capsule -> Post-Blend 2-Bone Foot IK`,
+    gotchas: [
+      'Blending a 1.0 s walk cycle with a 0.6 s run cycle using raw local seconds causes the legs to cross and jitter mid-blend — always normalize phase!',
+      'Stacking two strong additive clips (e.g. heavy recoil + extreme lean) can bend joints past anatomical limits; clamp additive weights.',
+      'Applying foot IK BEFORE blending or before character-controller ground snap puts feet floating in mid-air or sunk into stairs.',
+    ],
+    validation: 'Walk, turn and sprint across stairs and slopes while aiming: verify zero foot sliding, synchronized stride transitions, clean aim layering and exact stair foot contact.',
+    aiEraTip: 'Distills 60 pages of Gregory Ch. 11 into an actionable locomotion blueprint that elevates stiff prototypes to AAA character feel.',
+  },
+  {
+    name: 'rigid-body-integrators-constraints',
+    book: 'engine',
+    chapterId: 'colisao-fisica',
+    specialty: true,
+    diagramId: 'rigid-body-integrators-constraints',
+    domain: 'space',
+    title: 'Physics Integrators, Inertia Tensor, PGS Solvers & Edge Welding',
+    titlePt: 'Integradores Físicos, Tensor de Inércia, Solvers PGS e Welding',
+    description: 'Build or tune stable rigid-body physics and crisp kinematic character controllers: Symplectic Euler vs. Verlet vs. RK4, 3D Inertia Tensor rotation (`I_world = R * I_body * R^T`), Sequential Impulse/PGS + Baumgarte stabilization, Edge Welding, and collide-and-slide capsules. Use when physics stacks explode, crates snag on flat floors, or characters feel floaty.',
+    defaultRule: 'Step rigid bodies with fixed-timestep **Symplectic Euler** (`v` before `p`), resolve contacts via Sequential Impulse / PGS + Baumgarte stabilization + Edge Welding + sleeping islands, and drive player characters with a **Kinematic Capsule Sweep** (never a raw rigid body).',
+    checklist: [
+      'Verify integration order: update velocities first (`v += a * dt`), THEN positions (`p += v * dt`) — never Explicit Euler.',
+      'Transform the 3x3 body-space Inertia Tensor into world space every step (`I_world = R * I_body * R^T`) before solving angular impulses.',
+      'Use impulse/constraint solvers (Sequential Impulse / PGS) with clamped Baumgarte penetration bias (`beta ~ 0.1-0.2`, slop `~0.01 m`) instead of stiff spring penalty forces.',
+      'Enable **Edge Welding** on static triangle meshes so sliding objects never catch invisible internal triangle edges on flat floors.',
+      'Implement player walking with a dedicated **Kinematic Capsule** (collide-and-slide sweeps, slope limit, step-up height and ground snapping) rather than fighting raw rigid-body torque/friction.',
+    ],
+    blueprint: `// Fixed-step Symplectic Euler + World Inertia Tensor:
+vel += (force * invMass) * FIXED_DT;
+omega += (R * invInertiaBody * R^T * torque) * FIXED_DT;
+pos += vel * FIXED_DT;
+quat = normalize(quat + 0.5 * FIXED_DT * quat(omega, 0) * quat);`,
+    gotchas: [
+      'Explicit Euler (`pos += vel*dt` first) continuously injects artificial energy into springs and stacked boxes until the entire pile explodes.',
+      'Sliding a box across a flat floor made of two triangles hits the internal shared diagonal edge and flips randomly without Edge Welding.',
+      'Putting the player in a raw dynamic rigid body causes sliding down gentle slopes, bouncing off stairs and unpredictable physics launch bugs.',
+    ],
+    validation: 'Stack 10 boxes for 60 seconds (must settle and enter sleep with 0 jitter), slide a crate across a multi-triangle floor (0 snags), and walk a capsule up/down 35-deg slopes and stairs cleanly.',
+    aiEraTip: 'Stops AI agents from writing unstable Explicit Euler physics or broken raw-rigid-body player controllers.',
+  },
+  {
+    name: 'acoustic-portals-dialog-music',
+    book: 'engine',
+    chapterId: 'sistema-audio',
+    specialty: true,
+    diagramId: 'acoustic-portals-dialog-music',
+    domain: 'loops',
+    title: 'Constant-Power Pan, Acoustic Portals, Dialog & Interactive Music',
+    titlePt: 'Pan de Potência Constante, Portais Acústicos, Diálogo e Música',
+    description: 'Upgrade basic 3D audio to studio-grade interactive acoustics: Constant-Power Pan Law (-3 dB center), Obstruction vs. Occlusion vs. Exclusion with Sound Portals, Mix Snapshots, context-sensitive Dialog Priority/Exclusivity, and vertical/horizontal Interactive Music. Use when soundscapes feel flat, dialog overlaps awkwardly, or music cuts abruptly.',
+    defaultRule: 'Pan stereo sources with Constant-Power (-3 dB center), distinguish Obstruction (dry LPF) from Occlusion (dry+wet LPF) via line-of-sight/Sound Portals, enforce per-character dialog exclusivity with priority rules, and transition music on beat boundaries or vertical stem layers.',
+    checklist: [
+      'Use the **Constant-Power Pan Law** (`gainL = cos(theta)`, `gainR = sin(theta)`, `-3 dB` center) so panning across center never drops perceived loudness.',
+      'Differentiate acoustic states: **Obstruction** (muffle direct dry path only, reverb stays), **Occlusion** (muffle dry + reverb across closed rooms) and **Sound Portals** (route indirect sound through open doorways).',
+      'Define **Mix Snapshots** (normal, pause, underwater, low-health, cinematic) that smoothly interpolate bus gains and low-pass filters over 150-500 ms.',
+      'Build a **Dialog Queue** enforcing per-speaker exclusivity (one actor never speaks two lines simultaneously), priority interruption (story > combat bark) and cooldown deduplication.',
+      'Structure **Interactive Music** with vertical stems (fade percussion/brass layers by tension) and horizontal bar-quantized transitions (switch segments strictly on musical beats/bars).',
+    ],
+    blueprint: `Acoustic State:  LOS clear -> Dry+Wet | Pillar -> Obstruction (Dry LPF) | Closed Room -> Occlusion (Dry+Wet LPF)
+Constant-Power:  angle = (pan + 1) * PI / 4;  gainL = cos(angle);  gainR = sin(angle); // -3 dB at pan=0!`,
+    gotchas: [
+      'Linear panning (`gainL = 1-t; gainR = t`) drops perceived volume by 3 dB at dead center, making orbiting sources audibly dip as they cross in front of the player.',
+      'Triggering combat barks without per-character exclusivity makes an NPC shout two overlapping lines out of the same mouth.',
+      'Hard-cutting music tracks immediately on combat state change sounds jarring — quantize horizontal transitions to the next bar or cross-fade vertical stems.',
+    ],
+    validation: 'Pan a test tone across -1..+1 (steady perceived loudness), walk through a doorway into a closed room (audible Obstruction -> Occlusion LPF shift), and fire 5 simultaneous dialog triggers verifying clean priority and 0 overlap.',
+    aiEraTip: 'Brings Naughty Dog’s acoustic craft from Gregory Ch. 13 directly into WebAudio, FMOD, Wwise and indie engines.',
+  },
+  {
+    name: 'save-games-phased-updates',
+    book: 'engine',
+    chapterId: 'gameplay-chunks',
+    specialty: true,
+    diagramId: 'save-games-phased-updates',
+    domain: 'streaming',
+    title: 'Versioned Save Games & Phased/Bucketed Updates (0-Frame Lag)',
+    titlePt: 'Saves Versionados e Updates em Fases/Baldes (Zero Lag de 1 Quadro)',
+    description: 'Design patch-proof Save Game systems (Checkpoints vs. Save Anywhere with schema versioning & handle remapping) and eliminate subtle one-frame-off attachment/camera lag via Phased Updates, Bucketed Updates, and Object State Caching. Use when implementing save/load or fixing cameras/weapons trailing 1 frame behind moving characters.',
+    defaultRule: 'Default to versioned **Checkpoints** (compact world deltas/flags); if shipping Save Anywhere, tag every save with a `schemaVersion` + migration chain and remap Handles cleanly. Eliminate 1-frame lag via **Phased + Bucketed Updates** (update parent vehicles/platforms in Bucket 0, riders/weapons in Bucket 1, Camera last).',
+    checklist: [
+      'Choose save granularity deliberately: **Checkpoints** (few KB, immune to mid-air/mid-script corrupt states) vs. **Save Anywhere** (full dynamic entity serialization + persistent GUID mapping).',
+      'Embed `schemaVersion` in every save header and write additive forward migration steps (`v1 -> v2 -> v3`) so game patches never corrupt player saves; write atomically (write temp -> checksum -> rename).',
+      'Order frame execution into explicit **Phases** (Pre-Physics -> Physics -> Post-Physics -> Animation -> Post-Anim -> Camera -> Render).',
+      'Split dependent gameplay objects into **Update Buckets** (Bucket 0: vehicles/moving platforms -> Bucket 1: passengers/attached weapons -> Bucket 2: camera) so children read current-frame parent transforms.',
+      'Where circular reads exist (AI querying neighbors), expose **Object State Caching** (frozen prior-tick snapshot) so results never depend on array iteration order.',
+    ],
+    blueprint: `Update Buckets (eliminates 1-frame camera & attachment jitter!):
+  Bucket 0: Moving Platforms & Vehicles
+  Bucket 1: Characters, Riders & Attached Weapons (reads Bucket 0!)
+  Bucket 2: Camera Controller (reads Bucket 1!)
+Save File: { magic, schemaVersion, checksum, checkpointId, worldFlags, remappedHandles }`,
+    gotchas: [
+      'Updating the camera or weapon BEFORE the player/vehicle moves makes held objects and cameras visibly jitter 1 frame behind at 60/120 Hz.',
+      'Serializing raw runtime array indices or memory pointers in a save file breaks immediately when chunks load in a different order or a patch adds a new archetype.',
+      'Overwriting a save file directly in-place without atomic swap + checksum risks permanently corrupting the player’s save on a crash or power loss.',
+    ],
+    validation: 'Test save/load round-trip across a simulated schema bump (`v1 -> v2`) with checksum corruption recovery, and attach a rider + camera to a high-speed platform verifying 0.0 mm single-frame lag.',
+    aiEraTip: 'Prevents the two hardest late-stage production bugs in AI-built games: broken saves after patches and mysterious 1-frame camera/attachment stutter.',
+  },
+  {
+    name: 'multiplayer-prediction-lag-comp',
+    book: 'engine',
+    chapterId: 'alem-do-motor',
+    specialty: true,
+    diagramId: 'multiplayer-prediction-lag-comp',
+    domain: 'loops',
+    title: 'Multiplayer Netcode: Prediction, Reconciliation & Lag Comp',
+    titlePt: 'Netcode Multiplayer: Predição, Reconciliação e Compensação de Lag',
+    description: 'Engineer responsive, cheat-resistant real-time multiplayer loops combining Client-Side Prediction, Server Reconciliation via numbered Command replay, Entity Interpolation for remote players, Server Lag Compensation (hitbox rewind), and delta-compressed snapshots (or deterministic Lockstep for RTS). Use when adding online multiplayer or fixing rubber-banding and laggy controls.',
+    defaultRule: 'Keep the server authoritative for action games: stamp every local Command with a monotonic `seq`, predict locally for 0 ms feel, replay unacked commands on server ack (Reconciliation), render remote players smoothly ~100 ms behind (Entity Interpolation), and rewind hitboxes server-side for hitscan validation.',
+    checklist: [
+      'Pick the right topology from GEA Ch. 7.7 / 16.1: **Authoritative Client-Server** for action/FPS/MMO vs. **Deterministic Lockstep** for high-unit-count RTS (1,000+ units).',
+      'Assign every local input Command a monotonic sequence number (`seq`), apply it immediately on the client (**Client-Side Prediction**) and buffer it in a pending history ring.',
+      'When an authoritative server snapshot arrives with `lastProcessedSeq`, discard acked commands, snap/blend to authoritative state and replay all buffered commands `> lastProcessedSeq` (**Server Reconciliation**).',
+      'Buffer remote player snapshots and render them ~2 snapshot intervals (~100 ms) in the past via smooth interpolation (**Entity Interpolation**) — avoid naive extrapolation jitter.',
+      'Quantize and delta-compress snapshots at the bit level (send only changed fields vs. last acked baseline) and keep a ~250 ms server hitbox history ring for fair **Lag Compensation**.',
+    ],
+    blueprint: `Client (0 ms local feel): Input(seq) -> Predict Local + Send(seq) -> Ack(seq_s, pos_s) -> Replay(seq_s+1..now)
+Remote Entities:          Snapshot Ring -> Render smoothly at (now - 100ms) [Entity Interpolation]
+Server Hit Validation:    Rewind target hitboxes to (shotTime - clientRTT/2) [Lag Compensation]`,
+    gotchas: [
+      'Waiting for server confirmation before moving the local player makes even 80 ms RTT feel unbearably sluggish.',
+      'Trusting client-reported positions or hit confirmations invites trivial speed/teleport hacks.',
+      'Sending full unquantized JSON world snapshots at 60 Hz blows past bandwidth budgets — quantize angles/positions, run 20-30 Hz snapshots and delta-compress against the last acked tick.',
+    ],
+    validation: 'Test under simulated `120 ms RTT + 30 ms jitter + 3% packet loss`: local movement feels 0 ms responsive, reconciliation causes zero visible rubber-banding on normal motion, and remote players move smoothly.',
+    aiEraTip: 'Stops LLMs from shipping naive "emit player.x over WebSocket" multiplayer that rubber-bands and breaks under real internet latency.',
+  },
 ];
 
 export const SKILLS_MAP = Object.fromEntries(SKILLS_DADOS.map(s => [s.name, s]));
-export const SKILL_BY_CHAPTER = Object.fromEntries(SKILLS_DADOS.map(s => [`${s.book}:${s.chapterId}`, s]));
+export const SKILL_BY_CHAPTER = Object.fromEntries(
+  SKILLS_DADOS.filter(s => !s.specialty).map(s => [`${s.book}:${s.chapterId}`, s])
+);
+export const SKILLS_BY_CHAPTER = SKILLS_DADOS.reduce((acc, s) => {
+  const k = `${s.book}:${s.chapterId}`;
+  (acc[k] ||= []).push(s);
+  return acc;
+}, {});

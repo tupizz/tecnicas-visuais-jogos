@@ -94,7 +94,7 @@ function verbete(t) {
   const id=t.pedido||t.fichas[0];
   return `<details id="${t.id}" data-area="${t.area}" data-outro="${outroTermo(t.id).nome}" data-chaves="${t.busca} ${outroTermo(t.id).busca}${termosMat.has(t.id)?' matsynth mat synth':''}">
     <summary><strong>${t.pt}</strong> <span>${t.en}</span></summary>
-    <div class="descricao"><span class="tipo">[ ${l('Teaching simulation','Simulação didática')} ]</span>
+    <div class="descricao"><span class="tipo">${l('Teaching simulation','Simulação didática')}</span>
     ${experimento(t.id,t.area)}
     <div class="conceito"><p>${t.definicao}</p><h3>${l('In the game','No jogo')}</h3><p>${t.exemplo}</p><h3>${l('How to check','Como conferir')}</h3><p>${t.teste}</p>
     ${livrosDoTermo(t.id)}

@@ -13,20 +13,23 @@ Allow a single entity to span multiple independent domains (input, physics, rend
 
 ## How it works in practice
 
-Instead of a 3,000-line monolithic `Player` class tangling physics, shaders, audio and controls, an entity becomes a thin container (or integer ID in ECS) wired to focused components.
+Instead of a 3,000-line monolithic `Bjorn` class tangling physics, shaders, audio and controls, an entity becomes a thin container wired to focused components (`Input`, `Physics`, `Graphics`).
 
-Each domain evolves in its own module and composes freely (a house can have rendering + collision + footstep material without AI).
+Each domain evolves in its own module and composes freely (a house can have rendering + collision + footstep material without AI; a ghost can have input + graphics without physics).
 
-Storing components of the same type in contiguous arrays per domain unites Component with Data Locality to form modern ECS.
+In the closing section ("No Bjorn at all?"), Nystrom reveals the leap that births modern **ECS**: if the container only holds pointers to components, the `GameObject` class can vanish entirely — an entity becomes just an **integer ID** indexing parallel per-domain component arrays!
+
+Storing components of the same type in contiguous arrays (uniting Component + Data Locality) delivers both clean decoupling and peak CPU cache throughput.
 
 ## Structure & flow
 
 ```text
-Entity #42
-  ├── TransformComponent (x, y, z, yaw)
-  ├── MeshComponent      (page, triangle range)
-  ├── CollisionComponent (AABB / layer)
-  └── AudioComponent     (surface footstep kind)
+Step 1 — Container with Components:
+  Entity #42 ──> { Transform, Mesh, Collision, Audio }
+
+Step 2 — "No Container" (ECS / Property-Centric):
+  Entity = integer 42 (just an ID!)
+  transforms[42]  ·  meshes[42]  ·  colliders[42]  ·  audios[42]
 ```
 
 ## When to use
@@ -39,9 +42,13 @@ Tiny homogeneous single-domain items (individual particles or bricks), where com
 
 ## Design decisions in the chapter
 
+### How does the object get its components?
+
+If the archetype is fixed, instantiate directly in the constructor (simpler); for data-driven composition, use a factory that reads component specs from an archetype file.
+
 ### How do components talk to each other?
 
-Three options: (1) shared state on the container (position/velocity), (2) direct reference when coupling is natural (render reads physics), or (3) lightweight messages for full independence.
+Three options: (1) shared state on the container (position/velocity), (2) direct reference when coupling is natural (render reads physics), or (3) lightweight messages (`send(msg)`) for full independence.
 
 ### Where should components live in memory?
 

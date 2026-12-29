@@ -34,7 +34,7 @@ const grupos=[
     ['engineering','/#engenharia',l('Game engineering','Engenharia de jogos'),l('Game engineering','Engenharia de jogos'),'61'],
   ]],
   [l('AI & Agents','IA e Agentes'),[
-    ['skills','/skills','Skills','Skills','36'],
+    ['skills','/skills','Skills','Skills','44'],
     ['prompts','/prompts','Prompts','Prompts','19'],
   ]],
 ];
@@ -64,7 +64,9 @@ const desenhos={
     <path fill="#fff0a3" d="M24 27l12-2 6-9 1 11 12 1-10 6-5 10-4-11Z"/>`,
   sorte:`<g transform="rotate(-17 40 28)"><rect x="20" y="10" width="40" height="40" rx="9" fill="#8368d6"/><rect x="20" y="6" width="40" height="38" rx="9" fill="#d3bfff"/>
     <g fill="#402b6d">${[[30,16],[50,16],[40,25],[30,34],[50,34]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="4"/>`).join('')}</g></g>`,
-  teste:`<circle cx="40" cy="28" r="21" fill="#ffbeba"/><circle cx="40" cy="28" r="14" fill="#b94b56"/><circle cx="40" cy="28" r="7" fill="#ffe0d4"/><path d="m40 28 23-22m-8 6V4m3 10h9" stroke="#fff" fill="none" stroke-width="3"/>`
+  teste:`<circle cx="40" cy="28" r="21" fill="#ffbeba"/><circle cx="40" cy="28" r="14" fill="#b94b56"/><circle cx="40" cy="28" r="7" fill="#ffe0d4"/><path d="m40 28 23-22m-8 6V4m3 10h9" stroke="#fff" fill="none" stroke-width="3"/>`,
+  hitches:`<path d="M6 27h68" stroke="#65e9ae" stroke-dasharray="3 3" stroke-width="1.5" opacity=".55"/><rect x="10" y="31" width="7" height="17" rx="2" fill="#3ec88f"/><rect x="20" y="29" width="7" height="19" rx="2" fill="#5ce8a8"/><rect x="30" y="33" width="7" height="15" rx="2" fill="#3ec88f"/><rect x="40" y="9" width="9" height="39" rx="2.5" fill="#ff7b6b"/><rect x="52" y="30" width="7" height="18" rx="2" fill="#5ce8a8"/><rect x="62" y="32" width="7" height="16" rx="2" fill="#3ec88f"/><circle cx="44.5" cy="9" r="3" fill="#ffd8c9"/>`,
+  vram:`<g fill="none" stroke-width="2"><rect x="11" y="13" width="38" height="30" rx="5" fill="#174d3d" stroke="#65e9ae"/><path d="M18 22h24M18 29h17M18 36h11" stroke="#a6f7d2" stroke-linecap="round"/><rect x="39" y="18" width="29" height="25" rx="5" fill="#216e57" stroke="#b9fce0"/><path d="M46 27h15M46 34h10" stroke="#ffffff" stroke-linecap="round"/></g>`
 };
 export const simbolos=`<svg width="0" height="0" class="simbolos" aria-hidden="true">${Object.entries(desenhos).map(([id,d])=>`<symbol id="art-${id}" viewBox="0 0 80 56">${d}</symbol>`).join('')}</svg>`;
 export const arte=id=>`<svg class="arte ${id}" width="80" height="56" aria-hidden="true"><use href="#art-${id}"/></svg>`;

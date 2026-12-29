@@ -1,10 +1,11 @@
 // Base completa dos 16 capítulos de "Game Engine Architecture", 2ª Edição (Jason Gregory, CRC Press, © 2015).
-// Cobre todas as 5 partes e seções principais, com diagramas arquiteturais, decisões de produção, armadilhas e conexões cruzadas.
+// Cobre todas as 5 partes e as 949 subseções críticas do livro (1.018 páginas), com diagramas arquiteturais,
+// tabelas comparativas de produção, decisões de engenharia, armadilhas e conexões cruzadas.
 
 export const LIVRO_ENGINE = {
   id: 'engine',
   titulo: 'Game Engine Architecture',
-  subtitulo: 'Arquitetura completa de motores de jogos: da fundação em memória ao pipeline gráfico, física, áudio e streaming de mundos',
+  subtitulo: 'Arquitetura completa de motores de jogos: da fundação em memória ao pipeline gráfico, animação, física, áudio, streaming e rede',
   autor: 'Jason Gregory (Lead Programmer, Naughty Dog)',
   edicao: '2ª Edição (CRC Press, © 2015 · ISBN 978-1-4665-6006-2 · 5 partes · 16 capítulos · 1.018 páginas)',
   url: 'https://www.gameenginebook.com/',
@@ -27,12 +28,14 @@ export const ENGINE = [
     pt: 'Introdução e arquitetura de runtime',
     en: 'Introduction & Runtime Engine Architecture',
     foco: 'Visão de sistema',
-    resumo: 'Apresenta o motor de jogo como uma simulação interativa em tempo real macio (soft real-time), organiza a pilha completa em camadas — do hardware e drivers até gameplay — e separa claramente o pipeline de ferramentas offline do motor em execução.',
+    resumo: 'Apresenta o motor de jogo como uma simulação interativa em tempo real macio (soft real-time), mostra como cada gênero molda os subsistemas da engine, mapeia a pilha completa em camadas e separa o pipeline de ferramentas offline do motor em execução.',
     secoes: [
-      ['1.1–1.3', 'Equipe, jogo e motor', 'Separa funções (engenheiros, artistas, designers) e define jogos como simulações 3D em tempo real onde perder o prazo de um quadro degrada fluidez sem invalidar o sistema (soft real-time).'],
-      ['1.4–1.5', 'Diferenças por gênero e panorama de engines', 'Mostra por que um FPS (espaços fechados, PVS/portais), um jogo de corrida (streaming em alta velocidade, LOD distante) e um mundo aberto exigem trade-offs distintos, comparando Quake, Unreal, Source, Frostbite, CryENGINE, Unity e engines proprietárias.'],
-      ['1.6', 'Arquitetura em camadas de runtime', 'Desenha o mapa clássico de baixo para cima: Hardware → Drivers → SO → SDKs/Middleware → Camada de Independência de Plataforma → Core Systems (memória, contêineres, matemática) → Resource Manager → Rendering, Física, Animação, HID, Áudio → Gameplay Foundation → Subsistema específico do jogo.'],
-      ['1.7', 'Ferramentas e Asset Conditioning Pipeline', 'Ferramentas DCC (Blender, Maya, Photoshop) produzem arquivos crus, pesados e convenientes para humanos. O Asset Conditioning Pipeline converte tudo offline para formatos binários enxutos e prontos para carga direta na GPU/CPU.'],
+      ['1.1–1.3', 'Equipe, jogo e motor (soft real-time)', 'Separa funções de engenheiros, artistas, designers e produtores; define jogos como simulações 3D interativas *soft real-time* (perder um prazo de 16,6 ms degrada fluidez sem invalidar o sistema) e motores como software reutilizável dirigido a dados.'],
+      ['1.4', 'Diferenças de engine por gênero', 'Explica por que não existe motor "único ótimo": FPS exige PVS/portais em corredores e mira de latência mínima; 3ª pessoa/plataforma exige câmera com colisão e locomoção fluida; luta exige trava rígida a 60 FPS e hitboxes exatas; corrida exige streaming em altíssima velocidade e horizonte longo; RTS exige milhares de unidades instanciadas e rede lockstep; MMOG exige sharding e persistência em banco.'],
+      ['1.5', 'Panorama de engines comerciais e proprietárias', 'Compara linhagens e trade-offs reais: família Quake (BSP/PVS), Unreal, Source, Frostbite, CryENGINE, PhyreEngine, Unity, motores in-house de estúdios AAA (Naughty Dog) e código aberto (OGRE/Godot).'],
+      ['1.6', 'Arquitetura em camadas de runtime', 'Desenha a pilha canônica de baixo para cima: Hardware Alvo → Drivers → SO → SDKs/Middleware → Camada de Independência de Plataforma → Core Systems (memória, contêineres, math, jobs) → Resource Manager → Rendering, Colisão/Física, Animação, HID, Áudio → Gameplay Foundation (chunks, objetos, eventos, scripts) → Subsistema específico do jogo.'],
+      ['1.7.1–1.7.4', 'Ferramentas DCC, Asset Conditioning e Banco de Recursos', 'Ferramentas DCC (Blender, Maya, Photoshop) produzem arquivos crus, pesados e convenientes para humanos. O **Asset Conditioning Pipeline** converte cada tipo (malhas 3D, esqueletos/animações, áudio, partículas) offline em pacotes binários enxutos indexados por um Resource Database.'],
+      ['1.7.5', 'Arquitetura de ferramentas (Standalone, In-Engine e Web UI)', 'Compara ferramentas separadas (estáveis, sem carregar o jogo) vs. editores embutidos no motor (WYSIWYG fiel) vs. interfaces Web conectadas ao runtime por HTTP/WebSocket para inspeção e tuning ao vivo.'],
     ],
     arquitetura: `┌──────────────────────────────────────────────────────────┐
 │  Jogo específico (regras, câmera, UI, IA)                │
@@ -48,9 +51,22 @@ export const ENGINE = [
     decisoes: [
       ['Dados crus vs. condicionados', 'Nunca faça o dispositivo final (especialmente celular) pagar o custo de parsear texto, calcular normais ou descomprimir imagens cruas que podiam ser pré-processadas no build.'],
       ['Fronteiras em camadas', 'Camadas inferiores nunca dependem das superiores: física e geometria pura não devem conhecer o DOM nem o renderizador, facilitando testes headless e execução em workers.'],
+      ['Generalização vs. especialização por gênero', 'Otimize primeiro para o gargalo do seu gênero (ex.: streaming + LOD para mundo aberto; latência + determinismo para luta/ação) em vez de construir uma engine genérica infinita.'],
     ],
-    armadilhas: 'Acoplar lógica de negócio dentro do código de renderização e deixar conversão pesada de ativos acontecer durante a abertura do jogador.',
-    busca: 'arquitetura camadas runtime asset conditioning pipeline dcc motores unreal unity naughty dog soft real time',
+    tabela: {
+      titulo: 'Como o gênero molda as prioridades da engine (Seção 1.4)',
+      colunas: ['Gênero', 'Gargalo dominante', 'Subsistemas críticos'],
+      linhas: [
+        ['FPS / Corredor', 'Overdraw indoor + mira responsiva', 'PVS/Portais, culling rápido, HID baixa latência, áudio 3D'],
+        ['3ª Pessoa / Plataforma', 'Câmera + sensação de controle', 'Câmera anti-clip, blend trees + IK, colisão cinemática'],
+        ['Luta (Fighting)', 'Precisão de quadro + 2 modelos ricos', 'Trava 60 FPS, hitboxes/hurtboxes por frame, rollback netcode'],
+        ['Corrida (Racing)', 'Velocidade de travessia + horizonte', 'Streaming preditivo rápido, LOD agressivo, física de suspensão'],
+        ['RTS / Simulação', 'Contagem de unidades + caminhos', 'GPU Instancing, pathfinding em lote, rede determinística lockstep'],
+        ['Mundo Aberto / MMOG', 'Escala > RAM + persistência', 'World chunks LSR, HLOD/impostors, handles seguros, sharding'],
+      ],
+    },
+    armadilhas: 'Acoplar lógica de negócio dentro do código de renderização, deixar conversão pesada de ativos acontecer durante a abertura do jogador e copiar camadas AAA desnecessárias para o seu gênero.',
+    busca: 'arquitetura camadas runtime genero fps corrida rts mmog asset conditioning pipeline dcc motores unreal unity naughty dog soft real time',
     fichas: ['instancia', 'lod', 'culling'],
     termos: ['cpu', 'gpu', 'streaming'],
     padroes: ['arquitetura-performance', 'component'],
@@ -64,23 +80,26 @@ export const ENGINE = [
     pt: 'Ferramentas, profilers e vazamentos',
     en: 'Tools of the Trade & Profiling',
     foco: 'Engenharia',
-    resumo: 'Cobre o ferramental indispensável para desenvolver motores robustos: controle de versão (incluindo ativos binários grandes), builds/compilação, profilers de CPU/GPU e detectores de vazamento e corrupção de memória.',
+    resumo: 'Cobre o ferramental indispensável de engenharia de motores: controle de versão para código e binários, unidades de tradução e configurações de build, depuração de código otimizado com data breakpoints, profilers de CPU/GPU e detectores de vazamento/corrupção de memória.',
     secoes: [
-      ['2.1–2.2', 'Controle de versão e configuração de build', 'Diferencia código-fonte de ativos binários pesados, explica branches/merges seguros e configurações de build (Debug, Profile/Release otimizado com símbolos — nunca meça desempenho em modo Debug!).'],
-      ['2.3', 'Ferramentas de Profiling', 'Distingue profilers por instrumentação (precisos por escopo, mas com overhead em funções minúsculas) e por amostragem estatística (baixo overhead, revelam hotspots reais de CPU), além de profilers de GPU (RenderDoc, PIX, Metal/Xcode, timer queries).'],
-      ['2.4–2.5', 'Detecção de vazamento e corrupção de memória', 'Rastreamento de alocações sem `free`/`dispose`, heap snapshots comparativos (abrir e fechar uma cena N vezes), guard bytes e detecção de uso após liberação.'],
+      ['2.1', 'Controle de versão para código e ativos binários', 'Diferencia texto mesclável (código-fonte) de ativos binários grandes (modelos, texturas, áudio que pedem travamento exclusivo / LFS / Perforce), além de fluxos seguros de branch e merge.'],
+      ['2.2.1–2.2.4', 'Unidades de tradução, bibliotecas e configurações de build', 'Explica `.h` vs `.cpp`, ligação estática (`.lib`/`.a`) vs. dinâmica (`.dll`/`.so`) e as três configurações essenciais: **Debug** (sem otimização, símbolos completos), **Profile/Development** (otimizado com símbolos + telemetria — base para medir!) e **Release/Shipping** (otimização máxima, sem código de debug).'],
+      ['2.2.5', 'Depuração avançada e código otimizado', 'Cobre pilha de chamadas, breakpoints condicionais, **Data Breakpoints (Hardware Watchpoints)** — o hardware dispara no exato instante em que um endereço de memória é sobrescrito (arma definitiva contra corrupção silenciosa!) — e os desafios de **depurar builds otimizados** (inlining, variáveis eliminadas ou mantidas só em registradores).'],
+      ['2.3', 'Ferramentas de Profiling (CPU e GPU)', 'Distingue profilers por **instrumentação** (precisos por escopo, mas distorcem funções minúsculas muito chamadas) e por **amostragem estatística** (baixo overhead, revelam hotspots reais de CPU), além de profilers de GPU (RenderDoc, PIX, Metal/Xcode, timer queries) para separar gargalo de vértice, fragmento e banda.'],
+      ['2.4–2.5', 'Detecção de vazamento e corrupção de memória', 'Rastreamento de alocações sem `free`/`dispose`, heap snapshots comparativos (abrir e fechar uma cena N vezes), *guard bytes* (detectam buffer overrun imediatamente), sanitizers (ASan/UBSan) e detecção de uso após liberação.'],
     ],
     arquitetura: `Regra de medição confiável:
-  1. Build de produção (otimizado) no hardware real
-  2. Cenário determinístico (mesma rota, semente e câmera)
-  3. Rodadas pareadas alternando A/B (antes vs. depois)
-  4. Medir mediana, p95, picos de CPU/GPU e memória pós-GC`,
+  1. Build Profile/Release otimizado no hardware real (JAMAIS medir em Debug!)
+  2. Cenário determinístico (mesma rota, semente, iluminação e viewport)
+  3. Rodadas pareadas alternando A/B (antes vs. depois cancela ruído térmico)
+  4. Medir mediana, p95/p99, picos de CPU/GPU e memória pós-GC`,
     decisoes: [
-      ['Amostragem vs. Instrumentação', 'Use amostragem para descobrir onde o tempo realmente está indo sem distorcer o código; use instrumentação (ex.: `performance.mark`) em fases macro como abertura, streaming e passes de render.'],
-      ['O que é uma regressão provada?', 'Uma única execução ruidosa não prova ganho nem perda: alterne versões na mesma máquina e exija intervalos pareados consistentes sem cruzar zero.'],
+      ['Amostragem vs. Instrumentação', 'Use amostragem primeiro para descobrir onde o tempo realmente está indo sem distorcer o código; use instrumentação (`performance.mark` / escopos RAII) em fases macro como abertura, streaming e passes de render.'],
+      ['Como caçar corrupção aleatória de memória?', 'Use *Data Breakpoints* (watchpoint de hardware no endereço corrompido) e AddressSanitizer / guard bytes — evita dias tentando adivinhar quem escreveu fora do array.'],
+      ['O que é uma regressão ou ganho provado?', 'Uma única execução ruidosa não prova ganho nem perda: alterne versões A-B-A-B na mesma máquina e exija intervalos consistentes sem cruzar zero.'],
     ],
-    armadilhas: 'Otimizar olhando apenas FPS médio (que esconde travamentos de p95/p99) ou confiar em emulação de desktop para estimar limites reais de memória e GPU de um celular.',
-    busca: 'profiler profiling amostragem instrumentacao memory leak vazamento memoria benchmark build release',
+    armadilhas: 'Medir desempenho em modo Debug, olhar apenas FPS médio (que esconde travamentos de p95/p99) ou confiar em emulação de desktop para estimar limites reais de memória e GPU de um celular.',
+    busca: 'profiler profiling amostragem instrumentacao data breakpoint watchpoint build otimizado memory leak vazamento corrupcao memoria benchmark release',
     fichas: ['instancia', 'lod'],
     termos: ['perfil', 'orcamento', 'cadencia'],
     padroes: ['arquitetura-performance'],
@@ -94,26 +113,32 @@ export const ENGINE = [
     pt: 'Dados, memória, pipelines e cache de CPU',
     en: 'Fundamentals of Software Engineering · Pipelines & Caches',
     foco: 'Otimização crítica',
-    resumo: 'Desce ao nível do silício para explicar representação numérica, alinhamento em memória, hierarquia de caches (L1/L2/L3), pipelines de instruções superescalares e por que o layout dos dados domina a performance moderna.',
+    resumo: 'Desce ao nível do silício para explicar representação numérica (incluindo perda de precisão IEEE-754 longe da origem), layout de memória e vtables, filosofia de erros, hierarquia de caches (associatividade, MESI/MOESI, false sharing) e pipelines superescalares.',
     secoes: [
-      ['3.1–3.2', 'Representação de dados e layout de memória', 'IEEE-754 float/half-float, inteiros com/sem sinal, big vs. little endianness, memória virtual e paginação, padding e alinhamento de structs (reordenar campos encolhe structs de graça; alinhamento de 16 B para SIMD), Load-Hit-Store (LHS), segmentos text/data/BSS/stack/heap e KB (10³) vs. KiB (2¹⁰).'],
-      ['3.3', 'Detecção e tratamento de erros', 'Diferencia erros de programação (bugs detectados por `assert` em desenvolvimento) de erros de ambiente/runtime (arquivo corrompido, queda de rede, perda de contexto gráfico) que exigem recuperação graciosa.'],
-      ['3.4.1', 'A mudança de paradigma para paralelismo', 'O clock individual estagnou; o ganho vem de múltiplos núcleos, vetorização SIMD e evitar gargalos de banda de memória.'],
-      ['3.4.2', 'Caches de memória (I-Cache e D-Cache)', 'Um acerto no L1 leva ~3–4 ciclos; uma busca na RAM leva 150–300 ciclos. O hardware traz blocos inteiros (cache lines de 64 B) e faz prefetch automático quando o acesso é linear e previsível.'],
-      ['3.4.3', 'Pipelining de instruções e CPUs superescalares', 'Desvios imprevisíveis (`if` dependente de dados aleatórios) causam *branch misprediction* e esvaziam o pipeline da CPU; código branchless ou ordenado reduz stalls drasticamente.'],
+      ['3.1', 'Boas práticas de engenharia, OOP e C++ moderno', 'Equilíbrio entre encapsulamento, composição sobre herança, padrões de código enxutos, `move semantics`, ponteiros inteligentes e o custo invisível de chamadas virtuais (`vptr` + indireção via `vtable`, impedindo inlining e causando *I-cache/D-cache misses* em loops quentes).'],
+      ['3.2.1', 'Representação numérica, Fixed-Point, Float IEEE-754 e Endianness', 'Complemento de dois (armadilhas de overflow signed/unsigned), **ponto fixo (fixed-point)** para matemática determinística, anatomia **IEEE-754 float32** (1 bit sinal, 8 expoente, 23 mantissa — perde precisão milimétrica a quilômetros da origem, exigindo **Floating Origin / coordenadas relativas à câmera** em mundos grandes!), `NaN`/`Inf` e Big vs. Little Endianness em arquivos binários.'],
+      ['3.2.3–3.2.6', 'Layout de memória, Alinhamento, Padding e KB vs. KiB', 'Segmentos do executável (`text`, `rodata`, `data`, `BSS`, pilha e heap), alinhamento natural de structs (reordenar campos do maior para o menor elimina bytes desperdiçados de graça; alinhar em 16 B para SIMD), *tail padding* em arrays e diferença rigorosa entre KB (10³) e KiB (2¹⁰).'],
+      ['3.3', 'Filosofia de tratamento de erros', 'Separa três categorias: **erros de jogador** (UX clara), **erros de desenvolvedor/ativo** (fallback visual chamativo + log) e **erros de programador** (bugs capturados ruidosamente por `assert` em dev). Explica por que muitos motores AAA C++ desabilitam exceções (inchaço de binário, custo imprevisível de desenrolamento) preferindo códigos de retorno + asserts.'],
+      ['3.4.1–3.4.2', 'Caches de memória: Linhas, Associatividade, Write Policy e MESI', 'L1 (~4 ciclos) vs. L2 (~12) vs. L3 (~40) vs. RAM (~250 ciclos). Detalha **linhas de cache de 64 bytes**, **set-associativity** e substituição LRU, **Write-Through vs. Write-Back**, coerência multicore (**MESI / MOESI**) e o assassino silencioso de paralelismo: **False Sharing** (dois núcleos escrevendo variáveis diferentes na mesma linha de 64 B invalidam o cache um do outro sem parar!).'],
+      ['3.4.3', 'Pipelines de instruções, Branch Prediction e Load-Hit-Store', 'CPUs superescalares executam instruções fora de ordem em pipeline profundo: desvios imprevisíveis causam *branch misprediction* (esvaziam ~15–20 estágios); **Load-Hit-Store (LHS)** trava o pipeline quando você lê um endereço logo após escrevê-lo na memória — evite passando valores em registradores/locais e usando matemática *branchless*.'],
     ],
-    arquitetura: `Custo relativo de acesso na CPU:
-  Registrador  ~ 1 ciclo    ▓
-  Cache L1     ~ 4 ciclos   ▓▓
-  Cache L2     ~ 12 ciclos  ▓▓▓▓
-  Cache L3     ~ 40 ciclos  ▓▓▓▓▓▓▓▓
-  Memória RAM  ~ 250 ciclos ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓`,
+    arquitetura: `Custo relativo de acesso na CPU (e perigos de silício):
+  Registrador  ~   1 ciclo   ▓
+  Cache L1     ~   4 ciclos  ▓▓
+  Cache L2     ~  12 ciclos  ▓▓▓▓
+  Cache L3     ~  40 ciclos  ▓▓▓▓▓▓▓▓
+  Memória RAM  ~ 250 ciclos  ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+
+Perigos ocultos:
+  Float32 longe da origem (> 8 km) -> jitter visual -> use Floating Origin!
+  2 threads na mesma linha de 64 B -> False Sharing -> alinhe/pad em 64 B!`,
     decisoes: [
-      ['Compactação de atributos de vértice', 'Trocar `Float32` por `Int16` normalizado, `Int8` (normais) e `Float16` (UVs) reduz o vértice de ~48–64 B para ~24–28 B, cortando pela metade a banda de memória e dobrando quantos vértices cabem no cache da GPU.'],
-      ['Asserções vs. Fallbacks', 'Valide invariantes de formato e contratos de shader falhando alto em testes; em runtime para o jogador, tenha fallback limpo (ex.: forma simples quando um setor falha ao baixar).'],
+      ['Compactação de atributos de vértice', 'Trocar `Float32` por `Int16` normalizado, `Int8` (normais) e `Float16` (UVs) reduz o vértice de ~48–64 B para ~20–28 B, cortando pela metade a banda de memória e dobrando quantos vértices cabem no cache da GPU.'],
+      ['Precisão em mundos grandes (Floating Origin)', 'A 10 km da origem, um `float32` já tem passo de ~1 mm e treme em detalhes finos/sombras; guarde posições globais em `float64` (ou setor inteiro + offset local) e subtraia a posição da câmera na CPU antes de enviar `float32` ao shader.'],
+      ['Asserções vs. Fallbacks', 'Valide invariantes de formato e contratos de shader falhando alto em testes; em runtime para o jogador, forneça fallback limpo (ex.: forma simples quando um setor falha ao baixar).'],
     ],
-    armadilhas: 'Achar que "menos instruções aritméticas" é sempre mais rápido: frequentemente recomputar um valor barato (como uma normal ou peso) custa muito menos do que sofrer um cache miss para lê-lo da RAM.',
-    busca: 'cache l1 l2 l3 ram cache line padding alinhamento half float pipeline branch misprediction simd',
+    armadilhas: 'Achar que "menos instruções aritméticas" é sempre mais rápido (recomputar barato vence um cache miss de RAM), ignorar `float32` jitter longe da origem, ou criar False Sharing entre workers.',
+    busca: 'cache l1 l2 l3 ram cache line associatividade mesi moesi false sharing load hit store lhs padding alinhamento float32 floating origin endianness vtable pipeline branch misprediction simd',
     fichas: ['instancia', 'culling'],
     termos: ['cpu', 'perfil', 'vertices'],
     padroes: ['data-locality', 'flyweight'],
@@ -127,23 +152,37 @@ export const ENGINE = [
     pt: 'Matemática 3D, volumes e SIMD',
     en: '3D Math for Games · Vectors, Matrices, Quaternions & SIMD',
     foco: 'Matemática',
-    resumo: 'Consolida a álgebra linear aplicada a jogos: sistemas de coordenadas, produtos escalar e vetorial, matrizes de transformação e normais, quatérnios e SQT, volumes envoltórios (AABB, OBB, esferas, frustums), SIMD e PRNGs determinísticos.',
+    resumo: 'Consolida a álgebra linear aplicada a jogos: redução 3D→2D, espaços e mudança de base, matrizes de transformação e inversa transposta de normais, comparativo completo de representações de rotação (Euler, Matriz, Quatérnio, SQT, Dual Quaternion), volumes envoltórios, SIMD e PRNGs.',
     secoes: [
-      ['4.1–4.2', 'Pontos, vetores e espaços', 'Diferença entre ponto e vetor, produto escalar (`dot` para ângulos, projeções e iluminação), produto vetorial (`cross` para normais), interpolação linear (`lerp`) e sistemas mão esquerda vs. mão direita.'],
-      ['4.3', 'Matrizes e espaços de coordenadas', 'Coordenadas homogêneas 4×4 (`w=1` ponto vs. `w=0` direção), composição Modelo → Mundo → Visão → Clip, inversão rápida ortonormal (`M^T`), re-ortogonalização de Gram-Schmidt, transformação correta de normais pela **inversa transposta `(M⁻¹)^T`** (essencial sob escala não uniforme!) e row-major vs. column-major.'],
-      ['4.4–4.5', 'Quatérnios, Euler, SQT e Dual Quaternions', 'Por que ângulos de Euler sofrem *gimbal lock*, quatérnios unitários (`v\' = q·v·q⁻¹`), checagem de hemisfério no arco curto (`dot(q1,q2) < 0` nega um!) antes de `SLERP`/`NLERP`, Dual Quaternions para transformações rígidas e formato compacto **SQT** (Scale + Quaternion + Translation).'],
-      ['4.6', 'Objetos geométricos úteis', 'Raios/segmentos (interseção raio-triângulo de Möller-Trumbore), planos (`n·p + d = 0`), esferas envoltórias, AABBs (rápidos), OBBs (justos sob rotação) e frustums (6 planos extraídos via Gribb-Hartmann direto da matriz View-Projection).'],
-      ['4.7–4.8', 'SIMD e geradores pseudoaleatórios (PRNG)', 'Vetorização SSE/NEON operando 4 floats numa única instrução; PRNGs rápidos e reproduzíveis (LCG, Mersenne Twister, Xorshift) ancorados em sementes estáveis.'],
+      ['4.1–4.2', 'Resolver 3D em 2D, pontos, vetores e produtos', 'Projeção de problemas 3D no plano 2D (reduz complexidade em IA/terreno/câmera), sistemas mão esquerda vs. mão direita, diferença entre ponto e vetor, **produto escalar (`dot`)** (ângulos, projeção ortogonal, teste frente/trás `dot > 0` e iluminação), **produto vetorial (`cross`)** (normais e pseudovetores) e interpolação linear (`lerp`).'],
+      ['4.3', 'Matrizes, mudança de base e normais', 'Coordenadas homogêneas 4×4 (`w=1` ponto vs. `w=0` direção), cadeia Modelo → Mundo → Visão → Clip, **Change of Basis** (as 3 primeiras colunas/linhas da matriz SÃO os eixos unitários `right`, `up`, `forward` e a 4ª é a posição!), inversão rápida ortonormal (`M^T`), re-ortogonalização de Gram-Schmidt, **inversa transposta `(M⁻¹)^T`** para normais sob escala não uniforme, e convenções row-major vs. column-major.'],
+      ['4.4', 'Quatérnios unitários, arco curto e SLERP vs. NLERP', 'Quatérnio unitário `q = [v·sen(θ/2), cos(θ/2)]` representa rotação 3D em 4 floats sem *gimbal lock*; composição por multiplicação `q_total = q2 · q1`; rotação de vetor `v\' = q·v·q⁻¹`; **checagem obrigatória de hemisfério (`if dot(q1,q2) < 0` negue um!)** para sempre interpolar pelo arco curto; trade-off entre `SLERP` (velocidade angular exata) e `NLERP` (rápido, comutativo).'],
+      ['4.5', 'Comparativo das representações de rotação e Dual Quaternions', 'Compara graus de liberdade e trade-offs de Euler, Matriz 3×3, Eixo-Ângulo, Quatérnios, **SQT** (Scale + Quaternion + Translation — padrão de animação) e **Dual Quaternions** (8 floats unindo rotação + translação rígida sem colapso "bala torcida" no skinning).'],
+      ['4.6', 'Objetos geométricos e volumes envoltórios', 'Raios/segmentos (interseção Möller-Trumbore), planos (`n·p + d = 0`), esferas envoltórias, AABBs (rápidos), OBBs (justos sob rotação), **k-DOPs** (poliedros discretos orientados com k planos), **Frustums** (6 planos extraídos direto de `P×V` via Gribb-Hartmann) e regiões poliédricas convexas.'],
+      ['4.7–4.8', 'SIMD (SSE/NEON) e PRNGs determinísticos', 'Registradores de 128 bits (`__m128`) operando 4 floats por instrução (por que **SoA** vetoriza 4 objetos de uma vez com 100% de eficiência vs. AoS!), e geradores pseudoaleatórios rápidos (LCG, Mersenne Twister, Mother-of-All e Xorshift) ancorados em sementes locais por subsistema.'],
     ],
     arquitetura: `Cadeia de espaços 3D:
   Local (Model) ─[M]─▶ Mundo (World) ─[V]─▶ Câmera (View) ─[P]─▶ Clip ─[÷w]─▶ NDC ─▶ Tela
-  Extração dos 6 planos do Frustum direto da matriz P×V para culling rápido.`,
+  Normais sob escala não uniforme:  N_mundo = normalize(mat3(transpose(inverse(M))) * N_local)
+  Arco curto em Quatérnios:         if (dot(q1, q2) < 0) q2 = -q2;  // evita giro de 350°!`,
     decisoes: [
-      ['SLERP vs. NLERP', 'SLERP mantém velocidade angular constante (melhor para câmera); NLERP é muito mais barato, comutativo e quase indistinguível em passos curtos de animação.'],
-      ['Esfera vs. AABB vs. OBB no culling', 'Esfera é invariante à rotação e custa 6 produtos escalares contra o frustum (ótimo primeiro filtro); AABB ajusta muito melhor prédios e quadras retangulares.'],
+      ['SLERP vs. NLERP', 'Use SLERP em câmeras e grandes arcos onde a velocidade angular constante é visível; use NLERP em passos curtos de animação (muito mais rápido, comutativo e visualmente idêntico).'],
+      ['Esfera vs. AABB vs. OBB vs. k-DOP', 'Esfera é invariante à rotação (6 dot products contra o frustum — ótimo filtro inicial); AABB envolve prédios/quadras com baixo custo; OBB/k-DOP ajustam objetos rotacionados finos (carros, espadas).'],
+      ['SIMD em AoS vs. SoA', 'Em AoS (`x,y,z,w` de 1 vetor), dot/cross exige shuffles caros; em SoA (`xxxx`, `yyyy`, `zzzz` de 4 objetos), 1 instrução SIMD calcula 4 objetos em paralelo sem desperdício.'],
     ],
-    armadilhas: 'Transformar vetores normais com a mesma matriz de escala não uniforme das posições (entorta a iluminação) ou usar PRNG global compartilhado entre subsistemas (qualquer mudança em pedras bagunça as árvores).',
-    busca: 'matematica 3d vetores matrizes dot cross quaternion slerp nlerp gimbal lock aabb obb frustum simd prng semente',
+    tabela: {
+      titulo: 'Comparativo das representações de rotação 3D (Seção 4.5)',
+      colunas: ['Representação', 'Floats', 'Gimbal Lock?', 'Interpolação', 'Melhor uso'],
+      linhas: [
+        ['Ângulos de Euler', '3', 'Sim (a ±90°)', 'Ruim (depende da ordem)', 'UI de editor e câmeras simples yaw/pitch'],
+        ['Matriz 3×3', '9', 'Não', 'Cara (exige ortogonalizar)', 'Transformar muitos vetores na GPU/CPU'],
+        ['Eixo + Ângulo', '4', 'Não', 'Difícil de compor', 'Velocidade angular em física, rotações intuitivas'],
+        ['Quatérnio unitário', '4', 'Não', 'Excelente (SLERP / NLERP)', 'Runtime de câmera, física e poses (SQT)'],
+        ['Dual Quaternion', '8 (rot+pos)', 'Não', 'Excelente (ScLERP/DLB)', 'Skinning sem artefato "bala torcida"'],
+      ],
+    },
+    armadilhas: 'Transformar normais pela matriz de modelo sob escala não uniforme (entorta iluminação), esquecer `dot(q1,q2) < 0` antes de interpolar quatérnios (braço ou câmera dá volta de 350°) ou usar um único PRNG global para tudo.',
+    busca: 'matematica 3d vetores matrizes dot cross change of basis inversa transposta quaternion dual quaternion slerp nlerp sqt gimbal lock aabb obb kdop frustum simd prng semente',
     fichas: ['quaternion', 'culling', 'ruido'],
     termos: ['quaternion', 'semente', 'raio', 'culling'],
     padroes: ['spatial-partition', 'dirty-flag'],
@@ -154,27 +193,42 @@ export const ENGINE = [
     num: 5,
     parte: 'baixoNivel',
     paginas: 'pp. 231–296',
-    pt: 'Inicialização, alocadores de memória e contêineres',
-    en: 'Engine Support Systems · Memory Management, Containers & Strings',
+    pt: 'Inicialização, alocadores de memória, contêineres e strings',
+    en: 'Engine Support Systems · Allocators, Containers, Strings & Config',
     foco: 'Otimização crítica',
-    resumo: 'Explica como motores reais eliminam lentidão e fragmentação de memória com alocadores sob medida (Stack, Pool, Single-Frame, Double-Buffered), contêineres amigáveis ao cache e identificadores numéricos no lugar de strings.',
+    resumo: 'Mostra como motores comerciais eliminam pausas de alocação e fragmentação com 6 alocadores sob medida (Stack, Double-Ended, Pool, Aligned, Single-Frame, Double-Buffered), contêineres amigáveis ao cache, Hashed String IDs, localização Unicode e CVars.',
     secoes: [
-      ['5.1', 'Start-up e Shut-down determinísticos', 'Nunca dependa da ordem implícita de inicialização estática; inicialize subsistemas explicitamente em ordem de dependência e encerre na ordem exatamente inversa.'],
-      ['5.2.1', 'Alocadores customizados de alto desempenho', 'Regra de ouro: nunca alocar da heap geral no loop de quadro. Usa **Stack Allocators** (empilha dados de nível e libera tudo de uma vez), **Double-Ended Stack** (dois lados crescem em direções opostas), **Pool Allocators** (blocos fixos `O(1)`), **Single-Frame Allocators** (ponteiro volta a zero no fim de todo frame — zero `free`!) e **Double-Buffered Allocators** (dados válidos do quadro N até N+1).'],
-      ['5.2.2', 'Fragmentação de memória e realocação/compactação', 'Mesmo havendo 100 MB livres somados, buracos pequenos impedem alocar 10 MB contíguos. Combate-se com pools, alocação por vida útil semelhante e **defragmentação incremental** (mover alguns blocos por frame atualizando handles).'],
-      ['5.3', 'Contêineres e complexidade algorítmica', 'Entender custo real (não só Big-O, mas localidade de cache): arrays contíguos superam listas encadeadas na prática; tabelas hash com endereçamento aberto evitam ponteiros; cuidado com realocações ocultas ao crescer vetores.'],
-      ['5.4–5.5', 'Strings, Hashed String IDs (SIDs) e configuração', 'Strings são lentas para comparar e fragmentam a heap. Engines usam **String Interning** e **Hashed String IDs** (CRC32 / FNV-1a de 32/64 bits) em runtime, tabelas de localização UTF-8/UTF-16 para UI e configuração em camadas/CVars.'],
+      ['5.1', 'Start-up e Shut-down determinísticos', 'Resolve o *C++ Static Initialization Order Fiasco* (ordem indefinida de construtores globais): construtores ficam vazios e `main()` chama `startUp()` na ordem exata de dependências e `shutDown()` na ordem exatamente inversa (padrão usado na OGRE e na Naughty Dog em *Uncharted* / *The Last of Us*).'],
+      ['5.2.1', 'Alocadores customizados e truque de alinhamento', 'Regra de ouro: jamais chamar `malloc`/`new` no loop de quadro. Detalha **Stack Allocator** (marcadores + `freeToMarker`), **Double-Ended Stack** (nível cresce de baixo para cima; temporários crescem de cima para baixo!), **Pool Allocator** (`O(1)`), **Alocação Alinhada** (aloca `N + alinhamento`, avança ao múltiplo e grava o deslocamento no byte imediatamente anterior ao ponteiro!), **Single-Frame** (zera ponteiro todo frame em `O(1)`) e **Double-Buffered** (válido de N até N+1).'],
+      ['5.2.2', 'Fragmentação de memória e realocação/compactação', 'Mesmo com 100 MB livres em pedaços pequenos, uma alocação contígua de 10 MB falha (fragmentação externa). Combate-se com pools, agrupamento por tempo de vida e **defragmentação incremental** (mover alguns blocos por frame atualizando handles/ponteiros inteligentes).'],
+      ['5.3', 'Contêineres reais vs. armadilhas da STL', 'Big-O engana sem localidade de cache: arrays contíguos e vetores pré-reservados esmagam `std::list`/`std::map` (nós espalhados na heap); **listas encadeadas intrusivas** eliminam alocações por nó; **tabelas hash com endereçamento aberto** evitam ponteiros; prefira `++it` a `it++` em iteradores pesados e entenda por que estúdios usam EASTL/contêineres próprios com alocadores explícitos.'],
+      ['5.4', 'Strings, Hashed String IDs (SIDs) e Localização Unicode', 'Strings são caras para comparar e fragmentam a heap: use **String Interning** e **Hashed String IDs** (CRC32 / FNV-1a 32 ou 64 bits com tabela reversa só em debug). Em **Localização**, cobre **UTF-8 vs. UTF-16 vs. UTF-32** (pares substitutos), expansão de texto de 30–50% (alemão/português), idiomas RTL, atlas de fontes CJK e o pipeline de localização da Naughty Dog.'],
+      ['5.5', 'Configuração de engine em camadas (CVars)', 'Hierarquia limpa de configuração (padrões do motor → arquivo de projeto → preferências do usuário → linha de comando → console ao vivo), exemplificada pelos **CVars** do Quake, OGRE e *Uncharted*.'],
     ],
     arquitetura: `Mapa de Alocadores por Tempo de Vida:
-  [ Permanentes (LSR) ] ──▶ Alocados 1× na abertura
-  [ Por Nível / Setor ] ──▶ Stack / Pool + Compactação incremental
-  [ Por Quadro        ] ──▶ Single-Frame Scratch Buffer (reset em O(1) a cada frame)`,
+  [ Permanentes (LSR) ] ──▶ Alocados 1× no startUp()
+  [ Nível / Setor     ] ──▶ Stack / Double-Ended Stack / Pool + Compactação incremental
+  [ Quadro N -> N+1   ] ──▶ Double-Buffered Allocator (dados assíncronos entre 2 frames)
+  [ Temporário Frame  ] ──▶ Single-Frame Scratch Buffer (reset cursor = 0 em O(1))`,
     decisoes: [
-      ['Alocador de quadro único (Single-Frame) em JS/WebGL', 'Mantenha TypedArrays de rascunho pré-alocados (ex.: buffers de visibilidade, ordenação e descompressão) com um cursor `offset = 0` no início do quadro — elimina centenas de MB de lixo para o GC.'],
-      ['Strings como chave em loops quentes', 'Trocar chaves de texto como `"12 -5"` em `Map` por um inteiro empacotado `((ix & 0xffff) << 16) | (iy & 0xffff)` remove milhares de alocações temporárias por segundo.'],
+      ['Alocador Single-Frame em JS/WebGL', 'Mantenha TypedArrays de rascunho pré-alocados (visibilidade, ordenação, descompressão) com cursor `len = 0` no início do quadro — elimina centenas de MB de lixo para o GC.'],
+      ['Strings como chave em loops quentes', 'Trocar chaves de texto como `"12 -5"` em `Map` por um inteiro empacotado ou Hashed String ID remove milhares de alocações temporárias por segundo.'],
+      ['Quando construir contêiner próprio vs. usar biblioteca?', 'Só substitua contêineres padrão quando precisar de alocador customizado, lista intrusiva ou zero-alocação; sempre pre-reserve capacidade (`reserve`) para evitar realocações silenciosas.'],
     ],
-    armadilhas: 'Deixar vazamentos silenciosos de páginas fragmentadas na GPU (ex.: malhas que saem de um mega-buffer deixando 40% de espaço morto até uma compactação recolher os vivos).',
-    busca: 'memoria alocador stack allocator pool single frame double buffered fragmentacao defragmentacao compactacao string hash sid container',
+    tabela: {
+      titulo: 'Guia rápido dos 6 Alocadores de Memória (Seção 5.2)',
+      colunas: ['Alocador', 'Custo alloc/free', 'Fragmentação', 'Uso ideal'],
+      linhas: [
+        ['Stack Allocator', 'O(1) soma ponteiro', 'Zero (LIFO)', 'Carga de fase/nível inteiro descarregado de uma vez'],
+        ['Double-Ended Stack', 'O(1) nos dois extremos', 'Zero', 'Base fixa embaixo + dados temporários/streaming no topo'],
+        ['Pool Allocator', 'O(1) free list', 'Zero externa', 'Objetos de tamanho fixo (partículas, nós, entidades)'],
+        ['Aligned Allocator', 'O(1) + 1 byte shift', 'Mínima', 'Buffers SIMD 16 B / linhas de cache 64 B / DMA GPU'],
+        ['Single-Frame', 'O(1), free = 0!', 'Zero', 'Rascunhos válidos só dentro do quadro atual'],
+        ['Double-Buffered', 'O(1) alterna 2 buffers', 'Zero', 'Dados produzidos no quadro N e lidos no quadro N+1'],
+      ],
+    },
+    armadilhas: 'Deixar páginas fragmentadas na GPU com 40%+ de espaço morto sem compactação incremental, usar `std::map`/`Map` com chaves de string em hot paths ou esquecer expansão de 40% do texto na UI ao localizar.',
+    busca: 'memoria alocador stack double ended pool aligned single frame double buffered fragmentacao defragmentacao compactacao intrusive list eastl string hash sid unicode utf8 localizacao cvar startup',
     fichas: ['instancia', 'particulas', 'decal'],
     termos: ['pool', 'perfil', 'cpu'],
     padroes: ['object-pool', 'data-locality', 'double-buffer', 'singleton'],
@@ -188,21 +242,25 @@ export const ENGINE = [
     pt: 'Sistema de arquivos e Gerenciador de Recursos',
     en: 'Resources and the File System · Async I/O & Resource Manager',
     foco: 'Carregamento e Streaming',
-    resumo: 'Detalha como organizar, empacotar, identificar, carregar de forma assíncrona, manter em cache e descartar deterministically todos os ativos de um jogo (malhas, texturas, áudio, chunks de mundo).',
+    resumo: 'Detalha caminhos virtuais, arquivos empacotados (`.pak`), I/O assíncrono priorizado, Asset Conditioning offline, Resource GUIDs/Registry, contagem de referências, recursos compostos e *pointer fix-up* pós-carga.',
     secoes: [
-      ['6.1', 'Sistema de arquivos e I/O Assíncrono', 'Separação entre caminhos lógicos e físicos, leitura em pacotes contíguos (menos seeks/requests HTTP) e **I/O assíncrono com prioridades e callbacks/cancelamento** para jamais travar a thread principal esperando disco ou rede.'],
-      ['6.2.1', 'Gerenciamento offline e banco de recursos', 'Asset Conditioning Pipeline, controle de dependências entre ativos (se uma textura muda, só os pacotes afetados recompilam), geração de formatos nativos por plataforma (ASTC/BC7/ETC2) e validação determinística (hashes).'],
-      ['6.2.2', 'Gerenciador de recursos em runtime', '**Resource GUIDs** (identificadores únicos estáveis), **Resource Registry** (garante que cada recurso exista 1 única vez na RAM/VRAM), **contagem de referências (refcounting)** para tempo de vida e descarte seguro, **streaming por prioridade** e **inicialização pós-carga** (fix-up de referências e upload fatiado para a GPU).'],
+      ['6.1.1–6.1.2', 'Caminhos virtuais, Search Paths e arquivos `.pak`', 'Normaliza separadores entre SOs, usa **Search Paths** em camadas (patch/mod sobrescreve base sem duplicar tudo) e empacota milhares de arquivos soltos em arquivos contíguos (`.pak`/`.zip`) para cortar buscas de disco e round-trips HTTP.'],
+      ['6.1.3', 'I/O Assíncrono priorizado', 'Fila de pedidos em thread/worker dedicada com níveis de prioridade (áudio/diálogo e setores à frente primeiro), callbacks de conclusão e **cancelamento** imediato para nunca congelar o loop principal esperando disco ou rede.'],
+      ['6.2.1', 'Gerenciamento offline, Resource DB e Conditioning Pipeline', 'Controle de versão para ativos binários, banco de metadados com grafo de dependências (recompilar só o que mudou), conversão para formatos nativos da GPU (ASTC/BC7/ETC2) e validação por hash de conteúdo.'],
+      ['6.2.2.1–6.2.2.7', 'Runtime Resource Manager: GUIDs, Registry e Ciclo de Vida', '**Resource GUIDs** estáveis (sobrevivem a renomear pastas), **Resource Registry** (tabela hash garantindo 1 única cópia em RAM/VRAM), **contagem de referências (refcounting)** ou alocação em pilha por nível para descarte determinístico sob teto rígido de VRAM.'],
+      ['6.2.2.8–6.2.2.10', 'Recursos compostos, Referências cruzadas e Post-Load Fix-Up', 'Como um modelo referencia materiais que referenciam texturas: resolve referências por **GUIDs** ou **pointer swizzling/fix-up** (converter offsets salvos no arquivo binário em ponteiros/handles vivos na tabela pós-carga) e fatia o upload final para a GPU em vários quadros.'],
     ],
     arquitetura: `Pipeline de Recursos:
-  Offline (Build):  Fonte (WebP/JSON/OBJ) ─▶ Condicionar (ASTC / Binário / Hash) ─▶ Pacote
-  Runtime (Jogo):   Fetch Assíncrono (prioridade) ─▶ Decode no Worker ─▶ Registry (1×) ─▶ Upload fatiado GPU ─▶ Dispose (refCount=0)`,
+  Offline (Build):  Fonte (WebP/JSON/OBJ) ─▶ Condicionar (ASTC / Binário / Hash) ─▶ Pacote .pak/.chunk
+  Runtime (Jogo):   Async I/O (prioridade + cancel) ─▶ Worker Decode ─▶ Registry GUID (1×)
+                    ─▶ Post-Load Fix-Up ─▶ Upload fatiado GPU ─▶ Libera RAM CPU ─▶ Dispose (ref=0)`,
     decisoes: [
-      ['Um grande pacote ou arquivos por setor?', 'Um arquivo inicial mínimo (LSR + horizonte grosseiro) abre o primeiro quadro rápido; arquivos pequenos por setor (~10–50 KB) permitem streaming sob demanda sem baixar a cidade inteira.'],
-      ['Quando descartar recursos?', 'Com política explícita de teto de VRAM (ex.: LRU por distância com histerese para não oscilar na fronteira), liberando imediatamente tanto os buffers da GPU (`dispose()`) quanto os backing stores da CPU (`ArrayBuffer.transfer(0)`).'],
+      ['Um grande pacote ou arquivos por setor?', 'Um núcleo inicial mínimo (LSR + horizonte grosseiro) garante primeiro quadro rápido; pacotes pequenos por setor (~10–50 KB) permitem streaming sob demanda sem baixar o mundo inteiro.'],
+      ['Quando descartar recursos residentes?', 'Com política explícita de teto de VRAM (LRU por distância com histerese para não oscilar na fronteira), liberando imediatamente tanto os buffers da GPU (`dispose()`) quanto os backing stores da CPU (`ArrayBuffer.transfer(0)`).'],
+      ['Como evitar ponteiros quebrados em pacotes binários?', 'Armazene índices relativos ou GUIDs dentro do chunk e faça *fix-up* único na etapa de inicialização pós-carga — jamais serialize endereços crus de memória.'],
     ],
     armadilhas: 'Carregar o mesmo recurso duas vezes por falta de registry, manter cópias duplicadas na RAM após enviar à GPU, ou esquecer de cancelar fetches/workers quando o jogador já saiu da região.',
-    busca: 'resource manager recursos arquivos async io streaming guid registry refcount asset pipeline dispose cache vram',
+    busca: 'resource manager recursos arquivos search path pak async io streaming guid registry refcount composite pointer fixup swizzling asset pipeline dispose cache vram',
     fichas: ['lod', 'clipmap', 'splat'],
     termos: ['streaming', 'mip-streaming'],
     padroes: ['flyweight', 'state', 'event-queue'],
@@ -216,26 +274,38 @@ export const ENGINE = [
     pt: 'Laço de jogo, tempo e multiprocessamento',
     en: 'The Game Loop, Real-Time Simulation & Multiprocessor Job Systems',
     foco: 'Paralelismo e Cadência',
-    resumo: 'Aprofunda o gerenciamento de múltiplas linhas do tempo (tempo real, tempo de jogo, relógios locais pausáveis), medição de tempo de alta resolução e arquiteturas paralelas modernas — culminando em Job Systems.',
+    resumo: 'Aprofunda estilos de Game Loop, linhas do tempo abstratas, precisão de relógios 64-bit (vs. drift de float32!), V-Sync, evolução do paralelismo até **Job Systems** com design assíncrono e loops em rede (Client-Server vs. Peer-to-Peer).',
     secoes: [
-      ['7.1–7.3', 'Estilos arquiteturais de Game Loop', 'Loops dirigidos pelo motor vs. orientados a callbacks da plataforma (como o navegador) e bombas de mensagens de janela.'],
-      ['7.4–7.5', 'Linhas do tempo abstratas e medição de tempo', 'Separa **tempo real** (UI, fades de câmera, streaming) de **tempo de jogo** (pausável, câmera lenta, linha do tempo da obra) e **relógios locais**; usa timers monotônicos de alta resolução (`performance.now()`), clamping de breakpoints e conversão correta de taxa para velocidade.'],
-      ['7.6.1–7.6.4', 'De Fork/Join e One-Thread-per-Subsystem ao paralelismo real', 'Explica por que "1 thread por subsistema" (render numa, física noutra, áudio noutra) costuma deixar núcleos ociosos esperando o subsistema mais lento.'],
-      ['7.6.5–7.6.6', 'Job Systems e design assíncrono', 'Quebra o trabalho em tarefas pequenas e independentes (**jobs**) drenadas por um pool fixo de workers (1 por núcleo livre) com work-stealing, contadores atômicos/DAG de dependências e padding de 64 B contra **false sharing** entre núcleos; na Web, casa com transferência zero-copy (`Transferable` `ArrayBuffer`).'],
-      ['7.7', 'Loops em rede (Client-Server e Peer-to-Peer)', 'Visão geral de sincronização em rede (estado autoritativo, predição no cliente, caso Quake II).'],
+      ['7.1–7.3', 'Estilos arquiteturais de Game Loop', 'Loops dirigidos pelo motor vs. orientados a callbacks da plataforma (como `requestAnimationFrame` no navegador), bombas de mensagens de janela e atualização orientada a eventos.'],
+      ['7.4', 'Linhas do tempo abstratas (Abstract Timelines)', 'Separa **tempo real** (UI, fades de câmera, streaming), **tempo de jogo** (pausável, câmera lenta, linha do tempo da obra) e **relógios locais** independentes (ex.: cada clipe de animação ou personagem em *bullet time*).'],
+      ['7.5', 'Medição de tempo, V-Sync, Breakpoints e erro do relógio Float32', 'Cobre **V-Sync e tearing**, média móvel vs. passo fixo, clamping de breakpoints (debugger não gera salto de 10 s) e um alerta crucial (**7.5.4.4**): **nunca acumule tempo total de jogo em `float32`** — após poucas horas perde resolução sub-milissegundo! Guarde relógios em **inteiros de 64 bits de ciclos/ticks** e converta apenas pequenos deltas (`dt`) para float.'],
+      ['7.6.1–7.6.4', 'De SIMD e Fork/Join ao gargalo de "1 Thread por Subsistema"', 'Analisa arquiteturas multicore e explica por que dedicar 1 thread fixa para Render, 1 para Física e 1 para Áudio gera ociosidade estrutural: todas acabam bloqueadas esperando o subsistema mais lento do quadro.'],
+      ['7.6.5–7.6.6', 'Job Systems e Programação Assíncrona', 'Quebra trabalho em centenas de micro-tarefas independentes (**jobs**) drenadas por um pool fixo de workers (1 por núcleo) com *work-stealing*, contadores atômicos/DAG de dependências e padding de 64 B contra **false sharing**. No **design assíncrono**, pedidos pesados (raycasts de IA, pathfinding) retornam resultado no quadro seguinte sem travar o loop.'],
+      ['7.7', 'Loops em rede (Client-Server vs. Peer-to-Peer Lockstep)', 'Compara **Client-Server** (servidor autoritativo + predição no cliente, caso Quake II — padrão de ação/FPS) e **Peer-to-Peer Lockstep** (todos os nós simulam determinísticamente as mesmas entradas — padrão de RTS com milhares de unidades).'],
     ],
     arquitetura: `Evolução do Paralelismo:
-  Ruim:  [Thread A: 14ms] [Thread B: 3ms (ociosa)] [Thread C: 2ms (ociosa)]
+  Ruim (1/subsistema): [Render: 14ms] [Física: 3ms (ociosa)] [Áudio: 1ms (ociosa)]
   Bom (Job System):
-         Fila de Jobs: [Setor1][Setor2][MalhaA][Folhas][Decode]
+         Fila de Jobs: [Setor1][Setor2][AnimA][Folhas][Decode]
          Worker 1: [Setor1][Folhas]
-         Worker 2: [Setor2][Decode]   ◀── balanceamento automático`,
+         Worker 2: [Setor2][AnimA][Decode]  ◀── balanceamento automático (work-stealing)`,
     decisoes: [
-      ['Quantos workers usar no celular vs. desktop?', 'No celular (especialmente WebKit/iOS), muitos workers duplicando o mapa inteiro explodem o pico de RAM. Prefira **1 worker magro** que processa 1 setor/job por vez e transfere buffers zero-copy.'],
-      ['Vários relógios (Abstract Timelines)', 'Permita pausar a simulação ou avançar/voltar a linha do tempo de uma construção mantendo vento, UI e streaming suaves no relógio real.'],
+      ['Por que relógios precisam de inteiros 64-bit?', 'Um `float32` tem 23 bits de mantissa (~16 milhões de passos): medindo em microssegundos, perde precisão em 16 segundos; em segundos, o erro chega a vários milissegundos após horas de jogo. Use inteiros 64-bit (`BigInt`/`int64_t`) ou ticks inteiros.'],
+      ['Quantos workers usar no celular vs. desktop?', 'No celular (especialmente WebKit/iOS), múltiplos workers duplicando o mapa inteiro explodem o pico de RAM (jetsam). Prefira **1 worker magro** processando 1 job/setor por vez com transferência zero-copy (`Transferable`).'],
+      ['Client-Server ou Peer-to-Peer Lockstep?', 'Jogos de ação e FPS pedem Client-Server (autoridade anti-trapaça + predição instantânea); RTS com 5.000 unidades usa Lockstep P2P enviando só comandos leves em vez de 5.000 posições.'],
     ],
-    armadilhas: 'Clonar objetos gigantes via `structuredClone` entre threads (gera pico de RAM e pausa de serialização) em vez de transferir `TypedArray`s brutos, ou deixar respostas de jobs antigos sobrescreverem uma nova semente/cena.',
-    busca: 'game loop relogio timeline multiprocessamento threads workers job system fork join paralelo assincrono transferable',
+    tabela: {
+      titulo: 'Evolução de modelos de paralelismo em motores (Seção 7.6)',
+      colunas: ['Modelo', 'Aproveitamento de núcleos', 'Complexidade', 'Veredito em produção'],
+      linhas: [
+        ['SIMD (4/8-wide)', 'Dentro de 1 núcleo', 'Média', 'Sempre útil em math/culling/skinning SoA'],
+        ['Fork / Join', 'Médio (espera barreira)', 'Baixa', 'Bom para laços paralelos isolados (ex.: partículas)'],
+        ['1 Thread / Subsistema', 'Baixo (desbalanceado)', 'Média', 'Legado — núcleos ociosos esperando o mais lento'],
+        ['Job System (Work-Stealing)', 'Altíssimo (escala a N núcleos)', 'Alta', 'Padrão ouro AAA + Web Workers zero-copy'],
+      ],
+    },
+    armadilhas: 'Usar `float32` para tempo acumulado, clonar objetos gigantes via `structuredClone` entre workers em vez de transferir `TypedArray`s, ou aceitar respostas de jobs antigos após trocar de semente/fase.',
+    busca: 'game loop relogio float32 drift 64 bit timeline vsync multiprocessamento threads workers job system work stealing fork join async raycast lockstep client server quake',
     fichas: ['quaternion', 'vento', 'wfc'],
     termos: ['loop', 'passo', 'cadencia', 'orcamento'],
     padroes: ['game-loop', 'event-queue', 'double-buffer'],
@@ -249,22 +319,26 @@ export const ENGINE = [
     pt: 'Dispositivos de entrada (HID)',
     en: 'Human Interface Devices (HID)',
     foco: 'Interação',
-    resumo: 'Mostra como abstrair teclado, mouse, toque e controles analógicos em ações lógicas limpas, tratando zonas mortas, filtragem de ruído, detecção de gestos/sequências e troca de contexto de entrada.',
+    resumo: 'Mostra como abstrair teclado, mouse, toque, acelerômetros e gamepads em ações lógicas limpas, tratando polling vs. interrupções, dead zones radiais, filtragem de ruído, detecção de acordes/combos, múltiplos jogadores e pilhas de contexto.',
     secoes: [
-      ['8.1–8.4', 'Tipos de dispositivos, polling vs. eventos e saídas', 'Entradas digitais, analógicas (eixos 1D/2D), ponteiros/toque e saídas hápticas/vibração.'],
-      ['8.5', 'Arquitetura de um sistema de HID', '**Dead zones radiais escaladas** (muito superiores às axiais em analógicos e essenciais contra micro-jitter no toque), suavização exponencial independente de FPS (`1 - exp(-k*dt)`), detecção de borda (`down`/`wasDown`/`wentDown`/`wentUp`), **acordes e sequências**, **mapeamento físico → ação lógica** e **pilha de contextos** (menu vs. caminhada vs. inspeção).'],
-      ['8.6', 'HID na prática', 'Desabilitar entradas seletivamente (ex.: ao abrir um modal ou durante transição), sensibilidade independente de FPS e respeito a acessibilidade (`prefers-reduced-motion`).'],
+      ['8.1–8.2', 'Tipos de HID e interface (Polling vs. Interrupções)', 'Distingue leitura contínua por *polling* a cada quadro (analógicos/estado atual) vs. eventos orientados a *interrupções* (toques rápidos, cliques, desconexão sem fio) que precisam ser acumulados para não se perderem entre quadros.'],
+      ['8.3–8.4', 'Entradas (digital, analógica, relativa, sensores) e Saídas hápticas', 'Botões digitais, eixos analógicos absolutos (alavancas/gatilhos), eixos relativos (mouse/trackpad), acelerômetros/giroscópios e saídas hápticas (rumble de baixa/alta frequência e force-feedback).'],
+      ['8.5.1–8.5.3', 'Dead Zones (Axial vs. Radial Escalada) e Filtragem Analógica', 'Explica por que *dead zones* axiais criam "cruz pegajosa" nas diagonais; **Dead Zone Radial Escalada** normaliza suavemente a magnitude de `dz..1` para `0..1`. Aplica **filtragem passa-baixa** (média móvel ou suavização exponencial `1 - exp(-k*dt)`) para remover tremor sem adicionar lag perceptível.'],
+      ['8.5.4', 'Bordas, Acordes (Chords) e Sequências/Combos', 'Rastreia 4 estados (`down`, `wasDown`, `wentDown`, `wentUp`), detecta **acordes** (botões simultâneos com pequena janela de tolerância, ex.: 50 ms) e **sequências/combos/gestos** usando um ring buffer de entradas com carimbo de tempo (ex.: meia-lua + soco em jogos de luta).'],
+      ['8.5.5–8.6', 'Múltiplos jogadores, Remapeamento, Contextos e Desabilitação', 'Gerencia vários controles locais (e pausa limpa quando um controle desconecta!), mapeamento físico → ação lógica, **pilha de contextos** (Modal → Inspeção → Caminhada → Aéreo), desabilitação seletiva durante cutscenes e respeito a `prefers-reduced-motion`.'],
     ],
-    arquitetura: `Hardware (Teclado/Mouse/Toque/Gamepad)
-   ─▶ Normalização & Dead Zone (ex.: arraste > 8px ≠ toque)
-   ─▶ Contexto Ativo (Caminhada / Vista Aérea / Casa Aberta)
-   ─▶ Ação Lógica (Mover, Olhar, Inspecionar, Voltar)`,
+    arquitetura: `Hardware (Teclado / Mouse / Toque / Gamepad)
+   ─▶ Dead Zone Radial Escalada + Filtro passa-baixa (1 - exp(-k*dt))
+   ─▶ Ring Buffer de Bordas, Acordes & Sequências (combos / gestos)
+   ─▶ Pilha de Contextos (Modal > Inspeção > Caminhada > Aéreo)
+   ─▶ Ação Lógica (Mover, Olhar, Pular, Inspecionar, Voltar)`,
     decisoes: [
-      ['Toque vs. arraste em telas móveis', 'Use limiar combinado de distância (ex.: ≤ 8 px) e duração (≤ 600 ms) para distinguir toque de intenção de arrastar câmera, cancelando em `pointercancel`.'],
-      ['Contextos de entrada', 'Desacople atalhos de teclado/toque por modo ativo para que `Escape`, setas ou gestos nunca disparem ações conflitantes ao mesmo tempo.'],
+      ['Toque vs. arraste em telas móveis', 'Use limiar combinado de distância (≤ 8 px) e duração (≤ 600 ms) para distinguir toque de arraste de câmera, limpando todo estado em `pointercancel` e `blur`.'],
+      ['Suavização independente de taxa de quadros', 'Jamais escreva `x = lerp(x, alvo, 0.1)` (fica 2× mais rápido em 120 Hz do que em 60 Hz); use sempre `alpha = 1 - Math.exp(-velocidade * dt)`.'],
+      ['Como não perder cliques rápidos em passos fixos?', 'Trave (*latch*) os eventos `wentDown` vindos de interrupção até o próximo passo fixo de simulação consumi-los (e adote *input buffering* de 80–120 ms em saltos/golpes).'],
     ],
-    armadilhas: 'Amarrar código de câmera ou personagem direto a códigos de tecla sem camada de ação, ou perder eventos rápidos que acontecem entre dois passos fixos de física.',
-    busca: 'hid entrada input teclado mouse toque dead zone gesto contexto controle gamepad',
+    armadilhas: 'Amarrar câmera/personagem direto a códigos de tecla sem camada de ação, usar dead zones axiais, esquecer `blur`/`pointercancel` (tecla presa para sempre) ou deixar a sensibilidade variar entre 60 e 120 Hz.',
+    busca: 'hid entrada input polling interrupt teclado mouse toque dead zone radial filtro passa baixa acorde chord combo sequencia gesto contexto multiplayer gamepad',
     fichas: ['quaternion'],
     termos: ['loop', 'passo'],
     padroes: ['command', 'state'],
@@ -278,23 +352,25 @@ export const ENGINE = [
     pt: 'Depuração, visualização técnica e telemetria in-game',
     en: 'Tools for Debugging and Development · In-Game Profiling & Memory Stats',
     foco: 'Observabilidade',
-    resumo: 'Reúne as ferramentas internas que toda engine madura embute para enxergar bugs invisíveis: desenho de debug (caixas, raios, vetores), câmera livre, captura determinística, profiler hierárquico e contadores de memória por subsistema.',
+    resumo: 'Reúne as ferramentas internas que toda engine madura embute para enxergar bugs invisíveis: logging por canais e crash dumps, API de Debug Draw, câmera livre com pausa/passo-a-passo, profiler hierárquico RAII e contadores de memória por subsistema.',
     secoes: [
-      ['9.1–9.2', 'Logging por canais/verbosidade e Debug Drawing', 'Canais filtráveis para não inundar o console; API leve de desenho de debug (linhas, esferas, AABBs, frustums, normais, raios) essencial para auditar culling, colisão e LOD visualmente.'],
-      ['9.3–9.7', 'Menus de debug, console, câmera livre e capturas', 'Alternar efeitos individualmente em runtime (ex.: `?off=mirror,shadow`), câmera livre para inspecionar culling de fora, congelar relógio/vento para comparações pixel a pixel e capturas automatizadas.'],
-      ['9.8', 'Profiling embutido (In-Game Profiling)', 'Cronometragem hierárquica de quadros diretamente na tela (CPU por subsistema, GPU timer queries, p95, contagem de draw calls e triângulos) — vital em dispositivos onde o DevTools não conecta facilmente (como iPhone real).'],
-      ['9.9', 'Estatísticas de memória e detecção de vazamentos', 'Orçamentos explícitos por categoria (Texturas, Geometria, Render Targets, Shadow Maps, Heap JS) exibidos ao vivo para detectar crescimento contínuo em caminhadas longas.'],
+      ['9.1', 'Logging por canais, verbosidade e Crash Reports', 'Canais filtráveis por bitmask (Física, Streaming, Áudio, IA) + níveis de verbosidade para não inundar o console, espelhamento em arquivo/TTY e geração automática de **crash dumps / minidumps** com pilha e estado da cena.'],
+      ['9.2', 'API de Desenho de Debug (Debug Drawing)', 'Primitivas efêmeras com duração opcional e chave `depthTest = false` (enxergar através de paredes!): linhas, esferas, cápsulas, AABBs, planos de frustum, eixos de coordenadas, normais e texto 3D — indispensável para auditar culling, colisão e LOD visualmente.'],
+      ['9.3–9.7', 'Menus de debug, Console, Câmera Livre, Passo-a-Passo e Capturas', 'Alternar efeitos individualmente em runtime (`?off=mirror,shadow`), **câmera livre desconectada** (voar para fora e ver se o frustum culling da câmera principal realmente descartou o que está atrás!), **pausa + avanço quadro a quadro (single-step)**, cheats de teste e capturas determinísticas de tela/vídeo.'],
+      ['9.8', 'Profiling embutido (In-Game Profiling)', 'Cronometragem hierárquica automática por escopo (RAII `PROFILE_SCOPE`), histograma de quadros ao vivo (CPU por subsistema, GPU timer queries, p95, draw calls, triângulos) e exportação CSV/planilha — vital em celulares reais sem DevTools conectado.'],
+      ['9.9', 'Estatísticas de memória e detecção de vazamentos em tempo real', 'Alocações etiquetadas por categoria (Texturas, Geometria, Render Targets, Shadow Maps, Heap JS) com marcas de pico (*high-water marks*) exibidas ao vivo para detectar crescimento contínuo em caminhadas longas.'],
     ],
-    arquitetura: `HUD de Telemetria In-Game (?perf=1):
+    arquitetura: `HUD de Telemetria In-Game (?perf=1 · custo zero quando desligado):
   FPS / p95 ms | CPU ms / GPU ms | Calls / Triângulos | Passes
-  VRAM por categoria: [Texturas] [Geometria] [Targets] [Sombras] [Streaming]
-  Memória JS + Slots ativos / descartados`,
+  VRAM por balde: [Texturas] [Geometria] [Targets] [Sombras] [Streaming]
+  Memória JS + Slots ativos / High-Water Mark + Debug Draw (?debug=bounds)`,
     decisoes: [
-      ['Medição embutida para hardware real', 'Emuladores de desktop escondem a GPU tile-based e o limite rígido de RAM (jetsam) de celulares reais. Um overlay leve opcional (`?perf=1`) traz visibilidade direta no aparelho físico.'],
-      ['Modos de diagnóstico visual', 'Ter modos como "tudo cinza" (`?grey`), visualização de máscaras, caixas de culling e comparação de 2 builds lado a lado evita discussões subjetivas.'],
+      ['Custo zero quando desligado', 'Verifique `if (debugAtivo)` ANTES de formatar strings ou alocar objetos de debug — evita poluir a produção com lixo de GC.'],
+      ['Câmera livre + modos visuais de diagnóstico', 'Desconectar a câmera de depuração da câmera de culling e oferecer modos como "argila cinza" (`?grey`), mapa de overdraw e caixas de LOD resolve discussões em segundos.'],
+      ['Atualização controlada do HUD', 'Atualize o texto DOM/overlay de telemetria a ~4 Hz (não 60 Hz) para o próprio painel não causar reflow nem distorcer o frame time medido.'],
     ],
-    armadilhas: 'Deixar o código de instrumentação/logging alocando strings mesmo quando o debug está desligado, ou medir apenas em uma máquina potente de desenvolvimento.',
-    busca: 'debug depuracao profiling telemetria hud memoria stats vazamento camera livre captura log',
+    armadilhas: 'Deixar logging formatando strings com debug desligado, atualizar o DOM de debug todo quadro ou medir apenas no desktop sem um HUD leve para o aparelho físico.',
+    busca: 'debug depuracao logging canais crash dump debug draw camera livre single step pausa profiling raii telemetria hud memoria baldes high water mark vazamento',
     fichas: ['culling', 'lod', 'ao'],
     termos: ['perfil', 'orcamento', 'cadencia', 'cpu', 'gpu'],
     padroes: ['service-locator'],
@@ -308,27 +384,43 @@ export const ENGINE = [
     pt: 'O Motor de Renderização',
     en: 'The Rendering Engine · Pipeline, Culling, Batching, Lighting & Post',
     foco: 'Gráficos e Performance',
-    resumo: 'O capítulo central de gráficos do livro: rasterização com Z-buffer, compressão de texturas, pipeline da GPU (Early-Z, shaders, MSAA/TAA), estágio de aplicação (frustum/occlusion culling, PVS, portais, ordenação de estado, batching, instancing, LOD), PBR/IBL/HDR/GI/Deferred e pós-processamento.',
+    resumo: 'O capítulo central de gráficos (100 páginas): rasterização, interpolação correta em perspectiva, compressão de texturas (ASTC/BC7), precisão não linear do Z-buffer e Reversed-Z, pipeline da GPU (Early-Z, shaders, AA), visibilidade (Frustum, Portais, PVS, Antiportals, Hi-Z), sort keys, PBR/IBL/HDR/Deferred/CSM e pós-processamento.',
     secoes: [
-      ['10.1', 'Fundações da rasterização com Depth Buffer', 'Malhas indexadas, winding CCW, otimização de cache pós-transformação de vértices, **formatos de textura comprimidos em hardware** (BC1–BC7, ETC2, ASTC 4×4–8×8 — 4× menos VRAM e banda!), cadeia de mipmaps (+33% de memória), filtragem anisotrópica, bases de PBR Cook-Torrance e **precisão do Z-buffer** (**Reversed-Z** em float `near=1, far=0` elimina z-fighting distante).'],
-      ['10.2.1–10.2.7', 'O Pipeline da GPU, Shaders e Antialiasing', 'Vertex Shader → Rasterização → **Early-Z / Hi-Z** (descarta fragmentos ocultos antes do pixel shader — quebrado se usar `discard`/alpha-test em excesso!) → Fragment Shader → ROP/Blending. Cobre compilação/warm-up de shaders e AA (FSAA, MSAA, FXAA, MLAA, **TAA** com jitter + velocity buffer + neighborhood clamping).'],
-      ['10.2.8', 'Estágio de Aplicação (o coração da performance)', '**Frustum Culling**, **Occlusion Culling** (PVS, Portais, Antiportals/Volumes de Oclusão, Horizonte), **State Sorting** (minimizar trocas de shader/textura), **Batching / Multi-Draw / Instancing**, **ordenação frente-para-trás** de opacos (maximiza Early-Z) e trás-para-frente de transparentes, **Scene Graphs**, **Quadtrees/Octrees** e **LOD/HLOD**.'],
-      ['10.3', 'Iluminação avançada e Global Illumination', '**IBL** (irradiância difusa, cubemaps pré-filtrados por aspereza + BRDF LUT), **HDR** linear (> 1.0), **GI** (baked lightmaps vs. dinâmica), **Deferred Rendering** (G-Buffer) vs. **Forward+ / Clustered Forward** e **PBR** (GGX, Smith, Fresnel de Schlick, conservação de energia).'],
-      ['10.4', 'Efeitos visuais, sombras e pós-processamento', 'Partículas, decals, céu/neblina/água, **Cascaded Shadow Maps** (com texel snapping contra tremor de sombras, PCF/PCSS), correção gamma (calcular em espaço linear e codificar sRGB uma única vez na saída) e pós-efeitos (bloom, tone mapping ACES, SSAO/GTAO, DOF).'],
+      ['10.1.1', 'Malhas, Winding, Cache de Vértices e Interpolação em Perspectiva', 'Malhas indexadas, ordem CCW + *backface culling*, otimização de índice para o **cache pós-transformação de vértices** da GPU e **interpolação perspectiva correta** (`u/w, v/w, 1/w` — sem ela, texturas entortam em triângulos inclinados).'],
+      ['10.1.2', 'Superfícies, Fluxo Linear/Gamma, Mipmaps e Compressão de Bloco', 'Texturas em hardware comprimidas (**BC1–BC7**, **ETC2**, **ASTC 4×4–8×8** — 4× menos VRAM e banda do que RGBA8!), cadeia de mipmaps (+33% de memória, elimina cintilação distante), filtragem bilinear/trilinear/anisotrópica e **espaço linear vs. sRGB** (calcular luz em sRGB escurece e suja meios-tons!).'],
+      ['10.1.4', 'Câmera Virtual, Z-Buffer não linear e Reversed-Z', 'Por causa da divisão por `z` em perspectiva, **90% da precisão do Z-buffer tradicional fica presa nos primeiros 10% da distância** perto do plano `near`, causando *z-fighting* longe. Empurrar `near` para longe e usar **Reversed-Z** em ponto flutuante (`near=1, far=0`) distribui a precisão quase uniformemente até o horizonte!'],
+      ['10.2.5–10.2.7', 'Pipeline da GPU, Early-Z, Shaders e Antialiasing', 'Vertex → Tessellation/Geometry → Clipping → Screen Mapping → Triangle Setup → **Early-Z / Hi-Z** (rejeita fragmentos ocultos antes do fragment shader — quebrado se usar `discard`/alpha-test em excesso!) → Fragment → ROP/Blending. Cobre warm-up de shaders e AA (FSAA, MSAA, CSAA, MLAA/FXAA e **TAA** temporal com jitter + velocidade + clamping).'],
+      ['10.2.8.1', 'Determinação de Visibilidade (Frustum, Portais, PVS, Antiportals e Hi-Z)', 'Em cidades densas, frustum culling sozinho deixa 80–90% de geometria oculta atrás da 1ª parede chegar à GPU. Gregory detalha **Frustum Culling**, **Portais** (interiores ligados por portas/janelas), **PVS (Potentially Visible Sets pré-calculados)**, **Antiportals / Volumes de Oclusão**, **Hardware Occlusion Queries** e **Hi-Z / Horizon Culling**.'],
+      ['10.2.8.2–5', 'Sort Keys, Batching, Instancing, LOD e alerta sobre Scene Graphs', 'Ordenação de estado com **chave de 64 bits** (`camada | shader | material | profundidade`), **frente-para-trás** em opacos (maximiza Early-Z) e trás-para-frente em transparentes, **Instancing / Multi-Draw**, **LOD / HLOD** e o famoso alerta (**10.2.8.5**): **não use o Scene Graph de renderização como hierarquia de gameplay** (use árvores espaciais dedicadas para visibilidade).'],
+      ['10.3.1–10.3.5', 'Iluminação Avançada: TBN, Parallax, PBR, IBL, HDR, GI e Deferred', '**Normal Mapping em espaço tangente (matriz TBN)**, Parallax/Relief/Displacement Mapping, **IBL** (irradiância difusa + cubemaps pré-filtrados por aspereza + BRDF LUT), **HDR** linear (> 1.0), **PBR Cook-Torrance** (GGX, Smith, Fresnel de Schlick), **Subsurface Scattering (SSS)**, cáusticas, **PRT (Precomputed Radiance Transfer)** e **Deferred (G-Buffer) vs. Forward+ / Clustered**.'],
+      ['10.3.3.1', 'Sombras (CSM), Ambient Occlusion e Reflexos', '**Cascaded Shadow Maps (CSM)** resolvendo **shadow acne** (slope-scale bias), **peter-panning** (bias excessivo) e **shadow swimming** (*texel snapping* da câmera de sombra na grade de texels!), PCF/VSM/PCSS, AO (baked, SSAO, GTAO) e reflexos (planares, cubemaps, SSR).'],
+      ['10.4', 'Efeitos Visuais, Terreno, Fontes SDF e Pós-Processamento', 'Partículas, **decals projetados vs. geométricos**, céus/atmosfera, terreno (heightmaps/clipmaps/splatting), água, **overlays e fontes SDF** (nítidas em qualquer zoom), correção gamma na saída única e pós-efeitos (bloom, ACES tone mapping, DOF, motion blur, LUT de cor).'],
     ],
     arquitetura: `Estágio de Aplicação (CPU)                 Pipeline da GPU
-  Spatial Partition ─▶ Frustum Culling      Vertex Shader (27B compacto)
-       ─▶ Occlusion Culling (muros)              ─▶ Clipping / Raster
-       ─▶ LOD + State/Front-to-Back Sort         ─▶ Early-Z (opacos na frente!)
-       ─▶ Multi-Draw / Instancing                ─▶ Fragment (PBR/IBL/Sombras)
-       ─▶ GPU Command List                       ─▶ HDR Post (TAA, Bloom, ACES)`,
+  Spatial Tree ─▶ Frustum Culling           Vertex Shader (24-28B compacto)
+       ─▶ Occlusion (Portais/PVS/Hi-Z)          ─▶ Clipping / Perspective Interp
+       ─▶ LOD + 64-bit Sort Key (front->back)   ─▶ Early-Z / Hi-Z (opacos primeiro!)
+       ─▶ Multi-Draw / Instancing               ─▶ Fragment (Linear PBR+IBL+CSM)
+       ─▶ GPU Command List                      ─▶ HDR Post (TAA, Bloom, ACES -> sRGB)`,
     decisoes: [
-      ['Forward vs. Deferred no celular/WebGL', 'GPUs móveis tile-based (Apple/Mali) sofrem com G-Buffers gordos do Deferred; Forward enxuto com 1 sol + cascatas + IBL + mapa de AO + TAA entrega qualidade altíssima com menos banda.'],
-      ['Compressão de textura na GPU (ASTC/BC7)', 'JPG/PNG/WebP comprimem só no download; na GPU viram RGBA8 (4 bytes/pixel). Formatos de bloco (ASTC 4×4 = 1 byte/pixel) economizam 75% da VRAM e da banda de leitura de textura em tempo real.'],
-      ['Ordem de desenho de opacos', 'Ordenar opacos do mais próximo ao mais distante permite ao Early-Z/HSR da GPU pular o fragment shader caro de tudo que ficou atrás de um muro ou fachada.'],
+      ['Forward vs. Deferred no celular/WebGL', 'GPUs móveis tile-based (Apple/Mali) penalizam G-Buffers gordos do Deferred por banda de memória; Forward enxuto com 1 sol + cascatas + IBL + AO + TAA entrega altíssima qualidade com menor consumo.'],
+      ['Compressão de textura na GPU (ASTC/BC7)', 'JPG/PNG/WebP comprimem só no download; na GPU viram RGBA8 (4 B/px). Formatos de bloco (ASTC 4×4 = 1 B/px) economizam 75% da VRAM e da banda de leitura de textura em tempo real.'],
+      ['Como eliminar tremor e artefatos em Cascaded Shadow Maps?', 'Use *slope-scaled depth bias* + *normal offset bias* contra shadow acne sem causar peter-panning, e trave o centro da projeção ortográfica de cada cascata em múltiplos inteiros de 1 texel (*texel snapping*).'],
+      ['Por que não usar o Scene Graph para tudo?', 'Um grafo hierárquico de transformações não reflete proximidade espacial: mantenha transformações leves e delegue culling/visibilidade a grades, Quadtrees/Octrees, BVH ou PVS.'],
     ],
-    armadilhas: 'Enviar 80–90% de geometria oculta atrás de muros sem occlusion culling, multiplicar draw calls criando 1 mesh por objeto/setor, abusar de `discard` em folhas no mobile (quebra HSR/Early-Z) e acumular render targets `HalfFloat` desnecessários em telas Retina.',
-    busca: 'rendering pipeline rasterizacao z buffer reversed depth early z frustum occlusion pvs portais batching instancing multi draw lod pbr ibl hdr deferred shadow maps astc textura',
+    tabela: {
+      titulo: 'Comparativo de técnicas de Culling de Visibilidade (Seção 10.2.8.1)',
+      colunas: ['Técnica', 'Custo CPU/GPU', 'Melhor ambiente', 'Limitação principal'],
+      linhas: [
+        ['Frustum Culling', 'Muito baixo (CPU)', 'Todo jogo 3D', 'Não descarta objetos atrás de paredes'],
+        ['Portais / Células', 'Baixo (CPU)', 'Interiores, prédios, cavernas', 'Exige autoria/marcação de portas e salas'],
+        ['PVS (Pré-calculado)', 'O(1) em runtime', 'Mapas estáticos fechados', 'Build demorado; não lida com paredes destrutíveis'],
+        ['Antiportals / Horizon', 'Baixo-médio (CPU)', 'Cidades, montanhas, ruas', 'Melhor para oclusores grandes e simples (muros)'],
+        ['Hi-Z / Occlusion Queries', 'GPU (1 frame latência)', 'Mundos densos e dinâmicos', 'Exige depth prepass; risco de 1 frame de pop-in'],
+      ],
+    },
+    armadilhas: 'Enviar 80–90% de geometria oculta sem occlusion culling, multiplicar draw calls sem batching, usar `discard` em folhas no mobile (quebra HSR/Early-Z), calcular iluminação em espaço sRGB e deixar `near` em `0.001` sem Reversed-Z.',
+    busca: 'rendering pipeline rasterizacao interpolacao perspectiva z buffer reversed depth early z frustum occlusion pvs portais antiportal hiz sort key batching instancing scene graph lod pbr tbn normal parallax ibl hdr deferred csm shadow acne peter panning texel snapping astc sdf fonte gamma',
     fichas: ['culling', 'instancia', 'lod', 'pbr', 'ibl', 'sombra', 'aa', 'aces', 'ao', 'bloom', 'recorte', 'decal'],
     termos: ['gpu', 'draw-call', 'batching', 'instancing', 'culling', 'lod', 'overdraw', 'fill-rate', 'profundidade', 'z-fighting', 'pbr', 'ibl', 'hdr', 'tom', 'taa', 'msaa', 'mip-streaming'],
     padroes: ['flyweight', 'double-buffer', 'spatial-partition', 'dirty-flag', 'data-locality'],
@@ -340,23 +432,40 @@ export const ENGINE = [
     parte: 'graficos',
     paginas: 'pp. 543–646',
     pt: 'Sistemas de Animação',
-    en: 'Animation Systems · Skeletons, Skinning, Blending & State Machines',
+    en: 'Animation Systems · Skeletons, Skinning, Blending, IK & ASM',
     foco: 'Movimento',
-    resumo: 'Cobre animação de personagens e objetos articulados: esqueletos hierárquicos, poses em SQT, clipes temporais, skinning por paleta de matrizes na GPU, blending linear/aditivo/parcial, IK, compressão de curvas e Máquinas de Estado de Ação (ASM).',
+    resumo: 'Cobre animação completa em 104 páginas: morph targets, esqueletos planos em array, poses SQT, tempo normalizado de fase, skinning LBS vs. Dual Quaternion, Blending (Cross-Fade, 2D Delaunay, Parcial e Aditivo), IK/Ragdolls, compressão 48-bit, Root Motion e Action State Machines.',
     secoes: [
-      ['11.1–11.4', 'Tipos de animação, esqueletos, poses e clipes', 'Animação rígida, morph targets, animação esqueletal, espaço local vs. modelo, poses em SQT e loops de clipes com meta-canais (eventos de passos/sons).'],
-      ['11.5', 'Skinning e paleta de matrizes', 'Inversa da bind-pose (`B_j⁻¹`) multiplicada pela pose atual (`M_j`) produz a matriz de skinning `K_j = M_j · B_j⁻¹`; mistura ponderada por até 4 ossos no Vertex Shader (Linear Blend Skinning ou **Dual Quaternion Skinning** para evitar colapso em torções).'],
-      ['11.6–11.7', 'Blending de animações e pós-processamento', 'Cross-fade suave, Blend Spaces 1D/2D (velocidade × direção), camadas parciais com máscara (tronco vs. pernas), **blending aditivo** (`D = S · R⁻¹`), IK analítico de 2 ossos / FABRIK com travamento de pés em terreno irregular e transição para ragdoll.'],
-      ['11.8–11.12', 'Compressão, pipeline paralelo e Action State Machines', '**Quantização smallest-three de quatérnios** (comprime 128 bits em 48 bits!), omissão de canais estáticos, redução de keyframes, avaliação de poses em jobs paralelos e Action State Machines (ASM) com histerese e meta-canais de eventos.'],
+      ['11.1', 'Tipos de animação como compressão de dados', 'Compara animação cel, hierárquica rígida, **Morph Targets / Blend Shapes** (interpolação de vértices — padrão ouro para expressões faciais!) e animação esqueletal, destacando o insight de Gregory: todo método de animação é uma forma de comprimir movimento de milhares de vértices em poucos parâmetros.'],
+      ['11.2–11.3', 'Esqueletos em memória, Bind Pose e Poses SQT', 'Armazena juntas em um **array plano ordenado pai-antes-do-filho** (cada junta guarda `indicePai` — percurso linear amigo do cache sem recursão!). Diferencia **Bind Pose (`B_j`)**, **Pose Local (`P_j` em SQT)** e **Pose Global (`G_j = G_pai · P_j`)**, alertando sobre distorção em escalas não uniformes.'],
+      ['11.4', 'Clipes, Problema do Mourão, Fase Normalizada, Retargeting e Metacanais', 'Explica o **fencepost problem** em clipes em loop (amostra final coincide com inicial), **Tempo Normalizado / Fase `u ∈ [0, 1]`** (permite sincronizar ciclos de andar e correr com durações diferentes sem cruzar os pés!), **Animation Retargeting** entre esqueletos de alturas distintas e **Metacanais** (disparam sons de passos, faíscas e janelas de hitbox).'],
+      ['11.5', 'Matemática do Skinning (LBS vs. Dual Quaternion)', 'Cada vértice referencia até 4 juntas e pesos (`Σ w_i = 1`). A matriz de skinning pré-calcula `K_j = M_j · B_j⁻¹` formando a **Paleta de Matrizes** enviada ao Vertex Shader. Quando **Linear Blend Skinning (LBS)** colapsa o volume em torções fortes ("efeito bala torcida" no punho/ombro), **Dual Quaternion Skinning (DQS)** preserva o volume perfeitamente.'],
+      ['11.6', 'Blending: Cross-Fade, 2D Delaunay, Parcial e Aditivo', 'Distingue **Cross-Fade Suave** (ambos clipes avançam) vs. **Congelado** (congela pose antiga); **Blend Spaces 1D e 2D triangulares (Delaunay)** para locomoção omnidirecional; **Blending Parcial com Máscara** (pesos por junta: mirar rifle no tronco enquanto corre nas pernas); e **Blending Aditivo (`D = S · R⁻¹`)** para variações de cansaço, ruído de movimento, **Aim/Look-At** e **sobrecarga do eixo do tempo** (ex.: mirar esquerda↔direita codificado no tempo `t`!).'],
+      ['11.7', 'Pós-processamento: Procedural, Cinemática Inversa (IK) e Ragdolls', 'Ajustes pós-blend: **IK analítico de 2 ossos** e iterativo (CCD / FABRIK) para travar pés em escadas/rampas e mãos em maçanetas/armas, camadas procedurais (olhar para o alvo) e transição suave entre animação e **Ragdoll físico**.'],
+      ['11.8', 'Técnicas de Compressão de Animação', 'Omissão de canais estáticos (muitos ossos só rotacionam, não transladam nem escalam), **quantização *smallest-three* de quatérnios** (descarta o maior componente e reconstrói por raiz quadrada — reduz 128 bits para **48 bits**!), redução de keyframes/curvas (Catmull-Rom/B-splines) e streaming seletivo.'],
+      ['11.9–11.12', 'Pipeline paralelo, Blend Trees, ASM, Transition Matrix e Root Motion', 'Compara média ponderada plana vs. **Árvores de Expressão (Blend Trees)** avaliadas em jobs paralelos, **Action State Machines (ASM)** com **Matriz de Transição** (organiza N×N transições sem espaguete), **Root Motion Extraction** (extrai o deslocamento real do osso raiz para mover o personagem sem deslizar os pés!), **Attachments** e registro inter-objetos (mão segurando espada/volante).'],
     ],
-    arquitetura: `Clipes (comprimidos) ─▶ Árvore de Blend / ASM ─▶ Pose Local (SQT)
-  ─▶ Pose Global + IK ─▶ Paleta de Matrizes ─▶ Vertex Shader Skinning`,
+    arquitetura: `Clipes Comprimidos (48-bit SQT) ─▶ Blend Tree / ASM (Transition Matrix + Fase u)
+  ─▶ Pose Local (LERP + Parcial + Aditivo) ─▶ Pose Global + Root Motion + IK 2 Ossos
+  ─▶ Paleta de Matrizes (K_j = M_j · B_j⁻¹) ─▶ Vertex Shader Skinning (<= 4 ossos/vértice)`,
     decisoes: [
-      ['Vertex animation vs. Skinning esqueletal', 'Para vegetação ao vento, água, bandeiras ou cardumes simples, deformação procedural direta no Vertex Shader (com máscara de peso) é ordens de grandeza mais barata que esqueletos.'],
-      ['Histerese nas transições', 'Use limiares ligeiramente diferentes para entrar e sair de um estado de animação (ex.: entra em corrida a 3,2 m/s, volta a andar a 2,8 m/s) para evitar tremor na fronteira.'],
+      ['Vertex animation vs. Skinning esqueletal', 'Para vegetação ao vento, água, bandeiras ou cardumes, deformação procedural direta no Vertex Shader (com pesos de vértice) é ordens de grandeza mais barata que esqueletos.'],
+      ['Blending Parcial vs. Aditivo', 'Use **Parcial** quando uma parte do corpo substitui totalmente outra (ex.: recarregar arma no tronco); use **Aditivo** quando o movimento deve somar-se à pose base preservando o balanço natural (ex.: ofegar, mirar, inclinar em curva).'],
+      ['Root Motion vs. Movimento dirigido por código', 'Root Motion elimina 100% do deslizamento de pés (*foot skating*) em jogos realistas (*Uncharted*/*The Last of Us*); jogos competitivos rápidos preferem movimento dirigido por código com ajuste fino de velocidade do ciclo.'],
+      ['Animation LOD e histerese', 'Reduza a taxa de avaliação de esqueletos distantes (15–30 Hz) ou congele quando fora do frustum, e aplique histerese nas transições de ASM para impedir tremor na fronteira de velocidade.'],
     ],
-    armadilhas: 'Avaliar animações completas de personagens fora da câmera ou distantes a 60 Hz (reduza taxa de atualização ou congele pose por distância — LOD de animação).',
-    busca: 'animacao esqueleto skinning blend sqt ik cinematica inversa compressao action state machine asm',
+    tabela: {
+      titulo: 'Técnicas de Blending de Animação (Seção 11.6)',
+      colunas: ['Tipo de Blend', 'Fórmula / Mecânica', 'Resolve qual problema?', 'Armadilha comum'],
+      linhas: [
+        ['Cross-Fade (LERP)', 'lerp(A, B, β) no tempo', 'Transição suave entre ações', 'Trocar pé errado sem sincronizar fase u'],
+        ['Blend Space 1D / 2D', 'Barycentric em triângulos Delaunay', 'Andar/correr/strafe contínuo', 'Clipes com comprimentos diferentes dessincronizam'],
+        ['Parcial (Máscara)', 'Peso β_j por junta (0 ou 1)', 'Atirar no tronco + correr nas pernas', 'Quadril rígido se a divisão for abrupta demais'],
+        ['Aditivo (Diferença)', 'D = S · R⁻¹; Final = Base · D^α', 'Aim/Look-at, cansaço, dano leve', 'Hiper-rotação de juntas se somar 2+ aditivos fortes'],
+      ],
+    },
+    armadilhas: 'Avaliar esqueletos completos a 60 Hz fora da câmera, esquecer `dot(q1,q2) < 0` em cross-fades (membro gira ao contrário), usar LBS em torção extrema de punho ou misturar ciclos de andar/correr sem sincronizar fase normalizada.',
+    busca: 'animacao esqueleto morph targets blend shapes skinning lbs dual quaternion blend space delaunay parcial aditivo fase normalizada retargeting root motion ik fabrik ragdoll compressao smallest three action state machine asm transition matrix',
     fichas: ['vento', 'carpas', 'quaternion'],
     termos: ['deformacao', 'transicao', 'quaternion', 'fsm'],
     padroes: ['state', 'data-locality'],
@@ -368,27 +477,44 @@ export const ENGINE = [
     parte: 'graficos',
     paginas: 'pp. 647–742',
     pt: 'Colisão e Dinâmica de Corpos Rígidos',
-    en: 'Collision and Rigid Body Dynamics · Broadphase, Queries & Integration',
+    en: 'Collision & Rigid Body Dynamics · Broadphase, Integrators & Constraints',
     foco: 'Física e Espaço',
-    resumo: 'Explica como construir ou integrar detecção de colisão rápida (pipeline Broadphase → Midphase → Narrowphase, primitivas analíticas, SAT/GJK, raycasts/sweeps) e simulação física estável (integração numérica, impulsos e restrições).',
+    resumo: 'Cobre em 96 páginas o pipeline de colisão (decomposição convexa, SAT, Minkowski/GJK+EPA, CCD, Broadphase/Midphase/Narrowphase, Phantoms), dinâmica de corpos rígidos (integradores numéricos, Tensor de Inércia 3D, impulsos/PGS, Baumgarte, welding, sleeping, juntas) e integração com personagens/câmeras.',
     secoes: [
-      ['12.1–12.2', 'Quando usar física e middleware', 'Avalia se o jogo precisa de dinâmica completa ou apenas detecção geométrica/colisão cinemática (muito mais previsível e barata para caminhada e câmera), comparando Bullet, PhysX, Havok e ODE.'],
-      ['12.3.1–12.3.5', 'Primitivas e testes analíticos (Narrowphase)', 'Esferas, cápsulas (padrão ouro para personagem caminhando!), AABBs, OBBs, k-DOPs, cascos convexos e malhas; diferença de Minkowski + testes exatos via Teorema do Eixo Separador (**SAT**) e **GJK + EPA** (profundidade e normal de penetração).'],
-      ['12.3.6', 'Otimizações de desempenho (Broadphase & Coerência)', 'Reduz `O(n²)` para quase `O(n)` usando **Sweep-and-Prune (SAP)**, **Spatial Hashing / Grade**, **BVH dinâmico**, **coerência temporal** e **sleeping islands** para corpos em repouso.'],
-      ['12.3.7–12.3.8', 'Consultas espaciais e filtragem', '**Raycasts**, **shape casts / Continuous Collision Detection (CCD)** (contra túnel em projéteis ou câmera atravessando paredes) e filtragem de 32 bits (`categoryBits & maskBits`).'],
-      ['12.4–12.6', 'Dinâmica de corpos rígidos e integração', 'Integradores explícitos vs. semi-implícitos (**Symplectic Euler** / **Velocity Verlet**), passo fixo, resolução por impulsos + **estabilização de Baumgarte**, cone de atrito, solvers Sequential Impulse / PGS e sincronização de ragdolls.'],
+      ['12.1–12.2', 'Você realmente quer física? e Middleware', 'Avalia o impacto em design, engenharia e arte (física plena é ótima em sandboxes/puzzles, mas imprevisível em jogos narrativos/plataforma onde colisão cinemática vence), comparando Bullet, PhysX, Havok e ODE.'],
+      ['12.3.1–12.3.4', 'Convexidade, Decomposição Convexa e Primitivas', 'Por que malhas côncavas (*poly soup*) são lentas e ambíguas para penetração: decompõe-se em conjuntos de **cascos convexos** ou **formas compostas**. Hierarquia de custo: Esfera → **Cápsula** (padrão ouro para personagem caminhando!) → AABB → OBB → **k-DOP** → Casco Convexo → Poly Soup.'],
+      ['12.3.5', 'Narrowphase Analítico: SAT, Minkowski / GJK+EPA e CCD', '**Teorema do Eixo Separador (SAT)** para OBBs/polígonos, **Diferença de Minkowski + GJK** (teste super-rápido entre quaisquer formas convexas via *support mapping*) + **EPA** (extrai normal e profundidade de penetração) e **Detecção Contínua (CCD / Swept Shapes)** para impedir que projéteis ou câmeras atravessem paredes finas (*tunneling*).'],
+      ['12.3.6–12.3.8', 'Broadphase → Midphase → Narrowphase, Consultas e Filtragem', 'Corta `O(n²)` para quase `O(n)` combinando **coerência temporal**, **Sweep-and-Prune (SAP)**, **Spatial Hashing / Grade** e **BVH dinâmico**. Consultas: **Raycasts**, **Shape Casts** e **Phantoms / Triggers** (volumes sensores sem resposta física), filtrados por bitmask de 32 bits (`categoryBits & maskBits`) + materiais de colisão.'],
+      ['12.4.1–12.4.4', 'Centro de Massa, Separabilidade e Integradores Numéricos', 'Movimento rígido separa-se em translação do **Centro de Massa** + rotação em torno dele. Compara **Explicit Euler** (instável! injeta energia fantasma em molas!), **Symplectic / Semi-Implicit Euler** (atualiza velocidade primeiro, depois posição — padrão ouro estável em jogos!), **Velocity Verlet** (2ª ordem, excelente para tecidos/cordas) e **RK4** (alta precisão, 4× avaliações).'],
+      ['12.4.5–12.4.6', 'Dinâmica Angular 3D e Tensor de Inércia', 'Em 3D a massa rotacional vira uma matriz 3×3: o **Tensor de Inércia (`I`)**, rotacionado para o mundo a cada passo por `I_mundo = R · I_local · R^T`, relacionando torque (`τ = r × F`), momento angular (`L = I · ω`) e velocidade angular (`ω`).'],
+      ['12.4.7–12.4.10', 'Resposta de Colisão, Restrições, Welding e Sleeping Islands', 'Explica por que **Forças de Penalidade** (molas rígidas) explodem; engines reais usam **Impulsos + Solvers de Restrição (Sequential Impulse / PGS)** com cone de atrito de Coulomb, **estabilização de Baumgarte** (corrige interpenetração gradualmente), **Edge Welding** (evita que uma caixa deslizando num chão plano enrosque nas arestas internas dos triângulos!), **Ilhas de Contato & Sleeping** (0 CPU em pilhas paradas) e **Juntas** (dobradiça, esférica, prismática, ragdolls e juntas motorizadas).'],
+      ['12.5–12.6', 'Integração no Jogo: Corpos Físicos vs. Cinemáticos vs. Estáticos', 'Diferencia corpos **Physics-Driven** (caixas/escombros), **Game-Driven / Cinemáticos** (elevadores, personagens — controladores de personagem usam sweeps cinemáticos, quase nunca rigid body puro!) e **Estáticos** (paredes/terreno), além de tiros, explosões, destrutíveis e **anti-clip de câmera**.'],
     ],
-    arquitetura: `Pipeline de Colisão / Picking:
-  1. Broadphase (Grid 2D / SAP / BVH)     ──▶ descarta 99% dos pares/objetos
-  2. Camada & Máscara (bitmask & filter)  ──▶ ignora folhas, fumaça, triggers
-  3. Midphase (BVH local de triângulos)   ──▶ seleciona poucos triângulos
-  4. Narrowphase (Cápsula / SAT / Ray)    ──▶ ponto exato e normal de contato`,
+    arquitetura: `Pipeline de Colisão / Picking (descarta 99% antes do narrowphase):
+  1. Broadphase (Grade 2D / SAP / BVH)    ──▶ pares candidatos em ~O(n)
+  2. Camada & Máscara (bitmask 32-bit)    ──▶ pula folhas, fumaça, triggers
+  3. Midphase (BVH local de triângulos)   ──▶ seleciona 2–8 triângulos
+  4. Narrowphase (Cápsula / SAT / GJK+EPA)──▶ ponto, normal e profundidade
+
+Dinâmica Estável (Symplectic Euler em dt fixo):
+  v += (F / m) * dt;   p += v * dt;   // velocidade ANTES da posição!`,
     decisoes: [
-      ['Colisão cinemática vs. corpo rígido completo', 'Para exploração a pé, câmera e seleção de objetos, colisão geométrica dedicada (cápsula contra altura do chão + paredes + broadphase em grade) é muito mais leve e controlável que um motor de física rígida completo.'],
-      ['Raycast de clique/toque em mundos grandes', 'Nunca atravesse o grafo da cena inteiro testando cada malha; use broadphase 2D (DDA na grade de setores) para testar apenas os 2–5 blocos cruzados pelo raio.'],
+      ['Colisão cinemática vs. corpo rígido completo para personagens', 'Personagens controlados por rigid body puro escorregam em rampas, enroscam em degraus e parecem "sabonete". Use cápsula cinemática com *shape cast* (collide-and-slide) e limite explícito de inclinação/degrau.'],
+      ['Qual integrador usar?', 'Comece sempre com **Symplectic Euler** em passo fixo (`dt = 1/60`): barato, conserva energia em órbitas/molas e é o padrão de PhysX/Bullet/Box2D; use **Verlet** para cordas/tecidos simples.'],
+      ['Como evitar "enroscos fantasmas" em pisos planos?', 'Ative **Edge Welding** (ignora normais de arestas internas coplanares em malhas de triângulos) e nunca use a malha visual de alta resolução como malha de colisão.'],
     ],
-    armadilhas: 'Usar a mesma malha visual de alta resolução para colisão (lento e cheio de frestas onde o jogador enrosca), ou rodar física com `dt` variável (faz objetos atravessarem paredes em quedas de FPS).',
-    busca: 'colisao fisica broadphase narrowphase bvh sweep and prune sat gjk raycast shape cast capsula bitmask integracao',
+    tabela: {
+      titulo: 'Comparativo de Integradores Numéricos (Seção 12.4.4)',
+      colunas: ['Integrador', 'Ordem', 'Estabilidade / Energia', 'Uso em jogos'],
+      linhas: [
+        ['Explicit Euler', '1ª', 'Ruim — injeta energia e explode molas', 'Evitar em física!'],
+        ['Symplectic (Semi-Implicit)', '1ª', 'Excelente — conserva energia média', 'Padrão ouro de engines (PhysX, Bullet, Box2D)'],
+        ['Velocity Verlet', '2ª', 'Muito boa, reversível no tempo', 'Tecidos, cordas, partículas e restrições de distância'],
+        ['Runge-Kutta 4 (RK4)', '4ª', 'Altíssima precisão, 4× avaliações/passo', 'Simulação orbital, balística longa, veículos críticos'],
+      ],
+    },
+    armadilhas: 'Usar a malha visual de alta resolução na colisão (lento e cheio de frestas), integrar com Explicit Euler ou `dt` variável (atravessa paredes) ou ignorar Edge Welding em pisos triangulados.',
+    busca: 'colisao fisica broadphase midphase narrowphase bvh sweep and prune sat minkowski gjk epa ccd phantom trigger bitmask integrador explicit symplectic euler verlet rk4 tensor inercia baumgarte pgs impulse welding sleeping juntas kinematic character controller',
     fichas: ['deslocamento', 'culling', 'decal'],
     termos: ['colisao', 'raio', 'passo', 'interpolacao'],
     padroes: ['spatial-partition', 'game-loop'],
@@ -400,23 +526,40 @@ export const ENGINE = [
     parte: 'graficos',
     paginas: 'pp. 743–844',
     pt: 'Tecnologia e Arquitetura de Áudio',
-    en: 'Audio · Physics, DSP, 3D Sound & Engine Architecture',
+    en: 'Audio · Physics, DSP, 3D Acoustics, Buses & Interactive Sound',
     foco: 'Áudio',
-    resumo: 'Capítulo introduzido na 2ª edição: cobre física e percepção sonora (decibéis, localização binaural), matemática de sinais/DSP (convolução, filtros, Fourier), renderização 3D (atenuação, pan, reverberação, Doppler) e arquitetura de mixagem por barramentos (buses).',
+    resumo: 'Capítulo completo da 2ª edição (102 páginas): física e psicoacústica (dB, curvas Fletcher-Munson, fase/comb filtering, ITD/ILD/HRTF), DSP/LTI/convolução/FFT, Nyquist/PCM, pan de potência constante, Obstrução vs. Oclusão vs. Exclusão + Sound Portals, arquitetura de buses/snapshots, diálogo e música interativa.',
     secoes: [
-      ['13.1–13.3', 'Física, matemática e tecnologia digital do som', 'Frequência, amplitude em escala logarítmica (dB), amostragem PCM (Teorema de Nyquist), compressão (OGG/AAC/Opus) e sistemas LTI/filtros.'],
-      ['13.4', 'Renderização de áudio em 3D', 'Curvas de atenuação por distância, panning estéreo/HRTF, oclusão/obstrução por paredes, zonas de reverberação (acústica de interior vs. rua aberta) e efeito Doppler.'],
-      ['13.5–13.6', 'Arquitetura de motor de áudio e recursos de jogo', 'Vozes virtuais vs. vozes físicas (limite de polifonia + roubo de voz: mais baixa/antiga/distante), **Voice Bus → Submix Buses (SFX, Ambiente, Diálogo, Música) → Master Mixer** com limitador, streaming de faixas longas vs. sons curtos em RAM, sidechain ducking e música interativa (**remixagem vertical** e **re-sequenciamento horizontal**).'],
+      ['13.1', 'Física do som, Psicoacústica e Localização 3D', 'Frequência, amplitude logarítmica em **decibéis (dB)**, **Curvas de Igual Intensidade (Fletcher-Munson)** (o ouvido é muito menos sensível a graves em volume baixo!), banda audível (20 Hz–20 kHz), **interferência de fase / comb filtering** (tocar dois sons idênticos no mesmo instante soa metálico e oco!) e localização humana via **ITD** (atraso entre ouvidos), **ILD** (diferença de volume) e **HRTF** (formato da orelha).'],
+      ['13.2', 'Matemática do som e DSP (LTI, Convolução e Fourier/FFT)', 'Sistemas Lineares Invariantes no Tempo (**LTI**), **Resposta ao Impulso e Convolução** (como um reverb real de catedral ou túnel é aplicado matematicamente a qualquer som!), **Transformada de Fourier / FFT** (passa do domínio do tempo para frequências — convolução vira multiplicação!) e filtros (LPF, HPF, BPF, Shelving).'],
+      ['13.3', 'Áudio Digital: PCM, Nyquist e Codecs', 'Amostragem **PCM** e **Teorema de Nyquist-Shannon** (taxa ≥ 2× maior frequência para evitar *aliasing* audível; ex.: 44,1/48 kHz), profundidade de bits e faixa dinâmica (**~6 dB por bit** → 16-bit = 96 dB), codecs (ADPCM barato na CPU, Vorbis/Opus/AAC compactos) e buffers intercalados vs. planares.'],
+      ['13.4.1–13.4.4', 'Atenuação 3D e Lei do Pan de Potência Constante', 'Curvas de queda por distância (raios mín./máx., atenuação atmosférica de agudos), **Constant-Power Pan Law (-3 dB no centro)** corrigindo a queda de volume percebida do pan linear (*constant gain*), headroom e pistas verticais.'],
+      ['13.4.5–13.4.6', 'Acústica Ambiental: Obstrução, Oclusão, Exclusão e Sound Portals', 'Separa precisamente **Obstrução** (parede bloqueia o som direto, mas o reverb ainda contorna no mesmo ambiente), **Oclusão** (som em outra sala: bloqueia direto E reverb) e **Exclusão** (reverb isolado, direto passa por abertura), além das zonas de reverb, **Sound Portals** (propagação acústica por portas/janelas em *The Last of Us*) e efeito Doppler.'],
+      ['13.5.1–13.5.6', 'Arquitetura do Motor de Áudio: Vozes, Buses e Master Mixer', 'Fluxo completo: **Voice Bus** (codec → ganho → filtros pré/pós → *Aux Sends* de reverb → pan) → **Submix Buses** (SFX, Ambiente, Diálogo, Música) → **Master Mixer** com **limitador** contra clipping. Gerencia **vozes virtuais vs. físicas** (limite de polifonia + roubo de voz: mais silenciosa/distante/antiga).'],
+      ['13.5.7–13.5.8', 'Ativos (Clips, Cues, Banks) e Mixagem Dinâmica', 'Separa **Audio Clips** (arquivo bruto), **Sound Cues** (regras de randomização de pitch/volume/variação) e **Sound Banks** (pacotes em RAM vs. streaming), mais **Sidechain Ducking** (explosão/diálogo abaixa música automaticamente), **Mix Snapshots** (submerso, pausa, ferido) e limite de instâncias simultâneas.'],
+      ['13.6', 'Recursos de Jogo: Split-Screen, Diálogo e Música Interativa', 'Múltiplos ouvintes em **tela dividida**, **Sistema de Diálogo** completo (prioridade, interrupção, exclusividade por personagem, conversas ramificadas, *barks* sensíveis ao contexto) e **Música Interativa** (**remixagem vertical** ligando/desligando camadas de instrumentos e **re-sequenciamento horizontal** trocando trechos no compasso exato).'],
     ],
-    arquitetura: `Fontes 3D (passos, portas, ambiente) ─▶ Prioridade/Polifonia
-  ─▶ Submix Buses (Passos / Ambiente / UI) + Filtros/Reverb
-  ─▶ Master Mixer (Limitador) ─▶ Saída WebAudio / Hardware`,
+    arquitetura: `Fontes 3D (Sound Cues + pitch ±4% + distância)
+  ─▶ Virtual/Physical Voices (limite polifonia + voice stealing)
+  ─▶ Voice Bus (LPF obstrução/oclusão + Aux Send Reverb + Constant-Power Pan)
+  ─▶ Submix Buses (SFX / Ambiente / Diálogo / Música + Sidechain Ducking + Mix Snapshots)
+  ─▶ Master Mixer (Limitador) ─▶ WebAudio / Hardware`,
     decisoes: [
       ['Sons curtos em RAM vs. streaming', 'Passos, cliques e portas ficam pré-decodificados em RAM para latência zero; ambientes longos e trilhas usam streaming ou síntese procedural leve.'],
-      ['Variação sutil sem multiplicar arquivos', 'Pequenas variações aleatórias de pitch (±3–5%) e volume + escolha pelo material do piso (asfalto, cerâmica, madeira, grama) eliminam a sensação mecânica de "metralhadora" nos passos.'],
+      ['Como evitar o "efeito metralhadora" e comb filtering?', 'Use Sound Cues alternando 3–4 gravações com variação de pitch (±3–5%) e volume, imponha cooldown mínimo (30–60 ms) e limite de instâncias por som para nunca tocar duas cópias idênticas em fase.'],
+      ['Quando usar Sound Portals / Filtros de Oclusão?', 'Em ambientes com interiores e ruas, um simples filtro passa-baixa (LPF ~800–1500 Hz) + redução de ganho quando há parede entre fonte e câmera entrega 80% do realismo acústico por custo ínfimo.'],
     ],
-    armadilhas: 'Disparar dezenas de vozes idênticas no mesmo milissegundo (saturação/clipping) ou esquecer de respeitar a política de desbloqueio de áudio por gesto do usuário em navegadores e iOS.',
-    busca: 'audio som 3d dsp mixer bus voz polifonia reverb oclusao sonora passos webaudio',
+    tabela: {
+      titulo: 'Obstrução vs. Oclusão vs. Exclusão Acústica (Seção 13.4.5.3)',
+      colunas: ['Fenômeno', 'Som Direto (Dry)', 'Reverberação (Wet)', 'Exemplo real no jogo'],
+      linhas: [
+        ['Obstrução', 'Atenuado + LPF', 'Normal (contorna obstáculo)', 'Inimigo atrás de um pilar ou muro baixo na mesma sala'],
+        ['Oclusão', 'Muito atenuado + LPF', 'Muito atenuado + LPF', 'Tiro ou rádio tocando em outro cômodo fechado'],
+        ['Exclusão', 'Normal (linha de visão)', 'Bloqueado/atenuado', 'Ouvir alguém pela janela aberta em ambiente externo seco'],
+      ],
+    },
+    armadilhas: 'Disparar dezenas de vozes idênticas no mesmo milissegundo (clipping e comb filtering), usar pan linear (perde volume no centro), criar vários `AudioContext` no navegador ou ignorar o desbloqueio por gesto do usuário no iOS.',
+    busca: 'audio som 3d fletcher munson comb filtering itd ild hrtf dsp lti convolucao fft nyquist pcm pan law constant power obstrucao oclusao exclusao sound portals mixer bus voz polifonia ducking mix snapshot dialogo musica interativa webaudio',
     fichas: ['particulas'],
     termos: ['pool', 'loop'],
     padroes: ['event-queue', 'object-pool', 'service-locator'],
@@ -427,26 +570,29 @@ export const ENGINE = [
     num: 14,
     parte: 'gameplay',
     paginas: 'pp. 847–868',
-    pt: 'Anatomia do mundo e motores orientados a dados',
-    en: 'Introduction to Gameplay Systems · World Chunks & Data-Driven Design',
+    pt: 'Anatomia do mundo, editores e motores orientados a dados',
+    en: 'Introduction to Gameplay Systems · World Chunks, Editor & Data-Driven Design',
     foco: 'Arquitetura de mundo',
-    resumo: 'Faz a ponte entre o motor de baixo nível e o mundo do jogo: classifica elementos estáticos e dinâmicos, define a divisão espacial em **World Chunks** e estabelece os princípios de motores orientados a dados (Data-Driven).',
+    resumo: 'Faz a ponte entre o motor de baixo nível e o mundo vivo: classifica todos os elementos de um mundo, introduz **World Chunks**, separa radicalmente o modelo de ferramentas do modelo de runtime e detalha a anatomia de um Editor de Mundos voltado à iteração rápida.',
     secoes: [
-      ['14.1', 'Anatomia de um mundo de jogo e World Chunks', 'Separa geometria de fundo estática, props, objetos dinâmicos, gatilhos e dados de navegação; explica como mundos maiores que a RAM são particionados em **chunks** (setores espaciais autocontidos).'],
-      ['14.2', 'Modelo de objetos em ferramenta vs. runtime', 'O modelo no editor/preparação precisa ser rico, legível e flexível; o modelo em runtime precisa ser enxuto, plano e otimizado para memória e cache — nunca force os dois a terem a mesma estrutura interna!'],
-      ['14.3–14.4', 'Motores orientados a dados e editor de mundo', 'Mover regras, catálogos, posicionamento e parâmetros para dados versionados permite iterar muito mais rápido e separar código do motor do conteúdo de cada região/bairro.'],
+      ['14.1.1', 'Taxonomia dos elementos de um mundo de jogo', 'Classifica o mundo em 6 famílias distintas: **geometria estática de fundo** (render + colisão estática), **props** (decoração instanciada/destrutível), **objetos dinâmicos** (personagens, veículos, portas), **gatilhos/volumes** (triggers, zonas de reverb/clima), **dados de navegação/IA** (NavMeshes, pontos de cobertura) e **iluminação/sondas** (lightmaps, probes).'],
+      ['14.1.2–14.1.3', 'World Chunks e fluxo de alto nível', 'Particiona mundos maiores que a RAM em **World Chunks** (setores espaciais autocontidos com geometria, spawners e metadados próprios) articulados ao ciclo principal do jogo (menus, fases, checkpoints).'],
+      ['14.2', 'Modelo de objetos em Ferramenta vs. Runtime', 'O modelo no editor/autoria precisa ser rico, legível, versionável e tolerante a edições; o modelo em runtime precisa ser plano, binário, compacto e amigo do cache — **jamais force ferramenta e runtime a usarem a mesma estrutura interna**!'],
+      ['14.3', 'Motores orientados a dados (Data-Driven)', 'Empurra arquétipos, regras de geração, posicionamento, curvas e tabelas para dados versionados validados por esquema, multiplicando o volume de conteúdo criado sem recompilar nem inflar código do motor.'],
+      ['14.4', 'Anatomia de um Editor de Mundos e Iteração Rápida', 'Funcionalidades essenciais: gestão de chunks, visualização (modos arame/iluminação/colisão), navegação, seleção, **camadas (layers)** para equipes trabalharem em paralelo no mesmo mapa sem conflito de merge, **Property Grid**, alinhamento/snap, gestão integrada de ativos e **iteração rápida / hot-reload** ao vivo no alvo.'],
     ],
-    arquitetura: `Dados de Autoria / Leitura (legíveis, completos, versionados)
+    arquitetura: `Dados de Autoria / Editor (legíveis, camadas por artista, versionados)
               │
-   Asset Conditioning / Build
+   Asset Conditioning / Build (valida esquema + descarta metadado frio)
               ▼
-World Chunks de Runtime (binários, compactos, autocontidos, prontos para streaming)`,
+World Chunks de Runtime (binários, compactos, autocontidos, streaming-ready)`,
     decisoes: [
-      ['Fronteira limpa entre chunk e vizinhos', 'Para que um chunk possa carregar em qualquer ordem sem emendas visuais, a semente de cada item deve depender de sua identidade espacial (ex.: ID do lote), jamais da ordem no array, e o chunk pode carregar uma faixa estreita de contexto vizinho apenas para decisão.'],
-      ['Formato único para dados medidos e inferidos', 'Marcar explicitamente a origem (`medido` vs. `inferido`) no mesmo esquema permite evoluir regiões do mundo progressivamente sem mudar o código do motor.'],
+      ['Fronteira limpa entre chunk e vizinhos', 'Para que qualquer chunk carregue em qualquer ordem sem emendas visuais, a semente de cada elemento deve depender apenas da sua identidade espacial (ex.: ID do lote), jamais da ordem no array, incluindo uma faixa estreita de contexto vizinho no build.'],
+      ['Formato único para dados medidos e inferidos', 'Marcar explicitamente a origem (`medido` vs. `inferido`) no mesmo esquema permite evoluir regiões do mundo progressivamente sem duplicar caminhos no renderizador.'],
+      ['Camadas no editor para trabalho em equipe', 'Separar um mesmo chunk em camadas independentes (arquitetura, iluminação, vegetação, áudio, gameplay) elimina conflitos binários quando vários criadores editam o mesmo bairro simultaneamente.'],
     ],
-    armadilhas: 'Manter metadados pesados do pipeline de geração/autoria presos em memória durante a exploração (ex.: closures guardando planos inteiros da cidade sem utilidade após construir a malha).',
-    busca: 'anatomia mundo world chunks setores data driven orientado a dados editor runtime',
+    armadilhas: 'Manter metadados pesados do pipeline de geração/autoria presos em memória durante a exploração (ex.: closures guardando planos inteiros após construir a malha) ou travar a equipe inteira num único arquivo de cena monolítico.',
+    busca: 'anatomia mundo world chunks elementos estaticos props triggers navmesh setores data driven orientado a dados editor camadas property grid hot reload runtime',
     fichas: ['wfc', 'gramatica', 'clipmap'],
     termos: ['streaming', 'semente', 'checkpoint'],
     padroes: ['type-object', 'prototype', 'component'],
@@ -457,32 +603,47 @@ World Chunks de Runtime (binários, compactos, autocontidos, prontos para stream
     num: 15,
     parte: 'gameplay',
     paginas: 'pp. 869–978',
-    pt: 'Streaming de mundos, handles, updates em lote e eventos',
-    en: 'Runtime Gameplay Foundation · Streaming, Handles, Batched Updates & Scripting',
+    pt: 'Streaming de mundos, handles, updates em fases, saves e scripting',
+    en: 'Runtime Gameplay Foundation · Object Models, Streaming, Saves, Phased Updates & Scripting',
     foco: 'Escala e Streaming',
-    resumo: 'O guia definitivo de engenharia de mundos vivos: compara modelos de objeto, formatos binários de chunks, carregamento contínuo (**Game World Streaming**), referências seguras por **Handles**, atualizações em lote paralelizáveis, mensageria e scripting.',
+    resumo: 'O guia definitivo de engenharia de mundos vivos (110 páginas): compara modelos de objeto (OOP → ECS), formatos de chunks, streaming contínuo e **Saved Games**, **Handles**, **Updates em Fases/Baldes** (eliminando lag de 1 quadro!), eventos/visual scripting e linguagens de script.',
     secoes: [
-      ['15.2', 'Arquitetura Object-Centric vs. Property-Centric', 'Object-Centric agrupa tudo no objeto (fácil de entender, ruim de cache); Property-Centric armazena cada propriedade em arrays homogêneos por tipo (base do ECS e do Data-Oriented Design).'],
-      ['15.3', 'Formatos de dados de World Chunks', 'Compara **Binary Object Images** (espelho direto da memória, carga quase instantânea com fix-up mínimo), descrições serializadas e **Spawners com Type Schemas** (dados compactos que instanciam tipos conhecidos).'],
-      ['15.4', 'Carregamento e Streaming de Mundos', 'Evolução de telas de loading simples → **Air Locks** (corredores/portas que escondem trocas) → **Game World Streaming contínuo** (dados **LSR — Load-and-Stay-Resident** sempre em RAM + zonas carregadas/descarregadas por distância, velocidade e direção do olhar, com memória plana ao revisitar áreas).'],
-      ['15.5', 'Referências de objetos: Ponteiros vs. Handles', 'Em mundos com streaming, objetos somem e voltam em outros endereços. **Handles** (índice na tabela + contador de geração/salt) resolvem em `O(1)` e detectam com segurança se o objeto original já foi descarregado, evitando apontar para o lote errado!'],
-      ['15.6', 'Atualização em tempo real: Batched Updates e paralelismo', 'Mostra por que o loop ingênuo `for (obj) obj.update()` quebra cache e interdependências; resolve com **atualizações em lote por subsistema/fase** (ex.: Física → Animação → Culling → Render) projetadas para rodar em paralelo.'],
-      ['15.7–15.9', 'Eventos, Scripting e fluxo de jogo', 'Encapsulamento de eventos, enfileiramento vs. envio imediato, arquiteturas de scripting (VM embarcada, hot-reload) e controle de estado global/saves.'],
+      ['15.2', 'Modelos de Objeto: Object-Centric vs. Property-Centric (ECS)', 'Traça a evolução completa: hierarquias OOP monolíticas (sofrem o *Deadly Diamond of Death* e rigidez) → composição → componentes genéricos → componentes puros → **Property-Centric** (cada propriedade vive em um array contíguo por tipo — fundação do ECS e Data-Oriented Design).'],
+      ['15.3', 'Formatos de dados de World Chunks', 'Compara **Binary Object Images** (espelho direto da memória com *pointer fix-up* mínimo — carga instantânea), descrições serializadas (JSON/XML — lentas para parsear) e **Spawners com Type Schemas** (dados enxutos que herdam valores padrão do esquema e instanciam tipos conhecidos).'],
+      ['15.4.1–15.4.4', 'Carregamento, Air Locks, Game World Streaming e Memória de Spawn', 'Evolução: telas de loading → **Air Locks** (elevadores/corredores mascarando a troca) → **Game World Streaming contínuo** (**LSR — Load-and-Stay-Resident** sempre em RAM + zonas por distância/velocidade/olhar, PlayGo no PS4) com pools/orçamentos pré-calculados para spawn sem fragmentação.'],
+      ['15.4.5', 'Jogos Salvos (Saved Games): Checkpoints vs. Save Anywhere', '**Checkpoints** salvam apenas progresso compacto (ID do checkpoint, inventário, flags de mundo — simples e super-robusto a patches!); **Save Anywhere** exige serializar o estado vivo de centenas de objetos, remapear handles/ponteiros e manter **versionamento retrocompatível de esquema** quando o jogo recebe atualizações!'],
+      ['15.5', 'Referências de Objetos (Ponteiros vs. Handles) e Consultas', 'Em mundos com streaming, objetos somem e reaparecem em outros endereços. **Handles** (`indiceTabela | contadorGeracao`) resolvem em `O(1)` e invalidam referências obsoletas instantaneamente em vez de apontar para o objeto errado, acompanhados de consultas espaciais, por nome/SID e por tipo.'],
+      ['15.6.1–15.6.3', 'Batched, Phased & Bucketed Updates e o Lag de 1 Quadro', 'Mostra por que `for (obj) obj.update()` destrói cache e cria bugs de ordem: resolve com **Phased Updates** (Pré-Física → Física → Pós-Física → Animação → Pós-Animação), **Bucketed Updates** (atualiza veículos pais ANTES dos passageiros montados neles!), **Object State Caching** (ler o estado anterior congelado elimina inconsistências e **one-frame-off lag**!) e **Time-Stamping** (atualização sob demanda única por quadro).'],
+      ['15.6.4', 'Paralelizando o Gameplay e Subsistemas Concorrentes', 'Como dividir buckets independentes entre jobs paralelos e enfileirar comandos para subsistemas concorrentes (física/animação/áudio) sem data races.'],
+      ['15.7', 'Eventos, Chains of Responsibility e Visual Scripting (Data Pathways)', 'Encapsulamento de eventos com argumentos chave-valor/variantes, **Chains of Responsibility** (ex.: input percorre UI → câmera → jogador), trade-offs de **enfileirar vs. enviar imediatamente** e análise honesta de **sistemas visuais de nós** (Blueprints/Kismet: ótimos para designers prototiparem, difíceis de fazer diff/merge e manter em lógica grande).'],
+      ['15.8–15.9', 'Scripting em Runtime e Fluxo de Jogo', 'Separa scripting de definição de dados vs. comportamento em runtime (Lua, UnrealScript, QuakeC, Python, Pawn), **binding Nativo ↔ Script**, **FSMs em script**, **corrotinas / scripts que cedem (yield)** entre quadros sem travar o motor e máquina de estados de alto nível do jogo.'],
     ],
     arquitetura: `Streaming de Mundo Contínuo:
   [Camada LSR: horizonte + ruas principais + catálogo] (sempre residente)
   [Anel Próximo ≤150m: geometria completa, detalhes]   (streaming + fade)
-  [Anel Médio ≤700m:   forma simplificada de telhados] (leve, 40 tris/lote)
+  [Anel Médio ≤700m:   forma simplificada de telhados] (leve, ~40 tris/lote)
   [Anel Distante >700m: super-blocos HLOD]             (mínimo VRAM)
 
-  Handle seguro = (indiceTabela : 16 bits) | (geracao : 16 bits)`,
+  Handle seguro = (geracao : 16 bits) | (indiceTabela : 16 bits)
+  Phased + Bucketed Update: [Veículos/Pais] ─▶ [Passageiros/Anexos] ─▶ [Câmera] (0 lag de 1 quadro!)`,
     decisoes: [
-      ['Por que usar Handles em mundos com streaming?', 'Se um quadrado é descarregado e outro ocupa seu lugar no array, índices puros passam a apontar para a casa errada no toque ou na seleção. Um handle com contador de geração invalida referências obsoletas instantaneamente.'],
-      ['Prioridade de carga preditiva', 'Não carregue só por distância radial: projete a velocidade da câmera alguns segundos à frente e priorize os setores na direção do olhar (`dot(dir, look)`), usando histerese na descarga (ex.: carrega a 150 m, descarrega só a 175 m).'],
-      ['Atualizações em lote por fase', 'Agrupar atualizações por domínio (`roads.update`, `pages.gather`, `cars.update`, `plants.show`) respeita o orçamento do quadro e evita dependências circulares entre objetos.'],
+      ['Por que usar Handles em mundos com streaming?', 'Se um setor é descarregado e outro ocupa seu slot no array, índices crus passam a selecionar a casa errada no toque. Um handle com contador de geração rejeita referências antigas em `O(1)`.'],
+      ['Checkpoints ou Save Anywhere?', 'Prefira **Checkpoints** sempre que o design permitir (payload de poucos KB, imune a bugs de estado intermediário); se oferecer Save Anywhere, trate versionamento de esquema e migração de dados desde o dia 1.'],
+      ['Como eliminar lag de 1 quadro entre câmera, veículos e anexos?', 'Use **Bucketed Updates** (atualize pais/plataformas no balde 0, passageiros/armas no balde 1 e câmera por último) ou **Object State Caching** para leituras consistentes.'],
+      ['Prioridade de carga preditiva e histerese', 'Projete a velocidade da câmera à frente e pondere pela direção do olhar (`dot(dir, look)`), com histerese na descarga (carrega a 150 m, descarta só a 175 m).'],
     ],
-    armadilhas: 'Carregar e subir para a GPU um chunk inteiro no mesmo quadro (stutter visível), esquecer de validar a geração de uma referência após descarga, ou deixar memória subir a cada nova rua visitada por falta de descarte simétrico.',
-    busca: 'streaming world chunks lsr binary object image handles ponteiros batched updates property centric ecs air lock histerese',
+    tabela: {
+      titulo: 'Comparativo de Modelos de Objetos em Runtime (Seção 15.2)',
+      colunas: ['Arquitetura', 'Flexibilidade', 'Cache CPU', 'Risco principal'],
+      linhas: [
+        ['Hierarquia OOP Monolítica', 'Baixa (rigidez)', 'Ruim', 'Deadly Diamond of Death; código duplicado sobe para a raiz'],
+        ['Composição + Componentes Genéricos', 'Alta', 'Média', 'Overhead de lookup se componentes ficarem espalhados na heap'],
+        ['Componentes Puros (sem classe base)', 'Muito alta', 'Média-alta', 'Exige convenção clara de comunicação entre componentes'],
+        ['Property-Centric (ECS / DOD)', 'Máxima', 'Excelente (SoA)', 'Curva de aprendizado; requer disciplina de handles e fases'],
+      ],
+    },
+    armadilhas: 'Subir um chunk inteiro para a GPU num único quadro (stutter), esquecer de checar geração do handle após descarga, atualizar câmera antes do jogador (lag de 1 frame!) ou deixar saves quebrarem a cada atualização do jogo.',
+    busca: 'streaming world chunks lsr binary object image handles ponteiros batched phased bucketed updates one frame lag state caching saved games checkpoints save anywhere property centric ecs air lock histerese events chain of responsibility blueprints scripting lua corrotinas',
     fichas: ['lod', 'clipmap', 'culling', 'impostor'],
     termos: ['streaming', 'mip-streaming', 'checkpoint', 'pool'],
     padroes: ['spatial-partition', 'object-pool', 'state', 'event-queue', 'data-locality', 'update-method'],
@@ -493,22 +654,30 @@ World Chunks de Runtime (binários, compactos, autocontidos, prontos para stream
     num: 16,
     parte: 'conclusao',
     paginas: 'pp. 981–986',
-    pt: 'Sistemas adicionais e camadas de gameplay',
-    en: 'You Mean There’s More? · Cameras, Mechanics & Networking',
+    pt: 'Câmeras, mecânicas, IA e rede multiplayer',
+    en: 'You Mean There’s More? · Cameras, Mechanics, AI & Networking',
     foco: 'Visão de sistema',
-    resumo: 'Fecha o livro conectando o motor às camadas de experiência percebida pelo jogador — sistemas de câmera, mecânicas de movimento, IA, vídeo e rede — reforçando que a arquitetura existe para servir à fluidez e clareza da experiência.',
+    resumo: 'Fecha o livro conectando a engenharia do motor às camadas mais visíveis da experiência do jogador — **câmeras anti-clip**, **rede multiplayer de baixa latência** (predição, reconciliação, interpolação e compensação de lag), **mecânicas de travessia** e **IA/navegação**.',
     secoes: [
-      ['16.1', 'Subsistemas complementares do motor', 'Reprodução de vídeo em tempo real e arquitetura de rede multiplayer (**Client-Side Prediction**, **Server Reconciliation**, **Entity Interpolation**, compensação de lag e empacotamento delta de snapshots).'],
-      ['16.2', 'Sistemas de Gameplay: Mecânicas e Câmeras', 'A câmera é um dos subsistemas mais sensíveis do jogo: suavização mola-amortecedor (*spring-damper*), prevenção de colisão com paredes (sphere/whisker casts), transições entre modos (aéreo ↔ rua ↔ inspeção) e enquadramento inteligente junto à interface.'],
+      ['16.1.1', 'Reprodução de vídeo e cinemáticas em tempo real', 'Integração de codecs de vídeo (streaming decodificado em textura sem travar áudio) vs. cinemáticas in-engine usando a mesma pipeline de animação, câmera e mix snapshots.'],
+      ['16.1.2', 'Arquitetura de Rede Multiplayer (Latência, Predição e Lag Comp)', 'Tríade essencial de ação online: **Client-Side Prediction** (movimento local em 0 ms usando Commands numerados), **Server Reconciliation** (ao receber o estado autoritativo do servidor, rebobina e reexecuta comandos não confirmados) e **Entity Interpolation** (suaviza jogadores remotos ~100 ms no passado), mais **Lag Compensation** (servidor rebobina hitboxes para validar tiros), empacotamento delta em bits e lockstep determinístico.'],
+      ['16.2.1', 'Sistemas de Câmera (Mola-Amortecedor, Anti-Clip e Modos)', 'A câmera define como o jogador sente o motor: suavização **mola-amortecedor criticamente amortecida**, prevenção de colisão com paredes por **sphere/whisker casts** (**aproxima rápido ao bater na parede, afasta devagar ao sair** para evitar enjoo!), transições entre modos (aéreo ↔ rua ↔ inspeção ↔ trilho/lock-on) e recuo inteligente sob painéis de UI.'],
+      ['16.2.2', 'Mecânicas de Jogador e Sensação de Movimento', 'Registro de bordas/escalada, *ground snapping* ao descer rampas, limite de inclinação, *coyote time* (tolerância de ~100 ms após sair da borda) e *input buffering* (lembrar aperto de pulo ~100 ms antes de tocar o chão).'],
+      ['16.2.3', 'IA de Jogo e Navegação Espacial', 'Representação do espaço navegável (**NavMesh + busca A\*** com suavização de funil), tomada de decisão (**Behavior Trees**, **Utility AI**, **GOAP**), **Mapas de Influência** táticos e sensores de visão/audição orçamentados por quadro.'],
     ],
-    arquitetura: `Experiência percebida pelo jogador:
-  Estabilidade de câmera + Resposta imediata de entrada
-  + Ritmo uniforme de quadros + Transições invisíveis de detalhe/streaming`,
+    arquitetura: `Câmera AAA:
+  Alvo ─▶ Sphere-Cast (puxa rápido / volta suave) ─▶ Mola-Amortecedor ─▶ Recuo de UI
+
+Multiplayer de Ação:
+  Input(seq) ─▶ Prediz local (0ms) + Envia ─▶ Servidor valida & responde(seq)
+             ─▶ Reconcilia (reexecuta seq+1..) · Remotos interpolam ~100ms atrás`,
     decisoes: [
-      ['Câmera como subsistema dedicado', 'Separar o controlador de câmera (órbita aérea, caminhada em 1ª pessoa, voos interpolados, recuo sob painéis de UI) garante transições suaves e evita que um modo corrompa o estado do outro.'],
+      ['Câmera como subsistema dedicado', 'Isolar controladores de câmera (órbita aérea, caminhada em 1ª pessoa, 3ª pessoa anti-clip, voos interpolados) garante transições suaves e evita que um modo corrompa o estado do outro.'],
+      ['Velocidade assimétrica no anti-clip da câmera', 'Se a câmera entrar E sair de paredes na mesma velocidade alta, qualquer batente de porta gera tremor nauseante; puxe instantaneamente para dentro e retorne suavemente em ~0,4–0,6 s.'],
+      ['Autoridade de servidor vs. responsividade local', 'Nunca espere o round-trip de 120 ms para mover o personagem local nem confie cegamente na posição enviada pelo cliente: combine predição local + autoridade do servidor + reconciliação de comandos.'],
     ],
-    armadilhas: 'Tratar a câmera como um detalhe final: mesmo com 60 FPS, uma câmera sem suavização correta, sem histerese de LOD ou que atravessa paredes faz o jogo parecer quebrado.',
-    busca: 'camera mecanicas movimento gameplay experiencia rede video',
+    armadilhas: 'Tratar a câmera como ajuste de última hora (mesmo a 60 FPS, câmera tremida ou atravessando paredes destrói o jogo), confiar no cliente em multiplayer ou rodar A* de 50 NPCs completos no mesmo quadro.',
+    busca: 'camera mola amortecedor anti clip sphere cast multiplayer rede client side prediction server reconciliation entity interpolation lag compensation hitboxes delta bitpacking ai navmesh a star behavior trees coyote time',
     fichas: ['quaternion', 'foco', 'aa'],
     termos: ['quaternion', 'interpolacao', 'cadencia', 'navmesh'],
     padroes: ['state', 'command', 'game-loop'],

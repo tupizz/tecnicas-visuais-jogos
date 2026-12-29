@@ -5,8 +5,8 @@
 .design :is(h2,h3,article,section){scroll-margin-top:24px}
 .design a{color:var(--link)}
 .design caption{font:15px var(--mono)}
-#ensaio{border:1px solid var(--border);background:var(--panel);margin-bottom:38px}
-#ensaio h2{margin:0;padding:14px 20px;font-size:21px;border-bottom:1px solid var(--border)}
+#ensaio{border:1px solid var(--border-hi,var(--border));background:var(--panel);margin-bottom:40px;box-shadow:var(--sheen),var(--shadow-sm)}
+#ensaio h2{margin:0;padding:15px 22px;font-size:20px;border-bottom:1px solid var(--border)}
 #ensaio form:not([hidden]){display:grid;grid-template-columns:minmax(0,1.9fr) minmax(315px,1fr)}
 .painel,.ajuste{min-width:0}
 .painel{padding:0 20px 16px;background:var(--secondary)}

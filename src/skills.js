@@ -123,6 +123,15 @@ export function renderChapterReferenceMarkdown(skill, enPadroesMap, enEngineMap,
     '',
   ];
 
+  const mdTable = tab => tab ? [
+    `## ${tab.titulo}`,
+    '',
+    `| ${tab.colunas.join(' | ')} |`,
+    `| ${tab.colunas.map(() => '---').join(' | ')} |`,
+    ...tab.linhas.map(row => `| ${row.join(' | ')} |`),
+    '',
+  ] : [];
+
   if (isGpp) {
     out.push('## Core intent', '', ch.intencao, '', '## How it works in practice', '');
     for (const p of ch.comoFunciona) out.push(p, '');
@@ -130,6 +139,7 @@ export function renderChapterReferenceMarkdown(skill, enPadroesMap, enEngineMap,
     out.push('## When to use', '', ch.quandoUsar, '', '## When to avoid & pitfalls', '', ch.evitar, '');
     out.push('## Design decisions in the chapter', '');
     for (const [q, a] of ch.decisoes) out.push(`### ${q}`, '', a, '');
+    out.push(...mdTable(ch.tabela));
     out.push('## Cost & verification', '', `- **Cost / trade-off:** ${ch.custo}`, `- **How to verify:** ${ch.verNoJogo}`, '');
   } else {
     out.push('## Chapter summary', '', ch.resumo, '', '## Section map & key mechanics', '');
@@ -137,6 +147,7 @@ export function renderChapterReferenceMarkdown(skill, enPadroesMap, enEngineMap,
     out.push('## Architecture & data flow', '', '```text', ch.arquitetura, '```', '');
     out.push('## Key engineering decisions', '');
     for (const [q, a] of ch.decisoes) out.push(`### ${q}`, '', a, '');
+    out.push(...mdTable(ch.tabela));
     out.push('## Common pitfalls', '', ch.armadilhas, '');
   }
   return out.join('\n');
@@ -152,8 +163,8 @@ function shellSkillPage({ rota, titulo, descricao, estilo, classe, conteudo, mdP
 ${cabecalho('/skills')}
 ${conteudo}
 <footer class="mu"><p>${l(
-  'All 36 skills follow the open <a href="https://agentskills.io/skill-creation/best-practices" target="_blank" rel="noopener">agentskills.io</a> specification (MIT license). For LLMs &amp; crawlers: <a href="/llms.txt" data-raw>llms.txt</a> · <a href="/llms-full.txt" data-raw>llms-full.txt</a> · <a href="/skills/manifest.json" data-raw>manifest.json</a>.',
-  'Todas as 36 skills seguem a especificação aberta <a href="https://agentskills.io/skill-creation/best-practices" target="_blank" rel="noopener">agentskills.io</a> (licença MIT). Para LLMs e agentes: <a href="/llms.txt" data-raw>llms.txt</a> · <a href="/llms-full.txt" data-raw>llms-full.txt</a> · <a href="/skills/manifest.json" data-raw>manifest.json</a>.'
+  `All ${SKILLS_DADOS.length} skills follow the open <a href="https://agentskills.io/skill-creation/best-practices" target="_blank" rel="noopener">agentskills.io</a> specification (MIT license). For LLMs &amp; crawlers: <a href="/llms.txt" data-raw>llms.txt</a> · <a href="/llms-full.txt" data-raw>llms-full.txt</a> · <a href="/skills/manifest.json" data-raw>manifest.json</a>.`,
+  `Todas as ${SKILLS_DADOS.length} skills seguem a especificação aberta <a href="https://agentskills.io/skill-creation/best-practices" target="_blank" rel="noopener">agentskills.io</a> (licença MIT). Para LLMs e agentes: <a href="/llms.txt" data-raw>llms.txt</a> · <a href="/llms-full.txt" data-raw>llms-full.txt</a> · <a href="/skills/manifest.json" data-raw>manifest.json</a>.`
 )}</p></footer>
 </main><script src="/comum.js"></script><script type="module" src="/skills-busca.js"></script></body></html>`;
 }
@@ -172,6 +183,7 @@ export function paginaSkillsHub(estilo) {
     return `<article class="skill-card" data-livro="${s.book}" data-dominio="${s.domain}" data-chaves="${escAttr(keys)}">
       <div class="cap-meta">
         <span class="pe g">${labelBook} ${l('Ch.', 'Cap.')} ${ch.num}</span>
+        ${s.specialty ? `<span class="pe">${l('Deep-Dive', 'Avançada')}</span>` : ''}
         <span class="pe">${domainLabel(s.domain, isPt)}</span>
         <span class="mu">${ch.paginas}</span>
       </div>
@@ -187,7 +199,7 @@ export function paginaSkillsHub(estilo) {
     </article>`;
   }).join('');
 
-  const defaultPackCmd = `for s in data-locality-soa-cache object-pool-zero-alloc spatial-partition-indexing flyweight-shared-state rendering-pipeline-culling-pbr world-streaming-handles-updates; do
+  const defaultPackCmd = `for s in data-locality-soa-cache object-pool-zero-alloc spatial-partition-indexing flyweight-shared-state rendering-pipeline-culling-pbr occlusion-visibility-culling large-world-floating-origin world-streaming-handles-updates; do
   mkdir -p ~/.agents/skills/$s/references
   curl -fsSL ${URL_BASE}/skills/$s/SKILL.md -o ~/.agents/skills/$s/SKILL.md
   curl -fsSL ${URL_BASE}/skills/$s/references/chapter.md -o ~/.agents/skills/$s/references/chapter.md
@@ -197,8 +209,8 @@ done`;
   <nav class="voltar">${voltar('/livros', l('Books & architecture', 'Livros e arquitetura'))}<a class="topo" href="/llms.txt" data-raw>llms.txt (LLM Index) →</a></nav>
   <h1>${l('Game Dev Agent Skills (agentskills.io)', 'Agent Skills de Engenharia de Jogos (agentskills.io)')}</h1>
   <p class="intro-livros">${l(
-    'Every chapter from <strong>Game Programming Patterns</strong> (20 skills) and <strong>Game Engine Architecture, 2nd ed.</strong> (16 skills) distilled into <strong>36 shareable, spec-compliant Agent Skills</strong> — with intent-driven triggers, checklists, LLM gotchas, measurable gates, inline SVG diagrams and clean Markdown twins.',
-    'Cada capítulo de <strong>Game Programming Patterns</strong> (20 skills) e <strong>Game Engine Architecture, 2ª ed.</strong> (16 skills) destilado em <strong>36 Agent Skills compartilháveis</strong> no padrão <code>agentskills.io</code> — com gatilhos claros, checklists, armadilhas de LLMs, portões de validação, diagramas SVG e espelhos em Markdown.'
+    `Every chapter from <strong>Game Programming Patterns</strong> (20 skills) and <strong>Game Engine Architecture, 2nd ed.</strong> (16 chapter skills + 8 deep-dive specialty skills) distilled into <strong>${SKILLS_DADOS.length} shareable, spec-compliant Agent Skills</strong> — with intent-driven triggers, checklists, LLM gotchas, measurable gates, 46 inline SVG diagrams and clean Markdown twins.`,
+    `Cada capítulo de <strong>Game Programming Patterns</strong> (20 skills) e <strong>Game Engine Architecture, 2ª ed.</strong> (16 skills de capítulo + 8 skills avançadas de aprofundamento) destilado em <strong>${SKILLS_DADOS.length} Agent Skills compartilháveis</strong> no padrão <code>agentskills.io</code> — com gatilhos claros, checklists, armadilhas de LLMs, portões de validação, 46 diagramas SVG e espelhos em Markdown.`
   )}</p>
 
   ${diagramaLivro('hub-skills', isPt)}
@@ -207,7 +219,7 @@ done`;
     <div class="llm-col pack-builder" id="pack-builder">
       <div class="pack-topo">
         <h2>${l('Build your 1-command AI Skill Pack', 'Monte seu pacote de Skills em 1 comando')}</h2>
-        <span class="pe g" id="pack-count">6 skills</span>
+        <span class="pe g" id="pack-count">8 skills</span>
       </div>
       <p class="mu">${l(
         'Pick a curated starter preset or check any skills below to generate one install command (or downloadable shell script) for Claude Code, Codex, Cursor or Antigravity.',
@@ -218,6 +230,7 @@ done`;
         <button type="button" class="pack-pre" data-preset="action" aria-pressed="false">${l('Snappy Action & Feel', 'Ação e Game Feel')}</button>
         <button type="button" class="pack-pre" data-preset="llm" aria-pressed="false">${l('Zero-Slop AI Game', 'Jogo c/ IA sem Slop')}</button>
         <button type="button" class="pack-pre" data-preset="webgl" aria-pressed="false">${l('WebGL / Three.js Rescue', 'Resgate WebGL / Three.js')}</button>
+        <button type="button" class="pack-pre" data-preset="multi" aria-pressed="false">${l('Netcode, Saves & Audio', 'Rede, Saves e Áudio')}</button>
         <button type="button" class="pack-pre" data-preset="clear" aria-pressed="false">${l('Clear', 'Limpar')}</button>
       </div>
       <label class="pack-dir">${l('Install folder', 'Pasta de destino')}
@@ -240,8 +253,8 @@ done`;
       <h2>${l('Direct LLM & Agent endpoints', 'Endpoints diretos para LLMs e Agentes')}</h2>
       <ul class="llm-lista">
         <li><a href="/llms.txt" data-raw><code>/llms.txt</code></a> — ${l('Complete Markdown discovery index (llmstxt.org)', 'Índice completo em Markdown (llmstxt.org)')}</li>
-        <li><a href="/llms-full.txt" data-raw><code>/llms-full.txt</code></a> — ${l('Single-fetch Markdown digest of all 36 chapters, 36 skills, 59 visuals & 61 terms', 'Digest único em Markdown com 36 capítulos, 36 skills, 59 técnicas e 61 termos')}</li>
-        <li><a href="/skills/manifest.json" data-raw><code>/skills/manifest.json</code></a> — ${l('Machine-readable JSON catalog of all 36 skills & URLs', 'Catálogo JSON legível por máquinas com as 36 skills e URLs')}</li>
+        <li><a href="/llms-full.txt" data-raw><code>/llms-full.txt</code></a> — ${l(`Single-fetch Markdown digest of all 36 chapters, ${SKILLS_DADOS.length} skills, 59 visuals & 61 terms`, `Digest único em Markdown com 36 capítulos, ${SKILLS_DADOS.length} skills, 59 técnicas e 61 termos`)}</li>
+        <li><a href="/skills/manifest.json" data-raw><code>/skills/manifest.json</code></a> — ${l(`Machine-readable JSON catalog of all ${SKILLS_DADOS.length} skills & URLs`, `Catálogo JSON legível por máquinas com as ${SKILLS_DADOS.length} skills e URLs`)}</li>
         <li><a href="/orcamento.md" data-raw><code>/orcamento.md</code></a> — ${l('Production frame-budget & VRAM targets in Markdown', 'Metas de quadro e VRAM em Markdown')}</li>
         <li><a href="/skills.md" data-raw><code>/skills.md</code></a> · <a href="/livros/padroes.md" data-raw><code>/livros/padroes.md</code></a> · <a href="/livros/engine.md" data-raw><code>/livros/engine.md</code></a> — ${l('Clean Markdown mirrors', 'Espelhos limpos em Markdown')}</li>
       </ul>
@@ -250,33 +263,33 @@ done`;
   </section>
 
   <section class="catalogo-livros">
-    <h2>${l('Browse & filter all 36 Agent Skills', 'Explorar e filtrar todas as 36 Agent Skills')}</h2>
+    <h2>${l(`Browse & filter all ${SKILLS_DADOS.length} Agent Skills`, `Explorar e filtrar todas as ${SKILLS_DADOS.length} Agent Skills`)}</h2>
     <div class="filtros livros-filtros">
       <div class="pesquisa">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
-        <input disabled class="busca" type="search" autocomplete="off" maxlength="150" aria-label="${l('Search skills by name, symptom, pattern or subsystem', 'Buscar skills por nome, sintoma, padrão ou subsistema')}" placeholder="${l('Search skills (e.g. cache, pool, ASTC, replay, sandbox, quaternion, streaming)', 'Buscar skills (ex.: cache, pool, ASTC, replay, sandbox, quaternion, streaming)')}">
+        <input disabled class="busca" type="search" autocomplete="off" maxlength="150" aria-label="${l('Search skills by name, symptom, pattern or subsystem', 'Buscar skills por nome, sintoma, padrão ou subsistema')}" placeholder="${l('Search skills (e.g. cache, pool, ASTC, floating origin, IK, netcode, streaming)', 'Buscar skills (ex.: cache, pool, ASTC, floating origin, IK, netcode, streaming)')}">
         <kbd aria-hidden="true">/</kbd>
       </div>
       <select disabled id="livro" aria-label="${l('Source book', 'Livro-fonte')}">
-        <option value="">${l('Both books (36 skills)', 'Os dois livros (36 skills)')}</option>
+        <option value="">${l(`Both books (${SKILLS_DADOS.length} skills)`, `Os dois livros (${SKILLS_DADOS.length} skills)`)}</option>
         <option value="padroes">Game Programming Patterns (20)</option>
-        <option value="engine">Game Engine Architecture (16)</option>
+        <option value="engine">Game Engine Architecture (24)</option>
       </select>
       <select disabled id="dominio" aria-label="${l('Engineering domain', 'Domínio de engenharia')}">
         <option value="">${l('All 6 domains', 'Todos os 6 domínios')}</option>
         ${dominiosOpcoes}
       </select>
     </div>
-    <div class="resultado"><span id="contador" role="status">36 skills</span><button type="button" id="limpar" hidden>${l('Clear search and filters', 'Limpar busca e filtros')}</button></div>
+    <div class="resultado"><span id="contador" role="status">${SKILLS_DADOS.length} skills</span><button type="button" id="limpar" hidden>${l('Clear search and filters', 'Limpar busca e filtros')}</button></div>
     <div class="lista-skills">${cards}</div>
   </section>`;
 
   return shellSkillPage({
     rota: 'skills',
-    titulo: l('Game Dev Agent Skills (36 agentskills.io Skills)', 'Agent Skills de Jogos (36 Skills agentskills.io)'),
+    titulo: l(`Game Dev Agent Skills (${SKILLS_DADOS.length} agentskills.io Skills)`, `Agent Skills de Jogos (${SKILLS_DADOS.length} Skills agentskills.io)`),
     descricao: l(
-      '36 shareable, agentskills.io-compliant Agent Skills distilled from Game Programming Patterns and Game Engine Architecture, with inline SVG diagrams and llms.txt.',
-      '36 Agent Skills compartilháveis no padrão agentskills.io extraídas de Game Programming Patterns e Game Engine Architecture, com diagramas SVG e llms.txt.'
+      `${SKILLS_DADOS.length} shareable, agentskills.io-compliant Agent Skills distilled from Game Programming Patterns and Game Engine Architecture, with 46 inline SVG diagrams and llms.txt.`,
+      `${SKILLS_DADOS.length} Agent Skills compartilháveis no padrão agentskills.io extraídas de Game Programming Patterns e Game Engine Architecture, com 46 diagramas SVG e llms.txt.`
     ),
     estilo,
     classe: 'livros-hub skills-hub',
@@ -307,17 +320,18 @@ export function paginaSkill(skill, estilo, rawSkillMd) {
   const firstFicha = (ch.fichas || []).find(id => ids[id]);
   const firstTermo = (ch.termos || []).find(id => TERMOS_MAP[id]);
   const masteryBar = `<nav class="barra-mestria" aria-label="${l('Learning and implementation path', 'Caminho de estudo e implementação')}">
-    <a class="mestria-passo" href="${bookRouteOf(skill)}">${l('1. Book', '1. Livro')}: ${skill.book === 'padroes' ? 'GPP' : 'GEA'} ${l('Ch.', 'Cap.')} ${ch.num}</a>
-    ${firstFicha ? `<a class="mestria-passo" href="/t/${firstFicha}">${l('2. Visual', '2. Visual')}: ${ids[firstFicha][2]}</a>` : ''}
-    ${firstTermo ? `<a class="mestria-passo" href="/glossario#${firstTermo}">${l('3. Lab', '3. Lab')}: ${TERMOS_MAP[firstTermo].pt}</a>` : ''}
-    <span class="mestria-passo ativo">${l('4. AI Skill', '4. Skill IA')}</span>
-    ${ch.prompt ? `<a class="mestria-passo" href="/prompts#${ch.prompt}">${l('5. Prompt', '5. Prompt')} →</a>` : ''}
+    <a class="mestria-passo" href="${bookRouteOf(skill)}"><span class="m-num">1</span>${l('Book', 'Livro')}: ${skill.book === 'padroes' ? 'GPP' : 'GEA'} ${l('Ch.', 'Cap.')} ${ch.num}</a>
+    ${firstFicha ? `<a class="mestria-passo" href="/t/${firstFicha}"><span class="m-num">2</span>${l('Visual', 'Visual')}: ${ids[firstFicha][2]}</a>` : ''}
+    ${firstTermo ? `<a class="mestria-passo" href="/glossario#${firstTermo}"><span class="m-num">3</span>${l('Lab', 'Lab')}: ${TERMOS_MAP[firstTermo].pt}</a>` : ''}
+    <span class="mestria-passo ativo"><span class="m-num">4</span>${l('AI Skill', 'Skill IA')}</span>
+    ${ch.prompt ? `<a class="mestria-passo" href="/prompts#${ch.prompt}"><span class="m-num">5</span>${l('Prompt', 'Prompt')} →</a>` : ''}
   </nav>`;
 
   const conteudo = `
-  <nav class="voltar">${voltar('/skills', l('All 36 Agent Skills', 'Todas as 36 Agent Skills'))}<a class="topo" href="${bookRouteOf(skill)}">${l('Open book chapter', 'Abrir capítulo do livro')} →</a></nav>
+  <nav class="voltar">${voltar('/skills', l(`All ${SKILLS_DADOS.length} Agent Skills`, `Todas as ${SKILLS_DADOS.length} Agent Skills`))}<a class="topo" href="${bookRouteOf(skill)}">${l('Open book chapter', 'Abrir capítulo do livro')} →</a></nav>
   <p class="livro-meta">
     <span class="pe g">agentskills.io · MIT</span>
+    ${skill.specialty ? `<span class="pe">${l('Deep-Dive Specialty', 'Aprofundamento')}</span>` : ''}
     <span class="pe">${bookLabel} · ${l('Ch.', 'Cap.')} ${ch.num}</span>
     <span class="pe">${domainLabel(skill.domain, isPt)}</span>
     <span class="mu">${ch.paginas}</span>
@@ -334,7 +348,7 @@ export function paginaSkill(skill, estilo, rawSkillMd) {
     <span class="mu status-cop" role="status"></span>
   </div>
 
-  ${diagramaLivro(skill.chapterId, isPt)}
+  ${diagramaLivro(skill.diagramId || skill.chapterId, isPt)}
 
   <div class="conceito livro-conceito">
     <h2>${l('Trigger description (frontmatter)', 'Descrição de ativação (frontmatter)')}</h2>
@@ -432,6 +446,7 @@ export async function gerarArquivosLLM(publicDir) {
       titlePt: s.titlePt,
       description: s.description,
       book: s.book,
+      specialty: Boolean(s.specialty),
       bookTitle: s.book === 'padroes' ? enPad.LIVRO_PADROES.titulo : enEng.LIVRO_ENGINE.titulo,
       chapter: ch.num,
       chapterId: s.chapterId,
@@ -458,7 +473,7 @@ export async function gerarArquivosLLM(publicDir) {
   const skillsIndexMd = [
     '# Game Development Agent Skills (agentskills.io)',
     '',
-    `> ${manifest.length} spec-compliant Agent Skills distilled from **Game Programming Patterns** (20 chapters) and **Game Engine Architecture, 2nd ed.** (16 chapters).`,
+    `> ${manifest.length} spec-compliant Agent Skills distilled from **Game Programming Patterns** (20 chapters) and **Game Engine Architecture, 2nd ed.** (16 chapters + 8 deep-dive specialties).`,
     `> Machine catalog: ${URL_BASE}/skills/manifest.json · Full site index: ${URL_BASE}/llms.txt`,
     '',
     '## Game Programming Patterns — Robert Nystrom (20 skills)',
@@ -466,10 +481,10 @@ export async function gerarArquivosLLM(publicDir) {
     ...manifest.filter(m => m.book === 'padroes').map(m =>
       `- **[${m.name}](${m.skillUrl})** (Ch. ${m.chapter}, ${m.pages}) — ${m.description} ([reference](${m.referenceUrl}))`),
     '',
-    '## Game Engine Architecture, 2nd Ed. — Jason Gregory (16 skills)',
+    '## Game Engine Architecture, 2nd Ed. — Jason Gregory (16 chapter skills + 8 deep-dive skills)',
     '',
     ...manifest.filter(m => m.book === 'engine').map(m =>
-      `- **[${m.name}](${m.skillUrl})** (Ch. ${m.chapter}, ${m.pages}) — ${m.description} ([reference](${m.referenceUrl}))`),
+      `- **[${m.name}](${m.skillUrl})** (${m.specialty ? 'Deep-Dive · ' : ''}Ch. ${m.chapter}, ${m.pages}) — ${m.description} ([reference](${m.referenceUrl}))`),
     '',
   ].join('\n');
   write('skills.md', skillsIndexMd);
@@ -482,7 +497,7 @@ export async function gerarArquivosLLM(publicDir) {
     `> Interactive page: ${URL_BASE}/livros/padroes`,
     '',
     ...enPad.PADROES.map(ch => {
-      const sk = SKILLS_DADOS.find(x => x.book === 'padroes' && x.chapterId === ch.id);
+      const sk = SKILLS_DADOS.find(x => x.book === 'padroes' && x.chapterId === ch.id && !x.specialty);
       return renderChapterReferenceMarkdown(sk, enPad.PADROES_MAP, enEng.ENGINE_MAP, enPad.PARTES_PADROES, enEng.PARTES_ENGINE);
     }),
   ].join('\n---\n\n');
@@ -495,7 +510,7 @@ export async function gerarArquivosLLM(publicDir) {
     `> Interactive page: ${URL_BASE}/livros/engine`,
     '',
     ...enEng.ENGINE.map(ch => {
-      const sk = SKILLS_DADOS.find(x => x.book === 'engine' && x.chapterId === ch.id);
+      const sk = SKILLS_DADOS.find(x => x.book === 'engine' && x.chapterId === ch.id && !x.specialty);
       return renderChapterReferenceMarkdown(sk, enPad.PADROES_MAP, enEng.ENGINE_MAP, enPad.PARTES_PADROES, enEng.PARTES_ENGINE);
     }),
   ].join('\n---\n\n');
@@ -506,7 +521,7 @@ export async function gerarArquivosLLM(publicDir) {
     '',
     `- [Game Programming Patterns (20 chapters)](${URL_BASE}/livros/padroes.md)`,
     `- [Game Engine Architecture, 2nd Ed. (16 chapters)](${URL_BASE}/livros/engine.md)`,
-    `- [All 36 Agent Skills (agentskills.io)](${URL_BASE}/skills.md)`,
+    `- [All ${SKILLS_DADOS.length} Agent Skills (agentskills.io)](${URL_BASE}/skills.md)`,
     `- [Interactive Game Design Books — Sellers & Swink](${URL_BASE}/design)`,
     '',
   ].join('\n');
@@ -581,7 +596,7 @@ export async function gerarArquivosLLM(publicDir) {
 
   const searchIndex = [
     { kind: 'tool', href: '/orcamento', tEn: 'Frame Budget & Mobile VRAM Estimator', tPt: 'Orçamento de Quadro e VRAM Mobile', sEn: '16.6ms waterfall, ASTC vs RGBA8 & 3-step game triage', sPt: 'Cascata 16,6ms, ASTC vs RGBA8 e triagem em 3 passos', k: 'fps budget calculator vram astc diagnose triage stutter mobile' },
-    { kind: 'tool', href: '/skills', tEn: '36 Agent Skills & Pack Builder', tPt: '36 Agent Skills e Montador de Pacotes', sEn: 'Installable agentskills.io SKILL.md packs for AI agents', sPt: 'Pacotes SKILL.md instaláveis para agentes de IA', k: 'skills agentskills claude codex cursor pack bundle install' },
+    { kind: 'tool', href: '/skills', tEn: `${SKILLS_DADOS.length} Agent Skills & Pack Builder`, tPt: `${SKILLS_DADOS.length} Agent Skills e Montador de Pacotes`, sEn: 'Installable agentskills.io SKILL.md packs for AI agents', sPt: 'Pacotes SKILL.md instaláveis para agentes de IA', k: 'skills agentskills claude codex cursor pack bundle install' },
     { kind: 'tool', href: '/matsynth', tEn: 'Matsynth PBR Material Studio', tPt: 'Estúdio de Materiais PBR Matsynth', sEn: 'Move light across six procedural bark and floor materials', sPt: 'Mova a luz em seis materiais procedurais', k: 'matsynth pbr textures normal roughness material' },
     { kind: 'tool', href: '/llms.txt', raw: true, tEn: 'llms.txt — LLM Discovery Index', tPt: 'llms.txt — Índice Markdown para LLMs', sEn: 'Clean Markdown endpoints for every book, skill and technique', sPt: 'Endpoints limpos em Markdown para livros, skills e técnicas', k: 'llms txt markdown raw ai crawler' },
     ...SKILLS_DADOS.map(s => {
@@ -648,14 +663,14 @@ export async function gerarArquivosLLM(publicDir) {
   const llmsTxt = [
     '# Game Development Library',
     '',
-    '> Bilingual open reference for game graphics, engine architecture, programming patterns, game feel, and 36 installable agentskills.io Agent Skills.',
+    '> Bilingual open reference for game graphics, engine architecture, programming patterns, game feel, and 44 installable agentskills.io Agent Skills.',
     '> Every skill, book chapter, visual technique, and glossary entry is available in clean Markdown with zero HTML chrome.',
     '',
     '## Full Digest & Machine Catalogs',
     '',
     `- [Complete Markdown digest (all books, skills, techniques & glossary)](${URL_BASE}/llms-full.txt): Single-file knowledge corpus`,
-    `- [Agent Skills JSON manifest](${URL_BASE}/skills/manifest.json): Machine-readable metadata for all 36 skills`,
-    `- [Agent Skills Markdown index](${URL_BASE}/skills.md): All 36 skills grouped by book`,
+    `- [Agent Skills JSON manifest](${URL_BASE}/skills/manifest.json): Machine-readable metadata for all ${SKILLS_DADOS.length} skills`,
+    `- [Agent Skills Markdown index](${URL_BASE}/skills.md): All ${SKILLS_DADOS.length} skills grouped by book`,
     `- [Frame Budget & Diagnostics Reference](${URL_BASE}/orcamento.md): Production FPS, draw-call, VRAM & symptom triage targets`,
     `- [Global Search Index JSON](${URL_BASE}/search-index.json): Structured index of all 240+ techniques, skills, books, labs & prompts`,
     '',
@@ -671,10 +686,10 @@ export async function gerarArquivosLLM(publicDir) {
     ...manifest.filter(m => m.book === 'padroes').map(m =>
       `- [${m.name}](${m.skillUrl}): ${m.title} (Ch. ${m.chapter}, ${m.pages}) — [chapter reference](${m.referenceUrl})`),
     '',
-    '## Agent Skills — Game Engine Architecture (16 SKILL.md files)',
+    '## Agent Skills — Game Engine Architecture (16 chapter + 8 deep-dive SKILL.md files)',
     '',
     ...manifest.filter(m => m.book === 'engine').map(m =>
-      `- [${m.name}](${m.skillUrl}): ${m.title} (Ch. ${m.chapter}, ${m.pages}) — [chapter reference](${m.referenceUrl})`),
+      `- [${m.name}](${m.skillUrl}): ${m.title} (${m.specialty ? 'Deep-Dive · ' : ''}Ch. ${m.chapter}, ${m.pages}) — [chapter reference](${m.referenceUrl})`),
     '',
     '## Visual Techniques (59 Markdown pages)',
     '',
@@ -689,10 +704,10 @@ export async function gerarArquivosLLM(publicDir) {
     '# Game Development Library — Complete LLM Digest',
     '',
     `> Source: ${URL_BASE} · Spec: https://agentskills.io/specification`,
-    '> Contains: 36 agentskills.io SKILL.md specs + 20 Game Programming Patterns chapters + 16 Game Engine Architecture chapters + 59 visual techniques + 61 glossary terms.',
+    `> Contains: ${SKILLS_DADOS.length} agentskills.io SKILL.md specs + 20 Game Programming Patterns chapters + 16 Game Engine Architecture chapters + 59 visual techniques + 61 glossary terms.`,
     '',
     '========================================================================',
-    'PART 1: ALL 36 AGENT SKILLS (AGENTSKILLS.IO FORMAT)',
+    `PART 1: ALL ${SKILLS_DADOS.length} AGENT SKILLS (AGENTSKILLS.IO FORMAT)`,
     '========================================================================',
     '',
     ...SKILLS_DADOS.map(s => rawSkillsByName[s.name]),

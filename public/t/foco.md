@@ -23,3 +23,4 @@ Lock the focus on the phone and open the lens until the road loses detail. Prese
 ## Related Agent Skills
 
 - [camera-feel-multiplayer-loop](https://tecnicas-visuais-jogos.vercel.app/skills/camera-feel-multiplayer-loop/SKILL.md)
+- [multiplayer-prediction-lag-comp](https://tecnicas-visuais-jogos.vercel.app/skills/multiplayer-prediction-lag-comp/SKILL.md)

@@ -13,19 +13,23 @@ Avoid expensive redundant recomputation by deferring derived work until the resu
 
 ## How it works in practice
 
-Primary state (local scene transforms, camera matrices, edited lot geometry) changes often, and expensive derived data (world matrices, sorted multi-draw lists, shadow maps, occlusion skylines) depends on it.
+In Nystrom’s classic scene-graph example (pirate ship -> mast -> crow’s nest -> pirate -> parrot), updating local transforms during physics would trigger redundant matrix multiplications before a single pixel is drawn.
 
-Mutations simply set a boolean `dirty = true` (or bump a version integer) in `O(1)` without recomputing immediately.
+With Dirty Flag, every local mutation merely sets `dirty = true` (or increments a version stamp) in `O(1)` without multiplying any matrix immediately.
 
-When the consumer needs the derived result (e.g. at draw time), it reuses the cached output if clean, or recomputes once and clears the flag if dirty.
+During the single top-down render traversal, the engine propagates `dirty |= node.dirty`: clean subtrees reuse cached world matrices in `O(1)`; dirty branches multiply `parentWorld * local` once and clear the flag.
+
+The exact same rule skips redundant frustum culling, batch sorting, occlusion skylines and static shadow maps whenever camera or world inputs have not changed.
 
 ## Structure & flow
 
 ```text
-moveCamera() or editLot() ──> dirty = true (O(1), zero work)
-                                  │
-at render time: if (!dirty) reuseCachedResult()
-                else        recompute(); dirty = false
+Physics (many edits): moveShip(); movePirate(); ──> dirty = true (0 matrices!)
+                                                             │
+Render (1 top-down pass):
+  render(parentWorld, parentDirty):
+    dirty = parentDirty || this.dirty
+    if (dirty) { this.world = parentWorld * this.local; this.dirty = false; }
 ```
 
 ## When to use
@@ -40,11 +44,15 @@ When inputs change and are read every single frame anyway, or when deferring too
 
 ### When should the flag be cleared?
 
-On demand at read time (maximum savings), at fixed frame checkpoints (prevents sudden spikes) or asynchronously in background slices.
+Three options: (1) lazily on demand (maximum savings, watch for spikes on heavy work), (2) at fixed frame checkpoints (predictable pre-render pass) or (3) asynchronously in background slices.
 
 ### How fine-grained should tracking be?
 
-Too coarse (whole scene) recomputes unchanged work; too fine (per vertex) wastes memory managing flags. Track per chunk, page or camera.
+Too coarse (whole scene) recomputes unchanged work; too fine (per vertex) wastes memory managing flags. Track per hierarchy node, chunk, page or camera.
+
+### Boolean flag or monotonic version stamp?
+
+An integer `version++` shines when multiple independent readers (e.g. main camera and shadow cascade) must each know whether data changed since their own last read.
 
 ## Cost & verification
 

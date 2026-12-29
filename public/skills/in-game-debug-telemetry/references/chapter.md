@@ -9,45 +9,53 @@
 
 ## Chapter summary
 
-Covers the built-in diagnostic tools serious engines ship internally: debug drawing (boxes, rays, vectors), free debug cameras, deterministic captures, hierarchical in-game profiling and per-subsystem memory budgets.
+Covers the built-in diagnostic tools serious engines ship internally: channeled logging and crash dumps, Debug Drawing API, detached debug camera with freeze/single-step, RAII hierarchical profiling and per-subsystem memory buckets.
 
 ## Section map & key mechanics
 
-### 9.1-9.2 — Channeled logging & Debug Drawing API
+### 9.1 — Channeled logging, verbosity & Crash Reports
 
-Filterable log channels and lightweight debug drawing (lines, spheres, AABBs, frusta, normals, rays) to visually audit culling, collision and LOD.
+Bitmask-filterable channels (Physics, Streaming, Audio, AI) plus verbosity levels to keep output readable, mirrored to disk/TTY, alongside automatic **crash dumps / minidumps** capturing stack and world state.
 
-### 9.3-9.7 — Debug menus, console, free camera & captures
+### 9.2 — Debug Drawing API
 
-Runtime toggles per effect (`?off=mirror,shadow`), detached debug camera to inspect culling from outside, frozen clock/wind for pixel-exact comparisons and automated screenshots.
+Ephemeral primitives with optional lifetime and `depthTest = false` toggle (see through walls!): lines, spheres, capsules, AABBs, frustum cones, coordinate axes, normals and 3D text — vital to visually audit culling, collision and LOD.
 
-### 9.8 — In-Game Profiling
+### 9.3-9.7 — Debug menus, Console, Free Camera, Single-Step & Captures
 
-Live hierarchical frame timings on screen (CPU per subsystem, GPU timer queries, p95, draw calls, triangles) — indispensable on real phones where DevTools cannot easily attach.
+Runtime toggles per effect (`?off=mirror,shadow`), **detached free debug camera** (fly outside the main frustum to verify off-screen culling really works!), **pause + single-frame step**, test cheats and deterministic screenshot/movie capture.
 
-### 9.9 — In-Game Memory Stats & Leak Detection
+### 9.8 — In-Game Hierarchical Profiling
 
-Explicit memory budgets per bucket (Textures, Geometry, Render Targets, Shadow Maps, JS Heap) displayed live to verify flat memory over long walks.
+Automatic RAII scope timers (`PROFILE_SCOPE`), live on-screen frame breakdown (CPU per subsystem, GPU timer queries, p95, draw calls, triangles) and CSV/Excel export — indispensable on real phones without DevTools attached.
+
+### 9.9 — In-Game Memory Stats & High-Water Marks
+
+Tagged allocation buckets (Textures, Geometry, Render Targets, Shadow Maps, JS Heap) with live **high-water marks** to prove flat memory across long walks.
 
 ## Architecture & data flow
 
 ```text
-In-Game Telemetry HUD (?perf=1):
+In-Game Telemetry HUD (?perf=1 · zero cost when off):
   FPS / p95 ms | CPU ms / GPU ms | Calls / Triangles | Passes
   VRAM buckets: [Textures] [Geometry] [Targets] [Shadows] [Streaming]
-  JS Heap + Active / Freed Streaming Slots
+  JS Heap + Active Slots / High-Water Mark + Debug Draw (?debug=bounds)
 ```
 
 ## Key engineering decisions
 
-### On-device telemetry for real phones
+### Zero cost when disabled
 
-Desktop emulators hide tile-based GPU costs and iOS jetsam kills. An optional lightweight `?perf=1` HUD exposes real behavior on physical devices.
+Gate with `if (debugEnabled)` BEFORE formatting strings or allocating debug arrays — keeps production completely free of GC noise.
 
-### Visual diagnostic modes
+### Detached debug camera & visual modes
 
-Clay/grey modes (`?grey`), mask views, culling boxes and paired side-by-side captures replace guesswork with visual proof.
+Separating the debug camera from the culling camera and offering clay/grey modes (`?grey`), overdraw heatmaps and LOD wireframes replaces guesswork with proof.
+
+### Throttled HUD updates
+
+Refresh telemetry DOM/text overlays at ~4 Hz (not 60 Hz) so the overlay itself does not trigger layout thrash or skew timings.
 
 ## Common pitfalls
 
-Leaving debug instrumentation allocating strings even when disabled, or trusting measurements taken only on a fast workstation.
+Formatting debug log strings even when logging is disabled, refreshing DOM overlays every frame or trusting measurements taken only on a fast workstation.

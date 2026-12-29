@@ -39,10 +39,11 @@ const packCount = um('#pack-count');
 
 if (packCmd && packTarget) {
   const PRESETS = {
-    city: ['data-locality-soa-cache', 'object-pool-zero-alloc', 'spatial-partition-indexing', 'flyweight-shared-state', 'rendering-pipeline-culling-pbr', 'world-streaming-handles-updates'],
-    action: ['game-loop-fixed-timestep', 'command-pattern-replay', 'hid-input-contexts-gestures', 'collision-broadphase-physics', '3d-audio-dsp-mixer', 'camera-feel-multiplayer-loop'],
+    city: ['data-locality-soa-cache', 'object-pool-zero-alloc', 'spatial-partition-indexing', 'flyweight-shared-state', 'rendering-pipeline-culling-pbr', 'occlusion-visibility-culling', 'large-world-floating-origin', 'world-streaming-handles-updates'],
+    action: ['game-loop-fixed-timestep', 'command-pattern-replay', 'hid-input-contexts-gestures', 'animation-blend-trees-ik', 'rigid-body-integrators-constraints', 'camera-feel-multiplayer-loop'],
     llm: ['game-architecture-tradeoffs', 'type-object-archetypes', 'subclass-sandbox-dsl', 'component-ecs-composition', 'in-game-debug-telemetry', 'profiling-benchmarking-discipline'],
-    webgl: ['flyweight-shared-state', 'dirty-flag-lazy-eval', 'object-pool-zero-alloc', 'spatial-partition-indexing', 'rendering-pipeline-culling-pbr', 'resource-manager-asset-pipeline'],
+    webgl: ['flyweight-shared-state', 'dirty-flag-lazy-eval', 'object-pool-zero-alloc', 'spatial-partition-indexing', 'rendering-pipeline-culling-pbr', 'pbr-linear-shadows-lighting', 'resource-manager-asset-pipeline'],
+    multi: ['multiplayer-prediction-lag-comp', 'save-games-phased-updates', 'acoustic-portals-dialog-music', 'command-pattern-replay', 'game-loop-fixed-timestep'],
     clear: [],
   };
 

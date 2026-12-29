@@ -13,18 +13,21 @@ Allow one subsystem to notify interested listeners when something happens withou
 
 ## How it works in practice
 
-A subject (physics, weather, quality governor) holds a list of observers and invokes `notify(event)` when state changes.
+A subject (physics, weather, quality governor) holds a list of observers and invokes `notify(event)` when state changes without importing audio, achievements or HUD code.
 
-Unrelated domains such as audio, achievements, HUD or shadow-map invalidation subscribe without polluting the subject with cross-dependencies.
+Nystrom debunks two myths: (1) Observer is not inherently slow — it is a tight synchronous loop of function calls with no threads or queuing; (2) however, because it is synchronous, one heavy listener immediately stalls the emitter.
 
-For high-performance engines, Nystrom highlights intrusive linked lists of observers (zero heap allocation on subscribe/unsubscribe) or a fixed pool of listener nodes.
+To avoid dynamic heap allocations on subscribe/unsubscribe, the book shows two production patterns: an **intrusive linked list** (`next_` inside each observer — zero allocations, but 1 subject per observer) and a **fixed pool of list nodes** (supports observing many subjects with zero heap churn).
+
+He also flags a key maintenance caveat ("What is going on?"): because wiring happens dynamically at runtime, overusing Observer breaks static code traceability — reserve it strictly for genuinely unrelated domains.
 
 ## Structure & flow
 
 ```text
 Subject (e.g. QualityChanged / Collision)
-  ├── listeners ──> [Audio] ──> [HUD] ──> [ShadowMap]
-  └── notify(event) calls each listener synchronously
+  ├── intrusive list or node pool ──> [Audio] ──> [HUD] ──> [ShadowMap]
+  └── notify(event) calls each listener inline on the same stack (synchronous!)
+  ! Destructor / dispose() MUST unsubscribe (prevents lapsed-listener leaks)
 ```
 
 ## When to use
@@ -33,23 +36,23 @@ Cross-domain notifications (physics to sound/achievements, scene change to HUD, 
 
 ## When to avoid & pitfalls
 
-Inside tight per-frame/per-particle loops, or deep chains where A notifies B which notifies C and execution order becomes untraceable.
+Inside tight per-frame/per-particle loops, within one cohesive domain (where direct calls read far clearer), or deep chains A -> B -> C.
 
 ## Design decisions in the chapter
 
-### What happens when an observer is destroyed?
+### What happens when an observer or subject is destroyed?
 
-The classic lapsed-listener leak: in JS/C# forgotten closures pin megabytes in memory; in C++ they become dangling pointers. Always unsubscribe in `dispose()`.
+The classic lapsed-listener leak: in JS/C# forgotten closures pin megabytes in RAM; in C++ they become dangling pointers. A doubly-linked intrusive list unlinks itself in `O(1)` on destroy; dying subjects can also emit a `DESTROYED` event.
 
-### Dynamic array or intrusive linked list?
+### Dynamic array, intrusive linked list or node pool?
 
-Intrusive lists eliminate heap allocations, though each observer can only watch one subject per next-pointer unless backed by a node pool.
+Dynamic arrays allocate and resize; intrusive lists allocate nothing but allow 1 subject per observer; a preallocated pool of `{ observer, next }` nodes supports many-to-many subscriptions with zero heap churn.
 
 ### Synchronous (Observer) or asynchronous (Event Queue)?
 
-Observer runs inline on the caller stack (can stall the emitter); switch to Event Queue when you need frame-budgeted deferral.
+Observer executes inline (zero latency, risks stalling or re-entrancy); switch to Event Queue when you need frame-budgeted deferral.
 
 ## Cost & verification
 
-- **Cost / trade-off:** Fast dispatch, but synchronous; high memory-leak risk if subscriptions are not cleaned up.
+- **Cost / trade-off:** Fast dispatch, but synchronous; high memory-leak risk and lower static traceability if overused.
 - **How to verify:** Open and close a scene 10 times and inspect a heap snapshot to verify listener/closure counts do not climb.
