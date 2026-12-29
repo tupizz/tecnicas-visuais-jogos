@@ -127,6 +127,7 @@ if (hub) {
       if (largo.matches) { if (y < 0) bloco.scrollIntoView(); }
       else if (y < 0 || y > 153) alvo.scrollIntoView();
     }
+    if (alvo) document.dispatchEvent(new CustomEvent('capitulo-aberto', { detail: { alvo } }));
   }
 
   function escolher(d) {

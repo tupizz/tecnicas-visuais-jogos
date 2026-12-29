@@ -547,3 +547,170 @@ dialog.paleta-dialog::backdrop{background:rgba(4,9,9,.72);backdrop-filter:blur(5
   .orc-bloco{padding:16px}
   .diagrama-svg{padding:12px}
 }
+
+/* ── Illustrated Book Covers, Book Hero, Chapter Vignettes, Charts & 60fps Motion ── */
+.livro-cartao.com-capa{padding:14px 16px 18px}
+.capa-livro{
+  position:relative;overflow:hidden;border-radius:10px;border:1px solid var(--img-outline,var(--border));
+  background:var(--capa-bg,#121826);box-shadow:0 8px 22px -12px rgba(0,0,0,.65);
+  transition:transform 260ms cubic-bezier(.22,1,.36,1),box-shadow 260ms cubic-bezier(.22,1,.36,1);
+}
+.capa-livro svg{display:block;width:100%;height:auto}
+.capa-card{margin-bottom:6px}
+.capa-brilho{
+  position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(112deg,transparent 28%,rgba(255,255,255,.16) 49%,transparent 68%);
+  transform:translateX(-115%);
+  transition:transform 620ms cubic-bezier(.22,1,.36,1);
+}
+.livro-cartao.com-capa:hover .capa-livro{transform:translateY(-3px) scale(1.015);box-shadow:0 16px 32px -14px rgba(0,0,0,.72)}
+.livro-cartao.com-capa:hover .capa-brilho{transform:translateX(115%)}
+.livro-cartao.com-capa:active{transform:scale(.985)}
+
+/* Editorial Book Hero on each book reader & /skills */
+.livro-heroi{
+  display:grid;grid-template-columns:minmax(220px,296px) minmax(0,1fr);gap:24px;align-items:center;
+  margin:14px 0 24px;padding:20px 22px;border:1px solid var(--border);border-radius:var(--radius-lg,14px);
+  background:var(--panel);box-shadow:var(--sheen),var(--shadow-sm);
+}
+.livro-heroi .capa-hero{max-width:296px;width:100%}
+.livro-heroi-info{min-width:0}
+.livro-heroi-info h1{margin:4px 0 8px;font-size:clamp(26px,3vw,38px)}
+.livro-heroi-info .mu{margin:0 0 12px;font-size:14.5px;line-height:1.5}
+.livro-heroi-acoes{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+
+/* Illustrated Library Coverage Chart (/livros) */
+.grafico-hub{
+  margin:12px 0 18px;padding:16px 18px;border:1px solid var(--border-hi,var(--border));
+  border-radius:var(--radius-lg,14px);background:var(--panel);box-shadow:var(--sheen),var(--shadow-sm);
+  overflow-x:auto;
+}
+.grafico-hub svg{display:block;width:100%;height:auto;max-width:100%}
+
+/* Playful Illustrated Chapter Vignette & Depth Meters inside every chapter & skill */
+.cap-cena{
+  display:grid;grid-template-columns:76px minmax(0,1fr);gap:14px;align-items:center;
+  margin:0 0 16px;padding:13px 15px;border:1px solid var(--border-hi,var(--border));
+  border-radius:var(--radius-lg,14px);
+  background:linear-gradient(125deg,var(--panel) 55%,var(--destaque) 100%);
+  box-shadow:var(--sheen),var(--shadow-sm);
+}
+.cap-cena-art{
+  width:76px;height:60px;padding:2px;border-radius:10px;
+  border:1px solid var(--img-outline,var(--border));background:var(--capa-bg,#121826);
+  display:grid;place-items:center;overflow:hidden;
+}
+.cap-cena-art svg{display:block;width:72px;height:56px}
+.cap-cena-info{min-width:0;display:flex;flex-direction:column;gap:8px}
+.cap-cena-topo{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px}
+.cap-cena-sigla{font:650 11.5px var(--mono);color:var(--capa-cor,var(--link));text-transform:uppercase;letter-spacing:.06em}
+.cap-cena-foco{font-size:13.5px;font-weight:540;color:var(--foreground)}
+.cap-medidores{display:grid;grid-template-columns:repeat(auto-fit,minmax(108px,1fr));gap:8px 12px}
+.cap-med{display:flex;flex-direction:column;gap:4px;min-width:0}
+.cap-med span{display:flex;justify-content:space-between;font:500 11px var(--mono);color:var(--muted-foreground);font-variant-numeric:tabular-nums}
+.cap-med b{color:var(--foreground);font-weight:650}
+.cap-med.destaque b{color:var(--capa-cor,var(--link))}
+.cap-med i{display:block;height:6px;border-radius:99px;background:var(--secondary);overflow:hidden;border:1px solid var(--border)}
+.cap-med i em{
+  display:block;height:100%;width:var(--w,40%);border-radius:99px;
+  background:linear-gradient(90deg,var(--capa-cor,var(--primary)),var(--capa-cor2,var(--ring)));
+  transform-origin:left center;
+}
+
+/* Numbered visual explanation steps (GPP) & pitfalls callout */
+.passos-explicacao{display:flex;flex-direction:column;gap:10px;margin:10px 0 20px}
+.passo-ex{
+  display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;align-items:start;
+  padding:13px 15px;border:1px solid var(--border);border-left:3px solid var(--link);
+  border-radius:10px;background:var(--panel);box-shadow:var(--sheen);
+  transition:border-color 150ms var(--ease,ease),background-color 150ms var(--ease,ease);
+}
+.passo-ex:hover{background:var(--panel-hi,var(--secondary))}
+.passo-ex p{margin:0;font-size:14.5px;line-height:1.6}
+.passo-n{
+  width:28px;height:28px;border-radius:8px;display:grid;place-items:center;
+  font:650 12px var(--mono);color:var(--link);background:var(--tint,var(--secondary));
+  border:1px solid var(--tint-border,var(--border));font-variant-numeric:tabular-nums;
+}
+.alerta-armadilha{
+  margin:18px 0 20px;padding:15px 18px;border:1px solid var(--warn-bd,var(--border));
+  border-radius:12px;background:linear-gradient(120deg,var(--warn-bg,var(--panel)) 0%,var(--panel) 55%);
+}
+.alerta-armadilha h3{margin:0 0 8px;display:flex;align-items:center;gap:8px;color:var(--warn-fg,var(--foreground))}
+.alerta-armadilha p:last-child{margin-bottom:0}
+.livro-conceito h3:has(.ex-ic),.livro-duas h2:has(.ex-ic){display:flex;align-items:center;gap:7px}
+.ex-ic{flex:none;color:var(--link)}
+.ex-usar{color:var(--ok-fg,#22c55e)}
+.ex-evitar{color:var(--warn-fg,#f59e0b)}
+.ex-custo{color:#38bdf8}
+.ex-verificar{color:var(--link)}
+
+/* Interactive diagram caption bar (Replay + Pause controls) */
+.diag-barra{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;
+  margin-top:12px;padding-top:10px;border-top:1px solid var(--border);
+  font:12px/1.4 var(--mono);color:var(--muted-foreground);
+}
+.diag-leg{display:inline-flex;align-items:center;gap:7px;min-width:0}
+.diag-ponto{width:7px;height:7px;border-radius:50%;flex:none;background:var(--link);animation:kf-pulse 2.4s ease-in-out infinite}
+.diag-controles{display:inline-flex;align-items:center;gap:6px;flex:none}
+.diag-btn{
+  border:1px solid var(--border-hi,var(--border));background:var(--secondary);color:var(--muted-foreground);
+  border-radius:6px;padding:3px 9px;min-height:28px;font:500 11.5px var(--mono);cursor:pointer;
+  transition:border-color 140ms var(--ease,ease),color 140ms var(--ease,ease),transform 120ms var(--ease,ease);
+}
+.diag-btn:hover{border-color:var(--link);color:var(--link)}
+.diag-btn:active{transform:scale(.96)}
+.diag-btn[aria-pressed="true"]{background:var(--tint,var(--secondary));border-color:var(--link);color:var(--link)}
+
+/* Tactile hover & smooth GPU-composited SVG keyframes */
+.diagrama-svg .svg-node{transition:opacity 360ms cubic-bezier(.22,1,.36,1),transform 360ms cubic-bezier(.22,1,.36,1)}
+.diagrama-svg .svg-node:hover rect:first-child{stroke:var(--link);stroke-width:1.8}
+.anim-flow{animation:kf-flow 1.8s linear infinite}
+.anim-float-slow{animation:kf-float 5.2s ease-in-out infinite}
+.anim-float-mid{animation:kf-float 4.4s ease-in-out .6s infinite}
+.anim-float-rev{animation:kf-float-rev 5.8s ease-in-out infinite}
+.anim-pulse{animation:kf-pulse 2.4s ease-in-out infinite}
+.anim-pulse-delay{animation:kf-pulse 2.4s ease-in-out 1.1s infinite}
+.anim-spin-slow{transform-box:fill-box;transform-origin:center;animation:kf-spin 26s linear infinite}
+.anim-spin-rev{transform-box:fill-box;transform-origin:center;animation:kf-spin-rev 22s linear infinite}
+.anim-bounce-arc{transform-box:fill-box;transform-origin:center;animation:kf-bounce 2.2s cubic-bezier(.34,1.56,.64,1) infinite}
+.anim-bar-1{transform-box:fill-box;transform-origin:bottom center;animation:kf-bar-bob 2.2s ease-in-out infinite}
+.anim-bar-2{transform-box:fill-box;transform-origin:bottom center;animation:kf-bar-bob 2.2s ease-in-out .35s infinite}
+.anim-bar-3{transform-box:fill-box;transform-origin:bottom center;animation:kf-bar-bob 2.2s ease-in-out .7s infinite}
+
+.diagrama-svg.pausado *,.diagrama-svg.pausado .diag-ponto{animation-play-state:paused!important}
+
+/* Progressive-enhancement reveal (content always visible if JS disabled!) */
+.com-motion .diagrama-svg:not(.revelado) .svg-node{opacity:0;transform:translateY(8px)}
+.com-motion .diagrama-svg.revelado .svg-node{animation:kf-node-in 420ms cubic-bezier(.22,1,.36,1) var(--d,0ms) both}
+.com-motion .diagrama-svg:not(.revelado) .svg-bar-fill,
+.com-motion .grafico-hub:not(.revelado) .svg-bar-fill,
+.com-motion .cap-cena:not(.revelado) .cap-med i em{transform:scaleX(0)}
+.com-motion .diagrama-svg.revelado .svg-bar-fill,
+.com-motion .grafico-hub.revelado .svg-bar-fill{transform-box:fill-box;transform-origin:left center;animation:kf-bar-grow 560ms cubic-bezier(.22,1,.36,1) var(--d,0ms) both}
+.com-motion .cap-cena.revelado .cap-med i em{animation:kf-bar-grow 520ms cubic-bezier(.22,1,.36,1) both}
+.com-motion .diagrama-svg.revelado .svg-curve-draw{stroke-dasharray:920;animation:kf-draw 1.1s cubic-bezier(.22,1,.36,1) both}
+.com-motion .passos-explicacao.revelado .passo-ex{animation:kf-node-in 360ms cubic-bezier(.22,1,.36,1) var(--d,0ms) both}
+
+@keyframes kf-flow{from{stroke-dashoffset:0}to{stroke-dashoffset:-24}}
+@keyframes kf-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-3.5px)}}
+@keyframes kf-float-rev{0%,100%{transform:translateY(0)}50%{transform:translateY(3.5px)}}
+@keyframes kf-pulse{0%,100%{opacity:1}50%{opacity:.45}}
+@keyframes kf-spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes kf-spin-rev{from{transform:rotate(360deg)}to{transform:rotate(0deg)}}
+@keyframes kf-bounce{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-8px) scale(1.05,.96)}}
+@keyframes kf-bar-bob{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.72)}}
+@keyframes kf-node-in{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@keyframes kf-bar-grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes kf-draw{from{stroke-dashoffset:920}to{stroke-dashoffset:0}}
+
+@media(max-width:780px){
+  .livro-heroi{grid-template-columns:1fr;gap:14px;padding:16px}
+  .livro-heroi .capa-hero{max-width:100%}
+  .cap-cena{grid-template-columns:1fr;gap:10px}
+}
+@media(prefers-reduced-motion:reduce){
+  .anim-flow,.anim-float-slow,.anim-float-mid,.anim-float-rev,.anim-pulse,.anim-pulse-delay,.anim-spin-slow,.anim-spin-rev,.anim-bounce-arc,.anim-bar-1,.anim-bar-2,.anim-bar-3,.diag-ponto{animation:none!important}
+  .capa-brilho{display:none}
+}

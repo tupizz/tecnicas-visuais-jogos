@@ -83,6 +83,31 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
     <span class="mestria-passo ativo"><span class="m-num">4</span>Skill IA</span>
     <a class="mestria-passo" href="/pt/prompts#desacoplar"><span class="m-num">5</span>Prompt →</a>
   </nav>
+  <div class="cap-cena" style="--capa-cor:#60a5fa;--capa-cor2:#f59e0b;--capa-bg:#132036">
+    <div class="cap-cena-art" aria-hidden="true">
+      <svg viewBox="0 0 72 56" width="72" height="56" focusable="false">
+        <rect x="0" y="0" width="72" height="56" rx="9" fill="#132036"/>
+        <g>
+      <circle cx="22" cy="28" r="6" fill="#f59e0b" class="anim-pulse"/>
+      <path d="M33 18 A14 14 0 0 1 33 38" fill="none" stroke="#60a5fa" stroke-width="2" stroke-linecap="round" class="anim-pulse"/>
+      <path d="M42 12 A22 22 0 0 1 42 44" fill="none" stroke="#60a5fa" stroke-opacity=".7" stroke-width="2" stroke-linecap="round" class="anim-pulse-delay"/>
+      <path d="M51 8 A28 28 0 0 1 51 48" fill="none" stroke="#60a5fa" stroke-opacity=".4" stroke-width="2" stroke-linecap="round"/>
+    </g>
+      </svg>
+    </div>
+    <div class="cap-cena-info">
+      <div class="cap-cena-topo">
+        <span class="cap-cena-sigla">GPP · Cap. 4</span>
+        <span class="cap-cena-foco">Desacoplamento</span>
+      </div>
+      <div class="cap-medidores" aria-label="Resumo de profundidade do capitulo">
+        <div class="cap-med"><span>Conceitos <b>4</b></span><i><em style="--w:57%"></em></i></div>
+        <div class="cap-med"><span>Decisoes <b>3</b></span><i><em style="--w:50%"></em></i></div>
+        <div class="cap-med"><span>Conexoes <b>6</b></span><i><em style="--w:60%"></em></i></div>
+        <div class="cap-med destaque"><span>Skills IA <b>1</b></span><i><em style="--w:50%"></em></i></div>
+      </div>
+    </div>
+  </div>
 
   <div class="skill-toolbar">
     <button type="button" class="cop" data-copiar="---
@@ -163,31 +188,50 @@ Strict one-way Observer boundaries let an LLM edit UI or audio reactions without
   </div>
 
   <figure class="diagrama-svg"><svg viewBox="0 0 680 175" role="img" aria-label="Padrao Observer notificando ouvintes desacoplados sem imports reversos">
-        
-  <rect x="16" y="40" width="210" height="90" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.5"/>
+        <g class="svg-node hi" style="--d:0ms">
+  <rect x="16" y="40" width="210" height="90" rx="7" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.5"/>
+  <rect x="18" y="41.5" width="206" height="2.8" rx="1.4" fill="var(--link)" opacity=".85"/><circle cx="214" cy="56" r="3" fill="var(--link)" class="anim-pulse"/>
   <text x="28" y="60" font-size="11.5" font-weight="650" fill="var(--link)">Sujeito (Fisica / Mundo)</text>
   <text x="28" y="77" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Zero import de UI/Audio</text><text x="28" y="92" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">emit(EVENT_LANDED, data)</text><text x="28" y="107" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Remover no dispose()</text>
-        <line x1="226" y1="65" x2="313.2023429337481" y2="39.408008052052175" stroke="var(--link)" stroke-width="1.7"/>
-  <polygon points="318,38 312.8,42.7 311.1,36.9" fill="var(--link)"/><line x1="226" y1="85" x2="313.0002953424498" y2="85.94565538415706" stroke="var(--link)" stroke-width="1.7"/>
-  <polygon points="318,86 311.7,89.0 311.7,82.9" fill="var(--link)"/><line x1="226" y1="105" x2="313.2313039395301" y2="132.49682406789535" stroke="var(--link)" stroke-width="1.7"/>
-  <polygon points="318,134 311.1,135.0 312.9,129.2" fill="var(--link)"/>
-        
-  <rect x="320" y="18" width="165" height="40" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+</g>
+        <g class="svg-arrow hi">
+    <line x1="226" y1="65" x2="313.2" y2="39.4" stroke="var(--link)" stroke-opacity=".32" stroke-width="2"/>
+    <line x1="226" y1="65" x2="313.2" y2="39.4" stroke="var(--link)" stroke-width="1.9" stroke-dasharray="6 6" class="anim-flow"/>
+    <polygon points="318,38 312.8,42.7 311.1,36.9" fill="var(--link)"/>
+  </g><g class="svg-arrow hi">
+    <line x1="226" y1="85" x2="313.0" y2="85.9" stroke="var(--link)" stroke-opacity=".32" stroke-width="2"/>
+    <line x1="226" y1="85" x2="313.0" y2="85.9" stroke="var(--link)" stroke-width="1.9" stroke-dasharray="6 6" class="anim-flow"/>
+    <polygon points="318,86 311.7,89.0 311.7,82.9" fill="var(--link)"/>
+  </g><g class="svg-arrow hi">
+    <line x1="226" y1="105" x2="313.2" y2="132.5" stroke="var(--link)" stroke-opacity=".32" stroke-width="2"/>
+    <line x1="226" y1="105" x2="313.2" y2="132.5" stroke="var(--link)" stroke-width="1.9" stroke-dasharray="6 6" class="anim-flow"/>
+    <polygon points="318,134 311.1,135.0 312.9,129.2" fill="var(--link)"/>
+  </g>
+        <g class="svg-node" style="--d:46ms">
+  <rect x="320" y="18" width="165" height="40" rx="7" fill="var(--secondary)" stroke="var(--border-hi,var(--border))" stroke-width="1"/>
+  
   <text x="402.5" y="34" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">Ouvinte de Audio</text>
   <text x="402.5" y="50" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">Toca passo</text>
-        
-  <rect x="320" y="66" width="165" height="40" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+</g>
+        <g class="svg-node" style="--d:92ms">
+  <rect x="320" y="66" width="165" height="40" rx="7" fill="var(--secondary)" stroke="var(--border-hi,var(--border))" stroke-width="1"/>
+  
   <text x="402.5" y="82" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">HUD / Conquistas</text>
   <text x="402.5" y="98" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">Atualiza placa</text>
-        
-  <rect x="320" y="114" width="165" height="40" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+</g>
+        <g class="svg-node" style="--d:138ms">
+  <rect x="320" y="114" width="165" height="40" rx="7" fill="var(--secondary)" stroke="var(--border-hi,var(--border))" stroke-width="1"/>
+  
   <text x="402.5" y="130" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">VFX / Oclusores</text>
   <text x="402.5" y="146" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">Poeira / dirty</text>
-        
-  <rect x="504" y="34" width="164" height="102" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+</g>
+        <g class="svg-node" style="--d:184ms">
+  <rect x="504" y="34" width="164" height="102" rx="7" fill="var(--secondary)" stroke="var(--border-hi,var(--border))" stroke-width="1"/>
+  
   <text x="516" y="54" font-size="11.5" font-weight="650" fill="var(--foreground)">Cuidado</text>
   <text x="516" y="71" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Remover ouvintes</text><text x="516" y="86" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">ao descarregar</text><text x="516" y="101" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">para nao vazar</text><text x="516" y="116" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">memoria!</text>
-      </svg></figure>
+</g>
+      </svg><figcaption class="diag-barra"><span class="diag-leg"><i class="diag-ponto" aria-hidden="true"></i>Padrao Observer notificando ouvintes desacoplados sem imports reversos</span><span class="diag-controles"><button type="button" class="diag-btn" data-diag-replay aria-label="Repetir animacao do diagrama">Repetir</button><button type="button" class="diag-btn" data-diag-toggle aria-pressed="false" aria-label="Pausar ou retomar movimento">Pausar</button></span></figcaption></figure>
 
   <div class="conceito livro-conceito">
     <h2>Descrição de ativação (frontmatter)</h2>
@@ -206,11 +250,11 @@ cleanup.push(off);</code></pre>
 
     <div class="livro-duas">
       <div>
-        <h2>Armadilhas e erros típicos de LLMs</h2>
+        <h2><svg class="ex-ic ex-evitar" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4m0 4h.01M10.3 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/></svg> Armadilhas e erros típicos de LLMs</h2>
         <ul class="skill-gotchas"><li>Forgotten Observer closures are the #1 source of massive JS/C# scene memory leaks — holding detached level trees pinned in RAM after unload.</li><li>Deep synchronous Observer chains (<code>A -&gt; B -&gt; C -&gt; A</code>) cause stack overflows and impossible-to-debug frame spikes.</li><li>Mutating the listener array while iterating inside <code>emit()</code> skips listeners silently unless snapshotted or deferred.</li></ul>
       </div>
       <div>
-        <h2>Loop de validação e critério de aceite</h2>
+        <h2><svg class="ex-ic ex-verificar" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12l2 2 4-4m6 2a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg> Loop de validação e critério de aceite</h2>
         <p>Mount and unmount a scene or 20 streamed chunks in a loop and confirm active listener counts and retained heap return to baseline.</p>
         <h3>Por que importa na era de IA</h3>
         <p>Strict one-way Observer boundaries let an LLM edit UI or audio reactions without ever risking physics regressions.</p>
@@ -318,4 +362,4 @@ Strict one-way Observer boundaries let an LLM edit UI or audio reactions without
     <a href="/pt/skills/prototype-data-templates">Clonagem de Protótipo e Delegação por Templates de Dados →</a>
   </nav>
 <footer class="mu"><p>Todas as 60 skills seguem a especificação aberta <a href="https://agentskills.io/skill-creation/best-practices" target="_blank" rel="noopener">agentskills.io</a> (licença MIT). Para LLMs e agentes: <a href="/llms.txt" data-raw>llms.txt</a> · <a href="/llms-full.txt" data-raw>llms-full.txt</a> · <a href="/skills/manifest.json" data-raw>manifest.json</a>.</p></footer>
-</main><script src="/comum.js"></script><script type="module" src="/skills-busca.js"></script><script type="module" src="/paleta.js"></script></body></html>
+</main><script src="/comum.js"></script><script type="module" src="/skills-busca.js"></script><script type="module" src="/paleta.js"></script><script type="module" src="/livros-motion.js"></script></body></html>

@@ -72,8 +72,56 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
 </nav>
 
   <nav class="voltar"><a class="topo" data-volta href="/livros">← All 9 books</a><a class="topo" href="/livros/teoria">Game Design Theory (6 ch.) →</a></nav>
-  <h1>The Pocket Mentor for Video Game UX UI</h1>
-  <p class="mu">Simon Brewer (Principal UI/UX Designer, Supermassive Games) · 1st Edition (CRC Press / Routledge, 2025 · ISBN 978-1-003-36711-6 · 11 chapters · 195 pages) · <a href="https://www.routledge.com/The-Pocket-Mentor-for-Video-Game-UX-UI/Brewer/p/book/9781032433974" target="_blank" rel="noopener">Publisher / book page ↗</a></p>
+  <header class="livro-heroi">
+    <div class="capa-livro capa-hero" style="--capa-cor:#34d399;--capa-cor2:#38bdf8;--capa-bg:#0f2523" aria-hidden="true">
+    <svg viewBox="0 0 280 138" width="280" height="138" focusable="false">
+      <rect x="0" y="0" width="280" height="138" rx="10" fill="#0f2523"/>
+      <rect x="0" y="0" width="22" height="138" rx="4" fill="#000" fill-opacity=".28"/>
+      <line x1="22" y1="0" x2="22" y2="138" stroke="#fff" stroke-opacity=".14" stroke-width="1"/>
+      <line x1="26" y1="0" x2="26" y2="138" stroke="#000" stroke-opacity=".22" stroke-width="1"/>
+      <circle cx="256" cy="18" r="52" fill="#34d399" fill-opacity=".08"/>
+      <circle cx="48" cy="126" r="42" fill="#38bdf8" fill-opacity=".07"/>
+      <g opacity=".22" fill="#fff">
+        <circle cx="44" cy="22" r="1"/><circle cx="64" cy="22" r="1"/><circle cx="84" cy="22" r="1"/>
+        <circle cx="220" cy="120" r="1"/><circle cx="240" cy="120" r="1"/><circle cx="260" cy="120" r="1"/>
+      </g>
+      
+      <path d="M58 34 L72 24 H236 L250 34 V102 L236 112 H72 L58 102 Z" fill="#153633" fill-opacity=".75" stroke="#34d399" stroke-width="1.5"/>
+      <path d="M68 42 H84 M68 42 V56 M240 42 H224 M240 42 V56 M68 94 H84 M68 94 V80 M240 94 H224 M240 94 V80" fill="none" stroke="#34d399" stroke-width="2" stroke-linecap="round"/>
+      <g transform="translate(154,68)">
+        <circle r="24" fill="none" stroke="#34d399" stroke-opacity=".45" stroke-width="1.4" stroke-dasharray="8 5" class="anim-spin-slow"/>
+        <circle r="13" fill="none" stroke="#38bdf8" stroke-width="1.8" class="anim-pulse"/>
+        <circle r="3.5" fill="#34d399"/>
+        <path d="M-30 0 H-18 M18 0 H30 M0 -30 V-18 M0 18 V30" stroke="#34d399" stroke-width="1.5" stroke-linecap="round"/>
+      </g>
+      <g class="anim-float-slow">
+        <rect x="76" y="48" width="38" height="8" rx="4" fill="#34d399" fill-opacity=".3"/>
+        <rect x="76" y="48" width="28" height="8" rx="4" fill="#34d399"/>
+        <rect x="76" y="61" width="32" height="5" rx="2.5" fill="#38bdf8" opacity=".7"/>
+      </g>
+      <g class="anim-float-rev">
+        <rect x="192" y="46" width="40" height="20" rx="5" fill="#0f2523" stroke="#34d399" stroke-width="1.2"/>
+        <text x="212" y="59" text-anchor="middle" font-size="8.5" font-family="var(--mono)" font-weight="700" fill="#34d399">4.5:1</text>
+        <circle cx="200" cy="82" r="4" fill="#34d399"/>
+        <rect x="208" y="78" width="8" height="8" rx="1.5" fill="#38bdf8"/>
+        <polygon points="224,78 229,86 219,86" fill="#e2e8f0"/>
+      </g>
+      <rect x="34" y="10" width="84" height="16" rx="4" fill="#000" fill-opacity=".38" stroke="#34d399" stroke-opacity=".45" stroke-width=".9"/>
+      <text x="41" y="21" font-size="7.5" font-family="var(--mono)" font-weight="700" fill="#34d399">UX / UI · 11 CH</text>
+    </svg>
+    <span class="capa-brilho"></span>
+  </div>
+    <div class="livro-heroi-info">
+      <div class="livro-meta"><span class="pe g">8 chapters</span> <span class="pe">4 Agent Skills</span> <span class="pe">3 matrices</span></div>
+      <h1>The Pocket Mentor for Video Game UX UI</h1>
+      <p class="mu">Simon Brewer (Principal UI/UX Designer, Supermassive Games) · 1st Edition (CRC Press / Routledge, 2025 · ISBN 978-1-003-36711-6 · 11 chapters · 195 pages)</p>
+      <div class="livro-heroi-acoes">
+        <a class="chip" href="/livros/ux-ui.md" data-raw>Raw Markdown (.md)</a>
+        <a class="chip" href="/skills#livro=ux-ui">Browse 4 Agent Skills →</a>
+        <a class="chip" href="https://www.routledge.com/The-Pocket-Mentor-for-Video-Game-UX-UI/Brewer/p/book/9781032433974" target="_blank" rel="noopener">Publisher / book page ↗</a>
+      </div>
+    </div>
+  </header>
   <div class="filtros livros-leitor-filtros">
     <div class="pesquisa">
   <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
@@ -92,45 +140,92 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
       <section><h2>I · UX Foundations & Player Psychology</h2><details id="ux-vs-ui-papeis" data-parte="fundacao" data-chaves="UX vs. UI, Studio Roles &amp; Player-Centered Mindset Mission Control · Separating Flow from Visual Polish UX/UI Foundation ux ui difference studio roles player centered accidental friction intentional show tell wireframe flow I · UX Foundations &amp; Player Psychology">
     <summary><strong>Ch. 1 · UX vs. UI, Studio Roles & Player-Centered Mindset</strong> <span>Mission Control · Separating Flow from Visual Polish · Ch. 1-3 · pp. 1-27</span></summary>
     <div class="conceito livro-conceito">
+      <div class="cap-cena" style="--capa-cor:#34d399;--capa-cor2:#38bdf8;--capa-bg:#0f2523">
+    <div class="cap-cena-art" aria-hidden="true">
+      <svg viewBox="0 0 72 56" width="72" height="56" focusable="false">
+        <rect x="0" y="0" width="72" height="56" rx="9" fill="#0f2523"/>
+        <g>
+      <rect x="10" y="10" width="52" height="36" rx="6" fill="none" stroke="#34d399" stroke-width="1.7"/>
+      <circle cx="36" cy="28" r="10" fill="none" stroke="#38bdf8" stroke-width="1.7" stroke-dasharray="6 4" class="anim-spin-slow"/>
+      <circle cx="36" cy="28" r="3" fill="#34d399" class="anim-pulse"/>
+      <rect x="15" y="15" width="12" height="4" rx="2" fill="#34d399"/>
+    </g>
+      </svg>
+    </div>
+    <div class="cap-cena-info">
+      <div class="cap-cena-topo">
+        <span class="cap-cena-sigla">UXUI · Ch. 1</span>
+        <span class="cap-cena-foco">UX/UI Foundation</span>
+      </div>
+      <div class="cap-medidores" aria-label="Chapter study depth breakdown">
+        <div class="cap-med"><span>Concepts <b>3</b></span><i><em style="--w:43%"></em></i></div>
+        <div class="cap-med"><span>Decisions <b>2</b></span><i><em style="--w:33%"></em></i></div>
+        <div class="cap-med"><span>Cross-links <b>7</b></span><i><em style="--w:70%"></em></i></div>
+        
+      </div>
+    </div>
+  </div>
       <p class="livro-meta"><span class="pe g">I · UX Foundations & Player Psychology</span> <span class="pe">UX/UI Foundation</span> <span class="mu">Ch. 1-3 · pp. 1-27</span></p>
       
       <p class="intencao">Demystifies the boundary between UX (how players think, feel and accomplish goals) and UI (the visual and interactive interface elements), maps studio roles and establishes the golden rule: "it is not about you — it is about the player."</p>
-      <h3>Visual concept diagram</h3>
+      <h3><svg class="ex-ic ex-diagrama" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z"/></svg> Interactive illustrated concept chart</h3>
       <figure class="diagrama-svg"><svg viewBox="0 0 680 170" role="img" aria-label="Game UX iteration pipeline from user flows and greybox wireframes to unbiased playtesting">
-        
-  <rect x="14" y="24" width="118" height="56" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+        <g class="svg-node" style="--d:0ms">
+  <rect x="14" y="24" width="118" height="56" rx="7" fill="var(--secondary)" stroke="var(--border-hi,var(--border))" stroke-width="1"/>
+  
   <text x="73" y="48" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">1. Research</text>
   <text x="73" y="64" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">Goal &amp; platform</text>
-        <line x1="132" y1="52" x2="149" y2="52" stroke="var(--link)" stroke-width="1.7"/>
-  <polygon points="154,52 147.7,55.0 147.7,49.0" fill="var(--link)"/>
-        
-  <rect x="156" y="24" width="118" height="56" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+</g>
+        <g class="svg-arrow hi">
+    <line x1="132" y1="52" x2="149.0" y2="52.0" stroke="var(--link)" stroke-opacity=".32" stroke-width="2"/>
+    <line x1="132" y1="52" x2="149.0" y2="52.0" stroke="var(--link)" stroke-width="1.9" stroke-dasharray="6 6" class="anim-flow"/>
+    <polygon points="154,52 147.7,55.0 147.7,49.0" fill="var(--link)"/>
+  </g>
+        <g class="svg-node" style="--d:46ms">
+  <rect x="156" y="24" width="118" height="56" rx="7" fill="var(--secondary)" stroke="var(--border-hi,var(--border))" stroke-width="1"/>
+  
   <text x="215" y="48" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">2. User Flow</text>
   <text x="215" y="64" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">Fewest presses</text>
-        <line x1="274" y1="52" x2="291" y2="52" stroke="var(--link)" stroke-width="1.7"/>
-  <polygon points="296,52 289.7,55.0 289.7,49.0" fill="var(--link)"/>
-        
-  <rect x="298" y="24" width="132" height="56" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.6"/>
+</g>
+        <g class="svg-arrow hi">
+    <line x1="274" y1="52" x2="291.0" y2="52.0" stroke="var(--link)" stroke-opacity=".32" stroke-width="2"/>
+    <line x1="274" y1="52" x2="291.0" y2="52.0" stroke="var(--link)" stroke-width="1.9" stroke-dasharray="6 6" class="anim-flow"/>
+    <polygon points="296,52 289.7,55.0 289.7,49.0" fill="var(--link)"/>
+  </g>
+        <g class="svg-node hi" style="--d:92ms">
+  <rect x="298" y="24" width="132" height="56" rx="7" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.6"/>
+  <rect x="300" y="25.5" width="128" height="2.8" rx="1.4" fill="var(--link)" opacity=".8"/>
   <text x="364" y="48" text-anchor="middle" font-size="12" font-weight="600" fill="var(--link)">3. Greybox UI</text>
   <text x="364" y="64" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">All 6 edge states</text>
-        <line x1="430" y1="52" x2="447" y2="52" stroke="var(--link)" stroke-width="1.7"/>
-  <polygon points="452,52 445.7,55.0 445.7,49.0" fill="var(--link)"/>
-        
-  <rect x="454" y="24" width="118" height="56" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.6"/>
+</g>
+        <g class="svg-arrow hi">
+    <line x1="430" y1="52" x2="447.0" y2="52.0" stroke="var(--link)" stroke-opacity=".32" stroke-width="2"/>
+    <line x1="430" y1="52" x2="447.0" y2="52.0" stroke="var(--link)" stroke-width="1.9" stroke-dasharray="6 6" class="anim-flow"/>
+    <polygon points="452,52 445.7,55.0 445.7,49.0" fill="var(--link)"/>
+  </g>
+        <g class="svg-node hi" style="--d:138ms">
+  <rect x="454" y="24" width="118" height="56" rx="7" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.6"/>
+  <rect x="456" y="25.5" width="114" height="2.8" rx="1.4" fill="var(--link)" opacity=".8"/>
   <text x="513" y="48" text-anchor="middle" font-size="12" font-weight="600" fill="var(--link)">4. Playtest</text>
   <text x="513" y="64" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">Observe silently</text>
-        <line x1="572" y1="52" x2="589" y2="52" stroke="var(--link)" stroke-width="1.7"/>
-  <polygon points="594,52 587.7,55.0 587.7,49.0" fill="var(--link)"/>
-        
-  <rect x="596" y="24" width="72" height="56" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+</g>
+        <g class="svg-arrow hi">
+    <line x1="572" y1="52" x2="589.0" y2="52.0" stroke="var(--link)" stroke-opacity=".32" stroke-width="2"/>
+    <line x1="572" y1="52" x2="589.0" y2="52.0" stroke="var(--link)" stroke-width="1.9" stroke-dasharray="6 6" class="anim-flow"/>
+    <polygon points="594,52 587.7,55.0 587.7,49.0" fill="var(--link)"/>
+  </g>
+        <g class="svg-node" style="--d:184ms">
+  <rect x="596" y="24" width="72" height="56" rx="7" fill="var(--secondary)" stroke="var(--border-hi,var(--border))" stroke-width="1"/>
+  
   <text x="632" y="48" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">5. Art</text>
   <text x="632" y="64" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">Polish</text>
+</g>
         <path d="M 513 80 L 513 122 L 215 122 L 215 86" fill="none" stroke="var(--link)" stroke-width="1.4" stroke-dasharray="4 3"/>
         <polygon points="215,80 211,87 219,87" fill="var(--link)"/>
         <text x="340" y="148" text-anchor="middle" font-size="10.5" font-family="var(--mono)" font-weight="600" fill="var(--muted-foreground)">Kill accidental UX friction · Protect intentional challenge friction</text>
-      </svg></figure>
+      </svg><figcaption class="diag-barra"><span class="diag-leg"><i class="diag-ponto" aria-hidden="true"></i>Game UX iteration pipeline from user flows and greybox wireframes to unbiased playtesting</span><span class="diag-controles"><button type="button" class="diag-btn" data-diag-replay aria-label="Replay diagram animation">Replay</button><button type="button" class="diag-btn" data-diag-toggle aria-pressed="false" aria-label="Pause or resume motion">Pause</button></span></figcaption></figure>
       <h3>Section map & core concepts</h3>
-      <dl class="secoes-livro"><dt><code>1.1-1.3</code> History is experience · Demystifying UX and UI</dt><dd>UX (User Experience) governs flows, mental models, cognitive load and emotional arc before, during and after interaction; UI (User Interface) manifests that flow in screens, HUDs, icons, typography, animation and audio feedback.</dd><dt><code>2.1-2.2</code> Hunting the unicorn &amp; real studio roles</dt><dd>In larger teams UX Designer, UI Artist, UI Technical Designer (UMG/Unity UI engineering), UI Motion Designer and Games User Researcher are distinct specialties — indie teams wear multiple hats, yet must still separate flow design from visual polish.</dd><dt><code>3.1-3.3</code> Show vs. Tell &amp; critical deconstruction</dt><dd>Build game UX instincts by dissecting shipped games: count button presses to the core loop, spot attention traps and favor "Show, do not Tell" over text walls.</dd></dl>
+      <dl class="secoes-livro"><dt style="--d:0ms"><code>1.1-1.3</code> History is experience · Demystifying UX and UI</dt><dd style="--d:0ms">UX (User Experience) governs flows, mental models, cognitive load and emotional arc before, during and after interaction; UI (User Interface) manifests that flow in screens, HUDs, icons, typography, animation and audio feedback.</dd><dt style="--d:45ms"><code>2.1-2.2</code> Hunting the unicorn &amp; real studio roles</dt><dd style="--d:45ms">In larger teams UX Designer, UI Artist, UI Technical Designer (UMG/Unity UI engineering), UI Motion Designer and Games User Researcher are distinct specialties — indie teams wear multiple hats, yet must still separate flow design from visual polish.</dd><dt style="--d:90ms"><code>3.1-3.3</code> Show vs. Tell &amp; critical deconstruction</dt><dd style="--d:90ms">Build game UX instincts by dissecting shipped games: count button presses to the core loop, spot attention traps and favor "Show, do not Tell" over text walls.</dd></dl>
       <h3>Architecture & operational flow</h3>
       <pre class="esquema"><code>Game UX/UI Decision Hierarchy:
   Player Goal (UX: what decision matters right now?)
@@ -140,8 +235,10 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
       <h3>Production design & engineering decisions</h3>
       <dl class="decisoes"><dt>When should UX start on a feature?</dt><dd>During pre-production alongside game design — painting pretty UI Art over a broken flow late in development never fixes a confusing experience.</dd><dt>Friction in games vs. productivity apps</dt><dd>As Jordan DeVries (Jedi Team) puts it in the book: <em>"A game with no friction is effectively a screensaver."</em> Eliminate <strong>accidental friction</strong> (clumsy menus, unreadable fonts) so only <strong>intentional challenge friction</strong> remains!</dd></dl>
       
-      <h3>Classic production pitfalls</h3>
-      <p>Treating UI as last-minute visual polish, designing for developer muscle memory or copying web-app patterns onto gamepad/TV/mobile action loops.</p>
+      <div class="alerta-armadilha">
+        <h3><svg class="ex-ic ex-evitar" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4m0 4h.01M10.3 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/></svg> Classic production pitfalls</h3>
+        <p>Treating UI as last-minute visual polish, designing for developer muscle memory or copying web-app patterns onto gamepad/TV/mobile action loops.</p>
+      </div>
       <h3>Connections in the library</h3>
       <div class="conexoes-livro">
         <div><span class="trilha-rotulo">Game Programming Patterns</span><a class="chip" href="/livros/padroes#arquitetura-performance">Ch. 1 · Architecture, Performance, and Games</a><a class="chip" href="/livros/padroes#state">Ch. 7 · State & Finite State Machines</a></div>
@@ -157,27 +254,59 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
   </details><details id="psicologia-ux-leis" data-parte="fundacao" data-chaves="UX Psychology &amp; Core Cognitive Laws in Games Hick, Fitts, Miller, Tesler, Jakob, Doherty &amp; Biases Psychology ux psychology hick fitts miller tesler jakob doherty von restorff aesthetic usability peak end cognitive load mental model progressive disclosure I · UX Foundations &amp; Player Psychology">
     <summary><strong>Ch. 2 · UX Psychology & Core Cognitive Laws in Games</strong> <span>Hick, Fitts, Miller, Tesler, Jakob, Doherty & Biases · Ch. 4 · pp. 28-46</span></summary>
     <div class="conceito livro-conceito">
+      <div class="cap-cena" style="--capa-cor:#34d399;--capa-cor2:#38bdf8;--capa-bg:#0f2523">
+    <div class="cap-cena-art" aria-hidden="true">
+      <svg viewBox="0 0 72 56" width="72" height="56" focusable="false">
+        <rect x="0" y="0" width="72" height="56" rx="9" fill="#0f2523"/>
+        <g>
+      <rect x="10" y="10" width="52" height="36" rx="6" fill="none" stroke="#34d399" stroke-width="1.7"/>
+      <circle cx="36" cy="28" r="10" fill="none" stroke="#38bdf8" stroke-width="1.7" stroke-dasharray="6 4" class="anim-spin-slow"/>
+      <circle cx="36" cy="28" r="3" fill="#34d399" class="anim-pulse"/>
+      <rect x="15" y="15" width="12" height="4" rx="2" fill="#34d399"/>
+    </g>
+      </svg>
+    </div>
+    <div class="cap-cena-info">
+      <div class="cap-cena-topo">
+        <span class="cap-cena-sigla">UXUI · Ch. 2</span>
+        <span class="cap-cena-foco">Psychology</span>
+      </div>
+      <div class="cap-medidores" aria-label="Chapter study depth breakdown">
+        <div class="cap-med"><span>Concepts <b>4</b></span><i><em style="--w:57%"></em></i></div>
+        <div class="cap-med"><span>Decisions <b>2</b></span><i><em style="--w:33%"></em></i></div>
+        <div class="cap-med"><span>Cross-links <b>6</b></span><i><em style="--w:60%"></em></i></div>
+        <div class="cap-med destaque"><span>AI Skills <b>1</b></span><i><em style="--w:50%"></em></i></div>
+      </div>
+    </div>
+  </div>
       <p class="livro-meta"><span class="pe g">I · UX Foundations & Player Psychology</span> <span class="pe">Psychology</span> <span class="mu">Ch. 4 · pp. 28-46</span></p>
       <div class="skill-strip"><span class="pe g">agentskills.io</span><code>game-ux-psychology-gestalt</code>
     <a href="/skills/game-ux-psychology-gestalt">Open Agent Skill →</a>
     <a href="/skills/game-ux-psychology-gestalt/SKILL.md" data-raw>SKILL.md</a>
     <a href="/skills/game-ux-psychology-gestalt/SKILL.md" download="game-ux-psychology-gestalt-SKILL.md" data-raw>Download</a></div>
       <p class="intencao">Gathers the behavioral psychology laws governing player attention, working memory and split-second choices: Hick, Fitts, Miller, Tesler, Jakob, Von Restorff, Doherty (&lt; 400 ms), mental models, progressive disclosure and aesthetic-usability.</p>
-      <h3>Visual concept diagram</h3>
+      <h3><svg class="ex-ic ex-diagrama" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z"/></svg> Interactive illustrated concept chart</h3>
       <figure class="diagrama-svg"><svg viewBox="0 0 680 185" role="img" aria-label="UX cognitive laws and Gestalt visual grouping for game HUDs and menus">
-        
-  <rect x="14" y="18" width="316" height="148" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.5"/>
+        <g class="svg-node hi" style="--d:0ms">
+  <rect x="14" y="18" width="316" height="148" rx="7" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.5"/>
+  <rect x="16" y="19.5" width="312" height="2.8" rx="1.4" fill="var(--link)" opacity=".85"/><circle cx="318" cy="34" r="3" fill="var(--link)" class="anim-pulse"/>
   <text x="26" y="38" font-size="11.5" font-weight="650" fill="var(--link)">Behavioral Laws (Brewer Ch. 4)</text>
   <text x="26" y="55" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Hick: cap radial slices &lt;= 4-8</text><text x="26" y="70" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Fitts: &gt;= 44px thumb hit targets</text><text x="26" y="85" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Miller: &lt;= 5-7 chunks in memory</text><text x="26" y="100" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Doherty: feedback &lt; 100-400 ms</text><text x="26" y="115" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Jakob + Von Restorff: 1 CTA focus</text>
-        <line x1="330" y1="92" x2="351" y2="92" stroke="var(--link)" stroke-width="1.7"/>
-  <polygon points="356,92 349.7,95.0 349.7,89.0" fill="var(--link)"/>
-        
-  <rect x="358" y="18" width="308" height="148" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+</g>
+        <g class="svg-arrow hi">
+    <line x1="330" y1="92" x2="351.0" y2="92.0" stroke="var(--link)" stroke-opacity=".32" stroke-width="2"/>
+    <line x1="330" y1="92" x2="351.0" y2="92.0" stroke="var(--link)" stroke-width="1.9" stroke-dasharray="6 6" class="anim-flow"/>
+    <polygon points="356,92 349.7,95.0 349.7,89.0" fill="var(--link)"/>
+  </g>
+        <g class="svg-node" style="--d:46ms">
+  <rect x="358" y="18" width="308" height="148" rx="7" fill="var(--secondary)" stroke="var(--border-hi,var(--border))" stroke-width="1"/>
+  
   <text x="370" y="38" font-size="11.5" font-weight="650" fill="var(--foreground)">Gestalt HUD Grouping</text>
   <text x="370" y="55" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Proximity: space beats heavy boxes</text><text x="370" y="70" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Similarity: shared shape = same role</text><text x="370" y="85" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Figure-Ground: scrim over 3D scene</text><text x="370" y="100" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Progressive Disclosure: ramp slow</text><text x="370" y="115" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Recognition &gt; hotkey recall</text>
-      </svg></figure>
+</g>
+      </svg><figcaption class="diag-barra"><span class="diag-leg"><i class="diag-ponto" aria-hidden="true"></i>UX cognitive laws and Gestalt visual grouping for game HUDs and menus</span><span class="diag-controles"><button type="button" class="diag-btn" data-diag-replay aria-label="Replay diagram animation">Replay</button><button type="button" class="diag-btn" data-diag-toggle aria-pressed="false" aria-label="Pause or resume motion">Pause</button></span></figcaption></figure>
       <h3>Section map & core concepts</h3>
-      <dl class="secoes-livro"><dt><code>4.1</code> Decision &amp; Action Laws: Hick, Fitts &amp; Doherty</dt><dd><strong>Hick’s Law:</strong> decision time grows logarithmically with options — trim and group combat choices. <strong>Fitts’s Law:</strong> time to hit a target depends on size and distance — frequent actions (and mobile touch controls) need generous hit targets near the thumb. <strong>Doherty Threshold:</strong> latency over <strong>400 ms</strong> breaks engagement (confirm every input immediately under 100-400 ms).</dd><dt><code>4.2</code> Working Memory: Miller, Tesler &amp; Cognitive Load</dt><dd><strong>Miller’s Law:</strong> working memory holds ~5-7 chunks at once — chunk inventories and HUD gauges cleanly. <strong>Tesler’s Law (Conservation of Complexity):</strong> irreducible complexity lives either in the system or on the player — absorb tedious bookkeeping inside the UI without flattening meaningful gameplay decisions.</dd><dt><code>4.3</code> Mental Models, Jakob’s Law &amp; Progressive Disclosure</dt><dd><strong>Jakob’s Law:</strong> players arrive with habits learned across thousands of games (gear icon = settings, rarity tiers grey-&gt;green-&gt;blue-&gt;purple-&gt;gold) — break conventions only for clear gain. <strong>Progressive Disclosure:</strong> unlock menus and telemetry gradually as mastery grows.</dd><dt><code>4.4</code> Perceptual Biases: Von Restorff, Aesthetic-Usability, Peak-End &amp; Serial Position</dt><dd><strong>Von Restorff Effect:</strong> the visually distinct item wins attention and recall (reserve for the single primary CTA or lethal alert!). <strong>Aesthetic-Usability:</strong> polished UI feels easier and earns more patience. <strong>Peak-End Rule</strong> &amp; <strong>Serial Position:</strong> players remember the first item, last item and emotional peak best.</dd></dl>
+      <dl class="secoes-livro"><dt style="--d:0ms"><code>4.1</code> Decision &amp; Action Laws: Hick, Fitts &amp; Doherty</dt><dd style="--d:0ms"><strong>Hick’s Law:</strong> decision time grows logarithmically with options — trim and group combat choices. <strong>Fitts’s Law:</strong> time to hit a target depends on size and distance — frequent actions (and mobile touch controls) need generous hit targets near the thumb. <strong>Doherty Threshold:</strong> latency over <strong>400 ms</strong> breaks engagement (confirm every input immediately under 100-400 ms).</dd><dt style="--d:45ms"><code>4.2</code> Working Memory: Miller, Tesler &amp; Cognitive Load</dt><dd style="--d:45ms"><strong>Miller’s Law:</strong> working memory holds ~5-7 chunks at once — chunk inventories and HUD gauges cleanly. <strong>Tesler’s Law (Conservation of Complexity):</strong> irreducible complexity lives either in the system or on the player — absorb tedious bookkeeping inside the UI without flattening meaningful gameplay decisions.</dd><dt style="--d:90ms"><code>4.3</code> Mental Models, Jakob’s Law &amp; Progressive Disclosure</dt><dd style="--d:90ms"><strong>Jakob’s Law:</strong> players arrive with habits learned across thousands of games (gear icon = settings, rarity tiers grey-&gt;green-&gt;blue-&gt;purple-&gt;gold) — break conventions only for clear gain. <strong>Progressive Disclosure:</strong> unlock menus and telemetry gradually as mastery grows.</dd><dt style="--d:135ms"><code>4.4</code> Perceptual Biases: Von Restorff, Aesthetic-Usability, Peak-End &amp; Serial Position</dt><dd style="--d:135ms"><strong>Von Restorff Effect:</strong> the visually distinct item wins attention and recall (reserve for the single primary CTA or lethal alert!). <strong>Aesthetic-Usability:</strong> polished UI feels easier and earns more patience. <strong>Peak-End Rule</strong> &amp; <strong>Serial Position:</strong> players remember the first item, last item and emotional peak best.</dd></dl>
       <h3>Architecture & operational flow</h3>
       <pre class="esquema"><code>Player Cognitive Budget Under Pressure:
   [ Working Memory: 4-7 chunks ] ──&gt; Chunk &amp; cap options (Miller + Hick)
@@ -191,8 +320,10 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
     <thead><tr><th>Law / Effect</th><th>Cognitive Mechanism</th><th>Concrete Game Application</th></tr></thead>
     <tbody><tr><td>Hick’s Law</td><td>More choices slow decisions</td><td>Cap radial weapon/ability wheels to 4-8 grouped slices</td></tr><tr><td>Fitts’s Law</td><td>Bigger &amp; closer targets win</td><td>Keep mobile touch targets &gt;= 44-48 px inside thumb arcs</td></tr><tr><td>Miller’s Law</td><td>Working memory holds ~5-7 chunks</td><td>Group character stats into 3-4 scannable clusters</td></tr><tr><td>Doherty Threshold</td><td>Delays &gt; 400 ms break flow</td><td>Show instant audio/visual feedback on clicks &amp; loads</td></tr><tr><td>Jakob’s Law</td><td>Players transfer prior UI habits</td><td>Respect standard icons, rarity scales and Back/Confirm keys</td></tr><tr><td>Von Restorff Effect</td><td>The outlier grabs the eye first</td><td>Highlight only 1 primary CTA or lethal warning at a time</td></tr></tbody>
   </table></div>
-      <h3>Classic production pitfalls</h3>
-      <p>Dumping every system and 15 HUD counters in the first 2 minutes, overloading working memory during combat or reinventing universal icons for novelty.</p>
+      <div class="alerta-armadilha">
+        <h3><svg class="ex-ic ex-evitar" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4m0 4h.01M10.3 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/></svg> Classic production pitfalls</h3>
+        <p>Dumping every system and 15 HUD counters in the first 2 minutes, overloading working memory during combat or reinventing universal icons for novelty.</p>
+      </div>
       <h3>Connections in the library</h3>
       <div class="conexoes-livro">
         <div><span class="trilha-rotulo">Game Programming Patterns</span><a class="chip" href="/livros/padroes#command">Ch. 2 · Command</a><a class="chip" href="/livros/padroes#state">Ch. 7 · State & Finite State Machines</a></div>
@@ -208,24 +339,56 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
   </details><details id="gestalt-percepcao-visual" data-parte="fundacao" data-chaves="Gestalt Theory, Visual Perception &amp; Core UX Principles Proximity, Similarity, Continuity, Closure, Figure-Ground &amp; Affordance Visual Perception gestalt proximity similarity continuity closure figure ground affordance hierarchy feedback visual perception hud I · UX Foundations &amp; Player Psychology">
     <summary><strong>Ch. 3 · Gestalt Theory, Visual Perception & Core UX Principles</strong> <span>Proximity, Similarity, Continuity, Closure, Figure-Ground & Affordance · Ch. 4 · pp. 47-55</span></summary>
     <div class="conceito livro-conceito">
+      <div class="cap-cena" style="--capa-cor:#34d399;--capa-cor2:#38bdf8;--capa-bg:#0f2523">
+    <div class="cap-cena-art" aria-hidden="true">
+      <svg viewBox="0 0 72 56" width="72" height="56" focusable="false">
+        <rect x="0" y="0" width="72" height="56" rx="9" fill="#0f2523"/>
+        <g>
+      <rect x="10" y="10" width="52" height="36" rx="6" fill="none" stroke="#34d399" stroke-width="1.7"/>
+      <circle cx="36" cy="28" r="10" fill="none" stroke="#38bdf8" stroke-width="1.7" stroke-dasharray="6 4" class="anim-spin-slow"/>
+      <circle cx="36" cy="28" r="3" fill="#34d399" class="anim-pulse"/>
+      <rect x="15" y="15" width="12" height="4" rx="2" fill="#34d399"/>
+    </g>
+      </svg>
+    </div>
+    <div class="cap-cena-info">
+      <div class="cap-cena-topo">
+        <span class="cap-cena-sigla">UXUI · Ch. 3</span>
+        <span class="cap-cena-foco">Visual Perception</span>
+      </div>
+      <div class="cap-medidores" aria-label="Chapter study depth breakdown">
+        <div class="cap-med"><span>Concepts <b>3</b></span><i><em style="--w:43%"></em></i></div>
+        <div class="cap-med"><span>Decisions <b>2</b></span><i><em style="--w:33%"></em></i></div>
+        <div class="cap-med"><span>Cross-links <b>7</b></span><i><em style="--w:70%"></em></i></div>
+        
+      </div>
+    </div>
+  </div>
       <p class="livro-meta"><span class="pe g">I · UX Foundations & Player Psychology</span> <span class="pe">Visual Perception</span> <span class="mu">Ch. 4 · pp. 47-55</span></p>
       
       <p class="intencao">Explains how human vision parses interfaces in milliseconds via Gestalt principles (Proximity, Similarity, Continuity, Closure and Figure-Ground) paired with Affordance, Hierarchy and Feedback.</p>
-      <h3>Visual concept diagram</h3>
+      <h3><svg class="ex-ic ex-diagrama" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z"/></svg> Interactive illustrated concept chart</h3>
       <figure class="diagrama-svg"><svg viewBox="0 0 680 185" role="img" aria-label="UX cognitive laws and Gestalt visual grouping for game HUDs and menus">
-        
-  <rect x="14" y="18" width="316" height="148" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.5"/>
+        <g class="svg-node hi" style="--d:0ms">
+  <rect x="14" y="18" width="316" height="148" rx="7" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.5"/>
+  <rect x="16" y="19.5" width="312" height="2.8" rx="1.4" fill="var(--link)" opacity=".85"/><circle cx="318" cy="34" r="3" fill="var(--link)" class="anim-pulse"/>
   <text x="26" y="38" font-size="11.5" font-weight="650" fill="var(--link)">Behavioral Laws (Brewer Ch. 4)</text>
   <text x="26" y="55" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Hick: cap radial slices &lt;= 4-8</text><text x="26" y="70" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Fitts: &gt;= 44px thumb hit targets</text><text x="26" y="85" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Miller: &lt;= 5-7 chunks in memory</text><text x="26" y="100" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Doherty: feedback &lt; 100-400 ms</text><text x="26" y="115" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Jakob + Von Restorff: 1 CTA focus</text>
-        <line x1="330" y1="92" x2="351" y2="92" stroke="var(--link)" stroke-width="1.7"/>
-  <polygon points="356,92 349.7,95.0 349.7,89.0" fill="var(--link)"/>
-        
-  <rect x="358" y="18" width="308" height="148" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+</g>
+        <g class="svg-arrow hi">
+    <line x1="330" y1="92" x2="351.0" y2="92.0" stroke="var(--link)" stroke-opacity=".32" stroke-width="2"/>
+    <line x1="330" y1="92" x2="351.0" y2="92.0" stroke="var(--link)" stroke-width="1.9" stroke-dasharray="6 6" class="anim-flow"/>
+    <polygon points="356,92 349.7,95.0 349.7,89.0" fill="var(--link)"/>
+  </g>
+        <g class="svg-node" style="--d:46ms">
+  <rect x="358" y="18" width="308" height="148" rx="7" fill="var(--secondary)" stroke="var(--border-hi,var(--border))" stroke-width="1"/>
+  
   <text x="370" y="38" font-size="11.5" font-weight="650" fill="var(--foreground)">Gestalt HUD Grouping</text>
   <text x="370" y="55" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Proximity: space beats heavy boxes</text><text x="370" y="70" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Similarity: shared shape = same role</text><text x="370" y="85" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Figure-Ground: scrim over 3D scene</text><text x="370" y="100" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Progressive Disclosure: ramp slow</text><text x="370" y="115" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Recognition &gt; hotkey recall</text>
-      </svg></figure>
+</g>
+      </svg><figcaption class="diag-barra"><span class="diag-leg"><i class="diag-ponto" aria-hidden="true"></i>UX cognitive laws and Gestalt visual grouping for game HUDs and menus</span><span class="diag-controles"><button type="button" class="diag-btn" data-diag-replay aria-label="Replay diagram animation">Replay</button><button type="button" class="diag-btn" data-diag-toggle aria-pressed="false" aria-label="Pause or resume motion">Pause</button></span></figcaption></figure>
       <h3>Section map & core concepts</h3>
-      <dl class="secoes-livro"><dt><code>4.5.1</code> Emergence, Proximity &amp; Similarity</dt><dd><strong>Proximity:</strong> nearby elements read as one functional unit (ammo paired beside weapon silhouette without heavy boxes!). <strong>Similarity:</strong> shared shape, color and weight signal shared function (all destructive buttons or equippable gear follow one grammar).</dd><dt><code>4.5.2</code> Continuity, Closure &amp; Figure-Ground</dt><dd><strong>Continuity:</strong> the eye rides smooth alignments and guides (clean menus and quest paths). <strong>Closure:</strong> the brain completes partial outlines, enabling crisp minimal icons. <strong>Figure-Ground:</strong> sharp separation between foreground HUD/menus and noisy 3D worlds behind them (soft scrims, drop shadows, subtle blur).</dd><dt><code>4.6</code> Core UX Principles: Affordance, Hierarchy, Feedback &amp; Ergonomics</dt><dd><strong>Affordance:</strong> controls visibly signal whether they click, slide or toggle. <strong>Hierarchy:</strong> size, weight, contrast and placement dictate reading order. <strong>Feedback:</strong> every interaction returns instant multi-sensory confirmation.</dd></dl>
+      <dl class="secoes-livro"><dt style="--d:0ms"><code>4.5.1</code> Emergence, Proximity &amp; Similarity</dt><dd style="--d:0ms"><strong>Proximity:</strong> nearby elements read as one functional unit (ammo paired beside weapon silhouette without heavy boxes!). <strong>Similarity:</strong> shared shape, color and weight signal shared function (all destructive buttons or equippable gear follow one grammar).</dd><dt style="--d:45ms"><code>4.5.2</code> Continuity, Closure &amp; Figure-Ground</dt><dd style="--d:45ms"><strong>Continuity:</strong> the eye rides smooth alignments and guides (clean menus and quest paths). <strong>Closure:</strong> the brain completes partial outlines, enabling crisp minimal icons. <strong>Figure-Ground:</strong> sharp separation between foreground HUD/menus and noisy 3D worlds behind them (soft scrims, drop shadows, subtle blur).</dd><dt style="--d:90ms"><code>4.6</code> Core UX Principles: Affordance, Hierarchy, Feedback &amp; Ergonomics</dt><dd style="--d:90ms"><strong>Affordance:</strong> controls visibly signal whether they click, slide or toggle. <strong>Hierarchy:</strong> size, weight, contrast and placement dictate reading order. <strong>Feedback:</strong> every interaction returns instant multi-sensory confirmation.</dd></dl>
       <h3>Architecture & operational flow</h3>
       <pre class="esquema"><code>Instant Gestalt Parsing (without heavy box clutter):
   [HP Bar] [Shield]       &lt;── Proximity = survival cluster
@@ -235,8 +398,10 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
       <h3>Production design & engineering decisions</h3>
       <dl class="decisoes"><dt>Whitespace vs. heavy borders</dt><dd>Lead with <strong>Proximity</strong> (spacing) to group HUD readouts instead of boxing every stat — cuts clutter and lets the 3D scene breathe.</dd><dt>Legibility across dynamic 3D lighting</dt><dd>Pure white HUD text vanishes against bright sky or snow: enforce <strong>Figure-Ground</strong> contrast with a subtle scrim, thin outline or consistent soft shadow across every biome.</dd></dl>
       
-      <h3>Classic production pitfalls</h3>
-      <p>Equal spacing everywhere (players cannot tell which label owns which meter), floating text with zero backdrop contrast over bright 3D scenes or flat buttons indistinguishable from static labels.</p>
+      <div class="alerta-armadilha">
+        <h3><svg class="ex-ic ex-evitar" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4m0 4h.01M10.3 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/></svg> Classic production pitfalls</h3>
+        <p>Equal spacing everywhere (players cannot tell which label owns which meter), floating text with zero backdrop contrast over bright 3D scenes or flat buttons indistinguishable from static labels.</p>
+      </div>
       <h3>Connections in the library</h3>
       <div class="conexoes-livro">
         <div><span class="trilha-rotulo">Game Programming Patterns</span><a class="chip" href="/livros/padroes#dirty-flag">Ch. 18 · Dirty Flag</a></div>
@@ -252,48 +417,95 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
   </details></section><section><h2>II · Research, Accessibility & Playtesting</h2><details id="pesquisa-acessibilidade-testes" data-parte="processo" data-chaves="UX Research, Accessible Design, Wireframes &amp; Playtesting UX Is Not UI · Research, Accessibility, Flows &amp; Usability Tests Process &amp; Accessibility ux research personas accessibility colorblind cvd wcag subtitles remapping motor cognitive wireframe user flow prototype playtest usability II · Research, Accessibility &amp; Playtesting">
     <summary><strong>Ch. 4 · UX Research, Accessible Design, Wireframes & Playtesting</strong> <span>UX Is Not UI · Research, Accessibility, Flows & Usability Tests · Ch. 5 · pp. 56-76</span></summary>
     <div class="conceito livro-conceito">
+      <div class="cap-cena" style="--capa-cor:#34d399;--capa-cor2:#38bdf8;--capa-bg:#0f2523">
+    <div class="cap-cena-art" aria-hidden="true">
+      <svg viewBox="0 0 72 56" width="72" height="56" focusable="false">
+        <rect x="0" y="0" width="72" height="56" rx="9" fill="#0f2523"/>
+        <g>
+      <rect x="10" y="10" width="52" height="36" rx="6" fill="none" stroke="#34d399" stroke-width="1.7"/>
+      <circle cx="36" cy="28" r="10" fill="none" stroke="#38bdf8" stroke-width="1.7" stroke-dasharray="6 4" class="anim-spin-slow"/>
+      <circle cx="36" cy="28" r="3" fill="#34d399" class="anim-pulse"/>
+      <rect x="15" y="15" width="12" height="4" rx="2" fill="#34d399"/>
+    </g>
+      </svg>
+    </div>
+    <div class="cap-cena-info">
+      <div class="cap-cena-topo">
+        <span class="cap-cena-sigla">UXUI · Ch. 4</span>
+        <span class="cap-cena-foco">Process &amp; Accessibility</span>
+      </div>
+      <div class="cap-medidores" aria-label="Chapter study depth breakdown">
+        <div class="cap-med"><span>Concepts <b>4</b></span><i><em style="--w:57%"></em></i></div>
+        <div class="cap-med"><span>Decisions <b>2</b></span><i><em style="--w:33%"></em></i></div>
+        <div class="cap-med"><span>Cross-links <b>6</b></span><i><em style="--w:60%"></em></i></div>
+        <div class="cap-med destaque"><span>AI Skills <b>1</b></span><i><em style="--w:50%"></em></i></div>
+      </div>
+    </div>
+  </div>
       <p class="livro-meta"><span class="pe g">II · Research, Accessibility & Playtesting</span> <span class="pe">Process & Accessibility</span> <span class="mu">Ch. 5 · pp. 56-76</span></p>
       <div class="skill-strip"><span class="pe g">agentskills.io</span><code>game-ux-wireframing-playtesting</code>
     <a href="/skills/game-ux-wireframing-playtesting">Open Agent Skill →</a>
     <a href="/skills/game-ux-wireframing-playtesting/SKILL.md" data-raw>SKILL.md</a>
     <a href="/skills/game-ux-wireframing-playtesting/SKILL.md" download="game-ux-wireframing-playtesting-SKILL.md" data-raw>Download</a></div>
       <p class="intencao">Walks through the UX workflow before visual art begins: competitive research and personas, day-one accessibility ("Accessibility Is for Everyone"), low-fidelity wireframes/prototypes and unguided usability playtesting.</p>
-      <h3>Visual concept diagram</h3>
+      <h3><svg class="ex-ic ex-diagrama" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z"/></svg> Interactive illustrated concept chart</h3>
       <figure class="diagrama-svg"><svg viewBox="0 0 680 170" role="img" aria-label="Game UX iteration pipeline from user flows and greybox wireframes to unbiased playtesting">
-        
-  <rect x="14" y="24" width="118" height="56" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+        <g class="svg-node" style="--d:0ms">
+  <rect x="14" y="24" width="118" height="56" rx="7" fill="var(--secondary)" stroke="var(--border-hi,var(--border))" stroke-width="1"/>
+  
   <text x="73" y="48" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">1. Research</text>
   <text x="73" y="64" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">Goal &amp; platform</text>
-        <line x1="132" y1="52" x2="149" y2="52" stroke="var(--link)" stroke-width="1.7"/>
-  <polygon points="154,52 147.7,55.0 147.7,49.0" fill="var(--link)"/>
-        
-  <rect x="156" y="24" width="118" height="56" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+</g>
+        <g class="svg-arrow hi">
+    <line x1="132" y1="52" x2="149.0" y2="52.0" stroke="var(--link)" stroke-opacity=".32" stroke-width="2"/>
+    <line x1="132" y1="52" x2="149.0" y2="52.0" stroke="var(--link)" stroke-width="1.9" stroke-dasharray="6 6" class="anim-flow"/>
+    <polygon points="154,52 147.7,55.0 147.7,49.0" fill="var(--link)"/>
+  </g>
+        <g class="svg-node" style="--d:46ms">
+  <rect x="156" y="24" width="118" height="56" rx="7" fill="var(--secondary)" stroke="var(--border-hi,var(--border))" stroke-width="1"/>
+  
   <text x="215" y="48" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">2. User Flow</text>
   <text x="215" y="64" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">Fewest presses</text>
-        <line x1="274" y1="52" x2="291" y2="52" stroke="var(--link)" stroke-width="1.7"/>
-  <polygon points="296,52 289.7,55.0 289.7,49.0" fill="var(--link)"/>
-        
-  <rect x="298" y="24" width="132" height="56" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.6"/>
+</g>
+        <g class="svg-arrow hi">
+    <line x1="274" y1="52" x2="291.0" y2="52.0" stroke="var(--link)" stroke-opacity=".32" stroke-width="2"/>
+    <line x1="274" y1="52" x2="291.0" y2="52.0" stroke="var(--link)" stroke-width="1.9" stroke-dasharray="6 6" class="anim-flow"/>
+    <polygon points="296,52 289.7,55.0 289.7,49.0" fill="var(--link)"/>
+  </g>
+        <g class="svg-node hi" style="--d:92ms">
+  <rect x="298" y="24" width="132" height="56" rx="7" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.6"/>
+  <rect x="300" y="25.5" width="128" height="2.8" rx="1.4" fill="var(--link)" opacity=".8"/>
   <text x="364" y="48" text-anchor="middle" font-size="12" font-weight="600" fill="var(--link)">3. Greybox UI</text>
   <text x="364" y="64" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">All 6 edge states</text>
-        <line x1="430" y1="52" x2="447" y2="52" stroke="var(--link)" stroke-width="1.7"/>
-  <polygon points="452,52 445.7,55.0 445.7,49.0" fill="var(--link)"/>
-        
-  <rect x="454" y="24" width="118" height="56" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.6"/>
+</g>
+        <g class="svg-arrow hi">
+    <line x1="430" y1="52" x2="447.0" y2="52.0" stroke="var(--link)" stroke-opacity=".32" stroke-width="2"/>
+    <line x1="430" y1="52" x2="447.0" y2="52.0" stroke="var(--link)" stroke-width="1.9" stroke-dasharray="6 6" class="anim-flow"/>
+    <polygon points="452,52 445.7,55.0 445.7,49.0" fill="var(--link)"/>
+  </g>
+        <g class="svg-node hi" style="--d:138ms">
+  <rect x="454" y="24" width="118" height="56" rx="7" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.6"/>
+  <rect x="456" y="25.5" width="114" height="2.8" rx="1.4" fill="var(--link)" opacity=".8"/>
   <text x="513" y="48" text-anchor="middle" font-size="12" font-weight="600" fill="var(--link)">4. Playtest</text>
   <text x="513" y="64" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">Observe silently</text>
-        <line x1="572" y1="52" x2="589" y2="52" stroke="var(--link)" stroke-width="1.7"/>
-  <polygon points="594,52 587.7,55.0 587.7,49.0" fill="var(--link)"/>
-        
-  <rect x="596" y="24" width="72" height="56" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+</g>
+        <g class="svg-arrow hi">
+    <line x1="572" y1="52" x2="589.0" y2="52.0" stroke="var(--link)" stroke-opacity=".32" stroke-width="2"/>
+    <line x1="572" y1="52" x2="589.0" y2="52.0" stroke="var(--link)" stroke-width="1.9" stroke-dasharray="6 6" class="anim-flow"/>
+    <polygon points="594,52 587.7,55.0 587.7,49.0" fill="var(--link)"/>
+  </g>
+        <g class="svg-node" style="--d:184ms">
+  <rect x="596" y="24" width="72" height="56" rx="7" fill="var(--secondary)" stroke="var(--border-hi,var(--border))" stroke-width="1"/>
+  
   <text x="632" y="48" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">5. Art</text>
   <text x="632" y="64" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">Polish</text>
+</g>
         <path d="M 513 80 L 513 122 L 215 122 L 215 86" fill="none" stroke="var(--link)" stroke-width="1.4" stroke-dasharray="4 3"/>
         <polygon points="215,80 211,87 219,87" fill="var(--link)"/>
         <text x="340" y="148" text-anchor="middle" font-size="10.5" font-family="var(--mono)" font-weight="600" fill="var(--muted-foreground)">Kill accidental UX friction · Protect intentional challenge friction</text>
-      </svg></figure>
+      </svg><figcaption class="diag-barra"><span class="diag-leg"><i class="diag-ponto" aria-hidden="true"></i>Game UX iteration pipeline from user flows and greybox wireframes to unbiased playtesting</span><span class="diag-controles"><button type="button" class="diag-btn" data-diag-replay aria-label="Replay diagram animation">Replay</button><button type="button" class="diag-btn" data-diag-toggle aria-pressed="false" aria-label="Pause or resume motion">Pause</button></span></figcaption></figure>
       <h3>Section map & core concepts</h3>
-      <dl class="secoes-livro"><dt><code>5.1-5.2</code> Design Stages, Research &amp; User Personas</dt><dd>Iterative loop: <strong>Research &amp; Planning -&gt; Ideation &amp; Wireframes -&gt; Prototyping -&gt; Playtest -&gt; Refine</strong>. Data-backed personas (motivations, hardware, play length) and competitive audits prevent designing on guesswork.</dd><dt><code>5.3</code> Accessible Design ("Accessibility Is for Everyone")</dt><dd>Covers all 4 game accessibility pillars: <strong>Visual</strong> (WCAG contrast, Color Vision Deficiency palettes, scalable text &amp; high-contrast modes), <strong>Auditory</strong> (speaker-tagged subtitles, directional visual cues for critical SFX), <strong>Motor</strong> (full remapping, hold-vs-toggle options, aim/QTE assists) and <strong>Cognitive</strong> (granular difficulty, objective reminders, reduced motion).</dd><dt><code>5.4</code> Ideation, User Flows, Wireframes &amp; Prototypes</dt><dd>Sketch <strong>User Flows</strong> (screen-to-screen graphs) and greybox <strong>Wireframes</strong> before any art polish — cheap enough to iterate 5 times in a single day. Clickable prototypes validate real controller/touch paths before engineering builds final screens.</dd><dt><code>5.5-5.6</code> Usability Playtesting &amp; UX Reality</dt><dd>Watch fresh players quietly (think-aloud protocol) without coaching: if 3 of 5 players stumble on the same button, the UI failed — never blame the player! Pair qualitative observation with telemetry funnels.</dd></dl>
+      <dl class="secoes-livro"><dt style="--d:0ms"><code>5.1-5.2</code> Design Stages, Research &amp; User Personas</dt><dd style="--d:0ms">Iterative loop: <strong>Research &amp; Planning -&gt; Ideation &amp; Wireframes -&gt; Prototyping -&gt; Playtest -&gt; Refine</strong>. Data-backed personas (motivations, hardware, play length) and competitive audits prevent designing on guesswork.</dd><dt style="--d:45ms"><code>5.3</code> Accessible Design ("Accessibility Is for Everyone")</dt><dd style="--d:45ms">Covers all 4 game accessibility pillars: <strong>Visual</strong> (WCAG contrast, Color Vision Deficiency palettes, scalable text &amp; high-contrast modes), <strong>Auditory</strong> (speaker-tagged subtitles, directional visual cues for critical SFX), <strong>Motor</strong> (full remapping, hold-vs-toggle options, aim/QTE assists) and <strong>Cognitive</strong> (granular difficulty, objective reminders, reduced motion).</dd><dt style="--d:90ms"><code>5.4</code> Ideation, User Flows, Wireframes &amp; Prototypes</dt><dd style="--d:90ms">Sketch <strong>User Flows</strong> (screen-to-screen graphs) and greybox <strong>Wireframes</strong> before any art polish — cheap enough to iterate 5 times in a single day. Clickable prototypes validate real controller/touch paths before engineering builds final screens.</dd><dt style="--d:135ms"><code>5.5-5.6</code> Usability Playtesting &amp; UX Reality</dt><dd style="--d:135ms">Watch fresh players quietly (think-aloud protocol) without coaching: if 3 of 5 players stumble on the same button, the UI failed — never blame the player! Pair qualitative observation with telemetry funnels.</dd></dl>
       <h3>Architecture & operational flow</h3>
       <pre class="esquema"><code>UX Loop (cheap to fail early, pricey to fix late):
   Research &amp; Personas ─&gt; User Flow ─&gt; Greybox Wireframe ─&gt; Interactive Prototype
@@ -302,8 +514,10 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
       <h3>Production design & engineering decisions</h3>
       <dl class="decisoes"><dt>When should accessibility enter the pipeline?</dt><dd>On day 1 of UI architecture (text scaling, HID remapping, shape+color redundancy). Bolting accessibility on at the end almost always gets cut under deadline pressure.</dd><dt>How do you keep playtests unbiased?</dt><dd>Never hint ("click top right") or ask leading questions ("do you like this?"). Give realistic tasks ("equip stronger armor and save") and watch exactly where eyes and cursors hesitate.</dd></dl>
       
-      <h3>Classic production pitfalls</h3>
-      <p>Jumping straight to glossy mockups before validating flows, relying solely on team opinions or treating accessibility as a post-launch patch.</p>
+      <div class="alerta-armadilha">
+        <h3><svg class="ex-ic ex-evitar" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4m0 4h.01M10.3 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/></svg> Classic production pitfalls</h3>
+        <p>Jumping straight to glossy mockups before validating flows, relying solely on team opinions or treating accessibility as a post-launch patch.</p>
+      </div>
       <h3>Connections in the library</h3>
       <div class="conexoes-livro">
         <div><span class="trilha-rotulo">Game Programming Patterns</span><a class="chip" href="/livros/padroes#command">Ch. 2 · Command</a><a class="chip" href="/livros/padroes#state">Ch. 7 · State & Finite State Machines</a></div>
@@ -319,45 +533,92 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
   </details><details id="critica-portfolio-equipe-ux" data-parte="processo" data-chaves="UI Critique, Process Specs &amp; Cross-Discipline Collaboration Documenting Flows, Edge States &amp; Engineering Handoff Collaboration &amp; Quality ui critique documentation spec portfolio case study collaboration empty error states handoff flow II · Research, Accessibility &amp; Playtesting">
     <summary><strong>Ch. 8 · UI Critique, Process Specs & Cross-Discipline Collaboration</strong> <span>Documenting Flows, Edge States & Engineering Handoff · Ch. 8-11 · pp. 126-174</span></summary>
     <div class="conceito livro-conceito">
+      <div class="cap-cena" style="--capa-cor:#34d399;--capa-cor2:#38bdf8;--capa-bg:#0f2523">
+    <div class="cap-cena-art" aria-hidden="true">
+      <svg viewBox="0 0 72 56" width="72" height="56" focusable="false">
+        <rect x="0" y="0" width="72" height="56" rx="9" fill="#0f2523"/>
+        <g>
+      <rect x="10" y="10" width="52" height="36" rx="6" fill="none" stroke="#34d399" stroke-width="1.7"/>
+      <circle cx="36" cy="28" r="10" fill="none" stroke="#38bdf8" stroke-width="1.7" stroke-dasharray="6 4" class="anim-spin-slow"/>
+      <circle cx="36" cy="28" r="3" fill="#34d399" class="anim-pulse"/>
+      <rect x="15" y="15" width="12" height="4" rx="2" fill="#34d399"/>
+    </g>
+      </svg>
+    </div>
+    <div class="cap-cena-info">
+      <div class="cap-cena-topo">
+        <span class="cap-cena-sigla">UXUI · Ch. 8</span>
+        <span class="cap-cena-foco">Collaboration &amp; Quality</span>
+      </div>
+      <div class="cap-medidores" aria-label="Chapter study depth breakdown">
+        <div class="cap-med"><span>Concepts <b>2</b></span><i><em style="--w:29%"></em></i></div>
+        <div class="cap-med"><span>Decisions <b>1</b></span><i><em style="--w:18%"></em></i></div>
+        <div class="cap-med"><span>Cross-links <b>4</b></span><i><em style="--w:40%"></em></i></div>
+        
+      </div>
+    </div>
+  </div>
       <p class="livro-meta"><span class="pe g">II · Research, Accessibility & Playtesting</span> <span class="pe">Collaboration & Quality</span> <span class="mu">Ch. 8-11 · pp. 126-174</span></p>
       
       <p class="intencao">Closes the book showing how to document UX/UI reasoning (showing the <em>why</em> — flows, wireframes, playtest iterations — not only glossy final mockups), take ego-free critique and partner effectively with designers, artists and engineers.</p>
-      <h3>Visual concept diagram</h3>
+      <h3><svg class="ex-ic ex-diagrama" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z"/></svg> Interactive illustrated concept chart</h3>
       <figure class="diagrama-svg"><svg viewBox="0 0 680 170" role="img" aria-label="Game UX iteration pipeline from user flows and greybox wireframes to unbiased playtesting">
-        
-  <rect x="14" y="24" width="118" height="56" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+        <g class="svg-node" style="--d:0ms">
+  <rect x="14" y="24" width="118" height="56" rx="7" fill="var(--secondary)" stroke="var(--border-hi,var(--border))" stroke-width="1"/>
+  
   <text x="73" y="48" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">1. Research</text>
   <text x="73" y="64" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">Goal &amp; platform</text>
-        <line x1="132" y1="52" x2="149" y2="52" stroke="var(--link)" stroke-width="1.7"/>
-  <polygon points="154,52 147.7,55.0 147.7,49.0" fill="var(--link)"/>
-        
-  <rect x="156" y="24" width="118" height="56" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+</g>
+        <g class="svg-arrow hi">
+    <line x1="132" y1="52" x2="149.0" y2="52.0" stroke="var(--link)" stroke-opacity=".32" stroke-width="2"/>
+    <line x1="132" y1="52" x2="149.0" y2="52.0" stroke="var(--link)" stroke-width="1.9" stroke-dasharray="6 6" class="anim-flow"/>
+    <polygon points="154,52 147.7,55.0 147.7,49.0" fill="var(--link)"/>
+  </g>
+        <g class="svg-node" style="--d:46ms">
+  <rect x="156" y="24" width="118" height="56" rx="7" fill="var(--secondary)" stroke="var(--border-hi,var(--border))" stroke-width="1"/>
+  
   <text x="215" y="48" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">2. User Flow</text>
   <text x="215" y="64" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">Fewest presses</text>
-        <line x1="274" y1="52" x2="291" y2="52" stroke="var(--link)" stroke-width="1.7"/>
-  <polygon points="296,52 289.7,55.0 289.7,49.0" fill="var(--link)"/>
-        
-  <rect x="298" y="24" width="132" height="56" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.6"/>
+</g>
+        <g class="svg-arrow hi">
+    <line x1="274" y1="52" x2="291.0" y2="52.0" stroke="var(--link)" stroke-opacity=".32" stroke-width="2"/>
+    <line x1="274" y1="52" x2="291.0" y2="52.0" stroke="var(--link)" stroke-width="1.9" stroke-dasharray="6 6" class="anim-flow"/>
+    <polygon points="296,52 289.7,55.0 289.7,49.0" fill="var(--link)"/>
+  </g>
+        <g class="svg-node hi" style="--d:92ms">
+  <rect x="298" y="24" width="132" height="56" rx="7" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.6"/>
+  <rect x="300" y="25.5" width="128" height="2.8" rx="1.4" fill="var(--link)" opacity=".8"/>
   <text x="364" y="48" text-anchor="middle" font-size="12" font-weight="600" fill="var(--link)">3. Greybox UI</text>
   <text x="364" y="64" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">All 6 edge states</text>
-        <line x1="430" y1="52" x2="447" y2="52" stroke="var(--link)" stroke-width="1.7"/>
-  <polygon points="452,52 445.7,55.0 445.7,49.0" fill="var(--link)"/>
-        
-  <rect x="454" y="24" width="118" height="56" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.6"/>
+</g>
+        <g class="svg-arrow hi">
+    <line x1="430" y1="52" x2="447.0" y2="52.0" stroke="var(--link)" stroke-opacity=".32" stroke-width="2"/>
+    <line x1="430" y1="52" x2="447.0" y2="52.0" stroke="var(--link)" stroke-width="1.9" stroke-dasharray="6 6" class="anim-flow"/>
+    <polygon points="452,52 445.7,55.0 445.7,49.0" fill="var(--link)"/>
+  </g>
+        <g class="svg-node hi" style="--d:138ms">
+  <rect x="454" y="24" width="118" height="56" rx="7" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.6"/>
+  <rect x="456" y="25.5" width="114" height="2.8" rx="1.4" fill="var(--link)" opacity=".8"/>
   <text x="513" y="48" text-anchor="middle" font-size="12" font-weight="600" fill="var(--link)">4. Playtest</text>
   <text x="513" y="64" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">Observe silently</text>
-        <line x1="572" y1="52" x2="589" y2="52" stroke="var(--link)" stroke-width="1.7"/>
-  <polygon points="594,52 587.7,55.0 587.7,49.0" fill="var(--link)"/>
-        
-  <rect x="596" y="24" width="72" height="56" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+</g>
+        <g class="svg-arrow hi">
+    <line x1="572" y1="52" x2="589.0" y2="52.0" stroke="var(--link)" stroke-opacity=".32" stroke-width="2"/>
+    <line x1="572" y1="52" x2="589.0" y2="52.0" stroke="var(--link)" stroke-width="1.9" stroke-dasharray="6 6" class="anim-flow"/>
+    <polygon points="594,52 587.7,55.0 587.7,49.0" fill="var(--link)"/>
+  </g>
+        <g class="svg-node" style="--d:184ms">
+  <rect x="596" y="24" width="72" height="56" rx="7" fill="var(--secondary)" stroke="var(--border-hi,var(--border))" stroke-width="1"/>
+  
   <text x="632" y="48" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">5. Art</text>
   <text x="632" y="64" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">Polish</text>
+</g>
         <path d="M 513 80 L 513 122 L 215 122 L 215 86" fill="none" stroke="var(--link)" stroke-width="1.4" stroke-dasharray="4 3"/>
         <polygon points="215,80 211,87 219,87" fill="var(--link)"/>
         <text x="340" y="148" text-anchor="middle" font-size="10.5" font-family="var(--mono)" font-weight="600" fill="var(--muted-foreground)">Kill accidental UX friction · Protect intentional challenge friction</text>
-      </svg></figure>
+      </svg><figcaption class="diag-barra"><span class="diag-leg"><i class="diag-ponto" aria-hidden="true"></i>Game UX iteration pipeline from user flows and greybox wireframes to unbiased playtesting</span><span class="diag-controles"><button type="button" class="diag-btn" data-diag-replay aria-label="Replay diagram animation">Replay</button><button type="button" class="diag-btn" data-diag-toggle aria-pressed="false" aria-label="Pause or resume motion">Pause</button></span></figcaption></figure>
       <h3>Section map & core concepts</h3>
-      <dl class="secoes-livro"><dt><code>8.1-8.4</code> Document the process, not just final pixels</dt><dd>A strong UX spec (for both engineers and AI coding agents!) states the player goal, User Flow, greybox wireframe, platform constraints, playtest learnings and edge-case states.</dd><dt><code>9-11</code> Constructive critique, studio handoff &amp; UX impact</dt><dd>UX/UI bridges game-design rules, engine memory/frame budgets and art direction — explicit state tables, safe margins and player empathy elevate the entire title.</dd></dl>
+      <dl class="secoes-livro"><dt style="--d:0ms"><code>8.1-8.4</code> Document the process, not just final pixels</dt><dd style="--d:0ms">A strong UX spec (for both engineers and AI coding agents!) states the player goal, User Flow, greybox wireframe, platform constraints, playtest learnings and edge-case states.</dd><dt style="--d:45ms"><code>9-11</code> Constructive critique, studio handoff &amp; UX impact</dt><dd style="--d:45ms">UX/UI bridges game-design rules, engine memory/frame budgets and art direction — explicit state tables, safe margins and player empathy elevate the entire title.</dd></dl>
       <h3>Architecture & operational flow</h3>
       <pre class="esquema"><code>Clean UI Spec for Engineers &amp; AI Agents:
   1. Player task &amp; context (combat / pause / mobile / gamepad)
@@ -367,8 +628,10 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
       <h3>Production design & engineering decisions</h3>
       <dl class="decisoes"><dt>How do you hand off UI specs with zero rework?</dt><dd>Deliver screen flows + complete state sheets (including empty lists, long strings and network errors) + explicit focus maps before coding begins.</dd></dl>
       
-      <h3>Classic production pitfalls</h3>
-      <p>Designing only the happy path (1 item, short English label, zero errors) and discovering late that empty states, long translations and disconnects shatter the layout.</p>
+      <div class="alerta-armadilha">
+        <h3><svg class="ex-ic ex-evitar" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4m0 4h.01M10.3 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/></svg> Classic production pitfalls</h3>
+        <p>Designing only the happy path (1 item, short English label, zero errors) and discovering late that empty states, long translations and disconnects shatter the layout.</p>
+      </div>
       <h3>Connections in the library</h3>
       <div class="conexoes-livro">
         <div><span class="trilha-rotulo">Game Programming Patterns</span><a class="chip" href="/livros/padroes#arquitetura-performance">Ch. 1 · Architecture, Performance, and Games</a></div>
@@ -384,38 +647,71 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
   </details></section><section><h2>III · Visual Craft, UI Representation & Systems</h2><details id="representacao-ui-atencao" data-parte="interface" data-chaves="UI Representation (Diegetic/Meta/Spatial/HUD) &amp; Attention Form vs. Function, 4-Quadrant UI, UFOV &amp; Visual Routes UI Craft ui representation diegetic non diegetic spatial meta hud ufov useful field of view inattentional blindness platform tv mobile style guide III · Visual Craft, UI Representation &amp; Systems">
     <summary><strong>Ch. 5 · UI Representation (Diegetic/Meta/Spatial/HUD) & Attention</strong> <span>Form vs. Function, 4-Quadrant UI, UFOV & Visual Routes · Ch. 6 · pp. 77-95</span></summary>
     <div class="conceito livro-conceito">
+      <div class="cap-cena" style="--capa-cor:#34d399;--capa-cor2:#38bdf8;--capa-bg:#0f2523">
+    <div class="cap-cena-art" aria-hidden="true">
+      <svg viewBox="0 0 72 56" width="72" height="56" focusable="false">
+        <rect x="0" y="0" width="72" height="56" rx="9" fill="#0f2523"/>
+        <g>
+      <rect x="10" y="10" width="52" height="36" rx="6" fill="none" stroke="#34d399" stroke-width="1.7"/>
+      <circle cx="36" cy="28" r="10" fill="none" stroke="#38bdf8" stroke-width="1.7" stroke-dasharray="6 4" class="anim-spin-slow"/>
+      <circle cx="36" cy="28" r="3" fill="#34d399" class="anim-pulse"/>
+      <rect x="15" y="15" width="12" height="4" rx="2" fill="#34d399"/>
+    </g>
+      </svg>
+    </div>
+    <div class="cap-cena-info">
+      <div class="cap-cena-topo">
+        <span class="cap-cena-sigla">UXUI · Ch. 5</span>
+        <span class="cap-cena-foco">UI Craft</span>
+      </div>
+      <div class="cap-medidores" aria-label="Chapter study depth breakdown">
+        <div class="cap-med"><span>Concepts <b>4</b></span><i><em style="--w:57%"></em></i></div>
+        <div class="cap-med"><span>Decisions <b>2</b></span><i><em style="--w:33%"></em></i></div>
+        <div class="cap-med"><span>Cross-links <b>9</b></span><i><em style="--w:90%"></em></i></div>
+        <div class="cap-med destaque"><span>AI Skills <b>1</b></span><i><em style="--w:50%"></em></i></div>
+      </div>
+    </div>
+  </div>
       <p class="livro-meta"><span class="pe g">III · Visual Craft, UI Representation & Systems</span> <span class="pe">UI Craft</span> <span class="mu">Ch. 6 · pp. 77-95</span></p>
       <div class="skill-strip"><span class="pe g">agentskills.io</span><code>game-ui-diegetic-hud-layout</code>
     <a href="/skills/game-ui-diegetic-hud-layout">Open Agent Skill →</a>
     <a href="/skills/game-ui-diegetic-hud-layout/SKILL.md" data-raw>SKILL.md</a>
     <a href="/skills/game-ui-diegetic-hud-layout/SKILL.md" download="game-ui-diegetic-hud-layout-SKILL.md" data-raw>Download</a></div>
       <p class="intencao">Covers the canonical 4-quadrant game UI representation matrix (Non-Diegetic, Diegetic, Spatial, Meta), platform ergonomics (10-ft TV vs. PC vs. Mobile), Attentional Spotlight / UFOV / Inattentional Blindness, UI channels and defining a Visual Route.</p>
-      <h3>Visual concept diagram</h3>
+      <h3><svg class="ex-ic ex-diagrama" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z"/></svg> Interactive illustrated concept chart</h3>
       <figure class="diagrama-svg"><svg viewBox="0 0 680 195" role="img" aria-label="4-quadrant game UI representation matrix and useful field of view">
         <text x="222" y="16" text-anchor="middle" font-size="10.5" font-family="var(--mono)" font-weight="600" fill="var(--muted-foreground)">NOT IN 3D SPACE</text>
         <text x="504" y="16" text-anchor="middle" font-size="10.5" font-family="var(--mono)" font-weight="600" fill="var(--link)">IN 3D WORLD SPACE</text>
         <text x="14" y="64" text-anchor="start" font-size="10.5" font-family="var(--mono)" font-weight="600" fill="var(--muted-foreground)">OUTSIDE</text><text x="14" y="78" text-anchor="start" font-size="10.5" font-family="var(--mono)" font-weight="600" fill="var(--muted-foreground)">FICTION</text>
         <text x="14" y="134" text-anchor="start" font-size="10.5" font-family="var(--mono)" font-weight="600" fill="var(--link)">INSIDE</text><text x="14" y="148" text-anchor="start" font-size="10.5" font-family="var(--mono)" font-weight="600" fill="var(--link)">FICTION</text>
-        
-  <rect x="94" y="26" width="256" height="62" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+        <g class="svg-node" style="--d:0ms">
+  <rect x="94" y="26" width="256" height="62" rx="7" fill="var(--secondary)" stroke="var(--border-hi,var(--border))" stroke-width="1"/>
+  
   <text x="222" y="53" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">Non-Diegetic (2D HUD)</text>
   <text x="222" y="69" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">HP bar, minimap, fast read</text>
-        
-  <rect x="366" y="26" width="298" height="62" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.6"/>
+</g>
+        <g class="svg-node hi" style="--d:46ms">
+  <rect x="366" y="26" width="298" height="62" rx="7" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.6"/>
+  <rect x="368" y="27.5" width="294" height="2.8" rx="1.4" fill="var(--link)" opacity=".8"/>
   <text x="515" y="53" text-anchor="middle" font-size="12" font-weight="600" fill="var(--link)">Spatial (3D Overlay)</text>
   <text x="515" y="69" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">Floating damage, floor guides, UFOV</text>
-        
-  <rect x="94" y="100" width="256" height="62" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+</g>
+        <g class="svg-node" style="--d:92ms">
+  <rect x="94" y="100" width="256" height="62" rx="7" fill="var(--secondary)" stroke="var(--border-hi,var(--border))" stroke-width="1"/>
+  
   <text x="222" y="127" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">Meta (Screen Fiction)</text>
   <text x="222" y="143" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">Blood/frost on lens, visceral cue</text>
-        
-  <rect x="366" y="100" width="298" height="62" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.6"/>
+</g>
+        <g class="svg-node hi" style="--d:138ms">
+  <rect x="366" y="100" width="298" height="62" rx="7" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.6"/>
+  <rect x="368" y="101.5" width="294" height="2.8" rx="1.4" fill="var(--link)" opacity=".8"/>
   <text x="515" y="127" text-anchor="middle" font-size="12" font-weight="600" fill="var(--link)">Diegetic (In-World UI)</text>
   <text x="515" y="143" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">Dead Space RIG, Pip-Boy, car dash</text>
+</g>
         <text x="340" y="184" text-anchor="middle" font-size="10.5" font-family="var(--mono)" font-weight="600" fill="var(--muted-foreground)">Keep critical alerts inside Combat UFOV · Gamepad Focus Stack must never strand focus</text>
-      </svg></figure>
+      </svg><figcaption class="diag-barra"><span class="diag-leg"><i class="diag-ponto" aria-hidden="true"></i>4-quadrant game UI representation matrix and useful field of view</span><span class="diag-controles"><button type="button" class="diag-btn" data-diag-replay aria-label="Replay diagram animation">Replay</button><button type="button" class="diag-btn" data-diag-toggle aria-pressed="false" aria-label="Pause or resume motion">Pause</button></span></figcaption></figure>
       <h3>Section map & core concepts</h3>
-      <dl class="secoes-livro"><dt><code>6.1-6.3</code> Form vs. Function, Platform Ergonomics &amp; Visual Principles</dt><dd>Clear function first, art amplifying function. <strong>Know your platform:</strong> 10-foot living-room TVs (large type, 100% gamepad focus, safe areas), PC (precise cursor, hotkeys, ultrawide anchoring) and Mobile (thumb zones, &gt;= 44 px hit targets, notches, one-handed play).</dd><dt><code>6.4</code> The 4-Quadrant UI Representation Matrix</dt><dd>Crosses two axes — <strong>Exists in game fiction?</strong> x <strong>Exists in 3D space?</strong> — yielding: <strong>Non-Diegetic</strong> (classic 2D HUD), <strong>Diegetic</strong> (inside world &amp; fiction: <em>Dead Space</em> RIG spine, physical map/watch), <strong>Spatial</strong> (in 3D space, outside fiction: floating health bars, world outlines) and <strong>Meta</strong> (in fiction, on the 2D screen plane: visor cracks, blood splatter).</dd><dt><code>6.5</code> Attentional Spotlight, UFOV &amp; Inattentional Blindness</dt><dd>Explains <strong>endogenous</strong> (voluntary) vs. <strong>exogenous</strong> (motion/sound-captured) attention, <strong>Useful Field of View (UFOV)</strong> — peripheral awareness shrinks sharply under combat stress! — and <strong>Inattentional Blindness</strong> (players completely miss a corner notification while locked onto a boss!).</dd><dt><code>6.6-6.7</code> UI Channels &amp; Visual Direction Routes (Style Guides)</dt><dd>Anatomy of the 5 channels (<strong>Start Screen</strong>, <strong>Frontend Menus</strong>, <strong>Settings/Options</strong>, <strong>HUD</strong>, <strong>In-Game Overlays</strong>) and building a Visual <strong>Route</strong> (Name, Slogan, Pillars, Execution, Mood Boards, Style Guide, Mockups/Previs and balancing the <em>Rule of Cool</em> against legibility).</dd></dl>
+      <dl class="secoes-livro"><dt style="--d:0ms"><code>6.1-6.3</code> Form vs. Function, Platform Ergonomics &amp; Visual Principles</dt><dd style="--d:0ms">Clear function first, art amplifying function. <strong>Know your platform:</strong> 10-foot living-room TVs (large type, 100% gamepad focus, safe areas), PC (precise cursor, hotkeys, ultrawide anchoring) and Mobile (thumb zones, &gt;= 44 px hit targets, notches, one-handed play).</dd><dt style="--d:45ms"><code>6.4</code> The 4-Quadrant UI Representation Matrix</dt><dd style="--d:45ms">Crosses two axes — <strong>Exists in game fiction?</strong> x <strong>Exists in 3D space?</strong> — yielding: <strong>Non-Diegetic</strong> (classic 2D HUD), <strong>Diegetic</strong> (inside world &amp; fiction: <em>Dead Space</em> RIG spine, physical map/watch), <strong>Spatial</strong> (in 3D space, outside fiction: floating health bars, world outlines) and <strong>Meta</strong> (in fiction, on the 2D screen plane: visor cracks, blood splatter).</dd><dt style="--d:90ms"><code>6.5</code> Attentional Spotlight, UFOV &amp; Inattentional Blindness</dt><dd style="--d:90ms">Explains <strong>endogenous</strong> (voluntary) vs. <strong>exogenous</strong> (motion/sound-captured) attention, <strong>Useful Field of View (UFOV)</strong> — peripheral awareness shrinks sharply under combat stress! — and <strong>Inattentional Blindness</strong> (players completely miss a corner notification while locked onto a boss!).</dd><dt style="--d:135ms"><code>6.6-6.7</code> UI Channels &amp; Visual Direction Routes (Style Guides)</dt><dd style="--d:135ms">Anatomy of the 5 channels (<strong>Start Screen</strong>, <strong>Frontend Menus</strong>, <strong>Settings/Options</strong>, <strong>HUD</strong>, <strong>In-Game Overlays</strong>) and building a Visual <strong>Route</strong> (Name, Slogan, Pillars, Execution, Mood Boards, Style Guide, Mockups/Previs and balancing the <em>Rule of Cool</em> against legibility).</dd></dl>
       <h3>Architecture & operational flow</h3>
       <pre class="esquema"><code>4-Quadrant Game UI Matrix (Fagerholt &amp; Lorentzon / Brewer Ch. 6):
                         In 3D world space?
@@ -429,8 +725,10 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
     <thead><tr><th>Type</th><th>In Fiction?</th><th>In 3D Space?</th><th>Real Examples</th><th>Key Trade-Off</th></tr></thead>
     <tbody><tr><td>Non-Diegetic</td><td>No</td><td>No (2D overlay)</td><td>Classic HP bar, minimap, inventory grid</td><td>Fastest read &amp; scaling; breaks pure immersion</td></tr><tr><td>Diegetic</td><td>Yes</td><td>Yes (in world)</td><td>Dead Space spine, Pip-Boy, car dashboard</td><td>Peak immersion; harder to read &amp; scale cleanly</td></tr><tr><td>Spatial</td><td>No</td><td>Yes (in world)</td><td>Floating damage numbers, floor arrows, outlines</td><td>Keeps eyes inside action center (UFOV)</td></tr><tr><td>Meta</td><td>Yes</td><td>No (2D overlay)</td><td>Screen-edge blood, helmet frost/cracks</td><td>Visceral feeling with zero numbers; low precision</td></tr></tbody>
   </table></div>
-      <h3>Classic production pitfalls</h3>
-      <p>Parking urgent warnings outside the player’s UFOV, forcing illegible diegetic displays where precision matters or ignoring TV overscan safe areas and mobile notches.</p>
+      <div class="alerta-armadilha">
+        <h3><svg class="ex-ic ex-evitar" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4m0 4h.01M10.3 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/></svg> Classic production pitfalls</h3>
+        <p>Parking urgent warnings outside the player’s UFOV, forcing illegible diegetic displays where precision matters or ignoring TV overscan safe areas and mobile notches.</p>
+      </div>
       <h3>Connections in the library</h3>
       <div class="conexoes-livro">
         <div><span class="trilha-rotulo">Game Programming Patterns</span><a class="chip" href="/livros/padroes#state">Ch. 7 · State & Finite State Machines</a><a class="chip" href="/livros/padroes#observer">Ch. 4 · Observer</a></div>
@@ -446,35 +744,68 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
   </details><details id="sistemas-ui-padroes" data-parte="interface" data-chaves="UI Systems, Gamepad Focus &amp; Menu Design Patterns Menu Manager, Focus System &amp; Practical Component Patterns UI Architecture ui systems menu manager focus system gamepad controller patterns radial menu tab grid cross menu modal toast slider toggle button states III · Visual Craft, UI Representation &amp; Systems">
     <summary><strong>Ch. 6 · UI Systems, Gamepad Focus & Menu Design Patterns</strong> <span>Menu Manager, Focus System & Practical Component Patterns · Ch. 7 · pp. 96-107</span></summary>
     <div class="conceito livro-conceito">
+      <div class="cap-cena" style="--capa-cor:#34d399;--capa-cor2:#38bdf8;--capa-bg:#0f2523">
+    <div class="cap-cena-art" aria-hidden="true">
+      <svg viewBox="0 0 72 56" width="72" height="56" focusable="false">
+        <rect x="0" y="0" width="72" height="56" rx="9" fill="#0f2523"/>
+        <g>
+      <rect x="10" y="10" width="52" height="36" rx="6" fill="none" stroke="#34d399" stroke-width="1.7"/>
+      <circle cx="36" cy="28" r="10" fill="none" stroke="#38bdf8" stroke-width="1.7" stroke-dasharray="6 4" class="anim-spin-slow"/>
+      <circle cx="36" cy="28" r="3" fill="#34d399" class="anim-pulse"/>
+      <rect x="15" y="15" width="12" height="4" rx="2" fill="#34d399"/>
+    </g>
+      </svg>
+    </div>
+    <div class="cap-cena-info">
+      <div class="cap-cena-topo">
+        <span class="cap-cena-sigla">UXUI · Ch. 6</span>
+        <span class="cap-cena-foco">UI Architecture</span>
+      </div>
+      <div class="cap-medidores" aria-label="Chapter study depth breakdown">
+        <div class="cap-med"><span>Concepts <b>3</b></span><i><em style="--w:43%"></em></i></div>
+        <div class="cap-med"><span>Decisions <b>2</b></span><i><em style="--w:33%"></em></i></div>
+        <div class="cap-med"><span>Cross-links <b>7</b></span><i><em style="--w:70%"></em></i></div>
+        
+      </div>
+    </div>
+  </div>
       <p class="livro-meta"><span class="pe g">III · Visual Craft, UI Representation & Systems</span> <span class="pe">UI Architecture</span> <span class="mu">Ch. 7 · pp. 96-107</span></p>
       
       <p class="intencao">Dives into production UI engineering: Menu Stack Managers, Gamepad/Keyboard Focus Systems, dynamic input glyph switching and the full toolkit of game UI patterns (Radial, Tabs, Grids, Cross Menus, Cards, Modals, Sliders).</p>
-      <h3>Visual concept diagram</h3>
+      <h3><svg class="ex-ic ex-diagrama" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z"/></svg> Interactive illustrated concept chart</h3>
       <figure class="diagrama-svg"><svg viewBox="0 0 680 195" role="img" aria-label="4-quadrant game UI representation matrix and useful field of view">
         <text x="222" y="16" text-anchor="middle" font-size="10.5" font-family="var(--mono)" font-weight="600" fill="var(--muted-foreground)">NOT IN 3D SPACE</text>
         <text x="504" y="16" text-anchor="middle" font-size="10.5" font-family="var(--mono)" font-weight="600" fill="var(--link)">IN 3D WORLD SPACE</text>
         <text x="14" y="64" text-anchor="start" font-size="10.5" font-family="var(--mono)" font-weight="600" fill="var(--muted-foreground)">OUTSIDE</text><text x="14" y="78" text-anchor="start" font-size="10.5" font-family="var(--mono)" font-weight="600" fill="var(--muted-foreground)">FICTION</text>
         <text x="14" y="134" text-anchor="start" font-size="10.5" font-family="var(--mono)" font-weight="600" fill="var(--link)">INSIDE</text><text x="14" y="148" text-anchor="start" font-size="10.5" font-family="var(--mono)" font-weight="600" fill="var(--link)">FICTION</text>
-        
-  <rect x="94" y="26" width="256" height="62" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+        <g class="svg-node" style="--d:0ms">
+  <rect x="94" y="26" width="256" height="62" rx="7" fill="var(--secondary)" stroke="var(--border-hi,var(--border))" stroke-width="1"/>
+  
   <text x="222" y="53" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">Non-Diegetic (2D HUD)</text>
   <text x="222" y="69" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">HP bar, minimap, fast read</text>
-        
-  <rect x="366" y="26" width="298" height="62" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.6"/>
+</g>
+        <g class="svg-node hi" style="--d:46ms">
+  <rect x="366" y="26" width="298" height="62" rx="7" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.6"/>
+  <rect x="368" y="27.5" width="294" height="2.8" rx="1.4" fill="var(--link)" opacity=".8"/>
   <text x="515" y="53" text-anchor="middle" font-size="12" font-weight="600" fill="var(--link)">Spatial (3D Overlay)</text>
   <text x="515" y="69" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">Floating damage, floor guides, UFOV</text>
-        
-  <rect x="94" y="100" width="256" height="62" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+</g>
+        <g class="svg-node" style="--d:92ms">
+  <rect x="94" y="100" width="256" height="62" rx="7" fill="var(--secondary)" stroke="var(--border-hi,var(--border))" stroke-width="1"/>
+  
   <text x="222" y="127" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">Meta (Screen Fiction)</text>
   <text x="222" y="143" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">Blood/frost on lens, visceral cue</text>
-        
-  <rect x="366" y="100" width="298" height="62" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.6"/>
+</g>
+        <g class="svg-node hi" style="--d:138ms">
+  <rect x="366" y="100" width="298" height="62" rx="7" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.6"/>
+  <rect x="368" y="101.5" width="294" height="2.8" rx="1.4" fill="var(--link)" opacity=".8"/>
   <text x="515" y="127" text-anchor="middle" font-size="12" font-weight="600" fill="var(--link)">Diegetic (In-World UI)</text>
   <text x="515" y="143" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">Dead Space RIG, Pip-Boy, car dash</text>
+</g>
         <text x="340" y="184" text-anchor="middle" font-size="10.5" font-family="var(--mono)" font-weight="600" fill="var(--muted-foreground)">Keep critical alerts inside Combat UFOV · Gamepad Focus Stack must never strand focus</text>
-      </svg></figure>
+      </svg><figcaption class="diag-barra"><span class="diag-leg"><i class="diag-ponto" aria-hidden="true"></i>4-quadrant game UI representation matrix and useful field of view</span><span class="diag-controles"><button type="button" class="diag-btn" data-diag-replay aria-label="Replay diagram animation">Replay</button><button type="button" class="diag-btn" data-diag-toggle aria-pressed="false" aria-label="Pause or resume motion">Pause</button></span></figcaption></figure>
       <h3>Section map & core concepts</h3>
-      <dl class="secoes-livro"><dt><code>7.1</code> UI Systems Architecture: Menu Manager &amp; Focus System</dt><dd><strong>Menu Manager</strong> owns screen stacks, modal guards and clean back-navigation. <strong>Focus System</strong> guarantees gamepad/keyboard focus is always visible, restores the previous item when closing submenus and swaps live input glyphs seamlessly when switching mouse &lt;-&gt; gamepad!</dd><dt><code>7.2.1</code> Text, Interactive States &amp; Progress Bars</dt><dd>Every control requires unmistakable <strong>visual states</strong>: Idle, Hover/Focus (high contrast for living-room gamepads!), Pressed, Selected/Active and Disabled — never indicated by color alone. Progress bars need clear scale, fill and delta feedback.</dd><dt><code>7.2.2</code> Menu Patterns Across Gamepad, Mouse &amp; Touch</dt><dd>Pattern selection: <strong>Radial Menu</strong> (fast analog stick combat selection, 4-8 slices), <strong>Tab Menu</strong> (shoulder-button L1/R1 switching), <strong>Grid Menu</strong> (inventories/shops — tune D-pad wrapping), <strong>Cross Menu</strong> (instant D-pad shortcuts), <strong>Accordions/Dropdowns</strong> (mouse-friendly, clumsy on sticks), <strong>Cards</strong>, <strong>Modals</strong>, <strong>Notifications</strong>, <strong>Sliders/Steppers</strong> and <strong>Toggles</strong>.</dd></dl>
+      <dl class="secoes-livro"><dt style="--d:0ms"><code>7.1</code> UI Systems Architecture: Menu Manager &amp; Focus System</dt><dd style="--d:0ms"><strong>Menu Manager</strong> owns screen stacks, modal guards and clean back-navigation. <strong>Focus System</strong> guarantees gamepad/keyboard focus is always visible, restores the previous item when closing submenus and swaps live input glyphs seamlessly when switching mouse &lt;-&gt; gamepad!</dd><dt style="--d:45ms"><code>7.2.1</code> Text, Interactive States &amp; Progress Bars</dt><dd style="--d:45ms">Every control requires unmistakable <strong>visual states</strong>: Idle, Hover/Focus (high contrast for living-room gamepads!), Pressed, Selected/Active and Disabled — never indicated by color alone. Progress bars need clear scale, fill and delta feedback.</dd><dt style="--d:90ms"><code>7.2.2</code> Menu Patterns Across Gamepad, Mouse &amp; Touch</dt><dd style="--d:90ms">Pattern selection: <strong>Radial Menu</strong> (fast analog stick combat selection, 4-8 slices), <strong>Tab Menu</strong> (shoulder-button L1/R1 switching), <strong>Grid Menu</strong> (inventories/shops — tune D-pad wrapping), <strong>Cross Menu</strong> (instant D-pad shortcuts), <strong>Accordions/Dropdowns</strong> (mouse-friendly, clumsy on sticks), <strong>Cards</strong>, <strong>Modals</strong>, <strong>Notifications</strong>, <strong>Sliders/Steppers</strong> and <strong>Toggles</strong>.</dd></dl>
       <h3>Architecture & operational flow</h3>
       <pre class="esquema"><code>Resilient Game UI System:
   Input Layer (live Mouse / Keyboard / Gamepad / Touch detection)
@@ -484,8 +815,10 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
       <h3>Production design & engineering decisions</h3>
       <dl class="decisoes"><dt>Radial Menu vs. Grid Menu on controllers?</dt><dd>Use a <strong>Radial Menu</strong> for real-time stick selection (weapons/items); use a <strong>Grid + Shoulder Tabs (L1/R1)</strong> for paused inventories with sorting and filtering.</dd><dt>Why do gamepad menus break so often?</dt><dd>Deleting a focused item or closing a modal without restoring the focus handle strands players with zero cursor — treat UI focus as a strict state machine with guaranteed fallback!</dd></dl>
       
-      <h3>Classic production pitfalls</h3>
-      <p>Forcing sluggish virtual analog cursors onto console grids, stranding focus when dynamic lists shrink or forgetting live button-prompt glyph switching.</p>
+      <div class="alerta-armadilha">
+        <h3><svg class="ex-ic ex-evitar" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4m0 4h.01M10.3 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/></svg> Classic production pitfalls</h3>
+        <p>Forcing sluggish virtual analog cursors onto console grids, stranding focus when dynamic lists shrink or forgetting live button-prompt glyph switching.</p>
+      </div>
       <h3>Connections in the library</h3>
       <div class="conexoes-livro">
         <div><span class="trilha-rotulo">Game Programming Patterns</span><a class="chip" href="/livros/padroes#state">Ch. 7 · State & Finite State Machines</a><a class="chip" href="/livros/padroes#command">Ch. 2 · Command</a><a class="chip" href="/livros/padroes#observer">Ch. 4 · Observer</a></div>
@@ -501,34 +834,67 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
   </details><details id="cor-tipografia-icones-movimento" data-parte="interface" data-chaves="Color, Colorblindness (CVD), Typography, Icons, Motion &amp; Audio UI Survival Guide · Contrast, +40% Localization, Motion &amp; Workflow Visual &amp; Accessibility color theory contrast colorblind cvd typography localization 40% dyslexia iconography layout safe zone ui animation audio workflow 9-slice atlas III · Visual Craft, UI Representation &amp; Systems">
     <summary><strong>Ch. 7 · Color, Colorblindness (CVD), Typography, Icons, Motion & Audio</strong> <span>UI Survival Guide · Contrast, +40% Localization, Motion & Workflow · Ch. 7 · pp. 108-125</span></summary>
     <div class="conceito livro-conceito">
+      <div class="cap-cena" style="--capa-cor:#34d399;--capa-cor2:#38bdf8;--capa-bg:#0f2523">
+    <div class="cap-cena-art" aria-hidden="true">
+      <svg viewBox="0 0 72 56" width="72" height="56" focusable="false">
+        <rect x="0" y="0" width="72" height="56" rx="9" fill="#0f2523"/>
+        <g>
+      <rect x="10" y="10" width="52" height="36" rx="6" fill="none" stroke="#34d399" stroke-width="1.7"/>
+      <circle cx="36" cy="28" r="10" fill="none" stroke="#38bdf8" stroke-width="1.7" stroke-dasharray="6 4" class="anim-spin-slow"/>
+      <circle cx="36" cy="28" r="3" fill="#34d399" class="anim-pulse"/>
+      <rect x="15" y="15" width="12" height="4" rx="2" fill="#34d399"/>
+    </g>
+      </svg>
+    </div>
+    <div class="cap-cena-info">
+      <div class="cap-cena-topo">
+        <span class="cap-cena-sigla">UXUI · Ch. 7</span>
+        <span class="cap-cena-foco">Visual &amp; Accessibility</span>
+      </div>
+      <div class="cap-medidores" aria-label="Chapter study depth breakdown">
+        <div class="cap-med"><span>Concepts <b>4</b></span><i><em style="--w:57%"></em></i></div>
+        <div class="cap-med"><span>Decisions <b>2</b></span><i><em style="--w:33%"></em></i></div>
+        <div class="cap-med"><span>Cross-links <b>9</b></span><i><em style="--w:90%"></em></i></div>
+        <div class="cap-med destaque"><span>AI Skills <b>1</b></span><i><em style="--w:50%"></em></i></div>
+      </div>
+    </div>
+  </div>
       <p class="livro-meta"><span class="pe g">III · Visual Craft, UI Representation & Systems</span> <span class="pe">Visual & Accessibility</span> <span class="mu">Ch. 7 · pp. 108-125</span></p>
       <div class="skill-strip"><span class="pe g">agentskills.io</span><code>game-ui-accessibility-contrast</code>
     <a href="/skills/game-ui-accessibility-contrast">Open Agent Skill →</a>
     <a href="/skills/game-ui-accessibility-contrast/SKILL.md" data-raw>SKILL.md</a>
     <a href="/skills/game-ui-accessibility-contrast/SKILL.md" download="game-ui-accessibility-contrast-SKILL.md" data-raw>Download</a></div>
       <p class="intencao">Delivers the visual and sensory survival guide: color semantics and Color Vision Deficiency (never color alone!), scalable typography with a +40% localization buffer, clear iconography, layout grids, responsive UI motion and accessible UI audio.</p>
-      <h3>Visual concept diagram</h3>
+      <h3><svg class="ex-ic ex-diagrama" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z"/></svg> Interactive illustrated concept chart</h3>
       <figure class="diagrama-svg"><svg viewBox="0 0 680 180" role="img" aria-label="Four pillars of accessible game UI: visual CVD, auditory, motor and cognitive">
-        
-  <rect x="14" y="18" width="154" height="132" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.5"/>
+        <g class="svg-node hi" style="--d:0ms">
+  <rect x="14" y="18" width="154" height="132" rx="7" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.5"/>
+  <rect x="16" y="19.5" width="150" height="2.8" rx="1.4" fill="var(--link)" opacity=".85"/><circle cx="156" cy="34" r="3" fill="var(--link)" class="anim-pulse"/>
   <text x="26" y="38" font-size="11.5" font-weight="650" fill="var(--link)">1 · Visual / CVD</text>
   <text x="26" y="55" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Contrast &gt;= 4.5:1</text><text x="26" y="70" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Shape + Icon</text><text x="26" y="85" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Never color only</text><text x="26" y="100" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">+40% loc buffer</text>
-        
-  <rect x="180" y="18" width="154" height="132" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+</g>
+        <g class="svg-node" style="--d:46ms">
+  <rect x="180" y="18" width="154" height="132" rx="7" fill="var(--secondary)" stroke="var(--border-hi,var(--border))" stroke-width="1"/>
+  
   <text x="192" y="38" font-size="11.5" font-weight="650" fill="var(--foreground)">2 · Auditory</text>
   <text x="192" y="55" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Speaker tags</text><text x="192" y="70" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Scalable subs</text><text x="192" y="85" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Visual SFX cues</text><text x="192" y="100" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Mono option</text>
-        
-  <rect x="346" y="18" width="154" height="132" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.5"/>
+</g>
+        <g class="svg-node hi" style="--d:92ms">
+  <rect x="346" y="18" width="154" height="132" rx="7" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.5"/>
+  <rect x="348" y="19.5" width="150" height="2.8" rx="1.4" fill="var(--link)" opacity=".85"/><circle cx="488" cy="34" r="3" fill="var(--link)" class="anim-pulse"/>
   <text x="358" y="38" font-size="11.5" font-weight="650" fill="var(--link)">3 · Motor</text>
   <text x="358" y="55" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Full remapping</text><text x="358" y="70" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Hold -&gt; Toggle</text><text x="358" y="85" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">QTE / aim assist</text><text x="358" y="100" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">&gt;= 44px targets</text>
-        
-  <rect x="512" y="18" width="154" height="132" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+</g>
+        <g class="svg-node" style="--d:138ms">
+  <rect x="512" y="18" width="154" height="132" rx="7" fill="var(--secondary)" stroke="var(--border-hi,var(--border))" stroke-width="1"/>
+  
   <text x="524" y="38" font-size="11.5" font-weight="650" fill="var(--foreground)">4 · Cognitive</text>
   <text x="524" y="55" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Reduced motion</text><text x="524" y="70" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Objective log</text><text x="524" y="85" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Pacing / pause</text><text x="524" y="100" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Granular diff.</text>
+</g>
         <text x="340" y="168" text-anchor="middle" font-size="10.5" font-family="var(--mono)" font-weight="600" fill="var(--muted-foreground)">Accessibility Is for Everyone (Brewer Ch. 5 &amp; 7) — bake in on day 1, never patch last</text>
-      </svg></figure>
+      </svg><figcaption class="diag-barra"><span class="diag-leg"><i class="diag-ponto" aria-hidden="true"></i>Four pillars of accessible game UI: visual CVD, auditory, motor and cognitive</span><span class="diag-controles"><button type="button" class="diag-btn" data-diag-replay aria-label="Replay diagram animation">Replay</button><button type="button" class="diag-btn" data-diag-toggle aria-pressed="false" aria-label="Pause or resume motion">Pause</button></span></figcaption></figure>
       <h3>Section map & core concepts</h3>
-      <dl class="secoes-livro"><dt><code>7.3</code> Color Theory, Contrast &amp; Color Vision Deficiency (CVD)</dt><dd>Restrict functional UI palettes to <strong>2-4 semantic colors</strong> (avoid rainbow clutter). For <strong>Color Vision Deficiency (CVD)</strong> — protanopia, deuteranopia, tritanopia — <strong>never convey meaning through color alone</strong>: always pair color + distinct shape/icon + label + customizable colorblind palettes!</dd><dt><code>7.4</code> Typography, Scaling &amp; the +40% Localization Buffer</dt><dd>Typography is your game’s voice: cap at 2 families (expressive display + ultra-clean sans body), size generously for TV and mobile, support dyslexia (clear spacing, avoid long ALL-CAPS paragraphs) and reserve a <strong>+40% character buffer</strong> in buttons and panels for longer languages (German, Portuguese, Russian).</dd><dt><code>7.5-7.6</code> Iconography &amp; Layout</dt><dd>Icons cross language barriers, yet bespoke abstract glyphs confuse players: pair new icons with labels/tooltips early, keep consistent stroke weight and grid geometry, and honor 5-10% screen-edge safe zones.</dd><dt><code>7.7-7.9</code> UI Animation, UI Audio &amp; Asset Workflow</dt><dd><strong>Functional motion:</strong> conveys state change, continuity (<em>cloning</em>/morphing cards) and depth (background blur), while staying snappy (120-240 ms) and interruptible! <strong>UI Audio:</strong> reinforces focus, confirm, error and alerts — always paired with visual equivalents for deaf/HoH players. <strong>Workflow:</strong> clear naming (<code>T_</code>, <code>BG_</code>, <code>IC_</code>), compressed atlases and 9-slice panels to protect VRAM.</dd></dl>
+      <dl class="secoes-livro"><dt style="--d:0ms"><code>7.3</code> Color Theory, Contrast &amp; Color Vision Deficiency (CVD)</dt><dd style="--d:0ms">Restrict functional UI palettes to <strong>2-4 semantic colors</strong> (avoid rainbow clutter). For <strong>Color Vision Deficiency (CVD)</strong> — protanopia, deuteranopia, tritanopia — <strong>never convey meaning through color alone</strong>: always pair color + distinct shape/icon + label + customizable colorblind palettes!</dd><dt style="--d:45ms"><code>7.4</code> Typography, Scaling &amp; the +40% Localization Buffer</dt><dd style="--d:45ms">Typography is your game’s voice: cap at 2 families (expressive display + ultra-clean sans body), size generously for TV and mobile, support dyslexia (clear spacing, avoid long ALL-CAPS paragraphs) and reserve a <strong>+40% character buffer</strong> in buttons and panels for longer languages (German, Portuguese, Russian).</dd><dt style="--d:90ms"><code>7.5-7.6</code> Iconography &amp; Layout</dt><dd style="--d:90ms">Icons cross language barriers, yet bespoke abstract glyphs confuse players: pair new icons with labels/tooltips early, keep consistent stroke weight and grid geometry, and honor 5-10% screen-edge safe zones.</dd><dt style="--d:135ms"><code>7.7-7.9</code> UI Animation, UI Audio &amp; Asset Workflow</dt><dd style="--d:135ms"><strong>Functional motion:</strong> conveys state change, continuity (<em>cloning</em>/morphing cards) and depth (background blur), while staying snappy (120-240 ms) and interruptible! <strong>UI Audio:</strong> reinforces focus, confirm, error and alerts — always paired with visual equivalents for deaf/HoH players. <strong>Workflow:</strong> clear naming (<code>T_</code>, <code>BG_</code>, <code>IC_</code>), compressed atlases and 9-slice panels to protect VRAM.</dd></dl>
       <h3>Architecture & operational flow</h3>
       <pre class="esquema"><code>UI Visual Survival Checklist:
   Color:      2-4 semantic colors · Contrast &gt;= 4.5:1 · Shape + Icon redundancy (CVD!)
@@ -542,8 +908,10 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
     <thead><tr><th>Element</th><th>Common Failure</th><th>Golden Rule (Brewer)</th></tr></thead>
     <tbody><tr><td>Color &amp; CVD</td><td>Red enemy vs. green ally with identical icons</td><td>Always pair color + distinct icon/shape + CVD palettes</td></tr><tr><td>Typography</td><td>Button tightly fitted to English word length</td><td>Reserve +40% width buffer for localization + text scale</td></tr><tr><td>Icons</td><td>Invented abstract symbol with no explanation</td><td>Simple silhouette + label/tooltip on first introduction</td></tr><tr><td>UI Motion</td><td>Menu blocks input for 0.8 s while animating in</td><td>120-240 ms, interruptible, reduced under reduced-motion</td></tr></tbody>
   </table></div>
-      <h3>Classic production pitfalls</h3>
-      <p>Using red/green alone for friend-or-foe, overflowing buttons in German/Portuguese without a 40% buffer, locking input during menu transitions or shipping un-sliced raw UI textures.</p>
+      <div class="alerta-armadilha">
+        <h3><svg class="ex-ic ex-evitar" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4m0 4h.01M10.3 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/></svg> Classic production pitfalls</h3>
+        <p>Using red/green alone for friend-or-foe, overflowing buttons in German/Portuguese without a 40% buffer, locking input during menu transitions or shipping un-sliced raw UI textures.</p>
+      </div>
       <h3>Connections in the library</h3>
       <div class="conexoes-livro">
         <div><span class="trilha-rotulo">Game Programming Patterns</span><a class="chip" href="/livros/padroes#flyweight">Ch. 3 · Flyweight</a><a class="chip" href="/livros/padroes#state">Ch. 7 · State & Finite State Machines</a></div>
@@ -561,4 +929,4 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
   </div>
 <footer class="mu"><p>LLM &amp; Agent access: <a href="/llms.txt" data-raw>llms.txt</a> · <a href="/livros/ux-ui.md" data-raw>Raw Markdown</a> · <a href="/skills">60 Agent Skills (agentskills.io)</a>.</p></footer>
 </main>
-<script src="/comum.js"></script><script type="module" src="/livros-busca.js"></script><script type="module" src="/paleta.js"></script></body></html>
+<script src="/comum.js"></script><script type="module" src="/livros-busca.js"></script><script type="module" src="/paleta.js"></script><script type="module" src="/livros-motion.js"></script></body></html>

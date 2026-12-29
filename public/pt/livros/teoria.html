@@ -72,8 +72,57 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
 </nav>
 
   <nav class="voltar"><a class="topo" data-volta href="/pt/livros">← Todos os 9 livros</a><a class="topo" href="/pt/livros/narrativa">The Game Narrative Toolbox (9 caps.) →</a></nav>
-  <h1>Game Design Theory</h1>
-  <p class="mu">Keith Burgun (Prefácio de Reiner Knizia) · 1ª Edição (CRC Press, © 2013 · ISBN 978-1-4665-5421-4 · Introdução + 5 capítulos · 187 páginas) · <a href="https://www.routledge.com/Game-Design-Theory-A-New-Philosophy-for-Understanding-Games/Burgun/p/book/9781466554207" target="_blank" rel="noopener">Página do livro ↗</a></p>
+  <header class="livro-heroi">
+    <div class="capa-livro capa-hero" style="--capa-cor:#fbbf24;--capa-cor2:#fb923c;--capa-bg:#261d0f" aria-hidden="true">
+    <svg viewBox="0 0 280 138" width="280" height="138" focusable="false">
+      <rect x="0" y="0" width="280" height="138" rx="10" fill="#261d0f"/>
+      <rect x="0" y="0" width="22" height="138" rx="4" fill="#000" fill-opacity=".28"/>
+      <line x1="22" y1="0" x2="22" y2="138" stroke="#fff" stroke-opacity=".14" stroke-width="1"/>
+      <line x1="26" y1="0" x2="26" y2="138" stroke="#000" stroke-opacity=".22" stroke-width="1"/>
+      <circle cx="256" cy="18" r="52" fill="#fbbf24" fill-opacity=".08"/>
+      <circle cx="48" cy="126" r="42" fill="#fb923c" fill-opacity=".07"/>
+      <g opacity=".22" fill="#fff">
+        <circle cx="44" cy="22" r="1"/><circle cx="64" cy="22" r="1"/><circle cx="84" cy="22" r="1"/>
+        <circle cx="220" cy="120" r="1"/><circle cx="240" cy="120" r="1"/><circle cx="260" cy="120" r="1"/>
+      </g>
+      
+      <g stroke="#fbbf24" stroke-opacity=".45" fill="#382a14" stroke-width="1.2">
+        <polygon points="104,36 122,46 122,66 104,76 86,66 86,46"/>
+        <polygon points="140,36 158,46 158,66 140,76 122,66 122,46"/>
+        <polygon points="176,36 194,46 194,66 176,76 158,66 158,46"/>
+        <polygon points="122,66 140,76 140,96 122,106 104,96 104,76"/>
+        <polygon points="158,66 176,76 176,96 158,106 140,96 140,76"/>
+      </g>
+      <g class="anim-float-slow">
+        <polygon points="140,42 153,56 140,70 127,56" fill="#fbbf24" stroke="#fef3c7" stroke-width="1.5"/>
+        <circle cx="140" cy="56" r="3.5" fill="#fffbeb" class="anim-pulse"/>
+      </g>
+      <path d="M140 70 Q158 84 188 78" fill="none" stroke="#fb923c" stroke-width="2" stroke-dasharray="4 3" class="anim-flow"/>
+      <path d="M140 70 Q120 86 96 92" fill="none" stroke="#fbbf24" stroke-width="2" stroke-dasharray="4 3" class="anim-flow"/>
+      <circle cx="192" cy="78" r="5" fill="#fb923c" class="anim-pulse"/>
+      <circle cx="94" cy="92" r="5" fill="#fbbf24" class="anim-pulse-delay"/>
+      <g class="anim-float-rev">
+        <rect x="206" y="34" width="48" height="32" rx="6" fill="#382a14" stroke="#fbbf24" stroke-width="1.3"/>
+        <text x="230" y="48" text-anchor="middle" font-size="7.5" font-family="var(--mono)" fill="#fbbf24">DEPTH</text>
+        <line x1="214" y1="52" x2="246" y2="52" stroke="#fb923c" stroke-width="1.3"/>
+        <text x="230" y="61" text-anchor="middle" font-size="7.5" font-family="var(--mono)" fill="#fde68a">RULES</text>
+      </g>
+      <rect x="34" y="10" width="84" height="16" rx="4" fill="#000" fill-opacity=".38" stroke="#fbbf24" stroke-opacity=".45" stroke-width=".9"/>
+      <text x="41" y="21" font-size="7.5" font-family="var(--mono)" font-weight="700" fill="#fbbf24">TEORIA · 6 CAPS</text>
+    </svg>
+    <span class="capa-brilho"></span>
+  </div>
+    <div class="livro-heroi-info">
+      <div class="livro-meta"><span class="pe g">6 capítulos</span> <span class="pe">3 Agent Skills</span> <span class="pe">3 tabelas</span></div>
+      <h1>Game Design Theory</h1>
+      <p class="mu">Keith Burgun (Prefácio de Reiner Knizia) · 1ª Edição (CRC Press, © 2013 · ISBN 978-1-4665-5421-4 · Introdução + 5 capítulos · 187 páginas)</p>
+      <div class="livro-heroi-acoes">
+        <a class="chip" href="/livros/teoria.md" data-raw>Markdown puro (.md)</a>
+        <a class="chip" href="/pt/skills#livro=teoria">Ver 3 Agent Skills →</a>
+        <a class="chip" href="https://www.routledge.com/Game-Design-Theory-A-New-Philosophy-for-Understanding-Games/Burgun/p/book/9781466554207" target="_blank" rel="noopener">Página do livro ↗</a>
+      </div>
+    </div>
+  </header>
   <div class="filtros livros-leitor-filtros">
     <div class="pesquisa">
   <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
@@ -92,10 +141,33 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
       <section><h2>I · Definição e Taxonomia de Sistemas Interativos</h2><details id="morte-do-tetris-taxonomia" data-parte="definicao" data-chaves="A Morte do Tetris e a Taxonomia de Sistemas Interativos The Death of Tetris &amp; Taxonomy of Interactive Systems Taxonomia taxonomia sistemas interativos brinquedo toy sandbox puzzle contest jogo game morte do tetris hold box ambiguidade decisao I · Definição e Taxonomia de Sistemas Interativos">
     <summary><strong>Cap. 1 · A Morte do Tetris e a Taxonomia de Sistemas Interativos</strong> <span>The Death of Tetris & Taxonomy of Interactive Systems · Intro & Cap. 1 · pp. xi–39</span></summary>
     <div class="conceito livro-conceito">
+      <div class="cap-cena" style="--capa-cor:#fbbf24;--capa-cor2:#fb923c;--capa-bg:#261d0f">
+    <div class="cap-cena-art" aria-hidden="true">
+      <svg viewBox="0 0 72 56" width="72" height="56" focusable="false">
+        <rect x="0" y="0" width="72" height="56" rx="9" fill="#261d0f"/>
+        <g>
+      <polygon points="36,8 54,18 54,38 36,48 18,38 18,18" fill="#fbbf24" fill-opacity=".18" stroke="#fbbf24" stroke-width="1.8" class="anim-float-slow"/>
+      <polygon points="36,18 45,28 36,38 27,28" fill="#fb923c" class="anim-pulse"/>
+    </g>
+      </svg>
+    </div>
+    <div class="cap-cena-info">
+      <div class="cap-cena-topo">
+        <span class="cap-cena-sigla">GDT · Cap. 1</span>
+        <span class="cap-cena-foco">Taxonomia</span>
+      </div>
+      <div class="cap-medidores" aria-label="Resumo de profundidade do capitulo">
+        <div class="cap-med"><span>Conceitos <b>3</b></span><i><em style="--w:43%"></em></i></div>
+        <div class="cap-med"><span>Decisoes <b>2</b></span><i><em style="--w:33%"></em></i></div>
+        <div class="cap-med"><span>Conexoes <b>4</b></span><i><em style="--w:40%"></em></i></div>
+        
+      </div>
+    </div>
+  </div>
       <p class="livro-meta"><span class="pe g">I · Definição e Taxonomia de Sistemas Interativos</span> <span class="pe">Taxonomia</span> <span class="mu">Intro & Cap. 1 · pp. xi–39</span></p>
       
       <p class="intencao">Usa o caso clássico de como o Tetris moderno destruiu sua própria tensão (6 peças futuras + Hold Box + Easy Spin) para apresentar a taxonomia concêntrica de Burgun: Sistemas Interativos (Brinquedos) ⊃ Quebra-Cabeças ⊃ Competições ⊃ Jogos de Decisão Ambígua.</p>
-      <h3>Diagrama visual do conceito</h3>
+      <h3><svg class="ex-ic ex-diagrama" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z"/></svg> Diagrama visual interativo do conceito</h3>
       <figure class="diagrama-svg"><svg viewBox="0 0 680 195" role="img" aria-label="Taxonomia concentrica de sistemas interativos de Burgun e a formula da Elegancia">
         <rect x="14" y="14" width="320" height="166" rx="8" fill="var(--secondary)" stroke="var(--border)"/>
         <text x="26" y="32" text-anchor="start" font-size="10.5" font-family="var(--mono)" font-weight="600" fill="var(--muted-foreground)">1. SISTEMAS INTERATIVOS (Brinquedos)</text>
@@ -106,17 +178,21 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
         <rect x="56" y="98" width="236" height="52" rx="5" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.6"/>
         <text x="174" y="121" text-anchor="middle" font-size="12" font-weight="700" fill="var(--link)">4. STRATEGY GAMES</text>
         <text x="174" y="137" text-anchor="middle" font-size="10.5" fill="var(--foreground)">Decisoes Ambiguas</text>
-        
-  <rect x="352" y="20" width="314" height="72" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.5"/>
+        <g class="svg-node hi" style="--d:0ms">
+  <rect x="352" y="20" width="314" height="72" rx="7" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.5"/>
+  <rect x="354" y="21.5" width="310" height="2.8" rx="1.4" fill="var(--link)" opacity=".85"/><circle cx="654" cy="36" r="3" fill="var(--link)" class="anim-pulse"/>
   <text x="364" y="40" font-size="11.5" font-weight="650" fill="var(--link)">Formula da Elegancia (Burgun Cap. 2)</text>
   <text x="364" y="57" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Elegancia = Profundidade / Regras</text><text x="364" y="72" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">1 Mecanismo Central -&gt; corte excesso</text>
-        
-  <rect x="352" y="104" width="314" height="72" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+</g>
+        <g class="svg-node" style="--d:46ms">
+  <rect x="352" y="104" width="314" height="72" rx="7" fill="var(--secondary)" stroke="var(--border-hi,var(--border))" stroke-width="1"/>
+  
   <text x="364" y="124" font-size="11.5" font-weight="650" fill="var(--foreground)">Alerta: A Morte do Tetris</text>
   <text x="364" y="141" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">6 Proximas + Hold Box matam o risco</text><text x="364" y="156" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Preserve incerteza no dilema central</text>
-      </svg></figure>
+</g>
+      </svg><figcaption class="diag-barra"><span class="diag-leg"><i class="diag-ponto" aria-hidden="true"></i>Taxonomia concentrica de sistemas interativos de Burgun e a formula da Elegancia</span><span class="diag-controles"><button type="button" class="diag-btn" data-diag-replay aria-label="Repetir animacao do diagrama">Repetir</button><button type="button" class="diag-btn" data-diag-toggle aria-pressed="false" aria-label="Pausar ou retomar movimento">Pausar</button></span></figcaption></figure>
       <h3>Mapa das seções e conceitos-chave</h3>
-      <dl class="secoes-livro"><dt><code>Intro</code> A Morte do Tetris (como "melhorias" matam o dilema)</dt><dd>O Tetris de 1989 brilhava pela <strong>gestão de risco sob incerteza</strong> (arriscar esperar a barra para um Tetris ou fechar um triplo seguro?). Adicionar 6 caixas de próxima peça, <em>Hold Box</em> e <em>Easy Spin</em> removeu a ambiguidade decisória e transformou um jogo profundo numa corrida puramente mecânica de velocidade.</dd><dt><code>1.1–1.2</code> As 4 Camadas dos Sistemas Interativos</dt><dd>Burgun organiza toda mídia interativa em 4 círculos concêntricos: (1) <strong>Sistema Interativo / Brinquedo / Sandbox</strong> (exploração livre sem meta fixa, ex.: <em>SimCity</em>, <em>Garry’s Mod</em>), (2) <strong>Quebra-Cabeça (Puzzle)</strong> (problema com solução ótima fixa — depois de resolvido, perde o mistério), (3) <strong>Competição (Contest)</strong> (mede execução/força/reflexo sem dilema estratégico, ex.: levantamento de peso) e (4) <strong>Jogo (Game)</strong> (<em>"um sistema de regras no qual agentes competem tomando decisões ambíguas"</em>).</dd><dt><code>1.3</code> Por que jogos degradam em Puzzles ou Contests</dt><dd>Se um único elemento desbalanceado ou solução ótima for descoberto (como no Jogo da Velha para adultos), o jogo colapsa silenciosamente em um quebra-cabeça resolvido; se a execução pura domina a escolha, vira uma competição de reflexo.</dd></dl>
+      <dl class="secoes-livro"><dt style="--d:0ms"><code>Intro</code> A Morte do Tetris (como "melhorias" matam o dilema)</dt><dd style="--d:0ms">O Tetris de 1989 brilhava pela <strong>gestão de risco sob incerteza</strong> (arriscar esperar a barra para um Tetris ou fechar um triplo seguro?). Adicionar 6 caixas de próxima peça, <em>Hold Box</em> e <em>Easy Spin</em> removeu a ambiguidade decisória e transformou um jogo profundo numa corrida puramente mecânica de velocidade.</dd><dt style="--d:45ms"><code>1.1–1.2</code> As 4 Camadas dos Sistemas Interativos</dt><dd style="--d:45ms">Burgun organiza toda mídia interativa em 4 círculos concêntricos: (1) <strong>Sistema Interativo / Brinquedo / Sandbox</strong> (exploração livre sem meta fixa, ex.: <em>SimCity</em>, <em>Garry’s Mod</em>), (2) <strong>Quebra-Cabeça (Puzzle)</strong> (problema com solução ótima fixa — depois de resolvido, perde o mistério), (3) <strong>Competição (Contest)</strong> (mede execução/força/reflexo sem dilema estratégico, ex.: levantamento de peso) e (4) <strong>Jogo (Game)</strong> (<em>"um sistema de regras no qual agentes competem tomando decisões ambíguas"</em>).</dd><dt style="--d:90ms"><code>1.3</code> Por que jogos degradam em Puzzles ou Contests</dt><dd style="--d:90ms">Se um único elemento desbalanceado ou solução ótima for descoberto (como no Jogo da Velha para adultos), o jogo colapsa silenciosamente em um quebra-cabeça resolvido; se a execução pura domina a escolha, vira uma competição de reflexo.</dd></dl>
       <h3>Arquitetura e fluxo prático</h3>
       <pre class="esquema"><code>Mapa Concêntrico de Sistemas Interativos (Burgun Cap. 1):
   ┌───────────────────────────────────────────────────────────┐
@@ -138,8 +214,10 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
     <thead><tr><th>Categoria</th><th>Tem meta?</th><th>O que testa?</th><th>Exemplos típicos</th></tr></thead>
     <tbody><tr><td>Brinquedo / Sandbox</td><td>Não (livre)</td><td>Expressão e exploração</td><td>SimCity, Garry’s Mod, Minecraft Criativo</td></tr><tr><td>Quebra-Cabeça (Puzzle)</td><td>Sim (solução)</td><td>Achar a resposta correta</td><td>Portal, palavras cruzadas, Jogo da Velha</td></tr><tr><td>Competição (Contest)</td><td>Sim (vencer)</td><td>Execução física/motora</td><td>100 m rasos, tiro ao alvo, ritmo puro</td></tr><tr><td>Jogo (Strategy Game)</td><td>Sim (vencer)</td><td>Decisões ambíguas sob incerteza</td><td>Go, Poker, Tetris (1989), Xadrez, StarCraft</td></tr></tbody>
   </table></div>
-      <h3>Armadilhas clássicas em produção</h3>
-      <p>Chamar tudo de "jogo" e misturar objetivos incompatíveis (ex.: enfiar punições aleatórias num puzzle ou dar informação perfeita num jogo de empurrar a sorte).</p>
+      <div class="alerta-armadilha">
+        <h3><svg class="ex-ic ex-evitar" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4m0 4h.01M10.3 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/></svg> Armadilhas clássicas em produção</h3>
+        <p>Chamar tudo de "jogo" e misturar objetivos incompatíveis (ex.: enfiar punições aleatórias num puzzle ou dar informação perfeita num jogo de empurrar a sorte).</p>
+      </div>
       <h3>Conexões na biblioteca</h3>
       <div class="conexoes-livro">
         <div><span class="trilha-rotulo">Game Programming Patterns</span><a class="chip" href="/pt/livros/padroes#arquitetura-performance">Cap. 1 · Arquitetura, desempenho e jogos</a></div>
@@ -155,13 +233,36 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
   </details></section><section><h2>II · Princípios de Design, Elegância e Aleatoriedade</h2><details id="mecanismo-central-elegancia" data-parte="principios" data-chaves="Mecanismo Central, Minimalismo, Elegância e Espaço/Tempo Core Mechanism, Minimalism, Elegance &amp; Discrete vs. Continuous Elegância mecanismo central core mechanism minimalismo elegancia complexidade inerente profundidade emergente discreto continuo execucao decisao II · Princípios de Design, Elegância e Aleatoriedade">
     <summary><strong>Cap. 2 · Mecanismo Central, Minimalismo, Elegância e Espaço/Tempo</strong> <span>Core Mechanism, Minimalism, Elegance & Discrete vs. Continuous · Cap. 2 · pp. 40–55</span></summary>
     <div class="conceito livro-conceito">
+      <div class="cap-cena" style="--capa-cor:#fbbf24;--capa-cor2:#fb923c;--capa-bg:#261d0f">
+    <div class="cap-cena-art" aria-hidden="true">
+      <svg viewBox="0 0 72 56" width="72" height="56" focusable="false">
+        <rect x="0" y="0" width="72" height="56" rx="9" fill="#261d0f"/>
+        <g>
+      <polygon points="36,8 54,18 54,38 36,48 18,38 18,18" fill="#fbbf24" fill-opacity=".18" stroke="#fbbf24" stroke-width="1.8" class="anim-float-slow"/>
+      <polygon points="36,18 45,28 36,38 27,28" fill="#fb923c" class="anim-pulse"/>
+    </g>
+      </svg>
+    </div>
+    <div class="cap-cena-info">
+      <div class="cap-cena-topo">
+        <span class="cap-cena-sigla">GDT · Cap. 2</span>
+        <span class="cap-cena-foco">Elegância</span>
+      </div>
+      <div class="cap-medidores" aria-label="Resumo de profundidade do capitulo">
+        <div class="cap-med"><span>Conceitos <b>3</b></span><i><em style="--w:43%"></em></i></div>
+        <div class="cap-med"><span>Decisoes <b>2</b></span><i><em style="--w:33%"></em></i></div>
+        <div class="cap-med"><span>Conexoes <b>7</b></span><i><em style="--w:70%"></em></i></div>
+        <div class="cap-med destaque"><span>Skills IA <b>1</b></span><i><em style="--w:50%"></em></i></div>
+      </div>
+    </div>
+  </div>
       <p class="livro-meta"><span class="pe g">II · Princípios de Design, Elegância e Aleatoriedade</span> <span class="pe">Elegância</span> <span class="mu">Cap. 2 · pp. 40–55</span></p>
       <div class="skill-strip"><span class="pe g">agentskills.io</span><code>game-systems-taxonomy-elegance</code>
     <a href="/pt/skills/game-systems-taxonomy-elegance">Abrir Agent Skill →</a>
     <a href="/skills/game-systems-taxonomy-elegance/SKILL.md" data-raw>SKILL.md</a>
     <a href="/skills/game-systems-taxonomy-elegance/SKILL.md" download="game-systems-taxonomy-elegance-SKILL.md" data-raw>Baixar</a></div>
       <p class="intencao">Define o coração do design de jogos: construir tudo ao redor de um único <strong>Mecanismo Central</strong>, maximizar <strong>Elegância</strong> (profundidade emergente dividida pela complexidade inerente) e escolher conscientemente entre espaço/tempo discreto ou contínuo.</p>
-      <h3>Diagrama visual do conceito</h3>
+      <h3><svg class="ex-ic ex-diagrama" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z"/></svg> Diagrama visual interativo do conceito</h3>
       <figure class="diagrama-svg"><svg viewBox="0 0 680 195" role="img" aria-label="Taxonomia concentrica de sistemas interativos de Burgun e a formula da Elegancia">
         <rect x="14" y="14" width="320" height="166" rx="8" fill="var(--secondary)" stroke="var(--border)"/>
         <text x="26" y="32" text-anchor="start" font-size="10.5" font-family="var(--mono)" font-weight="600" fill="var(--muted-foreground)">1. SISTEMAS INTERATIVOS (Brinquedos)</text>
@@ -172,17 +273,21 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
         <rect x="56" y="98" width="236" height="52" rx="5" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.6"/>
         <text x="174" y="121" text-anchor="middle" font-size="12" font-weight="700" fill="var(--link)">4. STRATEGY GAMES</text>
         <text x="174" y="137" text-anchor="middle" font-size="10.5" fill="var(--foreground)">Decisoes Ambiguas</text>
-        
-  <rect x="352" y="20" width="314" height="72" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.5"/>
+        <g class="svg-node hi" style="--d:0ms">
+  <rect x="352" y="20" width="314" height="72" rx="7" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.5"/>
+  <rect x="354" y="21.5" width="310" height="2.8" rx="1.4" fill="var(--link)" opacity=".85"/><circle cx="654" cy="36" r="3" fill="var(--link)" class="anim-pulse"/>
   <text x="364" y="40" font-size="11.5" font-weight="650" fill="var(--link)">Formula da Elegancia (Burgun Cap. 2)</text>
   <text x="364" y="57" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Elegancia = Profundidade / Regras</text><text x="364" y="72" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">1 Mecanismo Central -&gt; corte excesso</text>
-        
-  <rect x="352" y="104" width="314" height="72" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+</g>
+        <g class="svg-node" style="--d:46ms">
+  <rect x="352" y="104" width="314" height="72" rx="7" fill="var(--secondary)" stroke="var(--border-hi,var(--border))" stroke-width="1"/>
+  
   <text x="364" y="124" font-size="11.5" font-weight="650" fill="var(--foreground)">Alerta: A Morte do Tetris</text>
   <text x="364" y="141" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">6 Proximas + Hold Box matam o risco</text><text x="364" y="156" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Preserve incerteza no dilema central</text>
-      </svg></figure>
+</g>
+      </svg><figcaption class="diag-barra"><span class="diag-leg"><i class="diag-ponto" aria-hidden="true"></i>Taxonomia concentrica de sistemas interativos de Burgun e a formula da Elegancia</span><span class="diag-controles"><button type="button" class="diag-btn" data-diag-replay aria-label="Repetir animacao do diagrama">Repetir</button><button type="button" class="diag-btn" data-diag-toggle aria-pressed="false" aria-label="Pausar ou retomar movimento">Pausar</button></span></figcaption></figure>
       <h3>Mapa das seções e conceitos-chave</h3>
-      <dl class="secoes-livro"><dt><code>2.1–2.2</code> Minimalismo e Mecanismo Central (Core Mechanism)</dt><dd>Grandes poetas dizem o máximo no menor número de palavras. Todo jogo sólido nasce de <strong>um único mecanismo central</strong> (o pulo em <em>Mario</em>, encaixar tetraminós em <em>Tetris</em>, cercar pedras em <em>Go</em>) — qualquer subsistema que não sirva ou amplifique esse mecanismo deve ser cortado!</dd><dt><code>2.3</code> Complexidade Inerente vs. Profundidade Emergente (Elegância)</dt><dd><strong>Complexidade Inerente</strong> é o custo mental de aprender as regras; <strong>Profundidade Emergente</strong> é o espaço de situações táticas interessantes que nasce delas (<em>Go</em> tem poucas regras e profundidade quase infinita). <em>"Esconder-se atrás da complexidade"</em> é empilhar 40 sistemas medianos para disfarçar um núcleo raso.</dd><dt><code>2.4</code> Espaço e Tempo Discretos vs. Contínuos · Execução vs. Decisão</dt><dd>Em <strong>espaço/tempo discretos</strong> (grades e turnos), o estado é exato (<code>X=5, Y=4</code>) e a atenção fica 100% na decisão; em <strong>espaço/tempo contínuos</strong> (<code>X=0.4164</code>), entra a habilidade motora/execução e o tempo real — cuidado com o excesso do meio digital de tornar tudo contínuo por padrão quando uma grade traria mais clareza tática.</dd></dl>
+      <dl class="secoes-livro"><dt style="--d:0ms"><code>2.1–2.2</code> Minimalismo e Mecanismo Central (Core Mechanism)</dt><dd style="--d:0ms">Grandes poetas dizem o máximo no menor número de palavras. Todo jogo sólido nasce de <strong>um único mecanismo central</strong> (o pulo em <em>Mario</em>, encaixar tetraminós em <em>Tetris</em>, cercar pedras em <em>Go</em>) — qualquer subsistema que não sirva ou amplifique esse mecanismo deve ser cortado!</dd><dt style="--d:45ms"><code>2.3</code> Complexidade Inerente vs. Profundidade Emergente (Elegância)</dt><dd style="--d:45ms"><strong>Complexidade Inerente</strong> é o custo mental de aprender as regras; <strong>Profundidade Emergente</strong> é o espaço de situações táticas interessantes que nasce delas (<em>Go</em> tem poucas regras e profundidade quase infinita). <em>"Esconder-se atrás da complexidade"</em> é empilhar 40 sistemas medianos para disfarçar um núcleo raso.</dd><dt style="--d:90ms"><code>2.4</code> Espaço e Tempo Discretos vs. Contínuos · Execução vs. Decisão</dt><dd style="--d:90ms">Em <strong>espaço/tempo discretos</strong> (grades e turnos), o estado é exato (<code>X=5, Y=4</code>) e a atenção fica 100% na decisão; em <strong>espaço/tempo contínuos</strong> (<code>X=0.4164</code>), entra a habilidade motora/execução e o tempo real — cuidado com o excesso do meio digital de tornar tudo contínuo por padrão quando uma grade traria mais clareza tática.</dd></dl>
       <h3>Arquitetura e fluxo prático</h3>
       <pre class="esquema"><code>Fórmula da Elegância (Burgun Cap. 2):
                  Profundidade Emergente (decisões ricas por turno)
@@ -193,8 +298,10 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
       <h3>Decisões práticas de produção</h3>
       <dl class="decisoes"><dt>Quando adicionar uma nova regra ou sistema?</dt><dd>Apenas quando ela multiplica interações interessantes com o mecanismo central existente — jamais para "aumentar o volume de conteúdo" na caixa.</dd><dt>Discreto (grade/turnos) ou Contínuo (tempo real)?</dt><dd>Escolha discreto quando o prazer central for leitura clara e cálculo tático; escolha contínuo quando <em>game feel</em>, física e timing motor forem o núcleo.</dd></dl>
       
-      <h3>Armadilhas clássicas em produção</h3>
-      <p>Achar que "mais mecânicas = jogo melhor" (inchaço digital), adicionar sistemas desconectados (ex.: minigame de hacking num shooter tático) ou confundir complexidade burocrática com profundidade estratégica.</p>
+      <div class="alerta-armadilha">
+        <h3><svg class="ex-ic ex-evitar" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4m0 4h.01M10.3 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/></svg> Armadilhas clássicas em produção</h3>
+        <p>Achar que "mais mecânicas = jogo melhor" (inchaço digital), adicionar sistemas desconectados (ex.: minigame de hacking num shooter tático) ou confundir complexidade burocrática com profundidade estratégica.</p>
+      </div>
       <h3>Conexões na biblioteca</h3>
       <div class="conexoes-livro">
         <div><span class="trilha-rotulo">Game Programming Patterns</span><a class="chip" href="/pt/livros/padroes#arquitetura-performance">Cap. 1 · Arquitetura, desempenho e jogos</a><a class="chip" href="/pt/livros/padroes#type-object">Cap. 13 · Objeto de Tipo</a></div>
@@ -210,29 +317,58 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
   </details><details id="aleatoriedade-simetria-balanco" data-parte="principios" data-chaves="Aleatoriedade (Input vs. Output), Simetria e Explosão de Balanço Randomness, Solvability, Symmetry &amp; Matchup Complexity Balanço aleatoriedade input randomness output randomness sorte solvabilidade simetria assimetria balanco matchups dificuldade II · Princípios de Design, Elegância e Aleatoriedade">
     <summary><strong>Cap. 3 · Aleatoriedade (Input vs. Output), Simetria e Explosão de Balanço</strong> <span>Randomness, Solvability, Symmetry & Matchup Complexity · Cap. 2 · pp. 56–70</span></summary>
     <div class="conceito livro-conceito">
+      <div class="cap-cena" style="--capa-cor:#fbbf24;--capa-cor2:#fb923c;--capa-bg:#261d0f">
+    <div class="cap-cena-art" aria-hidden="true">
+      <svg viewBox="0 0 72 56" width="72" height="56" focusable="false">
+        <rect x="0" y="0" width="72" height="56" rx="9" fill="#261d0f"/>
+        <g>
+      <polygon points="36,8 54,18 54,38 36,48 18,38 18,18" fill="#fbbf24" fill-opacity=".18" stroke="#fbbf24" stroke-width="1.8" class="anim-float-slow"/>
+      <polygon points="36,18 45,28 36,38 27,28" fill="#fb923c" class="anim-pulse"/>
+    </g>
+      </svg>
+    </div>
+    <div class="cap-cena-info">
+      <div class="cap-cena-topo">
+        <span class="cap-cena-sigla">GDT · Cap. 3</span>
+        <span class="cap-cena-foco">Balanço</span>
+      </div>
+      <div class="cap-medidores" aria-label="Resumo de profundidade do capitulo">
+        <div class="cap-med"><span>Conceitos <b>3</b></span><i><em style="--w:43%"></em></i></div>
+        <div class="cap-med"><span>Decisoes <b>2</b></span><i><em style="--w:33%"></em></i></div>
+        <div class="cap-med"><span>Conexoes <b>5</b></span><i><em style="--w:50%"></em></i></div>
+        <div class="cap-med destaque"><span>Skills IA <b>1</b></span><i><em style="--w:50%"></em></i></div>
+      </div>
+    </div>
+  </div>
       <p class="livro-meta"><span class="pe g">II · Princípios de Design, Elegância e Aleatoriedade</span> <span class="pe">Balanço</span> <span class="mu">Cap. 2 · pp. 56–70</span></p>
       <div class="skill-strip"><span class="pe g">agentskills.io</span><code>meaningful-decisions-randomness</code>
     <a href="/pt/skills/meaningful-decisions-randomness">Abrir Agent Skill →</a>
     <a href="/skills/meaningful-decisions-randomness/SKILL.md" data-raw>SKILL.md</a>
     <a href="/skills/meaningful-decisions-randomness/SKILL.md" download="meaningful-decisions-randomness-SKILL.md" data-raw>Baixar</a></div>
       <p class="intencao">Desmonta o papel real da aleatoriedade (essencial em single-player como <strong>Input Randomness</strong>, tóxica como <strong>Output Randomness</strong> extrema), explica solvabilidade e demonstra a matemática explosiva de balancear facções/personagens assimétricos.</p>
-      <h3>Diagrama visual do conceito</h3>
+      <h3><svg class="ex-ic ex-diagrama" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z"/></svg> Diagrama visual interativo do conceito</h3>
       <figure class="diagrama-svg"><svg viewBox="0 0 680 180" role="img" aria-label="Aleatoriedade de entrada antes da decisao vs. de saida depois e escala de matchups">
-        
-  <rect x="14" y="18" width="652" height="54" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.5"/>
+        <g class="svg-node hi" style="--d:0ms">
+  <rect x="14" y="18" width="652" height="54" rx="7" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.5"/>
+  <rect x="16" y="19.5" width="648" height="2.8" rx="1.4" fill="var(--link)" opacity=".85"/><circle cx="654" cy="34" r="3" fill="var(--link)" class="anim-pulse"/>
   <text x="26" y="38" font-size="11.5" font-weight="650" fill="var(--link)">INPUT RANDOMNESS (Saudavel): [Situacao Nova] -&gt; [Jogador Decide] -&gt; [Resultado Fiel]</text>
   <text x="26" y="55" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Cria dilemas ineditos em single-player (peca do Tetris, mapa roguelike, compra de carta)</text>
-        
-  <rect x="14" y="82" width="376" height="80" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+</g>
+        <g class="svg-node" style="--d:46ms">
+  <rect x="14" y="82" width="376" height="80" rx="7" fill="var(--secondary)" stroke="var(--border-hi,var(--border))" stroke-width="1"/>
+  
   <text x="26" y="102" font-size="11.5" font-weight="650" fill="var(--foreground)">OUTPUT RANDOMNESS (Arriscada)</text>
   <text x="26" y="119" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">[Bom Plano] -&gt; [Falha Aleatoria]</text><text x="26" y="134" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Pune boas jogadas -&gt; mantenha estreita!</text>
-        
-  <rect x="404" y="82" width="262" height="80" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+</g>
+        <g class="svg-node" style="--d:92ms">
+  <rect x="404" y="82" width="262" height="80" rx="7" fill="var(--secondary)" stroke="var(--border-hi,var(--border))" stroke-width="1"/>
+  
   <text x="416" y="102" font-size="11.5" font-weight="650" fill="var(--foreground)">Custo da Assimetria</text>
   <text x="416" y="119" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Matchups = N * (N + 1) / 2</text><text x="416" y="134" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">10 = 55 · 30 = 465 matchups!</text>
-      </svg></figure>
+</g>
+      </svg><figcaption class="diag-barra"><span class="diag-leg"><i class="diag-ponto" aria-hidden="true"></i>Aleatoriedade de entrada antes da decisao vs. de saida depois e escala de matchups</span><span class="diag-controles"><button type="button" class="diag-btn" data-diag-replay aria-label="Repetir animacao do diagrama">Repetir</button><button type="button" class="diag-btn" data-diag-toggle aria-pressed="false" aria-label="Pausar ou retomar movimento">Pausar</button></span></figcaption></figure>
       <h3>Mapa das seções e conceitos-chave</h3>
-      <dl class="secoes-livro"><dt><code>2.5</code> Aleatoriedade: Input vs. Output e Single-Player</dt><dd>Em jogos single-player sem oponente humano imprevisível, alguma <strong>aleatoriedade de entrada (Input Randomness)</strong> (ex.: qual peça cai no <em>Tetris</em>, qual sala surge num roguelike) é vital para impedir que o jogo vire um puzzle decorável! Já <strong>aleatoriedade de saída (Output Randomness)</strong> (ex.: errar um tiro com 95% de chance depois de jogar perfeitamente) pune boas decisões e gera frustração.</dd><dt><code>2.6</code> Informação, Solvabilidade e Dificuldade Saudável</dt><dd>Jogos de informação perfeita simples podem ser "resolvidos" em tabela; informação oculta ou aleatoriedade de entrada preserva a ambiguidade. Distingue dificuldade saudável (exige melhores decisões) de <strong>dificuldade ruim</strong> (esponjas de HP, memorização cega, punições aleatórias).</dd><dt><code>2.7</code> Simetria vs. Assimetria e a Matemática do Balanço</dt><dd>Em jogos simétricos (<em>Go</em>, <em>Tetris</em>), o balanço é natural. Em jogos <strong>assimétricos</strong> com <code>N</code> personagens/facções, o número de confrontos distintos cresce quadraticamente (<code>N × (N + 1) / 2</code>): passar de 10 para 30 lutadores salta de <strong>55 para 465 matchups</strong> para balancear!</dd></dl>
+      <dl class="secoes-livro"><dt style="--d:0ms"><code>2.5</code> Aleatoriedade: Input vs. Output e Single-Player</dt><dd style="--d:0ms">Em jogos single-player sem oponente humano imprevisível, alguma <strong>aleatoriedade de entrada (Input Randomness)</strong> (ex.: qual peça cai no <em>Tetris</em>, qual sala surge num roguelike) é vital para impedir que o jogo vire um puzzle decorável! Já <strong>aleatoriedade de saída (Output Randomness)</strong> (ex.: errar um tiro com 95% de chance depois de jogar perfeitamente) pune boas decisões e gera frustração.</dd><dt style="--d:45ms"><code>2.6</code> Informação, Solvabilidade e Dificuldade Saudável</dt><dd style="--d:45ms">Jogos de informação perfeita simples podem ser "resolvidos" em tabela; informação oculta ou aleatoriedade de entrada preserva a ambiguidade. Distingue dificuldade saudável (exige melhores decisões) de <strong>dificuldade ruim</strong> (esponjas de HP, memorização cega, punições aleatórias).</dd><dt style="--d:90ms"><code>2.7</code> Simetria vs. Assimetria e a Matemática do Balanço</dt><dd style="--d:90ms">Em jogos simétricos (<em>Go</em>, <em>Tetris</em>), o balanço é natural. Em jogos <strong>assimétricos</strong> com <code>N</code> personagens/facções, o número de confrontos distintos cresce quadraticamente (<code>N × (N + 1) / 2</code>): passar de 10 para 30 lutadores salta de <strong>55 para 465 matchups</strong> para balancear!</dd></dl>
       <h3>Arquitetura e fluxo prático</h3>
       <pre class="esquema"><code>Aleatoriedade Saudável vs. Tóxica:
   Input Randomness  (ANTES da decisão): [Gera situação nova] ─▶ [Jogador decide] ─▶ [Resultado fiel]  (BOM!)
@@ -246,8 +382,10 @@ Explosão Assimétrica: 10 classes = 55 matchups · 30 classes = 465 matchups!</
     <thead><tr><th>Tipo</th><th>Quando ocorre?</th><th>Efeito no jogador</th><th>Exemplos</th></tr></thead>
     <tbody><tr><td>Input Randomness</td><td>Antes da decisão</td><td>Cria problemas inéditos para adaptar tática</td><td>Próxima peça no Tetris, compra de carta, mapa roguelike</td></tr><tr><td>Output Randomness</td><td>Depois da decisão</td><td>Pode invalidar jogada ótima; arrisca frustração</td><td>Acerto crítico de 5%, esquiva aleatória, dado pós-plano</td></tr></tbody>
   </table></div>
-      <h3>Armadilhas clássicas em produção</h3>
-      <p>Usar aleatoriedade pesada na saída para "mascarar" um design raso, multiplicar classes assimétricas sem orçamento de testes ou confundir dificuldade justa com esponjas de HP.</p>
+      <div class="alerta-armadilha">
+        <h3><svg class="ex-ic ex-evitar" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4m0 4h.01M10.3 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/></svg> Armadilhas clássicas em produção</h3>
+        <p>Usar aleatoriedade pesada na saída para "mascarar" um design raso, multiplicar classes assimétricas sem orçamento de testes ou confundir dificuldade justa com esponjas de HP.</p>
+      </div>
       <h3>Conexões na biblioteca</h3>
       <div class="conexoes-livro">
         <div><span class="trilha-rotulo">Game Programming Patterns</span><a class="chip" href="/pt/livros/padroes#type-object">Cap. 13 · Objeto de Tipo</a></div>
@@ -263,43 +401,85 @@ Explosão Assimétrica: 10 classes = 55 matchups · 30 classes = 465 matchups!</
   </details><details id="falsas-escolhas-ensino-teoria-jogos" data-parte="principios" data-chaves="Falsas Escolhas, Pecados de Design, Ensino Invisível e Teoria dos Jogos False Choices, Design Sins, Teaching Your Game &amp; Game Theory Decisões Significativas falsas escolhas false choices save scumming grinding escolha dominante excesso opcoes ensinar jogo tutorial invisivel teoria dos jogos dilema prisioneiro II · Princípios de Design, Elegância e Aleatoriedade">
     <summary><strong>Cap. 4 · Falsas Escolhas, Pecados de Design, Ensino Invisível e Teoria dos Jogos</strong> <span>False Choices, Design Sins, Teaching Your Game & Game Theory · Cap. 2 · pp. 71–94</span></summary>
     <div class="conceito livro-conceito">
+      <div class="cap-cena" style="--capa-cor:#fbbf24;--capa-cor2:#fb923c;--capa-bg:#261d0f">
+    <div class="cap-cena-art" aria-hidden="true">
+      <svg viewBox="0 0 72 56" width="72" height="56" focusable="false">
+        <rect x="0" y="0" width="72" height="56" rx="9" fill="#261d0f"/>
+        <g>
+      <polygon points="36,8 54,18 54,38 36,48 18,38 18,18" fill="#fbbf24" fill-opacity=".18" stroke="#fbbf24" stroke-width="1.8" class="anim-float-slow"/>
+      <polygon points="36,18 45,28 36,38 27,28" fill="#fb923c" class="anim-pulse"/>
+    </g>
+      </svg>
+    </div>
+    <div class="cap-cena-info">
+      <div class="cap-cena-topo">
+        <span class="cap-cena-sigla">GDT · Cap. 4</span>
+        <span class="cap-cena-foco">Decisões Significativas</span>
+      </div>
+      <div class="cap-medidores" aria-label="Resumo de profundidade do capitulo">
+        <div class="cap-med"><span>Conceitos <b>3</b></span><i><em style="--w:43%"></em></i></div>
+        <div class="cap-med"><span>Decisoes <b>2</b></span><i><em style="--w:33%"></em></i></div>
+        <div class="cap-med"><span>Conexoes <b>6</b></span><i><em style="--w:60%"></em></i></div>
+        <div class="cap-med destaque"><span>Skills IA <b>1</b></span><i><em style="--w:50%"></em></i></div>
+      </div>
+    </div>
+  </div>
       <p class="livro-meta"><span class="pe g">II · Princípios de Design, Elegância e Aleatoriedade</span> <span class="pe">Decisões Significativas</span> <span class="mu">Cap. 2 · pp. 71–94</span></p>
       <div class="skill-strip"><span class="pe g">agentskills.io</span><code>invisible-onboarding-teaching</code>
     <a href="/pt/skills/invisible-onboarding-teaching">Abrir Agent Skill →</a>
     <a href="/skills/invisible-onboarding-teaching/SKILL.md" data-raw>SKILL.md</a>
     <a href="/skills/invisible-onboarding-teaching/SKILL.md" download="invisible-onboarding-teaching-SKILL.md" data-raw>Baixar</a></div>
       <p class="intencao">Cataloga os pecados clássicos que corroem jogos (Save-Scumming, Grinding, Escolhas Falsas e Excesso de Opções), ensina a questionar vacas sagradas ("Take Nothing for Granted"), ensinar regras sem tutoriais chatos e aplicar Teoria dos Jogos.</p>
-      <h3>Diagrama visual do conceito</h3>
+      <h3><svg class="ex-ic ex-diagrama" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z"/></svg> Diagrama visual interativo do conceito</h3>
       <figure class="diagrama-svg"><svg viewBox="0 0 680 170" role="img" aria-label="Ciclo de 4 tempos de ensino invisivel substituindo paredes de texto de tutorial">
-        
-  <rect x="14" y="24" width="146" height="62" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.6"/>
+        <g class="svg-node hi" style="--d:0ms">
+  <rect x="14" y="24" width="146" height="62" rx="7" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.6"/>
+  <rect x="16" y="25.5" width="142" height="2.8" rx="1.4" fill="var(--link)" opacity=".8"/>
   <text x="87" y="51" text-anchor="middle" font-size="12" font-weight="600" fill="var(--link)">1. Espaco Seguro</text>
   <text x="87" y="67" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">Zero morte, 1 verbo</text>
-        <line x1="160" y1="55" x2="181" y2="55" stroke="var(--link)" stroke-width="1.7"/>
-  <polygon points="186,55 179.7,58.0 179.7,52.0" fill="var(--link)"/>
-        
-  <rect x="188" y="24" width="146" height="62" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+</g>
+        <g class="svg-arrow hi">
+    <line x1="160" y1="55" x2="181.0" y2="55.0" stroke="var(--link)" stroke-opacity=".32" stroke-width="2"/>
+    <line x1="160" y1="55" x2="181.0" y2="55.0" stroke="var(--link)" stroke-width="1.9" stroke-dasharray="6 6" class="anim-flow"/>
+    <polygon points="186,55 179.7,58.0 179.7,52.0" fill="var(--link)"/>
+  </g>
+        <g class="svg-node" style="--d:46ms">
+  <rect x="188" y="24" width="146" height="62" rx="7" fill="var(--secondary)" stroke="var(--border-hi,var(--border))" stroke-width="1"/>
+  
   <text x="261" y="51" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">2. Risco Leve</text>
   <text x="261" y="67" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">Praticar ritmo</text>
-        <line x1="334" y1="55" x2="355" y2="55" stroke="var(--link)" stroke-width="1.7"/>
-  <polygon points="360,55 353.7,58.0 353.7,52.0" fill="var(--link)"/>
-        
-  <rect x="362" y="24" width="146" height="62" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.6"/>
+</g>
+        <g class="svg-arrow hi">
+    <line x1="334" y1="55" x2="355.0" y2="55.0" stroke="var(--link)" stroke-opacity=".32" stroke-width="2"/>
+    <line x1="334" y1="55" x2="355.0" y2="55.0" stroke="var(--link)" stroke-width="1.9" stroke-dasharray="6 6" class="anim-flow"/>
+    <polygon points="360,55 353.7,58.0 353.7,52.0" fill="var(--link)"/>
+  </g>
+        <g class="svg-node hi" style="--d:92ms">
+  <rect x="362" y="24" width="146" height="62" rx="7" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.6"/>
+  <rect x="364" y="25.5" width="142" height="2.8" rx="1.4" fill="var(--link)" opacity=".8"/>
   <text x="435" y="51" text-anchor="middle" font-size="12" font-weight="600" fill="var(--link)">3. Combinar</text>
   <text x="435" y="67" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">Unir c/ anterior</text>
-        <line x1="508" y1="55" x2="529" y2="55" stroke="var(--link)" stroke-width="1.7"/>
-  <polygon points="534,55 527.7,58.0 527.7,52.0" fill="var(--link)"/>
-        
-  <rect x="536" y="24" width="130" height="62" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+</g>
+        <g class="svg-arrow hi">
+    <line x1="508" y1="55" x2="529.0" y2="55.0" stroke="var(--link)" stroke-opacity=".32" stroke-width="2"/>
+    <line x1="508" y1="55" x2="529.0" y2="55.0" stroke="var(--link)" stroke-width="1.9" stroke-dasharray="6 6" class="anim-flow"/>
+    <polygon points="534,55 527.7,58.0 527.7,52.0" fill="var(--link)"/>
+  </g>
+        <g class="svg-node" style="--d:138ms">
+  <rect x="536" y="24" width="130" height="62" rx="7" fill="var(--secondary)" stroke="var(--border-hi,var(--border))" stroke-width="1"/>
+  
   <text x="601" y="51" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">4. Teste Real</text>
   <text x="601" y="67" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">Sem popups</text>
-        
-  <rect x="14" y="104" width="652" height="50" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+</g>
+        <g class="svg-node" style="--d:184ms">
+  <rect x="14" y="104" width="652" height="50" rx="7" fill="var(--secondary)" stroke="var(--border-hi,var(--border))" stroke-width="1"/>
+  
   <text x="26" y="124" font-size="11.5" font-weight="650" fill="var(--foreground)">Auditoria: Corte falsas escolhas · Corte grinding · Sombra de contato vertical em saltos 3D</text>
   
-      </svg></figure>
+</g>
+      </svg><figcaption class="diag-barra"><span class="diag-leg"><i class="diag-ponto" aria-hidden="true"></i>Ciclo de 4 tempos de ensino invisivel substituindo paredes de texto de tutorial</span><span class="diag-controles"><button type="button" class="diag-btn" data-diag-replay aria-label="Repetir animacao do diagrama">Repetir</button><button type="button" class="diag-btn" data-diag-toggle aria-pressed="false" aria-label="Pausar ou retomar movimento">Pausar</button></span></figcaption></figure>
       <h3>Mapa das seções e conceitos-chave</h3>
-      <dl class="secoes-livro"><dt><code>2.8</code> Falsas Escolhas e Outros Pecados de Design</dt><dd>Lista os grandes inimigos da escolha real: <strong>Save/Load livre</strong> (destrói consequências e estimula <em>save-scumming</em>), <strong>Grinding</strong> (recompensar repetição tediosa sem decisão no lugar de habilidade), <strong>Escolhas Dominantes/Falsas</strong> (uma opção é matematicamente superior em todo caso) e <strong>Excesso de Escolhas</strong> (40 armas quase idênticas paralisam o jogador sem criar decisões distintas).</dd><dt><code>2.9</code> Não Tome Nada como Garantido (Take Nothing for Granted)</dt><dd>Questiona convenções herdadas por inércia (ex.: por que todo RPG/roguelike precisa de 8 slots de equipamento numérico só para dar <code>+3%</code> de dano?). Se um legado não gera escolhas interessantes, remova-o!</dd><dt><code>2.10–2.11</code> Ensinar Seu Jogo &amp; Disciplinas Irmãs (Teoria dos Jogos)</dt><dd>Tutoriais longos cheios de caixas de texto entediam: ensine regras por <strong>espaços seguros, feedback imediato e progressão gradual</strong> (estilo fase 1-1 de <em>Mario</em>). Conecta design à <strong>Teoria dos Jogos</strong> (Dilema do Prisioneiro, equilíbrio de Nash, incentivos cooperar vs. trair) e psicologia.</dd></dl>
+      <dl class="secoes-livro"><dt style="--d:0ms"><code>2.8</code> Falsas Escolhas e Outros Pecados de Design</dt><dd style="--d:0ms">Lista os grandes inimigos da escolha real: <strong>Save/Load livre</strong> (destrói consequências e estimula <em>save-scumming</em>), <strong>Grinding</strong> (recompensar repetição tediosa sem decisão no lugar de habilidade), <strong>Escolhas Dominantes/Falsas</strong> (uma opção é matematicamente superior em todo caso) e <strong>Excesso de Escolhas</strong> (40 armas quase idênticas paralisam o jogador sem criar decisões distintas).</dd><dt style="--d:45ms"><code>2.9</code> Não Tome Nada como Garantido (Take Nothing for Granted)</dt><dd style="--d:45ms">Questiona convenções herdadas por inércia (ex.: por que todo RPG/roguelike precisa de 8 slots de equipamento numérico só para dar <code>+3%</code> de dano?). Se um legado não gera escolhas interessantes, remova-o!</dd><dt style="--d:90ms"><code>2.10–2.11</code> Ensinar Seu Jogo &amp; Disciplinas Irmãs (Teoria dos Jogos)</dt><dd style="--d:90ms">Tutoriais longos cheios de caixas de texto entediam: ensine regras por <strong>espaços seguros, feedback imediato e progressão gradual</strong> (estilo fase 1-1 de <em>Mario</em>). Conecta design à <strong>Teoria dos Jogos</strong> (Dilema do Prisioneiro, equilíbrio de Nash, incentivos cooperar vs. trair) e psicologia.</dd></dl>
       <h3>Arquitetura e fluxo prático</h3>
       <pre class="esquema"><code>Detector de Escolha Real (audite cada mecânica):
   1. Existe uma opção estritamente melhor sempre? ──▶ Escolha Falsa (corte ou reequilibre!)
@@ -308,8 +488,10 @@ Explosão Assimétrica: 10 classes = 55 matchups · 30 classes = 465 matchups!</
       <h3>Decisões práticas de produção</h3>
       <dl class="decisoes"><dt>Save Anywhere vs. Consequência Real?</dt><dd>Em jogos táticos/roguelikes baseados em gestão de risco, <em>save-on-exit</em> (ou checkpoints honestos) preserva a tensão das escolhas — <em>save-scumming</em> transforma risco em tedioso recarregamento.</dd><dt>Como substituir tutoriais de texto?</dt><dd>Coloque um obstáculo isolado que só pode ser vencido com a nova mecânica em segurança (sem punição fatal) e mostre o resultado claro na tela.</dd></dl>
       
-      <h3>Armadilhas clássicas em produção</h3>
-      <p>Encher o jogo de itens com <code>+1%</code> de status (falsas escolhas), premiar horas de grinding em vez de domínio ou abrir o jogo com 10 minutos de caixas de texto explicando botões.</p>
+      <div class="alerta-armadilha">
+        <h3><svg class="ex-ic ex-evitar" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4m0 4h.01M10.3 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/></svg> Armadilhas clássicas em produção</h3>
+        <p>Encher o jogo de itens com <code>+1%</code> de status (falsas escolhas), premiar horas de grinding em vez de domínio ou abrir o jogo com 10 minutos de caixas de texto explicando botões.</p>
+      </div>
       <h3>Conexões na biblioteca</h3>
       <div class="conexoes-livro">
         <div><span class="trilha-rotulo">Game Programming Patterns</span><a class="chip" href="/pt/livros/padroes#state">Cap. 7 · Estado e Máquinas de Estados</a><a class="chip" href="/pt/livros/padroes#command">Cap. 2 · Comando</a></div>
@@ -325,26 +507,55 @@ Explosão Assimétrica: 10 classes = 55 matchups · 30 classes = 465 matchups!</
   </details></section><section><h2>III · História e Crítica de Gêneros (Digitais e Tabuleiro)</h2><details id="critica-generos-digitais" data-parte="generos" data-chaves="Evolução Histórica e Crítica Estrutural dos Gêneros Digitais Historical Lineage &amp; Structural Critiques of Video Game Genres Análise de Gêneros critica generos video games historia rts tbs rpg fps luta plataforma 3d profundidade brawler corrida III · História e Crítica de Gêneros (Digitais e Tabuleiro)">
     <summary><strong>Cap. 5 · Evolução Histórica e Crítica Estrutural dos Gêneros Digitais</strong> <span>Historical Lineage & Structural Critiques of Video Game Genres · Caps. 3–4 · pp. 63–132</span></summary>
     <div class="conceito livro-conceito">
+      <div class="cap-cena" style="--capa-cor:#fbbf24;--capa-cor2:#fb923c;--capa-bg:#261d0f">
+    <div class="cap-cena-art" aria-hidden="true">
+      <svg viewBox="0 0 72 56" width="72" height="56" focusable="false">
+        <rect x="0" y="0" width="72" height="56" rx="9" fill="#261d0f"/>
+        <g>
+      <polygon points="36,8 54,18 54,38 36,48 18,38 18,18" fill="#fbbf24" fill-opacity=".18" stroke="#fbbf24" stroke-width="1.8" class="anim-float-slow"/>
+      <polygon points="36,18 45,28 36,38 27,28" fill="#fb923c" class="anim-pulse"/>
+    </g>
+      </svg>
+    </div>
+    <div class="cap-cena-info">
+      <div class="cap-cena-topo">
+        <span class="cap-cena-sigla">GDT · Cap. 5</span>
+        <span class="cap-cena-foco">Análise de Gêneros</span>
+      </div>
+      <div class="cap-medidores" aria-label="Resumo de profundidade do capitulo">
+        <div class="cap-med"><span>Conceitos <b>3</b></span><i><em style="--w:43%"></em></i></div>
+        <div class="cap-med"><span>Decisoes <b>2</b></span><i><em style="--w:33%"></em></i></div>
+        <div class="cap-med"><span>Conexoes <b>8</b></span><i><em style="--w:80%"></em></i></div>
+        
+      </div>
+    </div>
+  </div>
       <p class="livro-meta"><span class="pe g">III · História e Crítica de Gêneros (Digitais e Tabuleiro)</span> <span class="pe">Análise de Gêneros</span> <span class="mu">Caps. 3–4 · pp. 63–132</span></p>
       
       <p class="intencao">Revisa a evolução de jogos de tabuleiro antigos, cartas e gerações digitais para auditar falhas estruturais recorrentes em cada gênero moderno: Brawlers, Ação 3D, RTS, TBS, RPGs, Corrida, Luta, FPS e Plataformas.</p>
-      <h3>Diagrama visual do conceito</h3>
+      <h3><svg class="ex-ic ex-diagrama" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z"/></svg> Diagrama visual interativo do conceito</h3>
       <figure class="diagrama-svg"><svg viewBox="0 0 680 180" role="img" aria-label="Aleatoriedade de entrada antes da decisao vs. de saida depois e escala de matchups">
-        
-  <rect x="14" y="18" width="652" height="54" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.5"/>
+        <g class="svg-node hi" style="--d:0ms">
+  <rect x="14" y="18" width="652" height="54" rx="7" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.5"/>
+  <rect x="16" y="19.5" width="648" height="2.8" rx="1.4" fill="var(--link)" opacity=".85"/><circle cx="654" cy="34" r="3" fill="var(--link)" class="anim-pulse"/>
   <text x="26" y="38" font-size="11.5" font-weight="650" fill="var(--link)">INPUT RANDOMNESS (Saudavel): [Situacao Nova] -&gt; [Jogador Decide] -&gt; [Resultado Fiel]</text>
   <text x="26" y="55" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Cria dilemas ineditos em single-player (peca do Tetris, mapa roguelike, compra de carta)</text>
-        
-  <rect x="14" y="82" width="376" height="80" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+</g>
+        <g class="svg-node" style="--d:46ms">
+  <rect x="14" y="82" width="376" height="80" rx="7" fill="var(--secondary)" stroke="var(--border-hi,var(--border))" stroke-width="1"/>
+  
   <text x="26" y="102" font-size="11.5" font-weight="650" fill="var(--foreground)">OUTPUT RANDOMNESS (Arriscada)</text>
   <text x="26" y="119" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">[Bom Plano] -&gt; [Falha Aleatoria]</text><text x="26" y="134" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Pune boas jogadas -&gt; mantenha estreita!</text>
-        
-  <rect x="404" y="82" width="262" height="80" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+</g>
+        <g class="svg-node" style="--d:92ms">
+  <rect x="404" y="82" width="262" height="80" rx="7" fill="var(--secondary)" stroke="var(--border-hi,var(--border))" stroke-width="1"/>
+  
   <text x="416" y="102" font-size="11.5" font-weight="650" fill="var(--foreground)">Custo da Assimetria</text>
   <text x="416" y="119" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Matchups = N * (N + 1) / 2</text><text x="416" y="134" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">10 = 55 · 30 = 465 matchups!</text>
-      </svg></figure>
+</g>
+      </svg><figcaption class="diag-barra"><span class="diag-leg"><i class="diag-ponto" aria-hidden="true"></i>Aleatoriedade de entrada antes da decisao vs. de saida depois e escala de matchups</span><span class="diag-controles"><button type="button" class="diag-btn" data-diag-replay aria-label="Repetir animacao do diagrama">Repetir</button><button type="button" class="diag-btn" data-diag-toggle aria-pressed="false" aria-label="Pausar ou retomar movimento">Pausar</button></span></figcaption></figure>
       <h3>Mapa das seções e conceitos-chave</h3>
-      <dl class="secoes-livro"><dt><code>3.1–3.4</code> Raízes em tabuleiros, esportes, cartas e gerações digitais</dt><dd>Mostra como jogos antigos (<em>Go</em>, xadrez, cartas) evoluíram por séculos de refino de elegância, enquanto videogames explodiram em gráficos e hardware muito mais rápido do que em teoria formal de regras.</dd><dt><code>4.1–4.5</code> Ação, Estratégia e RPGs sob a lente da decisão</dt><dd><strong>Problemas comuns:</strong> excesso de conteúdo descartável, curvas de poder quebradas e dificuldade inconsistente. <strong>RTS:</strong> execução/APM frequentemente esmaga estratégia pura; <strong>TBS:</strong> mais espaço para decisão limpa; <strong>RPGs:</strong> números inflados e grinding muitas vezes substituem escolhas táticas genuínas.</dd><dt><code>4.6–4.11</code> Corrida, Luta, FPS, Plataformas e o dilema do 3D</dt><dd><strong>Luta:</strong> excelente equilíbrio entre leitura mental (<em>yomi</em>), espaço e risco-recompensa; <strong>FPS:</strong> tensão de posicionamento e informação parcial; <strong>Plataformas:</strong> ciclo puro de tensão-e-liberação no pulo — e a crítica provocadora de Burgun aos <strong>plataformas 3D</strong> (perda de precisão espacial de profundidade comparada ao 2D, exigindo sombras de contato diretas sob os pés!).</dd></dl>
+      <dl class="secoes-livro"><dt style="--d:0ms"><code>3.1–3.4</code> Raízes em tabuleiros, esportes, cartas e gerações digitais</dt><dd style="--d:0ms">Mostra como jogos antigos (<em>Go</em>, xadrez, cartas) evoluíram por séculos de refino de elegância, enquanto videogames explodiram em gráficos e hardware muito mais rápido do que em teoria formal de regras.</dd><dt style="--d:45ms"><code>4.1–4.5</code> Ação, Estratégia e RPGs sob a lente da decisão</dt><dd style="--d:45ms"><strong>Problemas comuns:</strong> excesso de conteúdo descartável, curvas de poder quebradas e dificuldade inconsistente. <strong>RTS:</strong> execução/APM frequentemente esmaga estratégia pura; <strong>TBS:</strong> mais espaço para decisão limpa; <strong>RPGs:</strong> números inflados e grinding muitas vezes substituem escolhas táticas genuínas.</dd><dt style="--d:90ms"><code>4.6–4.11</code> Corrida, Luta, FPS, Plataformas e o dilema do 3D</dt><dd style="--d:90ms"><strong>Luta:</strong> excelente equilíbrio entre leitura mental (<em>yomi</em>), espaço e risco-recompensa; <strong>FPS:</strong> tensão de posicionamento e informação parcial; <strong>Plataformas:</strong> ciclo puro de tensão-e-liberação no pulo — e a crítica provocadora de Burgun aos <strong>plataformas 3D</strong> (perda de precisão espacial de profundidade comparada ao 2D, exigindo sombras de contato diretas sob os pés!).</dd></dl>
       <h3>Arquitetura e fluxo prático</h3>
       <pre class="esquema"><code>Auditoria por Gênero (Burgun Cap. 4):
   RTS / Ação  ─▶ O jogador perde por má decisão ou por brigar com a interface/APM?
@@ -353,8 +564,10 @@ Explosão Assimétrica: 10 classes = 55 matchups · 30 classes = 465 matchups!</
       <h3>Decisões práticas de produção</h3>
       <dl class="decisoes"><dt>Como mitigar o problema de profundidade em plataformas 3D?</dt><dd>Adicione <strong>sombra de contato vertical fixa</strong> diretamente sob o personagem em todos os saltos, câmera bem enquadrada e generosidade de pouso (<em>coyote time</em>).</dd><dt>Como evitar que RPGs virem pura aritmética de grinding?</dt><dd>Limite a escala de níveis/HP e torne cada habilidade uma ferramenta situacional (posicionamento, interrupção, sinergia) em vez de números maiores.</dd></dl>
       
-      <h3>Armadilhas clássicas em produção</h3>
-      <p>Herdar todos os vícios de um gênero (grinding em RPG, câmera confusa em ação 3D, execução punitiva em RTS) sem perguntar o que realmente gera decisões divertidas.</p>
+      <div class="alerta-armadilha">
+        <h3><svg class="ex-ic ex-evitar" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4m0 4h.01M10.3 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/></svg> Armadilhas clássicas em produção</h3>
+        <p>Herdar todos os vícios de um gênero (grinding em RPG, câmera confusa em ação 3D, execução punitiva em RTS) sem perguntar o que realmente gera decisões divertidas.</p>
+      </div>
       <h3>Conexões na biblioteca</h3>
       <div class="conexoes-livro">
         <div><span class="trilha-rotulo">Game Programming Patterns</span><a class="chip" href="/pt/livros/padroes#game-loop">Cap. 9 · Laço de Jogo</a><a class="chip" href="/pt/livros/padroes#state">Cap. 7 · Estado e Máquinas de Estados</a></div>
@@ -370,40 +583,82 @@ Explosão Assimétrica: 10 classes = 55 matchups · 30 classes = 465 matchups!</
   </details><details id="critica-jogos-tabuleiro-coop" data-parte="generos" data-chaves="Lições dos Jogos de Tabuleiro: Área, Leilão, Cooperativos e Cartas Board Game Lessons: Area Control, Bidding, Co-op Quarterbacking &amp; Cards Sistemas de Mesa jogos tabuleiro board games eurogames area control leilao bidding cooperativo jogador alfa quarterbacking traidor worker placement deck building ccg III · História e Crítica de Gêneros (Digitais e Tabuleiro)">
     <summary><strong>Cap. 6 · Lições dos Jogos de Tabuleiro: Área, Leilão, Cooperativos e Cartas</strong> <span>Board Game Lessons: Area Control, Bidding, Co-op Quarterbacking & Cards · Cap. 5 · pp. 133–175</span></summary>
     <div class="conceito livro-conceito">
+      <div class="cap-cena" style="--capa-cor:#fbbf24;--capa-cor2:#fb923c;--capa-bg:#261d0f">
+    <div class="cap-cena-art" aria-hidden="true">
+      <svg viewBox="0 0 72 56" width="72" height="56" focusable="false">
+        <rect x="0" y="0" width="72" height="56" rx="9" fill="#261d0f"/>
+        <g>
+      <polygon points="36,8 54,18 54,38 36,48 18,38 18,18" fill="#fbbf24" fill-opacity=".18" stroke="#fbbf24" stroke-width="1.8" class="anim-float-slow"/>
+      <polygon points="36,18 45,28 36,38 27,28" fill="#fb923c" class="anim-pulse"/>
+    </g>
+      </svg>
+    </div>
+    <div class="cap-cena-info">
+      <div class="cap-cena-topo">
+        <span class="cap-cena-sigla">GDT · Cap. 6</span>
+        <span class="cap-cena-foco">Sistemas de Mesa</span>
+      </div>
+      <div class="cap-medidores" aria-label="Resumo de profundidade do capitulo">
+        <div class="cap-med"><span>Conceitos <b>3</b></span><i><em style="--w:43%"></em></i></div>
+        <div class="cap-med"><span>Decisoes <b>1</b></span><i><em style="--w:18%"></em></i></div>
+        <div class="cap-med"><span>Conexoes <b>5</b></span><i><em style="--w:50%"></em></i></div>
+        
+      </div>
+    </div>
+  </div>
       <p class="livro-meta"><span class="pe g">III · História e Crítica de Gêneros (Digitais e Tabuleiro)</span> <span class="pe">Sistemas de Mesa</span> <span class="mu">Cap. 5 · pp. 133–175</span></p>
       
       <p class="intencao">Extrai lições valiosíssimas do design de Eurogames e jogos de mesa para criadores digitais: controle de área, leilões, o problema do "Jogador Alfa" em jogos cooperativos, alocação de trabalhadores e deck-building.</p>
-      <h3>Diagrama visual do conceito</h3>
+      <h3><svg class="ex-ic ex-diagrama" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z"/></svg> Diagrama visual interativo do conceito</h3>
       <figure class="diagrama-svg"><svg viewBox="0 0 680 170" role="img" aria-label="Ciclo de 4 tempos de ensino invisivel substituindo paredes de texto de tutorial">
-        
-  <rect x="14" y="24" width="146" height="62" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.6"/>
+        <g class="svg-node hi" style="--d:0ms">
+  <rect x="14" y="24" width="146" height="62" rx="7" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.6"/>
+  <rect x="16" y="25.5" width="142" height="2.8" rx="1.4" fill="var(--link)" opacity=".8"/>
   <text x="87" y="51" text-anchor="middle" font-size="12" font-weight="600" fill="var(--link)">1. Espaco Seguro</text>
   <text x="87" y="67" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">Zero morte, 1 verbo</text>
-        <line x1="160" y1="55" x2="181" y2="55" stroke="var(--link)" stroke-width="1.7"/>
-  <polygon points="186,55 179.7,58.0 179.7,52.0" fill="var(--link)"/>
-        
-  <rect x="188" y="24" width="146" height="62" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+</g>
+        <g class="svg-arrow hi">
+    <line x1="160" y1="55" x2="181.0" y2="55.0" stroke="var(--link)" stroke-opacity=".32" stroke-width="2"/>
+    <line x1="160" y1="55" x2="181.0" y2="55.0" stroke="var(--link)" stroke-width="1.9" stroke-dasharray="6 6" class="anim-flow"/>
+    <polygon points="186,55 179.7,58.0 179.7,52.0" fill="var(--link)"/>
+  </g>
+        <g class="svg-node" style="--d:46ms">
+  <rect x="188" y="24" width="146" height="62" rx="7" fill="var(--secondary)" stroke="var(--border-hi,var(--border))" stroke-width="1"/>
+  
   <text x="261" y="51" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">2. Risco Leve</text>
   <text x="261" y="67" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">Praticar ritmo</text>
-        <line x1="334" y1="55" x2="355" y2="55" stroke="var(--link)" stroke-width="1.7"/>
-  <polygon points="360,55 353.7,58.0 353.7,52.0" fill="var(--link)"/>
-        
-  <rect x="362" y="24" width="146" height="62" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.6"/>
+</g>
+        <g class="svg-arrow hi">
+    <line x1="334" y1="55" x2="355.0" y2="55.0" stroke="var(--link)" stroke-opacity=".32" stroke-width="2"/>
+    <line x1="334" y1="55" x2="355.0" y2="55.0" stroke="var(--link)" stroke-width="1.9" stroke-dasharray="6 6" class="anim-flow"/>
+    <polygon points="360,55 353.7,58.0 353.7,52.0" fill="var(--link)"/>
+  </g>
+        <g class="svg-node hi" style="--d:92ms">
+  <rect x="362" y="24" width="146" height="62" rx="7" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.6"/>
+  <rect x="364" y="25.5" width="142" height="2.8" rx="1.4" fill="var(--link)" opacity=".8"/>
   <text x="435" y="51" text-anchor="middle" font-size="12" font-weight="600" fill="var(--link)">3. Combinar</text>
   <text x="435" y="67" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">Unir c/ anterior</text>
-        <line x1="508" y1="55" x2="529" y2="55" stroke="var(--link)" stroke-width="1.7"/>
-  <polygon points="534,55 527.7,58.0 527.7,52.0" fill="var(--link)"/>
-        
-  <rect x="536" y="24" width="130" height="62" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+</g>
+        <g class="svg-arrow hi">
+    <line x1="508" y1="55" x2="529.0" y2="55.0" stroke="var(--link)" stroke-opacity=".32" stroke-width="2"/>
+    <line x1="508" y1="55" x2="529.0" y2="55.0" stroke="var(--link)" stroke-width="1.9" stroke-dasharray="6 6" class="anim-flow"/>
+    <polygon points="534,55 527.7,58.0 527.7,52.0" fill="var(--link)"/>
+  </g>
+        <g class="svg-node" style="--d:138ms">
+  <rect x="536" y="24" width="130" height="62" rx="7" fill="var(--secondary)" stroke="var(--border-hi,var(--border))" stroke-width="1"/>
+  
   <text x="601" y="51" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">4. Teste Real</text>
   <text x="601" y="67" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">Sem popups</text>
-        
-  <rect x="14" y="104" width="652" height="50" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+</g>
+        <g class="svg-node" style="--d:184ms">
+  <rect x="14" y="104" width="652" height="50" rx="7" fill="var(--secondary)" stroke="var(--border-hi,var(--border))" stroke-width="1"/>
+  
   <text x="26" y="124" font-size="11.5" font-weight="650" fill="var(--foreground)">Auditoria: Corte falsas escolhas · Corte grinding · Sombra de contato vertical em saltos 3D</text>
   
-      </svg></figure>
+</g>
+      </svg><figcaption class="diag-barra"><span class="diag-leg"><i class="diag-ponto" aria-hidden="true"></i>Ciclo de 4 tempos de ensino invisivel substituindo paredes de texto de tutorial</span><span class="diag-controles"><button type="button" class="diag-btn" data-diag-replay aria-label="Repetir animacao do diagrama">Repetir</button><button type="button" class="diag-btn" data-diag-toggle aria-pressed="false" aria-label="Pausar ou retomar movimento">Pausar</button></span></figcaption></figure>
       <h3>Mapa das seções e conceitos-chave</h3>
-      <dl class="secoes-livro"><dt><code>5.1–5.3</code> Controle de Área, Leilões (Bidding) e Wargames</dt><dd><strong>Controle de área:</strong> interações ricas entre jogadores em mapa compartilhado (cuidado com efeito "kingmaker" em 3+ jogadores). <strong>Leilões:</strong> precificação dinâmica emergente (limite rodadas de lance para evitar arrasto).</dd><dt><code>5.4–5.6</code> Cooperativos (o problema do Jogador Alfa) e Worker-Placement</dt><dd>Em jogos <strong>cooperativos</strong> com informação aberta, o jogador mais experiente acaba ditando todas as jogadas do grupo (<em>Alpha Player / Quarterbacking</em>). Soluções clássicas: <strong>informação oculta</strong>, <strong>limites de comunicação</strong>, <strong>tempo real</strong> ou um <strong>traidor secreto</strong>! <strong>Worker-Placement:</strong> bloqueio indireto elegante sem combate destrutivo.</dd><dt><code>5.7</code> Jogos de Cartas, CCGs vs. Deck-Builders</dt><dd>Mostra por que o baralho padrão é um laboratório perfeito de elegância, critica o <em>pay-to-win</em> e sorte extrema em CCGs e elogia <strong>Deck-Builders</strong> (<em>Dominion</em>, <em>Puzzle Strike</em>) por transformar a construção do baralho na própria partida!</dd></dl>
+      <dl class="secoes-livro"><dt style="--d:0ms"><code>5.1–5.3</code> Controle de Área, Leilões (Bidding) e Wargames</dt><dd style="--d:0ms"><strong>Controle de área:</strong> interações ricas entre jogadores em mapa compartilhado (cuidado com efeito "kingmaker" em 3+ jogadores). <strong>Leilões:</strong> precificação dinâmica emergente (limite rodadas de lance para evitar arrasto).</dd><dt style="--d:45ms"><code>5.4–5.6</code> Cooperativos (o problema do Jogador Alfa) e Worker-Placement</dt><dd style="--d:45ms">Em jogos <strong>cooperativos</strong> com informação aberta, o jogador mais experiente acaba ditando todas as jogadas do grupo (<em>Alpha Player / Quarterbacking</em>). Soluções clássicas: <strong>informação oculta</strong>, <strong>limites de comunicação</strong>, <strong>tempo real</strong> ou um <strong>traidor secreto</strong>! <strong>Worker-Placement:</strong> bloqueio indireto elegante sem combate destrutivo.</dd><dt style="--d:90ms"><code>5.7</code> Jogos de Cartas, CCGs vs. Deck-Builders</dt><dd style="--d:90ms">Mostra por que o baralho padrão é um laboratório perfeito de elegância, critica o <em>pay-to-win</em> e sorte extrema em CCGs e elogia <strong>Deck-Builders</strong> (<em>Dominion</em>, <em>Puzzle Strike</em>) por transformar a construção do baralho na própria partida!</dd></dl>
       <h3>Arquitetura e fluxo prático</h3>
       <pre class="esquema"><code>Resolvendo o "Jogador Alfa" em Cooperativos:
   Informação 100% aberta + sem pressão ──▶ 1 jogador manda em todos (Quarterbacking)
@@ -415,8 +670,10 @@ Explosão Assimétrica: 10 classes = 55 matchups · 30 classes = 465 matchups!</
     <thead><tr><th>Família</th><th>Força central</th><th>Armadilha clássica</th><th>Contramedida</th></tr></thead>
     <tbody><tr><td>Controle de Área</td><td>Tensão espacial multi-jogador</td><td>Kingmaker (perdedor escolhe vencedor)</td><td>Pontuação oculta ou objetivos secretos</td></tr><tr><td>Leilão (Bidding)</td><td>Economia auto-balanceada pelos jogadores</td><td>Rodadas intermináveis de +1 moeda</td><td>Lance selado único ou 3–4 degraus fixos</td></tr><tr><td>Cooperativo</td><td>Camaradagem contra o sistema</td><td>Jogador Alfa (quarterbacking)</td><td>Info oculta, tempo real ou traidor oculto</td></tr><tr><td>Deck-Building</td><td>Construção do motor durante a partida</td><td>Efeito bola de neve / baralho entupido</td><td>Cartas de descarte/trashing e limites claros</td></tr></tbody>
   </table></div>
-      <h3>Armadilhas clássicas em produção</h3>
-      <p>Criar jogos cooperativos de turno onde 1 jogador resolve tudo pelos outros, ou importar sistemas de cartas puramente baseados em sorte sem mitigação tática.</p>
+      <div class="alerta-armadilha">
+        <h3><svg class="ex-ic ex-evitar" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4m0 4h.01M10.3 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/></svg> Armadilhas clássicas em produção</h3>
+        <p>Criar jogos cooperativos de turno onde 1 jogador resolve tudo pelos outros, ou importar sistemas de cartas puramente baseados em sorte sem mitigação tática.</p>
+      </div>
       <h3>Conexões na biblioteca</h3>
       <div class="conexoes-livro">
         <div><span class="trilha-rotulo">Game Programming Patterns</span><a class="chip" href="/pt/livros/padroes#type-object">Cap. 13 · Objeto de Tipo</a><a class="chip" href="/pt/livros/padroes#command">Cap. 2 · Comando</a></div>
@@ -434,4 +691,4 @@ Explosão Assimétrica: 10 classes = 55 matchups · 30 classes = 465 matchups!</
   </div>
 <footer class="mu"><p>Acesso para LLMs e Agentes: <a href="/llms.txt" data-raw>llms.txt</a> · <a href="/livros/teoria.md" data-raw>Markdown puro</a> · <a href="/pt/skills">60 Agent Skills (agentskills.io)</a>.</p></footer>
 </main>
-<script src="/comum.js"></script><script type="module" src="/livros-busca.js"></script><script type="module" src="/paleta.js"></script></body></html>
+<script src="/comum.js"></script><script type="module" src="/livros-busca.js"></script><script type="module" src="/paleta.js"></script><script type="module" src="/livros-motion.js"></script></body></html>

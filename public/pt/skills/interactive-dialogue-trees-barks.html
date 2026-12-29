@@ -83,6 +83,30 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
     <span class="mestria-passo ativo"><span class="m-num">4</span>Skill IA</span>
     <a class="mestria-passo" href="/pt/prompts#dialogo-arvore"><span class="m-num">5</span>Prompt →</a>
   </nav>
+  <div class="cap-cena" style="--capa-cor:#2dd4bf;--capa-cor2:#f472b6;--capa-bg:#102429">
+    <div class="cap-cena-art" aria-hidden="true">
+      <svg viewBox="0 0 72 56" width="72" height="56" focusable="false">
+        <rect x="0" y="0" width="72" height="56" rx="9" fill="#102429"/>
+        <g>
+      <line x1="10" y1="26" x2="62" y2="26" stroke="#2dd4bf" stroke-width="1.5" stroke-dasharray="4 3" class="anim-flow"/>
+      <polygon points="36,10 48,26 24,26" fill="#2dd4bf" fill-opacity=".45" stroke="#2dd4bf" stroke-width="1.6" class="anim-float-slow"/>
+      <polygon points="24,26 48,26 55,46 17,46" fill="#f472b6" fill-opacity=".22" stroke="#f472b6" stroke-width="1.4"/>
+    </g>
+      </svg>
+    </div>
+    <div class="cap-cena-info">
+      <div class="cap-cena-topo">
+        <span class="cap-cena-sigla">GNT · Cap. 7</span>
+        <span class="cap-cena-foco">Diálogo</span>
+      </div>
+      <div class="cap-medidores" aria-label="Resumo de profundidade do capitulo">
+        <div class="cap-med"><span>Conceitos <b>3</b></span><i><em style="--w:43%"></em></i></div>
+        <div class="cap-med"><span>Decisoes <b>2</b></span><i><em style="--w:33%"></em></i></div>
+        <div class="cap-med"><span>Conexoes <b>7</b></span><i><em style="--w:70%"></em></i></div>
+        <div class="cap-med destaque"><span>Skills IA <b>1</b></span><i><em style="--w:50%"></em></i></div>
+      </div>
+    </div>
+  </div>
 
   <div class="skill-toolbar">
     <button type="button" class="cop" data-copiar="---
@@ -161,37 +185,61 @@ Directly fixes the #1 flaw of LLM-written game dialogue: bloated, robotic walls 
   </div>
 
   <figure class="diagrama-svg"><svg viewBox="0 0 680 180" role="img" aria-label="Topologia Hub-and-Spoke de dialogo interativo junto a regras de barks ambientes">
-        
-  <rect x="14" y="62" width="110" height="48" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+        <g class="svg-node" style="--d:0ms">
+  <rect x="14" y="62" width="110" height="48" rx="7" fill="var(--secondary)" stroke="var(--border-hi,var(--border))" stroke-width="1"/>
+  
   <text x="69" y="82" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">Abertura</text>
   <text x="69" y="98" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">10-20 palavras</text>
-        <line x1="124" y1="86" x2="151" y2="86" stroke="var(--link)" stroke-width="1.7"/>
-  <polygon points="156,86 149.7,89.0 149.7,83.0" fill="var(--link)"/>
-        
-  <rect x="158" y="56" width="130" height="60" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.6"/>
+</g>
+        <g class="svg-arrow hi">
+    <line x1="124" y1="86" x2="151.0" y2="86.0" stroke="var(--link)" stroke-opacity=".32" stroke-width="2"/>
+    <line x1="124" y1="86" x2="151.0" y2="86.0" stroke="var(--link)" stroke-width="1.9" stroke-dasharray="6 6" class="anim-flow"/>
+    <polygon points="156,86 149.7,89.0 149.7,83.0" fill="var(--link)"/>
+  </g>
+        <g class="svg-node hi" style="--d:46ms">
+  <rect x="158" y="56" width="130" height="60" rx="7" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.6"/>
+  <rect x="160" y="57.5" width="126" height="2.8" rx="1.4" fill="var(--link)" opacity=".8"/>
   <text x="223" y="82" text-anchor="middle" font-size="12" font-weight="600" fill="var(--link)">HUB CENTRAL</text>
   <text x="223" y="98" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">No central seguro</text>
-        <line x1="288" y1="70" x2="339.5926001498561" y2="42.3611070625771" stroke="var(--muted-foreground)" stroke-width="1.3"/>
-  <polygon points="344,40 339.9,45.7 337.0,40.3" fill="var(--muted-foreground)"/><line x1="288" y1="86" x2="339" y2="86" stroke="var(--muted-foreground)" stroke-width="1.3"/>
-  <polygon points="344,86 337.7,89.0 337.7,83.0" fill="var(--muted-foreground)"/><line x1="288" y1="102" x2="339.5926001498561" y2="129.6388929374229" stroke="var(--link)" stroke-width="1.7"/>
-  <polygon points="344,132 337.0,131.7 339.9,126.3" fill="var(--link)"/>
-        
-  <rect x="346" y="20" width="150" height="36" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+</g>
+        <g class="svg-arrow">
+    <line x1="288" y1="70" x2="339.6" y2="42.4" stroke="var(--muted-foreground)" stroke-opacity=".55" stroke-width="1.3"/>
+    
+    <polygon points="344,40 339.9,45.7 337.0,40.3" fill="var(--muted-foreground)"/>
+  </g><g class="svg-arrow">
+    <line x1="288" y1="86" x2="339.0" y2="86.0" stroke="var(--muted-foreground)" stroke-opacity=".55" stroke-width="1.3"/>
+    
+    <polygon points="344,86 337.7,89.0 337.7,83.0" fill="var(--muted-foreground)"/>
+  </g><g class="svg-arrow hi">
+    <line x1="288" y1="102" x2="339.6" y2="129.6" stroke="var(--link)" stroke-opacity=".32" stroke-width="2"/>
+    <line x1="288" y1="102" x2="339.6" y2="129.6" stroke="var(--link)" stroke-width="1.9" stroke-dasharray="6 6" class="anim-flow"/>
+    <polygon points="344,132 337.0,131.7 339.9,126.3" fill="var(--link)"/>
+  </g>
+        <g class="svg-node" style="--d:92ms">
+  <rect x="346" y="20" width="150" height="36" rx="7" fill="var(--secondary)" stroke="var(--border-hi,var(--border))" stroke-width="1"/>
+  
   <text x="421" y="34" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">Pergunta A</text>
   <text x="421" y="50" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">Volta ao Hub</text>
-        
-  <rect x="346" y="68" width="150" height="36" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+</g>
+        <g class="svg-node" style="--d:138ms">
+  <rect x="346" y="68" width="150" height="36" rx="7" fill="var(--secondary)" stroke="var(--border-hi,var(--border))" stroke-width="1"/>
+  
   <text x="421" y="82" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">Pista B</text>
   <text x="421" y="98" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">Volta ao Hub</text>
-        
-  <rect x="346" y="116" width="150" height="38" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.6"/>
+</g>
+        <g class="svg-node hi" style="--d:184ms">
+  <rect x="346" y="116" width="150" height="38" rx="7" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.6"/>
+  <rect x="348" y="117.5" width="146" height="2.8" rx="1.4" fill="var(--link)" opacity=".8"/>
   <text x="421" y="131" text-anchor="middle" font-size="12" font-weight="600" fill="var(--link)">Decidir / Sair</text>
   <text x="421" y="147" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">Flag + Avanca</text>
-        
-  <rect x="512" y="20" width="154" height="134" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+</g>
+        <g class="svg-node" style="--d:230ms">
+  <rect x="512" y="20" width="154" height="134" rx="7" fill="var(--secondary)" stroke="var(--border-hi,var(--border))" stroke-width="1"/>
+  
   <text x="524" y="40" font-size="11.5" font-weight="650" fill="var(--foreground)">Regras Barks</text>
   <text x="524" y="57" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">3-8 palavras</text><text x="524" y="72" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">3-5 variantes</text><text x="524" y="87" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Rotulo fiel</text><text x="524" y="102" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Leia alto!</text>
-      </svg></figure>
+</g>
+      </svg><figcaption class="diag-barra"><span class="diag-leg"><i class="diag-ponto" aria-hidden="true"></i>Topologia Hub-and-Spoke de dialogo interativo junto a regras de barks ambientes</span><span class="diag-controles"><button type="button" class="diag-btn" data-diag-replay aria-label="Repetir animacao do diagrama">Repetir</button><button type="button" class="diag-btn" data-diag-toggle aria-pressed="false" aria-label="Pausar ou retomar movimento">Pausar</button></span></figcaption></figure>
 
   <div class="conceito livro-conceito">
     <h2>Descrição de ativação (frontmatter)</h2>
@@ -209,11 +257,11 @@ Directly fixes the #1 flaw of LLM-written game dialogue: bloated, robotic walls 
 
     <div class="livro-duas">
       <div>
-        <h2>Armadilhas e erros típicos de LLMs</h2>
+        <h2><svg class="ex-ic ex-evitar" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4m0 4h.01M10.3 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/></svg> Armadilhas e erros típicos de LLMs</h2>
         <ul class="skill-gotchas"><li>LLMs naturally write 90-word literary paragraphs that overflow dialogue boxes and feel tedious to click through.</li><li>Misleading paraphrase choices (clicking "Calmly disagree" and hearing the hero scream insults) infuriate players.</li><li>Triggering exposition-heavy dialogue during intense combat ensures players miss both the story and the fight.</li></ul>
       </div>
       <div>
-        <h2>Loop de validação e critério de aceite</h2>
+        <h2><svg class="ex-ic ex-verificar" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12l2 2 4-4m6 2a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg> Loop de validação e critério de aceite</h2>
         <p>Run an automated lint over dialogue JSON/CSV asserting spoken turns <code>&lt;= 28 words</code>, combat barks <code>&lt;= 10 words</code>, 0 dead-end hub nodes, and every frequent bark has <code>&gt;= 3</code> variants.</p>
         <h3>Por que importa na era de IA</h3>
         <p>Directly fixes the #1 flaw of LLM-written game dialogue: bloated, robotic walls of text.</p>
@@ -319,4 +367,4 @@ Directly fixes the #1 flaw of LLM-written game dialogue: bloated, robotic walls 
     <a href="/pt/skills/dialogue-engines-interchangeable">Motores de Diálogo por Critérios e Sistemas de Barks →</a>
   </nav>
 <footer class="mu"><p>Todas as 60 skills seguem a especificação aberta <a href="https://agentskills.io/skill-creation/best-practices" target="_blank" rel="noopener">agentskills.io</a> (licença MIT). Para LLMs e agentes: <a href="/llms.txt" data-raw>llms.txt</a> · <a href="/llms-full.txt" data-raw>llms-full.txt</a> · <a href="/skills/manifest.json" data-raw>manifest.json</a>.</p></footer>
-</main><script src="/comum.js"></script><script type="module" src="/skills-busca.js"></script><script type="module" src="/paleta.js"></script></body></html>
+</main><script src="/comum.js"></script><script type="module" src="/skills-busca.js"></script><script type="module" src="/paleta.js"></script><script type="module" src="/livros-motion.js"></script></body></html>

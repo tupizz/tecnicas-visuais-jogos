@@ -83,6 +83,31 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
     <span class="mestria-passo ativo"><span class="m-num">4</span>Skill IA</span>
     <a class="mestria-passo" href="/pt/prompts#event-queue"><span class="m-num">5</span>Prompt →</a>
   </nav>
+  <div class="cap-cena" style="--capa-cor:#60a5fa;--capa-cor2:#f59e0b;--capa-bg:#132036">
+    <div class="cap-cena-art" aria-hidden="true">
+      <svg viewBox="0 0 72 56" width="72" height="56" focusable="false">
+        <rect x="0" y="0" width="72" height="56" rx="9" fill="#132036"/>
+        <g>
+      <circle cx="22" cy="28" r="6" fill="#f59e0b" class="anim-pulse"/>
+      <path d="M33 18 A14 14 0 0 1 33 38" fill="none" stroke="#60a5fa" stroke-width="2" stroke-linecap="round" class="anim-pulse"/>
+      <path d="M42 12 A22 22 0 0 1 42 44" fill="none" stroke="#60a5fa" stroke-opacity=".7" stroke-width="2" stroke-linecap="round" class="anim-pulse-delay"/>
+      <path d="M51 8 A28 28 0 0 1 51 48" fill="none" stroke="#60a5fa" stroke-opacity=".4" stroke-width="2" stroke-linecap="round"/>
+    </g>
+      </svg>
+    </div>
+    <div class="cap-cena-info">
+      <div class="cap-cena-topo">
+        <span class="cap-cena-sigla">GPP · Cap. 15</span>
+        <span class="cap-cena-foco">Assincronia e Orçamento</span>
+      </div>
+      <div class="cap-medidores" aria-label="Resumo de profundidade do capitulo">
+        <div class="cap-med"><span>Conceitos <b>4</b></span><i><em style="--w:57%"></em></i></div>
+        <div class="cap-med"><span>Decisoes <b>4</b></span><i><em style="--w:67%"></em></i></div>
+        <div class="cap-med"><span>Conexoes <b>9</b></span><i><em style="--w:90%"></em></i></div>
+        <div class="cap-med destaque"><span>Skills IA <b>1</b></span><i><em style="--w:50%"></em></i></div>
+      </div>
+    </div>
+  </div>
 
   <div class="skill-toolbar">
     <button type="button" class="cop" data-copiar="---
@@ -169,29 +194,44 @@ A single budgeted queue prevents async AI/worker tasks from ever spiking frame p
   </div>
 
   <figure class="diagrama-svg"><svg viewBox="0 0 680 175" role="img" aria-label="Fila de Eventos em ring buffer com coalescencia e drenagem por orcamento">
-        
-  <rect x="12" y="26" width="134" height="42" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+        <g class="svg-node" style="--d:0ms">
+  <rect x="12" y="26" width="134" height="42" rx="7" fill="var(--secondary)" stroke="var(--border-hi,var(--border))" stroke-width="1"/>
+  
   <text x="79" y="43" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">Produtores</text>
   <text x="79" y="59" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">Camera / Fisica</text>
-        
-  <rect x="12" y="84" width="134" height="42" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+</g>
+        <g class="svg-node" style="--d:46ms">
+  <rect x="12" y="84" width="134" height="42" rx="7" fill="var(--secondary)" stroke="var(--border-hi,var(--border))" stroke-width="1"/>
+  
   <text x="79" y="101" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">Duplicados</text>
   <text x="79" y="117" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">Mesclados -&gt; 1x</text>
-        <line x1="146" y1="47" x2="187.45155998068483" y2="65.92353825205177" stroke="var(--link)" stroke-width="1.7"/>
-  <polygon points="192,68 185.0,68.2 187.5,62.6" fill="var(--link)"/><line x1="146" y1="105" x2="187.31002750585444" y2="89.73325070435814" stroke="var(--link)" stroke-width="1.7"/>
-  <polygon points="192,88 187.1,93.0 185.0,87.3" fill="var(--link)"/>
+</g>
+        <g class="svg-arrow hi">
+    <line x1="146" y1="47" x2="187.5" y2="65.9" stroke="var(--link)" stroke-opacity=".32" stroke-width="2"/>
+    <line x1="146" y1="47" x2="187.5" y2="65.9" stroke="var(--link)" stroke-width="1.9" stroke-dasharray="6 6" class="anim-flow"/>
+    <polygon points="192,68 185.0,68.2 187.5,62.6" fill="var(--link)"/>
+  </g><g class="svg-arrow hi">
+    <line x1="146" y1="105" x2="187.3" y2="89.7" stroke="var(--link)" stroke-opacity=".32" stroke-width="2"/>
+    <line x1="146" y1="105" x2="187.3" y2="89.7" stroke="var(--link)" stroke-width="1.9" stroke-dasharray="6 6" class="anim-flow"/>
+    <polygon points="192,88 187.1,93.0 185.0,87.3" fill="var(--link)"/>
+  </g>
         <rect x="194" y="34" width="246" height="86" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.5"/>
         <text x="317" y="54" text-anchor="middle" font-size="10.5" font-family="var(--mono)" font-weight="600" fill="var(--link)">RING BUFFER FIXO (head -&gt; tail)</text>
         <rect x="206" y="64" width="33" height="28" rx="3" fill="var(--secondary)" stroke="var(--link)"/><text x="222" y="82" text-anchor="middle" font-size="10" font-family="var(--mono)" fill="var(--foreground)">E1</text><rect x="243" y="64" width="33" height="28" rx="3" fill="var(--secondary)" stroke="var(--link)"/><text x="259" y="82" text-anchor="middle" font-size="10" font-family="var(--mono)" fill="var(--foreground)">E2</text><rect x="280" y="64" width="33" height="28" rx="3" fill="var(--secondary)" stroke="var(--link)"/><text x="296" y="82" text-anchor="middle" font-size="10" font-family="var(--mono)" fill="var(--foreground)">E3</text><rect x="317" y="64" width="33" height="28" rx="3" fill="var(--secondary)" stroke="var(--link)"/><text x="333" y="82" text-anchor="middle" font-size="10" font-family="var(--mono)" fill="var(--foreground)">E4</text><rect x="354" y="64" width="33" height="28" rx="3" fill="var(--panel)" stroke="var(--border)"/><text x="370" y="82" text-anchor="middle" font-size="10" font-family="var(--mono)" fill="var(--foreground)">--</text><rect x="391" y="64" width="33" height="28" rx="3" fill="var(--panel)" stroke="var(--border)"/><text x="407" y="82" text-anchor="middle" font-size="10" font-family="var(--mono)" fill="var(--foreground)">--</text>
         <text x="317" y="110" text-anchor="middle" font-size="10.5" font-family="var(--mono)" font-weight="600" fill="var(--muted-foreground)">0 allocs · cancela obsoletos · prioridade</text>
-        <line x1="440" y1="77" x2="477" y2="77" stroke="var(--link)" stroke-width="1.7"/>
-  <polygon points="482,77 475.7,80.0 475.7,74.0" fill="var(--link)"/>
-        
-  <rect x="484" y="34" width="184" height="86" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+        <g class="svg-arrow hi">
+    <line x1="440" y1="77" x2="477.0" y2="77.0" stroke="var(--link)" stroke-opacity=".32" stroke-width="2"/>
+    <line x1="440" y1="77" x2="477.0" y2="77.0" stroke="var(--link)" stroke-width="1.9" stroke-dasharray="6 6" class="anim-flow"/>
+    <polygon points="482,77 475.7,80.0 475.7,74.0" fill="var(--link)"/>
+  </g>
+        <g class="svg-node" style="--d:92ms">
+  <rect x="484" y="34" width="184" height="86" rx="7" fill="var(--secondary)" stroke="var(--border-hi,var(--border))" stroke-width="1"/>
+  
   <text x="496" y="54" font-size="11.5" font-weight="650" fill="var(--foreground)">Consumidor c/ Teto</text>
   <text x="496" y="71" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Drena ate ms &lt; 2.0</text><text x="496" y="86" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Limita uploads/frame</text><text x="496" y="101" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Continua no proximo</text>
+</g>
         <text x="340" y="152" text-anchor="middle" font-size="10.5" font-family="var(--mono)" font-weight="600" fill="var(--muted-foreground)">Desacopla QUANDO o trabalho surge de QUANDO o orcamento do quadro pode paga-lo</text>
-      </svg></figure>
+      </svg><figcaption class="diag-barra"><span class="diag-leg"><i class="diag-ponto" aria-hidden="true"></i>Fila de Eventos em ring buffer com coalescencia e drenagem por orcamento</span><span class="diag-controles"><button type="button" class="diag-btn" data-diag-replay aria-label="Repetir animacao do diagrama">Repetir</button><button type="button" class="diag-btn" data-diag-toggle aria-pressed="false" aria-label="Pausar ou retomar movimento">Pausar</button></span></figcaption></figure>
 
   <div class="conceito livro-conceito">
     <h2>Descrição de ativação (frontmatter)</h2>
@@ -215,11 +255,11 @@ while (queue.size &amp;&amp; spentMs &lt; 2.0 &amp;&amp; spentBytes &lt; 4_000_0
 
     <div class="livro-duas">
       <div>
-        <h2>Armadilhas e erros típicos de LLMs</h2>
+        <h2><svg class="ex-ic ex-evitar" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4m0 4h.01M10.3 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/></svg> Armadilhas e erros típicos de LLMs</h2>
         <ul class="skill-gotchas"><li>Unbounded <code>array.shift()</code> queues allocate memory and cost O(N) per pop — always use head/tail ring indices or a binary heap.</li><li>Draining the entire queue unconditionally in one frame turns async streaming back into a massive 200 ms stutter.</li><li>Failing to coalesce duplicate sounds triggers 10 identical clips in the same millisecond, causing harsh digital clipping.</li></ul>
       </div>
       <div>
-        <h2>Loop de validação e critério de aceite</h2>
+        <h2><svg class="ex-ic ex-verificar" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12l2 2 4-4m6 2a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg> Loop de validação e critério de aceite</h2>
         <p>Flood the queue with 500 rapid chunk/audio requests during camera flight and verify p99 frame time stays below target budget with zero stale work executed.</p>
         <h3>Por que importa na era de IA</h3>
         <p>A single budgeted queue prevents async AI/worker tasks from ever spiking frame pacing.</p>
@@ -333,4 +373,4 @@ A single budgeted queue prevents async AI/worker tasks from ever spiking frame p
     <a href="/pt/skills/service-locator-testability">Service Locator, Decoradores e Serviços Nulos →</a>
   </nav>
 <footer class="mu"><p>Todas as 60 skills seguem a especificação aberta <a href="https://agentskills.io/skill-creation/best-practices" target="_blank" rel="noopener">agentskills.io</a> (licença MIT). Para LLMs e agentes: <a href="/llms.txt" data-raw>llms.txt</a> · <a href="/llms-full.txt" data-raw>llms-full.txt</a> · <a href="/skills/manifest.json" data-raw>manifest.json</a>.</p></footer>
-</main><script src="/comum.js"></script><script type="module" src="/skills-busca.js"></script><script type="module" src="/paleta.js"></script></body></html>
+</main><script src="/comum.js"></script><script type="module" src="/skills-busca.js"></script><script type="module" src="/paleta.js"></script><script type="module" src="/livros-motion.js"></script></body></html>

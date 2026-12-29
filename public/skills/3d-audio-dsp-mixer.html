@@ -83,6 +83,31 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
     <span class="mestria-passo ativo"><span class="m-num">4</span>AI Skill</span>
     <a class="mestria-passo" href="/prompts#event-queue"><span class="m-num">5</span>Prompt →</a>
   </nav>
+  <div class="cap-cena" style="--capa-cor:#38bdf8;--capa-cor2:#818cf8;--capa-bg:#102033">
+    <div class="cap-cena-art" aria-hidden="true">
+      <svg viewBox="0 0 72 56" width="72" height="56" focusable="false">
+        <rect x="0" y="0" width="72" height="56" rx="9" fill="#102033"/>
+        <g>
+      <circle cx="22" cy="28" r="6" fill="#818cf8" class="anim-pulse"/>
+      <path d="M33 18 A14 14 0 0 1 33 38" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" class="anim-pulse"/>
+      <path d="M42 12 A22 22 0 0 1 42 44" fill="none" stroke="#38bdf8" stroke-opacity=".7" stroke-width="2" stroke-linecap="round" class="anim-pulse-delay"/>
+      <path d="M51 8 A28 28 0 0 1 51 48" fill="none" stroke="#38bdf8" stroke-opacity=".4" stroke-width="2" stroke-linecap="round"/>
+    </g>
+      </svg>
+    </div>
+    <div class="cap-cena-info">
+      <div class="cap-cena-topo">
+        <span class="cap-cena-sigla">GEA · Ch. 13</span>
+        <span class="cap-cena-foco">Audio</span>
+      </div>
+      <div class="cap-medidores" aria-label="Chapter study depth breakdown">
+        <div class="cap-med"><span>Concepts <b>8</b></span><i><em style="--w:100%"></em></i></div>
+        <div class="cap-med"><span>Decisions <b>3</b></span><i><em style="--w:50%"></em></i></div>
+        <div class="cap-med"><span>Cross-links <b>6</b></span><i><em style="--w:60%"></em></i></div>
+        <div class="cap-med destaque"><span>AI Skills <b>1</b></span><i><em style="--w:50%"></em></i></div>
+      </div>
+    </div>
+  </div>
 
   <div class="skill-toolbar">
     <button type="button" class="cop" data-copiar="---
@@ -161,45 +186,77 @@ Turns flat, annoying AI-generated sound effects into polished spatial soundscape
   </div>
 
   <figure class="diagrama-svg"><svg viewBox="0 0 680 175" role="img" aria-label="3D audio engine architecture from virtual voices through submix buses to master limiter">
-        
-  <rect x="12" y="24" width="146" height="48" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+        <g class="svg-node" style="--d:0ms">
+  <rect x="12" y="24" width="146" height="48" rx="7" fill="var(--secondary)" stroke="var(--border-hi,var(--border))" stroke-width="1"/>
+  
   <text x="85" y="44" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">3D Sources</text>
   <text x="85" y="60" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">HRTF · Occlusion</text>
-        
-  <rect x="12" y="84" width="146" height="48" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.6"/>
+</g>
+        <g class="svg-node hi" style="--d:46ms">
+  <rect x="12" y="84" width="146" height="48" rx="7" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.6"/>
+  <rect x="14" y="85.5" width="142" height="2.8" rx="1.4" fill="var(--link)" opacity=".8"/>
   <text x="85" y="104" text-anchor="middle" font-size="12" font-weight="600" fill="var(--link)">Voice Stealing</text>
   <text x="85" y="120" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">Virtual -&gt; Physical</text>
-        <line x1="158" y1="48" x2="201.3846153846154" y2="66.07692307692308" stroke="var(--link)" stroke-width="1.7"/>
-  <polygon points="206,68 199.0,68.4 201.4,62.8" fill="var(--link)"/><line x1="158" y1="108" x2="201.3846153846154" y2="89.92307692307692" stroke="var(--link)" stroke-width="1.7"/>
-  <polygon points="206,88 201.4,93.2 199.0,87.6" fill="var(--link)"/>
-        
-  <rect x="208" y="20" width="140" height="34" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+</g>
+        <g class="svg-arrow hi">
+    <line x1="158" y1="48" x2="201.4" y2="66.1" stroke="var(--link)" stroke-opacity=".32" stroke-width="2"/>
+    <line x1="158" y1="48" x2="201.4" y2="66.1" stroke="var(--link)" stroke-width="1.9" stroke-dasharray="6 6" class="anim-flow"/>
+    <polygon points="206,68 199.0,68.4 201.4,62.8" fill="var(--link)"/>
+  </g><g class="svg-arrow hi">
+    <line x1="158" y1="108" x2="201.4" y2="89.9" stroke="var(--link)" stroke-opacity=".32" stroke-width="2"/>
+    <line x1="158" y1="108" x2="201.4" y2="89.9" stroke="var(--link)" stroke-width="1.9" stroke-dasharray="6 6" class="anim-flow"/>
+    <polygon points="206,88 201.4,93.2 199.0,87.6" fill="var(--link)"/>
+  </g>
+        <g class="svg-node" style="--d:92ms">
+  <rect x="208" y="20" width="140" height="34" rx="7" fill="var(--secondary)" stroke="var(--border-hi,var(--border))" stroke-width="1"/>
+  
   <text x="278" y="33" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">SFX Bus</text>
   <text x="278" y="49" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">Pitch +/-4% var</text>
-        
-  <rect x="208" y="62" width="140" height="34" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+</g>
+        <g class="svg-node" style="--d:138ms">
+  <rect x="208" y="62" width="140" height="34" rx="7" fill="var(--secondary)" stroke="var(--border-hi,var(--border))" stroke-width="1"/>
+  
   <text x="278" y="75" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">Ambience Bus</text>
   <text x="278" y="91" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">Reverb zones</text>
-        
-  <rect x="208" y="104" width="140" height="34" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+</g>
+        <g class="svg-node" style="--d:184ms">
+  <rect x="208" y="104" width="140" height="34" rx="7" fill="var(--secondary)" stroke="var(--border-hi,var(--border))" stroke-width="1"/>
+  
   <text x="278" y="117" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">Dialog / Music</text>
   <text x="278" y="133" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">Sidechain duck</text>
-        <line x1="348" y1="37" x2="399.76000847997454" y2="69.3500052999841" stroke="var(--link)" stroke-width="1.7"/>
-  <polygon points="404,72 397.0,71.2 400.3,66.1" fill="var(--link)"/><line x1="348" y1="79" x2="399" y2="79" stroke="var(--link)" stroke-width="1.7"/>
-  <polygon points="404,79 397.7,82.0 397.7,76.0" fill="var(--link)"/><line x1="348" y1="121" x2="399.76000847997454" y2="88.6499947000159" stroke="var(--link)" stroke-width="1.7"/>
-  <polygon points="404,86 400.3,91.9 397.0,86.8" fill="var(--link)"/>
-        
-  <rect x="406" y="44" width="134" height="70" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.6"/>
+</g>
+        <g class="svg-arrow hi">
+    <line x1="348" y1="37" x2="399.8" y2="69.4" stroke="var(--link)" stroke-opacity=".32" stroke-width="2"/>
+    <line x1="348" y1="37" x2="399.8" y2="69.4" stroke="var(--link)" stroke-width="1.9" stroke-dasharray="6 6" class="anim-flow"/>
+    <polygon points="404,72 397.0,71.2 400.3,66.1" fill="var(--link)"/>
+  </g><g class="svg-arrow hi">
+    <line x1="348" y1="79" x2="399.0" y2="79.0" stroke="var(--link)" stroke-opacity=".32" stroke-width="2"/>
+    <line x1="348" y1="79" x2="399.0" y2="79.0" stroke="var(--link)" stroke-width="1.9" stroke-dasharray="6 6" class="anim-flow"/>
+    <polygon points="404,79 397.7,82.0 397.7,76.0" fill="var(--link)"/>
+  </g><g class="svg-arrow hi">
+    <line x1="348" y1="121" x2="399.8" y2="88.6" stroke="var(--link)" stroke-opacity=".32" stroke-width="2"/>
+    <line x1="348" y1="121" x2="399.8" y2="88.6" stroke="var(--link)" stroke-width="1.9" stroke-dasharray="6 6" class="anim-flow"/>
+    <polygon points="404,86 400.3,91.9 397.0,86.8" fill="var(--link)"/>
+  </g>
+        <g class="svg-node hi" style="--d:230ms">
+  <rect x="406" y="44" width="134" height="70" rx="7" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.6"/>
+  <rect x="408" y="45.5" width="130" height="2.8" rx="1.4" fill="var(--link)" opacity=".8"/>
   <text x="473" y="75" text-anchor="middle" font-size="12" font-weight="600" fill="var(--link)">Master Mixer</text>
   <text x="473" y="91" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">Brickwall Limiter</text>
-        <line x1="540" y1="79" x2="565" y2="79" stroke="var(--link)" stroke-width="1.7"/>
-  <polygon points="570,79 563.7,82.0 563.7,76.0" fill="var(--link)"/>
-        
-  <rect x="572" y="44" width="96" height="70" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+</g>
+        <g class="svg-arrow hi">
+    <line x1="540" y1="79" x2="565.0" y2="79.0" stroke="var(--link)" stroke-opacity=".32" stroke-width="2"/>
+    <line x1="540" y1="79" x2="565.0" y2="79.0" stroke="var(--link)" stroke-width="1.9" stroke-dasharray="6 6" class="anim-flow"/>
+    <polygon points="570,79 563.7,82.0 563.7,76.0" fill="var(--link)"/>
+  </g>
+        <g class="svg-node" style="--d:276ms">
+  <rect x="572" y="44" width="96" height="70" rx="7" fill="var(--secondary)" stroke="var(--border-hi,var(--border))" stroke-width="1"/>
+  
   <text x="620" y="75" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">Output</text>
   <text x="620" y="91" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">WebAudio</text>
+</g>
         <text x="340" y="160" text-anchor="middle" font-size="10.5" font-family="var(--mono)" font-weight="600" fill="var(--muted-foreground)">Short clips decoded in RAM (0 ms latency) · Long tracks streamed · Unlock on user gesture</text>
-      </svg></figure>
+      </svg><figcaption class="diag-barra"><span class="diag-leg"><i class="diag-ponto" aria-hidden="true"></i>3D audio engine architecture from virtual voices through submix buses to master limiter</span><span class="diag-controles"><button type="button" class="diag-btn" data-diag-replay aria-label="Replay diagram animation">Replay</button><button type="button" class="diag-btn" data-diag-toggle aria-pressed="false" aria-label="Pause or resume motion">Pause</button></span></figcaption></figure>
 
   <div class="conceito livro-conceito">
     <h2>Trigger description (frontmatter)</h2>
@@ -217,11 +274,11 @@ Turns flat, annoying AI-generated sound effects into polished spatial soundscape
 
     <div class="livro-duas">
       <div>
-        <h2>Gotchas & LLM anti-patterns</h2>
+        <h2><svg class="ex-ic ex-evitar" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4m0 4h.01M10.3 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/></svg> Gotchas & LLM anti-patterns</h2>
         <ul class="skill-gotchas"><li>Triggering 15 simultaneous collision clips in the same millisecond causes harsh clipping/distortion without coalescing and a master limiter.</li><li>Playing one identical footstep WAV repeatedly produces the robotic "machine-gun effect" — vary pitch (+/-4%) and alternate 3-4 takes.</li><li>Creating a new <code>AudioContext</code> per sound hits browser context limits (~6) and crashes audio silently.</li></ul>
       </div>
       <div>
-        <h2>Validation loop & acceptance gate</h2>
+        <h2><svg class="ex-ic ex-verificar" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12l2 2 4-4m6 2a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg> Validation loop & acceptance gate</h2>
         <p>Fire 50 rapid simultaneous audio triggers and confirm active physical voices stay <code>&lt;= cap</code>, output never clips (<code>&lt;= 0 dBFS</code>), and iOS Safari unlocks cleanly on first tap.</p>
         <h3>Why it matters in the AI era</h3>
         <p>Turns flat, annoying AI-generated sound effects into polished spatial soundscapes in under 150 lines of WebAudio.</p>
@@ -327,4 +384,4 @@ Turns flat, annoying AI-generated sound effects into polished spatial soundscape
     <a href="/skills/world-chunks-data-driven">World Chunk Anatomy &amp; Tool-vs-Runtime Data Schemas →</a>
   </nav>
 <footer class="mu"><p>All 60 skills follow the open <a href="https://agentskills.io/skill-creation/best-practices" target="_blank" rel="noopener">agentskills.io</a> specification (MIT license). For LLMs &amp; crawlers: <a href="/llms.txt" data-raw>llms.txt</a> · <a href="/llms-full.txt" data-raw>llms-full.txt</a> · <a href="/skills/manifest.json" data-raw>manifest.json</a>.</p></footer>
-</main><script src="/comum.js"></script><script type="module" src="/skills-busca.js"></script><script type="module" src="/paleta.js"></script></body></html>
+</main><script src="/comum.js"></script><script type="module" src="/skills-busca.js"></script><script type="module" src="/paleta.js"></script><script type="module" src="/livros-motion.js"></script></body></html>

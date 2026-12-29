@@ -83,6 +83,30 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
     <span class="mestria-passo ativo"><span class="m-num">4</span>AI Skill</span>
     <a class="mestria-passo" href="/prompts#desacoplar"><span class="m-num">5</span>Prompt →</a>
   </nav>
+  <div class="cap-cena" style="--capa-cor:#60a5fa;--capa-cor2:#f59e0b;--capa-bg:#132036">
+    <div class="cap-cena-art" aria-hidden="true">
+      <svg viewBox="0 0 72 56" width="72" height="56" focusable="false">
+        <rect x="0" y="0" width="72" height="56" rx="9" fill="#132036"/>
+        <g>
+    <rect x="12" y="12" width="20" height="14" rx="3" fill="#60a5fa" fill-opacity=".28" stroke="#60a5fa" stroke-width="1.5"/>
+    <rect x="40" y="30" width="20" height="14" rx="3" fill="#f59e0b" fill-opacity=".28" stroke="#f59e0b" stroke-width="1.5" class="anim-pulse"/>
+    <path d="M32 19 H50 V30" fill="none" stroke="#60a5fa" stroke-width="1.7" stroke-dasharray="4 3" class="anim-flow"/>
+  </g>
+      </svg>
+    </div>
+    <div class="cap-cena-info">
+      <div class="cap-cena-topo">
+        <span class="cap-cena-sigla">GPP · Ch. 12</span>
+        <span class="cap-cena-foco">Behavior</span>
+      </div>
+      <div class="cap-medidores" aria-label="Chapter study depth breakdown">
+        <div class="cap-med"><span>Concepts <b>4</b></span><i><em style="--w:57%"></em></i></div>
+        <div class="cap-med"><span>Decisions <b>2</b></span><i><em style="--w:33%"></em></i></div>
+        <div class="cap-med"><span>Cross-links <b>6</b></span><i><em style="--w:60%"></em></i></div>
+        <div class="cap-med destaque"><span>AI Skills <b>1</b></span><i><em style="--w:50%"></em></i></div>
+      </div>
+    </div>
+  </div>
 
   <div class="skill-toolbar">
     <button type="button" class="cop" data-copiar="---
@@ -167,33 +191,55 @@ Restricting an LLM to 15 clean sandbox verbs dramatically boosts generation accu
   </div>
 
   <figure class="diagrama-svg"><svg viewBox="0 0 680 175" role="img" aria-label="Subclass Sandbox isolating gameplay behaviors behind protected engine primitives">
-        
-  <rect x="14" y="22" width="152" height="40" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+        <g class="svg-node" style="--d:0ms">
+  <rect x="14" y="22" width="152" height="40" rx="7" fill="var(--secondary)" stroke="var(--border-hi,var(--border))" stroke-width="1"/>
+  
   <text x="90" y="38" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">Behavior A</text>
   <text x="90" y="54" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">Calls sandbox only</text>
-        
-  <rect x="14" y="70" width="152" height="40" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+</g>
+        <g class="svg-node" style="--d:46ms">
+  <rect x="14" y="70" width="152" height="40" rx="7" fill="var(--secondary)" stroke="var(--border-hi,var(--border))" stroke-width="1"/>
+  
   <text x="90" y="86" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">Behavior B</text>
   <text x="90" y="102" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">Zero engine imports</text>
-        
-  <rect x="14" y="118" width="152" height="40" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+</g>
+        <g class="svg-node" style="--d:92ms">
+  <rect x="14" y="118" width="152" height="40" rx="7" fill="var(--secondary)" stroke="var(--border-hi,var(--border))" stroke-width="1"/>
+  
   <text x="90" y="134" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">LLM / Mod Script</text>
   <text x="90" y="150" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">Narrow safe surface</text>
-        <line x1="166" y1="42" x2="217.79410762311724" y2="75.2962120434325" stroke="var(--link)" stroke-width="1.7"/>
-  <polygon points="222,78 215.1,77.2 218.3,72.0" fill="var(--link)"/><line x1="166" y1="90" x2="217" y2="90" stroke="var(--link)" stroke-width="1.7"/>
-  <polygon points="222,90 215.7,93.0 215.7,87.0" fill="var(--link)"/><line x1="166" y1="138" x2="217.79410762311724" y2="104.7037879565675" stroke="var(--link)" stroke-width="1.7"/>
-  <polygon points="222,102 218.3,108.0 215.1,102.8" fill="var(--link)"/>
-        
-  <rect x="224" y="28" width="222" height="124" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.5"/>
+</g>
+        <g class="svg-arrow hi">
+    <line x1="166" y1="42" x2="217.8" y2="75.3" stroke="var(--link)" stroke-opacity=".32" stroke-width="2"/>
+    <line x1="166" y1="42" x2="217.8" y2="75.3" stroke="var(--link)" stroke-width="1.9" stroke-dasharray="6 6" class="anim-flow"/>
+    <polygon points="222,78 215.1,77.2 218.3,72.0" fill="var(--link)"/>
+  </g><g class="svg-arrow hi">
+    <line x1="166" y1="90" x2="217.0" y2="90.0" stroke="var(--link)" stroke-opacity=".32" stroke-width="2"/>
+    <line x1="166" y1="90" x2="217.0" y2="90.0" stroke="var(--link)" stroke-width="1.9" stroke-dasharray="6 6" class="anim-flow"/>
+    <polygon points="222,90 215.7,93.0 215.7,87.0" fill="var(--link)"/>
+  </g><g class="svg-arrow hi">
+    <line x1="166" y1="138" x2="217.8" y2="104.7" stroke="var(--link)" stroke-opacity=".32" stroke-width="2"/>
+    <line x1="166" y1="138" x2="217.8" y2="104.7" stroke="var(--link)" stroke-width="1.9" stroke-dasharray="6 6" class="anim-flow"/>
+    <polygon points="222,102 218.3,108.0 215.1,102.8" fill="var(--link)"/>
+  </g>
+        <g class="svg-node hi" style="--d:138ms">
+  <rect x="224" y="28" width="222" height="124" rx="7" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.5"/>
+  <rect x="226" y="29.5" width="218" height="2.8" rx="1.4" fill="var(--link)" opacity=".85"/><circle cx="434" cy="44" r="3" fill="var(--link)" class="anim-pulse"/>
   <text x="236" y="48" font-size="11.5" font-weight="650" fill="var(--link)">Sandbox Base (12-20 Verbs)</text>
   <text x="236" y="65" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">moveTo() · spawnPooled()</text><text x="236" y="80" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">playSound() · emitVfx()</text><text x="236" y="95" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">queryRadius() · pushEvent()</text><text x="236" y="110" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">All engine coupling lives here</text>
-        <line x1="446" y1="90" x2="481" y2="90" stroke="var(--link)" stroke-width="1.7"/>
-  <polygon points="486,90 479.7,93.0 479.7,87.0" fill="var(--link)"/>
-        
-  <rect x="488" y="34" width="178" height="112" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+</g>
+        <g class="svg-arrow hi">
+    <line x1="446" y1="90" x2="481.0" y2="90.0" stroke="var(--link)" stroke-opacity=".32" stroke-width="2"/>
+    <line x1="446" y1="90" x2="481.0" y2="90.0" stroke="var(--link)" stroke-width="1.9" stroke-dasharray="6 6" class="anim-flow"/>
+    <polygon points="486,90 479.7,93.0 479.7,87.0" fill="var(--link)"/>
+  </g>
+        <g class="svg-node" style="--d:184ms">
+  <rect x="488" y="34" width="178" height="112" rx="7" fill="var(--secondary)" stroke="var(--border-hi,var(--border))" stroke-width="1"/>
+  
   <text x="577" y="86" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">Engine Subsystems</text>
   <text x="577" y="102" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">Audio, Physics, VFX, Pools</text>
-      </svg></figure>
+</g>
+      </svg><figcaption class="diag-barra"><span class="diag-leg"><i class="diag-ponto" aria-hidden="true"></i>Subclass Sandbox isolating gameplay behaviors behind protected engine primitives</span><span class="diag-controles"><button type="button" class="diag-btn" data-diag-replay aria-label="Replay diagram animation">Replay</button><button type="button" class="diag-btn" data-diag-toggle aria-pressed="false" aria-label="Pause or resume motion">Pause</button></span></figcaption></figure>
 
   <div class="conceito livro-conceito">
     <h2>Trigger description (frontmatter)</h2>
@@ -216,11 +262,11 @@ interface GameplaySandbox {
 
     <div class="livro-duas">
       <div>
-        <h2>Gotchas & LLM anti-patterns</h2>
+        <h2><svg class="ex-ic ex-evitar" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4m0 4h.01M10.3 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/></svg> Gotchas & LLM anti-patterns</h2>
         <ul class="skill-gotchas"><li>Adding "just one more helper" until the sandbox base class becomes a 3,000-line God Object that triggers full rebuilds on every tweak.</li><li>Passing raw engine handles (<code>WebGLRenderer</code>, <code>Scene</code>) through the sandbox leaks coupling back into every gameplay script.</li><li>Missing unit conventions (degrees vs. radians, ms vs. seconds) causes subtle bugs in LLM-generated behaviors.</li></ul>
       </div>
       <div>
-        <h2>Validation loop & acceptance gate</h2>
+        <h2><svg class="ex-ic ex-verificar" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12l2 2 4-4m6 2a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg> Validation loop & acceptance gate</h2>
         <p>Verify behavior modules import only the sandbox contract (zero direct engine/renderer imports) and run cleanly against a mock sandbox in unit tests.</p>
         <h3>Why it matters in the AI era</h3>
         <p>Restricting an LLM to 15 clean sandbox verbs dramatically boosts generation accuracy and makes hot-reloading gameplay trivial.</p>
@@ -332,4 +378,4 @@ Restricting an LLM to 15 clean sandbox verbs dramatically boosts generation accu
     <a href="/skills/type-object-archetypes">Type Object Data-Driven Archetypes →</a>
   </nav>
 <footer class="mu"><p>All 60 skills follow the open <a href="https://agentskills.io/skill-creation/best-practices" target="_blank" rel="noopener">agentskills.io</a> specification (MIT license). For LLMs &amp; crawlers: <a href="/llms.txt" data-raw>llms.txt</a> · <a href="/llms-full.txt" data-raw>llms-full.txt</a> · <a href="/skills/manifest.json" data-raw>manifest.json</a>.</p></footer>
-</main><script src="/comum.js"></script><script type="module" src="/skills-busca.js"></script><script type="module" src="/paleta.js"></script></body></html>
+</main><script src="/comum.js"></script><script type="module" src="/skills-busca.js"></script><script type="module" src="/paleta.js"></script><script type="module" src="/livros-motion.js"></script></body></html>

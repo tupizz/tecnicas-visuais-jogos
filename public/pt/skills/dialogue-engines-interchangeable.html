@@ -83,6 +83,32 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
     <span class="mestria-passo ativo"><span class="m-num">4</span>Skill IA</span>
     <a class="mestria-passo" href="/pt/prompts#dialogo-arvore"><span class="m-num">5</span>Prompt →</a>
   </nav>
+  <div class="cap-cena" style="--capa-cor:#a78bfa;--capa-cor2:#fb7185;--capa-bg:#1d1730">
+    <div class="cap-cena-art" aria-hidden="true">
+      <svg viewBox="0 0 72 56" width="72" height="56" focusable="false">
+        <rect x="0" y="0" width="72" height="56" rx="9" fill="#1d1730"/>
+        <g>
+      <rect x="12" y="22" width="12" height="24" rx="1.5" fill="#a78bfa" fill-opacity=".28" stroke="#a78bfa" stroke-width="1.4"/>
+      <rect x="28" y="12" width="16" height="34" rx="1.5" fill="#a78bfa" fill-opacity=".35" stroke="#a78bfa" stroke-width="1.5"/>
+      <rect x="48" y="20" width="12" height="26" rx="1.5" fill="#a78bfa" fill-opacity=".25" stroke="#a78bfa" stroke-width="1.4"/>
+      <rect x="33" y="18" width="5" height="5" rx="1" fill="#fb7185" class="anim-pulse"/>
+      <path d="M10 46 Q36 32 62 40" fill="none" stroke="#fbbf24" stroke-width="2" stroke-dasharray="5 3" class="anim-flow"/>
+    </g>
+      </svg>
+    </div>
+    <div class="cap-cena-info">
+      <div class="cap-cena-topo">
+        <span class="cap-cena-sigla">GWR · Cap. 6</span>
+        <span class="cap-cena-foco">Sistemas de Diálogo</span>
+      </div>
+      <div class="cap-medidores" aria-label="Resumo de profundidade do capitulo">
+        <div class="cap-med"><span>Conceitos <b>3</b></span><i><em style="--w:43%"></em></i></div>
+        <div class="cap-med"><span>Decisoes <b>1</b></span><i><em style="--w:18%"></em></i></div>
+        <div class="cap-med"><span>Conexoes <b>8</b></span><i><em style="--w:80%"></em></i></div>
+        <div class="cap-med destaque"><span>Skills IA <b>1</b></span><i><em style="--w:50%"></em></i></div>
+      </div>
+    </div>
+  </div>
 
   <div class="skill-toolbar">
     <button type="button" class="cop" data-copiar="---
@@ -163,24 +189,36 @@ Gives games Left 4 Dead / Hades-level reactive dialogue using tiny deterministic
   </div>
 
   <figure class="diagrama-svg"><svg viewBox="0 0 680 180" role="img" aria-label="Motor de dialogo por criterios com especificidade, exclusividade de ator e TTL">
-        
-  <rect x="14" y="22" width="160" height="120" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+        <g class="svg-node" style="--d:0ms">
+  <rect x="14" y="22" width="160" height="120" rx="7" fill="var(--secondary)" stroke="var(--border-hi,var(--border))" stroke-width="1"/>
+  
   <text x="26" y="42" font-size="11.5" font-weight="650" fill="var(--foreground)">1. Evento Jogo</text>
   <text x="26" y="59" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">event: combat_hit</text><text x="26" y="74" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">weather: rain</text><text x="26" y="89" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">hpPct: 28</text><text x="26" y="104" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">enemy: boss</text>
-        <line x1="174" y1="82" x2="197" y2="82" stroke="var(--link)" stroke-width="1.7"/>
-  <polygon points="202,82 195.7,85.0 195.7,79.0" fill="var(--link)"/>
-        
-  <rect x="204" y="22" width="220" height="120" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.5"/>
+</g>
+        <g class="svg-arrow hi">
+    <line x1="174" y1="82" x2="197.0" y2="82.0" stroke="var(--link)" stroke-opacity=".32" stroke-width="2"/>
+    <line x1="174" y1="82" x2="197.0" y2="82.0" stroke="var(--link)" stroke-width="1.9" stroke-dasharray="6 6" class="anim-flow"/>
+    <polygon points="202,82 195.7,85.0 195.7,79.0" fill="var(--link)"/>
+  </g>
+        <g class="svg-node hi" style="--d:46ms">
+  <rect x="204" y="22" width="220" height="120" rx="7" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.5"/>
+  <rect x="206" y="23.5" width="216" height="2.8" rx="1.4" fill="var(--link)" opacity=".85"/><circle cx="412" cy="38" r="3" fill="var(--link)" class="anim-pulse"/>
   <text x="216" y="42" font-size="11.5" font-weight="650" fill="var(--link)">2. Pontuador Regras</text>
   <text x="216" y="59" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Conta fatos -&gt; pontuacao</text><text x="216" y="74" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Mais especifica vence!</text><text x="216" y="89" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Pula linhas em cooldown</text><text x="216" y="104" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Descarta &gt; 1.5s TTL</text>
-        <line x1="424" y1="82" x2="447" y2="82" stroke="var(--link)" stroke-width="1.7"/>
-  <polygon points="452,82 445.7,85.0 445.7,79.0" fill="var(--link)"/>
-        
-  <rect x="454" y="22" width="212" height="120" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.5"/>
+</g>
+        <g class="svg-arrow hi">
+    <line x1="424" y1="82" x2="447.0" y2="82.0" stroke="var(--link)" stroke-opacity=".32" stroke-width="2"/>
+    <line x1="424" y1="82" x2="447.0" y2="82.0" stroke="var(--link)" stroke-width="1.9" stroke-dasharray="6 6" class="anim-flow"/>
+    <polygon points="452,82 445.7,85.0 445.7,79.0" fill="var(--link)"/>
+  </g>
+        <g class="svg-node hi" style="--d:92ms">
+  <rect x="454" y="22" width="212" height="120" rx="7" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.5"/>
+  <rect x="456" y="23.5" width="208" height="2.8" rx="1.4" fill="var(--link)" opacity=".85"/><circle cx="654" cy="38" r="3" fill="var(--link)" class="anim-pulse"/>
   <text x="466" y="42" font-size="11.5" font-weight="650" fill="var(--link)">3. Arbitro de Voz</text>
   <text x="466" y="59" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">1 linha / ator max</text><text x="466" y="74" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Historia &gt; Luta &gt; Idle</text><text x="466" y="89" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Interrompe e retoma</text><text x="466" y="104" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Marca como usada</text>
+</g>
         <text x="340" y="164" text-anchor="middle" font-size="10.5" font-family="var(--mono)" font-weight="600" fill="var(--muted-foreground)">Adams e Bateman (GW2 Caps. 13-14): zero sobreposicao, zero alerta atrasado</text>
-      </svg></figure>
+      </svg><figcaption class="diag-barra"><span class="diag-leg"><i class="diag-ponto" aria-hidden="true"></i>Motor de dialogo por criterios com especificidade, exclusividade de ator e TTL</span><span class="diag-controles"><button type="button" class="diag-btn" data-diag-replay aria-label="Repetir animacao do diagrama">Repetir</button><button type="button" class="diag-btn" data-diag-toggle aria-pressed="false" aria-label="Pausar ou retomar movimento">Pausar</button></span></figcaption></figure>
 
   <div class="conceito livro-conceito">
     <h2>Descrição de ativação (frontmatter)</h2>
@@ -200,11 +238,11 @@ Gives games Left 4 Dead / Hades-level reactive dialogue using tiny deterministic
 
     <div class="livro-duas">
       <div>
-        <h2>Armadilhas e erros típicos de LLMs</h2>
+        <h2><svg class="ex-ic ex-evitar" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4m0 4h.01M10.3 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/></svg> Armadilhas e erros típicos de LLMs</h2>
         <ul class="skill-gotchas"><li>Firing a queued "Watch out, grenade!" bark 6 seconds after the explosion makes AI companions sound broken.</li><li>Selecting barks purely at random without specificity scoring wastes handcrafted reactive context lines.</li><li>Concatenating recorded voice clips across different mic setups or vocal inflections creates robotic "Frankenstein" speech.</li></ul>
       </div>
       <div>
-        <h2>Loop de validação e critério de aceite</h2>
+        <h2><svg class="ex-ic ex-verificar" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12l2 2 4-4m6 2a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg> Loop de validação e critério de aceite</h2>
         <p>Simulate 100 rapid mixed game events and assert: 0 overlapping lines per speaker, 0 expired stale barks (<code>age &gt; ttlMs</code>), highest-specificity line always wins, and no line repeats within cooldown.</p>
         <h3>Por que importa na era de IA</h3>
         <p>Gives games Left 4 Dead / Hades-level reactive dialogue using tiny deterministic data tables — zero runtime LLM latency needed.</p>
@@ -312,4 +350,4 @@ Gives games Left 4 Dead / Hades-level reactive dialogue using tiny deterministic
     <a href="/pt/skills/environmental-storytelling-cities">Narrativa Ambiental e "As Histórias que as Cidades Contam" →</a>
   </nav>
 <footer class="mu"><p>Todas as 60 skills seguem a especificação aberta <a href="https://agentskills.io/skill-creation/best-practices" target="_blank" rel="noopener">agentskills.io</a> (licença MIT). Para LLMs e agentes: <a href="/llms.txt" data-raw>llms.txt</a> · <a href="/llms-full.txt" data-raw>llms-full.txt</a> · <a href="/skills/manifest.json" data-raw>manifest.json</a>.</p></footer>
-</main><script src="/comum.js"></script><script type="module" src="/skills-busca.js"></script><script type="module" src="/paleta.js"></script></body></html>
+</main><script src="/comum.js"></script><script type="module" src="/skills-busca.js"></script><script type="module" src="/paleta.js"></script><script type="module" src="/livros-motion.js"></script></body></html>

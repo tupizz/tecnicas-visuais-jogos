@@ -83,6 +83,33 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
     <span class="mestria-passo ativo"><span class="m-num">4</span>Skill IA</span>
     <a class="mestria-passo" href="/pt/prompts#handles"><span class="m-num">5</span>Prompt →</a>
   </nav>
+  <div class="cap-cena" style="--capa-cor:#38bdf8;--capa-cor2:#818cf8;--capa-bg:#102033">
+    <div class="cap-cena-art" aria-hidden="true">
+      <svg viewBox="0 0 72 56" width="72" height="56" focusable="false">
+        <rect x="0" y="0" width="72" height="56" rx="9" fill="#102033"/>
+        <g>
+      <rect x="10" y="10" width="52" height="36" rx="4" fill="none" stroke="#38bdf8" stroke-width="1.5"/>
+      <line x1="36" y1="10" x2="36" y2="46" stroke="#38bdf8" stroke-opacity=".5"/>
+      <line x1="10" y1="28" x2="62" y2="28" stroke="#38bdf8" stroke-opacity=".5"/>
+      <rect x="38" y="12" width="22" height="14" rx="2" fill="#38bdf8" fill-opacity=".35" class="anim-pulse"/>
+      <circle cx="49" cy="19" r="3" fill="#818cf8"/>
+      <circle cx="22" cy="37" r="2.5" fill="#38bdf8" opacity=".55"/>
+    </g>
+      </svg>
+    </div>
+    <div class="cap-cena-info">
+      <div class="cap-cena-topo">
+        <span class="cap-cena-sigla">GEA · Cap. 15</span>
+        <span class="cap-cena-foco">Escala e Streaming</span>
+      </div>
+      <div class="cap-medidores" aria-label="Resumo de profundidade do capitulo">
+        <div class="cap-med"><span>Conceitos <b>9</b></span><i><em style="--w:100%"></em></i></div>
+        <div class="cap-med"><span>Decisoes <b>4</b></span><i><em style="--w:67%"></em></i></div>
+        <div class="cap-med"><span>Conexoes <b>14</b></span><i><em style="--w:100%"></em></i></div>
+        <div class="cap-med destaque"><span>Skills IA <b>1</b></span><i><em style="--w:50%"></em></i></div>
+      </div>
+    </div>
+  </div>
 
   <div class="skill-toolbar">
     <button type="button" class="cop" data-copiar="---
@@ -176,15 +203,19 @@ Unlocks city-scale and open-world games on mobile browsers without running out o
         <text x="150" y="54" text-anchor="middle" font-size="9" font-family="var(--mono)" fill="var(--muted-foreground)">MID (LOD)</text>
         <text x="150" y="29" text-anchor="middle" font-size="9" font-family="var(--mono)" fill="var(--muted-foreground)">FAR (HLOD / LSR)</text>
 
-        
-  <rect x="264" y="16" width="404" height="82" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.5"/>
+        <g class="svg-node hi" style="--d:0ms">
+  <rect x="264" y="16" width="404" height="82" rx="7" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.5"/>
+  <rect x="266" y="17.5" width="400" height="2.8" rx="1.4" fill="var(--link)" opacity=".85"/><circle cx="656" cy="32" r="3" fill="var(--link)" class="anim-pulse"/>
   <text x="276" y="36" font-size="11.5" font-weight="650" fill="var(--link)">Handle Seguro 32-Bit (Elimina Indices Obsoletos)</text>
   <text x="276" y="53" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">[ tableIndex : 16 bits ] | [ generation : 16 bits ]</text><text x="276" y="68" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Busca O(1) -&gt; rejeita na hora se slot.gen != handle.gen</text>
-        
-  <rect x="264" y="108" width="404" height="74" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+</g>
+        <g class="svg-node" style="--d:46ms">
+  <rect x="264" y="108" width="404" height="74" rx="7" fill="var(--secondary)" stroke="var(--border-hi,var(--border))" stroke-width="1"/>
+  
   <text x="276" y="128" font-size="11.5" font-weight="650" fill="var(--foreground)">Streaming Preditivo + Histerese</text>
   <text x="276" y="145" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Prioridade = dist - dot(dir, olhar) * velocidade</text><text x="276" y="160" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Carrega a 150m, descarta a 175m (evita oscilacao)</text>
-      </svg></figure>
+</g>
+      </svg><figcaption class="diag-barra"><span class="diag-leg"><i class="diag-ponto" aria-hidden="true"></i>Aneis concentricos de streaming de mundo e layout de Handle 32-bit com geracao</span><span class="diag-controles"><button type="button" class="diag-btn" data-diag-replay aria-label="Repetir animacao do diagrama">Repetir</button><button type="button" class="diag-btn" data-diag-toggle aria-pressed="false" aria-label="Pausar ou retomar movimento">Pausar</button></span></figcaption></figure>
 
   <div class="conceito livro-conceito">
     <h2>Descrição de ativação (frontmatter)</h2>
@@ -203,11 +234,11 @@ Resolve: function get(h) { const i = h &amp; 0xffff; return gen[i] === (h &gt;&g
 
     <div class="livro-duas">
       <div>
-        <h2>Armadilhas e erros típicos de LLMs</h2>
+        <h2><svg class="ex-ic ex-evitar" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4m0 4h.01M10.3 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/></svg> Armadilhas e erros típicos de LLMs</h2>
         <ul class="skill-gotchas"><li>Using raw array indices for streamed lots/entities causes a notorious bug: after a chunk unloads and another reuses its index, tapping house A selects house B!</li><li>Using a fixed array of uniform IDs tied to world chunk IDs caps map size (e.g. 191 chunks); always indirection-map active chunks through a recycled Slot Pool.</li><li>Loading and unloading at the exact same radius (no hysteresis) triggers constant fetch/dispose thrashing whenever a player pauses on a seam.</li></ul>
       </div>
       <div>
-        <h2>Loop de validação e critério de aceite</h2>
+        <h2><svg class="ex-ic ex-verificar" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12l2 2 4-4m6 2a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg> Loop de validação e critério de aceite</h2>
         <p>Walk a 30-chunk continuous route and return to origin: verify flat VRAM/heap, 0 stale-handle mis-selections, 0 border thrashing, and p95 frame time within budget.</p>
         <h3>Por que importa na era de IA</h3>
         <p>Unlocks city-scale and open-world games on mobile browsers without running out of RAM or hitting fixed chunk caps.</p>
@@ -319,4 +350,4 @@ Unlocks city-scale and open-world games on mobile browsers without running out o
     <a href="/pt/skills/camera-feel-multiplayer-loop">Controladores de Câmera, Anti-Clip e Sincronização Multiplayer →</a>
   </nav>
 <footer class="mu"><p>Todas as 60 skills seguem a especificação aberta <a href="https://agentskills.io/skill-creation/best-practices" target="_blank" rel="noopener">agentskills.io</a> (licença MIT). Para LLMs e agentes: <a href="/llms.txt" data-raw>llms.txt</a> · <a href="/llms-full.txt" data-raw>llms-full.txt</a> · <a href="/skills/manifest.json" data-raw>manifest.json</a>.</p></footer>
-</main><script src="/comum.js"></script><script type="module" src="/skills-busca.js"></script><script type="module" src="/paleta.js"></script></body></html>
+</main><script src="/comum.js"></script><script type="module" src="/skills-busca.js"></script><script type="module" src="/paleta.js"></script><script type="module" src="/livros-motion.js"></script></body></html>

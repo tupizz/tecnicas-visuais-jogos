@@ -83,6 +83,30 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
     <span class="mestria-passo ativo"><span class="m-num">4</span>Skill IA</span>
     <a class="mestria-passo" href="/pt/prompts#desacoplar"><span class="m-num">5</span>Prompt →</a>
   </nav>
+  <div class="cap-cena" style="--capa-cor:#60a5fa;--capa-cor2:#f59e0b;--capa-bg:#132036">
+    <div class="cap-cena-art" aria-hidden="true">
+      <svg viewBox="0 0 72 56" width="72" height="56" focusable="false">
+        <rect x="0" y="0" width="72" height="56" rx="9" fill="#132036"/>
+        <g>
+    <rect x="12" y="12" width="20" height="14" rx="3" fill="#60a5fa" fill-opacity=".28" stroke="#60a5fa" stroke-width="1.5"/>
+    <rect x="40" y="30" width="20" height="14" rx="3" fill="#f59e0b" fill-opacity=".28" stroke="#f59e0b" stroke-width="1.5" class="anim-pulse"/>
+    <path d="M32 19 H50 V30" fill="none" stroke="#60a5fa" stroke-width="1.7" stroke-dasharray="4 3" class="anim-flow"/>
+  </g>
+      </svg>
+    </div>
+    <div class="cap-cena-info">
+      <div class="cap-cena-topo">
+        <span class="cap-cena-sigla">GPP · Cap. 11</span>
+        <span class="cap-cena-foco">Dados executáveis</span>
+      </div>
+      <div class="cap-medidores" aria-label="Resumo de profundidade do capitulo">
+        <div class="cap-med"><span>Conceitos <b>4</b></span><i><em style="--w:57%"></em></i></div>
+        <div class="cap-med"><span>Decisoes <b>4</b></span><i><em style="--w:67%"></em></i></div>
+        <div class="cap-med"><span>Conexoes <b>4</b></span><i><em style="--w:40%"></em></i></div>
+        <div class="cap-med destaque"><span>Skills IA <b>1</b></span><i><em style="--w:50%"></em></i></div>
+      </div>
+    </div>
+  </div>
 
   <div class="skill-toolbar">
     <button type="button" class="cop" data-copiar="---
@@ -167,23 +191,35 @@ A Bytecode VM + gas cap is the ultimate &quot;LLM Safety Cage&quot; for live AI-
   </div>
 
   <figure class="diagrama-svg"><svg viewBox="0 0 680 175" role="img" aria-label="VM de Bytecode em pilha executando regras orientadas a dados com seguranca">
-        
-  <rect x="14" y="24" width="178" height="122" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+        <g class="svg-node" style="--d:0ms">
+  <rect x="14" y="24" width="178" height="122" rx="7" fill="var(--secondary)" stroke="var(--border-hi,var(--border))" stroke-width="1"/>
+  
   <text x="26" y="44" font-size="11.5" font-weight="650" fill="var(--foreground)">Receita / LLM</text>
   <text x="26" y="61" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">PUSH_TARGET self</text><text x="26" y="76" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">PUSH_NUM 25</text><text x="26" y="91" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">ADD_HEALTH</text><text x="26" y="106" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">PLAY_FX "heal"</text><text x="26" y="121" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Dados, nao codigo nativo</text>
-        <line x1="192" y1="85" x2="227" y2="85" stroke="var(--link)" stroke-width="1.7"/>
-  <polygon points="232,85 225.7,88.0 225.7,82.0" fill="var(--link)"/>
-        
-  <rect x="234" y="24" width="218" height="122" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.5"/>
+</g>
+        <g class="svg-arrow hi">
+    <line x1="192" y1="85" x2="227.0" y2="85.0" stroke="var(--link)" stroke-opacity=".32" stroke-width="2"/>
+    <line x1="192" y1="85" x2="227.0" y2="85.0" stroke="var(--link)" stroke-width="1.9" stroke-dasharray="6 6" class="anim-flow"/>
+    <polygon points="232,85 225.7,88.0 225.7,82.0" fill="var(--link)"/>
+  </g>
+        <g class="svg-node hi" style="--d:46ms">
+  <rect x="234" y="24" width="218" height="122" rx="7" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.5"/>
+  <rect x="236" y="25.5" width="214" height="2.8" rx="1.4" fill="var(--link)" opacity=".85"/><circle cx="440" cy="40" r="3" fill="var(--link)" class="anim-pulse"/>
   <text x="246" y="44" font-size="11.5" font-weight="650" fill="var(--link)">VM de Pilha (Bytecode)</text>
   <text x="246" y="61" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">switch (op = code[ip++])</text><text x="246" y="76" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Pilha de Operandos [self, 25]</text><text x="246" y="91" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Limite de ops &lt;= 256</text><text x="246" y="106" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">100% isolada, hot-reload</text>
-        <line x1="452" y1="85" x2="485" y2="85" stroke="var(--link)" stroke-width="1.7"/>
-  <polygon points="490,85 483.7,88.0 483.7,82.0" fill="var(--link)"/>
-        
-  <rect x="492" y="46" width="174" height="78" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+</g>
+        <g class="svg-arrow hi">
+    <line x1="452" y1="85" x2="485.0" y2="85.0" stroke="var(--link)" stroke-opacity=".32" stroke-width="2"/>
+    <line x1="452" y1="85" x2="485.0" y2="85.0" stroke="var(--link)" stroke-width="1.9" stroke-dasharray="6 6" class="anim-flow"/>
+    <polygon points="490,85 483.7,88.0 483.7,82.0" fill="var(--link)"/>
+  </g>
+        <g class="svg-node" style="--d:92ms">
+  <rect x="492" y="46" width="174" height="78" rx="7" fill="var(--secondary)" stroke="var(--border-hi,var(--border))" stroke-width="1"/>
+  
   <text x="579" y="81" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">Primitivas do Motor</text>
   <text x="579" y="97" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">So verbos permitidos</text>
-      </svg></figure>
+</g>
+      </svg><figcaption class="diag-barra"><span class="diag-leg"><i class="diag-ponto" aria-hidden="true"></i>VM de Bytecode em pilha executando regras orientadas a dados com seguranca</span><span class="diag-controles"><button type="button" class="diag-btn" data-diag-replay aria-label="Repetir animacao do diagrama">Repetir</button><button type="button" class="diag-btn" data-diag-toggle aria-pressed="false" aria-label="Pausar ou retomar movimento">Pausar</button></span></figcaption></figure>
 
   <div class="conceito livro-conceito">
     <h2>Descrição de ativação (frontmatter)</h2>
@@ -207,11 +243,11 @@ for (let ip = 0, ops = 0; ip &lt; code.length &amp;&amp; ops &lt; 256; ops++) {
 
     <div class="livro-duas">
       <div>
-        <h2>Armadilhas e erros típicos de LLMs</h2>
+        <h2><svg class="ex-ic ex-evitar" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4m0 4h.01M10.3 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/></svg> Armadilhas e erros típicos de LLMs</h2>
         <ul class="skill-gotchas"><li>Building a full custom scripting language or VM for static world generation adds huge complexity with zero speed gain over native/JIT code.</li><li>Omitting an instruction cap lets a single bad loop generated by a modder or LLM freeze the entire game thread.</li><li>Exposing raw pointers or arbitrary reflection opcodes defeats the entire security and stability benefit of the VM.</li></ul>
       </div>
       <div>
-        <h2>Loop de validação e critério de aceite</h2>
+        <h2><svg class="ex-ic ex-verificar" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12l2 2 4-4m6 2a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg> Loop de validação e critério de aceite</h2>
         <p>Fuzz-test 1,000 random/LLM-generated bytecode programs and assert 0 uncaught exceptions, 0 stack overflows, and <code>&lt; 0.5 ms</code> worst-case execution time.</p>
         <h3>Por que importa na era de IA</h3>
         <p>A Bytecode VM + gas cap is the ultimate "LLM Safety Cage" for live AI-generated spells, quests, and emergent rules.</p>
@@ -323,4 +359,4 @@ A Bytecode VM + gas cap is the ultimate "LLM Safety Cage" for live AI-generated 
     <a href="/pt/skills/subclass-sandbox-dsl">Subclass Sandbox e Primitivas Estreitas de Gameplay →</a>
   </nav>
 <footer class="mu"><p>Todas as 60 skills seguem a especificação aberta <a href="https://agentskills.io/skill-creation/best-practices" target="_blank" rel="noopener">agentskills.io</a> (licença MIT). Para LLMs e agentes: <a href="/llms.txt" data-raw>llms.txt</a> · <a href="/llms-full.txt" data-raw>llms-full.txt</a> · <a href="/skills/manifest.json" data-raw>manifest.json</a>.</p></footer>
-</main><script src="/comum.js"></script><script type="module" src="/skills-busca.js"></script><script type="module" src="/paleta.js"></script></body></html>
+</main><script src="/comum.js"></script><script type="module" src="/skills-busca.js"></script><script type="module" src="/paleta.js"></script><script type="module" src="/livros-motion.js"></script></body></html>

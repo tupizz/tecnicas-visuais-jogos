@@ -83,6 +83,29 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
     <span class="mestria-passo ativo"><span class="m-num">4</span>Skill IA</span>
     <a class="mestria-passo" href="/pt/prompts#elegancia-regras"><span class="m-num">5</span>Prompt →</a>
   </nav>
+  <div class="cap-cena" style="--capa-cor:#fbbf24;--capa-cor2:#fb923c;--capa-bg:#261d0f">
+    <div class="cap-cena-art" aria-hidden="true">
+      <svg viewBox="0 0 72 56" width="72" height="56" focusable="false">
+        <rect x="0" y="0" width="72" height="56" rx="9" fill="#261d0f"/>
+        <g>
+      <polygon points="36,8 54,18 54,38 36,48 18,38 18,18" fill="#fbbf24" fill-opacity=".18" stroke="#fbbf24" stroke-width="1.8" class="anim-float-slow"/>
+      <polygon points="36,18 45,28 36,38 27,28" fill="#fb923c" class="anim-pulse"/>
+    </g>
+      </svg>
+    </div>
+    <div class="cap-cena-info">
+      <div class="cap-cena-topo">
+        <span class="cap-cena-sigla">GDT · Cap. 2</span>
+        <span class="cap-cena-foco">Elegância</span>
+      </div>
+      <div class="cap-medidores" aria-label="Resumo de profundidade do capitulo">
+        <div class="cap-med"><span>Conceitos <b>3</b></span><i><em style="--w:43%"></em></i></div>
+        <div class="cap-med"><span>Decisoes <b>2</b></span><i><em style="--w:33%"></em></i></div>
+        <div class="cap-med"><span>Conexoes <b>7</b></span><i><em style="--w:70%"></em></i></div>
+        <div class="cap-med destaque"><span>Skills IA <b>1</b></span><i><em style="--w:50%"></em></i></div>
+      </div>
+    </div>
+  </div>
 
   <div class="skill-toolbar">
     <button type="button" class="cop" data-copiar="---
@@ -172,15 +195,19 @@ Curbs the #1 LLM game-design vice: feature bloat (&quot;let’s add 12 systems!&
         <rect x="56" y="98" width="236" height="52" rx="5" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.6"/>
         <text x="174" y="121" text-anchor="middle" font-size="12" font-weight="700" fill="var(--link)">4. STRATEGY GAMES</text>
         <text x="174" y="137" text-anchor="middle" font-size="10.5" fill="var(--foreground)">Decisoes Ambiguas</text>
-        
-  <rect x="352" y="20" width="314" height="72" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.5"/>
+        <g class="svg-node hi" style="--d:0ms">
+  <rect x="352" y="20" width="314" height="72" rx="7" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.5"/>
+  <rect x="354" y="21.5" width="310" height="2.8" rx="1.4" fill="var(--link)" opacity=".85"/><circle cx="654" cy="36" r="3" fill="var(--link)" class="anim-pulse"/>
   <text x="364" y="40" font-size="11.5" font-weight="650" fill="var(--link)">Formula da Elegancia (Burgun Cap. 2)</text>
   <text x="364" y="57" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Elegancia = Profundidade / Regras</text><text x="364" y="72" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">1 Mecanismo Central -&gt; corte excesso</text>
-        
-  <rect x="352" y="104" width="314" height="72" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+</g>
+        <g class="svg-node" style="--d:46ms">
+  <rect x="352" y="104" width="314" height="72" rx="7" fill="var(--secondary)" stroke="var(--border-hi,var(--border))" stroke-width="1"/>
+  
   <text x="364" y="124" font-size="11.5" font-weight="650" fill="var(--foreground)">Alerta: A Morte do Tetris</text>
   <text x="364" y="141" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">6 Proximas + Hold Box matam o risco</text><text x="364" y="156" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Preserve incerteza no dilema central</text>
-      </svg></figure>
+</g>
+      </svg><figcaption class="diag-barra"><span class="diag-leg"><i class="diag-ponto" aria-hidden="true"></i>Taxonomia concentrica de sistemas interativos de Burgun e a formula da Elegancia</span><span class="diag-controles"><button type="button" class="diag-btn" data-diag-replay aria-label="Repetir animacao do diagrama">Repetir</button><button type="button" class="diag-btn" data-diag-toggle aria-pressed="false" aria-label="Pausar ou retomar movimento">Pausar</button></span></figcaption></figure>
 
   <div class="conceito livro-conceito">
     <h2>Descrição de ativação (frontmatter)</h2>
@@ -199,11 +226,11 @@ Pruning Gate: Does feature X multiply dilemmas with the Core Mechanism? If NO -&
 
     <div class="livro-duas">
       <div>
-        <h2>Armadilhas e erros típicos de LLMs</h2>
+        <h2><svg class="ex-ic ex-evitar" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4m0 4h.01M10.3 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/></svg> Armadilhas e erros típicos de LLMs</h2>
         <ul class="skill-gotchas"><li>LLMs love padding game designs with crafting, skill trees, 8 armor slots, and crafting minigames that bloat Inherent Complexity while adding zero Emergent Depth.</li><li>Adding "friendly" conveniences (like 6 Next-Boxes + Hold Box in modern Tetris) can accidentally destroy the uncertainty that made the game timeless.</li><li>Treating a sandbox toy like a competitive strategy game (or vice versa) creates conflicting success criteria.</li></ul>
       </div>
       <div>
-        <h2>Loop de validação e critério de aceite</h2>
+        <h2><svg class="ex-ic ex-verificar" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12l2 2 4-4m6 2a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg> Loop de validação e critério de aceite</h2>
         <p>Explain all core rules in under 60 seconds and verify playtesters face genuinely ambiguous tactical trade-offs within the first 3 minutes of play.</p>
         <h3>Por que importa na era de IA</h3>
         <p>Curbs the #1 LLM game-design vice: feature bloat ("let’s add 12 systems!") instead of deep, elegant core rules.</p>
@@ -311,4 +338,4 @@ Curbs the #1 LLM game-design vice: feature bloat ("let’s add 12 systems!") ins
     <a href="/pt/skills/meaningful-decisions-randomness">Decisões Reais, Aleatoriedade Input vs. Output e Balanço →</a>
   </nav>
 <footer class="mu"><p>Todas as 60 skills seguem a especificação aberta <a href="https://agentskills.io/skill-creation/best-practices" target="_blank" rel="noopener">agentskills.io</a> (licença MIT). Para LLMs e agentes: <a href="/llms.txt" data-raw>llms.txt</a> · <a href="/llms-full.txt" data-raw>llms-full.txt</a> · <a href="/skills/manifest.json" data-raw>manifest.json</a>.</p></footer>
-</main><script src="/comum.js"></script><script type="module" src="/skills-busca.js"></script><script type="module" src="/paleta.js"></script></body></html>
+</main><script src="/comum.js"></script><script type="module" src="/skills-busca.js"></script><script type="module" src="/paleta.js"></script><script type="module" src="/livros-motion.js"></script></body></html>

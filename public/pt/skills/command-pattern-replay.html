@@ -83,6 +83,31 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
     <span class="mestria-passo ativo"><span class="m-num">4</span>Skill IA</span>
     <a class="mestria-passo" href="/pt/prompts#camera"><span class="m-num">5</span>Prompt →</a>
   </nav>
+  <div class="cap-cena" style="--capa-cor:#60a5fa;--capa-cor2:#f59e0b;--capa-bg:#132036">
+    <div class="cap-cena-art" aria-hidden="true">
+      <svg viewBox="0 0 72 56" width="72" height="56" focusable="false">
+        <rect x="0" y="0" width="72" height="56" rx="9" fill="#132036"/>
+        <g>
+      <circle cx="22" cy="28" r="6" fill="#f59e0b" class="anim-pulse"/>
+      <path d="M33 18 A14 14 0 0 1 33 38" fill="none" stroke="#60a5fa" stroke-width="2" stroke-linecap="round" class="anim-pulse"/>
+      <path d="M42 12 A22 22 0 0 1 42 44" fill="none" stroke="#60a5fa" stroke-opacity=".7" stroke-width="2" stroke-linecap="round" class="anim-pulse-delay"/>
+      <path d="M51 8 A28 28 0 0 1 51 48" fill="none" stroke="#60a5fa" stroke-opacity=".4" stroke-width="2" stroke-linecap="round"/>
+    </g>
+      </svg>
+    </div>
+    <div class="cap-cena-info">
+      <div class="cap-cena-topo">
+        <span class="cap-cena-sigla">GPP · Cap. 2</span>
+        <span class="cap-cena-foco">Desacoplamento</span>
+      </div>
+      <div class="cap-medidores" aria-label="Resumo de profundidade do capitulo">
+        <div class="cap-med"><span>Conceitos <b>4</b></span><i><em style="--w:57%"></em></i></div>
+        <div class="cap-med"><span>Decisoes <b>3</b></span><i><em style="--w:50%"></em></i></div>
+        <div class="cap-med"><span>Conexoes <b>7</b></span><i><em style="--w:70%"></em></i></div>
+        <div class="cap-med destaque"><span>Skills IA <b>1</b></span><i><em style="--w:50%"></em></i></div>
+      </div>
+    </div>
+  </div>
 
   <div class="skill-toolbar">
     <button type="button" class="cop" data-copiar="---
@@ -166,38 +191,65 @@ Serializable Command logs let AI coding agents playtest their own game headlessl
   </div>
 
   <figure class="diagrama-svg"><svg viewBox="0 0 680 180" role="img" aria-label="Padrao Command desacoplando entrada da execucao, undo e replay">
-        
-  <rect x="12" y="22" width="136" height="44" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+        <g class="svg-node" style="--d:0ms">
+  <rect x="12" y="22" width="136" height="44" rx="7" fill="var(--secondary)" stroke="var(--border-hi,var(--border))" stroke-width="1"/>
+  
   <text x="80" y="40" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">Entrada Jogador</text>
   <text x="80" y="56" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">Teclas / Toque</text>
-        
-  <rect x="12" y="86" width="136" height="44" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+</g>
+        <g class="svg-node" style="--d:46ms">
+  <rect x="12" y="86" width="136" height="44" rx="7" fill="var(--secondary)" stroke="var(--border-hi,var(--border))" stroke-width="1"/>
+  
   <text x="80" y="104" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">IA / Log Replay</text>
   <text x="80" y="120" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">Semente fixa</text>
-        <line x1="148" y1="44" x2="193.6374699202514" y2="69.55698315534079" stroke="var(--link)" stroke-width="1.7"/>
-  <polygon points="198,72 191.0,71.6 194.0,66.3" fill="var(--link)"/><line x1="148" y1="108" x2="193.49238471265863" y2="86.16365533792386" stroke="var(--link)" stroke-width="1.7"/>
-  <polygon points="198,84 193.6,89.5 191.0,84.0" fill="var(--link)"/>
-        
-  <rect x="200" y="32" width="210" height="96" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.5"/>
+</g>
+        <g class="svg-arrow hi">
+    <line x1="148" y1="44" x2="193.6" y2="69.6" stroke="var(--link)" stroke-opacity=".32" stroke-width="2"/>
+    <line x1="148" y1="44" x2="193.6" y2="69.6" stroke="var(--link)" stroke-width="1.9" stroke-dasharray="6 6" class="anim-flow"/>
+    <polygon points="198,72 191.0,71.6 194.0,66.3" fill="var(--link)"/>
+  </g><g class="svg-arrow hi">
+    <line x1="148" y1="108" x2="193.5" y2="86.2" stroke="var(--link)" stroke-opacity=".32" stroke-width="2"/>
+    <line x1="148" y1="108" x2="193.5" y2="86.2" stroke="var(--link)" stroke-width="1.9" stroke-dasharray="6 6" class="anim-flow"/>
+    <polygon points="198,84 193.6,89.5 191.0,84.0" fill="var(--link)"/>
+  </g>
+        <g class="svg-node hi" style="--d:92ms">
+  <rect x="200" y="32" width="210" height="96" rx="7" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.5"/>
+  <rect x="202" y="33.5" width="206" height="2.8" rx="1.4" fill="var(--link)" opacity=".85"/><circle cx="398" cy="48" r="3" fill="var(--link)" class="anim-pulse"/>
   <text x="212" y="52" font-size="11.5" font-weight="650" fill="var(--link)">Registro Command</text>
   <text x="212" y="69" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">{ kind, actorId,</text><text x="212" y="84" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">  payload, priorState,</text><text x="212" y="99" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">  tick }</text><text x="212" y="114" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Em pool / zero alloc</text>
-        <line x1="410" y1="56" x2="457.1719212073967" y2="43.299867367239365" stroke="var(--link)" stroke-width="1.7"/>
-  <polygon points="462,42 456.7,46.6 455.1,40.7" fill="var(--link)"/><line x1="410" y1="80" x2="457.0147275724921" y2="83.61651750557631" stroke="var(--muted-foreground)" stroke-width="1.3"/>
-  <polygon points="462,84 455.5,86.6 455.9,80.5" fill="var(--muted-foreground)"/><line x1="410" y1="104" x2="457.3951637446572" y2="124.0518000458165" stroke="var(--muted-foreground)" stroke-width="1.3"/>
-  <polygon points="462,126 455.0,126.3 457.4,120.7" fill="var(--muted-foreground)"/>
-        
-  <rect x="464" y="20" width="202" height="38" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.6"/>
+</g>
+        <g class="svg-arrow hi">
+    <line x1="410" y1="56" x2="457.2" y2="43.3" stroke="var(--link)" stroke-opacity=".32" stroke-width="2"/>
+    <line x1="410" y1="56" x2="457.2" y2="43.3" stroke="var(--link)" stroke-width="1.9" stroke-dasharray="6 6" class="anim-flow"/>
+    <polygon points="462,42 456.7,46.6 455.1,40.7" fill="var(--link)"/>
+  </g><g class="svg-arrow">
+    <line x1="410" y1="80" x2="457.0" y2="83.6" stroke="var(--muted-foreground)" stroke-opacity=".55" stroke-width="1.3"/>
+    
+    <polygon points="462,84 455.5,86.6 455.9,80.5" fill="var(--muted-foreground)"/>
+  </g><g class="svg-arrow">
+    <line x1="410" y1="104" x2="457.4" y2="124.1" stroke="var(--muted-foreground)" stroke-opacity=".55" stroke-width="1.3"/>
+    
+    <polygon points="462,126 455.0,126.3 457.4,120.7" fill="var(--muted-foreground)"/>
+  </g>
+        <g class="svg-node hi" style="--d:138ms">
+  <rect x="464" y="20" width="202" height="38" rx="7" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.6"/>
+  <rect x="466" y="21.5" width="198" height="2.8" rx="1.4" fill="var(--link)" opacity=".8"/>
   <text x="565" y="35" text-anchor="middle" font-size="12" font-weight="600" fill="var(--link)">execute(actor)</text>
   <text x="565" y="51" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">Aplica no ator</text>
-        
-  <rect x="464" y="66" width="202" height="38" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+</g>
+        <g class="svg-node" style="--d:184ms">
+  <rect x="464" y="66" width="202" height="38" rx="7" fill="var(--secondary)" stroke="var(--border-hi,var(--border))" stroke-width="1"/>
+  
   <text x="565" y="81" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">undo()</text>
   <text x="565" y="97" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">Restaura priorState</text>
-        
-  <rect x="464" y="112" width="202" height="38" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+</g>
+        <g class="svg-node" style="--d:230ms">
+  <rect x="464" y="112" width="202" height="38" rx="7" fill="var(--secondary)" stroke="var(--border-hi,var(--border))" stroke-width="1"/>
+  
   <text x="565" y="127" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">serialize()</text>
   <text x="565" y="143" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">Replay, rede, fila GPU</text>
-      </svg></figure>
+</g>
+      </svg><figcaption class="diag-barra"><span class="diag-leg"><i class="diag-ponto" aria-hidden="true"></i>Padrao Command desacoplando entrada da execucao, undo e replay</span><span class="diag-controles"><button type="button" class="diag-btn" data-diag-replay aria-label="Repetir animacao do diagrama">Repetir</button><button type="button" class="diag-btn" data-diag-toggle aria-pressed="false" aria-label="Pausar ou retomar movimento">Pausar</button></span></figcaption></figure>
 
   <div class="conceito livro-conceito">
     <h2>Descrição de ativação (frontmatter)</h2>
@@ -218,11 +270,11 @@ commandQueue.push(tick, CMD_JUMP, playerId, holdMs, 0);
 
     <div class="livro-duas">
       <div>
-        <h2>Armadilhas e erros típicos de LLMs</h2>
+        <h2><svg class="ex-ic ex-evitar" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4m0 4h.01M10.3 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/></svg> Armadilhas e erros típicos de LLMs</h2>
         <ul class="skill-gotchas"><li>Allocating <code>new JumpCommand(player)</code> inside the input loop triggers mobile GC pauses.</li><li>Reading <code>Math.random()</code> or <code>Date.now()</code> inside <code>execute()</code> silently breaks replay determinism — always inject the tick seed.</li><li>Baking the actor reference inside the command prevents sharing commands between human players and AI test harnesses.</li></ul>
       </div>
       <div>
-        <h2>Loop de validação e critério de aceite</h2>
+        <h2><svg class="ex-ic ex-verificar" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12l2 2 4-4m6 2a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg> Loop de validação e critério de aceite</h2>
         <p>Record a 10-second command log, replay it twice from the same initial seed, and assert identical final world-state checksums.</p>
         <h3>Por que importa na era de IA</h3>
         <p>Serializable Command logs let AI coding agents playtest their own game headlessly at 100x speed, reproduce bugs, and verify fixes automatically.</p>
@@ -333,4 +385,4 @@ Serializable Command logs let AI coding agents playtest their own game headlessl
     <a href="/pt/skills/flyweight-shared-state">Flyweight para Geometria, Materiais e Instancing →</a>
   </nav>
 <footer class="mu"><p>Todas as 60 skills seguem a especificação aberta <a href="https://agentskills.io/skill-creation/best-practices" target="_blank" rel="noopener">agentskills.io</a> (licença MIT). Para LLMs e agentes: <a href="/llms.txt" data-raw>llms.txt</a> · <a href="/llms-full.txt" data-raw>llms-full.txt</a> · <a href="/skills/manifest.json" data-raw>manifest.json</a>.</p></footer>
-</main><script src="/comum.js"></script><script type="module" src="/skills-busca.js"></script><script type="module" src="/paleta.js"></script></body></html>
+</main><script src="/comum.js"></script><script type="module" src="/skills-busca.js"></script><script type="module" src="/paleta.js"></script><script type="module" src="/livros-motion.js"></script></body></html>

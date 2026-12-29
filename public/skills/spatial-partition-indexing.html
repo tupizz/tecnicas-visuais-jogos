@@ -83,6 +83,33 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
     <span class="mestria-passo ativo"><span class="m-num">4</span>AI Skill</span>
     <a class="mestria-passo" href="/prompts#spatial-partition"><span class="m-num">5</span>Prompt →</a>
   </nav>
+  <div class="cap-cena" style="--capa-cor:#60a5fa;--capa-cor2:#f59e0b;--capa-bg:#132036">
+    <div class="cap-cena-art" aria-hidden="true">
+      <svg viewBox="0 0 72 56" width="72" height="56" focusable="false">
+        <rect x="0" y="0" width="72" height="56" rx="9" fill="#132036"/>
+        <g>
+      <rect x="10" y="10" width="52" height="36" rx="4" fill="none" stroke="#60a5fa" stroke-width="1.5"/>
+      <line x1="36" y1="10" x2="36" y2="46" stroke="#60a5fa" stroke-opacity=".5"/>
+      <line x1="10" y1="28" x2="62" y2="28" stroke="#60a5fa" stroke-opacity=".5"/>
+      <rect x="38" y="12" width="22" height="14" rx="2" fill="#60a5fa" fill-opacity=".35" class="anim-pulse"/>
+      <circle cx="49" cy="19" r="3" fill="#f59e0b"/>
+      <circle cx="22" cy="37" r="2.5" fill="#60a5fa" opacity=".55"/>
+    </g>
+      </svg>
+    </div>
+    <div class="cap-cena-info">
+      <div class="cap-cena-topo">
+        <span class="cap-cena-sigla">GPP · Ch. 20</span>
+        <span class="cap-cena-foco">Core Optimization</span>
+      </div>
+      <div class="cap-medidores" aria-label="Chapter study depth breakdown">
+        <div class="cap-med"><span>Concepts <b>4</b></span><i><em style="--w:57%"></em></i></div>
+        <div class="cap-med"><span>Decisions <b>3</b></span><i><em style="--w:50%"></em></i></div>
+        <div class="cap-med"><span>Cross-links <b>11</b></span><i><em style="--w:100%"></em></i></div>
+        <div class="cap-med destaque"><span>AI Skills <b>1</b></span><i><em style="--w:50%"></em></i></div>
+      </div>
+    </div>
+  </div>
 
   <div class="skill-toolbar">
     <button type="button" class="cop" data-copiar="---
@@ -194,11 +221,13 @@ Spatial partitioning is the single highest-leverage fix when an LLM prototype wo
             <text x="257" y="149" text-anchor="middle" font-size="9.5" font-family="var(--mono)" fill="var(--muted-foreground)">·</text><rect x="286" y="130" width="50" height="30" rx="3" fill="var(--secondary)" stroke="var(--border)"/>
             <text x="311" y="149" text-anchor="middle" font-size="9.5" font-family="var(--mono)" fill="var(--muted-foreground)">·</text>
         <polygon points="116,96 290,52 290,140" fill="none" stroke="var(--link)" stroke-width="1.6" stroke-dasharray="4 3"/>
-        
-  <rect x="364" y="28" width="304" height="134" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.5"/>
+        <g class="svg-node hi" style="--d:0ms">
+  <rect x="364" y="28" width="304" height="134" rx="7" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.5"/>
+  <rect x="366" y="29.5" width="300" height="2.8" rx="1.4" fill="var(--link)" opacity=".85"/><circle cx="656" cy="44" r="3" fill="var(--link)" class="anim-pulse"/>
   <text x="376" y="48" font-size="11.5" font-weight="650" fill="var(--link)">Choose Structure by Distribution</text>
   <text x="376" y="65" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Uniform Grid : uniform density (city)</text><text x="376" y="80" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Quad/Octree  : clustered density</text><text x="376" y="95" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">BVH          : tight raycast / 3D</text><text x="376" y="110" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Result: O(N) -&gt; O(visible cells)</text>
-      </svg></figure>
+</g>
+      </svg><figcaption class="diag-barra"><span class="diag-leg"><i class="diag-ponto" aria-hidden="true"></i>Spatial Partition uniform 2D grid rejecting 90 percent of off-frustum cells</span><span class="diag-controles"><button type="button" class="diag-btn" data-diag-replay aria-label="Replay diagram animation">Replay</button><button type="button" class="diag-btn" data-diag-toggle aria-pressed="false" aria-label="Pause or resume motion">Pause</button></span></figcaption></figure>
 
   <div class="conceito livro-conceito">
     <h2>Trigger description (frontmatter)</h2>
@@ -217,11 +246,11 @@ const cellKey = (ix, iy) =&gt; ((ix + 32768) &lt;&lt; 16) | ((iy + 32768) &amp; 
 
     <div class="livro-duas">
       <div>
-        <h2>Gotchas & LLM anti-patterns</h2>
+        <h2><svg class="ex-ic ex-evitar" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4m0 4h.01M10.3 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/></svg> Gotchas & LLM anti-patterns</h2>
         <ul class="skill-gotchas"><li>Building string cell keys like `<code> </code>${Math.floor(x/64)} ${Math.floor(z/64)}<code> </code>` every frame allocates millions of garbage strings.</li><li>Testing <code>raycaster.intersectObjects(scene.children, true)</code> scales linearly with the whole world and freezes clicks in large cities.</li><li>Forgetting objects that straddle cell boundaries causes missed collisions or pop-out at cell seams — either check neighbor cells or insert into all overlapped cells.</li></ul>
       </div>
       <div>
-        <h2>Validation loop & acceptance gate</h2>
+        <h2><svg class="ex-ic ex-verificar" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12l2 2 4-4m6 2a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg> Validation loop & acceptance gate</h2>
         <p>Verify &gt;= 70% of off-screen geometry is rejected in <code>&lt; 0.8 ms/frame</code> and click/raycast latency stays <code>&lt; 0.2 ms</code> even when total world objects grow 10x.</p>
         <h3>Why it matters in the AI era</h3>
         <p>Spatial partitioning is the single highest-leverage fix when an LLM prototype works on 1 block but collapses on an entire city.</p>
@@ -333,4 +362,4 @@ Spatial partitioning is the single highest-leverage fix when an LLM prototype wo
     <a href="/skills/runtime-engine-layers">Layered Runtime Engine Stack &amp; Offline Asset Boundary →</a>
   </nav>
 <footer class="mu"><p>All 60 skills follow the open <a href="https://agentskills.io/skill-creation/best-practices" target="_blank" rel="noopener">agentskills.io</a> specification (MIT license). For LLMs &amp; crawlers: <a href="/llms.txt" data-raw>llms.txt</a> · <a href="/llms-full.txt" data-raw>llms-full.txt</a> · <a href="/skills/manifest.json" data-raw>manifest.json</a>.</p></footer>
-</main><script src="/comum.js"></script><script type="module" src="/skills-busca.js"></script><script type="module" src="/paleta.js"></script></body></html>
+</main><script src="/comum.js"></script><script type="module" src="/skills-busca.js"></script><script type="module" src="/paleta.js"></script><script type="module" src="/livros-motion.js"></script></body></html>

@@ -83,6 +83,33 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
     <span class="mestria-passo ativo"><span class="m-num">4</span>Skill IA</span>
     <a class="mestria-passo" href="/pt/prompts#dialogo-arvore"><span class="m-num">5</span>Prompt →</a>
   </nav>
+  <div class="cap-cena" style="--capa-cor:#f472b6;--capa-cor2:#fbbf24;--capa-bg:#281526">
+    <div class="cap-cena-art" aria-hidden="true">
+      <svg viewBox="0 0 72 56" width="72" height="56" focusable="false">
+        <rect x="0" y="0" width="72" height="56" rx="9" fill="#281526"/>
+        <g>
+      <path d="M10 28 C22 28 24 14 36 14 C48 14 50 28 62 28" fill="none" stroke="#f472b6" stroke-width="2" stroke-dasharray="5 3" class="anim-flow"/>
+      <path d="M10 28 C22 28 24 42 36 42 C48 42 50 28 62 28" fill="none" stroke="#fbbf24" stroke-width="2" stroke-dasharray="5 3" class="anim-flow"/>
+      <circle cx="12" cy="28" r="3.5" fill="#f472b6"/>
+      <circle cx="36" cy="14" r="3.5" fill="#f472b6" class="anim-pulse"/>
+      <circle cx="36" cy="42" r="3.5" fill="#fbbf24" class="anim-pulse-delay"/>
+      <circle cx="60" cy="28" r="4" fill="#fbbf24"/>
+    </g>
+      </svg>
+    </div>
+    <div class="cap-cena-info">
+      <div class="cap-cena-topo">
+        <span class="cap-cena-sigla">IST · Cap. 5</span>
+        <span class="cap-cena-foco">Armadilhas</span>
+      </div>
+      <div class="cap-medidores" aria-label="Resumo de profundidade do capitulo">
+        <div class="cap-med"><span>Conceitos <b>3</b></span><i><em style="--w:43%"></em></i></div>
+        <div class="cap-med"><span>Decisoes <b>1</b></span><i><em style="--w:18%"></em></i></div>
+        <div class="cap-med"><span>Conexoes <b>7</b></span><i><em style="--w:70%"></em></i></div>
+        <div class="cap-med destaque"><span>Skills IA <b>1</b></span><i><em style="--w:50%"></em></i></div>
+      </div>
+    </div>
+  </div>
 
   <div class="skill-toolbar">
     <button type="button" class="cop" data-copiar="---
@@ -161,19 +188,26 @@ Stops AI-designed quests from falling into classic movie-envy traps (long unskip
     <span class="mu status-cop" role="status"></span>
   </div>
 
-  <figure class="diagrama-svg"><svg viewBox="0 0 680 180" role="img" aria-label="Curva suave de intensidade de participacao evitando quedas bruscas e repeticoes dolorosas">
+  <figure class="diagrama-svg"><svg viewBox="0 0 680 188" role="img" aria-label="Curva suave de intensidade de participacao evitando quedas bruscas e repeticoes dolorosas">
         <text x="16" y="20" text-anchor="start" font-size="10.5" font-family="var(--mono)" font-weight="600" fill="var(--link)">INTENSIDADE DE PARTICIPACAO (Glassner Cap. 12 — Preserve o Flow!)</text>
         <line x1="24" y1="108" x2="656" y2="108" stroke="var(--border)"/>
-        <path d="M 28 54 L 140 42 C 190 42 210 78 265 78 C 325 78 350 40 440 36 C 510 34 545 64 648 64" fill="none" stroke="var(--link)" stroke-width="2.4"/>
+        <path d="M 28 54 L 140 42 C 190 42 210 78 265 78 C 325 78 350 40 440 36 C 510 34 545 64 648 64 L 648 108 L 28 108 Z" fill="var(--link)" fill-opacity=".12"/>
+        <path d="M 28 54 L 140 42 C 190 42 210 78 265 78 C 325 78 350 40 440 36 C 510 34 545 64 648 64" fill="none" stroke="var(--link)" stroke-width="2.6" stroke-linecap="round" class="svg-curve-draw"/>
+        <circle cx="84" cy="48" r="4.5" fill="#60a5fa"/>
+        <circle cx="265" cy="78" r="5" fill="#34d399" class="anim-pulse"/>
+        <circle cx="440" cy="36" r="6" fill="#fbbf24" class="anim-pulse-delay"/>
+        <circle cx="648" cy="64" r="4.5" fill="#f472b6"/>
         <text x="84" y="34" text-anchor="middle" font-size="10.5" font-family="var(--mono)" font-weight="600" fill="var(--muted-foreground)">Combate 90%</text>
         <text x="265" y="98" text-anchor="middle" font-size="10.5" font-family="var(--mono)" font-weight="600" fill="var(--link)">Walk-and-Talk 45% (vale suave!)</text>
-        <text x="440" y="28" text-anchor="middle" font-size="10.5" font-family="var(--mono)" font-weight="600" fill="var(--link)">Climax Jogavel 100%!</text>
+        <text x="440" y="26" text-anchor="middle" font-size="10.5" font-family="var(--mono)" font-weight="600" fill="var(--link)">Climax Jogavel 100%!</text>
         <text x="594" y="54" text-anchor="middle" font-size="10.5" font-family="var(--mono)" font-weight="600" fill="var(--muted-foreground)">Epilogo</text>
-        
-  <rect x="14" y="118" width="652" height="50" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
-  <text x="26" y="138" font-size="11.5" font-weight="650" fill="var(--foreground)">Repita sem Dor: Checkpoint DEPOIS do dialogo do chefe · Cutscenes pulaveis · Beats moveis p/ cortes</text>
+        <g class="svg-node" style="--d:0ms">
+  <rect x="14" y="122" width="652" height="54" rx="7" fill="var(--secondary)" stroke="var(--border-hi,var(--border))" stroke-width="1"/>
   
-      </svg></figure>
+  <text x="26" y="142" font-size="11.5" font-weight="650" fill="var(--foreground)">Repita sem Dor: Checkpoint DEPOIS do dialogo do chefe · Cutscenes pulaveis · Beats moveis p/ cortes</text>
+  
+</g>
+      </svg><figcaption class="diag-barra"><span class="diag-leg"><i class="diag-ponto" aria-hidden="true"></i>Curva suave de intensidade de participacao evitando quedas bruscas e repeticoes dolorosas</span><span class="diag-controles"><button type="button" class="diag-btn" data-diag-replay aria-label="Repetir animacao do diagrama">Repetir</button><button type="button" class="diag-btn" data-diag-toggle aria-pressed="false" aria-label="Pausar ou retomar movimento">Pausar</button></span></figcaption></figure>
 
   <div class="conceito livro-conceito">
     <h2>Descrição de ativação (frontmatter)</h2>
@@ -192,11 +226,11 @@ Stops AI-designed quests from falling into classic movie-envy traps (long unskip
 
     <div class="livro-duas">
       <div>
-        <h2>Armadilhas e erros típicos de LLMs</h2>
+        <h2><svg class="ex-ic ex-evitar" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4m0 4h.01M10.3 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/></svg> Armadilhas e erros típicos de LLMs</h2>
         <ul class="skill-gotchas"><li>Forcing players to watch a 45-second speech every time they retry a tough boss makes them despise the story.</li><li>Winning a hard boss fight only to watch your hero lose in the immediate cutscene creates intense player resentment.</li><li>Welding an essential plot reveal to an optional or cuttable mid-game level leaves gaping continuity holes.</li></ul>
       </div>
       <div>
-        <h2>Loop de validação e critério de aceite</h2>
+        <h2><svg class="ex-ic ex-verificar" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12l2 2 4-4m6 2a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg> Loop de validação e critério de aceite</h2>
         <p>Audit every boss/challenge retry loop (<code>&lt;= 3 s</code> from death to retry, 0 repeated speeches), verify 100% of cutscenes are skippable, and confirm the climax is player-executed.</p>
         <h3>Por que importa na era de IA</h3>
         <p>Stops AI-designed quests from falling into classic movie-envy traps (long unskippable cutscenes and painful retry loops).</p>
@@ -303,4 +337,4 @@ Stops AI-designed quests from falling into classic movie-envy traps (long unskip
     <a href="/pt/skills/participatory-story-environments">Story Environments Adaptativos, Reputação e Drama Emergente c/ IA →</a>
   </nav>
 <footer class="mu"><p>Todas as 60 skills seguem a especificação aberta <a href="https://agentskills.io/skill-creation/best-practices" target="_blank" rel="noopener">agentskills.io</a> (licença MIT). Para LLMs e agentes: <a href="/llms.txt" data-raw>llms.txt</a> · <a href="/llms-full.txt" data-raw>llms-full.txt</a> · <a href="/skills/manifest.json" data-raw>manifest.json</a>.</p></footer>
-</main><script src="/comum.js"></script><script type="module" src="/skills-busca.js"></script><script type="module" src="/paleta.js"></script></body></html>
+</main><script src="/comum.js"></script><script type="module" src="/skills-busca.js"></script><script type="module" src="/paleta.js"></script><script type="module" src="/livros-motion.js"></script></body></html>

@@ -83,6 +83,29 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
     <span class="mestria-passo ativo"><span class="m-num">4</span>Skill IA</span>
     <a class="mestria-passo" href="/pt/prompts#pulo"><span class="m-num">5</span>Prompt →</a>
   </nav>
+  <div class="cap-cena" style="--capa-cor:#60a5fa;--capa-cor2:#f59e0b;--capa-bg:#132036">
+    <div class="cap-cena-art" aria-hidden="true">
+      <svg viewBox="0 0 72 56" width="72" height="56" focusable="false">
+        <rect x="0" y="0" width="72" height="56" rx="9" fill="#132036"/>
+        <g>
+      <circle cx="36" cy="28" r="18" fill="none" stroke="#60a5fa" stroke-width="2" stroke-dasharray="16 6" class="anim-spin-slow"/>
+      <path d="M22 28 H30 L34 19 L38 35 L42 25 L46 28 H50" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+      </svg>
+    </div>
+    <div class="cap-cena-info">
+      <div class="cap-cena-topo">
+        <span class="cap-cena-sigla">GPP · Cap. 9</span>
+        <span class="cap-cena-foco">Tempo e Cadência</span>
+      </div>
+      <div class="cap-medidores" aria-label="Resumo de profundidade do capitulo">
+        <div class="cap-med"><span>Conceitos <b>4</b></span><i><em style="--w:57%"></em></i></div>
+        <div class="cap-med"><span>Decisoes <b>4</b></span><i><em style="--w:67%"></em></i></div>
+        <div class="cap-med"><span>Conexoes <b>10</b></span><i><em style="--w:100%"></em></i></div>
+        <div class="cap-med destaque"><span>Skills IA <b>1</b></span><i><em style="--w:50%"></em></i></div>
+      </div>
+    </div>
+  </div>
 
   <div class="skill-toolbar">
     <button type="button" class="cop" data-copiar="---
@@ -197,15 +220,19 @@ Fixed-timestep loops are the foundation of deterministic AI playtesting and auto
         
         <circle cx="122" cy="68" r="5" fill="var(--foreground)"/><circle cx="260" cy="68" r="5" fill="var(--foreground)"/><circle cx="382" cy="68" r="5" fill="var(--foreground)"/><circle cx="488" cy="68" r="5" fill="var(--foreground)"/><circle cx="595" cy="68" r="5" fill="var(--foreground)"/>
         <text x="340" y="42" text-anchor="middle" font-size="10.5" font-family="var(--mono)" font-weight="600" fill="var(--muted-foreground)">Circulos = Quadros Variaveis -&gt; render(lerp(prev, curr, lag / FIXED_DT))</text>
-        
-  <rect x="24" y="118" width="296" height="42" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+        <g class="svg-node" style="--d:0ms">
+  <rect x="24" y="118" width="296" height="42" rx="7" fill="var(--secondary)" stroke="var(--border-hi,var(--border))" stroke-width="1"/>
+  
   <text x="172" y="135" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">Limitar frameTime &lt;= 0,1s</text>
   <text x="172" y="151" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">Evita espiral da morte ao trocar aba</text>
-        
-  <rect x="356" y="118" width="304" height="42" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.6"/>
+</g>
+        <g class="svg-node hi" style="--d:46ms">
+  <rect x="356" y="118" width="304" height="42" rx="7" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.6"/>
+  <rect x="358" y="119.5" width="300" height="2.8" rx="1.4" fill="var(--link)" opacity=".8"/>
   <text x="508" y="135" text-anchor="middle" font-size="12" font-weight="600" fill="var(--link)">Reducao em Repouso / Orcamento</text>
   <text x="508" y="151" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">Poupa bateria e limita upload ms/frame</text>
-      </svg></figure>
+</g>
+      </svg><figcaption class="diag-barra"><span class="diag-leg"><i class="diag-ponto" aria-hidden="true"></i>Game Loop de passo fixo com acumulador e renderizacao interpolada</span><span class="diag-controles"><button type="button" class="diag-btn" data-diag-replay aria-label="Repetir animacao do diagrama">Repetir</button><button type="button" class="diag-btn" data-diag-toggle aria-pressed="false" aria-label="Pausar ou retomar movimento">Pausar</button></span></figcaption></figure>
 
   <div class="conceito livro-conceito">
     <h2>Descrição de ativação (frontmatter)</h2>
@@ -231,11 +258,11 @@ function frame(now) {
 
     <div class="livro-duas">
       <div>
-        <h2>Armadilhas e erros típicos de LLMs</h2>
+        <h2><svg class="ex-ic ex-evitar" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4m0 4h.01M10.3 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/></svg> Armadilhas e erros típicos de LLMs</h2>
         <ul class="skill-gotchas"><li>LLMs almost always write <code>pos += vel * dt</code> directly in <code>requestAnimationFrame</code> — causing different jump arcs at 30 Hz vs. 120 Hz and wall tunneling on any lag spike.</li><li>Forgetting to clamp <code>dt</code> causes a "spiral of death" when the browser tab returns from background.</li><li>Sampling discrete button taps once per render frame instead of latching edges drops inputs between fixed steps.</li></ul>
       </div>
       <div>
-        <h2>Loop de validação e critério de aceite</h2>
+        <h2><svg class="ex-ic ex-verificar" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12l2 2 4-4m6 2a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg> Loop de validação e critério de aceite</h2>
         <p>Simulate the exact same jump/movement sequence at 30 Hz, 60 Hz, and 144 Hz tick timings and assert final position error <code>&lt; 1 mm</code>.</p>
         <h3>Por que importa na era de IA</h3>
         <p>Fixed-timestep loops are the foundation of deterministic AI playtesting and automated game-feel verification.</p>
@@ -354,4 +381,4 @@ Fixed-timestep loops are the foundation of deterministic AI playtesting and auto
     <a href="/pt/skills/update-method-batched">Atualizações em Lote por Subsistema vs. Loop por Entidade →</a>
   </nav>
 <footer class="mu"><p>Todas as 60 skills seguem a especificação aberta <a href="https://agentskills.io/skill-creation/best-practices" target="_blank" rel="noopener">agentskills.io</a> (licença MIT). Para LLMs e agentes: <a href="/llms.txt" data-raw>llms.txt</a> · <a href="/llms-full.txt" data-raw>llms-full.txt</a> · <a href="/skills/manifest.json" data-raw>manifest.json</a>.</p></footer>
-</main><script src="/comum.js"></script><script type="module" src="/skills-busca.js"></script><script type="module" src="/paleta.js"></script></body></html>
+</main><script src="/comum.js"></script><script type="module" src="/skills-busca.js"></script><script type="module" src="/paleta.js"></script><script type="module" src="/livros-motion.js"></script></body></html>

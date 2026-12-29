@@ -83,6 +83,32 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
     <span class="mestria-passo ativo"><span class="m-num">4</span>Skill IA</span>
     <a class="mestria-passo" href="/pt/prompts#data-locality"><span class="m-num">5</span>Prompt →</a>
   </nav>
+  <div class="cap-cena" style="--capa-cor:#60a5fa;--capa-cor2:#f59e0b;--capa-bg:#132036">
+    <div class="cap-cena-art" aria-hidden="true">
+      <svg viewBox="0 0 72 56" width="72" height="56" focusable="false">
+        <rect x="0" y="0" width="72" height="56" rx="9" fill="#132036"/>
+        <g>
+      <rect x="8" y="14" width="12" height="24" rx="3" fill="#60a5fa" class="anim-bar-1"/>
+      <rect x="23" y="14" width="12" height="24" rx="3" fill="#60a5fa" opacity=".8" class="anim-bar-2"/>
+      <rect x="38" y="14" width="12" height="24" rx="3" fill="#60a5fa" opacity=".6" class="anim-bar-3"/>
+      <rect x="53" y="14" width="12" height="24" rx="3" fill="#f59e0b" class="anim-pulse"/>
+      <path d="M8 46 H65" stroke="#60a5fa" stroke-width="2" stroke-dasharray="5 3" class="anim-flow"/>
+    </g>
+      </svg>
+    </div>
+    <div class="cap-cena-info">
+      <div class="cap-cena-topo">
+        <span class="cap-cena-sigla">GPP · Cap. 17</span>
+        <span class="cap-cena-foco">Otimização crítica</span>
+      </div>
+      <div class="cap-medidores" aria-label="Resumo de profundidade do capitulo">
+        <div class="cap-med"><span>Conceitos <b>4</b></span><i><em style="--w:57%"></em></i></div>
+        <div class="cap-med"><span>Decisoes <b>4</b></span><i><em style="--w:67%"></em></i></div>
+        <div class="cap-med"><span>Conexoes <b>11</b></span><i><em style="--w:100%"></em></i></div>
+        <div class="cap-med destaque"><span>Skills IA <b>1</b></span><i><em style="--w:50%"></em></i></div>
+      </div>
+    </div>
+  </div>
 
   <div class="skill-toolbar">
     <button type="button" class="cop" data-copiar="---
@@ -179,7 +205,7 @@ LLMs default to OOP arrays of objects; activating this skill consistently delive
         <rect x="14" y="104" width="652" height="40" rx="4" fill="var(--panel)" stroke="var(--link)" stroke-width="1.4"/>
         <rect x="20" y="110" width="155" height="28" rx="3" fill="var(--destaque)" stroke="var(--link)"/><text x="97" y="128" text-anchor="middle" font-size="11" font-family="var(--mono)" fill="var(--link)">#0 x,y,z,r (16B)</text><rect x="181" y="110" width="155" height="28" rx="3" fill="var(--destaque)" stroke="var(--link)"/><text x="258" y="128" text-anchor="middle" font-size="11" font-family="var(--mono)" fill="var(--link)">#1 x,y,z,r (16B)</text><rect x="342" y="110" width="155" height="28" rx="3" fill="var(--destaque)" stroke="var(--link)"/><text x="419" y="128" text-anchor="middle" font-size="11" font-family="var(--mono)" fill="var(--link)">#2 x,y,z,r (16B)</text><rect x="503" y="110" width="155" height="28" rx="3" fill="var(--destaque)" stroke="var(--link)"/><text x="580" y="128" text-anchor="middle" font-size="11" font-family="var(--mono)" fill="var(--link)">#3 x,y,z,r (16B)</text>
         <text x="340" y="168" text-anchor="middle" font-size="10.5" font-family="var(--mono)" font-weight="600" fill="var(--muted-foreground)">Mantenha itens ativos compactados em [0..activeCount-1] com swap-and-pop</text>
-      </svg></figure>
+      </svg><figcaption class="diag-barra"><span class="diag-leg"><i class="diag-ponto" aria-hidden="true"></i>Uso da linha de cache de 64B comparando AoS com saltos de ponteiro versus SoA contiguo</span><span class="diag-controles"><button type="button" class="diag-btn" data-diag-replay aria-label="Repetir animacao do diagrama">Repetir</button><button type="button" class="diag-btn" data-diag-toggle aria-pressed="false" aria-label="Pausar ou retomar movimento">Pausar</button></span></figcaption></figure>
 
   <div class="conceito livro-conceito">
     <h2>Descrição de ativação (frontmatter)</h2>
@@ -199,11 +225,11 @@ const coldMeta = new Array(MAX);          // touched ONLY on click/inspect</code
 
     <div class="livro-duas">
       <div>
-        <h2>Armadilhas e erros típicos de LLMs</h2>
+        <h2><svg class="ex-ic ex-evitar" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4m0 4h.01M10.3 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/></svg> Armadilhas e erros típicos de LLMs</h2>
         <ul class="skill-gotchas"><li>Creating one tiny <code>new Float32Array(16)</code> per tree/entity still causes pointer chasing and tens of thousands of JS heap objects — allocate ONE large shared slab!</li><li>Using SoA for cold UI menus or 10 config objects hurts readability with zero measurable gain.</li><li>Leaving dead holes in the middle of a contiguous array wastes cache bandwidth and breaks branch prediction.</li></ul>
       </div>
       <div>
-        <h2>Loop de validação e critério de aceite</h2>
+        <h2><svg class="ex-ic ex-verificar" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12l2 2 4-4m6 2a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg> Loop de validação e critério de aceite</h2>
         <p>Benchmark the hot culling/simulation loop with 20,000+ entities and confirm p95 CPU time drops to <code>&lt; 1.5 ms</code> with zero per-frame allocations.</p>
         <h3>Por que importa na era de IA</h3>
         <p>LLMs default to OOP arrays of objects; activating this skill consistently delivers 3-10x CPU speedups and huge mobile GC relief.</p>
@@ -316,4 +342,4 @@ LLMs default to OOP arrays of objects; activating this skill consistently delive
     <a href="/pt/skills/dirty-flag-lazy-eval">Dirty Flag e Recomposição Preguiçosa por Versão →</a>
   </nav>
 <footer class="mu"><p>Todas as 60 skills seguem a especificação aberta <a href="https://agentskills.io/skill-creation/best-practices" target="_blank" rel="noopener">agentskills.io</a> (licença MIT). Para LLMs e agentes: <a href="/llms.txt" data-raw>llms.txt</a> · <a href="/llms-full.txt" data-raw>llms-full.txt</a> · <a href="/skills/manifest.json" data-raw>manifest.json</a>.</p></footer>
-</main><script src="/comum.js"></script><script type="module" src="/skills-busca.js"></script><script type="module" src="/paleta.js"></script></body></html>
+</main><script src="/comum.js"></script><script type="module" src="/skills-busca.js"></script><script type="module" src="/paleta.js"></script><script type="module" src="/livros-motion.js"></script></body></html>

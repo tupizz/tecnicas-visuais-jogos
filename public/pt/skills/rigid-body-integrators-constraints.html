@@ -83,6 +83,33 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
     <span class="mestria-passo ativo"><span class="m-num">4</span>Skill IA</span>
     <a class="mestria-passo" href="/pt/prompts#spatial-partition"><span class="m-num">5</span>Prompt →</a>
   </nav>
+  <div class="cap-cena" style="--capa-cor:#38bdf8;--capa-cor2:#818cf8;--capa-bg:#102033">
+    <div class="cap-cena-art" aria-hidden="true">
+      <svg viewBox="0 0 72 56" width="72" height="56" focusable="false">
+        <rect x="0" y="0" width="72" height="56" rx="9" fill="#102033"/>
+        <g>
+      <rect x="10" y="10" width="52" height="36" rx="4" fill="none" stroke="#38bdf8" stroke-width="1.5"/>
+      <line x1="36" y1="10" x2="36" y2="46" stroke="#38bdf8" stroke-opacity=".5"/>
+      <line x1="10" y1="28" x2="62" y2="28" stroke="#38bdf8" stroke-opacity=".5"/>
+      <rect x="38" y="12" width="22" height="14" rx="2" fill="#38bdf8" fill-opacity=".35" class="anim-pulse"/>
+      <circle cx="49" cy="19" r="3" fill="#818cf8"/>
+      <circle cx="22" cy="37" r="2.5" fill="#38bdf8" opacity=".55"/>
+    </g>
+      </svg>
+    </div>
+    <div class="cap-cena-info">
+      <div class="cap-cena-topo">
+        <span class="cap-cena-sigla">GEA · Cap. 12</span>
+        <span class="cap-cena-foco">Física e Espaço</span>
+      </div>
+      <div class="cap-medidores" aria-label="Resumo de profundidade do capitulo">
+        <div class="cap-med"><span>Conceitos <b>8</b></span><i><em style="--w:100%"></em></i></div>
+        <div class="cap-med"><span>Decisoes <b>3</b></span><i><em style="--w:50%"></em></i></div>
+        <div class="cap-med"><span>Conexoes <b>9</b></span><i><em style="--w:90%"></em></i></div>
+        <div class="cap-med destaque"><span>Skills IA <b>1</b></span><i><em style="--w:50%"></em></i></div>
+      </div>
+    </div>
+  </div>
 
   <div class="skill-toolbar">
     <button type="button" class="cop" data-copiar="---
@@ -168,24 +195,36 @@ Stops AI agents from writing unstable Explicit Euler physics or broken raw-rigid
   </div>
 
   <figure class="diagrama-svg"><svg viewBox="0 0 680 180" role="img" aria-label="Passo de fisica: Symplectic Euler, tensor de inercia mundial, solver PGS e edge welding">
-        
-  <rect x="14" y="18" width="200" height="96" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.5"/>
+        <g class="svg-node hi" style="--d:0ms">
+  <rect x="14" y="18" width="200" height="96" rx="7" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.5"/>
+  <rect x="16" y="19.5" width="196" height="2.8" rx="1.4" fill="var(--link)" opacity=".85"/><circle cx="202" cy="34" r="3" fill="var(--link)" class="anim-pulse"/>
   <text x="26" y="38" font-size="11.5" font-weight="650" fill="var(--link)">1. Symplectic Euler (dt Fixo)</text>
   <text x="26" y="55" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">v += (F / m) * dt</text><text x="26" y="70" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">I_w = R * I_body * R^T</text><text x="26" y="85" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">p += v * dt  (v first!)</text>
-        <line x1="214" y1="66" x2="237" y2="66" stroke="var(--link)" stroke-width="1.7"/>
-  <polygon points="242,66 235.7,69.0 235.7,63.0" fill="var(--link)"/>
-        
-  <rect x="244" y="18" width="212" height="96" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.5"/>
+</g>
+        <g class="svg-arrow hi">
+    <line x1="214" y1="66" x2="237.0" y2="66.0" stroke="var(--link)" stroke-opacity=".32" stroke-width="2"/>
+    <line x1="214" y1="66" x2="237.0" y2="66.0" stroke="var(--link)" stroke-width="1.9" stroke-dasharray="6 6" class="anim-flow"/>
+    <polygon points="242,66 235.7,69.0 235.7,63.0" fill="var(--link)"/>
+  </g>
+        <g class="svg-node hi" style="--d:46ms">
+  <rect x="244" y="18" width="212" height="96" rx="7" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.5"/>
+  <rect x="246" y="19.5" width="208" height="2.8" rx="1.4" fill="var(--link)" opacity=".85"/><circle cx="444" cy="34" r="3" fill="var(--link)" class="anim-pulse"/>
   <text x="256" y="38" font-size="11.5" font-weight="650" fill="var(--link)">2. Solver PGS e Welding</text>
   <text x="256" y="55" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Impulso sequencial + atrito</text><text x="256" y="70" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Estabilizacao Baumgarte</text><text x="256" y="85" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Edge Welding (0 enroscos)</text>
-        <line x1="456" y1="66" x2="479" y2="66" stroke="var(--link)" stroke-width="1.7"/>
-  <polygon points="484,66 477.7,69.0 477.7,63.0" fill="var(--link)"/>
-        
-  <rect x="486" y="18" width="180" height="96" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+</g>
+        <g class="svg-arrow hi">
+    <line x1="456" y1="66" x2="479.0" y2="66.0" stroke="var(--link)" stroke-opacity=".32" stroke-width="2"/>
+    <line x1="456" y1="66" x2="479.0" y2="66.0" stroke="var(--link)" stroke-width="1.9" stroke-dasharray="6 6" class="anim-flow"/>
+    <polygon points="484,66 477.7,69.0 477.7,63.0" fill="var(--link)"/>
+  </g>
+        <g class="svg-node" style="--d:92ms">
+  <rect x="486" y="18" width="180" height="96" rx="7" fill="var(--secondary)" stroke="var(--border-hi,var(--border))" stroke-width="1"/>
+  
   <text x="498" y="38" font-size="11.5" font-weight="650" fill="var(--foreground)">3. Ilhas e Personagem</text>
   <text x="498" y="55" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Sleep em repouso (0 CPU)</text><text x="498" y="70" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Jogador = Capsula Cinem.</text><text x="498" y="85" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Sweeps collide-and-slide</text>
+</g>
         <text x="340" y="146" text-anchor="middle" font-size="10.5" font-family="var(--mono)" font-weight="600" fill="var(--muted-foreground)">Nunca use Explicit Euler (explode molas) nem corpo rigido puro para caminhada do jogador</text>
-      </svg></figure>
+      </svg><figcaption class="diag-barra"><span class="diag-leg"><i class="diag-ponto" aria-hidden="true"></i>Passo de fisica: Symplectic Euler, tensor de inercia mundial, solver PGS e edge welding</span><span class="diag-controles"><button type="button" class="diag-btn" data-diag-replay aria-label="Repetir animacao do diagrama">Repetir</button><button type="button" class="diag-btn" data-diag-toggle aria-pressed="false" aria-label="Pausar ou retomar movimento">Pausar</button></span></figcaption></figure>
 
   <div class="conceito livro-conceito">
     <h2>Descrição de ativação (frontmatter)</h2>
@@ -206,11 +245,11 @@ quat = normalize(quat + 0.5 * FIXED_DT * quat(omega, 0) * quat);</code></pre>
 
     <div class="livro-duas">
       <div>
-        <h2>Armadilhas e erros típicos de LLMs</h2>
+        <h2><svg class="ex-ic ex-evitar" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4m0 4h.01M10.3 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/></svg> Armadilhas e erros típicos de LLMs</h2>
         <ul class="skill-gotchas"><li>Explicit Euler (<code>pos += vel*dt</code> first) continuously injects artificial energy into springs and stacked boxes until the entire pile explodes.</li><li>Sliding a box across a flat floor made of two triangles hits the internal shared diagonal edge and flips randomly without Edge Welding.</li><li>Putting the player in a raw dynamic rigid body causes sliding down gentle slopes, bouncing off stairs and unpredictable physics launch bugs.</li></ul>
       </div>
       <div>
-        <h2>Loop de validação e critério de aceite</h2>
+        <h2><svg class="ex-ic ex-verificar" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12l2 2 4-4m6 2a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg> Loop de validação e critério de aceite</h2>
         <p>Stack 10 boxes for 60 seconds (must settle and enter sleep with 0 jitter), slide a crate across a multi-triangle floor (0 snags), and walk a capsule up/down 35-deg slopes and stairs cleanly.</p>
         <h3>Por que importa na era de IA</h3>
         <p>Stops AI agents from writing unstable Explicit Euler physics or broken raw-rigid-body player controllers.</p>
@@ -323,4 +362,4 @@ Stops AI agents from writing unstable Explicit Euler physics or broken raw-rigid
     <a href="/pt/skills/acoustic-portals-dialog-music">Pan de Potência Constante, Portais Acústicos, Diálogo e Música →</a>
   </nav>
 <footer class="mu"><p>Todas as 60 skills seguem a especificação aberta <a href="https://agentskills.io/skill-creation/best-practices" target="_blank" rel="noopener">agentskills.io</a> (licença MIT). Para LLMs e agentes: <a href="/llms.txt" data-raw>llms.txt</a> · <a href="/llms-full.txt" data-raw>llms-full.txt</a> · <a href="/skills/manifest.json" data-raw>manifest.json</a>.</p></footer>
-</main><script src="/comum.js"></script><script type="module" src="/skills-busca.js"></script><script type="module" src="/paleta.js"></script></body></html>
+</main><script src="/comum.js"></script><script type="module" src="/skills-busca.js"></script><script type="module" src="/paleta.js"></script><script type="module" src="/livros-motion.js"></script></body></html>

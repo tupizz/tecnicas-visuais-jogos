@@ -83,6 +83,31 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
     <span class="mestria-passo ativo"><span class="m-num">4</span>Skill IA</span>
     <a class="mestria-passo" href="/pt/prompts#acessibilidade"><span class="m-num">5</span>Prompt →</a>
   </nav>
+  <div class="cap-cena" style="--capa-cor:#34d399;--capa-cor2:#38bdf8;--capa-bg:#0f2523">
+    <div class="cap-cena-art" aria-hidden="true">
+      <svg viewBox="0 0 72 56" width="72" height="56" focusable="false">
+        <rect x="0" y="0" width="72" height="56" rx="9" fill="#0f2523"/>
+        <g>
+      <rect x="10" y="10" width="52" height="36" rx="6" fill="none" stroke="#34d399" stroke-width="1.7"/>
+      <circle cx="36" cy="28" r="10" fill="none" stroke="#38bdf8" stroke-width="1.7" stroke-dasharray="6 4" class="anim-spin-slow"/>
+      <circle cx="36" cy="28" r="3" fill="#34d399" class="anim-pulse"/>
+      <rect x="15" y="15" width="12" height="4" rx="2" fill="#34d399"/>
+    </g>
+      </svg>
+    </div>
+    <div class="cap-cena-info">
+      <div class="cap-cena-topo">
+        <span class="cap-cena-sigla">UXUI · Cap. 7</span>
+        <span class="cap-cena-foco">Visual e Acessibilidade</span>
+      </div>
+      <div class="cap-medidores" aria-label="Resumo de profundidade do capitulo">
+        <div class="cap-med"><span>Conceitos <b>4</b></span><i><em style="--w:57%"></em></i></div>
+        <div class="cap-med"><span>Decisoes <b>2</b></span><i><em style="--w:33%"></em></i></div>
+        <div class="cap-med"><span>Conexoes <b>9</b></span><i><em style="--w:90%"></em></i></div>
+        <div class="cap-med destaque"><span>Skills IA <b>1</b></span><i><em style="--w:50%"></em></i></div>
+      </div>
+    </div>
+  </div>
 
   <div class="skill-toolbar">
     <button type="button" class="cop" data-copiar="---
@@ -166,24 +191,32 @@ Embeds inclusive AA/AAA accessibility standards automatically into every screen 
   </div>
 
   <figure class="diagrama-svg"><svg viewBox="0 0 680 180" role="img" aria-label="Quatro pilares de acessibilidade em UI de jogos: visual CVD, auditivo, motor e cognitivo">
-        
-  <rect x="14" y="18" width="154" height="132" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.5"/>
+        <g class="svg-node hi" style="--d:0ms">
+  <rect x="14" y="18" width="154" height="132" rx="7" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.5"/>
+  <rect x="16" y="19.5" width="150" height="2.8" rx="1.4" fill="var(--link)" opacity=".85"/><circle cx="156" cy="34" r="3" fill="var(--link)" class="anim-pulse"/>
   <text x="26" y="38" font-size="11.5" font-weight="650" fill="var(--link)">1 · Visual / CVD</text>
   <text x="26" y="55" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Contraste &gt;= 4.5:1</text><text x="26" y="70" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Forma + Icone</text><text x="26" y="85" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Nunca so cor</text><text x="26" y="100" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">+40% buffer loc</text>
-        
-  <rect x="180" y="18" width="154" height="132" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+</g>
+        <g class="svg-node" style="--d:46ms">
+  <rect x="180" y="18" width="154" height="132" rx="7" fill="var(--secondary)" stroke="var(--border-hi,var(--border))" stroke-width="1"/>
+  
   <text x="192" y="38" font-size="11.5" font-weight="650" fill="var(--foreground)">2 · Auditivo</text>
   <text x="192" y="55" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Nome do falante</text><text x="192" y="70" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Legenda escalavel</text><text x="192" y="85" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Pista visual SFX</text><text x="192" y="100" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Opcao mono</text>
-        
-  <rect x="346" y="18" width="154" height="132" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.5"/>
+</g>
+        <g class="svg-node hi" style="--d:92ms">
+  <rect x="346" y="18" width="154" height="132" rx="7" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.5"/>
+  <rect x="348" y="19.5" width="150" height="2.8" rx="1.4" fill="var(--link)" opacity=".85"/><circle cx="488" cy="34" r="3" fill="var(--link)" class="anim-pulse"/>
   <text x="358" y="38" font-size="11.5" font-weight="650" fill="var(--link)">3 · Motor</text>
   <text x="358" y="55" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Remapeamento</text><text x="358" y="70" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Segurar -&gt; Toggle</text><text x="358" y="85" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Assist QTE/mira</text><text x="358" y="100" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Alvos &gt;= 44px</text>
-        
-  <rect x="512" y="18" width="154" height="132" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+</g>
+        <g class="svg-node" style="--d:138ms">
+  <rect x="512" y="18" width="154" height="132" rx="7" fill="var(--secondary)" stroke="var(--border-hi,var(--border))" stroke-width="1"/>
+  
   <text x="524" y="38" font-size="11.5" font-weight="650" fill="var(--foreground)">4 · Cognitivo</text>
   <text x="524" y="55" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Menos movimento</text><text x="524" y="70" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Lembrete meta</text><text x="524" y="85" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Pausa flexivel</text><text x="524" y="100" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Dific. granular</text>
+</g>
         <text x="340" y="168" text-anchor="middle" font-size="10.5" font-family="var(--mono)" font-weight="600" fill="var(--muted-foreground)">Acessibilidade e para Todos (Brewer Caps. 5 e 7) — desde o dia 1, nunca no fim</text>
-      </svg></figure>
+      </svg><figcaption class="diag-barra"><span class="diag-leg"><i class="diag-ponto" aria-hidden="true"></i>Quatro pilares de acessibilidade em UI de jogos: visual CVD, auditivo, motor e cognitivo</span><span class="diag-controles"><button type="button" class="diag-btn" data-diag-replay aria-label="Repetir animacao do diagrama">Repetir</button><button type="button" class="diag-btn" data-diag-toggle aria-pressed="false" aria-label="Pausar ou retomar movimento">Pausar</button></span></figcaption></figure>
 
   <div class="conceito livro-conceito">
     <h2>Descrição de ativação (frontmatter)</h2>
@@ -204,11 +237,11 @@ Embeds inclusive AA/AAA accessibility standards automatically into every screen 
 
     <div class="livro-duas">
       <div>
-        <h2>Armadilhas e erros típicos de LLMs</h2>
+        <h2><svg class="ex-ic ex-evitar" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4m0 4h.01M10.3 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/></svg> Armadilhas e erros típicos de LLMs</h2>
         <ul class="skill-gotchas"><li>Coloring enemies red and allies green with identical circles makes combat unreadable for ~8% of male players with red-green CVD.</li><li>Sizing buttons tightly around short English labels ("Play", "Bag") breaks layouts immediately in Portuguese/German.</li><li>Treating accessibility as a post-launch patch almost always causes it to get cut due to hardcoded HUD layouts and fixed keybindings.</li></ul>
       </div>
       <div>
-        <h2>Loop de validação e critério de aceite</h2>
+        <h2><svg class="ex-ic ex-verificar" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12l2 2 4-4m6 2a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg> Loop de validação e critério de aceite</h2>
         <p>Simulate Protanopia, Deuteranopia, Tritanopia, grayscale, +40% pseudo-localized strings, and mute audio: every gameplay state must remain 100% readable and playable.</p>
         <h3>Por que importa na era de IA</h3>
         <p>Embeds inclusive AA/AAA accessibility standards automatically into every screen an AI agent builds.</p>
@@ -319,4 +352,4 @@ Embeds inclusive AA/AAA accessibility standards automatically into every screen 
     <a href="/pt/skills/game-ux-wireframing-playtesting">Wireflows de UX, Protótipos Cinza e Playtesting sem Viés →</a>
   </nav>
 <footer class="mu"><p>Todas as 60 skills seguem a especificação aberta <a href="https://agentskills.io/skill-creation/best-practices" target="_blank" rel="noopener">agentskills.io</a> (licença MIT). Para LLMs e agentes: <a href="/llms.txt" data-raw>llms.txt</a> · <a href="/llms-full.txt" data-raw>llms-full.txt</a> · <a href="/skills/manifest.json" data-raw>manifest.json</a>.</p></footer>
-</main><script src="/comum.js"></script><script type="module" src="/skills-busca.js"></script><script type="module" src="/paleta.js"></script></body></html>
+</main><script src="/comum.js"></script><script type="module" src="/skills-busca.js"></script><script type="module" src="/paleta.js"></script><script type="module" src="/livros-motion.js"></script></body></html>

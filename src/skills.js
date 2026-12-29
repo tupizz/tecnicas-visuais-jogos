@@ -14,6 +14,7 @@ import {
 import { cabecalho, voltar } from './guia.js';
 import { marca } from './navegacao.js';
 import { diagramaLivro } from './livros-diagramas.js';
+import { capaLivro, emblemaCapitulo, iconeExplicacao } from './livros-capas.js';
 import { DOMINIOS_SKILLS, SKILLS_DADOS, SKILLS_MAP } from './skills-dados.js';
 import { renderOrcamentoMarkdown } from './orcamento.js';
 
@@ -241,11 +242,17 @@ done`;
 
   const conteudo = `
   <nav class="voltar">${voltar('/livros', l('All 9 books', 'Todos os 9 livros'))}<a class="topo" href="/llms.txt" data-raw>llms.txt (LLM Index) →</a></nav>
-  <h1>${l('Game Dev Agent Skills (agentskills.io)', 'Agent Skills de Jogos (agentskills.io)')}</h1>
-  <p class="intro-livros">${l(
-    `Distilled from <strong>7 classic game development books</strong> — <em>Game Programming Patterns</em> (20), <em>Game Engine Architecture</em> (24), <em>Pocket Mentor UX UI</em> (4), <em>Game Design Theory</em> (3), <em>Game Narrative Toolbox</em> (2), <em>Game Writing</em> (4) and <em>Interactive Storytelling</em> (3) — into <strong>${SKILLS_DADOS.length} shareable, spec-compliant Agent Skills</strong> with intent-driven triggers, checklists, LLM gotchas, measurable gates, 62 inline SVG diagrams and clean Markdown twins.`,
-    `Destiladas de <strong>7 livros clássicos de jogos</strong> — <em>Game Programming Patterns</em> (20), <em>Game Engine Architecture</em> (24), <em>Pocket Mentor UX UI</em> (4), <em>Game Design Theory</em> (3), <em>Game Narrative Toolbox</em> (2), <em>Game Writing</em> (4) e <em>Interactive Storytelling</em> (3) — em <strong>${SKILLS_DADOS.length} Agent Skills compartilháveis</strong> no padrão <code>agentskills.io</code> com gatilhos claros, checklists, armadilhas de LLMs, métricas, 62 diagramas SVG e espelhos em Markdown.`
-  )}</p>
+  <header class="livro-heroi">
+    ${capaLivro('skills', isPt, true)}
+    <div class="livro-heroi-info">
+      <div class="livro-meta"><span class="pe g">agentskills.io · MIT</span> <span class="pe">${SKILLS_DADOS.length} Skills</span> <span class="pe">7 ${l('books', 'livros')}</span></div>
+      <h1>${l('Game Dev Agent Skills', 'Agent Skills de Jogos')}</h1>
+      <p class="mu">${l(
+        `Distilled from 7 classic books (GPP, GEA, Brewer UX/UI, Burgun Theory, Narrative Toolbox, Game Writing & Interactive Storytelling) into ${SKILLS_DADOS.length} shareable Agent Skills with checklists, LLM gotchas, 62 animated SVGs & clean Markdown twins.`,
+        `Destiladas de 7 livros clássicos (GPP, GEA, Brewer UX/UI, Burgun Teoria, Narrative Toolbox, Game Writing e Interactive Storytelling) em ${SKILLS_DADOS.length} Agent Skills com checklists, armadilhas, 62 SVGs animados e espelhos em Markdown.`
+      )}</p>
+    </div>
+  </header>
 
   ${diagramaLivro('hub-skills', isPt)}
 
@@ -390,6 +397,7 @@ export function paginaSkill(skill, estilo, rawSkillMd) {
   <h1>${esc(title)}</h1>
   <p class="skill-slug-lg"><code>skills/${skill.name}/SKILL.md</code></p>
   ${masteryBar}
+  ${emblemaCapitulo(skill.book, ch, isPt, 1)}
 
   <div class="skill-toolbar">
     <button type="button" class="cop" data-copiar="${escAttr(rawSkillMd)}">${l('Copy SKILL.md', 'Copiar SKILL.md')}</button>
@@ -416,11 +424,11 @@ export function paginaSkill(skill, estilo, rawSkillMd) {
 
     <div class="livro-duas">
       <div>
-        <h2>${l('Gotchas & LLM anti-patterns', 'Armadilhas e erros típicos de LLMs')}</h2>
+        <h2>${iconeExplicacao('evitar')} ${l('Gotchas & LLM anti-patterns', 'Armadilhas e erros típicos de LLMs')}</h2>
         <ul class="skill-gotchas">${skill.gotchas.map(g => `<li>${fmt(g)}</li>`).join('')}</ul>
       </div>
       <div>
-        <h2>${l('Validation loop & acceptance gate', 'Loop de validação e critério de aceite')}</h2>
+        <h2>${iconeExplicacao('verificar')} ${l('Validation loop & acceptance gate', 'Loop de validação e critério de aceite')}</h2>
         <p>${fmt(skill.validation)}</p>
         <h3>${l('Why it matters in the AI era', 'Por que importa na era de IA')}</h3>
         <p>${fmt(skill.aiEraTip)}</p>

@@ -83,6 +83,32 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
     <span class="mestria-passo ativo"><span class="m-num">4</span>AI Skill</span>
     <a class="mestria-passo" href="/prompts#camera"><span class="m-num">5</span>Prompt →</a>
   </nav>
+  <div class="cap-cena" style="--capa-cor:#38bdf8;--capa-cor2:#818cf8;--capa-bg:#102033">
+    <div class="cap-cena-art" aria-hidden="true">
+      <svg viewBox="0 0 72 56" width="72" height="56" focusable="false">
+        <rect x="0" y="0" width="72" height="56" rx="9" fill="#102033"/>
+        <g>
+      <polygon points="36,8 58,44 14,44" fill="#38bdf8" fill-opacity=".22" stroke="#38bdf8" stroke-width="1.8" class="anim-float-slow"/>
+      <line x1="8" y1="28" x2="26" y2="28" stroke="#f8fafc" stroke-width="1.8"/>
+      <line x1="46" y1="24" x2="64" y2="16" stroke="#818cf8" stroke-width="1.8" class="anim-pulse"/>
+      <line x1="46" y1="28" x2="64" y2="28" stroke="#38bdf8" stroke-width="1.8"/>
+      <line x1="46" y1="32" x2="64" y2="40" stroke="#34d399" stroke-width="1.8"/>
+    </g>
+      </svg>
+    </div>
+    <div class="cap-cena-info">
+      <div class="cap-cena-topo">
+        <span class="cap-cena-sigla">GEA · Ch. 11</span>
+        <span class="cap-cena-foco">Motion</span>
+      </div>
+      <div class="cap-medidores" aria-label="Chapter study depth breakdown">
+        <div class="cap-med"><span>Concepts <b>8</b></span><i><em style="--w:100%"></em></i></div>
+        <div class="cap-med"><span>Decisions <b>4</b></span><i><em style="--w:67%"></em></i></div>
+        <div class="cap-med"><span>Cross-links <b>9</b></span><i><em style="--w:90%"></em></i></div>
+        <div class="cap-med destaque"><span>AI Skills <b>1</b></span><i><em style="--w:50%"></em></i></div>
+      </div>
+    </div>
+  </div>
 
   <div class="skill-toolbar">
     <button type="button" class="cop" data-copiar="---
@@ -167,34 +193,56 @@ Distills 60 pages of Gregory Ch. 11 into an actionable locomotion blueprint that
   </div>
 
   <figure class="diagrama-svg"><svg viewBox="0 0 680 185" role="img" aria-label="Character animation blend tree with normalized phase sync, masked and additive layers, root motion and 2-bone IK">
-        
-  <rect x="14" y="16" width="178" height="72" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.5"/>
+        <g class="svg-node hi" style="--d:0ms">
+  <rect x="14" y="16" width="178" height="72" rx="7" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.5"/>
+  <rect x="16" y="17.5" width="174" height="2.8" rx="1.4" fill="var(--link)" opacity=".85"/><circle cx="180" cy="32" r="3" fill="var(--link)" class="anim-pulse"/>
   <text x="26" y="36" font-size="11.5" font-weight="650" fill="var(--link)">Locomotion Blend Space</text>
   <text x="26" y="53" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Walk/Run phase u [0..1]</text><text x="26" y="68" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">2D Delaunay triangles</text>
-        
-  <rect x="14" y="98" width="178" height="72" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+</g>
+        <g class="svg-node" style="--d:46ms">
+  <rect x="14" y="98" width="178" height="72" rx="7" fill="var(--secondary)" stroke="var(--border-hi,var(--border))" stroke-width="1"/>
+  
   <text x="26" y="118" font-size="11.5" font-weight="650" fill="var(--foreground)">Masked + Additive</text>
   <text x="26" y="135" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Upper body mask</text><text x="26" y="150" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Add: D = S * R^-1</text>
-        <line x1="192" y1="52" x2="229.7486742665607" y2="75.36822692691852" stroke="var(--link)" stroke-width="1.7"/>
-  <polygon points="234,78 227.0,77.3 230.2,72.1" fill="var(--link)"/><line x1="192" y1="134" x2="229.7486742665607" y2="110.63177307308148" stroke="var(--link)" stroke-width="1.7"/>
-  <polygon points="234,108 230.2,113.9 227.0,108.7" fill="var(--link)"/>
-        
-  <rect x="236" y="54" width="134" height="74" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.6"/>
+</g>
+        <g class="svg-arrow hi">
+    <line x1="192" y1="52" x2="229.7" y2="75.4" stroke="var(--link)" stroke-opacity=".32" stroke-width="2"/>
+    <line x1="192" y1="52" x2="229.7" y2="75.4" stroke="var(--link)" stroke-width="1.9" stroke-dasharray="6 6" class="anim-flow"/>
+    <polygon points="234,78 227.0,77.3 230.2,72.1" fill="var(--link)"/>
+  </g><g class="svg-arrow hi">
+    <line x1="192" y1="134" x2="229.7" y2="110.6" stroke="var(--link)" stroke-opacity=".32" stroke-width="2"/>
+    <line x1="192" y1="134" x2="229.7" y2="110.6" stroke="var(--link)" stroke-width="1.9" stroke-dasharray="6 6" class="anim-flow"/>
+    <polygon points="234,108 230.2,113.9 227.0,108.7" fill="var(--link)"/>
+  </g>
+        <g class="svg-node hi" style="--d:92ms">
+  <rect x="236" y="54" width="134" height="74" rx="7" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.6"/>
+  <rect x="238" y="55.5" width="130" height="2.8" rx="1.4" fill="var(--link)" opacity=".8"/>
   <text x="303" y="87" text-anchor="middle" font-size="12" font-weight="600" fill="var(--link)">Transition Matrix</text>
   <text x="303" y="103" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">Smooth / Frozen fade</text>
-        <line x1="370" y1="91" x2="393" y2="91" stroke="var(--link)" stroke-width="1.7"/>
-  <polygon points="398,91 391.7,94.0 391.7,88.0" fill="var(--link)"/>
-        
-  <rect x="400" y="54" width="126" height="74" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+</g>
+        <g class="svg-arrow hi">
+    <line x1="370" y1="91" x2="393.0" y2="91.0" stroke="var(--link)" stroke-opacity=".32" stroke-width="2"/>
+    <line x1="370" y1="91" x2="393.0" y2="91.0" stroke="var(--link)" stroke-width="1.9" stroke-dasharray="6 6" class="anim-flow"/>
+    <polygon points="398,91 391.7,94.0 391.7,88.0" fill="var(--link)"/>
+  </g>
+        <g class="svg-node" style="--d:138ms">
+  <rect x="400" y="54" width="126" height="74" rx="7" fill="var(--secondary)" stroke="var(--border-hi,var(--border))" stroke-width="1"/>
+  
   <text x="463" y="87" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">Root Motion</text>
   <text x="463" y="103" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">Delta -&gt; Capsule</text>
-        <line x1="526" y1="91" x2="547" y2="91" stroke="var(--link)" stroke-width="1.7"/>
-  <polygon points="552,91 545.7,94.0 545.7,88.0" fill="var(--link)"/>
-        
-  <rect x="554" y="54" width="112" height="74" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.6"/>
+</g>
+        <g class="svg-arrow hi">
+    <line x1="526" y1="91" x2="547.0" y2="91.0" stroke="var(--link)" stroke-opacity=".32" stroke-width="2"/>
+    <line x1="526" y1="91" x2="547.0" y2="91.0" stroke="var(--link)" stroke-width="1.9" stroke-dasharray="6 6" class="anim-flow"/>
+    <polygon points="552,91 545.7,94.0 545.7,88.0" fill="var(--link)"/>
+  </g>
+        <g class="svg-node hi" style="--d:184ms">
+  <rect x="554" y="54" width="112" height="74" rx="7" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.6"/>
+  <rect x="556" y="55.5" width="108" height="2.8" rx="1.4" fill="var(--link)" opacity=".8"/>
   <text x="610" y="87" text-anchor="middle" font-size="12" font-weight="600" fill="var(--link)">2-Bone IK</text>
   <text x="610" y="103" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">Foot &amp; hand lock</text>
-      </svg></figure>
+</g>
+      </svg><figcaption class="diag-barra"><span class="diag-leg"><i class="diag-ponto" aria-hidden="true"></i>Character animation blend tree with normalized phase sync, masked and additive layers, root motion and 2-bone IK</span><span class="diag-controles"><button type="button" class="diag-btn" data-diag-replay aria-label="Replay diagram animation">Replay</button><button type="button" class="diag-btn" data-diag-toggle aria-pressed="false" aria-label="Pause or resume motion">Pause</button></span></figcaption></figure>
 
   <div class="conceito livro-conceito">
     <h2>Trigger description (frontmatter)</h2>
@@ -214,11 +262,11 @@ Distills 60 pages of Gregory Ch. 11 into an actionable locomotion blueprint that
 
     <div class="livro-duas">
       <div>
-        <h2>Gotchas & LLM anti-patterns</h2>
+        <h2><svg class="ex-ic ex-evitar" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4m0 4h.01M10.3 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/></svg> Gotchas & LLM anti-patterns</h2>
         <ul class="skill-gotchas"><li>Blending a 1.0 s walk cycle with a 0.6 s run cycle using raw local seconds causes the legs to cross and jitter mid-blend — always normalize phase!</li><li>Stacking two strong additive clips (e.g. heavy recoil + extreme lean) can bend joints past anatomical limits; clamp additive weights.</li><li>Applying foot IK BEFORE blending or before character-controller ground snap puts feet floating in mid-air or sunk into stairs.</li></ul>
       </div>
       <div>
-        <h2>Validation loop & acceptance gate</h2>
+        <h2><svg class="ex-ic ex-verificar" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12l2 2 4-4m6 2a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg> Validation loop & acceptance gate</h2>
         <p>Walk, turn and sprint across stairs and slopes while aiming: verify zero foot sliding, synchronized stride transitions, clean aim layering and exact stair foot contact.</p>
         <h3>Why it matters in the AI era</h3>
         <p>Distills 60 pages of Gregory Ch. 11 into an actionable locomotion blueprint that elevates stiff prototypes to AAA character feel.</p>
@@ -330,4 +378,4 @@ Distills 60 pages of Gregory Ch. 11 into an actionable locomotion blueprint that
     <a href="/skills/rigid-body-integrators-constraints">Physics Integrators, Inertia Tensor, PGS Solvers &amp; Edge Welding →</a>
   </nav>
 <footer class="mu"><p>All 60 skills follow the open <a href="https://agentskills.io/skill-creation/best-practices" target="_blank" rel="noopener">agentskills.io</a> specification (MIT license). For LLMs &amp; crawlers: <a href="/llms.txt" data-raw>llms.txt</a> · <a href="/llms-full.txt" data-raw>llms-full.txt</a> · <a href="/skills/manifest.json" data-raw>manifest.json</a>.</p></footer>
-</main><script src="/comum.js"></script><script type="module" src="/skills-busca.js"></script><script type="module" src="/paleta.js"></script></body></html>
+</main><script src="/comum.js"></script><script type="module" src="/skills-busca.js"></script><script type="module" src="/paleta.js"></script><script type="module" src="/livros-motion.js"></script></body></html>

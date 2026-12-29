@@ -138,7 +138,7 @@ function publicar(rota, conteudo) {
     saida = saida.replace('</head>', `<link rel="alternate" type="text/markdown" href="${mdHref}"></head>`);
   }
   saida=saida.replace('</head>','<link rel="stylesheet" href="/biblioteca.css"></head>')
-    .replace('</body>','<script type="module" src="/paleta.js"></script></body>');
+    .replace('</body>','<script type="module" src="/paleta.js"></script><script type="module" src="/livros-motion.js"></script></body>');
   const arquivo = new URL(rota+'.html',pasta);
   fs.mkdirSync(new URL('.',arquivo),{recursive:true});
   fs.writeFileSync(arquivo,saida);
@@ -181,7 +181,7 @@ fs.cpSync(new URL('src/design/jogar/',import.meta.url),new URL('public/design/jo
 for(const arq of ['guia.css','jogar.css','modelos.js','simulador.js','indice.js']){
   fs.writeFileSync(new URL('public/design/'+arq,import.meta.url),fonte('design/'+arq));
 }
-for(const arq of ['biblioteca.css','comparar.js','ilustracoes.js','comum.js','busca.js','livros-busca.js','skills-busca.js','paleta.js','orcamento-app.js','guia.css','tema.js','matsynth.css','matsynth.js']) {
+for(const arq of ['biblioteca.css','comparar.js','ilustracoes.js','comum.js','busca.js','livros-busca.js','livros-motion.js','skills-busca.js','paleta.js','orcamento-app.js','guia.css','tema.js','matsynth.css','matsynth.js']) {
   fs.writeFileSync(new URL('public/'+arq,import.meta.url),fonte(arq));
 }
 fs.mkdirSync(new URL('public/lab/',import.meta.url),{recursive:true});

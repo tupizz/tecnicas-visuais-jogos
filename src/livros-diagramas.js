@@ -5,33 +5,43 @@
 
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const W = 680;
+let _nodeIdx = 0;
+const nextDelay = () => Math.min((_nodeIdx++) * 46, 320);
 
-const box = (x, y, w, h, title, sub = '', hi = false) => `
-  <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="${hi ? 'var(--destaque)' : 'var(--secondary)'}" stroke="${hi ? 'var(--link)' : 'var(--border)'}" stroke-width="${hi ? 1.6 : 1}"/>
+const box = (x, y, w, h, title, sub = '', hi = false) => `<g class="svg-node${hi ? ' hi' : ''}" style="--d:${nextDelay()}ms">
+  <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="7" fill="${hi ? 'var(--destaque)' : 'var(--secondary)'}" stroke="${hi ? 'var(--link)' : 'var(--border-hi,var(--border))'}" stroke-width="${hi ? 1.6 : 1}"/>
+  ${hi ? `<rect x="${x + 2}" y="${y + 1.5}" width="${Math.max(8, w - 4)}" height="2.8" rx="1.4" fill="var(--link)" opacity=".8"/>` : ''}
   <text x="${x + w / 2}" y="${sub ? y + h / 2 - 4 : y + h / 2 + 4}" text-anchor="middle" font-size="12" font-weight="600" fill="${hi ? 'var(--link)' : 'var(--foreground)'}">${esc(title)}</text>
-  ${sub ? `<text x="${x + w / 2}" y="${y + h / 2 + 12}" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">${esc(sub)}</text>` : ''}`;
+  ${sub ? `<text x="${x + w / 2}" y="${y + h / 2 + 12}" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">${esc(sub)}</text>` : ''}
+</g>`;
 
-const lbox = (x, y, w, h, title, lines = [], hi = false) => `
-  <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="${hi ? 'var(--destaque)' : 'var(--secondary)'}" stroke="${hi ? 'var(--link)' : 'var(--border)'}" stroke-width="${hi ? 1.5 : 1}"/>
+const lbox = (x, y, w, h, title, lines = [], hi = false) => `<g class="svg-node${hi ? ' hi' : ''}" style="--d:${nextDelay()}ms">
+  <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="7" fill="${hi ? 'var(--destaque)' : 'var(--secondary)'}" stroke="${hi ? 'var(--link)' : 'var(--border-hi,var(--border))'}" stroke-width="${hi ? 1.5 : 1}"/>
+  ${hi ? `<rect x="${x + 2}" y="${y + 1.5}" width="${Math.max(8, w - 4)}" height="2.8" rx="1.4" fill="var(--link)" opacity=".85"/><circle cx="${x + w - 12}" cy="${y + 16}" r="3" fill="var(--link)" class="anim-pulse"/>` : ''}
   <text x="${x + 12}" y="${y + 20}" font-size="11.5" font-weight="650" fill="${hi ? 'var(--link)' : 'var(--foreground)'}">${esc(title)}</text>
-  ${lines.map((ln, i) => `<text x="${x + 12}" y="${y + 37 + i * 15}" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">${esc(ln)}</text>`).join('')}`;
+  ${lines.map((ln, i) => `<text x="${x + 12}" y="${y + 37 + i * 15}" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">${esc(ln)}</text>`).join('')}
+</g>`;
 
-// Arrow from (x1,y1) to (x2,y2) with inline triangular head (zero <defs> IDs = zero collisions)
+// Animated arrow from (x1,y1) to (x2,y2) with inline triangular head (zero <defs> IDs = zero collisions)
 const arr = (x1, y1, x2, y2, hi = false, dashed = false) => {
   const ang = Math.atan2(y2 - y1, x2 - x1);
   const s = 7;
   const ax = x2 - s * Math.cos(ang - 0.45), ay = y2 - s * Math.sin(ang - 0.45);
   const bx = x2 - s * Math.cos(ang + 0.45), by = y2 - s * Math.sin(ang + 0.45);
   const col = hi ? 'var(--link)' : 'var(--muted-foreground)';
-  return `<line x1="${x1}" y1="${y1}" x2="${x2 - 5 * Math.cos(ang)}" y2="${y2 - 5 * Math.sin(ang)}" stroke="${col}" stroke-width="${hi ? 1.7 : 1.3}"${dashed ? ' stroke-dasharray="4 3"' : ''}/>
-  <polygon points="${x2},${y2} ${ax.toFixed(1)},${ay.toFixed(1)} ${bx.toFixed(1)},${by.toFixed(1)}" fill="${col}"/>`;
+  const ex = (x2 - 5 * Math.cos(ang)).toFixed(1), ey = (y2 - 5 * Math.sin(ang)).toFixed(1);
+  return `<g class="svg-arrow${hi ? ' hi' : ''}">
+    <line x1="${x1}" y1="${y1}" x2="${ex}" y2="${ey}" stroke="${col}" stroke-opacity="${hi ? '.32' : '.55'}" stroke-width="${hi ? 2 : 1.3}"${dashed ? ' stroke-dasharray="4 3"' : ''}/>
+    ${hi ? `<line x1="${x1}" y1="${y1}" x2="${ex}" y2="${ey}" stroke="${col}" stroke-width="1.9" stroke-dasharray="6 6" class="anim-flow"/>` : ''}
+    <polygon points="${x2},${y2} ${ax.toFixed(1)},${ay.toFixed(1)} ${bx.toFixed(1)},${by.toFixed(1)}" fill="${col}"/>
+  </g>`;
 };
 
 const tag = (x, y, txt, hi = false, anchor = 'start') =>
   `<text x="${x}" y="${y}" text-anchor="${anchor}" font-size="10.5" font-family="var(--mono)" font-weight="600" fill="${hi ? 'var(--link)' : 'var(--muted-foreground)'}">${esc(txt)}</text>`;
 
-const wrap = (h, label, body) =>
-  `<figure class="diagrama-svg"><svg viewBox="0 0 ${W} ${h}" role="img" aria-label="${esc(label)}">${body}</svg></figure>`;
+const wrapWith = (h, label, body, pt) =>
+  `<figure class="diagrama-svg"><svg viewBox="0 0 ${W} ${h}" role="img" aria-label="${esc(label)}">${body}</svg><figcaption class="diag-barra"><span class="diag-leg"><i class="diag-ponto" aria-hidden="true"></i>${esc(label)}</span><span class="diag-controles"><button type="button" class="diag-btn" data-diag-replay aria-label="${pt ? 'Repetir animacao do diagrama' : 'Replay diagram animation'}">${pt ? 'Repetir' : 'Replay'}</button><button type="button" class="diag-btn" data-diag-toggle aria-pressed="false" aria-label="${pt ? 'Pausar ou retomar movimento' : 'Pause or resume motion'}">${pt ? 'Pausar' : 'Pause'}</button></span></figcaption></figure>`;
 
 const ALIAS_DIAGRAMA = {
   // UX & UI (Brewer) chapter -> bespoke SVG
@@ -81,7 +91,9 @@ const ALIAS_DIAGRAMA = {
 };
 
 export function diagramaLivro(id, pt = false) {
+  _nodeIdx = 0;
   const t = (en, br) => (pt ? br : en);
+  const wrap = (h, label, body) => wrapWith(h, label, body, pt);
   const key = ALIAS_DIAGRAMA[id] || id;
 
   switch (key) {
@@ -474,20 +486,22 @@ export function diagramaLivro(id, pt = false) {
       `);
 
     case 'engenharia-cache':
-      return wrap(185, t('CPU memory hierarchy latency staircase from registers to main RAM', 'Escada de latencia de memoria na CPU dos registradores ate a RAM principal'), `
-        ${tag(14, 18, t('RELATIVE MEMORY ACCESS LATENCY (CPU CYCLES)', 'LATENCIA RELATIVA DE ACESSO NA CPU (CICLOS)'), true)}
+      return wrap(195, t('CPU memory hierarchy latency staircase from registers to main RAM', 'Escada de latencia de memoria na CPU dos registradores ate a RAM principal'), `
+        ${tag(14, 18, t('RELATIVE MEMORY ACCESS LATENCY (CPU CYCLES · LOWER IS FASTER)', 'LATENCIA RELATIVA DE ACESSO NA CPU (CICLOS · MENOR E MAIS RAPIDO)'), true)}
         ${[
-          ['Registers', '~1 cyc', 18, true],
-          ['L1 Cache (32-64 KB)', '~4 cyc', 42, true],
-          ['L2 Cache (256-512 KB)', '~12 cyc', 86, false],
-          ['L3 Cache (8-32 MB)', '~40 cyc', 175, false],
-          ['Main RAM (Cache Miss!)', '~250 cyc', 440, false],
-        ].map(([name, cyc, w, hi], i) => `
-          <text x="14" y="${46 + i * 28}" font-size="11" font-family="var(--mono)" fill="var(--foreground)">${name}</text>
-          <rect x="190" y="${33 + i * 28}" width="${w}" height="18" rx="3" fill="${hi ? 'var(--link)' : 'var(--secondary)'}" stroke="${hi ? 'var(--link)' : 'var(--border)'}"/>
-          <text x="${198 + w}" y="${46 + i * 28}" font-size="10.5" font-family="var(--mono)" fill="${hi ? 'var(--link)' : 'var(--muted-foreground)'}">${cyc}</text>
-        `).join('')}
-        ${tag(14, 175, t('1 RAM cache miss wastes ~250 cycles — pack vertices (~24-28B) & stream linearly', '1 cache miss na RAM custa ~250 ciclos — compacte vertices (~24-28B) e leia linearmente'))}
+          ['Registers', '~1 cyc', 22, '#34d399'],
+          ['L1 Cache (32-64 KB)', '~4 cyc', 48, '#38bdf8'],
+          ['L2 Cache (256-512 KB)', '~12 cyc', 96, '#60a5fa'],
+          ['L3 Cache (8-32 MB)', '~40 cyc', 185, '#fbbf24'],
+          ['Main RAM (Cache Miss!)', '~250 cyc', 420, '#f87171'],
+        ].map(([name, cyc, w, col], i) => `<g class="svg-bar-row" style="--d:${i * 70}ms">
+          <text x="14" y="${48 + i * 29}" font-size="11" font-family="var(--mono)" fill="var(--foreground)">${name}</text>
+          <rect x="190" y="${35 + i * 29}" width="420" height="18" rx="4" fill="var(--secondary)" stroke="var(--border)"/>
+          <rect x="190" y="${35 + i * 29}" width="${w}" height="18" rx="4" fill="${col}" fill-opacity=".85" class="svg-bar-fill"/>
+          <circle cx="${190 + w - 5}" cy="${44 + i * 29}" r="2.8" fill="#fff" opacity=".9"/>
+          <text x="${Math.min(618, 198 + w)}" y="${48 + i * 29}" font-size="10.5" font-family="var(--mono)" font-weight="650" fill="${col}">${cyc}</text>
+        </g>`).join('')}
+        ${tag(14, 184, t('1 RAM cache miss wastes ~250 cycles — pack vertices (~24-28B) & stream linearly', '1 cache miss na RAM custa ~250 ciclos — compacte vertices (~24-28B) e leia linearmente'))}
       `);
 
     case 'matematica-3d':
@@ -982,15 +996,21 @@ export function diagramaLivro(id, pt = false) {
       `);
 
     case 'narrative-design-pillars-bible':
-      return wrap(190, t('The Worldbuilding Iceberg showing 10 percent visible player tip and 90 percent submerged Story Bible', 'Iceberg de Worldbuilding mostrando 10 por cento visivel ao jogador e 90 por cento na Story Bible'), `
-        <polygon points="180,18 242,74 118,74" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.6"/>
-        <line x1="20" y1="74" x2="340" y2="74" stroke="var(--link)" stroke-width="1.5" stroke-dasharray="5 3"/>
-        <polygon points="118,74 242,74 294,172 66,172" fill="var(--secondary)" stroke="var(--border)"/>
-        <text x="180" y="56" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--link)">10% IN-GAME</text>
-        <text x="180" y="114" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--foreground)">90% STORY BIBLE</text>
-        <text x="180" y="134" text-anchor="middle" font-size="10" font-family="var(--mono)" fill="var(--muted-foreground)">${t('Economy · Laws · History', 'Economia · Leis · Historia')}</text>
-        <text x="180" y="150" text-anchor="middle" font-size="10" font-family="var(--mono)" fill="var(--muted-foreground)">${t('Never infodump!', 'Nunca despeje em texto!')}</text>
-        ${lbox(360, 20, 306, 152, t('Play, Do Not Tell (Heussner & Dansky)', 'Jogue, Nao Conte (Heussner e Dansky)'), [
+      return wrap(195, t('The Worldbuilding Iceberg showing 10 percent visible player tip and 90 percent submerged Story Bible', 'Iceberg de Worldbuilding mostrando 10 por cento visivel ao jogador e 90 por cento na Story Bible'), `
+        <rect x="16" y="76" width="328" height="106" rx="8" fill="#2dd4bf" fill-opacity=".09"/>
+        <line x1="16" y1="76" x2="344" y2="76" stroke="#2dd4bf" stroke-width="2" stroke-dasharray="7 4" class="anim-flow"/>
+        <g class="anim-float-slow">
+          <polygon points="180,14 260,76 100,76" fill="#2dd4bf" fill-opacity=".30" stroke="#2dd4bf" stroke-width="1.8"/>
+          <polygon points="100,76 260,76 298,174 62,174" fill="#2dd4bf" fill-opacity=".13" stroke="var(--border-hi,var(--border))" stroke-width="1.3"/>
+          <text x="180" y="64" text-anchor="middle" font-size="11" font-weight="700" fill="#2dd4bf">10% IN-GAME</text>
+          <text x="180" y="116" text-anchor="middle" font-size="11.5" font-weight="650" fill="var(--foreground)">90% STORY BIBLE</text>
+          <text x="180" y="136" text-anchor="middle" font-size="10" font-family="var(--mono)" fill="var(--muted-foreground)">${t('Economy · Laws · History', 'Economia · Leis · Historia')}</text>
+          <text x="180" y="152" text-anchor="middle" font-size="10" font-family="var(--mono)" fill="var(--muted-foreground)">${t('Never infodump!', 'Nunca despeje em texto!')}</text>
+        </g>
+        <circle cx="88" cy="112" r="2.8" fill="#2dd4bf" class="anim-pulse"/>
+        <circle cx="272" cy="128" r="2.8" fill="#f472b6" class="anim-pulse-delay"/>
+        <circle cx="110" cy="160" r="2.4" fill="#38bdf8" class="anim-pulse"/>
+        ${lbox(360, 18, 306, 160, t('Play, Do Not Tell (Heussner & Dansky)', 'Jogue, Nao Conte (Heussner e Dansky)'), [
           t('1. High Concept = Core Play Verb', '1. High Concept = Verbo Jogavel'),
           t('2. Triad: Immersion, Reward, ID', '2. Triade: Imersao, Recomp., ID'),
           t('3. Score/XP === Story Theme', '3. XP / Loot === Tema da Historia'),
@@ -999,27 +1019,47 @@ export function diagramaLivro(id, pt = false) {
       `);
 
     case 'nonlinear-story-structures':
-      return wrap(185, t('Comparison of String of Pearls, Foldback branching and exponential tree topologies', 'Comparativo de Colar de Perolas, Foldback e arvore exponencial 2^N'), `
-        ${lbox(14, 16, 206, 152, t('Pure Tree (2^N Trap)', 'Arvore Pura (Armadilha)'), [
-          '      ●',
-          '    /   \\',
-          '   ●     ●',
-          '  / \\   / \\',
-          t('10 picks = 1,024 ends!', '10 escolhas = 1.024 fins!'),
-        ])}
-        ${lbox(236, 16, 208, 152, t('Foldback / Braided (Best)', 'Foldback / Trancada'), [
-          '      ● (Set Flag)',
-          '    /   \\',
-          '  [A]   [B]',
-          '    \\   /',
-          t('      ● (Flags react!)', '      ● (Flags reagem!)'),
-        ], true)}
-        ${lbox(460, 16, 206, 152, t('Golden Path + Storylets', 'Golden Path + Storylets'), [
-          t('Spine -> Clear Landmarks', 'Espinha -> Marcos Claros'),
-          t('Side nodes -> Modular', 'Lados -> Modulares'),
-          t('Breadcrumbs -> No rails', 'Migalhas -> Sem trilho'),
-          t('Linear O(N) budget!', 'Custo linear O(N)!'),
-        ], true)}
+      return wrap(200, t('Comparison of Pure Branching Tree, Foldback diamond and Golden Path plus Storylets', 'Comparativo de Arvore Pura, Foldback diamante e Golden Path com Storylets'), `
+        <g class="svg-node" style="--d:0ms">
+          <rect x="14" y="14" width="206" height="172" rx="7" fill="var(--secondary)" stroke="var(--border-hi,var(--border))"/>
+          <text x="26" y="34" font-size="11.5" font-weight="650" fill="#f87171">${t('Pure Tree (2^N Trap)', 'Arvore Pura (Armadilha)')}</text>
+          <path d="M117 52 L82 84 M117 52 L152 84 M82 84 L58 118 M82 84 L102 118 M152 84 L132 118 M152 84 L176 118" stroke="#f87171" stroke-opacity=".75" stroke-width="1.6"/>
+          <circle cx="117" cy="52" r="5" fill="#f87171"/>
+          <circle cx="82" cy="84" r="4.5" fill="var(--panel)" stroke="#f87171" stroke-width="1.5"/>
+          <circle cx="152" cy="84" r="4.5" fill="var(--panel)" stroke="#f87171" stroke-width="1.5"/>
+          <circle cx="58" cy="118" r="4" fill="#f87171" opacity=".7"/><circle cx="102" cy="118" r="4" fill="#f87171" opacity=".7"/>
+          <circle cx="132" cy="118" r="4" fill="#f87171" opacity=".7"/><circle cx="176" cy="118" r="4" fill="#f87171" opacity=".7"/>
+          <text x="117" y="150" text-anchor="middle" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">${t('10 picks = 1,024 ends!', '10 escolhas = 1.024 fins!')}</text>
+          <text x="117" y="168" text-anchor="middle" font-size="10" font-family="var(--mono)" fill="#f87171">${t('90% unseen waste', '90% conteudo oculto')}</text>
+        </g>
+        <g class="svg-node hi" style="--d:70ms">
+          <rect x="236" y="14" width="208" height="172" rx="7" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.6"/>
+          <rect x="238" y="15.5" width="204" height="2.8" rx="1.4" fill="var(--link)" opacity=".85"/>
+          <text x="248" y="34" font-size="11.5" font-weight="650" fill="var(--link)">${t('Foldback / Diamond (Best)', 'Foldback / Diamante')}</text>
+          <path d="M340 50 C300 66 290 88 296 102 C302 116 322 124 340 132" fill="none" stroke="#60a5fa" stroke-width="2" stroke-dasharray="5 4" class="anim-flow"/>
+          <path d="M340 50 C380 66 390 88 384 102 C378 116 358 124 340 132" fill="none" stroke="#34d399" stroke-width="2" stroke-dasharray="5 4" class="anim-flow"/>
+          <circle cx="340" cy="50" r="6" fill="#60a5fa" class="anim-pulse"/>
+          <circle cx="296" cy="96" r="6" fill="var(--panel)" stroke="#60a5fa" stroke-width="1.8"/>
+          <circle cx="384" cy="96" r="6" fill="var(--panel)" stroke="#34d399" stroke-width="1.8"/>
+          <polygon points="340,124 349,133 340,142 331,133" fill="#fbbf24" class="anim-pulse-delay"/>
+          <text x="340" y="162" text-anchor="middle" font-size="10.5" font-family="var(--mono)" fill="var(--foreground)">${t('Flags shape callback!', 'Flags mudam o retorno!')}</text>
+          <text x="340" y="176" text-anchor="middle" font-size="10" font-family="var(--mono)" fill="#34d399">${t('High agency · Linear O(N)', 'Alta agencia · O(N)')}</text>
+        </g>
+        <g class="svg-node hi" style="--d:140ms">
+          <rect x="460" y="14" width="206" height="172" rx="7" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.5"/>
+          <rect x="462" y="15.5" width="202" height="2.8" rx="1.4" fill="var(--link)" opacity=".85"/>
+          <text x="472" y="34" font-size="11.5" font-weight="650" fill="var(--link)">${t('Golden Path + Storylets', 'Golden Path + Storylets')}</text>
+          <line x1="484" y1="92" x2="642" y2="92" stroke="#fbbf24" stroke-width="2.4" stroke-dasharray="7 4" class="anim-flow"/>
+          <circle cx="496" cy="92" r="5" fill="#fbbf24"/>
+          <circle cx="562" cy="92" r="5.5" fill="#fbbf24" class="anim-pulse"/>
+          <circle cx="630" cy="92" r="6" fill="#34d399"/>
+          <line x1="528" y1="92" x2="528" y2="62" stroke="#a78bfa" stroke-width="1.4"/>
+          <rect x="506" y="48" width="44" height="16" rx="4" fill="var(--panel)" stroke="#a78bfa"/>
+          <line x1="594" y1="92" x2="594" y2="122" stroke="#38bdf8" stroke-width="1.4"/>
+          <rect x="572" y="122" width="44" height="16" rx="4" fill="var(--panel)" stroke="#38bdf8"/>
+          <text x="563" y="160" text-anchor="middle" font-size="10.5" font-family="var(--mono)" fill="var(--foreground)">${t('Clear spine + side nodes', 'Espinha + nos laterais')}</text>
+          <text x="563" y="176" text-anchor="middle" font-size="10" font-family="var(--mono)" fill="#fbbf24">${t('Sightlines = Breadcrumbs', 'Visadas = Migalhas')}</text>
+        </g>
       `);
 
     case 'interactive-dialogue-trees-barks':
@@ -1060,22 +1100,33 @@ export function diagramaLivro(id, pt = false) {
       `);
 
     case 'environmental-storytelling-cities':
-      return wrap(180, t('Three layers of urban environmental storytelling from skyline landmarks down to micro decals', 'Tres camadas de narrativa urbana ambiental de marcos no horizonte a micro detalhes'), `
-        ${lbox(14, 18, 204, 144, t('Macro · Urban Vision', 'Macro · Visao Urbana'), [
+      return wrap(210, t('Three layers of urban environmental storytelling from skyline landmarks down to micro decals', 'Tres camadas de narrativa urbana ambiental de marcos no horizonte a micro detalhes'), `
+        <g opacity=".85">
+          <rect x="24" y="24" width="18" height="22" rx="1.5" fill="#a78bfa" fill-opacity=".28" stroke="#a78bfa"/>
+          <rect x="46" y="10" width="22" height="36" rx="1.5" fill="#a78bfa" fill-opacity=".35" stroke="#a78bfa"/>
+          <rect x="72" y="18" width="18" height="28" rx="1.5" fill="#a78bfa" fill-opacity=".25" stroke="#a78bfa"/>
+          <rect x="94" y="26" width="16" height="20" rx="1.5" fill="#a78bfa" fill-opacity=".22" stroke="#a78bfa"/>
+          <rect x="52" y="16" width="5" height="5" rx="1" fill="#fb7185" class="anim-pulse"/>
+          <rect x="60" y="26" width="5" height="5" rx="1" fill="#fbbf24" class="anim-pulse-delay"/>
+          <path d="M118 42 Q260 6 410 34 T650 28" fill="none" stroke="#fbbf24" stroke-width="1.8" stroke-dasharray="6 4" class="anim-flow"/>
+          <circle cx="410" cy="34" r="3.5" fill="#34d399" class="anim-pulse"/>
+          <circle cx="644" cy="28" r="4" fill="#fbbf24" class="anim-pulse-delay"/>
+        </g>
+        ${lbox(14, 54, 204, 142, t('Macro · Urban Vision', 'Macro · Visao Urbana'), [
           t('Where? When? Scale?', 'Onde? Quando? Escala?'),
           t('Recreation/Insp./Inv.', 'Recriacao/Insp./Inv.'),
           t('Tall skyline landmarks', 'Marcos altos no ceu'),
           t('Sightlines = Breadcrumbs', 'Visadas = Migalhas'),
         ], true)}
-        ${arr(218, 90, 244, 90, true)}
-        ${lbox(246, 18, 204, 144, t('Meso · Districts', 'Meso · Bairros'), [
+        ${arr(218, 125, 244, 125, true)}
+        ${lbox(246, 54, 204, 142, t('Meso · Districts', 'Meso · Bairros'), [
           t('Distinct height & roof', 'Altura e telhados'),
           t('Era-coded facades', 'Fachadas por epoca'),
           t('Foliage & street width', 'Verde e largura'),
           t('Pass No-HUD test!', 'Passa teste sem HUD!'),
         ])}
-        ${arr(450, 90, 476, 90, true)}
-        ${lbox(478, 18, 188, 144, t('Micro · Vignettes', 'Micro · Vinhetas'), [
+        ${arr(450, 125, 476, 125, true)}
+        ${lbox(478, 54, 188, 142, t('Micro · Vignettes', 'Micro · Vinhetas'), [
           t('Abandoned tools', 'Objetos deixados'),
           t('Wear, stains, decals', 'Desgaste e decals'),
           t('Signs & window glow', 'Placas e janelas'),
@@ -1113,15 +1164,20 @@ export function diagramaLivro(id, pt = false) {
       `);
 
     case 'cutscenes-pacing-troubleshooting':
-      return wrap(180, t('Smooth participation intensity pacing curve avoiding abrupt zero-agency cliffs and painful boss repeats', 'Curva suave de intensidade de participacao evitando quedas bruscas e repeticoes dolorosas'), `
+      return wrap(188, t('Smooth participation intensity pacing curve avoiding abrupt zero-agency cliffs and painful boss repeats', 'Curva suave de intensidade de participacao evitando quedas bruscas e repeticoes dolorosas'), `
         ${tag(16, 20, t('PARTICIPATION INTENSITY (Glassner Ch. 12 — Keep Flow Smooth!)', 'INTENSIDADE DE PARTICIPACAO (Glassner Cap. 12 — Preserve o Flow!)'), true)}
         <line x1="24" y1="108" x2="656" y2="108" stroke="var(--border)"/>
-        <path d="M 28 54 L 140 42 C 190 42 210 78 265 78 C 325 78 350 40 440 36 C 510 34 545 64 648 64" fill="none" stroke="var(--link)" stroke-width="2.4"/>
+        <path d="M 28 54 L 140 42 C 190 42 210 78 265 78 C 325 78 350 40 440 36 C 510 34 545 64 648 64 L 648 108 L 28 108 Z" fill="var(--link)" fill-opacity=".12"/>
+        <path d="M 28 54 L 140 42 C 190 42 210 78 265 78 C 325 78 350 40 440 36 C 510 34 545 64 648 64" fill="none" stroke="var(--link)" stroke-width="2.6" stroke-linecap="round" class="svg-curve-draw"/>
+        <circle cx="84" cy="48" r="4.5" fill="#60a5fa"/>
+        <circle cx="265" cy="78" r="5" fill="#34d399" class="anim-pulse"/>
+        <circle cx="440" cy="36" r="6" fill="#fbbf24" class="anim-pulse-delay"/>
+        <circle cx="648" cy="64" r="4.5" fill="#f472b6"/>
         ${tag(84, 34, t('Combat 90%', 'Combate 90%'), false, 'middle')}
         ${tag(265, 98, t('Walk-and-Talk 45% (smooth valley!)', 'Walk-and-Talk 45% (vale suave!)'), true, 'middle')}
-        ${tag(440, 28, t('Playable Climax 100%!', 'Climax Jogavel 100%!'), true, 'middle')}
+        ${tag(440, 26, t('Playable Climax 100%!', 'Climax Jogavel 100%!'), true, 'middle')}
         ${tag(594, 54, t('Epilogue', 'Epilogo'), false, 'middle')}
-        ${lbox(14, 118, 652, 50, t('Repeat Painlessly: Checkpoint AFTER pre-boss speech · Every cutscene skippable · Keep plot beats portable', 'Repita sem Dor: Checkpoint DEPOIS do dialogo do chefe · Cutscenes pulaveis · Beats moveis p/ cortes'), [])}
+        ${lbox(14, 122, 652, 54, t('Repeat Painlessly: Checkpoint AFTER pre-boss speech · Every cutscene skippable · Keep plot beats portable', 'Repita sem Dor: Checkpoint DEPOIS do dialogo do chefe · Cutscenes pulaveis · Beats moveis p/ cortes'), [])}
       `);
 
     case 'participatory-story-environments':

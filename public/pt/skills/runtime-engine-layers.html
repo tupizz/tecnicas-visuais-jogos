@@ -83,6 +83,30 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
     <span class="mestria-passo ativo"><span class="m-num">4</span>Skill IA</span>
     <a class="mestria-passo" href="/pt/prompts#texturas-gpu"><span class="m-num">5</span>Prompt →</a>
   </nav>
+  <div class="cap-cena" style="--capa-cor:#38bdf8;--capa-cor2:#818cf8;--capa-bg:#102033">
+    <div class="cap-cena-art" aria-hidden="true">
+      <svg viewBox="0 0 72 56" width="72" height="56" focusable="false">
+        <rect x="0" y="0" width="72" height="56" rx="9" fill="#102033"/>
+        <g>
+    <rect x="12" y="12" width="20" height="14" rx="3" fill="#38bdf8" fill-opacity=".28" stroke="#38bdf8" stroke-width="1.5"/>
+    <rect x="40" y="30" width="20" height="14" rx="3" fill="#818cf8" fill-opacity=".28" stroke="#818cf8" stroke-width="1.5" class="anim-pulse"/>
+    <path d="M32 19 H50 V30" fill="none" stroke="#38bdf8" stroke-width="1.7" stroke-dasharray="4 3" class="anim-flow"/>
+  </g>
+      </svg>
+    </div>
+    <div class="cap-cena-info">
+      <div class="cap-cena-topo">
+        <span class="cap-cena-sigla">GEA · Cap. 1</span>
+        <span class="cap-cena-foco">Visão de sistema</span>
+      </div>
+      <div class="cap-medidores" aria-label="Resumo de profundidade do capitulo">
+        <div class="cap-med"><span>Conceitos <b>6</b></span><i><em style="--w:86%"></em></i></div>
+        <div class="cap-med"><span>Decisoes <b>3</b></span><i><em style="--w:50%"></em></i></div>
+        <div class="cap-med"><span>Conexoes <b>8</b></span><i><em style="--w:80%"></em></i></div>
+        <div class="cap-med destaque"><span>Skills IA <b>1</b></span><i><em style="--w:50%"></em></i></div>
+      </div>
+    </div>
+  </div>
 
   <div class="skill-toolbar">
     <button type="button" class="cop" data-copiar="---
@@ -165,43 +189,61 @@ Clear layer contracts stop AI coding agents from leaking UI or WebGL calls into 
   </div>
 
   <figure class="diagrama-svg"><svg viewBox="0 0 680 205" role="img" aria-label="Arquitetura em camadas de um motor de jogo do hardware ate o gameplay">
-        
-  <rect x="14" y="12" width="652" height="30" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.6"/>
+        <g class="svg-node hi" style="--d:0ms">
+  <rect x="14" y="12" width="652" height="30" rx="7" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.6"/>
+  <rect x="16" y="13.5" width="648" height="2.8" rx="1.4" fill="var(--link)" opacity=".8"/>
   <text x="340" y="31" text-anchor="middle" font-size="12" font-weight="600" fill="var(--link)">Subsistemas do Jogo (Regras, Camera, IA, HUD)</text>
   
-        
-  <rect x="14" y="48" width="652" height="30" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+</g>
+        <g class="svg-node" style="--d:46ms">
+  <rect x="14" y="48" width="652" height="30" rx="7" fill="var(--secondary)" stroke="var(--border-hi,var(--border))" stroke-width="1"/>
+  
   <text x="340" y="67" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">Fundacao de Gameplay (Entidades, Chunks, Streaming, Eventos, Scripting)</text>
   
-        
-  <rect x="14" y="84" width="158" height="34" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.6"/>
+</g>
+        <g class="svg-node hi" style="--d:92ms">
+  <rect x="14" y="84" width="158" height="34" rx="7" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.6"/>
+  <rect x="16" y="85.5" width="154" height="2.8" rx="1.4" fill="var(--link)" opacity=".8"/>
   <text x="93" y="97" text-anchor="middle" font-size="12" font-weight="600" fill="var(--link)">Renderizacao</text>
   <text x="93" y="113" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">GPU / PBR / LOD</text>
-        
-  <rect x="178" y="84" width="158" height="34" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+</g>
+        <g class="svg-node" style="--d:138ms">
+  <rect x="178" y="84" width="158" height="34" rx="7" fill="var(--secondary)" stroke="var(--border-hi,var(--border))" stroke-width="1"/>
+  
   <text x="257" y="97" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">Colisao e Fisica</text>
   <text x="257" y="113" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">Broadphase / SAT</text>
-        
-  <rect x="342" y="84" width="158" height="34" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+</g>
+        <g class="svg-node" style="--d:184ms">
+  <rect x="342" y="84" width="158" height="34" rx="7" fill="var(--secondary)" stroke="var(--border-hi,var(--border))" stroke-width="1"/>
+  
   <text x="421" y="97" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">Animacao</text>
   <text x="421" y="113" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">Skinning / ASM</text>
-        
-  <rect x="506" y="84" width="160" height="34" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+</g>
+        <g class="svg-node" style="--d:230ms">
+  <rect x="506" y="84" width="160" height="34" rx="7" fill="var(--secondary)" stroke="var(--border-hi,var(--border))" stroke-width="1"/>
+  
   <text x="586" y="97" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">Audio e HID</text>
   <text x="586" y="113" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">3D DSP / Input</text>
-        
-  <rect x="14" y="124" width="322" height="32" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+</g>
+        <g class="svg-node" style="--d:276ms">
+  <rect x="14" y="124" width="322" height="32" rx="7" fill="var(--secondary)" stroke="var(--border-hi,var(--border))" stroke-width="1"/>
+  
   <text x="175" y="144" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">Resource Manager e Streaming Assincrono</text>
   
-        
-  <rect x="342" y="124" width="324" height="32" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+</g>
+        <g class="svg-node" style="--d:320ms">
+  <rect x="342" y="124" width="324" height="32" rx="7" fill="var(--secondary)" stroke="var(--border-hi,var(--border))" stroke-width="1"/>
+  
   <text x="504" y="144" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">Nucleo (Alocadores, Math 3D, Job System)</text>
   
-        
-  <rect x="14" y="162" width="652" height="30" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+</g>
+        <g class="svg-node" style="--d:320ms">
+  <rect x="14" y="162" width="652" height="30" rx="7" fill="var(--secondary)" stroke="var(--border-hi,var(--border))" stroke-width="1"/>
+  
   <text x="340" y="181" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">Camada de Plataforma · SO / Navegador · Drivers · Hardware CPU / GPU</text>
   
-      </svg></figure>
+</g>
+      </svg><figcaption class="diag-barra"><span class="diag-leg"><i class="diag-ponto" aria-hidden="true"></i>Arquitetura em camadas de um motor de jogo do hardware ate o gameplay</span><span class="diag-controles"><button type="button" class="diag-btn" data-diag-replay aria-label="Repetir animacao do diagrama">Repetir</button><button type="button" class="diag-btn" data-diag-toggle aria-pressed="false" aria-label="Pausar ou retomar movimento">Pausar</button></span></figcaption></figure>
 
   <div class="conceito livro-conceito">
     <h2>Descrição de ativação (frontmatter)</h2>
@@ -220,11 +262,11 @@ Clear layer contracts stop AI coding agents from leaking UI or WebGL calls into 
 
     <div class="livro-duas">
       <div>
-        <h2>Armadilhas e erros típicos de LLMs</h2>
+        <h2><svg class="ex-ic ex-evitar" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4m0 4h.01M10.3 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/></svg> Armadilhas e erros típicos de LLMs</h2>
         <ul class="skill-gotchas"><li>Making phones parse giant text files, weld vertices, or compute normals on the main thread ruins time-to-first-interactive (TTFI).</li><li>Letting a lower core math or world-generation layer import <code>THREE.Scene</code> or <code>window</code> kills Web Worker and headless Node reuse.</li><li>Copying AAA general-purpose engine layers you do not need bloats simple web/indie games; keep layers thin and purpose-built.</li></ul>
       </div>
       <div>
-        <h2>Loop de validação e critério de aceite</h2>
+        <h2><svg class="ex-ic ex-verificar" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12l2 2 4-4m6 2a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg> Loop de validação e critério de aceite</h2>
         <p>Run a dependency graph check confirming zero upward layer imports and measure startup parsing time <code>&lt; 100 ms</code> on conditioned binary assets.</p>
         <h3>Por que importa na era de IA</h3>
         <p>Clear layer contracts stop AI coding agents from leaking UI or WebGL calls into core simulation files.</p>
@@ -334,4 +376,4 @@ Clear layer contracts stop AI coding agents from leaking UI or WebGL calls into 
     <a href="/pt/skills/profiling-benchmarking-discipline">Profiling Científico, Benchmarks Pareados A/B e Vazamentos →</a>
   </nav>
 <footer class="mu"><p>Todas as 60 skills seguem a especificação aberta <a href="https://agentskills.io/skill-creation/best-practices" target="_blank" rel="noopener">agentskills.io</a> (licença MIT). Para LLMs e agentes: <a href="/llms.txt" data-raw>llms.txt</a> · <a href="/llms-full.txt" data-raw>llms-full.txt</a> · <a href="/skills/manifest.json" data-raw>manifest.json</a>.</p></footer>
-</main><script src="/comum.js"></script><script type="module" src="/skills-busca.js"></script><script type="module" src="/paleta.js"></script></body></html>
+</main><script src="/comum.js"></script><script type="module" src="/skills-busca.js"></script><script type="module" src="/paleta.js"></script><script type="module" src="/livros-motion.js"></script></body></html>

@@ -83,6 +83,29 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
     <span class="mestria-passo ativo"><span class="m-num">4</span>Skill IA</span>
     <a class="mestria-passo" href="/pt/prompts#elegancia-regras"><span class="m-num">5</span>Prompt →</a>
   </nav>
+  <div class="cap-cena" style="--capa-cor:#fbbf24;--capa-cor2:#fb923c;--capa-bg:#261d0f">
+    <div class="cap-cena-art" aria-hidden="true">
+      <svg viewBox="0 0 72 56" width="72" height="56" focusable="false">
+        <rect x="0" y="0" width="72" height="56" rx="9" fill="#261d0f"/>
+        <g>
+      <polygon points="36,8 54,18 54,38 36,48 18,38 18,18" fill="#fbbf24" fill-opacity=".18" stroke="#fbbf24" stroke-width="1.8" class="anim-float-slow"/>
+      <polygon points="36,18 45,28 36,38 27,28" fill="#fb923c" class="anim-pulse"/>
+    </g>
+      </svg>
+    </div>
+    <div class="cap-cena-info">
+      <div class="cap-cena-topo">
+        <span class="cap-cena-sigla">GDT · Cap. 3</span>
+        <span class="cap-cena-foco">Balanço</span>
+      </div>
+      <div class="cap-medidores" aria-label="Resumo de profundidade do capitulo">
+        <div class="cap-med"><span>Conceitos <b>3</b></span><i><em style="--w:43%"></em></i></div>
+        <div class="cap-med"><span>Decisoes <b>2</b></span><i><em style="--w:33%"></em></i></div>
+        <div class="cap-med"><span>Conexoes <b>5</b></span><i><em style="--w:50%"></em></i></div>
+        <div class="cap-med destaque"><span>Skills IA <b>1</b></span><i><em style="--w:50%"></em></i></div>
+      </div>
+    </div>
+  </div>
 
   <div class="skill-toolbar">
     <button type="button" class="cop" data-copiar="---
@@ -162,19 +185,25 @@ Equips AI agents with formal game-balance math instead of arbitrary stat spreads
   </div>
 
   <figure class="diagrama-svg"><svg viewBox="0 0 680 180" role="img" aria-label="Aleatoriedade de entrada antes da decisao vs. de saida depois e escala de matchups">
-        
-  <rect x="14" y="18" width="652" height="54" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.5"/>
+        <g class="svg-node hi" style="--d:0ms">
+  <rect x="14" y="18" width="652" height="54" rx="7" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.5"/>
+  <rect x="16" y="19.5" width="648" height="2.8" rx="1.4" fill="var(--link)" opacity=".85"/><circle cx="654" cy="34" r="3" fill="var(--link)" class="anim-pulse"/>
   <text x="26" y="38" font-size="11.5" font-weight="650" fill="var(--link)">INPUT RANDOMNESS (Saudavel): [Situacao Nova] -&gt; [Jogador Decide] -&gt; [Resultado Fiel]</text>
   <text x="26" y="55" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Cria dilemas ineditos em single-player (peca do Tetris, mapa roguelike, compra de carta)</text>
-        
-  <rect x="14" y="82" width="376" height="80" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+</g>
+        <g class="svg-node" style="--d:46ms">
+  <rect x="14" y="82" width="376" height="80" rx="7" fill="var(--secondary)" stroke="var(--border-hi,var(--border))" stroke-width="1"/>
+  
   <text x="26" y="102" font-size="11.5" font-weight="650" fill="var(--foreground)">OUTPUT RANDOMNESS (Arriscada)</text>
   <text x="26" y="119" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">[Bom Plano] -&gt; [Falha Aleatoria]</text><text x="26" y="134" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Pune boas jogadas -&gt; mantenha estreita!</text>
-        
-  <rect x="404" y="82" width="262" height="80" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+</g>
+        <g class="svg-node" style="--d:92ms">
+  <rect x="404" y="82" width="262" height="80" rx="7" fill="var(--secondary)" stroke="var(--border-hi,var(--border))" stroke-width="1"/>
+  
   <text x="416" y="102" font-size="11.5" font-weight="650" fill="var(--foreground)">Custo da Assimetria</text>
   <text x="416" y="119" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Matchups = N * (N + 1) / 2</text><text x="416" y="134" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">10 = 55 · 30 = 465 matchups!</text>
-      </svg></figure>
+</g>
+      </svg><figcaption class="diag-barra"><span class="diag-leg"><i class="diag-ponto" aria-hidden="true"></i>Aleatoriedade de entrada antes da decisao vs. de saida depois e escala de matchups</span><span class="diag-controles"><button type="button" class="diag-btn" data-diag-replay aria-label="Repetir animacao do diagrama">Repetir</button><button type="button" class="diag-btn" data-diag-toggle aria-pressed="false" aria-label="Pausar ou retomar movimento">Pausar</button></span></figcaption></figure>
 
   <div class="conceito livro-conceito">
     <h2>Descrição de ativação (frontmatter)</h2>
@@ -193,11 +222,11 @@ Choice Audit:      Dominant move? Cut. +1% stat clone? Cut. Grinding loophole? C
 
     <div class="livro-duas">
       <div>
-        <h2>Armadilhas e erros típicos de LLMs</h2>
+        <h2><svg class="ex-ic ex-evitar" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4m0 4h.01M10.3 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/></svg> Armadilhas e erros típicos de LLMs</h2>
         <ul class="skill-gotchas"><li>Generating 50 near-identical weapons (<code>+2% dmg</code>, <code>+3% dmg</code>) creates tedious choice bloat with zero genuine strategic difference.</li><li>Adding 20 asymmetrical factions without realizing balance effort scales quadratically (<code>O(N^2)</code>) leads to broken dominant builds.</li><li>Designing open-information turn-based co-op lets one expert dictate every teammate’s move.</li></ul>
       </div>
       <div>
-        <h2>Loop de validação e critério de aceite</h2>
+        <h2><svg class="ex-ic ex-verificar" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12l2 2 4-4m6 2a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg> Loop de validação e critério de aceite</h2>
         <p>Run simulated playouts / telemetry confirming no single option exceeds 65% pick-rate across scenarios, zero profitable grinding loops exist, and skilled players consistently outscore random bots.</p>
         <h3>Por que importa na era de IA</h3>
         <p>Equips AI agents with formal game-balance math instead of arbitrary stat spreadsheets.</p>
@@ -304,4 +333,4 @@ Equips AI agents with formal game-balance math instead of arbitrary stat spreads
     <a href="/pt/skills/invisible-onboarding-teaching">Onboarding Invisível e Ensino de Regras Jogando →</a>
   </nav>
 <footer class="mu"><p>Todas as 60 skills seguem a especificação aberta <a href="https://agentskills.io/skill-creation/best-practices" target="_blank" rel="noopener">agentskills.io</a> (licença MIT). Para LLMs e agentes: <a href="/llms.txt" data-raw>llms.txt</a> · <a href="/llms-full.txt" data-raw>llms-full.txt</a> · <a href="/skills/manifest.json" data-raw>manifest.json</a>.</p></footer>
-</main><script src="/comum.js"></script><script type="module" src="/skills-busca.js"></script><script type="module" src="/paleta.js"></script></body></html>
+</main><script src="/comum.js"></script><script type="module" src="/skills-busca.js"></script><script type="module" src="/paleta.js"></script><script type="module" src="/livros-motion.js"></script></body></html>

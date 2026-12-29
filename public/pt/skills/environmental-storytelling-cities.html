@@ -83,6 +83,32 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
     <span class="mestria-passo ativo"><span class="m-num">4</span>Skill IA</span>
     <a class="mestria-passo" href="/pt/prompts#narrativa-ambiente"><span class="m-num">5</span>Prompt →</a>
   </nav>
+  <div class="cap-cena" style="--capa-cor:#a78bfa;--capa-cor2:#fb7185;--capa-bg:#1d1730">
+    <div class="cap-cena-art" aria-hidden="true">
+      <svg viewBox="0 0 72 56" width="72" height="56" focusable="false">
+        <rect x="0" y="0" width="72" height="56" rx="9" fill="#1d1730"/>
+        <g>
+      <rect x="12" y="22" width="12" height="24" rx="1.5" fill="#a78bfa" fill-opacity=".28" stroke="#a78bfa" stroke-width="1.4"/>
+      <rect x="28" y="12" width="16" height="34" rx="1.5" fill="#a78bfa" fill-opacity=".35" stroke="#a78bfa" stroke-width="1.5"/>
+      <rect x="48" y="20" width="12" height="26" rx="1.5" fill="#a78bfa" fill-opacity=".25" stroke="#a78bfa" stroke-width="1.4"/>
+      <rect x="33" y="18" width="5" height="5" rx="1" fill="#fb7185" class="anim-pulse"/>
+      <path d="M10 46 Q36 32 62 40" fill="none" stroke="#fbbf24" stroke-width="2" stroke-dasharray="5 3" class="anim-flow"/>
+    </g>
+      </svg>
+    </div>
+    <div class="cap-cena-info">
+      <div class="cap-cena-topo">
+        <span class="cap-cena-sigla">GWR · Cap. 7</span>
+        <span class="cap-cena-foco">Mundos e Cidades</span>
+      </div>
+      <div class="cap-medidores" aria-label="Resumo de profundidade do capitulo">
+        <div class="cap-med"><span>Conceitos <b>3</b></span><i><em style="--w:43%"></em></i></div>
+        <div class="cap-med"><span>Decisoes <b>2</b></span><i><em style="--w:33%"></em></i></div>
+        <div class="cap-med"><span>Conexoes <b>10</b></span><i><em style="--w:100%"></em></i></div>
+        <div class="cap-med destaque"><span>Skills IA <b>1</b></span><i><em style="--w:50%"></em></i></div>
+      </div>
+    </div>
+  </div>
 
   <div class="skill-toolbar">
     <button type="button" class="cop" data-copiar="---
@@ -165,24 +191,47 @@ Directly bridges procedural/measured 3D city generation with human-scale visual 
     <span class="mu status-cop" role="status"></span>
   </div>
 
-  <figure class="diagrama-svg"><svg viewBox="0 0 680 180" role="img" aria-label="Tres camadas de narrativa urbana ambiental de marcos no horizonte a micro detalhes">
-        
-  <rect x="14" y="18" width="204" height="144" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.5"/>
-  <text x="26" y="38" font-size="11.5" font-weight="650" fill="var(--link)">Macro · Visao Urbana</text>
-  <text x="26" y="55" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Onde? Quando? Escala?</text><text x="26" y="70" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Recriacao/Insp./Inv.</text><text x="26" y="85" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Marcos altos no ceu</text><text x="26" y="100" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Visadas = Migalhas</text>
-        <line x1="218" y1="90" x2="239" y2="90" stroke="var(--link)" stroke-width="1.7"/>
-  <polygon points="244,90 237.7,93.0 237.7,87.0" fill="var(--link)"/>
-        
-  <rect x="246" y="18" width="204" height="144" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
-  <text x="258" y="38" font-size="11.5" font-weight="650" fill="var(--foreground)">Meso · Bairros</text>
-  <text x="258" y="55" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Altura e telhados</text><text x="258" y="70" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Fachadas por epoca</text><text x="258" y="85" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Verde e largura</text><text x="258" y="100" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Passa teste sem HUD!</text>
-        <line x1="450" y1="90" x2="471" y2="90" stroke="var(--link)" stroke-width="1.7"/>
-  <polygon points="476,90 469.7,93.0 469.7,87.0" fill="var(--link)"/>
-        
-  <rect x="478" y="18" width="188" height="144" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.5"/>
-  <text x="490" y="38" font-size="11.5" font-weight="650" fill="var(--link)">Micro · Vinhetas</text>
-  <text x="490" y="55" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Objetos deixados</text><text x="490" y="70" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Desgaste e decals</text><text x="490" y="85" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Placas e janelas</text><text x="490" y="100" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">0 caixas de texto</text>
-      </svg></figure>
+  <figure class="diagrama-svg"><svg viewBox="0 0 680 210" role="img" aria-label="Tres camadas de narrativa urbana ambiental de marcos no horizonte a micro detalhes">
+        <g opacity=".85">
+          <rect x="24" y="24" width="18" height="22" rx="1.5" fill="#a78bfa" fill-opacity=".28" stroke="#a78bfa"/>
+          <rect x="46" y="10" width="22" height="36" rx="1.5" fill="#a78bfa" fill-opacity=".35" stroke="#a78bfa"/>
+          <rect x="72" y="18" width="18" height="28" rx="1.5" fill="#a78bfa" fill-opacity=".25" stroke="#a78bfa"/>
+          <rect x="94" y="26" width="16" height="20" rx="1.5" fill="#a78bfa" fill-opacity=".22" stroke="#a78bfa"/>
+          <rect x="52" y="16" width="5" height="5" rx="1" fill="#fb7185" class="anim-pulse"/>
+          <rect x="60" y="26" width="5" height="5" rx="1" fill="#fbbf24" class="anim-pulse-delay"/>
+          <path d="M118 42 Q260 6 410 34 T650 28" fill="none" stroke="#fbbf24" stroke-width="1.8" stroke-dasharray="6 4" class="anim-flow"/>
+          <circle cx="410" cy="34" r="3.5" fill="#34d399" class="anim-pulse"/>
+          <circle cx="644" cy="28" r="4" fill="#fbbf24" class="anim-pulse-delay"/>
+        </g>
+        <g class="svg-node hi" style="--d:0ms">
+  <rect x="14" y="54" width="204" height="142" rx="7" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.5"/>
+  <rect x="16" y="55.5" width="200" height="2.8" rx="1.4" fill="var(--link)" opacity=".85"/><circle cx="206" cy="70" r="3" fill="var(--link)" class="anim-pulse"/>
+  <text x="26" y="74" font-size="11.5" font-weight="650" fill="var(--link)">Macro · Visao Urbana</text>
+  <text x="26" y="91" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Onde? Quando? Escala?</text><text x="26" y="106" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Recriacao/Insp./Inv.</text><text x="26" y="121" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Marcos altos no ceu</text><text x="26" y="136" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Visadas = Migalhas</text>
+</g>
+        <g class="svg-arrow hi">
+    <line x1="218" y1="125" x2="239.0" y2="125.0" stroke="var(--link)" stroke-opacity=".32" stroke-width="2"/>
+    <line x1="218" y1="125" x2="239.0" y2="125.0" stroke="var(--link)" stroke-width="1.9" stroke-dasharray="6 6" class="anim-flow"/>
+    <polygon points="244,125 237.7,128.0 237.7,122.0" fill="var(--link)"/>
+  </g>
+        <g class="svg-node" style="--d:46ms">
+  <rect x="246" y="54" width="204" height="142" rx="7" fill="var(--secondary)" stroke="var(--border-hi,var(--border))" stroke-width="1"/>
+  
+  <text x="258" y="74" font-size="11.5" font-weight="650" fill="var(--foreground)">Meso · Bairros</text>
+  <text x="258" y="91" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Altura e telhados</text><text x="258" y="106" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Fachadas por epoca</text><text x="258" y="121" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Verde e largura</text><text x="258" y="136" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Passa teste sem HUD!</text>
+</g>
+        <g class="svg-arrow hi">
+    <line x1="450" y1="125" x2="471.0" y2="125.0" stroke="var(--link)" stroke-opacity=".32" stroke-width="2"/>
+    <line x1="450" y1="125" x2="471.0" y2="125.0" stroke="var(--link)" stroke-width="1.9" stroke-dasharray="6 6" class="anim-flow"/>
+    <polygon points="476,125 469.7,128.0 469.7,122.0" fill="var(--link)"/>
+  </g>
+        <g class="svg-node hi" style="--d:92ms">
+  <rect x="478" y="54" width="188" height="142" rx="7" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.5"/>
+  <rect x="480" y="55.5" width="184" height="2.8" rx="1.4" fill="var(--link)" opacity=".85"/><circle cx="654" cy="70" r="3" fill="var(--link)" class="anim-pulse"/>
+  <text x="490" y="74" font-size="11.5" font-weight="650" fill="var(--link)">Micro · Vinhetas</text>
+  <text x="490" y="91" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Objetos deixados</text><text x="490" y="106" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Desgaste e decals</text><text x="490" y="121" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Placas e janelas</text><text x="490" y="136" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">0 caixas de texto</text>
+</g>
+      </svg><figcaption class="diag-barra"><span class="diag-leg"><i class="diag-ponto" aria-hidden="true"></i>Tres camadas de narrativa urbana ambiental de marcos no horizonte a micro detalhes</span><span class="diag-controles"><button type="button" class="diag-btn" data-diag-replay aria-label="Repetir animacao do diagrama">Repetir</button><button type="button" class="diag-btn" data-diag-toggle aria-pressed="false" aria-label="Pausar ou retomar movimento">Pausar</button></span></figcaption></figure>
 
   <div class="conceito livro-conceito">
     <h2>Descrição de ativação (frontmatter)</h2>
@@ -202,11 +251,11 @@ Directly bridges procedural/measured 3D city generation with human-scale visual 
 
     <div class="livro-duas">
       <div>
-        <h2>Armadilhas e erros típicos de LLMs</h2>
+        <h2><svg class="ex-ic ex-evitar" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4m0 4h.01M10.3 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/></svg> Armadilhas e erros típicos de LLMs</h2>
         <ul class="skill-gotchas"><li>Copy-pasting uniform city blocks with identical height, color, and wear causes instant spatial disorientation.</li><li>Designing fantasy cities without basic urban logic (where do water, food, trash, and foot traffic go?) breaks subconscious believability.</li><li>Hiding all world history inside text codex pages while leaving 3D rooms sterile wastes the visual medium.</li></ul>
       </div>
       <div>
-        <h2>Loop de validação e critério de aceite</h2>
+        <h2><svg class="ex-ic ex-verificar" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12l2 2 4-4m6 2a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg> Loop de validação e critério de aceite</h2>
         <p>Hide the HUD/minimap and drop 3 testers into 4 different districts: they must orient toward the central landmark and distinguish each district’s identity/story within 5 seconds.</p>
         <h3>Por que importa na era de IA</h3>
         <p>Directly bridges procedural/measured 3D city generation with human-scale visual storytelling.</p>
@@ -317,4 +366,4 @@ Directly bridges procedural/measured 3D city generation with human-scale visual 
     <a href="/pt/skills/game-characters-player-mask">Personagens de Jogos, Voz Distinta e o Contrato da Máscara →</a>
   </nav>
 <footer class="mu"><p>Todas as 60 skills seguem a especificação aberta <a href="https://agentskills.io/skill-creation/best-practices" target="_blank" rel="noopener">agentskills.io</a> (licença MIT). Para LLMs e agentes: <a href="/llms.txt" data-raw>llms.txt</a> · <a href="/llms-full.txt" data-raw>llms-full.txt</a> · <a href="/skills/manifest.json" data-raw>manifest.json</a>.</p></footer>
-</main><script src="/comum.js"></script><script type="module" src="/skills-busca.js"></script><script type="module" src="/paleta.js"></script></body></html>
+</main><script src="/comum.js"></script><script type="module" src="/skills-busca.js"></script><script type="module" src="/paleta.js"></script><script type="module" src="/livros-motion.js"></script></body></html>

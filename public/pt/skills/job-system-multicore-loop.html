@@ -83,6 +83,29 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
     <span class="mestria-passo ativo"><span class="m-num">4</span>Skill IA</span>
     <a class="mestria-passo" href="/pt/prompts#job-system"><span class="m-num">5</span>Prompt →</a>
   </nav>
+  <div class="cap-cena" style="--capa-cor:#38bdf8;--capa-cor2:#818cf8;--capa-bg:#102033">
+    <div class="cap-cena-art" aria-hidden="true">
+      <svg viewBox="0 0 72 56" width="72" height="56" focusable="false">
+        <rect x="0" y="0" width="72" height="56" rx="9" fill="#102033"/>
+        <g>
+      <circle cx="36" cy="28" r="18" fill="none" stroke="#38bdf8" stroke-width="2" stroke-dasharray="16 6" class="anim-spin-slow"/>
+      <path d="M22 28 H30 L34 19 L38 35 L42 25 L46 28 H50" fill="none" stroke="#818cf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+      </svg>
+    </div>
+    <div class="cap-cena-info">
+      <div class="cap-cena-topo">
+        <span class="cap-cena-sigla">GEA · Cap. 7</span>
+        <span class="cap-cena-foco">Paralelismo e Cadência</span>
+      </div>
+      <div class="cap-medidores" aria-label="Resumo de profundidade do capitulo">
+        <div class="cap-med"><span>Conceitos <b>6</b></span><i><em style="--w:86%"></em></i></div>
+        <div class="cap-med"><span>Decisoes <b>3</b></span><i><em style="--w:50%"></em></i></div>
+        <div class="cap-med"><span>Conexoes <b>10</b></span><i><em style="--w:100%"></em></i></div>
+        <div class="cap-med destaque"><span>Skills IA <b>1</b></span><i><em style="--w:50%"></em></i></div>
+      </div>
+    </div>
+  </div>
 
   <div class="skill-toolbar">
     <button type="button" class="cop" data-copiar="---
@@ -173,11 +196,13 @@ Gives AI agents a safe, repeatable recipe for real browser/native parallelism wi
 
         <text x="14" y="98" text-anchor="start" font-size="10.5" font-family="var(--mono)" font-weight="600" fill="var(--link)">BALANCEADO · Job System + Transferables Zero-Copy</text>
         <text x="14" y="123" font-size="11" font-family="var(--mono)" font-weight="700" fill="var(--link)">W1</text><rect x="44" y="108" width="140" height="20" rx="3" fill="var(--destaque)" stroke="var(--link)"/><text x="114" y="122" text-anchor="middle" font-size="10" font-family="var(--mono)" fill="var(--foreground)">ChunkA</text><rect x="189" y="108" width="140" height="20" rx="3" fill="var(--destaque)" stroke="var(--link)"/><text x="259" y="122" text-anchor="middle" font-size="10" font-family="var(--mono)" fill="var(--foreground)">Cull</text><rect x="334" y="108" width="140" height="20" rx="3" fill="var(--destaque)" stroke="var(--link)"/><text x="404" y="122" text-anchor="middle" font-size="10" font-family="var(--mono)" fill="var(--foreground)">Mesh1</text><text x="14" y="147" font-size="11" font-family="var(--mono)" font-weight="700" fill="var(--link)">W2</text><rect x="44" y="132" width="140" height="20" rx="3" fill="var(--destaque)" stroke="var(--link)"/><text x="114" y="146" text-anchor="middle" font-size="10" font-family="var(--mono)" fill="var(--foreground)">ChunkB</text><rect x="189" y="132" width="140" height="20" rx="3" fill="var(--destaque)" stroke="var(--link)"/><text x="259" y="146" text-anchor="middle" font-size="10" font-family="var(--mono)" fill="var(--foreground)">Decode</text><rect x="334" y="132" width="140" height="20" rx="3" fill="var(--destaque)" stroke="var(--link)"/><text x="404" y="146" text-anchor="middle" font-size="10" font-family="var(--mono)" fill="var(--foreground)">LOD</text><text x="14" y="171" font-size="11" font-family="var(--mono)" font-weight="700" fill="var(--link)">W3</text><rect x="44" y="156" width="140" height="20" rx="3" fill="var(--destaque)" stroke="var(--link)"/><text x="114" y="170" text-anchor="middle" font-size="10" font-family="var(--mono)" fill="var(--foreground)">Plants</text><rect x="189" y="156" width="140" height="20" rx="3" fill="var(--destaque)" stroke="var(--link)"/><text x="259" y="170" text-anchor="middle" font-size="10" font-family="var(--mono)" fill="var(--foreground)">Mesh2</text><rect x="334" y="156" width="140" height="20" rx="3" fill="var(--destaque)" stroke="var(--link)"/><text x="404" y="170" text-anchor="middle" font-size="10" font-family="var(--mono)" fill="var(--foreground)">Shadow</text>
-        
-  <rect x="494" y="104" width="174" height="72" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+        <g class="svg-node" style="--d:0ms">
+  <rect x="494" y="104" width="174" height="72" rx="7" fill="var(--secondary)" stroke="var(--border-hi,var(--border))" stroke-width="1"/>
+  
   <text x="506" y="124" font-size="11.5" font-weight="650" fill="var(--foreground)">Nota Web / Mobile</text>
   <text x="506" y="141" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Padding 64B</text><text x="506" y="156" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">1 worker leve no iOS</text>
-      </svg></figure>
+</g>
+      </svg><figcaption class="diag-barra"><span class="diag-leg"><i class="diag-ponto" aria-hidden="true"></i>Comparacao entre uma thread por subsistema e um Job System com balanceamento</span><span class="diag-controles"><button type="button" class="diag-btn" data-diag-replay aria-label="Repetir animacao do diagrama">Repetir</button><button type="button" class="diag-btn" data-diag-toggle aria-pressed="false" aria-label="Pausar ou retomar movimento">Pausar</button></span></figcaption></figure>
 
   <div class="conceito livro-conceito">
     <h2>Descrição de ativação (frontmatter)</h2>
@@ -196,11 +221,11 @@ Main Thread: if (reply.sessionVer === currentVer) sliceUploadToGPU(reply.buf);</
 
     <div class="livro-duas">
       <div>
-        <h2>Armadilhas e erros típicos de LLMs</h2>
+        <h2><svg class="ex-ic ex-evitar" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4m0 4h.01M10.3 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/></svg> Armadilhas e erros típicos de LLMs</h2>
         <ul class="skill-gotchas"><li>Spawning 4+ Web Workers on iOS Safari that each hold a copy of world data multiplies peak RAM and triggers instant tab termination (jetsam).</li><li>Using <code>postMessage(giantJSObject)</code> without Transferables freezes both threads during structured cloning.</li><li>False sharing (two threads writing adjacent integers in the same 64B cache line) destroys multicore scaling silently.</li></ul>
       </div>
       <div>
-        <h2>Loop de validação e critério de aceite</h2>
+        <h2><svg class="ex-ic ex-verificar" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12l2 2 4-4m6 2a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg> Loop de validação e critério de aceite</h2>
         <p>Profile main-thread frame times during heavy streaming/generation and confirm worker handoff takes <code>&lt; 0.3 ms</code> with peak mobile RAM within budget.</p>
         <h3>Por que importa na era de IA</h3>
         <p>Gives AI agents a safe, repeatable recipe for real browser/native parallelism without memory blowups or race conditions.</p>
@@ -311,4 +336,4 @@ Gives AI agents a safe, repeatable recipe for real browser/native parallelism wi
     <a href="/pt/skills/hid-input-contexts-gestures">Abstração HID: Zonas Mortas Radiais, Suavização e Contextos →</a>
   </nav>
 <footer class="mu"><p>Todas as 60 skills seguem a especificação aberta <a href="https://agentskills.io/skill-creation/best-practices" target="_blank" rel="noopener">agentskills.io</a> (licença MIT). Para LLMs e agentes: <a href="/llms.txt" data-raw>llms.txt</a> · <a href="/llms-full.txt" data-raw>llms-full.txt</a> · <a href="/skills/manifest.json" data-raw>manifest.json</a>.</p></footer>
-</main><script src="/comum.js"></script><script type="module" src="/skills-busca.js"></script><script type="module" src="/paleta.js"></script></body></html>
+</main><script src="/comum.js"></script><script type="module" src="/skills-busca.js"></script><script type="module" src="/paleta.js"></script><script type="module" src="/livros-motion.js"></script></body></html>

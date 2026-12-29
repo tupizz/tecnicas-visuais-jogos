@@ -83,6 +83,32 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
     <span class="mestria-passo ativo"><span class="m-num">4</span>AI Skill</span>
     <a class="mestria-passo" href="/prompts#alocadores"><span class="m-num">5</span>Prompt →</a>
   </nav>
+  <div class="cap-cena" style="--capa-cor:#38bdf8;--capa-cor2:#818cf8;--capa-bg:#102033">
+    <div class="cap-cena-art" aria-hidden="true">
+      <svg viewBox="0 0 72 56" width="72" height="56" focusable="false">
+        <rect x="0" y="0" width="72" height="56" rx="9" fill="#102033"/>
+        <g>
+      <rect x="8" y="14" width="12" height="24" rx="3" fill="#38bdf8" class="anim-bar-1"/>
+      <rect x="23" y="14" width="12" height="24" rx="3" fill="#38bdf8" opacity=".8" class="anim-bar-2"/>
+      <rect x="38" y="14" width="12" height="24" rx="3" fill="#38bdf8" opacity=".6" class="anim-bar-3"/>
+      <rect x="53" y="14" width="12" height="24" rx="3" fill="#818cf8" class="anim-pulse"/>
+      <path d="M8 46 H65" stroke="#38bdf8" stroke-width="2" stroke-dasharray="5 3" class="anim-flow"/>
+    </g>
+      </svg>
+    </div>
+    <div class="cap-cena-info">
+      <div class="cap-cena-topo">
+        <span class="cap-cena-sigla">GEA · Ch. 5</span>
+        <span class="cap-cena-foco">Core Optimization</span>
+      </div>
+      <div class="cap-medidores" aria-label="Chapter study depth breakdown">
+        <div class="cap-med"><span>Concepts <b>6</b></span><i><em style="--w:86%"></em></i></div>
+        <div class="cap-med"><span>Decisions <b>3</b></span><i><em style="--w:50%"></em></i></div>
+        <div class="cap-med"><span>Cross-links <b>10</b></span><i><em style="--w:100%"></em></i></div>
+        <div class="cap-med destaque"><span>AI Skills <b>1</b></span><i><em style="--w:50%"></em></i></div>
+      </div>
+    </div>
+  </div>
 
   <div class="skill-toolbar">
     <button type="button" class="cop" data-copiar="---
@@ -167,19 +193,25 @@ Translates console-grade C++ allocator discipline directly into JavaScript/WebGL
 
   <figure class="diagrama-svg"><svg viewBox="0 0 680 180" role="img" aria-label="Custom lifetime-matched game engine memory allocators eliminating heap fragmentation">
         <text x="14" y="18" text-anchor="start" font-size="10.5" font-family="var(--mono)" font-weight="600" fill="var(--link)">MATCH ALLOCATOR TO OBJECT LIFETIME — NEVER CALL GENERAL HEAP IN TICK()</text>
-        
-  <rect x="14" y="28" width="206" height="134" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+        <g class="svg-node" style="--d:0ms">
+  <rect x="14" y="28" width="206" height="134" rx="7" fill="var(--secondary)" stroke="var(--border-hi,var(--border))" stroke-width="1"/>
+  
   <text x="26" y="48" font-size="11.5" font-weight="650" fill="var(--foreground)">1. Stack / Level Allocator</text>
   <text x="26" y="65" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Push level assets linearly</text><text x="26" y="80" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Pop to marker on unload</text><text x="26" y="95" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">O(1) alloc · 0 fragments</text><text x="26" y="110" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Double-Ended Stack</text>
-        
-  <rect x="236" y="28" width="208" height="134" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.5"/>
+</g>
+        <g class="svg-node hi" style="--d:46ms">
+  <rect x="236" y="28" width="208" height="134" rx="7" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.5"/>
+  <rect x="238" y="29.5" width="204" height="2.8" rx="1.4" fill="var(--link)" opacity=".85"/><circle cx="432" cy="44" r="3" fill="var(--link)" class="anim-pulse"/>
   <text x="248" y="48" font-size="11.5" font-weight="650" fill="var(--link)">2. Pool + Compaction</text>
   <text x="248" y="65" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Fixed block size (O(1))</text><text x="248" y="80" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Intrusive free list</text><text x="248" y="95" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Incremental defrag</text><text x="248" y="110" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Update handles on move</text>
-        
-  <rect x="460" y="28" width="206" height="134" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.5"/>
+</g>
+        <g class="svg-node hi" style="--d:92ms">
+  <rect x="460" y="28" width="206" height="134" rx="7" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.5"/>
+  <rect x="462" y="29.5" width="202" height="2.8" rx="1.4" fill="var(--link)" opacity=".85"/><circle cx="654" cy="44" r="3" fill="var(--link)" class="anim-pulse"/>
   <text x="472" y="48" font-size="11.5" font-weight="650" fill="var(--link)">3. Single-Frame Scratch</text>
   <text x="472" y="65" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Temp culling/sort arrays</text><text x="472" y="80" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">offset = 0 every frame!</text><text x="472" y="95" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Zero free() / zero GC</text><text x="472" y="110" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Double-Buf for N -&gt; N+1</text>
-      </svg></figure>
+</g>
+      </svg><figcaption class="diag-barra"><span class="diag-leg"><i class="diag-ponto" aria-hidden="true"></i>Custom lifetime-matched game engine memory allocators eliminating heap fragmentation</span><span class="diag-controles"><button type="button" class="diag-btn" data-diag-replay aria-label="Replay diagram animation">Replay</button><button type="button" class="diag-btn" data-diag-toggle aria-pressed="false" aria-label="Pause or resume motion">Pause</button></span></figcaption></figure>
 
   <div class="conceito livro-conceito">
     <h2>Trigger description (frontmatter)</h2>
@@ -199,11 +231,11 @@ Translates console-grade C++ allocator discipline directly into JavaScript/WebGL
 
     <div class="livro-duas">
       <div>
-        <h2>Gotchas & LLM anti-patterns</h2>
+        <h2><svg class="ex-ic ex-evitar" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4m0 4h.01M10.3 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/></svg> Gotchas & LLM anti-patterns</h2>
         <ul class="skill-gotchas"><li>Even with 100 MB of free memory scattered in small holes, a single 10 MB contiguous allocation can crash the app (external fragmentation).</li><li>Compacting an entire 150 MB GPU page in a single frame causes a huge upload spike — slice compaction moves across multiple frames.</li><li>Using dynamic strings as hash-map keys inside tight frame loops creates massive GC pressure in JS/C#.</li></ul>
       </div>
       <div>
-        <h2>Validation loop & acceptance gate</h2>
+        <h2><svg class="ex-ic ex-verificar" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12l2 2 4-4m6 2a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg> Validation loop & acceptance gate</h2>
         <p>Measure steady-state fragmentation (&lt; 20% dead space in paged buffers) and confirm per-frame scratch allocation count is 0.</p>
         <h3>Why it matters in the AI era</h3>
         <p>Translates console-grade C++ allocator discipline directly into JavaScript/WebGL TypedArray slabs and Rust/C# arenas.</p>
@@ -314,4 +346,4 @@ Translates console-grade C++ allocator discipline directly into JavaScript/WebGL
     <a href="/skills/resource-manager-asset-pipeline">Async Resource Manager, GUID Registry &amp; Conditioning →</a>
   </nav>
 <footer class="mu"><p>All 60 skills follow the open <a href="https://agentskills.io/skill-creation/best-practices" target="_blank" rel="noopener">agentskills.io</a> specification (MIT license). For LLMs &amp; crawlers: <a href="/llms.txt" data-raw>llms.txt</a> · <a href="/llms-full.txt" data-raw>llms-full.txt</a> · <a href="/skills/manifest.json" data-raw>manifest.json</a>.</p></footer>
-</main><script src="/comum.js"></script><script type="module" src="/skills-busca.js"></script><script type="module" src="/paleta.js"></script></body></html>
+</main><script src="/comum.js"></script><script type="module" src="/skills-busca.js"></script><script type="module" src="/paleta.js"></script><script type="module" src="/livros-motion.js"></script></body></html>

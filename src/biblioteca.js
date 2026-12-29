@@ -1,8 +1,9 @@
 import {
-  l,termos,outroTermo,cenas,TECNICAS,CATEGORIAS,PESOS,outraFicha,outrosUsos,
+  l,lang,termos,outroTermo,cenas,TECNICAS,CATEGORIAS,PESOS,outraFicha,outrosUsos,
   LIVRO_PADROES,PADROES,LIVRO_ENGINE,ENGINE,
   LIVRO_UX,CAPS_UX,LIVRO_TEORIA,CAPS_TEORIA,LIVRO_NARRATIVA,CAPS_NARRATIVA,LIVRO_ESCRITA,CAPS_ESCRITA,LIVRO_STORYTELLING,CAPS_STORYTELLING
 } from './textos.js';
+import { capaLivro } from './livros-capas.js';
 import {praticas} from './design/praticas.js';
 import {cap,leitura,livros} from './design/leitura.js';
 import {rota} from './design/rotas.js';
@@ -50,20 +51,24 @@ export const categoriasBarra=`<div class="cat-pilulas" role="group" aria-label="
 export const problemas=`<section class="problemas"><h2>${l('What’s going wrong?','O que está dando errado?')}</h2><div class="dupla">
   ${destaques.map(([id,url,nome,acao])=>`<a href="/${url}">${['sombra','vento'].includes(id)?`<img class="arte" width="80" height="56" src="/thumb/${id}-com.webp" alt="">`:arte(id)}<span><strong>${nome}</strong>${acao}</span>${icon('next')}</a>`).join('')}
 </div></section>`;
+const isPtHome = lang === 'pt-BR';
 export const livrosEngenharia=`<section class="livros-home" aria-label="${l('9 classic game dev books & 60 AI Agent Skills','9 livros clássicos de jogos e 60 Agent Skills')}">
   <div class="livros-topo"><h2>${l('9 classic books & 60 AI Agent Skills','9 livros clássicos e 60 Agent Skills')}</h2><a href="/livros">${l('All 9 books & 9 tracks →','Todos os 9 livros e 9 trilhas →')}</a></div>
   <div class="livros-grade livros-grade-3">
-    <a class="livro-cartao" href="/livros/padroes">
+    <a class="livro-cartao com-capa" href="/livros/padroes">
+      ${capaLivro('padroes', isPtHome)}
       <span class="livro-tag">${l('20 chapters · 19 patterns','20 capítulos · 19 padrões')}</span>
       <strong>${LIVRO_PADROES.titulo}</strong>
       <span class="mu">${LIVRO_PADROES.autor} · ${l('Flyweight, Double Buffer, Game Loop, Data Locality, Dirty Flag, Object Pool, Spatial Partition and more.','Flyweight, Double Buffer, Game Loop, Data Locality, Dirty Flag, Object Pool, Spatial Partition e mais.')}</span>
     </a>
-    <a class="livro-cartao" href="/livros/engine">
+    <a class="livro-cartao com-capa" href="/livros/engine">
+      ${capaLivro('engine', isPtHome)}
       <span class="livro-tag">${l('16 chapters · 5 parts','16 capítulos · 5 partes')}</span>
       <strong>${LIVRO_ENGINE.titulo} (${l('2nd ed.','2ª ed.')})</strong>
       <span class="mu">${LIVRO_ENGINE.autor} · ${l('Memory allocators, CPU caches, streaming, Job Systems, Rendering Pipeline, collision, audio & World Chunks.','Alocadores de memória, cache de CPU, streaming, Job Systems, Rendering Pipeline, colisão, áudio e World Chunks.')}</span>
     </a>
-    <a class="livro-cartao" href="/skills">
+    <a class="livro-cartao com-capa" href="/skills">
+      ${capaLivro('skills', isPtHome)}
       <span class="livro-tag">${l('60 skills · agentskills.io','60 skills · agentskills.io')}</span>
       <strong>${l('Agent Skills & llms.txt','Agent Skills e llms.txt')}</strong>
       <span class="mu">${l('Downloadable SKILL.md packs covering engine, patterns, UX/UI, design theory & interactive narrative — with 62 SVGs.','Pacotes SKILL.md de engine, padrões, UX/UI, teoria de design e narrativa interativa — com 62 diagramas SVG.')}</span>

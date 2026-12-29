@@ -83,6 +83,30 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
     <span class="mestria-passo ativo"><span class="m-num">4</span>AI Skill</span>
     <a class="mestria-passo" href="/prompts#dirty-flag"><span class="m-num">5</span>Prompt →</a>
   </nav>
+  <div class="cap-cena" style="--capa-cor:#60a5fa;--capa-cor2:#f59e0b;--capa-bg:#132036">
+    <div class="cap-cena-art" aria-hidden="true">
+      <svg viewBox="0 0 72 56" width="72" height="56" focusable="false">
+        <rect x="0" y="0" width="72" height="56" rx="9" fill="#132036"/>
+        <g>
+    <rect x="12" y="12" width="20" height="14" rx="3" fill="#60a5fa" fill-opacity=".28" stroke="#60a5fa" stroke-width="1.5"/>
+    <rect x="40" y="30" width="20" height="14" rx="3" fill="#f59e0b" fill-opacity=".28" stroke="#f59e0b" stroke-width="1.5" class="anim-pulse"/>
+    <path d="M32 19 H50 V30" fill="none" stroke="#60a5fa" stroke-width="1.7" stroke-dasharray="4 3" class="anim-flow"/>
+  </g>
+      </svg>
+    </div>
+    <div class="cap-cena-info">
+      <div class="cap-cena-topo">
+        <span class="cap-cena-sigla">GPP · Ch. 18</span>
+        <span class="cap-cena-foco">Core Optimization</span>
+      </div>
+      <div class="cap-medidores" aria-label="Chapter study depth breakdown">
+        <div class="cap-med"><span>Concepts <b>4</b></span><i><em style="--w:57%"></em></i></div>
+        <div class="cap-med"><span>Decisions <b>3</b></span><i><em style="--w:50%"></em></i></div>
+        <div class="cap-med"><span>Cross-links <b>8</b></span><i><em style="--w:80%"></em></i></div>
+        <div class="cap-med destaque"><span>AI Skills <b>1</b></span><i><em style="--w:50%"></em></i></div>
+      </div>
+    </div>
+  </div>
 
   <div class="skill-toolbar">
     <button type="button" class="cop" data-copiar="---
@@ -167,27 +191,41 @@ Catches one of the most common LLM mistakes: redoing expensive culling, sorting,
   </div>
 
   <figure class="diagrama-svg"><svg viewBox="0 0 680 170" role="img" aria-label="Dirty Flag deferring expensive world-matrix and culling recomputation until inputs actually change">
-        
-  <rect x="14" y="24" width="154" height="48" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+        <g class="svg-node" style="--d:0ms">
+  <rect x="14" y="24" width="154" height="48" rx="7" fill="var(--secondary)" stroke="var(--border-hi,var(--border))" stroke-width="1"/>
+  
   <text x="91" y="44" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">Input Mutation</text>
   <text x="91" y="60" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">Move / Rotate / Edit</text>
-        <line x1="168" y1="48" x2="201" y2="48" stroke="var(--link)" stroke-width="1.7"/>
-  <polygon points="206,48 199.7,51.0 199.7,45.0" fill="var(--link)"/>
-        
-  <rect x="208" y="24" width="140" height="48" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.6"/>
+</g>
+        <g class="svg-arrow hi">
+    <line x1="168" y1="48" x2="201.0" y2="48.0" stroke="var(--link)" stroke-opacity=".32" stroke-width="2"/>
+    <line x1="168" y1="48" x2="201.0" y2="48.0" stroke="var(--link)" stroke-width="1.9" stroke-dasharray="6 6" class="anim-flow"/>
+    <polygon points="206,48 199.7,51.0 199.7,45.0" fill="var(--link)"/>
+  </g>
+        <g class="svg-node hi" style="--d:46ms">
+  <rect x="208" y="24" width="140" height="48" rx="7" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.6"/>
+  <rect x="210" y="25.5" width="136" height="2.8" rx="1.4" fill="var(--link)" opacity=".8"/>
   <text x="278" y="44" text-anchor="middle" font-size="12" font-weight="600" fill="var(--link)">version++</text>
   <text x="278" y="60" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">Mark dirty = true</text>
-        <line x1="348" y1="48" x2="381" y2="48" stroke="var(--link)" stroke-width="1.7"/>
-  <polygon points="386,48 379.7,51.0 379.7,45.0" fill="var(--link)"/>
-        
-  <rect x="388" y="18" width="278" height="126" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.5"/>
+</g>
+        <g class="svg-arrow hi">
+    <line x1="348" y1="48" x2="381.0" y2="48.0" stroke="var(--link)" stroke-opacity=".32" stroke-width="2"/>
+    <line x1="348" y1="48" x2="381.0" y2="48.0" stroke="var(--link)" stroke-width="1.9" stroke-dasharray="6 6" class="anim-flow"/>
+    <polygon points="386,48 379.7,51.0 379.7,45.0" fill="var(--link)"/>
+  </g>
+        <g class="svg-node hi" style="--d:92ms">
+  <rect x="388" y="18" width="278" height="126" rx="7" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.5"/>
+  <rect x="390" y="19.5" width="274" height="2.8" rx="1.4" fill="var(--link)" opacity=".85"/><circle cx="654" cy="34" r="3" fill="var(--link)" class="anim-pulse"/>
   <text x="400" y="38" font-size="11.5" font-weight="650" fill="var(--link)">Render / Query Check (Once/Frame)</text>
   <text x="400" y="55" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">if (lastVer === currentVer)</text><text x="400" y="70" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">  -&gt; Reuse cached result (0 ms!)</text><text x="400" y="85" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">else</text><text x="400" y="100" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">  -&gt; Recompute ONCE &amp; clear flag</text>
-        
-  <rect x="14" y="96" width="334" height="48" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+</g>
+        <g class="svg-node" style="--d:138ms">
+  <rect x="14" y="96" width="334" height="48" rx="7" fill="var(--secondary)" stroke="var(--border-hi,var(--border))" stroke-width="1"/>
+  
   <text x="181" y="116" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">50 mutations in 1 frame = 1 rebuild</text>
   <text x="181" y="132" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">Static camera / TAA settle = 0 rebuilds</text>
-      </svg></figure>
+</g>
+      </svg><figcaption class="diag-barra"><span class="diag-leg"><i class="diag-ponto" aria-hidden="true"></i>Dirty Flag deferring expensive world-matrix and culling recomputation until inputs actually change</span><span class="diag-controles"><button type="button" class="diag-btn" data-diag-replay aria-label="Replay diagram animation">Replay</button><button type="button" class="diag-btn" data-diag-toggle aria-pressed="false" aria-label="Pause or resume motion">Pause</button></span></figcaption></figure>
 
   <div class="conceito livro-conceito">
     <h2>Trigger description (frontmatter)</h2>
@@ -208,11 +246,11 @@ return rebuildVisibleRanges();</code></pre>
 
     <div class="livro-duas">
       <div>
-        <h2>Gotchas & LLM anti-patterns</h2>
+        <h2><svg class="ex-ic ex-evitar" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4m0 4h.01M10.3 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/></svg> Gotchas & LLM anti-patterns</h2>
         <ul class="skill-gotchas"><li>Forgetting to set <code>dirty = true</code> in just ONE mutation path causes notorious ghost bugs (stale shadows, frozen culling boxes, wrong hitboxes).</li><li>Deferring too much work until one sudden frame causes a massive hitch — combine Dirty Flag with frame-budget slicing for heavy rebuilds.</li><li>Using exact floating-point equality on smoothly damped cameras never triggers the fast path unless you quantize or use a tiny epsilon.</li></ul>
       </div>
       <div>
-        <h2>Validation loop & acceptance gate</h2>
+        <h2><svg class="ex-ic ex-verificar" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12l2 2 4-4m6 2a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg> Validation loop & acceptance gate</h2>
         <p>Log recomputation counts over 120 static frames and verify derived sorts/matrices/horizons run <code>0</code> times after frame 1, while mutating any input updates within 1 frame.</p>
         <h3>Why it matters in the AI era</h3>
         <p>Catches one of the most common LLM mistakes: redoing expensive culling, sorting, and buffer uploads every single frame when nothing moved.</p>
@@ -324,4 +362,4 @@ Catches one of the most common LLM mistakes: redoing expensive culling, sorting,
     <a href="/skills/object-pool-zero-alloc">Object Pool &amp; Zero-Allocation Hot Loops →</a>
   </nav>
 <footer class="mu"><p>All 60 skills follow the open <a href="https://agentskills.io/skill-creation/best-practices" target="_blank" rel="noopener">agentskills.io</a> specification (MIT license). For LLMs &amp; crawlers: <a href="/llms.txt" data-raw>llms.txt</a> · <a href="/llms-full.txt" data-raw>llms-full.txt</a> · <a href="/skills/manifest.json" data-raw>manifest.json</a>.</p></footer>
-</main><script src="/comum.js"></script><script type="module" src="/skills-busca.js"></script><script type="module" src="/paleta.js"></script></body></html>
+</main><script src="/comum.js"></script><script type="module" src="/skills-busca.js"></script><script type="module" src="/paleta.js"></script><script type="module" src="/livros-motion.js"></script></body></html>

@@ -71,6 +71,7 @@ for (const [rota,html] of paginas) {
       continue;
     }
     if(id?.startsWith('q=')&&alvo===home){assert(decodeURIComponent(id.slice(2)).length>0);continue}
+    if(id?.startsWith('livro=')&&alvo===paginas.get('skills')){assert(alvo.includes('value="'+id.slice(6)+'"'),link);continue}
     assert(alvo && (!id||alvo.includes('id="'+id+'"')),rota+' → '+link);
   }
 }

@@ -83,6 +83,32 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
     <span class="mestria-passo ativo"><span class="m-num">4</span>Skill IA</span>
     <a class="mestria-passo" href="/pt/prompts#texturas-gpu"><span class="m-num">5</span>Prompt →</a>
   </nav>
+  <div class="cap-cena" style="--capa-cor:#38bdf8;--capa-cor2:#818cf8;--capa-bg:#102033">
+    <div class="cap-cena-art" aria-hidden="true">
+      <svg viewBox="0 0 72 56" width="72" height="56" focusable="false">
+        <rect x="0" y="0" width="72" height="56" rx="9" fill="#102033"/>
+        <g>
+      <polygon points="36,8 58,44 14,44" fill="#38bdf8" fill-opacity=".22" stroke="#38bdf8" stroke-width="1.8" class="anim-float-slow"/>
+      <line x1="8" y1="28" x2="26" y2="28" stroke="#f8fafc" stroke-width="1.8"/>
+      <line x1="46" y1="24" x2="64" y2="16" stroke="#818cf8" stroke-width="1.8" class="anim-pulse"/>
+      <line x1="46" y1="28" x2="64" y2="28" stroke="#38bdf8" stroke-width="1.8"/>
+      <line x1="46" y1="32" x2="64" y2="40" stroke="#34d399" stroke-width="1.8"/>
+    </g>
+      </svg>
+    </div>
+    <div class="cap-cena-info">
+      <div class="cap-cena-topo">
+        <span class="cap-cena-sigla">GEA · Cap. 10</span>
+        <span class="cap-cena-foco">Gráficos e Performance</span>
+      </div>
+      <div class="cap-medidores" aria-label="Resumo de profundidade do capitulo">
+        <div class="cap-med"><span>Conceitos <b>9</b></span><i><em style="--w:100%"></em></i></div>
+        <div class="cap-med"><span>Decisoes <b>4</b></span><i><em style="--w:67%"></em></i></div>
+        <div class="cap-med"><span>Conexoes <b>34</b></span><i><em style="--w:100%"></em></i></div>
+        <div class="cap-med destaque"><span>Skills IA <b>1</b></span><i><em style="--w:50%"></em></i></div>
+      </div>
+    </div>
+  </div>
 
   <div class="skill-toolbar">
     <button type="button" class="cop" data-copiar="---
@@ -190,29 +216,46 @@ Fixes the #1 reason AI-generated 3D scenes look &quot;plastic&quot; or flicker o
   </div>
 
   <figure class="diagrama-svg"><svg viewBox="0 0 680 185" role="img" aria-label="Pipeline PBR linear com normais TBN, sombras CSM com texel snap e codificacao sRGB unica">
-        
-  <rect x="14" y="18" width="178" height="62" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+        <g class="svg-node" style="--d:0ms">
+  <rect x="14" y="18" width="178" height="62" rx="7" fill="var(--secondary)" stroke="var(--border-hi,var(--border))" stroke-width="1"/>
+  
   <text x="26" y="38" font-size="11.5" font-weight="650" fill="var(--foreground)">Albedo / Emissivo</text>
   <text x="26" y="55" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">sRGB -&gt; decode Linear</text>
-        
-  <rect x="14" y="92" width="178" height="62" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.5"/>
+</g>
+        <g class="svg-node hi" style="--d:46ms">
+  <rect x="14" y="92" width="178" height="62" rx="7" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.5"/>
+  <rect x="16" y="93.5" width="174" height="2.8" rx="1.4" fill="var(--link)" opacity=".85"/><circle cx="180" cy="108" r="3" fill="var(--link)" class="anim-pulse"/>
   <text x="26" y="112" font-size="11.5" font-weight="650" fill="var(--link)">Normal / Rough / AO</text>
   <text x="26" y="129" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Linear PURO (0 gamma!)</text>
-        <line x1="192" y1="49" x2="227.66546848471233" y2="69.50764437870959" stroke="var(--link)" stroke-width="1.7"/>
-  <polygon points="232,72 225.0,71.5 228.1,66.2" fill="var(--link)"/><line x1="192" y1="123" x2="227.66546848471233" y2="102.49235562129041" stroke="var(--link)" stroke-width="1.7"/>
-  <polygon points="232,100 228.1,105.8 225.0,100.5" fill="var(--link)"/>
-        
-  <rect x="234" y="24" width="236" height="124" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.5"/>
+</g>
+        <g class="svg-arrow hi">
+    <line x1="192" y1="49" x2="227.7" y2="69.5" stroke="var(--link)" stroke-opacity=".32" stroke-width="2"/>
+    <line x1="192" y1="49" x2="227.7" y2="69.5" stroke="var(--link)" stroke-width="1.9" stroke-dasharray="6 6" class="anim-flow"/>
+    <polygon points="232,72 225.0,71.5 228.1,66.2" fill="var(--link)"/>
+  </g><g class="svg-arrow hi">
+    <line x1="192" y1="123" x2="227.7" y2="102.5" stroke="var(--link)" stroke-opacity=".32" stroke-width="2"/>
+    <line x1="192" y1="123" x2="227.7" y2="102.5" stroke="var(--link)" stroke-width="1.9" stroke-dasharray="6 6" class="anim-flow"/>
+    <polygon points="232,100 228.1,105.8 225.0,100.5" fill="var(--link)"/>
+  </g>
+        <g class="svg-node hi" style="--d:92ms">
+  <rect x="234" y="24" width="236" height="124" rx="7" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.5"/>
+  <rect x="236" y="25.5" width="232" height="2.8" rx="1.4" fill="var(--link)" opacity=".85"/><circle cx="458" cy="40" r="3" fill="var(--link)" class="anim-pulse"/>
   <text x="246" y="44" font-size="11.5" font-weight="650" fill="var(--link)">Iluminacao Linear HDR</text>
   <text x="246" y="61" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Cook-Torrance (GGX/Smith)</text><text x="246" y="76" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">IBL Irradiance + Specular</text><text x="246" y="91" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">TBN Tangent Normal Map</text><text x="246" y="106" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">CSM + Texel Snap (0 swim)</text><text x="246" y="121" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Slope + Normal Bias</text>
-        <line x1="470" y1="86" x2="497" y2="86" stroke="var(--link)" stroke-width="1.7"/>
-  <polygon points="502,86 495.7,89.0 495.7,83.0" fill="var(--link)"/>
-        
-  <rect x="504" y="34" width="162" height="104" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+</g>
+        <g class="svg-arrow hi">
+    <line x1="470" y1="86" x2="497.0" y2="86.0" stroke="var(--link)" stroke-opacity=".32" stroke-width="2"/>
+    <line x1="470" y1="86" x2="497.0" y2="86.0" stroke="var(--link)" stroke-width="1.9" stroke-dasharray="6 6" class="anim-flow"/>
+    <polygon points="502,86 495.7,89.0 495.7,83.0" fill="var(--link)"/>
+  </g>
+        <g class="svg-node" style="--d:138ms">
+  <rect x="504" y="34" width="162" height="104" rx="7" fill="var(--secondary)" stroke="var(--border-hi,var(--border))" stroke-width="1"/>
+  
   <text x="516" y="54" font-size="11.5" font-weight="650" fill="var(--foreground)">Saida Final (1x)</text>
   <text x="516" y="71" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">ACES Filmic Tone Map</text><text x="516" y="86" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Linear -&gt; sRGB encode</text><text x="516" y="101" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Meios-tons fieis</text>
+</g>
         <text x="340" y="172" text-anchor="middle" font-size="10.5" font-family="var(--mono)" font-weight="600" fill="var(--muted-foreground)">Nunca aplique gamma em Normal/Roughness · Alinhe CSM a texels inteiros</text>
-      </svg></figure>
+      </svg><figcaption class="diag-barra"><span class="diag-leg"><i class="diag-ponto" aria-hidden="true"></i>Pipeline PBR linear com normais TBN, sombras CSM com texel snap e codificacao sRGB unica</span><span class="diag-controles"><button type="button" class="diag-btn" data-diag-replay aria-label="Repetir animacao do diagrama">Repetir</button><button type="button" class="diag-btn" data-diag-toggle aria-pressed="false" aria-label="Pausar ou retomar movimento">Pausar</button></span></figcaption></figure>
 
   <div class="conceito livro-conceito">
     <h2>Descrição de ativação (frontmatter)</h2>
@@ -233,11 +276,11 @@ CSM Texel Snap:
 
     <div class="livro-duas">
       <div>
-        <h2>Armadilhas e erros típicos de LLMs</h2>
+        <h2><svg class="ex-ic ex-evitar" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4m0 4h.01M10.3 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/></svg> Armadilhas e erros típicos de LLMs</h2>
         <ul class="skill-gotchas"><li>Marking a Normal or Roughness map as <code>SRGBColorSpace</code> shifts normals off-axis and ruins material roughness across the entire scene.</li><li>Double gamma-encoding (converting to sRGB in both lighting shader and post-processing) washes out every shadow into milky grey.</li><li>Moving a directional shadow camera smoothly in world space without texel snapping makes every shadow edge shimmer continuously as the player walks.</li></ul>
       </div>
       <div>
-        <h2>Loop de validação e critério de aceite</h2>
+        <h2><svg class="ex-ic ex-verificar" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12l2 2 4-4m6 2a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg> Loop de validação e critério de aceite</h2>
         <p>Inspect a reference Macbeth/clay + chrome/rough sphere calibration scene under walking camera motion: verify zero shadow swimming, zero acne/peter-panning and accurate mid-grey linear reflectance.</p>
         <h3>Por que importa na era de IA</h3>
         <p>Fixes the #1 reason AI-generated 3D scenes look "plastic" or flicker on shadows — wrong color-space tags and unsnapped shadow frustums.</p>
@@ -372,4 +415,4 @@ Fixes the #1 reason AI-generated 3D scenes look "plastic" or flicker on shadows 
     <a href="/pt/skills/animation-blend-trees-ik">Blend Trees, Sincronização de Fase, Aditivo, Root Motion e IK →</a>
   </nav>
 <footer class="mu"><p>Todas as 60 skills seguem a especificação aberta <a href="https://agentskills.io/skill-creation/best-practices" target="_blank" rel="noopener">agentskills.io</a> (licença MIT). Para LLMs e agentes: <a href="/llms.txt" data-raw>llms.txt</a> · <a href="/llms-full.txt" data-raw>llms-full.txt</a> · <a href="/skills/manifest.json" data-raw>manifest.json</a>.</p></footer>
-</main><script src="/comum.js"></script><script type="module" src="/skills-busca.js"></script><script type="module" src="/paleta.js"></script></body></html>
+</main><script src="/comum.js"></script><script type="module" src="/skills-busca.js"></script><script type="module" src="/paleta.js"></script><script type="module" src="/livros-motion.js"></script></body></html>

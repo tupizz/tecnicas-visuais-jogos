@@ -83,6 +83,31 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
     <span class="mestria-passo ativo"><span class="m-num">4</span>AI Skill</span>
     <a class="mestria-passo" href="/prompts#ux-hud"><span class="m-num">5</span>Prompt →</a>
   </nav>
+  <div class="cap-cena" style="--capa-cor:#34d399;--capa-cor2:#38bdf8;--capa-bg:#0f2523">
+    <div class="cap-cena-art" aria-hidden="true">
+      <svg viewBox="0 0 72 56" width="72" height="56" focusable="false">
+        <rect x="0" y="0" width="72" height="56" rx="9" fill="#0f2523"/>
+        <g>
+      <rect x="10" y="10" width="52" height="36" rx="6" fill="none" stroke="#34d399" stroke-width="1.7"/>
+      <circle cx="36" cy="28" r="10" fill="none" stroke="#38bdf8" stroke-width="1.7" stroke-dasharray="6 4" class="anim-spin-slow"/>
+      <circle cx="36" cy="28" r="3" fill="#34d399" class="anim-pulse"/>
+      <rect x="15" y="15" width="12" height="4" rx="2" fill="#34d399"/>
+    </g>
+      </svg>
+    </div>
+    <div class="cap-cena-info">
+      <div class="cap-cena-topo">
+        <span class="cap-cena-sigla">UXUI · Ch. 5</span>
+        <span class="cap-cena-foco">UI Craft</span>
+      </div>
+      <div class="cap-medidores" aria-label="Chapter study depth breakdown">
+        <div class="cap-med"><span>Concepts <b>4</b></span><i><em style="--w:57%"></em></i></div>
+        <div class="cap-med"><span>Decisions <b>2</b></span><i><em style="--w:33%"></em></i></div>
+        <div class="cap-med"><span>Cross-links <b>9</b></span><i><em style="--w:90%"></em></i></div>
+        <div class="cap-med destaque"><span>AI Skills <b>1</b></span><i><em style="--w:50%"></em></i></div>
+      </div>
+    </div>
+  </div>
 
   <div class="skill-toolbar">
     <button type="button" class="cop" data-copiar="---
@@ -169,24 +194,32 @@ Gives LLMs a concrete console/mobile game-UI architecture instead of mouse-only 
         <text x="504" y="16" text-anchor="middle" font-size="10.5" font-family="var(--mono)" font-weight="600" fill="var(--link)">IN 3D WORLD SPACE</text>
         <text x="14" y="64" text-anchor="start" font-size="10.5" font-family="var(--mono)" font-weight="600" fill="var(--muted-foreground)">OUTSIDE</text><text x="14" y="78" text-anchor="start" font-size="10.5" font-family="var(--mono)" font-weight="600" fill="var(--muted-foreground)">FICTION</text>
         <text x="14" y="134" text-anchor="start" font-size="10.5" font-family="var(--mono)" font-weight="600" fill="var(--link)">INSIDE</text><text x="14" y="148" text-anchor="start" font-size="10.5" font-family="var(--mono)" font-weight="600" fill="var(--link)">FICTION</text>
-        
-  <rect x="94" y="26" width="256" height="62" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+        <g class="svg-node" style="--d:0ms">
+  <rect x="94" y="26" width="256" height="62" rx="7" fill="var(--secondary)" stroke="var(--border-hi,var(--border))" stroke-width="1"/>
+  
   <text x="222" y="53" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">Non-Diegetic (2D HUD)</text>
   <text x="222" y="69" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">HP bar, minimap, fast read</text>
-        
-  <rect x="366" y="26" width="298" height="62" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.6"/>
+</g>
+        <g class="svg-node hi" style="--d:46ms">
+  <rect x="366" y="26" width="298" height="62" rx="7" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.6"/>
+  <rect x="368" y="27.5" width="294" height="2.8" rx="1.4" fill="var(--link)" opacity=".8"/>
   <text x="515" y="53" text-anchor="middle" font-size="12" font-weight="600" fill="var(--link)">Spatial (3D Overlay)</text>
   <text x="515" y="69" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">Floating damage, floor guides, UFOV</text>
-        
-  <rect x="94" y="100" width="256" height="62" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+</g>
+        <g class="svg-node" style="--d:92ms">
+  <rect x="94" y="100" width="256" height="62" rx="7" fill="var(--secondary)" stroke="var(--border-hi,var(--border))" stroke-width="1"/>
+  
   <text x="222" y="127" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">Meta (Screen Fiction)</text>
   <text x="222" y="143" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">Blood/frost on lens, visceral cue</text>
-        
-  <rect x="366" y="100" width="298" height="62" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.6"/>
+</g>
+        <g class="svg-node hi" style="--d:138ms">
+  <rect x="366" y="100" width="298" height="62" rx="7" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.6"/>
+  <rect x="368" y="101.5" width="294" height="2.8" rx="1.4" fill="var(--link)" opacity=".8"/>
   <text x="515" y="127" text-anchor="middle" font-size="12" font-weight="600" fill="var(--link)">Diegetic (In-World UI)</text>
   <text x="515" y="143" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">Dead Space RIG, Pip-Boy, car dash</text>
+</g>
         <text x="340" y="184" text-anchor="middle" font-size="10.5" font-family="var(--mono)" font-weight="600" fill="var(--muted-foreground)">Keep critical alerts inside Combat UFOV · Gamepad Focus Stack must never strand focus</text>
-      </svg></figure>
+      </svg><figcaption class="diag-barra"><span class="diag-leg"><i class="diag-ponto" aria-hidden="true"></i>4-quadrant game UI representation matrix and useful field of view</span><span class="diag-controles"><button type="button" class="diag-btn" data-diag-replay aria-label="Replay diagram animation">Replay</button><button type="button" class="diag-btn" data-diag-toggle aria-pressed="false" aria-label="Pause or resume motion">Pause</button></span></figcaption></figure>
 
   <div class="conceito livro-conceito">
     <h2>Trigger description (frontmatter)</h2>
@@ -206,11 +239,11 @@ Focus Stack Invariant:
 
     <div class="livro-duas">
       <div>
-        <h2>Gotchas & LLM anti-patterns</h2>
+        <h2><svg class="ex-ic ex-evitar" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4m0 4h.01M10.3 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/></svg> Gotchas & LLM anti-patterns</h2>
         <ul class="skill-gotchas"><li>Placing critical boss warnings in the top-left corner while the player’s eyes are locked on center screen guarantees Inattentional Blindness.</li><li>Deleting a list item on console without moving the focus pointer strands gamepad players permanently.</li><li>Blocking menu clicks during a 700 ms slide-in animation makes the entire game feel sluggish and unresponsive.</li></ul>
       </div>
       <div>
-        <h2>Validation loop & acceptance gate</h2>
+        <h2><svg class="ex-ic ex-verificar" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12l2 2 4-4m6 2a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg> Validation loop & acceptance gate</h2>
         <p>Navigate every screen end-to-end using gamepad-only, keyboard-only, and 390px touch viewports: 0 stranded focus states, 0 clipped notch/safe-area edges, and <code>&lt; 250 ms</code> interruptible transitions.</p>
         <h3>Why it matters in the AI era</h3>
         <p>Gives LLMs a concrete console/mobile game-UI architecture instead of mouse-only web CSS.</p>
@@ -320,4 +353,4 @@ Gives LLMs a concrete console/mobile game-UI architecture instead of mouse-only 
     <a href="/skills/game-ui-accessibility-contrast">Game Accessibility: CVD Colorblind Safety, Subtitles &amp; +40% Loc →</a>
   </nav>
 <footer class="mu"><p>All 60 skills follow the open <a href="https://agentskills.io/skill-creation/best-practices" target="_blank" rel="noopener">agentskills.io</a> specification (MIT license). For LLMs &amp; crawlers: <a href="/llms.txt" data-raw>llms.txt</a> · <a href="/llms-full.txt" data-raw>llms-full.txt</a> · <a href="/skills/manifest.json" data-raw>manifest.json</a>.</p></footer>
-</main><script src="/comum.js"></script><script type="module" src="/skills-busca.js"></script><script type="module" src="/paleta.js"></script></body></html>
+</main><script src="/comum.js"></script><script type="module" src="/skills-busca.js"></script><script type="module" src="/paleta.js"></script><script type="module" src="/livros-motion.js"></script></body></html>

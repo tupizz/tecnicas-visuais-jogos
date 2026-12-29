@@ -83,6 +83,29 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
     <span class="mestria-passo ativo"><span class="m-num">4</span>AI Skill</span>
     <a class="mestria-passo" href="/prompts#elegancia-regras"><span class="m-num">5</span>Prompt →</a>
   </nav>
+  <div class="cap-cena" style="--capa-cor:#fbbf24;--capa-cor2:#fb923c;--capa-bg:#261d0f">
+    <div class="cap-cena-art" aria-hidden="true">
+      <svg viewBox="0 0 72 56" width="72" height="56" focusable="false">
+        <rect x="0" y="0" width="72" height="56" rx="9" fill="#261d0f"/>
+        <g>
+      <polygon points="36,8 54,18 54,38 36,48 18,38 18,18" fill="#fbbf24" fill-opacity=".18" stroke="#fbbf24" stroke-width="1.8" class="anim-float-slow"/>
+      <polygon points="36,18 45,28 36,38 27,28" fill="#fb923c" class="anim-pulse"/>
+    </g>
+      </svg>
+    </div>
+    <div class="cap-cena-info">
+      <div class="cap-cena-topo">
+        <span class="cap-cena-sigla">GDT · Ch. 4</span>
+        <span class="cap-cena-foco">Meaningful Choices</span>
+      </div>
+      <div class="cap-medidores" aria-label="Chapter study depth breakdown">
+        <div class="cap-med"><span>Concepts <b>3</b></span><i><em style="--w:43%"></em></i></div>
+        <div class="cap-med"><span>Decisions <b>2</b></span><i><em style="--w:33%"></em></i></div>
+        <div class="cap-med"><span>Cross-links <b>6</b></span><i><em style="--w:60%"></em></i></div>
+        <div class="cap-med destaque"><span>AI Skills <b>1</b></span><i><em style="--w:50%"></em></i></div>
+      </div>
+    </div>
+  </div>
 
   <div class="skill-toolbar">
     <button type="button" class="cop" data-copiar="---
@@ -161,33 +184,52 @@ Stops AI prototypes from starting with a giant wall of &quot;Press WASD to move,
   </div>
 
   <figure class="diagrama-svg"><svg viewBox="0 0 680 170" role="img" aria-label="Four-beat invisible onboarding loop teaching mechanics through safe play instead of text walls">
-        
-  <rect x="14" y="24" width="146" height="62" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.6"/>
+        <g class="svg-node hi" style="--d:0ms">
+  <rect x="14" y="24" width="146" height="62" rx="7" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.6"/>
+  <rect x="16" y="25.5" width="142" height="2.8" rx="1.4" fill="var(--link)" opacity=".8"/>
   <text x="87" y="51" text-anchor="middle" font-size="12" font-weight="600" fill="var(--link)">1. Safe Sandbox</text>
   <text x="87" y="67" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">Zero death, 1 verb</text>
-        <line x1="160" y1="55" x2="181" y2="55" stroke="var(--link)" stroke-width="1.7"/>
-  <polygon points="186,55 179.7,58.0 179.7,52.0" fill="var(--link)"/>
-        
-  <rect x="188" y="24" width="146" height="62" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+</g>
+        <g class="svg-arrow hi">
+    <line x1="160" y1="55" x2="181.0" y2="55.0" stroke="var(--link)" stroke-opacity=".32" stroke-width="2"/>
+    <line x1="160" y1="55" x2="181.0" y2="55.0" stroke="var(--link)" stroke-width="1.9" stroke-dasharray="6 6" class="anim-flow"/>
+    <polygon points="186,55 179.7,58.0 179.7,52.0" fill="var(--link)"/>
+  </g>
+        <g class="svg-node" style="--d:46ms">
+  <rect x="188" y="24" width="146" height="62" rx="7" fill="var(--secondary)" stroke="var(--border-hi,var(--border))" stroke-width="1"/>
+  
   <text x="261" y="51" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">2. Mild Stakes</text>
   <text x="261" y="67" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">Practice timing</text>
-        <line x1="334" y1="55" x2="355" y2="55" stroke="var(--link)" stroke-width="1.7"/>
-  <polygon points="360,55 353.7,58.0 353.7,52.0" fill="var(--link)"/>
-        
-  <rect x="362" y="24" width="146" height="62" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.6"/>
+</g>
+        <g class="svg-arrow hi">
+    <line x1="334" y1="55" x2="355.0" y2="55.0" stroke="var(--link)" stroke-opacity=".32" stroke-width="2"/>
+    <line x1="334" y1="55" x2="355.0" y2="55.0" stroke="var(--link)" stroke-width="1.9" stroke-dasharray="6 6" class="anim-flow"/>
+    <polygon points="360,55 353.7,58.0 353.7,52.0" fill="var(--link)"/>
+  </g>
+        <g class="svg-node hi" style="--d:92ms">
+  <rect x="362" y="24" width="146" height="62" rx="7" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.6"/>
+  <rect x="364" y="25.5" width="142" height="2.8" rx="1.4" fill="var(--link)" opacity=".8"/>
   <text x="435" y="51" text-anchor="middle" font-size="12" font-weight="600" fill="var(--link)">3. Twist / Combine</text>
   <text x="435" y="67" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">Mix w/ prior verb</text>
-        <line x1="508" y1="55" x2="529" y2="55" stroke="var(--link)" stroke-width="1.7"/>
-  <polygon points="534,55 527.7,58.0 527.7,52.0" fill="var(--link)"/>
-        
-  <rect x="536" y="24" width="130" height="62" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+</g>
+        <g class="svg-arrow hi">
+    <line x1="508" y1="55" x2="529.0" y2="55.0" stroke="var(--link)" stroke-opacity=".32" stroke-width="2"/>
+    <line x1="508" y1="55" x2="529.0" y2="55.0" stroke="var(--link)" stroke-width="1.9" stroke-dasharray="6 6" class="anim-flow"/>
+    <polygon points="534,55 527.7,58.0 527.7,52.0" fill="var(--link)"/>
+  </g>
+        <g class="svg-node" style="--d:138ms">
+  <rect x="536" y="24" width="130" height="62" rx="7" fill="var(--secondary)" stroke="var(--border-hi,var(--border))" stroke-width="1"/>
+  
   <text x="601" y="51" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">4. Mastery Test</text>
   <text x="601" y="67" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">No popup text</text>
-        
-  <rect x="14" y="104" width="652" height="50" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+</g>
+        <g class="svg-node" style="--d:184ms">
+  <rect x="14" y="104" width="652" height="50" rx="7" fill="var(--secondary)" stroke="var(--border-hi,var(--border))" stroke-width="1"/>
+  
   <text x="26" y="124" font-size="11.5" font-weight="650" fill="var(--foreground)">Audit Checklist: Cut false choices · Cut grinding · Add 3D contact shadow under jumping characters</text>
   
-      </svg></figure>
+</g>
+      </svg><figcaption class="diag-barra"><span class="diag-leg"><i class="diag-ponto" aria-hidden="true"></i>Four-beat invisible onboarding loop teaching mechanics through safe play instead of text walls</span><span class="diag-controles"><button type="button" class="diag-btn" data-diag-replay aria-label="Replay diagram animation">Replay</button><button type="button" class="diag-btn" data-diag-toggle aria-pressed="false" aria-label="Pause or resume motion">Pause</button></span></figcaption></figure>
 
   <div class="conceito livro-conceito">
     <h2>Trigger description (frontmatter)</h2>
@@ -205,11 +247,11 @@ Stops AI prototypes from starting with a giant wall of &quot;Press WASD to move,
 
     <div class="livro-duas">
       <div>
-        <h2>Gotchas & LLM anti-patterns</h2>
+        <h2><svg class="ex-ic ex-evitar" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4m0 4h.01M10.3 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/></svg> Gotchas & LLM anti-patterns</h2>
         <ul class="skill-gotchas"><li>Opening with 8 sequential modal tutorial popups causes players to spam-click "Skip" and immediately forget every rule.</li><li>Teaching 4 unrelated controls before the player gets 10 seconds of actual fun spikes early churn.</li><li>3D jumps without a vertical ground-contact shadow make landing depth guesswork.</li></ul>
       </div>
       <div>
-        <h2>Validation loop & acceptance gate</h2>
+        <h2><svg class="ex-ic ex-verificar" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12l2 2 4-4m6 2a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg> Validation loop & acceptance gate</h2>
         <p>Watch 5 first-time players play the opening 5 minutes with zero hints: &gt;= 4 of 5 must execute every core verb smoothly without reading a manual.</p>
         <h3>Why it matters in the AI era</h3>
         <p>Stops AI prototypes from starting with a giant wall of "Press WASD to move, E to interact..." overlay text.</p>
@@ -315,4 +357,4 @@ Stops AI prototypes from starting with a giant wall of "Press WASD to move, E to
     <a href="/skills/narrative-design-pillars-bible">Narrative Design Pillars, Play-Don’t-Tell &amp; Worldbuilding Iceberg →</a>
   </nav>
 <footer class="mu"><p>All 60 skills follow the open <a href="https://agentskills.io/skill-creation/best-practices" target="_blank" rel="noopener">agentskills.io</a> specification (MIT license). For LLMs &amp; crawlers: <a href="/llms.txt" data-raw>llms.txt</a> · <a href="/llms-full.txt" data-raw>llms-full.txt</a> · <a href="/skills/manifest.json" data-raw>manifest.json</a>.</p></footer>
-</main><script src="/comum.js"></script><script type="module" src="/skills-busca.js"></script><script type="module" src="/paleta.js"></script></body></html>
+</main><script src="/comum.js"></script><script type="module" src="/skills-busca.js"></script><script type="module" src="/paleta.js"></script><script type="module" src="/livros-motion.js"></script></body></html>

@@ -83,6 +83,31 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
     <span class="mestria-passo ativo"><span class="m-num">4</span>Skill IA</span>
     <a class="mestria-passo" href="/pt/prompts#acessibilidade"><span class="m-num">5</span>Prompt →</a>
   </nav>
+  <div class="cap-cena" style="--capa-cor:#34d399;--capa-cor2:#38bdf8;--capa-bg:#0f2523">
+    <div class="cap-cena-art" aria-hidden="true">
+      <svg viewBox="0 0 72 56" width="72" height="56" focusable="false">
+        <rect x="0" y="0" width="72" height="56" rx="9" fill="#0f2523"/>
+        <g>
+      <rect x="10" y="10" width="52" height="36" rx="6" fill="none" stroke="#34d399" stroke-width="1.7"/>
+      <circle cx="36" cy="28" r="10" fill="none" stroke="#38bdf8" stroke-width="1.7" stroke-dasharray="6 4" class="anim-spin-slow"/>
+      <circle cx="36" cy="28" r="3" fill="#34d399" class="anim-pulse"/>
+      <rect x="15" y="15" width="12" height="4" rx="2" fill="#34d399"/>
+    </g>
+      </svg>
+    </div>
+    <div class="cap-cena-info">
+      <div class="cap-cena-topo">
+        <span class="cap-cena-sigla">UXUI · Cap. 4</span>
+        <span class="cap-cena-foco">Processo e Acessibilidade</span>
+      </div>
+      <div class="cap-medidores" aria-label="Resumo de profundidade do capitulo">
+        <div class="cap-med"><span>Conceitos <b>4</b></span><i><em style="--w:57%"></em></i></div>
+        <div class="cap-med"><span>Decisoes <b>2</b></span><i><em style="--w:33%"></em></i></div>
+        <div class="cap-med"><span>Conexoes <b>6</b></span><i><em style="--w:60%"></em></i></div>
+        <div class="cap-med destaque"><span>Skills IA <b>1</b></span><i><em style="--w:50%"></em></i></div>
+      </div>
+    </div>
+  </div>
 
   <div class="skill-toolbar">
     <button type="button" class="cop" data-copiar="---
@@ -161,38 +186,60 @@ Stops LLMs from jumping straight to polished HTML/Canvas UI before validating sc
   </div>
 
   <figure class="diagrama-svg"><svg viewBox="0 0 680 170" role="img" aria-label="Ciclo de UX de jogos de user flows e wireframes cinza ate playtesting sem vies">
-        
-  <rect x="14" y="24" width="118" height="56" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+        <g class="svg-node" style="--d:0ms">
+  <rect x="14" y="24" width="118" height="56" rx="7" fill="var(--secondary)" stroke="var(--border-hi,var(--border))" stroke-width="1"/>
+  
   <text x="73" y="48" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">1. Pesquisa</text>
   <text x="73" y="64" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">Meta e plataf.</text>
-        <line x1="132" y1="52" x2="149" y2="52" stroke="var(--link)" stroke-width="1.7"/>
-  <polygon points="154,52 147.7,55.0 147.7,49.0" fill="var(--link)"/>
-        
-  <rect x="156" y="24" width="118" height="56" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+</g>
+        <g class="svg-arrow hi">
+    <line x1="132" y1="52" x2="149.0" y2="52.0" stroke="var(--link)" stroke-opacity=".32" stroke-width="2"/>
+    <line x1="132" y1="52" x2="149.0" y2="52.0" stroke="var(--link)" stroke-width="1.9" stroke-dasharray="6 6" class="anim-flow"/>
+    <polygon points="154,52 147.7,55.0 147.7,49.0" fill="var(--link)"/>
+  </g>
+        <g class="svg-node" style="--d:46ms">
+  <rect x="156" y="24" width="118" height="56" rx="7" fill="var(--secondary)" stroke="var(--border-hi,var(--border))" stroke-width="1"/>
+  
   <text x="215" y="48" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">2. User Flow</text>
   <text x="215" y="64" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">Minimo cliques</text>
-        <line x1="274" y1="52" x2="291" y2="52" stroke="var(--link)" stroke-width="1.7"/>
-  <polygon points="296,52 289.7,55.0 289.7,49.0" fill="var(--link)"/>
-        
-  <rect x="298" y="24" width="132" height="56" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.6"/>
+</g>
+        <g class="svg-arrow hi">
+    <line x1="274" y1="52" x2="291.0" y2="52.0" stroke="var(--link)" stroke-opacity=".32" stroke-width="2"/>
+    <line x1="274" y1="52" x2="291.0" y2="52.0" stroke="var(--link)" stroke-width="1.9" stroke-dasharray="6 6" class="anim-flow"/>
+    <polygon points="296,52 289.7,55.0 289.7,49.0" fill="var(--link)"/>
+  </g>
+        <g class="svg-node hi" style="--d:92ms">
+  <rect x="298" y="24" width="132" height="56" rx="7" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.6"/>
+  <rect x="300" y="25.5" width="128" height="2.8" rx="1.4" fill="var(--link)" opacity=".8"/>
   <text x="364" y="48" text-anchor="middle" font-size="12" font-weight="600" fill="var(--link)">3. Wireframe</text>
   <text x="364" y="64" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">6 estados borda</text>
-        <line x1="430" y1="52" x2="447" y2="52" stroke="var(--link)" stroke-width="1.7"/>
-  <polygon points="452,52 445.7,55.0 445.7,49.0" fill="var(--link)"/>
-        
-  <rect x="454" y="24" width="118" height="56" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.6"/>
+</g>
+        <g class="svg-arrow hi">
+    <line x1="430" y1="52" x2="447.0" y2="52.0" stroke="var(--link)" stroke-opacity=".32" stroke-width="2"/>
+    <line x1="430" y1="52" x2="447.0" y2="52.0" stroke="var(--link)" stroke-width="1.9" stroke-dasharray="6 6" class="anim-flow"/>
+    <polygon points="452,52 445.7,55.0 445.7,49.0" fill="var(--link)"/>
+  </g>
+        <g class="svg-node hi" style="--d:138ms">
+  <rect x="454" y="24" width="118" height="56" rx="7" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.6"/>
+  <rect x="456" y="25.5" width="114" height="2.8" rx="1.4" fill="var(--link)" opacity=".8"/>
   <text x="513" y="48" text-anchor="middle" font-size="12" font-weight="600" fill="var(--link)">4. Playtest</text>
   <text x="513" y="64" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">Observar calado</text>
-        <line x1="572" y1="52" x2="589" y2="52" stroke="var(--link)" stroke-width="1.7"/>
-  <polygon points="594,52 587.7,55.0 587.7,49.0" fill="var(--link)"/>
-        
-  <rect x="596" y="24" width="72" height="56" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+</g>
+        <g class="svg-arrow hi">
+    <line x1="572" y1="52" x2="589.0" y2="52.0" stroke="var(--link)" stroke-opacity=".32" stroke-width="2"/>
+    <line x1="572" y1="52" x2="589.0" y2="52.0" stroke="var(--link)" stroke-width="1.9" stroke-dasharray="6 6" class="anim-flow"/>
+    <polygon points="594,52 587.7,55.0 587.7,49.0" fill="var(--link)"/>
+  </g>
+        <g class="svg-node" style="--d:184ms">
+  <rect x="596" y="24" width="72" height="56" rx="7" fill="var(--secondary)" stroke="var(--border-hi,var(--border))" stroke-width="1"/>
+  
   <text x="632" y="48" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">5. Arte</text>
   <text x="632" y="64" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">Polir</text>
+</g>
         <path d="M 513 80 L 513 122 L 215 122 L 215 86" fill="none" stroke="var(--link)" stroke-width="1.4" stroke-dasharray="4 3"/>
         <polygon points="215,80 211,87 219,87" fill="var(--link)"/>
         <text x="340" y="148" text-anchor="middle" font-size="10.5" font-family="var(--mono)" font-weight="600" fill="var(--muted-foreground)">Corte friccao acidental de UX · Proteja a friccao intencional do desafio</text>
-      </svg></figure>
+      </svg><figcaption class="diag-barra"><span class="diag-leg"><i class="diag-ponto" aria-hidden="true"></i>Ciclo de UX de jogos de user flows e wireframes cinza ate playtesting sem vies</span><span class="diag-controles"><button type="button" class="diag-btn" data-diag-replay aria-label="Repetir animacao do diagrama">Repetir</button><button type="button" class="diag-btn" data-diag-toggle aria-pressed="false" aria-label="Pausar ou retomar movimento">Pausar</button></span></figcaption></figure>
 
   <div class="conceito livro-conceito">
     <h2>Descrição de ativação (frontmatter)</h2>
@@ -211,11 +258,11 @@ Stops LLMs from jumping straight to polished HTML/Canvas UI before validating sc
 
     <div class="livro-duas">
       <div>
-        <h2>Armadilhas e erros típicos de LLMs</h2>
+        <h2><svg class="ex-ic ex-evitar" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4m0 4h.01M10.3 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/></svg> Armadilhas e erros típicos de LLMs</h2>
         <ul class="skill-gotchas"><li>Designing only the "happy path" (1 short English item, zero errors) guarantees broken layouts in production.</li><li>Hinting during a playtest ("try pressing Y") or asking "do you like this menu?" invalidates the entire test.</li><li>Spending weeks on glossy UI art before testing the underlying flow makes teams emotionally unwilling to fix broken layouts.</li></ul>
       </div>
       <div>
-        <h2>Loop de validação e critério de aceite</h2>
+        <h2><svg class="ex-ic ex-verificar" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12l2 2 4-4m6 2a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg> Loop de validação e critério de aceite</h2>
         <p>Confirm &gt;= 4 of 5 first-time testers complete core menu/HUD tasks unassisted within target step counts, and verify every screen renders Empty, Error, and +40% string states cleanly.</p>
         <h3>Por que importa na era de IA</h3>
         <p>Stops LLMs from jumping straight to polished HTML/Canvas UI before validating screen flows and edge states.</p>
@@ -321,4 +368,4 @@ Stops LLMs from jumping straight to polished HTML/Canvas UI before validating sc
     <a href="/pt/skills/game-systems-taxonomy-elegance">Taxonomia Interativa, Mecanismo Central e Elegância de Regras →</a>
   </nav>
 <footer class="mu"><p>Todas as 60 skills seguem a especificação aberta <a href="https://agentskills.io/skill-creation/best-practices" target="_blank" rel="noopener">agentskills.io</a> (licença MIT). Para LLMs e agentes: <a href="/llms.txt" data-raw>llms.txt</a> · <a href="/llms-full.txt" data-raw>llms-full.txt</a> · <a href="/skills/manifest.json" data-raw>manifest.json</a>.</p></footer>
-</main><script src="/comum.js"></script><script type="module" src="/skills-busca.js"></script><script type="module" src="/paleta.js"></script></body></html>
+</main><script src="/comum.js"></script><script type="module" src="/skills-busca.js"></script><script type="module" src="/paleta.js"></script><script type="module" src="/livros-motion.js"></script></body></html>

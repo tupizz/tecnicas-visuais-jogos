@@ -83,6 +83,30 @@ dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14
     <span class="mestria-passo ativo"><span class="m-num">4</span>AI Skill</span>
     <a class="mestria-passo" href="/prompts#desacoplar"><span class="m-num">5</span>Prompt →</a>
   </nav>
+  <div class="cap-cena" style="--capa-cor:#60a5fa;--capa-cor2:#f59e0b;--capa-bg:#132036">
+    <div class="cap-cena-art" aria-hidden="true">
+      <svg viewBox="0 0 72 56" width="72" height="56" focusable="false">
+        <rect x="0" y="0" width="72" height="56" rx="9" fill="#132036"/>
+        <g>
+    <rect x="12" y="12" width="20" height="14" rx="3" fill="#60a5fa" fill-opacity=".28" stroke="#60a5fa" stroke-width="1.5"/>
+    <rect x="40" y="30" width="20" height="14" rx="3" fill="#f59e0b" fill-opacity=".28" stroke="#f59e0b" stroke-width="1.5" class="anim-pulse"/>
+    <path d="M32 19 H50 V30" fill="none" stroke="#60a5fa" stroke-width="1.7" stroke-dasharray="4 3" class="anim-flow"/>
+  </g>
+      </svg>
+    </div>
+    <div class="cap-cena-info">
+      <div class="cap-cena-topo">
+        <span class="cap-cena-sigla">GPP · Ch. 5</span>
+        <span class="cap-cena-foco">Data Modeling</span>
+      </div>
+      <div class="cap-medidores" aria-label="Chapter study depth breakdown">
+        <div class="cap-med"><span>Concepts <b>4</b></span><i><em style="--w:57%"></em></i></div>
+        <div class="cap-med"><span>Decisions <b>3</b></span><i><em style="--w:50%"></em></i></div>
+        <div class="cap-med"><span>Cross-links <b>6</b></span><i><em style="--w:60%"></em></i></div>
+        <div class="cap-med destaque"><span>AI Skills <b>1</b></span><i><em style="--w:50%"></em></i></div>
+      </div>
+    </div>
+  </div>
 
   <div class="skill-toolbar">
     <button type="button" class="cop" data-copiar="---
@@ -164,29 +188,49 @@ Compact diff-only prototypes let LLMs author dozens of balanced variants accurat
   </div>
 
   <figure class="diagrama-svg"><svg viewBox="0 0 680 170" role="img" aria-label="Prototype cloning and data delegation templates">
-        
-  <rect x="14" y="24" width="210" height="116" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.5"/>
+        <g class="svg-node hi" style="--d:0ms">
+  <rect x="14" y="24" width="210" height="116" rx="7" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.5"/>
+  <rect x="16" y="25.5" width="206" height="2.8" rx="1.4" fill="var(--link)" opacity=".85"/><circle cx="212" cy="40" r="3" fill="var(--link)" class="anim-pulse"/>
   <text x="26" y="44" font-size="11.5" font-weight="650" fill="var(--link)">Base Prototype (JSON)</text>
   <text x="26" y="61" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">id: "colonial_house"</text><text x="26" y="76" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">floors: 1, roof: "clay"</text><text x="26" y="91" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">wallFinish: "stucco"</text><text x="26" y="106" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">windowRatio: 0.28</text>
-        <line x1="224" y1="62" x2="271.0899677650968" y2="52.94423696825062" stroke="var(--link)" stroke-width="1.7"/>
-  <polygon points="276,52 270.4,56.2 269.2,50.2" fill="var(--link)"/><line x1="224" y1="102" x2="271.0899677650968" y2="111.05576303174938" stroke="var(--link)" stroke-width="1.7"/>
-  <polygon points="276,112 269.2,113.8 270.4,107.8" fill="var(--link)"/>
-        
-  <rect x="278" y="18" width="182" height="62" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+</g>
+        <g class="svg-arrow hi">
+    <line x1="224" y1="62" x2="271.1" y2="52.9" stroke="var(--link)" stroke-opacity=".32" stroke-width="2"/>
+    <line x1="224" y1="62" x2="271.1" y2="52.9" stroke="var(--link)" stroke-width="1.9" stroke-dasharray="6 6" class="anim-flow"/>
+    <polygon points="276,52 270.4,56.2 269.2,50.2" fill="var(--link)"/>
+  </g><g class="svg-arrow hi">
+    <line x1="224" y1="102" x2="271.1" y2="111.1" stroke="var(--link)" stroke-opacity=".32" stroke-width="2"/>
+    <line x1="224" y1="102" x2="271.1" y2="111.1" stroke="var(--link)" stroke-width="1.9" stroke-dasharray="6 6" class="anim-flow"/>
+    <polygon points="276,112 269.2,113.8 270.4,107.8" fill="var(--link)"/>
+  </g>
+        <g class="svg-node" style="--d:46ms">
+  <rect x="278" y="18" width="182" height="62" rx="7" fill="var(--secondary)" stroke="var(--border-hi,var(--border))" stroke-width="1"/>
+  
   <text x="290" y="38" font-size="11.5" font-weight="650" fill="var(--foreground)">Variant A (Override)</text>
   <text x="290" y="55" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">proto: "colonial_house"</text><text x="290" y="70" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">floors: 2, tint: #d9b</text>
-        
-  <rect x="278" y="90" width="182" height="62" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+</g>
+        <g class="svg-node" style="--d:92ms">
+  <rect x="278" y="90" width="182" height="62" rx="7" fill="var(--secondary)" stroke="var(--border-hi,var(--border))" stroke-width="1"/>
+  
   <text x="290" y="110" font-size="11.5" font-weight="650" fill="var(--foreground)">Variant B (Override)</text>
   <text x="290" y="127" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">proto: "colonial_house"</text><text x="290" y="142" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">roof: "metal", wear: 0.7</text>
-        <line x1="460" y1="49" x2="497.74867426656067" y2="72.36822692691852" stroke="var(--muted-foreground)" stroke-width="1.3"/>
-  <polygon points="502,75 495.0,74.3 498.2,69.1" fill="var(--muted-foreground)"/><line x1="460" y1="121" x2="497.74867426656067" y2="97.63177307308148" stroke="var(--muted-foreground)" stroke-width="1.3"/>
-  <polygon points="502,95 498.2,100.9 495.0,95.7" fill="var(--muted-foreground)"/>
-        
-  <rect x="504" y="48" width="164" height="70" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.6"/>
+</g>
+        <g class="svg-arrow">
+    <line x1="460" y1="49" x2="497.7" y2="72.4" stroke="var(--muted-foreground)" stroke-opacity=".55" stroke-width="1.3"/>
+    
+    <polygon points="502,75 495.0,74.3 498.2,69.1" fill="var(--muted-foreground)"/>
+  </g><g class="svg-arrow">
+    <line x1="460" y1="121" x2="497.7" y2="97.6" stroke="var(--muted-foreground)" stroke-opacity=".55" stroke-width="1.3"/>
+    
+    <polygon points="502,95 498.2,100.9 495.0,95.7" fill="var(--muted-foreground)"/>
+  </g>
+        <g class="svg-node hi" style="--d:138ms">
+  <rect x="504" y="48" width="164" height="70" rx="7" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.6"/>
+  <rect x="506" y="49.5" width="160" height="2.8" rx="1.4" fill="var(--link)" opacity=".8"/>
   <text x="586" y="79" text-anchor="middle" font-size="12" font-weight="600" fill="var(--link)">Shared Assets</text>
   <text x="586" y="95" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">Clone refs, never buffers</text>
-      </svg></figure>
+</g>
+      </svg><figcaption class="diag-barra"><span class="diag-leg"><i class="diag-ponto" aria-hidden="true"></i>Prototype cloning and data delegation templates</span><span class="diag-controles"><button type="button" class="diag-btn" data-diag-replay aria-label="Replay diagram animation">Replay</button><button type="button" class="diag-btn" data-diag-toggle aria-pressed="false" aria-label="Pause or resume motion">Pause</button></span></figcaption></figure>
 
   <div class="conceito livro-conceito">
     <h2>Trigger description (frontmatter)</h2>
@@ -206,11 +250,11 @@ variant: { id: "house_two", extends: "house_std", floors: 2 }
 
     <div class="livro-duas">
       <div>
-        <h2>Gotchas & LLM anti-patterns</h2>
+        <h2><svg class="ex-ic ex-evitar" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4m0 4h.01M10.3 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/></svg> Gotchas & LLM anti-patterns</h2>
         <ul class="skill-gotchas"><li>Shallow-cloning nested objects (like <code>stats.resistances</code>) causes mutating one spawned enemy to mutate the shared prototype for all future enemies.</li><li>Allowing unbounded prototype inheritance chains (5+ levels) creates confusing overrides; cap delegation depth to 1-2 levels.</li><li>Deep-cloning objects containing WebGL textures or TypedArrays silently duplicates megabytes of memory.</li></ul>
       </div>
       <div>
-        <h2>Validation loop & acceptance gate</h2>
+        <h2><svg class="ex-ic ex-verificar" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12l2 2 4-4m6 2a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg> Validation loop & acceptance gate</h2>
         <p>Run a schema + cycle-detection test across all template files and verify mutating a spawned instance leaves its prototype byte-identical.</p>
         <h3>Why it matters in the AI era</h3>
         <p>Compact diff-only prototypes let LLMs author dozens of balanced variants accurately with minimal token waste.</p>
@@ -319,4 +363,4 @@ Compact diff-only prototypes let LLMs author dozens of balanced variants accurat
     <a href="/skills/singleton-elimination">Eliminating Global Singletons via Explicit Contexts →</a>
   </nav>
 <footer class="mu"><p>All 60 skills follow the open <a href="https://agentskills.io/skill-creation/best-practices" target="_blank" rel="noopener">agentskills.io</a> specification (MIT license). For LLMs &amp; crawlers: <a href="/llms.txt" data-raw>llms.txt</a> · <a href="/llms-full.txt" data-raw>llms-full.txt</a> · <a href="/skills/manifest.json" data-raw>manifest.json</a>.</p></footer>
-</main><script src="/comum.js"></script><script type="module" src="/skills-busca.js"></script><script type="module" src="/paleta.js"></script></body></html>
+</main><script src="/comum.js"></script><script type="module" src="/skills-busca.js"></script><script type="module" src="/paleta.js"></script><script type="module" src="/livros-motion.js"></script></body></html>
