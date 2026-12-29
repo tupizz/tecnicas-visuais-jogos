@@ -26,3 +26,4 @@ Animate the grass with a wave that crosses the hillside from left to right. Comp
 - [job-system-multicore-loop](https://tecnicas-visuais-jogos.vercel.app/skills/job-system-multicore-loop/SKILL.md)
 - [skeletal-animation-blending](https://tecnicas-visuais-jogos.vercel.app/skills/skeletal-animation-blending/SKILL.md)
 - [animation-blend-trees-ik](https://tecnicas-visuais-jogos.vercel.app/skills/animation-blend-trees-ik/SKILL.md)
+- [participatory-story-environments](https://tecnicas-visuais-jogos.vercel.app/skills/participatory-story-environments/SKILL.md)

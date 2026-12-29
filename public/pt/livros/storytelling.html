@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Interactive Storytelling · 7 capítulos · Biblioteca de Desenvolvimento de Jogos</title>
+<meta name="description" content="Todas as 5 partes e 14 capítulos (7 módulos) de Interactive Storytelling (Andrew Glassner): psicologia de personagem, trama, regras, ramificação vs. foldback, armadilhas e story environments.">
+<meta property="og:title" content="Interactive Storytelling · 7 capítulos"><meta property="og:url" content="https://tecnicas-visuais-jogos.vercel.app/pt/livros/storytelling"><meta property="og:locale" content="pt_BR"><meta property="og:locale:alternate" content="en_US">
+<link rel="canonical" href="https://tecnicas-visuais-jogos.vercel.app/pt/livros/storytelling"><link rel="alternate" hreflang="en" href="https://tecnicas-visuais-jogos.vercel.app/livros/storytelling"><link rel="alternate" hreflang="pt-BR" href="https://tecnicas-visuais-jogos.vercel.app/pt/livros/storytelling"><link rel="alternate" hreflang="x-default" href="https://tecnicas-visuais-jogos.vercel.app/livros/storytelling">
+<link rel="alternate" type="text/markdown" href="https://tecnicas-visuais-jogos.vercel.app/livros/storytelling.md">
+<link rel="modulepreload" href="/livros-busca.js">
+<style>
+:root{color-scheme:light dark;--background:#fff;--foreground:#171717;--muted-foreground:#5f6368;--border:#dcdee1;--secondary:#eff1f3;--secondary-foreground:#171717;--accent:#e0e4e8;--accent-foreground:#171717;--primary:#171717;--primary-foreground:#fff;--ring:#2563eb;--radius:10px}
+@media(prefers-color-scheme:dark){:root{--background:#131517;--foreground:#eceef0;--muted-foreground:#a2a8ae;--border:#2f3438;--secondary:#24282c;--secondary-foreground:#eceef0;--accent:#343a40;--accent-foreground:#fff;--primary:#eceef0;--primary-foreground:#131517;--ring:#7aa7ff}}
+main{max-width:1160px;margin:0 auto;padding:28px 18px 56px}h1{font-size:clamp(26px,6vw,38px);line-height:1.12;margin:0 0 26px;letter-spacing:-.02em;text-wrap:balance}footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--border)}
+*{box-sizing:border-box}html,body{margin:0}body{background:var(--background,#fff);color:var(--foreground,#171717);font:15px/1.45 var(--font-sans,system-ui,sans-serif)}
+h2{font-size:19px;margin:34px 0 10px;line-height:1.25}h2:first-child{margin-top:0}p{margin:0 0 12px}.mu{color:var(--muted-foreground,#666)}
+a{color:inherit;text-underline-offset:3px;text-decoration-color:var(--muted-foreground,#888)}
+table{width:100%;border-collapse:collapse}th{text-align:left;font-size:13px;font-weight:600;color:var(--muted-foreground,#666);padding:6px 12px 6px 0;border-bottom:1px solid var(--border,#ddd)}td{padding:10px 12px 10px 0;border-bottom:1px solid var(--border,#ddd);vertical-align:top}td:first-child{font-weight:600}
+.chip{display:inline-block;margin:0 5px 5px 0;padding:3px 9px;border-radius:7px;background:var(--secondary,#f0f0f0);color:var(--secondary-foreground,#171717);text-decoration:none;font-size:13.5px;font-weight:500}.chip:hover{background:var(--accent,#e5e5e5);color:var(--accent-foreground,#171717)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:26px 20px}.card{min-width:0;scroll-margin-top:12px}.card:target h3{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.mais{display:inline-block;margin-top:9px;font-weight:600;font-size:14.5px}h3 a{text-decoration:none}h3 a:hover{text-decoration:underline}.im{display:block;position:relative;border-radius:var(--radius,10px);overflow:hidden;aspect-ratio:12/5}.im img{width:100%;height:100%;display:block;object-fit:cover}.im span{position:absolute;bottom:6px;background:rgba(0,0,0,.72);color:#fff;font-size:12px;padding:1px 7px;border-radius:5px}.im .a{left:6px}.im .b{left:calc(50% + 6px)}
+.hd{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:9px 0 5px}h3{font-size:16px;margin:0;line-height:1.3}h3 small{display:block;font-weight:400;font-size:13px;color:var(--muted-foreground,#666)}
+.pe{flex:none;font-size:12.5px;font-weight:600;padding:2px 8px;border-radius:6px}.g{background:#d5efdc;color:#11512a}.y{background:#fbe9b5;color:#5f4300}.r{background:#f9d3cd;color:#7a1c10}
+dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14px}dt{color:var(--muted-foreground,#666)}dd{margin:0}
+@media(max-width:560px){.st thead{display:none}.st tr{display:block;padding:10px 0;border-bottom:1px solid var(--border,#ddd)}.st td{display:block;border:0;padding:0 0 5px}.st td[data-l]:before{content:attr(data-l) ": ";color:var(--muted-foreground,#666);font-size:13px}}
+.atalhos{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px;font-weight:600;flex-wrap:wrap}
+#cenas{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+#cenas a{text-decoration:none;display:block;line-height:1.25}
+#cenas a:hover strong{text-decoration:underline}
+#cenas img{width:100%;aspect-ratio:6/5;object-fit:cover;height:auto;display:block;border-radius:var(--radius)}
+#cenas strong{display:block;margin:9px 0 4px;text-wrap:balance}
+#cenas .mu,.etapas .mu{font-size:13px}
+#tecnicas{scroll-margin-top:18px}
+.busca{width:min(100%,520px);font:inherit;padding:11px 12px;border:1px solid var(--border);border-radius:8px;color:inherit;background:var(--background);margin:0 0 12px}
+[hidden]{display:none!important}
+.cena{max-width:924px;font-size:16px;line-height:1.48}
+.cena h1{margin-bottom:12px}
+.cena>p{max-width:660px}
+.cena>p.mu{font-size:14px}
+.etapas{padding:0;margin:24px 0 40px;list-style:none;border-bottom:1px solid var(--border)}
+.etapas li{display:grid;grid-template-columns:minmax(0,44%) minmax(0,1fr);gap:28px;align-items:center;padding:24px 0;scroll-margin-top:12px;border-top:1px solid var(--border)}
+.etapas li:target h2{text-decoration:underline;text-underline-offset:4px}
+.etapas h2{margin:4px 0 6px;font-size:21px}
+.etapas p{margin:0 0 6px}
+.etapas .link{font-size:15px;margin-right:15px;padding:6px 0;display:inline-block;font-weight:600}
+@media(max-width:700px){
+  #cenas{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}
+  #cenas a:last-child{grid-column:span 2;display:grid;grid-template-columns:calc(50% - 6px) 1fr;gap:4px 12px}
+  #cenas a:last-child img{grid-row:span 2;aspect-ratio:1.8;height:100%}
+  #cenas a:last-child strong{align-self:end;margin-top:0}
+  #cenas img{aspect-ratio:1.56;height:auto}
+  .etapas li{grid-template-columns:1fr;gap:12px}
+  .cena{padding-top:20px}
+}
+
+</style><link rel="stylesheet" href="/guia.css"><script src="/tema.js"></script><link rel="stylesheet" href="/biblioteca.css"></head><body>
+<main class="glossario livro-leitor">
+<nav class="principal" aria-label="Principal">
+  <a href="/pt/" class="marca-site"><svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true">
+  <path fill="#93c5fd" d="M2 12 20 2l18 10-18 10z"/><path fill="#2563eb" d="M2 15l16.5 9v14L2 29Z"/>
+  <path fill="#3b82f6" d="m38 15-16.5 9v14L38 29Z"/><path fill="#172554" d="m10 12 10-5 10 5-10 5Z"/></svg>
+  <span>Biblioteca de Desenvolvimento de Jogos</span></a>
+  <button type="button" aria-label="Menu" aria-controls="menu" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  <div id="menu">
+    <button type="button" class="ir-rapido" data-paleta aria-label="Busca rápida na biblioteca (Cmd+K)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M10 3a7 7 0 1 0 0 14 7 7 0 0 0 0-14Zm5 12 6 6"/></svg><span>Ir rápido</span><kbd aria-hidden="true">⌘K</kbd></button>
+    <span class="nav-grupo">Diagnosticar</span><a href="/pt/" data-page="explore" data-titulo="Bancada de jogos"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM16 8l-2.5 5.5L8 16l2.5-5.5Z"/></svg><span class="nav-txt">Explorar</span></a><a href="/pt/orcamento" data-page="budget" data-titulo="Frame Budget"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M4 19h16M7 16V9m5 7V5m5 11v-4"/></svg><span class="nav-txt">Orçamento</span><span class="nav-cnt">16ms</span></a><span class="nav-grupo">Visual e Labs</span><a href="/pt/#visual" data-page="visual" data-titulo="Técnicas visuais"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M3 5h18v14H3zM3 16l6-6 5 5 3-3 4 4M16 8h.01"/></svg><span class="nav-txt">Técnicas visuais</span><span class="nav-cnt">59</span></a><a href="/pt/#laboratorio" data-page="lab" data-titulo="Laboratório"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M9 3h6M10 3v6L4 19q-1 2 1 2h14q2 0 1-2L14 9V3M8 14h8"/></svg><span class="nav-txt">Laboratório</span><span class="nav-cnt">65</span></a><a href="/pt/#cenas" data-page="scenes" data-titulo="Cenas"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M3 5h18v15H3zM3 10h18M10 5l-4 5M17 5l-4 5"/></svg><span class="nav-txt">Cenas</span><span class="nav-cnt">5</span></a><a href="/pt/glossario" data-page="glossary" data-titulo="Glossário"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M4 4h16v16H4zM8 9h8M8 13h5"/></svg><span class="nav-txt">Glossário</span><span class="nav-cnt">61</span></a><span class="nav-grupo">Livros e Princípios</span><a href="/pt/livros" data-page="books" data-titulo="Livros" aria-current="page"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M3 4q6-1 9 2 3-3 9-2v15q-6-1-9 2-3-3-9-2zM12 6v15"/></svg><span class="nav-txt">Livros</span><span class="nav-cnt">9</span></a><a href="/pt/design" data-page="design" data-titulo="Game Design"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 7h14l3 11-2 1-4-4H8l-4 4-2-1zM7 10v4m-2-2h4m7-1h.01M18 13h.01"/></svg><span class="nav-txt">Game Design</span><span class="nav-cnt">31</span></a><a href="/pt/#engenharia" data-page="engineering" data-titulo="Engenharia de jogos"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M7 7l-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"/></svg><span class="nav-txt">Engenharia de jogos</span><span class="nav-cnt">61</span></a><span class="nav-grupo">IA e Agentes</span><a href="/pt/skills" data-page="skills" data-titulo="Skills"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M12 3l2.5 5 5.5.8-4 3.9.9 5.5L12 15.6 7.1 18.2l.9-5.5-4-3.9 5.5-.8Z"/></svg><span class="nav-txt">Skills</span><span class="nav-cnt">60</span></a><a href="/pt/prompts" data-page="prompts" data-titulo="Prompts"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 6l6 6-6 6m8 0h7"/></svg><span class="nav-txt">Prompts</span><span class="nav-cnt">24</span></a>
+  </div>
+<a class="idioma" data-idioma="en" href="/livros/storytelling" hreflang="en" title="View in English" aria-label="EN, view in English" lang="en">EN</a>
+<button type="button" data-tema aria-label="Ativar tema claro" title="Ativar tema claro">
+  <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+    <g><circle cx="12" cy="12" r="4"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/></g>
+    <path d="M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12Z"/>
+  </svg></button>
+</nav>
+
+  <nav class="voltar"><a class="topo" data-volta href="/pt/livros">← Todos os 9 livros</a><a class="topo" href="/pt/livros/ux-ui">Pocket Mentor UX UI (8 módulos) →</a></nav>
+  <h1>Interactive Storytelling</h1>
+  <p class="mu">Andrew Glassner · 1ª Edição (A K Peters / CRC Press, © 2004 · 5 partes · 14 capítulos · 529 páginas) · <a href="https://www.routledge.com/Interactive-Storytelling-Techniques-for-21st-Century-Fiction/Glassner/p/book/9781568812212" target="_blank" rel="noopener">Página do livro ↗</a></p>
+  <div class="filtros livros-leitor-filtros">
+    <div class="pesquisa">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+  <input disabled class="busca" type="search" autocomplete="off" maxlength="150" aria-label="Técnica de storytelling (ex.: arco, ramificação, foldback, ambiente narrativo, agência)" placeholder="Técnica de storytelling (ex.: arco, ramificação, foldback, ambiente narrativo, agência)">
+  <kbd aria-hidden="true">/</kbd></div>
+    <select disabled id="parte" aria-label="Parte do livro">
+      <option value="">Todas as 3 partes</option>
+      <option value="narrativa">I–II · Pessoas, Personagens, Trama e Técnicas de História (Caps. 1–4)</option><option value="jogo">III · Experiência de Jogo, Regras e Gameplay (Caps. 5–7)</option><option value="fusao">IV–V · Fusão, Ramificação, Armadilhas e Story Environments (Caps. 8–14)</option>
+    </select>
+  </div>
+  <div class="resultado"><span id="contador" role="status">7 capítulos</span><button type="button" id="limpar" hidden>Limpar busca e filtros</button></div>
+  <div class="bancada">
+    <nav class="indice" aria-label="Índice dos capítulos"></nav>
+    <div class="verbetes">
+      <div id="correspondencias"></div>
+      <section><h2>I–II · Pessoas, Personagens, Trama e Técnicas de História (Caps. 1–4)</h2><details id="pessoas-historias-personagem" data-parte="narrativa" data-chaves="Pessoas, Histórias, Jogos e Arquitetura Psicológica de Personagem People, Stories, Games &amp; Character Psychology (Glassner Ch. 1–2) Psicologia de Personagem glassner interactive storytelling pessoas historias personagem psicologia mascara falha arco objetivo I–II · Pessoas, Personagens, Trama e Técnicas de História (Caps. 1–4)">
+    <summary><strong>Cap. 1 · Pessoas, Histórias, Jogos e Arquitetura Psicológica de Personagem</strong> <span>People, Stories, Games & Character Psychology (Glassner Ch. 1–2) · Caps. 1–2 · pp. 3–52</span></summary>
+    <div class="conceito livro-conceito">
+      <p class="livro-meta"><span class="pe g">I–II · Pessoas, Personagens, Trama e Técnicas de História (Caps. 1–4)</span> <span class="pe">Psicologia de Personagem</span> <span class="mu">Caps. 1–2 · pp. 3–52</span></p>
+      
+      <p class="intencao">Analisa por que humanos amam tanto histórias quanto jogos e constrói o modelo de <strong>Personagem em 3 Camadas</strong> de Glassner (máscara social, valores/falhas internas e objetivo ativo sob pressão).</p>
+      <h3>Diagrama visual do conceito</h3>
+      <figure class="diagrama-svg"><svg viewBox="0 0 680 180" role="img" aria-label="Espectro de Contrato de Jogo de Bateman junto ao modelo Mascara e Falha de Glassner">
+        
+  <rect x="14" y="18" width="324" height="144" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.5"/>
+  <text x="26" y="38" font-size="11.5" font-weight="650" fill="var(--link)">Contrato de Jogo (Bateman Cap. 18)</text>
+  <text x="26" y="55" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">1. Alternancia (Cutscene &lt;-&gt; Jogo)</text><text x="26" y="70" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">2. Escolhas Curadas (Arvores RPG)</text><text x="26" y="85" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">3. Apenas Mascara (Avatar Silencioso)</text><text x="26" y="100" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">4. Nosso Mundo, Sua Historia</text><text x="26" y="115" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Regra: NUNCA quebre o contrato!</text>
+        
+  <rect x="356" y="18" width="310" height="144" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+  <text x="368" y="38" font-size="11.5" font-weight="650" fill="var(--foreground)">Personagem 3 Camadas (Glassner)</text>
+  <text x="368" y="55" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Mascara Publica &lt;-&gt; Falha Interna</text><text x="368" y="70" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Meta ativa gera escolhas sob pressao</text><text x="368" y="85" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Teste Voz: cubra nomes -&gt; reconhecivel</text><text x="368" y="100" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">NPC ajuda — NUNCA rouba o climax!</text>
+      </svg></figure>
+      <h3>Mapa das seções e conceitos-chave</h3>
+      <dl class="secoes-livro"><dt><code>Cap. 1</code> Pessoas, Histórias e Jogos</dt><dd>Histórias exploram <strong>transformação emocional</strong> controlada pelo autor; jogos exploram <strong>agência e domínio</strong> controlados pelo jogador. Fundir os dois exige projetar personagens e mundos que respondam dramaticamente às escolhas humanas!</dd><dt><code>Cap. 2</code> Arquitetura de Personagem (Máscara, Falha e Arco)</dt><dd>Personagens críveis vivem tensão entre sua <strong>Máscara Pública</strong> (como querem ser vistos), sua <strong>Verdade/Falha Interna</strong> (medo, orgulho, carência) e um <strong>Objetivo Concreto</strong> que os empurra à ação. Uma criatura ou alienígena só assusta de verdade quando aciona a falha específica do herói!</dd></dl>
+      <h3>Arquitetura e fluxo prático</h3>
+      <pre class="esquema"><code>Modelo de Personagem (Glassner Cap. 2):
+  [ Máscara Externa ]  &lt;── tensão ──&gt;  [ Falha / Medo Interno ]
+            │                                     │
+            └──────────▶ [ Escolhas sob Pressão ] ◀┘  (revelam caráter real!)</code></pre>
+      <h3>Decisões práticas de produção</h3>
+      <dl class="decisoes"><dt>Como criar um antagonista ou obstáculo que importa?</dt><dd>Desenhe o obstáculo para testar exatamente a <strong>fraqueza psicológica ou física</strong> do protagonista — o confronto deixa de ser genérico e passa a contar história.</dd></dl>
+      
+      <h3>Armadilhas clássicas em produção</h3>
+      <p>Descrever personagens apenas por aparência visual ou ficha de atributos numéricos sem definir o que temem perder ou que contradição carregam.</p>
+      <h3>Conexões na biblioteca</h3>
+      <div class="conexoes-livro">
+        <div><span class="trilha-rotulo">Game Programming Patterns</span><a class="chip" href="/pt/livros/padroes#type-object">Cap. 13 · Objeto de Tipo</a></div>
+        <div><span class="trilha-rotulo">Game Engine Architecture</span><a class="chip" href="/pt/livros/engine#anatomia-mundo">Cap. 14 · Anatomia do mundo, editores e motores orientados a dados</a></div>
+        <div><span class="trilha-rotulo">Técnicas visuais</span><a class="chip" href="/pt/t/foco">Profundidade de campo</a></div>
+        <div><span class="trilha-rotulo">Experimentos do glossário</span><a class="chip" href="/pt/glossario#fsm">Máquina de estados finitos</a></div>
+      </div>
+      <div class="referencia">
+        <a href="/pt/prompts#narrativa-ambiente">Montar prompt · Narrativa ambiental e história contada pelo cenário →</a>
+        <a href="#pessoas-historias-personagem">Link deste capítulo</a>
+      </div>
+    </div>
+  </details><details id="trama-tecnicas-narrativas" data-parte="narrativa" data-chaves="Trama, Curva de Tensão e Técnicas de Narrativa Plot Structure, Pacing &amp; Story Technique (Glassner Ch. 3–4) Trama e Ritmo glassner trama plot curva tensao ritmo pacing causalidade foreshadowing suspense ironia dramatica ponto de vista I–II · Pessoas, Personagens, Trama e Técnicas de História (Caps. 1–4)">
+    <summary><strong>Cap. 2 · Trama, Curva de Tensão e Técnicas de Narrativa</strong> <span>Plot Structure, Pacing & Story Technique (Glassner Ch. 3–4) · Caps. 3–4 · pp. 53–124</span></summary>
+    <div class="conceito livro-conceito">
+      <p class="livro-meta"><span class="pe g">I–II · Pessoas, Personagens, Trama e Técnicas de História (Caps. 1–4)</span> <span class="pe">Trama e Ritmo</span> <span class="mu">Caps. 3–4 · pp. 53–124</span></p>
+      
+      <p class="intencao">Cobre a mecânica interna de <strong>Plot</strong> (curva de tensão, pontos de virada, subtramas, promessa e pagamento) e ferramentas clássicas de <strong>Story Technique</strong> (ponto de vista, <em>foreshadowing</em>, ironia dramática e suspense).</p>
+      <h3>Diagrama visual do conceito</h3>
+      <figure class="diagrama-svg"><svg viewBox="0 0 680 180" role="img" aria-label="Curva suave de intensidade de participacao evitando quedas bruscas e repeticoes dolorosas">
+        <text x="16" y="20" text-anchor="start" font-size="10.5" font-family="var(--mono)" font-weight="600" fill="var(--link)">INTENSIDADE DE PARTICIPACAO (Glassner Cap. 12 — Preserve o Flow!)</text>
+        <line x1="24" y1="108" x2="656" y2="108" stroke="var(--border)"/>
+        <path d="M 28 54 L 140 42 C 190 42 210 78 265 78 C 325 78 350 40 440 36 C 510 34 545 64 648 64" fill="none" stroke="var(--link)" stroke-width="2.4"/>
+        <text x="84" y="34" text-anchor="middle" font-size="10.5" font-family="var(--mono)" font-weight="600" fill="var(--muted-foreground)">Combate 90%</text>
+        <text x="265" y="98" text-anchor="middle" font-size="10.5" font-family="var(--mono)" font-weight="600" fill="var(--link)">Walk-and-Talk 45% (vale suave!)</text>
+        <text x="440" y="28" text-anchor="middle" font-size="10.5" font-family="var(--mono)" font-weight="600" fill="var(--link)">Climax Jogavel 100%!</text>
+        <text x="594" y="54" text-anchor="middle" font-size="10.5" font-family="var(--mono)" font-weight="600" fill="var(--muted-foreground)">Epilogo</text>
+        
+  <rect x="14" y="118" width="652" height="50" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+  <text x="26" y="138" font-size="11.5" font-weight="650" fill="var(--foreground)">Repita sem Dor: Checkpoint DEPOIS do dialogo do chefe · Cutscenes pulaveis · Beats moveis p/ cortes</text>
+  
+      </svg></figure>
+      <h3>Mapa das seções e conceitos-chave</h3>
+      <dl class="secoes-livro"><dt><code>Cap. 3</code> Trama, Curva de Tensão e Causalidade</dt><dd>Uma trama não é "A e depois B e depois C", mas <strong>"A, POR ISSO B, MAS C"</strong> (causalidade + conflito!). Alterna picos de tensão e vales de respiro para evitar fadiga emocional — tensão constante a 100% anestesia o jogador!</dd><dt><code>Cap. 4</code> Técnicas de História: Foreshadowing, Ironia e Suspense</dt><dd><strong>Foreshadowing</strong> planta pistas visuais/verbais cedo para que a reviravolta pareça inevitável (e nunca trapaça!); <strong>Suspense</strong> nasce quando o jogador vê a bomba sob a mesa antes de ela explodir, não de um susto aleatório; <strong>Ponto de Vista</strong> define o que o jogador sabe vs. o que o mundo esconde.</dd></dl>
+      <h3>Arquitetura e fluxo prático</h3>
+      <pre class="esquema"><code>Curva Saudável de Ritmo (Tensão × Respiro):
+  Tensão ▲              /         /         │      /     /     /  /    (clímax)
+         │  ___/  ___/    _/  /    ___ (resolução)
+         └────────────────────────────────▶ Tempo (vales dão contraste aos picos!)</code></pre>
+      <h3>Decisões práticas de produção</h3>
+      <dl class="decisoes"><dt>Como aplicar foreshadowing em um jogo interativo?</dt><dd>Mostre o recurso, inimigo ou ameaça em contexto seguro 20 minutos antes do clímax — quando a reviravolta chegar, o jogador sente inteligência ("eu vi os sinais!"), nunca arbitrariedade.</dd></dl>
+      
+      <h3>Armadilhas clássicas em produção</h3>
+      <p>Manter ação frenética sem nenhum vale de descanso (causa exaustão) ou tirar reviravoltas da cartola sem pistas prévias (<em>deus ex machina</em>).</p>
+      <h3>Conexões na biblioteca</h3>
+      <div class="conexoes-livro">
+        <div><span class="trilha-rotulo">Game Programming Patterns</span><a class="chip" href="/pt/livros/padroes#state">Cap. 7 · Estado e Máquinas de Estados</a></div>
+        <div><span class="trilha-rotulo">Game Engine Architecture</span><a class="chip" href="/pt/livros/engine#alem-do-motor">Cap. 16 · Câmeras, mecânicas, IA e rede multiplayer</a></div>
+        <div><span class="trilha-rotulo">Técnicas visuais</span><a class="chip" href="/pt/t/foco">Profundidade de campo</a><a class="chip" href="/pt/t/neblina">Neblina com volume</a></div>
+        <div><span class="trilha-rotulo">Experimentos do glossário</span><a class="chip" href="/pt/glossario#cadencia">Cadência dos quadros</a></div>
+      </div>
+      <div class="referencia">
+        <a href="/pt/prompts#narrativa-ambiente">Montar prompt · Narrativa ambiental e história contada pelo cenário →</a>
+        <a href="#trama-tecnicas-narrativas">Link deste capítulo</a>
+      </div>
+    </div>
+  </details></section><section><h2>III · Experiência de Jogo, Regras e Gameplay (Caps. 5–7)</h2><details id="estrutura-jogo-regras-gameplay" data-parte="jogo" data-chaves="Experiência de Jogo, Regras, Pontuação e Gameplay Game Experience, Rules, Scoring &amp; Gameplay (Glassner Ch. 5–7) Sistemas de Jogo glassner experiencia jogo flow regras pontuacao scoring gameplay dissonancia incentivos tema III · Experiência de Jogo, Regras e Gameplay (Caps. 5–7)">
+    <summary><strong>Cap. 3 · Experiência de Jogo, Regras, Pontuação e Gameplay</strong> <span>Game Experience, Rules, Scoring & Gameplay (Glassner Ch. 5–7) · Caps. 5–7 · pp. 125–196</span></summary>
+    <div class="conceito livro-conceito">
+      <p class="livro-meta"><span class="pe g">III · Experiência de Jogo, Regras e Gameplay (Caps. 5–7)</span> <span class="pe">Sistemas de Jogo</span> <span class="mu">Caps. 5–7 · pp. 125–196</span></p>
+      
+      <p class="intencao">Examina a outra metade da equação — o que torna um jogo envolvente — cobrindo estado de fluxo (<em>Flow</em>), incentivos criados por regras e pontuação, e como alinhar as recompensas mecânicas ao tema da história.</p>
+      <h3>Diagrama visual do conceito</h3>
+      <figure class="diagrama-svg"><svg viewBox="0 0 680 190" role="img" aria-label="Iceberg de Worldbuilding mostrando 10 por cento visivel ao jogador e 90 por cento na Story Bible">
+        <polygon points="180,18 242,74 118,74" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.6"/>
+        <line x1="20" y1="74" x2="340" y2="74" stroke="var(--link)" stroke-width="1.5" stroke-dasharray="5 3"/>
+        <polygon points="118,74 242,74 294,172 66,172" fill="var(--secondary)" stroke="var(--border)"/>
+        <text x="180" y="56" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--link)">10% IN-GAME</text>
+        <text x="180" y="114" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--foreground)">90% STORY BIBLE</text>
+        <text x="180" y="134" text-anchor="middle" font-size="10" font-family="var(--mono)" fill="var(--muted-foreground)">Economia · Leis · Historia</text>
+        <text x="180" y="150" text-anchor="middle" font-size="10" font-family="var(--mono)" fill="var(--muted-foreground)">Nunca despeje em texto!</text>
+        
+  <rect x="360" y="20" width="306" height="152" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.5"/>
+  <text x="372" y="40" font-size="11.5" font-weight="650" fill="var(--link)">Jogue, Nao Conte (Heussner e Dansky)</text>
+  <text x="372" y="57" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">1. High Concept = Verbo Jogavel</text><text x="372" y="72" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">2. Triade: Imersao, Recomp., ID</text><text x="372" y="87" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">3. XP / Loot === Tema da Historia</text><text x="372" y="102" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">4. Docs curtos de 1-2 paginas</text>
+      </svg></figure>
+      <h3>Mapa das seções e conceitos-chave</h3>
+      <dl class="secoes-livro"><dt><code>Cap. 5</code> Experiência de Jogo e Fluxo (Flow)</dt><dd>Jogadores entram em <em>Flow</em> quando o desafio acompanha sua habilidade crescente e o feedback é claro; qualquer quebra abrupta de interface, regra injusta ou interrupção narrativa expulsa o jogador desse estado.</dd><dt><code>Caps. 6–7</code> Regras, Pontuação e Gameplay Alinhado ao Tema</dt><dd><strong>As regras e o placar são o verdadeiro argumento moral do jogo:</strong> se o roteiro diz "seja um diplomata pacífico" mas o sistema só dá XP e loot por eliminar inimigos, o jogador seguirá a pontuação! Alinhe incentivos mecânicos diretamente ao arco dramático.</dd></dl>
+      <h3>Arquitetura e fluxo prático</h3>
+      <pre class="esquema"><code>Alinhamento Mecânica ↔ Narrativa (Glassner Caps. 6–7):
+  O que o placar / XP / loot recompensa?  ===  O que o tema da história celebra!
+  Se divergirem ──▶ Dissonância Ludonarrativa (o jogador sempre obedece às regras!)</code></pre>
+      <h3>Decisões práticas de produção</h3>
+      <dl class="decisoes"><dt>Como evitar dissonância entre história e pontuação?</dt><dd>Audite cada fonte de XP, moedas e conquistas: se uma escolha narrativa "nobre" ou furtiva rende menos recompensa que o combate brutal, equilibre as recompensas sistêmicas!</dd></dl>
+      
+      <h3>Armadilhas clássicas em produção</h3>
+      <p>Escrever um tema sobre compaixão ou investigação num jogo cujas regras e recompensas incentivam apenas destruição e coleta rápida.</p>
+      <h3>Conexões na biblioteca</h3>
+      <div class="conexoes-livro">
+        <div><span class="trilha-rotulo">Game Programming Patterns</span><a class="chip" href="/pt/livros/padroes#command">Cap. 2 · Comando</a><a class="chip" href="/pt/livros/padroes#state">Cap. 7 · Estado e Máquinas de Estados</a></div>
+        <div><span class="trilha-rotulo">Game Engine Architecture</span><a class="chip" href="/pt/livros/engine#gameplay-chunks">Cap. 15 · Streaming de mundos, handles, updates em fases, saves e scripting</a></div>
+        <div><span class="trilha-rotulo">Técnicas visuais</span><a class="chip" href="/pt/t/foco">Profundidade de campo</a></div>
+        <div><span class="trilha-rotulo">Experimentos do glossário</span><a class="chip" href="/pt/glossario#loop">Ciclo do jogo</a><a class="chip" href="/pt/glossario#checkpoint">Ponto de retorno</a></div>
+      </div>
+      <div class="referencia">
+        <a href="/pt/prompts#elegancia-regras">Montar prompt · Mecanismo central, decisões reais e aleatoriedade de entrada →</a>
+        <a href="#estrutura-jogo-regras-gameplay">Link deste capítulo</a>
+      </div>
+    </div>
+  </details></section><section><h2>IV–V · Fusão, Ramificação, Armadilhas e Story Environments (Caps. 8–14)</h2><details id="estruturas-fusao-ramificacao-hipertexto" data-parte="fusao" data-chaves="Estruturas de Fusão, Narrativas Ramificadas e Hipertexto Merging Structures, Branching Narratives &amp; Hypertext (Glassner Ch. 8–9) Arquitetura Interativa glassner estruturas fusao branching ramificacao explosao combinatoria hipertexto string of pearls colar perolas foldback storylets IV–V · Fusão, Ramificação, Armadilhas e Story Environments (Caps. 8–14)">
+    <summary><strong>Cap. 4 · Estruturas de Fusão, Narrativas Ramificadas e Hipertexto</strong> <span>Merging Structures, Branching Narratives & Hypertext (Glassner Ch. 8–9) · Caps. 8–9 · pp. 197–258</span></summary>
+    <div class="conceito livro-conceito">
+      <p class="livro-meta"><span class="pe g">IV–V · Fusão, Ramificação, Armadilhas e Story Environments (Caps. 8–14)</span> <span class="pe">Arquitetura Interativa</span> <span class="mu">Caps. 8–9 · pp. 197–258</span></p>
+      <div class="skill-strip"><span class="pe g">agentskills.io</span><code>nonlinear-story-structures</code>
+    <a href="/pt/skills/nonlinear-story-structures">Abrir Agent Skill →</a>
+    <a href="/skills/nonlinear-story-structures/SKILL.md" data-raw>SKILL.md</a>
+    <a href="/skills/nonlinear-story-structures/SKILL.md" download="nonlinear-story-structures-SKILL.md" data-raw>Baixar</a></div>
+      <p class="intencao">Disseca todas as topologias que tentam unir história e interatividade — <strong>Linear, Árvore Ramificada, Colar de Pérolas (String of Pearls), Convergência (Foldback), Estrutura Aberta e Hipertexto</strong> — mostrando exatamente onde cada uma brilha ou explode.</p>
+      <h3>Diagrama visual do conceito</h3>
+      <figure class="diagrama-svg"><svg viewBox="0 0 680 185" role="img" aria-label="Comparativo de Colar de Perolas, Foldback e arvore exponencial 2^N">
+        
+  <rect x="14" y="16" width="206" height="152" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+  <text x="26" y="36" font-size="11.5" font-weight="650" fill="var(--foreground)">Arvore Pura (Armadilha)</text>
+  <text x="26" y="53" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">      ●</text><text x="26" y="68" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">    /   \</text><text x="26" y="83" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">   ●     ●</text><text x="26" y="98" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">  / \   / \</text><text x="26" y="113" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">10 escolhas = 1.024 fins!</text>
+        
+  <rect x="236" y="16" width="208" height="152" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.5"/>
+  <text x="248" y="36" font-size="11.5" font-weight="650" fill="var(--link)">Foldback / Trancada</text>
+  <text x="248" y="53" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">      ● (Set Flag)</text><text x="248" y="68" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">    /   \</text><text x="248" y="83" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">  [A]   [B]</text><text x="248" y="98" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">    \   /</text><text x="248" y="113" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">      ● (Flags reagem!)</text>
+        
+  <rect x="460" y="16" width="206" height="152" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.5"/>
+  <text x="472" y="36" font-size="11.5" font-weight="650" fill="var(--link)">Golden Path + Storylets</text>
+  <text x="472" y="53" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Espinha -&gt; Marcos Claros</text><text x="472" y="68" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Lados -&gt; Modulares</text><text x="472" y="83" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Migalhas -&gt; Sem trilho</text><text x="472" y="98" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Custo linear O(N)!</text>
+      </svg></figure>
+      <h3>Mapa das seções e conceitos-chave</h3>
+      <dl class="secoes-livro"><dt><code>Cap. 8</code> Estruturas para Fundir História e Jogo</dt><dd>Compara o espectro completo (de livros/filmes a jogos sociais e RPGs): <strong>String of Pearls</strong> (arenas livres conectadas por pérolas narrativas), <strong>Foldback / Braided</strong> (ramos divergem e se reencontram transformados) e <strong>Estruturas Abertas</strong> baseadas em estado do mundo.</dd><dt><code>Cap. 9</code> Ramificação Pura (Explosão Combinatória) e Hipertexto</dt><dd>Prova a matemática implacável das árvores puras: apenas 10 escolhas binárias geram <code>2¹⁰ = 1.024</code> finais distintos — 99,9% do conteúdo produzido jamais será visto por um único jogador! Mostra como <strong>hipertexto / nós recombináveis</strong> e <strong>variáveis de estado</strong> entregam percepção real de escolha sem custo exponencial.</dd></dl>
+      <h3>Arquitetura e fluxo prático</h3>
+      <pre class="esquema"><code>Topologias de História Interativa (Glassner Caps. 8–9):
+  Árvore Pura:      ● ─▶ ●● ─▶ ●●●● ─▶ 2^N folhas (insustentável!)
+  Colar de Pérolas: [Arena livre] ─▶ (Pérola) ─▶ [Arena livre] ─▶ (Pérola)
+  Foldback / Braids: ● ─▶ [Ramo A / Ramo B] ─▶ (Nó comum + flags mudam diálogo!)</code></pre>
+      <h3>Decisões práticas de produção</h3>
+      <dl class="decisoes"><dt>Quando escolher Hipertexto/Storylets vs. Foldback?</dt><dd>Use <strong>Foldback</strong> quando precisa de atos dramáticos crescentes e clímax controlado; use <strong>Storylets/Hipertexto</strong> (nós desbloqueados por pré-condições de estado) para mundos exploráveis e ficção emergente (<em>80 Days</em>, <em>Fallen London</em>).</dd></dl>
+      <h3>Topologias de Fusão História × Jogo (Glassner Caps. 8–9)</h3>
+  <div class="livro-tabela-wrap"><table class="livro-tabela">
+    <thead><tr><th>Topologia</th><th>Crescimento de Conteúdo</th><th>Sensação de Agência</th><th>Risco principal</th></tr></thead>
+    <tbody><tr><td>Árvore Ramificada Pura</td><td>Exponencial (2^N)</td><td>Altíssima</td><td>Inviável para jogos longos; 95%+ fica invisível</td></tr><tr><td>Colar de Pérolas</td><td>Linear O(N)</td><td>Tática (local)</td><td>Escolhas locais raramente mudam o arco macro</td></tr><tr><td>Foldback / Trançada</td><td>Linear + flags</td><td>Alta (se reconhecida)</td><td>Parece falsa se os ramos convergirem sem memória</td></tr><tr><td>Storylets / Hipertexto</td><td>Modular O(N)</td><td>Muito alta</td><td>Exige curadoria cuidadosa para manter ritmo/clímax</td></tr></tbody>
+  </table></div>
+      <h3>Armadilhas clássicas em produção</h3>
+      <p>Desenhar uma árvore ramificada sem nós de convergência nem controle de escopo, ou convergir ramos sem que nenhum personagem se lembre do que o jogador escolheu.</p>
+      <h3>Conexões na biblioteca</h3>
+      <div class="conexoes-livro">
+        <div><span class="trilha-rotulo">Game Programming Patterns</span><a class="chip" href="/pt/livros/padroes#state">Cap. 7 · Estado e Máquinas de Estados</a><a class="chip" href="/pt/livros/padroes#type-object">Cap. 13 · Objeto de Tipo</a></div>
+        <div><span class="trilha-rotulo">Game Engine Architecture</span><a class="chip" href="/pt/livros/engine#gameplay-chunks">Cap. 15 · Streaming de mundos, handles, updates em fases, saves e scripting</a></div>
+        <div><span class="trilha-rotulo">Técnicas visuais</span><a class="chip" href="/pt/t/foco">Profundidade de campo</a></div>
+        <div><span class="trilha-rotulo">Experimentos do glossário</span><a class="chip" href="/pt/glossario#fsm">Máquina de estados finitos</a><a class="chip" href="/pt/glossario#checkpoint">Ponto de retorno</a></div>
+      </div>
+      <div class="referencia">
+        <a href="/pt/prompts#dialogo-arvore">Montar prompt · Árvore de diálogo (Hub-and-Spoke), barks e critérios →</a>
+        <a href="#estruturas-fusao-ramificacao-hipertexto">Link deste capítulo</a>
+      </div>
+    </div>
+  </details><details id="armadilhas-comuns-ficcao-interativa" data-parte="fusao" data-chaves="As Armadilhas Clássicas da Narrativa Interativa Common Pitfalls: Agency Theft, Moon Logic, Painful Repeats &amp; Deception Armadilhas glassner armadilhas common pitfalls mito interatividade moon logic repeat painlessly repeticao cutscene climatica roubo agencia deception IV–V · Fusão, Ramificação, Armadilhas e Story Environments (Caps. 8–14)">
+    <summary><strong>Cap. 5 · As Armadilhas Clássicas da Narrativa Interativa</strong> <span>Common Pitfalls: Agency Theft, Moon Logic, Painful Repeats & Deception · Cap. 10 · pp. 259–290</span></summary>
+    <div class="conceito livro-conceito">
+      <p class="livro-meta"><span class="pe g">IV–V · Fusão, Ramificação, Armadilhas e Story Environments (Caps. 8–14)</span> <span class="pe">Armadilhas</span> <span class="mu">Cap. 10 · pp. 259–290</span></p>
+      <div class="skill-strip"><span class="pe g">agentskills.io</span><code>cutscenes-pacing-troubleshooting</code>
+    <a href="/pt/skills/cutscenes-pacing-troubleshooting">Abrir Agent Skill →</a>
+    <a href="/skills/cutscenes-pacing-troubleshooting/SKILL.md" data-raw>SKILL.md</a>
+    <a href="/skills/cutscenes-pacing-troubleshooting/SKILL.md" download="cutscenes-pacing-troubleshooting-SKILL.md" data-raw>Baixar</a></div>
+      <p class="intencao">Um dos capítulos mais práticos de toda a literatura de jogos: lista as falhas que quebram a imersão interativa — <strong>Mito da Interatividade, Exigências Inúteis, Lógica Lunar, Repetição Dolorosa, Ações Ocultas e Cutscenes Climáticas que Roubam o Controle</strong>.</p>
+      <h3>Diagrama visual do conceito</h3>
+      <figure class="diagrama-svg"><svg viewBox="0 0 680 180" role="img" aria-label="Curva suave de intensidade de participacao evitando quedas bruscas e repeticoes dolorosas">
+        <text x="16" y="20" text-anchor="start" font-size="10.5" font-family="var(--mono)" font-weight="600" fill="var(--link)">INTENSIDADE DE PARTICIPACAO (Glassner Cap. 12 — Preserve o Flow!)</text>
+        <line x1="24" y1="108" x2="656" y2="108" stroke="var(--border)"/>
+        <path d="M 28 54 L 140 42 C 190 42 210 78 265 78 C 325 78 350 40 440 36 C 510 34 545 64 648 64" fill="none" stroke="var(--link)" stroke-width="2.4"/>
+        <text x="84" y="34" text-anchor="middle" font-size="10.5" font-family="var(--mono)" font-weight="600" fill="var(--muted-foreground)">Combate 90%</text>
+        <text x="265" y="98" text-anchor="middle" font-size="10.5" font-family="var(--mono)" font-weight="600" fill="var(--link)">Walk-and-Talk 45% (vale suave!)</text>
+        <text x="440" y="28" text-anchor="middle" font-size="10.5" font-family="var(--mono)" font-weight="600" fill="var(--link)">Climax Jogavel 100%!</text>
+        <text x="594" y="54" text-anchor="middle" font-size="10.5" font-family="var(--mono)" font-weight="600" fill="var(--muted-foreground)">Epilogo</text>
+        
+  <rect x="14" y="118" width="652" height="50" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+  <text x="26" y="138" font-size="11.5" font-weight="650" fill="var(--foreground)">Repita sem Dor: Checkpoint DEPOIS do dialogo do chefe · Cutscenes pulaveis · Beats moveis p/ cortes</text>
+  
+      </svg></figure>
+      <h3>Mapa das seções e conceitos-chave</h3>
+      <dl class="secoes-livro"><dt><code>10.1</code> O Mito da Interatividade, Decepção e Ações Ocultas</dt><dd>Falsa interatividade dá cliques vazios sem efeito; <strong>Decepção</strong> viola regras implícitas do mundo; <strong>Ações Ocultas</strong> e <strong>Complexidade Arbitrária ("Moon Logic")</strong> obrigam o jogador a testar combinações absurdas de itens para avançar na trama!</dd><dt><code>10.2</code> Repetição Dolorosa e Dificuldade Mal Calibrada</dt><dd>**Repita sem Dor (<em>Repeat Painlessly</em>):** nunca obrigue o jogador a reassistir uma cena de 2 minutos ou refazer 5 minutos de caminhada toda vez que morre no chefe! Se o jogador precisa testar hipóteses, checkpoints devem ficar no exato segundo antes do desafio.</dd><dt><code>10.3</code> Cutscenes Climáticas (Roubo de Agência) e Perfilamento</dt><dd><strong>O maior pecado da narrativa em jogos:</strong> você joga 10 horas para derrotar o vilão — e no momento decisivo o jogo tira o controle e o personagem age sozinho numa <strong>cutscene climática</strong> ("Ei, aquele personagem era EU!"). O clímax deve ser <strong>jogado</strong> pelo jogador!</dd></dl>
+      <h3>Arquitetura e fluxo prático</h3>
+      <pre class="esquema"><code>Lista Negra de Armadilhas Interativas (Glassner Cap. 10):
+  ✗ Cutscene climática tomando o controle no golpe final
+  ✗ Repetição dolorosa (morrer -&gt; reassistir diálogo antes do chefe)
+  ✗ Moon Logic / ações ocultas sem pista lógica no mundo
+  ✗ Decepção / quebrar promessas do contrato com o jogador</code></pre>
+      <h3>Decisões práticas de produção</h3>
+      <dl class="decisoes"><dt>Como projetar um clímax inesquecível sem roubar o controle?</dt><dd>Deixe o jogador executar a ação ou decisão final diretamente nos controles (com encenação épica in-engine ao redor), reservando a cutscene apenas para o epílogo consequente.</dd></dl>
+      
+      <h3>Armadilhas clássicas em produção</h3>
+      <p>Colocar checkpoint antes de diálogos longos, usar soluções de puzzle ilógicas que só o autor entende ou tirar o controle do jogador no momento emocional mais alto do jogo.</p>
+      <h3>Conexões na biblioteca</h3>
+      <div class="conexoes-livro">
+        <div><span class="trilha-rotulo">Game Programming Patterns</span><a class="chip" href="/pt/livros/padroes#state">Cap. 7 · Estado e Máquinas de Estados</a><a class="chip" href="/pt/livros/padroes#command">Cap. 2 · Comando</a></div>
+        <div><span class="trilha-rotulo">Game Engine Architecture</span><a class="chip" href="/pt/livros/engine#alem-do-motor">Cap. 16 · Câmeras, mecânicas, IA e rede multiplayer</a><a class="chip" href="/pt/livros/engine#gameplay-chunks">Cap. 15 · Streaming de mundos, handles, updates em fases, saves e scripting</a></div>
+        <div><span class="trilha-rotulo">Técnicas visuais</span><a class="chip" href="/pt/t/foco">Profundidade de campo</a></div>
+        <div><span class="trilha-rotulo">Experimentos do glossário</span><a class="chip" href="/pt/glossario#checkpoint">Ponto de retorno</a><a class="chip" href="/pt/glossario#cadencia">Cadência dos quadros</a></div>
+      </div>
+      <div class="referencia">
+        <a href="/pt/prompts#dialogo-arvore">Montar prompt · Árvore de diálogo (Hub-and-Spoke), barks e critérios →</a>
+        <a href="#armadilhas-comuns-ficcao-interativa">Link deste capítulo</a>
+      </div>
+    </div>
+  </details><details id="story-environments-intensidade-participacao" data-parte="fusao" data-chaves="Story Environments, Intensidade de Participação e Investimento Story Environments, Participation Intensity &amp; World as Character (Ch. 11–12) Mundos Reativos glassner story environments intensidade participacao participation intensity flow investimento ambiente como personagem adaptativo drama manager IV–V · Fusão, Ramificação, Armadilhas e Story Environments (Caps. 8–14)">
+    <summary><strong>Cap. 6 · Story Environments, Intensidade de Participação e Investimento</strong> <span>Story Environments, Participation Intensity & World as Character (Ch. 11–12) · Caps. 11–12 · pp. 291–396</span></summary>
+    <div class="conceito livro-conceito">
+      <p class="livro-meta"><span class="pe g">IV–V · Fusão, Ramificação, Armadilhas e Story Environments (Caps. 8–14)</span> <span class="pe">Mundos Reativos</span> <span class="mu">Caps. 11–12 · pp. 291–396</span></p>
+      <div class="skill-strip"><span class="pe g">agentskills.io</span><code>participatory-story-environments</code>
+    <a href="/pt/skills/participatory-story-environments">Abrir Agent Skill →</a>
+    <a href="/skills/participatory-story-environments/SKILL.md" data-raw>SKILL.md</a>
+    <a href="/skills/participatory-story-environments/SKILL.md" download="participatory-story-environments-SKILL.md" data-raw>Baixar</a></div>
+      <p class="intencao">A grande contribuição visionária de Glassner: <strong>Story Environments</strong> — mundos adaptativos com personagens autônomos, a lei da <strong>Intensidade de Participação</strong> (oscilações bruscas destroem o <em>Flow</em>!) e a diferença entre <strong>Participação e Investimento</strong>.</p>
+      <h3>Diagrama visual do conceito</h3>
+      <figure class="diagrama-svg"><svg viewBox="0 0 680 185" role="img" aria-label="Ciclo de Story Environment adaptativo unindo acoes do jogador, reputacao, NPCs com metas e ambiente vivo">
+        
+  <rect x="14" y="56" width="140" height="62" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.6"/>
+  <text x="84" y="83" text-anchor="middle" font-size="12" font-weight="600" fill="var(--link)">Acao Jogador</text>
+  <text x="84" y="99" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">Publica ou furtiva</text>
+        <line x1="154" y1="87" x2="183" y2="87" stroke="var(--link)" stroke-width="1.7"/>
+  <polygon points="188,87 181.7,90.0 181.7,84.0" fill="var(--link)"/>
+        
+  <rect x="190" y="20" width="210" height="134" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.5"/>
+  <text x="202" y="40" font-size="11.5" font-weight="650" fill="var(--link)">Estado e Reputacao</text>
+  <text x="202" y="57" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Confianca e rumores</text><text x="202" y="72" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Metas proprias de NPC</text><text x="202" y="87" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Clima e humor do lugar</text><text x="202" y="102" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Limites Sandbox p/ IA</text>
+        <line x1="400" y1="60" x2="439.17618089381136" y2="49.31558702896054" stroke="var(--link)" stroke-width="1.7"/>
+  <polygon points="444,48 438.7,52.6 437.1,46.7" fill="var(--link)"/><line x1="400" y1="114" x2="439.17618089381136" y2="124.68441297103945" stroke="var(--link)" stroke-width="1.7"/>
+  <polygon points="444,126 437.1,127.3 438.7,121.4" fill="var(--link)"/>
+        
+  <rect x="446" y="20" width="220" height="56" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+  <text x="556" y="44" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">NPCs e Barks Reativos</text>
+  <text x="556" y="60" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">Falas, precos, aliancas</text>
+        
+  <rect x="446" y="98" width="220" height="56" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+  <text x="556" y="122" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">Diretor / Ambiente</text>
+  <text x="556" y="138" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">Rotas, luz, eventos</text>
+        <path d="M 556 154 L 556 172 L 84 172 L 84 124" fill="none" stroke="var(--muted-foreground)" stroke-width="1.3" stroke-dasharray="4 3"/>
+        <polygon points="84,118 80,125 88,125" fill="var(--muted-foreground)"/>
+      </svg></figure>
+      <h3>Mapa das seções e conceitos-chave</h3>
+      <dl class="secoes-livro"><dt><code>12.1</code> Arquitetura de Story Environments (Adaptação, Estrutura e Apresentação)</dt><dd>Em vez de roteiros rígidos, um <em>Story Environment</em> separa: (1) <strong>Mundo/Personagens com objetivos próprios</strong> que vivem mesmo fora da câmera, (2) <strong>Diretor/Adaptador de Estrutura</strong> que molda eventos às ações do jogador e (3) <strong>Apresentação</strong> dramática coerente.</dd><dt><code>12.2</code> Intensidade de Participação (A Lei do Flow Narrativo)</dt><dd>Glassner cunha um conceito crucial: **uma mudança brusca na Intensidade de Participação destrói o <em>Flow</em>**! Alternar violentamente entre 100% de controle frenético e 0% de controle (5 minutos de filme passivo) causa choque — faça transições graduais ou mantenha micro-participação ativa!</dd><dt><code>12.3</code> Participação vs. Investimento e o Ambiente como Personagem</dt><dd>Distingue o <strong>investimento do jogador</strong> do <strong>investimento do personagem</strong> (você pode se importar muito com uma fase enquanto Mario só corre) e mostra como o <strong>Ambiente como Personagem</strong> (clima, cidade viva, arquitetura que reage e muda de humor) eleva o drama sistêmico.</dd></dl>
+      <h3>Arquitetura e fluxo prático</h3>
+      <pre class="esquema"><code>Story Environment Adaptativo (Glassner Cap. 12):
+  [ Personagens c/ Metas Próprias ] + [ Ambiente como Personagem ]
+                 │                                │
+                 ▼                                ▼
+  [ Diretor Adaptativo ] ◀── Ações do Jogador (Intensidade de Participação suave!)</code></pre>
+      <h3>Decisões práticas de produção</h3>
+      <dl class="decisoes"><dt>Como suavizar mudanças de Intensidade de Participação?</dt><dd>Durante sequências narrativas, mantenha o jogador caminhando, olhando ao redor, escolhendo respostas ou interagindo com objetos (30–60% de participação) em vez de cair de 100% para 0% bruscamente!</dd></dl>
+      <h3>História Roteirizada vs. Story Environment Adaptativo (Cap. 12)</h3>
+  <div class="livro-tabela-wrap"><table class="livro-tabela">
+    <thead><tr><th>Dimensão</th><th>Roteiro Tradicional</th><th>Story Environment (Glassner)</th></tr></thead>
+    <tbody><tr><td>NPCs fora da câmera</td><td>Congelados esperando gatilho</td><td>Perseguem metas próprias e reagem ao mundo</td></tr><tr><td>Participação do jogador</td><td>Alterna 100% jogo ↔ 0% cutscene</td><td>Intensidade contínua e suave (preserva Flow)</td></tr><tr><td>Papel do ambiente</td><td>Cenário estático de fundo</td><td>Ambiente atua como personagem vivo e reativo</td></tr><tr><td>Rejogabilidade</td><td>Baixa (mesma sequência)</td><td>Alta (eventos emergem da relação jogador × mundo)</td></tr></tbody>
+  </table></div>
+      <h3>Armadilhas clássicas em produção</h3>
+      <p>Alternar bruscamente entre ação intensa e longas cenas passivas sem transição, ou construir NPCs puramente reativos sem objetivos próprios que lhes deem vida.</p>
+      <h3>Conexões na biblioteca</h3>
+      <div class="conexoes-livro">
+        <div><span class="trilha-rotulo">Game Programming Patterns</span><a class="chip" href="/pt/livros/padroes#state">Cap. 7 · Estado e Máquinas de Estados</a><a class="chip" href="/pt/livros/padroes#observer">Cap. 4 · Observador</a><a class="chip" href="/pt/livros/padroes#event-queue">Cap. 15 · Fila de Eventos</a></div>
+        <div><span class="trilha-rotulo">Game Engine Architecture</span><a class="chip" href="/pt/livros/engine#gameplay-chunks">Cap. 15 · Streaming de mundos, handles, updates em fases, saves e scripting</a><a class="chip" href="/pt/livros/engine#anatomia-mundo">Cap. 14 · Anatomia do mundo, editores e motores orientados a dados</a></div>
+        <div><span class="trilha-rotulo">Técnicas visuais</span><a class="chip" href="/pt/t/foco">Profundidade de campo</a><a class="chip" href="/pt/t/vento">Rajadas no capim</a><a class="chip" href="/pt/t/bruma">Bruma por distância</a></div>
+        <div><span class="trilha-rotulo">Experimentos do glossário</span><a class="chip" href="/pt/glossario#fsm">Máquina de estados finitos</a><a class="chip" href="/pt/glossario#navmesh">Malha de navegação</a></div>
+      </div>
+      <div class="referencia">
+        <a href="/pt/prompts#narrativa-ambiente">Montar prompt · Narrativa ambiental e história contada pelo cenário →</a>
+        <a href="#story-environments-intensidade-participacao">Link deste capítulo</a>
+      </div>
+    </div>
+  </details><details id="design-para-participacao-experimentos" data-parte="fusao" data-chaves="Projetando para Participação, Reputação e Experimentos Práticos Designing for Participation, Reputation &amp; Practical Experiments (Ch. 13–14) Participação glassner design participacao reputacao stock characters experimentos agentes narrativos ia historia emergente IV–V · Fusão, Ramificação, Armadilhas e Story Environments (Caps. 8–14)">
+    <summary><strong>Cap. 7 · Projetando para Participação, Reputação e Experimentos Práticos</strong> <span>Designing for Participation, Reputation & Practical Experiments (Ch. 13–14) · Caps. 13–14 · pp. 397–470</span></summary>
+    <div class="conceito livro-conceito">
+      <p class="livro-meta"><span class="pe g">IV–V · Fusão, Ramificação, Armadilhas e Story Environments (Caps. 8–14)</span> <span class="pe">Participação</span> <span class="mu">Caps. 13–14 · pp. 397–470</span></p>
+      
+      <p class="intencao">Fecha o livro transformando teoria em prática: como equilibrar personagens-tipo (<em>stock</em>) e profundos, construir sistemas de reputação legíveis e calibrar o nível de protagonismo para jogadores casuais ou entusiastas.</p>
+      <h3>Diagrama visual do conceito</h3>
+      <figure class="diagrama-svg"><svg viewBox="0 0 680 185" role="img" aria-label="Ciclo de Story Environment adaptativo unindo acoes do jogador, reputacao, NPCs com metas e ambiente vivo">
+        
+  <rect x="14" y="56" width="140" height="62" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.6"/>
+  <text x="84" y="83" text-anchor="middle" font-size="12" font-weight="600" fill="var(--link)">Acao Jogador</text>
+  <text x="84" y="99" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">Publica ou furtiva</text>
+        <line x1="154" y1="87" x2="183" y2="87" stroke="var(--link)" stroke-width="1.7"/>
+  <polygon points="188,87 181.7,90.0 181.7,84.0" fill="var(--link)"/>
+        
+  <rect x="190" y="20" width="210" height="134" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.5"/>
+  <text x="202" y="40" font-size="11.5" font-weight="650" fill="var(--link)">Estado e Reputacao</text>
+  <text x="202" y="57" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Confianca e rumores</text><text x="202" y="72" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Metas proprias de NPC</text><text x="202" y="87" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Clima e humor do lugar</text><text x="202" y="102" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Limites Sandbox p/ IA</text>
+        <line x1="400" y1="60" x2="439.17618089381136" y2="49.31558702896054" stroke="var(--link)" stroke-width="1.7"/>
+  <polygon points="444,48 438.7,52.6 437.1,46.7" fill="var(--link)"/><line x1="400" y1="114" x2="439.17618089381136" y2="124.68441297103945" stroke="var(--link)" stroke-width="1.7"/>
+  <polygon points="444,126 437.1,127.3 438.7,121.4" fill="var(--link)"/>
+        
+  <rect x="446" y="20" width="220" height="56" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+  <text x="556" y="44" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">NPCs e Barks Reativos</text>
+  <text x="556" y="60" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">Falas, precos, aliancas</text>
+        
+  <rect x="446" y="98" width="220" height="56" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+  <text x="556" y="122" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">Diretor / Ambiente</text>
+  <text x="556" y="138" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">Rotas, luz, eventos</text>
+        <path d="M 556 154 L 556 172 L 84 172 L 84 124" fill="none" stroke="var(--muted-foreground)" stroke-width="1.3" stroke-dasharray="4 3"/>
+        <polygon points="84,118 80,125 88,125" fill="var(--muted-foreground)"/>
+      </svg></figure>
+      <h3>Mapa das seções e conceitos-chave</h3>
+      <dl class="secoes-livro"><dt><code>Cap. 13</code> Projetando para Participação (Personagens, Reputação e Papéis)</dt><dd>Ensina a dosar <strong>personagens de apoio (stock)</strong> instantaneamente legíveis ao lado de protagonistas complexos, modelar <strong>reputação visível</strong> (ações constroem a fama do jogador ou do vilão no mundo) e oferecer degraus confortáveis de participação para novatos e veteranos.</dd><dt><code>Cap. 14</code> Experimentos de Ficção Participativa</dt><dd>Aplica o método em estudos concretos mostrando como combinar regras simples, metas de NPCs, restrições espaciais e sinais de humor/estado para que histórias memoráveis nasçam da interação — base direta para agentes narrativos modernos e mundos com IA!</dd></dl>
+      <h3>Arquitetura e fluxo prático</h3>
+      <pre class="esquema"><code>Loop de Reputação &amp; Participação Legível:
+  Ação Pública do Jogador ─▶ Atualiza Reputação / Humor dos NPCs
+       ─▶ NPCs comentam, mudam postura ou abrem/fecham rotas ─▶ Jogador sente impacto real!</code></pre>
+      <h3>Decisões práticas de produção</h3>
+      <dl class="decisoes"><dt>Como aplicar Story Environments na era de LLMs?</dt><dd>Não entregue texto livre sem regras a um LLM: dê a cada NPC metas claras, memória de reputação, limites de personalidade e primitivas de ação (Sandbox + Story Environment) para gerar drama coerente e verificável!</dd></dl>
+      
+      <h3>Armadilhas clássicas em produção</h3>
+      <p>Criar sistemas de reputação invisíveis que nunca mudam como o mundo trata o jogador, ou forçar improvisação pesada sem dar contexto e sinais claros.</p>
+      <h3>Conexões na biblioteca</h3>
+      <div class="conexoes-livro">
+        <div><span class="trilha-rotulo">Game Programming Patterns</span><a class="chip" href="/pt/livros/padroes#subclass-sandbox">Cap. 12 · Caixa de Areia de Subclasse</a><a class="chip" href="/pt/livros/padroes#type-object">Cap. 13 · Objeto de Tipo</a></div>
+        <div><span class="trilha-rotulo">Game Engine Architecture</span><a class="chip" href="/pt/livros/engine#gameplay-chunks">Cap. 15 · Streaming de mundos, handles, updates em fases, saves e scripting</a></div>
+        <div><span class="trilha-rotulo">Técnicas visuais</span><a class="chip" href="/pt/t/foco">Profundidade de campo</a></div>
+        <div><span class="trilha-rotulo">Experimentos do glossário</span><a class="chip" href="/pt/glossario#fsm">Máquina de estados finitos</a></div>
+      </div>
+      <div class="referencia">
+        <a href="/pt/prompts#dialogo-arvore">Montar prompt · Árvore de diálogo (Hub-and-Spoke), barks e critérios →</a>
+        <a href="#design-para-participacao-experimentos">Link deste capítulo</a>
+      </div>
+    </div>
+  </details></section>
+    </div>
+  </div>
+<footer class="mu"><p>Acesso para LLMs e Agentes: <a href="/llms.txt" data-raw>llms.txt</a> · <a href="/livros/storytelling.md" data-raw>Markdown puro</a> · <a href="/pt/skills">60 Agent Skills (agentskills.io)</a>.</p></footer>
+</main>
+<script src="/comum.js"></script><script type="module" src="/livros-busca.js"></script><script type="module" src="/paleta.js"></script></body></html>

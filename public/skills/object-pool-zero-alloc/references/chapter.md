@@ -1,6 +1,6 @@
 # Ch. 19: Object Pool
 
-- **Book:** Game Programming Patterns — Robert Nystrom
+- **Book:** Game Programming Patterns (Robert Nystrom)
 - **Part:** VI · Optimization Patterns
 - **Pages:** pp. 311-324
 - **Focus:** Core Optimization

@@ -1,6 +1,6 @@
 # Ch. 20: Spatial Partition
 
-- **Book:** Game Programming Patterns — Robert Nystrom
+- **Book:** Game Programming Patterns (Robert Nystrom)
 - **Part:** VI · Optimization Patterns
 - **Pages:** pp. 325-341
 - **Focus:** Core Optimization

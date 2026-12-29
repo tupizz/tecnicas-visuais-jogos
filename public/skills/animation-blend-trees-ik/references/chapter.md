@@ -1,6 +1,6 @@
 # Ch. 11: Animation Systems
 
-- **Book:** Game Engine Architecture (2nd ed.) — Jason Gregory
+- **Book:** Game Engine Architecture, 2nd Ed. (Jason Gregory)
 - **Part:** III · Graphics, Motion and Sound
 - **Pages:** pp. 543-646
 - **Focus:** Motion
@@ -45,7 +45,7 @@ Static channel omission (most joints rotate only, never translate/scale), **smal
 
 Compares flat weighted averages vs. **Expression Blend Trees** evaluated in parallel jobs, **Action State Machines (ASM)** with a **Transition Matrix** (organizes N x N transitions cleanly), **Root Motion Extraction** (drives character motion directly from root-bone travel to eliminate foot sliding!), **Attachments** and interobject registration.
 
-## Architecture & data flow
+## Architecture & workflow
 
 ```text
 Compressed Clips (48-bit SQT) ─> Blend Tree / ASM (Transition Matrix + Phase u)
@@ -53,7 +53,7 @@ Compressed Clips (48-bit SQT) ─> Blend Tree / ASM (Transition Matrix + Phase u
   ─> Matrix Palette (K_j = M_j · B_j^-1) ─> Vertex Shader Skinning (<= 4 joints/vert)
 ```
 
-## Key engineering decisions
+## Key production decisions
 
 ### Vertex animation vs. skeletal skinning
 

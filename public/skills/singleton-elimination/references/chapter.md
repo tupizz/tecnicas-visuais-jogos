@@ -1,6 +1,6 @@
 # Ch. 6: Singleton (and Why to Avoid It)
 
-- **Book:** Game Programming Patterns — Robert Nystrom
+- **Book:** Game Programming Patterns (Robert Nystrom)
 - **Part:** II · Design Patterns Revisited
 - **Pages:** pp. 82-96
 - **Focus:** Anti-Pattern

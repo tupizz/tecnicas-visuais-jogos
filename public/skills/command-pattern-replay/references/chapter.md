@@ -1,6 +1,6 @@
 # Ch. 2: Command
 
-- **Book:** Game Programming Patterns — Robert Nystrom
+- **Book:** Game Programming Patterns (Robert Nystrom)
 - **Part:** II · Design Patterns Revisited
 - **Pages:** pp. 28-39
 - **Focus:** Decoupling

@@ -1,6 +1,6 @@
 # Ch. 10: Update Method
 
-- **Book:** Game Programming Patterns — Robert Nystrom
+- **Book:** Game Programming Patterns (Robert Nystrom)
 - **Part:** III · Sequencing Patterns
 - **Pages:** pp. 148-163
 - **Focus:** Simulation

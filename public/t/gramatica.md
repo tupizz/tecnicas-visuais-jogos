@@ -28,3 +28,6 @@ Divide the temple into a base, two floors and a roof. Reserve the corners, repea
 - [subclass-sandbox-dsl](https://tecnicas-visuais-jogos.vercel.app/skills/subclass-sandbox-dsl/SKILL.md)
 - [type-object-archetypes](https://tecnicas-visuais-jogos.vercel.app/skills/type-object-archetypes/SKILL.md)
 - [world-chunks-data-driven](https://tecnicas-visuais-jogos.vercel.app/skills/world-chunks-data-driven/SKILL.md)
+- [game-systems-taxonomy-elegance](https://tecnicas-visuais-jogos.vercel.app/skills/game-systems-taxonomy-elegance/SKILL.md)
+- [narrative-design-pillars-bible](https://tecnicas-visuais-jogos.vercel.app/skills/narrative-design-pillars-bible/SKILL.md)
+- [environmental-storytelling-cities](https://tecnicas-visuais-jogos.vercel.app/skills/environmental-storytelling-cities/SKILL.md)

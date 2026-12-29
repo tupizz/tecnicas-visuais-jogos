@@ -1,6 +1,6 @@
 # Ch. 1: Architecture, Performance, and Games
 
-- **Book:** Game Programming Patterns — Robert Nystrom
+- **Book:** Game Programming Patterns (Robert Nystrom)
 - **Part:** I · Introduction
 - **Pages:** pp. 17-27
 - **Focus:** Foundation

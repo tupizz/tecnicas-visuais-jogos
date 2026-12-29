@@ -1,8 +1,14 @@
-// Bilingual book hub (/livros) and deep-dive chapter readers (/livros/padroes, /livros/engine),
+// Bilingual book hub (/livros) and deep-dive chapter readers (/livros/padroes, /livros/engine,
+// /livros/ux-ui, /livros/teoria, /livros/narrativa, /livros/escrita, /livros/storytelling),
 // plus bidirectional cross-links for visual techniques (/t/:id) and glossary terms (/glossario).
 import {
-  ENGINE, ENGINE_MAP, LIVRO_ENGINE, LIVRO_PADROES, PADROES, PADROES_MAP,
-  PARTES_ENGINE, PARTES_PADROES, ids, l, lang, situacoes, termos
+  CAPS_ESCRITA, CAPS_NARRATIVA, CAPS_STORYTELLING, CAPS_TEORIA, CAPS_UX,
+  ENGINE, ENGINE_MAP,
+  LIVRO_ENGINE, LIVRO_ESCRITA, LIVRO_NARRATIVA, LIVRO_PADROES, LIVRO_STORYTELLING, LIVRO_TEORIA, LIVRO_UX,
+  MAP_ESCRITA, MAP_NARRATIVA, MAP_STORYTELLING, MAP_TEORIA, MAP_UX,
+  PADROES, PADROES_MAP,
+  PARTES_ENGINE, PARTES_ESCRITA, PARTES_NARRATIVA, PARTES_PADROES, PARTES_STORYTELLING, PARTES_TEORIA, PARTES_UX,
+  ids, l, lang, situacoes, termos
 } from './textos.js';
 import { cabecalho, voltar } from './guia.js';
 import { livros as livrosDesign } from './design/leitura.js';
@@ -19,6 +25,116 @@ const fmt = s => esc(s)
   .replace(/(^|[\s(])\*([^*]+)\*/g, '$1<em>$2</em>');
 const nomePrompt = id => situacoes[id]?.[0] || ids[id]?.[2] || id;
 const isPt = () => lang === 'pt-BR';
+const capPref = l('Ch.', 'Cap.');
+
+// Structured book specs used across the hub, individual readers, cross-links & search.
+export const LIVROS_ESTRUTURADOS = [
+  {
+    id: 'engine',
+    sigla: 'GEA',
+    rota: 'livros/engine',
+    livro: LIVRO_ENGINE,
+    partes: PARTES_ENGINE,
+    caps: ENGINE,
+    map: ENGINE_MAP,
+    proxRota: '/livros/padroes',
+    proxRotulo: `Game Programming Patterns (20 ${l('ch.', 'caps.')}) →`,
+    placeholder: l('Subsystem, section or term (e.g. allocator, ASTC, Job System, Early-Z, BVH, Handle)', 'Subsistema, seção ou termo (ex.: allocator, ASTC, Job System, Early-Z, BVH, Handle)'),
+    desc: l(
+      'All 16 chapters and core sections of Game Engine Architecture 2nd Edition (Jason Gregory) with subsystem diagrams, trade-offs and technical cross-links.',
+      'Todos os 16 capítulos e seções críticas de Game Engine Architecture 2ª Edição (Jason Gregory) detalhados em português com diagramas, trade-offs e conexões práticas.'
+    ),
+    chavesExtra: 'gea gregory engine architecture arquitetura',
+  },
+  {
+    id: 'ux-ui',
+    sigla: 'UXUI',
+    rota: 'livros/ux-ui',
+    livro: LIVRO_UX,
+    partes: PARTES_UX,
+    caps: CAPS_UX,
+    map: MAP_UX,
+    proxRota: '/livros/teoria',
+    proxRotulo: `Game Design Theory (${CAPS_TEORIA.length} ${l('ch.', 'caps.')}) →`,
+    placeholder: l('Topic, law or UI pattern (e.g. Gestalt, Fitts, diegetic HUD, WCAG, focus, wireflow)', 'Tema, lei ou padrão de UI (ex.: Gestalt, Fitts, HUD diegético, WCAG, foco, wireflow)'),
+    desc: l(
+      'All 11 chapters (8 structured modules) of The Pocket Mentor for Video Game UX UI (Simon Brewer) covering cognitive psychology, Gestalt, diegetic HUDs, accessibility and playtesting.',
+      'Todos os 11 capítulos (8 módulos) de The Pocket Mentor for Video Game UX UI (Simon Brewer) cobrindo psicologia cognitiva, Gestalt, HUD diegético, acessibilidade e playtesting.'
+    ),
+    chavesExtra: 'ux ui brewer gestalt hud diegetic wcag accessibility playtest wireflow',
+  },
+  {
+    id: 'teoria',
+    sigla: 'GDT',
+    rota: 'livros/teoria',
+    livro: LIVRO_TEORIA,
+    partes: PARTES_TEORIA,
+    caps: CAPS_TEORIA,
+    map: MAP_TEORIA,
+    proxRota: '/livros/narrativa',
+    proxRotulo: `The Game Narrative Toolbox (${CAPS_NARRATIVA.length} ${l('ch.', 'caps.')}) →`,
+    placeholder: l('Concept or genre critique (e.g. taxonomy, core mechanism, elegance, randomness, onboarding)', 'Conceito ou crítica de gênero (ex.: taxonomia, mecanismo central, elegância, aleatoriedade, ensino)'),
+    desc: l(
+      'All chapters of Game Design Theory (Keith Burgun): interactive taxonomy, core mechanisms, elegance, input vs. output randomness, meaningful decisions and genre critiques.',
+      'Todos os capítulos de Game Design Theory (Keith Burgun): taxonomia interativa, mecanismo central, elegância, aleatoriedade de entrada vs. saída, decisões reais e críticas de gêneros.'
+    ),
+    chavesExtra: 'burgun theory teoria elegance elegancia randomness aleatoriedade taxonomy taxonomia',
+  },
+  {
+    id: 'narrativa',
+    sigla: 'GNT',
+    rota: 'livros/narrativa',
+    livro: LIVRO_NARRATIVA,
+    partes: PARTES_NARRATIVA,
+    caps: CAPS_NARRATIVA,
+    map: MAP_NARRATIVA,
+    proxRota: '/livros/escrita',
+    proxRotulo: `Game Writing (${CAPS_ESCRITA.length} ${l('modules', 'módulos')}) →`,
+    placeholder: l('Narrative tool or concept (e.g. story bible, iceberg, hub-and-spoke, barks, cutscenes)', 'Ferramenta ou conceito narrativo (ex.: bíblia, iceberg, hub-and-spoke, barks, cutscenes)'),
+    desc: l(
+      'All 9 chapters of The Game Narrative Toolbox (Heussner, Finley, Hepler, Lemay): pillars, play-don-t-tell, worldbuilding iceberg, player agency, dialogue trees, cutscenes and troubleshooting.',
+      'Todos os 9 capítulos de The Game Narrative Toolbox (Heussner, Finley, Hepler, Lemay): pilares, jogue-não-conte, iceberg de mundo, agência, diálogos, cutscenes e revisão.'
+    ),
+    chavesExtra: 'heussner finley hepler lemay narrative toolbox story bible dialogue barks cutscenes',
+  },
+  {
+    id: 'escrita',
+    sigla: 'GWR',
+    rota: 'livros/escrita',
+    livro: LIVRO_ESCRITA,
+    partes: PARTES_ESCRITA,
+    caps: CAPS_ESCRITA,
+    map: MAP_ESCRITA,
+    proxRota: '/livros/storytelling',
+    proxRotulo: `Interactive Storytelling (${CAPS_STORYTELLING.length} ${l('modules', 'módulos')}) →`,
+    placeholder: l('Writing skill or pipeline (e.g. golden path, localization, VO, dialogue engine, cities, mask)', 'Técnica de escrita ou pipeline (ex.: golden path, localização, VO, motor de diálogo, cidades, máscara)'),
+    desc: l(
+      'All 18 chapters (9 structured modules) of Game Writing: Narrative Skills for Videogames, 2nd Ed. (Chris Bateman et al.): golden path, localization, voice recording, dialogue engines, cities and player mask.',
+      'Todos os 18 capítulos (9 módulos) de Game Writing: Narrative Skills for Videogames, 2ª Ed. (Chris Bateman et al.): golden path, localização, VO, motores de diálogo, cidades e máscara do jogador.'
+    ),
+    chavesExtra: 'bateman game writing localization vo dialogue engine cities environmental mask',
+  },
+  {
+    id: 'storytelling',
+    sigla: 'IST',
+    rota: 'livros/storytelling',
+    livro: LIVRO_STORYTELLING,
+    partes: PARTES_STORYTELLING,
+    caps: CAPS_STORYTELLING,
+    map: MAP_STORYTELLING,
+    proxRota: '/livros/ux-ui',
+    proxRotulo: `Pocket Mentor UX UI (${CAPS_UX.length} ${l('modules', 'módulos')}) →`,
+    placeholder: l('Storytelling technique (e.g. character arc, branching, foldback, story environment, agency)', 'Técnica de storytelling (ex.: arco, ramificação, foldback, ambiente narrativo, agência)'),
+    desc: l(
+      'All 5 parts and 14 chapters (7 structured modules) of Interactive Storytelling (Andrew Glassner): character psychology, plot craft, game rules, branching vs. foldback, interactive pitfalls and story environments.',
+      'Todas as 5 partes e 14 capítulos (7 módulos) de Interactive Storytelling (Andrew Glassner): psicologia de personagem, trama, regras, ramificação vs. foldback, armadilhas e story environments.'
+    ),
+    chavesExtra: 'glassner interactive storytelling fiction branching foldback hypertext story environment',
+  },
+];
+
+const EXTRA_MAP = Object.fromEntries(LIVROS_ESTRUTURADOS.map(b => [b.id, b]));
+
 const skillBar = (book, chapterId) => {
   const list = SKILLS_BY_CHAPTER[`${book}:${chapterId}`] || [];
   if (!list.length) return '';
@@ -27,6 +143,7 @@ const skillBar = (book, chapterId) => {
     <a href="/skills/${s.name}/SKILL.md" data-raw>SKILL.md</a>
     <a href="/skills/${s.name}/SKILL.md" download="${s.name}-SKILL.md" data-raw>${l('Download', 'Baixar')}</a></div>`).join('');
 };
+
 const renderTabela = tab => tab ? `<h3>${fmt(tab.titulo)}</h3>
   <div class="livro-tabela-wrap"><table class="livro-tabela">
     <thead><tr>${tab.colunas.map(col => `<th>${fmt(col)}</th>`).join('')}</tr></thead>
@@ -43,6 +160,7 @@ export const TRILHAS = [
     ),
     padroes: ['data-locality', 'object-pool', 'flyweight'],
     engine: ['engenharia-cache', 'sistemas-memoria', 'ferramentas-perfil'],
+    extras: [],
     fichas: ['instancia', 'particulas', 'decal'],
     termos: ['pool', 'cpu', 'perfil', 'mip-streaming'],
     prompt: 'alocadores',
@@ -56,6 +174,7 @@ export const TRILHAS = [
     ),
     padroes: ['spatial-partition', 'state', 'event-queue', 'object-pool'],
     engine: ['recursos-streaming', 'anatomia-mundo', 'gameplay-chunks'],
+    extras: [['escrita', 'mmo-storytelling-cidades']],
     fichas: ['lod', 'clipmap', 'impostor'],
     termos: ['streaming', 'mip-streaming', 'checkpoint'],
     prompt: 'setores',
@@ -69,6 +188,7 @@ export const TRILHAS = [
     ),
     padroes: ['spatial-partition', 'dirty-flag', 'flyweight', 'data-locality'],
     engine: ['motor-renderizacao', 'colisao-fisica', 'matematica-3d'],
+    extras: [],
     fichas: ['culling', 'instancia', 'lod', 'recorte', 'interior'],
     termos: ['culling', 'draw-call', 'batching', 'instancing', 'overdraw'],
     prompt: 'spatial-partition',
@@ -82,6 +202,7 @@ export const TRILHAS = [
     ),
     padroes: ['game-loop', 'double-buffer', 'update-method', 'event-queue'],
     engine: ['loop-multiprocessamento', 'depuracao-profiling', 'entrada-hid'],
+    extras: [],
     fichas: ['quaternion', 'aa', 'sombra'],
     termos: ['loop', 'passo', 'cadencia', 'orcamento'],
     prompt: 'job-system',
@@ -95,6 +216,7 @@ export const TRILHAS = [
     ),
     padroes: ['arquitetura-performance', 'component', 'type-object', 'prototype', 'observer', 'command', 'singleton'],
     engine: ['arquitetura-runtime', 'anatomia-mundo', 'gameplay-chunks'],
+    extras: [['escrita', 'dialogo-intercambiavel-motores']],
     fichas: ['gramatica', 'variacao', 'wfc'],
     termos: ['fsm', 'semente'],
     prompt: 'desacoplar',
@@ -108,9 +230,71 @@ export const TRILHAS = [
     ),
     padroes: ['double-buffer', 'flyweight', 'state'],
     engine: ['motor-renderizacao', 'sistema-animacao', 'sistema-audio', 'alem-do-motor'],
+    extras: [],
     fichas: ['pbr', 'ibl', 'sombra', 'aa', 'aces', 'bruma', 'rayleigh'],
     termos: ['profundidade', 'z-fighting', 'pbr', 'hdr', 'taa', 'deformacao'],
     prompt: 'texturas-gpu',
+  },
+  {
+    id: 'ux-acessibilidade',
+    titulo: l('UX clarity, HUD hierarchy & accessibility', 'UX, hierarquia de HUD e acessibilidade'),
+    resumo: l(
+      'Stop losing players to noisy HUDs, broken gamepad focus, low contrast, missing captions or walls of tutorial text.',
+      'Parar de perder jogadores para HUDs poluídos, foco quebrado no controle, baixo contraste, falta de legendas ou muros de texto no tutorial.'
+    ),
+    padroes: ['state', 'observer', 'dirty-flag'],
+    engine: ['entrada-hid', 'sistema-audio'],
+    extras: [
+      ['ux-ui', 'psicologia-ux-leis'],
+      ['ux-ui', 'representacao-ui-atencao'],
+      ['ux-ui', 'pesquisa-acessibilidade-testes'],
+      ['ux-ui', 'sistemas-ui-padroes'],
+      ['teoria', 'falsas-escolhas-ensino-teoria-jogos'],
+    ],
+    fichas: ['blur', 'cor', 'foco'],
+    termos: ['escala-srgb', 'aliasing', 'passo'],
+    prompt: 'ux-hud',
+  },
+  {
+    id: 'teoria-elegancia',
+    titulo: l('Core rules, elegance & meaningful decisions', 'Regras centrais, elegância e decisões reais'),
+    resumo: l(
+      'Design systems with deep emergent strategy per rule, replace unfair output dice rolls with input randomness and eliminate false choices.',
+      'Projetar sistemas com alta profundidade por regra, trocar aleatoriedade injusta de saída por aleatoriedade de entrada e eliminar escolhas falsas.'
+    ),
+    padroes: ['type-object', 'bytecode', 'state'],
+    engine: ['arquitetura-runtime', 'gameplay-chunks'],
+    extras: [
+      ['teoria', 'morte-do-tetris-taxonomia'],
+      ['teoria', 'mecanismo-central-elegancia'],
+      ['teoria', 'aleatoriedade-simetria-balanco'],
+      ['storytelling', 'estrutura-jogo-regras-gameplay'],
+    ],
+    fichas: ['wfc', 'gramatica'],
+    termos: ['semente', 'fsm'],
+    prompt: 'elegancia-regras',
+  },
+  {
+    id: 'narrativa-mundo',
+    titulo: l('Interactive narrative, dialogue & living cities', 'Narrativa interativa, diálogo e cidades vivas'),
+    resumo: l(
+      'Combine play-don-t-tell pillars, foldback/storylet structures, criteria-driven bark engines and environmental storytelling across districts.',
+      'Unir pilares jogue-não-conte, estruturas foldback/storylets, motores de barks por critérios e narrativa ambiental nas ruas e bairros.'
+    ),
+    padroes: ['event-queue', 'observer', 'type-object'],
+    engine: ['anatomia-mundo', 'sistema-audio'],
+    extras: [
+      ['narrativa', 'conceito-pitch-jogue-nao-conte'],
+      ['narrativa', 'dialogo-ambiente-interativo'],
+      ['escrita', 'dialogo-intercambiavel-motores'],
+      ['escrita', 'mmo-storytelling-cidades'],
+      ['escrita', 'avatar-mascara-contratos-jogo'],
+      ['storytelling', 'estruturas-fusao-ramificacao-hipertexto'],
+      ['storytelling', 'story-environments-intensidade-participacao'],
+    ],
+    fichas: ['interior', 'desgaste', 'gramatica', 'neblina'],
+    termos: ['streaming', 'fsm'],
+    prompt: 'narrativa-ambiente',
   },
 ];
 
@@ -121,12 +305,16 @@ const campoBusca = placeholder => `<div class="pesquisa">
 
 const limparBtn = `<button type="button" id="limpar" hidden>${l('Clear search and filters', 'Limpar busca e filtros')}</button>`;
 const opcoes = obj => Object.entries(obj).map(([k, v]) => `<option value="${k}">${v}</option>`).join('');
-const capPref = l('Ch.', 'Cap.');
 
 const linksFichas = lista => lista.filter(id => ids[id]).map(id => `<a class="chip" href="/t/${id}">${ids[id][2]}</a>`).join('');
 const linksTermos = lista => lista.filter(id => TERMOS_MAP[id]).map(id => `<a class="chip" href="/glossario#${id}">${TERMOS_MAP[id].pt}</a>`).join('');
 const linksPadroes = lista => lista.filter(id => PADROES_MAP[id]).map(id => `<a class="chip" href="/livros/padroes#${id}">${capPref} ${PADROES_MAP[id].num} · ${PADROES_MAP[id].pt}</a>`).join('');
 const linksEngine = lista => lista.filter(id => ENGINE_MAP[id]).map(id => `<a class="chip" href="/livros/engine#${id}">${capPref} ${ENGINE_MAP[id].num} · ${ENGINE_MAP[id].pt}</a>`).join('');
+const linksExtras = pares => (pares || []).map(([bookId, capId]) => {
+  const b = EXTRA_MAP[bookId];
+  const ch = b?.map[capId];
+  return ch ? `<a class="chip" href="/${b.rota}#${ch.id}">${b.sigla} ${capPref} ${ch.num} · ${ch.pt}</a>` : '';
+}).filter(Boolean).join('');
 
 // Unified Mastery Bar shown on technique pages (/t/:id): Visual -> Lab -> Book -> Skill -> Prompt.
 // Ranks matches by specificity (exact id -> primary ficha -> non-intro chapter) so links feel hand-curated.
@@ -136,7 +324,7 @@ export function barraMestriaFicha(id) {
     .sort((a, b) => (b.id === id) - (a.id === id) || (b.fichas[0] === id) - (a.fichas[0] === id) || a.fichas.length - b.fichas.length)[0];
   const candidatos = [
     ...PADROES.filter(x => x.fichas.includes(id)).map(x => ({ book: 'padroes', item: x, label: `GPP ${capPref} ${x.num}`, href: `/livros/padroes#${x.id}` })),
-    ...ENGINE.filter(x => x.fichas.includes(id)).map(x => ({ book: 'engine', item: x, label: `GEA ${capPref} ${x.num}`, href: `/livros/engine#${x.id}` })),
+    ...LIVROS_ESTRUTURADOS.flatMap(b => b.caps.filter(x => (x.fichas || []).includes(id)).map(x => ({ book: b.id, item: x, label: `${b.sigla} ${capPref} ${x.num}`, href: `/${b.rota}#${x.id}` }))),
   ].sort((a, b) =>
     (b.item.busca.toLowerCase().includes(id)) - (a.item.busca.toLowerCase().includes(id))
     || (b.item.fichas[0] === id) - (a.item.fichas[0] === id)
@@ -158,11 +346,13 @@ export function barraMestriaFicha(id) {
 // Cross-link section displayed on each of the 59 visual technique pages (/t/:id).
 export function livrosDaFicha(id) {
   const ps = PADROES.filter(p => p.fichas.includes(id));
-  const es = ENGINE.filter(e => e.fichas.includes(id));
-  if (!ps.length && !es.length) return '';
-  return `<section class="contexto livros-ficha"><h2>${l('In the engineering books', 'Nos livros de engenharia')}</h2>
+  const extras = LIVROS_ESTRUTURADOS.flatMap(b =>
+    b.caps.filter(c => (c.fichas || []).includes(id)).map(c => ({ b, c }))
+  );
+  if (!ps.length && !extras.length) return '';
+  return `<section class="contexto livros-ficha"><h2>${l('In the reference books', 'Nos livros de referência')}</h2>
     ${ps.map(p => `<details><summary>${capPref} ${p.num} · ${p.pt} <span>Game Programming Patterns · ${p.en}</span></summary><p>${fmt(p.intencao)}</p><a href="/livros/padroes#${p.id}">${l('Read full chapter', 'Ler capítulo completo')}</a></details>`).join('')}
-    ${es.map(e => `<details><summary>${capPref} ${e.num} · ${e.pt} <span>Game Engine Architecture · ${e.paginas}</span></summary><p>${fmt(e.resumo)}</p><a href="/livros/engine#${e.id}">${l('Read chapter & sections', 'Ler capítulo e seções')}</a></details>`).join('')}
+    ${extras.map(({ b, c }) => `<details><summary>${capPref} ${c.num} · ${c.pt} <span>${b.livro.titulo} · ${c.paginas}</span></summary><p>${fmt(c.resumo)}</p><a href="/${b.rota}#${c.id}">${l('Read chapter & sections', 'Ler capítulo e seções')}</a></details>`).join('')}
   </section>`;
 }
 
@@ -189,11 +379,12 @@ ${conteudo}
 <script src="/comum.js"></script><script type="module" src="/livros-busca.js"></script></body></html>`;
 }
 
-// 1. Unified Books Hub (/livros and /pt/livros) covering all 4 books in the library + 6 engineering tracks + 36 searchable chapters.
+// 1. Unified Books Hub (/livros and /pt/livros) covering all 9 classic books + 9 tracks + 75 searchable chapters.
 export function paginaLivros(estilo) {
   const todos = [
     ...PADROES.map(p => ({
       livro: 'padroes',
+      sigla: 'GPP',
       rota: `/livros/padroes#${p.id}`,
       num: p.num,
       parte: PARTES_PADROES[p.parte],
@@ -204,30 +395,35 @@ export function paginaLivros(estilo) {
       trilhas: TRILHAS.filter(t => t.padroes.includes(p.id)).map(t => t.id).join(' '),
       busca: [p.pt, p.en, p.foco, p.intencao, p.busca, PARTES_PADROES[p.parte], 'gpp nystrom patterns padroes'].join(' '),
     })),
-    ...ENGINE.map(e => ({
-      livro: 'engine',
-      rota: `/livros/engine#${e.id}`,
-      num: e.num,
-      parte: PARTES_ENGINE[e.parte],
-      paginas: e.paginas,
-      pt: e.pt,
-      en: e.en,
-      resumo: e.resumo,
-      trilhas: TRILHAS.filter(t => t.engine.includes(e.id)).map(t => t.id).join(' '),
-      busca: [e.pt, e.en, e.foco, e.resumo, e.busca, PARTES_ENGINE[e.parte], e.secoes.map(s => s[1]).join(' '), 'gea gregory engine'].join(' '),
-    })),
+    ...LIVROS_ESTRUTURADOS.flatMap(b => b.caps.map(c => ({
+      livro: b.id,
+      sigla: b.sigla,
+      rota: `/${b.rota}#${c.id}`,
+      num: c.num,
+      parte: b.partes[c.parte],
+      paginas: c.paginas,
+      pt: c.pt,
+      en: c.en,
+      resumo: c.resumo,
+      trilhas: TRILHAS.filter(t =>
+        (b.id === 'engine' && t.engine.includes(c.id))
+        || (t.extras || []).some(([bk, cid]) => bk === b.id && cid === c.id)
+      ).map(t => t.id).join(' '),
+      busca: [c.pt, c.en, c.foco, c.resumo, c.busca, b.partes[c.parte], c.secoes.map(s => s[1]).join(' '), b.chavesExtra].join(' '),
+    }))),
   ];
 
   const trilhasOpcoes = Object.fromEntries(TRILHAS.map(t => [t.id, t.titulo]));
+  const totalCaps = todos.length;
   const conteudo = `
   ${voltar('/', l('Library', 'Biblioteca'))}
-  <h1>${l('Books, architecture & patterns', 'Livros, arquitetura e padrões')}</h1>
+  <h1>${l('9 classic game development books', '9 livros clássicos de desenvolvimento de jogos')}</h1>
   <p class="intro-livros">${l(
-    `Every chapter from <strong>${LIVRO_PADROES.titulo}</strong> (${PADROES.length} chapters) and <strong>${LIVRO_ENGINE.titulo}</strong> (${ENGINE.length} chapters), organized by book, subsystem and real engineering problem — alongside the interactive Game Design book studies.`,
-    `Todo o conteúdo estruturado de <strong>${LIVRO_PADROES.titulo}</strong> (${PADROES.length} capítulos) e <strong>${LIVRO_ENGINE.titulo}</strong> (${ENGINE.length} capítulos), organizado por livro, subsistema e problema prático — ao lado dos estudos interativos de Game Design.`
+    `Every major game-dev craft pillar in one structured workbench — <strong>7 full book guides (${totalCaps} deep-dive chapters, 26 comparison tables, 62 inline SVGs)</strong> covering engine architecture, programming patterns, UX/UI, design theory, narrative design, game writing and interactive storytelling, plus <strong>2 playable game-design books (31 interactive chapters)</strong> and <strong>${SKILLS_DADOS.length} installable Agent Skills</strong>.`,
+    `Todos os pilares do desenvolvimento de jogos em uma bancada estruturada — <strong>7 guias completos de livros (${totalCaps} capítulos aprofundados, 26 tabelas comparativas, 62 diagramas SVG)</strong> cobrindo arquitetura de engines, padrões, UX/UI, teoria de design, narrative design, game writing e storytelling interativo, mais <strong>2 livros jogáveis de game design (31 capítulos interativos)</strong> e <strong>${SKILLS_DADOS.length} Agent Skills instaláveis</strong>.`
   )}</p>
 
-  <h2 class="livros-secao-titulo">${l('Engine & programming architecture', 'Arquitetura de motores e padrões')}</h2>
+  <h2 class="livros-secao-titulo">${l('1. Engine & code architecture', '1. Arquitetura de motores e código')}</h2>
   ${diagramaLivro('hub-livros', isPt())}
   <div class="livros-grade livros-grade-3 livros-destaque">
     <a class="livro-cartao" href="/livros/padroes">
@@ -245,30 +441,65 @@ export function paginaLivros(estilo) {
     <a class="livro-cartao" href="/skills">
       <span class="livro-tag">${l(`AI Agents · ${SKILLS_DADOS.length} SKILL.md files`, `Agentes IA · ${SKILLS_DADOS.length} arquivos SKILL.md`)}</span>
       <strong>${l('Shareable Agent Skills', 'Agent Skills Compartilháveis')}</strong>
-      <span class="mu">${l('Every chapter packaged in agentskills.io format with triggers, gotchas, validation gates, SVG diagrams & llms.txt.', 'Cada capítulo empacotado no padrão agentskills.io com gatilhos, armadilhas, portões de validação, diagramas SVG e llms.txt.')}</span>
+      <span class="mu">${l('All 7 structured books distilled into agentskills.io skills with triggers, gotchas, measurable gates, 62 SVGs & llms.txt.', 'Todos os 7 livros estruturados destilados em skills agentskills.io com gatilhos, armadilhas, métricas, 62 SVGs e llms.txt.')}</span>
       <span class="livro-cta">${l(`Browse & download ${SKILLS_DADOS.length} skills →`, `Explorar e baixar ${SKILLS_DADOS.length} skills →`)}</span>
     </a>
   </div>
 
-  <h2 class="livros-secao-titulo">${l('Game design & game feel (interactive chapters)', 'Game design e game feel (capítulos interativos)')}</h2>
+  <h2 class="livros-secao-titulo">${l('2. Game design, systems, feel & UX/UI', '2. Game design, sistemas, feel e UX/UI')}</h2>
   <div class="livros-grade">
-    ${livrosDesign.map(b => `<a class="livro-cartao" href="/design#${b.id}">
-      <span class="livro-tag">${b.capitulos.length} ${l('playable chapters', 'capítulos jogáveis')}</span>
+    <a class="livro-cartao" href="/livros/ux-ui">
+      <span class="livro-tag">${l(`Book 3 · ${CAPS_UX.length} modules (11 ch.) · 2025`, `Livro 3 · ${CAPS_UX.length} módulos (11 caps.) · 2025`)}</span>
+      <strong>${LIVRO_UX.titulo}</strong>
+      <span class="mu">${LIVRO_UX.autor} · ${l('Cognitive UX laws, Gestalt perception, diegetic/spatial HUDs, focus systems, WCAG accessibility & playtesting.', 'Leis cognitivas de UX, Gestalt, HUD diegético/espacial, foco, acessibilidade WCAG e playtesting.')}</span>
+      <span class="livro-cta">${l(`Open ${CAPS_UX.length} UX/UI modules →`, `Abrir ${CAPS_UX.length} módulos de UX/UI →`)}</span>
+    </a>
+    <a class="livro-cartao" href="/livros/teoria">
+      <span class="livro-tag">${l(`Book 4 · ${CAPS_TEORIA.length} chapters · Systems Philosophy`, `Livro 4 · ${CAPS_TEORIA.length} capítulos · Teoria de Sistemas`)}</span>
+      <strong>${LIVRO_TEORIA.titulo}</strong>
+      <span class="mu">${LIVRO_TEORIA.autor} · ${l('Interactive taxonomy, core mechanisms, rule elegance, input vs. output randomness, invisible onboarding & genre critiques.', 'Taxonomia interativa, mecanismo central, elegância, aleatoriedade de entrada vs. saída, ensino invisível e críticas de gênero.')}</span>
+      <span class="livro-cta">${l(`Open all ${CAPS_TEORIA.length} chapters →`, `Abrir todos os ${CAPS_TEORIA.length} capítulos →`)}</span>
+    </a>
+    ${livrosDesign.map((b, i) => `<a class="livro-cartao" href="/design#${b.id}">
+      <span class="livro-tag">${l(`Book ${i + 5} · ${b.capitulos.length} playable chapters`, `Livro ${i + 5} · ${b.capitulos.length} capítulos jogáveis`)}</span>
       <strong>${b.nome}</strong>
       <span class="mu">${b.autor} · ${b.resumo}</span>
-      <span class="livro-cta">${l('Open chapter index →', 'Abrir índice de capítulos →')}</span>
+      <span class="livro-cta">${l('Open interactive chapter index →', 'Abrir índice interativo →')}</span>
     </a>`).join('')}
   </div>
 
+  <h2 class="livros-secao-titulo">${l('3. Narrative design, game writing & interactive storytelling', '3. Narrative design, escrita de jogos e storytelling interativo')}</h2>
+  <div class="livros-grade livros-grade-3">
+    <a class="livro-cartao" href="/livros/narrativa">
+      <span class="livro-tag">${l(`Book 7 · ${CAPS_NARRATIVA.length} chapters · Production Craft`, `Livro 7 · ${CAPS_NARRATIVA.length} capítulos · Produção`)}</span>
+      <strong>${LIVRO_NARRATIVA.titulo}</strong>
+      <span class="mu">${LIVRO_NARRATIVA.autor} · ${l('Narrative pillars, play-don-t-tell, story bibles, iceberg worldbuilding, Hub-and-Spoke dialogues, cutscenes & fixes.', 'Pilares narrativos, jogue-não-conte, bíblias, iceberg de mundo, diálogos Hub-and-Spoke, cutscenes e revisão.')}</span>
+      <span class="livro-cta">${l(`Open all ${CAPS_NARRATIVA.length} chapters →`, `Abrir todos os ${CAPS_NARRATIVA.length} capítulos →`)}</span>
+    </a>
+    <a class="livro-cartao" href="/livros/escrita">
+      <span class="livro-tag">${l(`Book 8 · ${CAPS_ESCRITA.length} modules (18 ch.) · 2nd Ed.`, `Livro 8 · ${CAPS_ESCRITA.length} módulos (18 caps.) · 2ª Ed.`)}</span>
+      <strong>${LIVRO_ESCRITA.titulo}</strong>
+      <span class="mu">${LIVRO_ESCRITA.autor} · ${l('Golden Path, localization traps, VO directing, criteria dialogue engines, cities that tell stories & the player mask.', 'Golden Path, armadilhas de localização, direção de VO, motores de diálogo, cidades narrativas e máscara do jogador.')}</span>
+      <span class="livro-cta">${l(`Open ${CAPS_ESCRITA.length} writing modules →`, `Abrir ${CAPS_ESCRITA.length} módulos de escrita →`)}</span>
+    </a>
+    <a class="livro-cartao" href="/livros/storytelling">
+      <span class="livro-tag">${l(`Book 9 · ${CAPS_STORYTELLING.length} modules (14 ch.) · 529 pp.`, `Livro 9 · ${CAPS_STORYTELLING.length} módulos (14 caps.) · 529 p.`)}</span>
+      <strong>${LIVRO_STORYTELLING.titulo}</strong>
+      <span class="mu">${LIVRO_STORYTELLING.autor} · ${l('Character masks & arcs, plot craft, game rules vs. story, branching/foldback, interactive pitfalls & story environments.', 'Máscaras e arcos, trama, regras vs. história, ramificação/foldback, armadilhas interativas e story environments.')}</span>
+      <span class="livro-cta">${l(`Open ${CAPS_STORYTELLING.length} storytelling modules →`, `Abrir ${CAPS_STORYTELLING.length} módulos de storytelling →`)}</span>
+    </a>
+  </div>
+
   <section id="trilhas" class="trilhas-bloco">
-    <h2>${l('Start from the engineering problem', 'Comece pelo problema que você quer resolver')}</h2>
+    <h2>${l(`Start from the problem you want to solve (${TRILHAS.length} tracks)`, `Comece pelo problema que você quer resolver (${TRILHAS.length} trilhas)`)}</h2>
     <div class="trilhas-grade">
       ${TRILHAS.map(t => `<article class="trilha" id="trilha-${t.id}">
         <h3>${t.titulo}</h3>
         <p class="mu">${t.resumo}</p>
         <div class="trilha-links">
-          <span class="trilha-rotulo">${l('Patterns (GPP)', 'Padrões (GPP)')}</span><div>${linksPadroes(t.padroes)}</div>
-          <span class="trilha-rotulo">Engine (GEA)</span><div>${linksEngine(t.engine)}</div>
+          ${t.padroes.length ? `<span class="trilha-rotulo">${l('Patterns (GPP)', 'Padrões (GPP)')}</span><div>${linksPadroes(t.padroes)}</div>` : ''}
+          ${t.engine.length ? `<span class="trilha-rotulo">Engine (GEA)</span><div>${linksEngine(t.engine)}</div>` : ''}
+          ${t.extras?.length ? `<span class="trilha-rotulo">${l('UX, Design & Narrative books', 'Livros de UX, Design e Narrativa')}</span><div>${linksExtras(t.extras)}</div>` : ''}
           <span class="trilha-rotulo">${l('Visuals & glossary', 'Visual e glossário')}</span><div>${linksFichas(t.fichas)}${linksTermos(t.termos)}</div>
         </div>
         <a class="atalho-prompt" href="/prompts#${t.prompt}">${l('Build prompt', 'Montar prompt')} · ${nomePrompt(t.prompt)} →</a>
@@ -277,23 +508,28 @@ export function paginaLivros(estilo) {
   </section>
 
   <section id="catalogo-livros" class="catalogo-livros">
-    <h2>${l(`Search all ${todos.length} engineering chapters`, `Buscar em todos os ${todos.length} capítulos`)}</h2>
+    <h2>${l(`Search all ${totalCaps} structured book chapters`, `Buscar em todos os ${totalCaps} capítulos estruturados`)}</h2>
     <div class="filtros livros-filtros">
-      ${campoBusca(l('Pattern, subsystem, acronym or symptom (e.g. SoA, ASTC, BVH, pool, streaming)', 'Padrão, subsistema, sigla ou sintoma (ex.: SoA, ASTC, BVH, pool, streaming)'))}
+      ${campoBusca(l('Pattern, subsystem, UX law, narrative tool or symptom (e.g. SoA, ASTC, Gestalt, foldback, barks)', 'Padrão, subsistema, lei de UX, ferramenta narrativa ou sintoma (ex.: SoA, ASTC, Gestalt, foldback, barks)'))}
       <select disabled id="livro" aria-label="${l('Book', 'Livro')}">
-        <option value="">${l('Both engineering books', 'Os dois livros')}</option>
-        <option value="padroes">Game Programming Patterns (20)</option>
-        <option value="engine">Game Engine Architecture (16)</option>
+        <option value="">${l(`All 7 structured books (${totalCaps})`, `Todos os 7 livros (${totalCaps})`)}</option>
+        <option value="padroes">Game Programming Patterns (${PADROES.length})</option>
+        <option value="engine">Game Engine Architecture (${ENGINE.length})</option>
+        <option value="ux-ui">Pocket Mentor UX UI (${CAPS_UX.length})</option>
+        <option value="teoria">Game Design Theory (${CAPS_TEORIA.length})</option>
+        <option value="narrativa">Game Narrative Toolbox (${CAPS_NARRATIVA.length})</option>
+        <option value="escrita">Game Writing 2nd Ed. (${CAPS_ESCRITA.length})</option>
+        <option value="storytelling">Interactive Storytelling (${CAPS_STORYTELLING.length})</option>
       </select>
       <select disabled id="trilha" aria-label="${l('Study track', 'Trilha de estudo')}">
-        <option value="">${l('All tracks', 'Todas as trilhas')}</option>
+        <option value="">${l(`All ${TRILHAS.length} tracks`, `Todas as ${TRILHAS.length} trilhas`)}</option>
         ${opcoes(trilhasOpcoes)}
       </select>
     </div>
-    <div class="resultado"><span id="contador" role="status">${todos.length} ${l('chapters', 'capítulos')}</span>${limparBtn}</div>
+    <div class="resultado"><span id="contador" role="status">${totalCaps} ${l('chapters', 'capítulos')}</span>${limparBtn}</div>
     <div class="lista-capitulos">
       ${todos.map(item => `<a class="cap-linha" href="${item.rota}" data-livro="${item.livro}" data-trilhas="${item.trilhas}" data-chaves="${esc(item.busca)}">
-        <span class="cap-meta"><span class="pe g">${item.livro === 'padroes' ? 'GPP' : 'GEA'} ${capPref} ${item.num}</span> <span class="mu">${item.parte} · ${item.paginas}</span></span>
+        <span class="cap-meta"><span class="pe g">${item.sigla} ${capPref} ${item.num}</span> <span class="mu">${item.parte} · ${item.paginas}</span></span>
         <strong>${item.pt}</strong>
         <span class="cap-en">${item.en}</span>
         <span class="cap-resumo">${fmt(item.resumo)}</span>
@@ -303,10 +539,10 @@ export function paginaLivros(estilo) {
 
   return shellPagina({
     rota: 'livros',
-    titulo: l('Books, architecture & patterns', 'Livros, arquitetura e padrões'),
+    titulo: l('9 Classic Game Dev Books · Architecture, UX, Design & Narrative', '9 Livros Clássicos de Jogos · Arquitetura, UX, Design e Narrativa'),
     descricao: l(
-      'Structured reference of all 20 chapters of Game Programming Patterns and 16 chapters of Game Engine Architecture, connected to visual techniques and interactive labs.',
-      'Guia completo em português dos 20 capítulos de Game Programming Patterns e dos 16 capítulos de Game Engine Architecture, conectados às técnicas visuais e ao laboratório.'
+      `Structured reference of ${totalCaps} chapters across 7 classic books (GPP, GEA, Brewer UX/UI, Burgun Design Theory, Narrative Toolbox, Game Writing, Interactive Storytelling) plus 31 playable game design chapters and ${SKILLS_DADOS.length} Agent Skills.`,
+      `Guia estruturado de ${totalCaps} capítulos em 7 livros clássicos (GPP, GEA, Brewer UX/UI, Burgun Teoria, Narrative Toolbox, Game Writing, Interactive Storytelling), mais 31 capítulos jogáveis de design e ${SKILLS_DADOS.length} Agent Skills.`
     ),
     estilo,
     classe: 'livros-hub',
@@ -354,7 +590,7 @@ export function paginaPadroes(estilo) {
   </details>`;
 
   const conteudo = `
-  <nav class="voltar">${voltar('/livros', l('Books & architecture', 'Livros e arquitetura'))}<a class="topo" href="/livros/engine">Game Engine Architecture (16 ${l('ch.', 'caps.')}) →</a></nav>
+  <nav class="voltar">${voltar('/livros', l('All 9 books', 'Todos os 9 livros'))}<a class="topo" href="/livros/engine">Game Engine Architecture (16 ${l('ch.', 'caps.')}) →</a></nav>
   <h1>${LIVRO_PADROES.titulo}</h1>
   <p class="mu">${LIVRO_PADROES.autor} · ${LIVRO_PADROES.edicao} · <a href="${LIVRO_PADROES.url}" target="_blank" rel="noopener">${l('Original web book ↗', 'Versão web original ↗')}</a></p>
   <div class="filtros livros-leitor-filtros">
@@ -387,30 +623,33 @@ export function paginaPadroes(estilo) {
   });
 }
 
-// 3. Game Engine Architecture reader (/livros/engine and /pt/livros/engine)
-export function paginaEngine(estilo) {
-  const bloco = c => `<details id="${c.id}" data-parte="${c.parte}" data-chaves="${esc([c.pt, c.en, c.foco, c.busca, PARTES_ENGINE[c.parte]].join(' '))}">
+// 3. Reusable deep-dive book reader used for GEA, UX/UI, Game Design Theory, Narrative Toolbox, Game Writing & Interactive Storytelling.
+function paginaLivroEstruturado(spec, estilo) {
+  const { id: bookId, rota, livro, partes, caps, proxRota, proxRotulo, placeholder, desc } = spec;
+  const numPartes = Object.keys(partes).length;
+  const bloco = c => `<details id="${c.id}" data-parte="${c.parte}" data-chaves="${esc([c.pt, c.en, c.foco, c.busca, partes[c.parte]].join(' '))}">
     <summary><strong>${capPref} ${c.num} · ${c.pt}</strong> <span>${c.en} · ${c.paginas}</span></summary>
     <div class="conceito livro-conceito">
-      <p class="livro-meta"><span class="pe g">${PARTES_ENGINE[c.parte]}</span> <span class="pe">${c.foco}</span> <span class="mu">${c.paginas}</span></p>
-      ${skillBar('engine', c.id)}
+      <p class="livro-meta"><span class="pe g">${partes[c.parte]}</span> <span class="pe">${c.foco}</span> <span class="mu">${c.paginas}</span></p>
+      ${skillBar(bookId, c.id)}
       <p class="intencao">${fmt(c.resumo)}</p>
-      <h3>${l('Visual subsystem diagram', 'Diagrama visual do subsistema')}</h3>
+      <h3>${l('Visual concept diagram', 'Diagrama visual do conceito')}</h3>
       ${diagramaLivro(c.id, isPt())}
       <h3>${l('Section map & core concepts', 'Mapa das seções e conceitos-chave')}</h3>
-      <dl class="secoes-livro">${c.secoes.map(([num, tit, desc]) => `<dt><code>${num}</code> ${fmt(tit)}</dt><dd>${fmt(desc)}</dd>`).join('')}</dl>
-      <h3>${l('Subsystem architecture & flow', 'Arquitetura e fluxo do subsistema')}</h3>
+      <dl class="secoes-livro">${c.secoes.map(([num, tit, d]) => `<dt><code>${num}</code> ${fmt(tit)}</dt><dd>${fmt(d)}</dd>`).join('')}</dl>
+      <h3>${l('Architecture & operational flow', 'Arquitetura e fluxo prático')}</h3>
       <pre class="esquema"><code>${esc(c.arquitetura)}</code></pre>
-      <h3>${l('Production architecture decisions', 'Decisões arquiteturais de produção')}</h3>
+      <h3>${l('Production design & engineering decisions', 'Decisões práticas de produção')}</h3>
       <dl class="decisoes">${c.decisoes.map(([q, r]) => `<dt>${fmt(q)}</dt><dd>${fmt(r)}</dd>`).join('')}</dl>
       ${renderTabela(c.tabela)}
       <h3>${l('Classic production pitfalls', 'Armadilhas clássicas em produção')}</h3>
       <p>${fmt(c.armadilhas)}</p>
       <h3>${l('Connections in the library', 'Conexões na biblioteca')}</h3>
       <div class="conexoes-livro">
-        ${c.padroes.length ? `<div><span class="trilha-rotulo">Game Programming Patterns</span>${linksPadroes(c.padroes)}</div>` : ''}
-        ${c.fichas.length ? `<div><span class="trilha-rotulo">${l('Visual techniques', 'Técnicas visuais')}</span>${linksFichas(c.fichas)}</div>` : ''}
-        ${c.termos.length ? `<div><span class="trilha-rotulo">${l('Glossary experiments', 'Experimentos do glossário')}</span>${linksTermos(c.termos)}</div>` : ''}
+        ${c.padroes?.length ? `<div><span class="trilha-rotulo">Game Programming Patterns</span>${linksPadroes(c.padroes)}</div>` : ''}
+        ${c.engine?.length ? `<div><span class="trilha-rotulo">Game Engine Architecture</span>${linksEngine(c.engine)}</div>` : ''}
+        ${c.fichas?.length ? `<div><span class="trilha-rotulo">${l('Visual techniques', 'Técnicas visuais')}</span>${linksFichas(c.fichas)}</div>` : ''}
+        ${c.termos?.length ? `<div><span class="trilha-rotulo">${l('Glossary experiments', 'Experimentos do glossário')}</span>${linksTermos(c.termos)}</div>` : ''}
       </div>
       <div class="referencia">
         <a href="/prompts#${c.prompt}">${l('Build prompt', 'Montar prompt')} · ${nomePrompt(c.prompt)} →</a>
@@ -420,35 +659,39 @@ export function paginaEngine(estilo) {
   </details>`;
 
   const conteudo = `
-  <nav class="voltar">${voltar('/livros', l('Books & architecture', 'Livros e arquitetura'))}<a class="topo" href="/livros/padroes">Game Programming Patterns (20 ${l('ch.', 'caps.')}) →</a></nav>
-  <h1>${LIVRO_ENGINE.titulo}</h1>
-  <p class="mu">${LIVRO_ENGINE.autor} · ${LIVRO_ENGINE.edicao} · <a href="${LIVRO_ENGINE.url}" target="_blank" rel="noopener">${l('Official book site ↗', 'Site oficial do livro ↗')}</a></p>
+  <nav class="voltar">${voltar('/livros', l('All 9 books', 'Todos os 9 livros'))}<a class="topo" href="${proxRota}">${proxRotulo}</a></nav>
+  <h1>${livro.titulo}</h1>
+  <p class="mu">${livro.autor} · ${livro.edicao} · <a href="${livro.url}" target="_blank" rel="noopener">${l('Publisher / book page ↗', 'Página do livro ↗')}</a></p>
   <div class="filtros livros-leitor-filtros">
-    ${campoBusca(l('Subsystem, section or term (e.g. allocator, ASTC, Job System, Early-Z, BVH, Handle)', 'Subsistema, seção ou termo (ex.: allocator, ASTC, Job System, Early-Z, BVH, Handle)'))}
+    ${campoBusca(placeholder)}
     <select disabled id="parte" aria-label="${l('Book part', 'Parte do livro')}">
-      <option value="">${l('All 5 parts', 'Todas as 5 partes')}</option>
-      ${opcoes(PARTES_ENGINE)}
+      <option value="">${l(`All ${numPartes} parts`, `Todas as ${numPartes} partes`)}</option>
+      ${opcoes(partes)}
     </select>
   </div>
-  <div class="resultado"><span id="contador" role="status">${ENGINE.length} ${l('chapters', 'capítulos')}</span>${limparBtn}</div>
+  <div class="resultado"><span id="contador" role="status">${caps.length} ${l('chapters', 'capítulos')}</span>${limparBtn}</div>
   <div class="bancada">
     <nav class="indice" aria-label="${l('Chapter index', 'Índice dos capítulos')}"></nav>
     <div class="verbetes">
       <div id="correspondencias"></div>
-      ${Object.entries(PARTES_ENGINE).map(([k, titulo]) => `<section><h2>${titulo}</h2>${ENGINE.filter(c => c.parte === k).map(bloco).join('')}</section>`).join('')}
+      ${Object.entries(partes).map(([k, titulo]) => `<section><h2>${titulo}</h2>${caps.filter(c => c.parte === k).map(bloco).join('')}</section>`).join('')}
     </div>
   </div>`;
 
   return shellPagina({
-    rota: 'livros/engine',
-    titulo: `Game Engine Architecture · 16 ${l('chapters', 'capítulos')}`,
-    descricao: l(
-      'All 16 chapters and core sections of Game Engine Architecture 2nd Edition (Jason Gregory) with subsystem diagrams, trade-offs and technical cross-links.',
-      'Todos os 16 capítulos e seções críticas de Game Engine Architecture 2ª Edição (Jason Gregory) detalhados em português com diagramas, trade-offs e conexões práticas.'
-    ),
+    rota,
+    titulo: `${livro.titulo} · ${caps.length} ${l('chapters', 'capítulos')}`,
+    descricao: desc,
     estilo,
     classe: 'glossario livro-leitor',
     conteudo,
     ativa: '/livros',
   });
 }
+
+export const paginaEngine = estilo => paginaLivroEstruturado(EXTRA_MAP['engine'], estilo);
+export const paginaUxUi = estilo => paginaLivroEstruturado(EXTRA_MAP['ux-ui'], estilo);
+export const paginaTeoria = estilo => paginaLivroEstruturado(EXTRA_MAP['teoria'], estilo);
+export const paginaNarrativa = estilo => paginaLivroEstruturado(EXTRA_MAP['narrativa'], estilo);
+export const paginaEscrita = estilo => paginaLivroEstruturado(EXTRA_MAP['escrita'], estilo);
+export const paginaStorytelling = estilo => paginaLivroEstruturado(EXTRA_MAP['storytelling'], estilo);

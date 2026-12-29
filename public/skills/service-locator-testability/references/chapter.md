@@ -1,6 +1,6 @@
 # Ch. 16: Service Locator
 
-- **Book:** Game Programming Patterns — Robert Nystrom
+- **Book:** Game Programming Patterns (Robert Nystrom)
 - **Part:** V · Decoupling Patterns
 - **Pages:** pp. 259-273
 - **Focus:** Decoupling

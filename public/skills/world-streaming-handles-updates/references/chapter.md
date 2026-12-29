@@ -1,6 +1,6 @@
 # Ch. 15: World Streaming, Handles, Saves, Phased Updates & Scripting
 
-- **Book:** Game Engine Architecture (2nd ed.) — Jason Gregory
+- **Book:** Game Engine Architecture, 2nd Ed. (Jason Gregory)
 - **Part:** IV · Gameplay
 - **Pages:** pp. 869-978
 - **Focus:** Scale & Streaming
@@ -49,7 +49,7 @@ Encapsulated events with variant/key-value arguments, **Chains of Responsibility
 
 Contrasts data-definition vs. runtime scripting (Lua, UnrealScript, QuakeC, Python, Pawn), **Native <-> Script binding**, **scripted FSMs**, **coroutines / yielding scripts** across frames without stalling the loop, and top-level game-flow state machines.
 
-## Architecture & data flow
+## Architecture & workflow
 
 ```text
 Seamless World Streaming:
@@ -62,7 +62,7 @@ Seamless World Streaming:
   Phased + Bucketed Update: [Vehicles/Parents] ─> [Passengers/Attachments] ─> [Camera] (0 one-frame lag!)
 ```
 
-## Key engineering decisions
+## Key production decisions
 
 ### Why use Handles in streamed worlds?
 

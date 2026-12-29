@@ -22,7 +22,12 @@ export const situacoes={
   'texturas-gpu':['Hardware-compressed GPU textures (ASTC/KTX2)','splat','otimizar'],
   'job-system':['Split chunk generation and decode into parallel jobs','clipmap','otimizar'],
   handles:['Safe generational Handles for streamed worlds','clipmap','corrigir'],
-  desacoplar:['Decouple entities with Component, Type Object & FSM','gramatica','adicionar']
+  desacoplar:['Decouple entities with Component, Type Object & FSM','gramatica','adicionar'],
+  'ux-hud':['Diegetic/spatial HUD, menu focus & UFOV','blur','adicionar'],
+  acessibilidade:['WCAG contrast, captions, remapping & colorblind safety','cor','adicionar'],
+  'elegancia-regras':['Core mechanism, real decisions & input randomness','wfc','otimizar'],
+  'dialogo-arvore':['Hub-and-Spoke dialogue tree, barks & criteria rules','gramatica','adicionar'],
+  'narrativa-ambiente':['Environmental storytelling through world & city props','interior','adicionar']
 };
 export const roteiros={};
 function plano(id,grupo,alvo,adicionar,corrigir,otimizar,preservar,teste){
@@ -430,6 +435,31 @@ plano('desacoplar','logica','modular entities with Component, Type Object and FS
   'Remove conflicting boolean flags and hidden Singletons by passing dependencies explicitly for isolated tests and clean reloads.',
   'Group updates by domain in Batched Updates to preserve CPU cache locality alongside clean decoupling.',
   'all current behaviors and easy data-only expansion','add one new family purely in data and reload the scene twice with zero leaked state');
+plano('ux-hud','tela','clear HUD, consistent gamepad/keyboard focus and visual hierarchy (UFOV)',
+  'Classify every HUD element (diegetic, spatial, meta or non-diegetic), anchor critical alerts inside the useful field of view (UFOV) and centralize navigation in a Focus Manager.',
+  'Fix lost focus when closing modals, safe-zone clipping across 16:9/ultrawide/mobile screens and indicators placed outside the player attention cone.',
+  'Batch HUD widgets into a shared atlas, refresh bars only on dirty flags and hide idle widgets outside combat to lower overdraw and cognitive load.',
+  'readability in motion and instant gamepad, keyboard and touch access','navigate every menu with D-pad/keyboard only and inspect safe zones on 16:9, 21:9 and portrait phones');
+plano('acessibilidade','tela','accessible UI with WCAG contrast, captions, remapping and colorblind-safe signals',
+  'Enforce at least 4.5:1 contrast for text and 3:1 for icons, pair every color cue with a shape or pattern, add text scaling, backed captions and full input remapping.',
+  'Inspect the scene under protanopia, deuteranopia and grayscale filters to fix color-only cues or small labels missing contrast backdrops.',
+  'Drive colorblind filters and text scaling via lightweight tokens or uniforms without duplicating layouts or allocating extra materials per frame.',
+  'art direction, HUD crispness and input latency','run grayscale and colorblind checks, verify captions over bright skies and remap primary actions');
+plano('elegancia-regras','logica','lean rules around one core mechanism with meaningful decisions and input randomness',
+  'Define one high-leverage core mechanism, replace output randomness (post-choice dice rolls) with input randomness (visible state before choosing) and cut secondary rules.',
+  'Audit dominant strategies, degenerate loops or solvable puzzle traps and tune costs/constraints until at least two distinct playstyles compete.',
+  'Measure decision depth per rule (elegance = emergent complexity / rule count), delete edge-case rules and teach mechanics through level-1 affordances instead of text walls.',
+  'clarity of the core goal and fair player agency','play 10 quick runs trying to force one strategy and watch a new player start without a manual');
+plano('dialogo-arvore','logica','Hub-and-Spoke dialogue trees, context-aware barks and localizable string IDs',
+  'Store dialogue graphs as data with stable string IDs (zero hardcoded text), use Hub-and-Spoke structure with state memory and drive barks via criteria rules and cooldowns.',
+  'Fix dead-end nodes, rapid bark repetition and lines too long to read in combat; validate state flags and missing-locale fallbacks.',
+  'Evaluate bark rules in batches with category cooldowns and index lines by event/speaker for O(1) lookup without per-frame string allocations.',
+  'each character distinct voice and tight sync between captions, voice audio and world state','play through multiple branches, trigger 5 rapid events to verify cooldowns and expand text by 35% for localization checks');
+plano('narrativa-ambiente','mapa','layered environmental storytelling (architecture, wear cues and micro-vignettes)',
+  'Stage the level in three narrative layers — macro (architecture/layout), meso (wear, signage and usage) and micro (left-behind props and vignettes) — tied to the district history.',
+  'Fix scale contradictions, spotless textures in abandoned zones and unmotivated decorative props that break neighborhood believability.',
+  'Reuse storytelling props via instancing/flyweight with per-instance tint and concentrate micro details along player sightlines while keeping clean silhouettes afar.',
+  'navigation sightlines, clean collision and sector draw-call budgets','walk the area with all dialogue and HUD muted and ask a tester to describe who lived there and what happened');
 
 // Guidance per engine, in this order: world, objects, surface, light, image and gameplay.
 const ferramentas={

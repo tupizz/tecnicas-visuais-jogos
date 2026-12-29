@@ -1,6 +1,6 @@
 # Ch. 8: Double Buffer
 
-- **Book:** Game Programming Patterns — Robert Nystrom
+- **Book:** Game Programming Patterns (Robert Nystrom)
 - **Part:** III · Sequencing Patterns
 - **Pages:** pp. 117-132
 - **Focus:** Sequencing & Render

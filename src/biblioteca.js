@@ -1,6 +1,7 @@
 import {
   l,termos,outroTermo,cenas,TECNICAS,CATEGORIAS,PESOS,outraFicha,outrosUsos,
-  LIVRO_PADROES,PADROES,LIVRO_ENGINE,ENGINE
+  LIVRO_PADROES,PADROES,LIVRO_ENGINE,ENGINE,
+  LIVRO_UX,CAPS_UX,LIVRO_TEORIA,CAPS_TEORIA,LIVRO_NARRATIVA,CAPS_NARRATIVA,LIVRO_ESCRITA,CAPS_ESCRITA,LIVRO_STORYTELLING,CAPS_STORYTELLING
 } from './textos.js';
 import {praticas} from './design/praticas.js';
 import {cap,leitura,livros} from './design/leitura.js';
@@ -31,7 +32,7 @@ export const bancadaAtalhos=`<section class="bancada-atalhos" aria-label="${l('C
   </a>
   <a class="atalho-ferramenta destaque" href="/skills">
     <span class="atalho-ic">${icon('skills')}</span>
-    <div><strong>${l('44 Agent Skills','44 Agent Skills')}</strong><span>${l('Build a 1-command SKILL.md pack for your AI agent','Monte um pacote SKILL.md em 1 comando para sua IA')}</span></div>
+    <div><strong>${l('60 Agent Skills','60 Agent Skills')}</strong><span>${l('Build a 1-command SKILL.md pack from 7 books','Monte um pacote SKILL.md em 1 comando de 7 livros')}</span></div>
   </a>
   <a class="atalho-ferramenta" href="/#laboratorio">
     <span class="atalho-ic">${icon('lab')}</span>
@@ -49,8 +50,8 @@ export const categoriasBarra=`<div class="cat-pilulas" role="group" aria-label="
 export const problemas=`<section class="problemas"><h2>${l('What’s going wrong?','O que está dando errado?')}</h2><div class="dupla">
   ${destaques.map(([id,url,nome,acao])=>`<a href="/${url}">${['sombra','vento'].includes(id)?`<img class="arte" width="80" height="56" src="/thumb/${id}-com.webp" alt="">`:arte(id)}<span><strong>${nome}</strong>${acao}</span>${icon('next')}</a>`).join('')}
 </div></section>`;
-export const livrosEngenharia=`<section class="livros-home" aria-label="${l('Architecture, engineering books & AI skills','Livros de arquitetura e Agent Skills')}">
-  <div class="livros-topo"><h2>${l('Engineering books & AI Agent Skills','Livros de engenharia e Agent Skills')}</h2><a href="/livros">${l('All 4 books & tracks →','Todos os 4 livros e trilhas →')}</a></div>
+export const livrosEngenharia=`<section class="livros-home" aria-label="${l('9 classic game dev books & 60 AI Agent Skills','9 livros clássicos de jogos e 60 Agent Skills')}">
+  <div class="livros-topo"><h2>${l('9 classic books & 60 AI Agent Skills','9 livros clássicos e 60 Agent Skills')}</h2><a href="/livros">${l('All 9 books & 9 tracks →','Todos os 9 livros e 9 trilhas →')}</a></div>
   <div class="livros-grade livros-grade-3">
     <a class="livro-cartao" href="/livros/padroes">
       <span class="livro-tag">${l('20 chapters · 19 patterns','20 capítulos · 19 padrões')}</span>
@@ -63,10 +64,19 @@ export const livrosEngenharia=`<section class="livros-home" aria-label="${l('Arc
       <span class="mu">${LIVRO_ENGINE.autor} · ${l('Memory allocators, CPU caches, streaming, Job Systems, Rendering Pipeline, collision, audio & World Chunks.','Alocadores de memória, cache de CPU, streaming, Job Systems, Rendering Pipeline, colisão, áudio e World Chunks.')}</span>
     </a>
     <a class="livro-cartao" href="/skills">
-      <span class="livro-tag">${l('44 skills · agentskills.io','44 skills · agentskills.io')}</span>
+      <span class="livro-tag">${l('60 skills · agentskills.io','60 skills · agentskills.io')}</span>
       <strong>${l('Agent Skills & llms.txt','Agent Skills e llms.txt')}</strong>
-      <span class="mu">${l('Downloadable SKILL.md files for Claude Code, Codex, Cursor & Antigravity — with checklists, LLM gotchas & SVG diagrams.','Arquivos SKILL.md prontos para Claude Code, Codex, Cursor e Antigravity — com checklists, armadilhas e diagramas SVG.')}</span>
+      <span class="mu">${l('Downloadable SKILL.md packs covering engine, patterns, UX/UI, design theory & interactive narrative — with 62 SVGs.','Pacotes SKILL.md de engine, padrões, UX/UI, teoria de design e narrativa interativa — com 62 diagramas SVG.')}</span>
     </a>
+  </div>
+  <div class="livros-atalhos" aria-label="${l('UX, Game Design & Narrative books','Livros de UX, Game Design e Narrativa')}">
+    <a class="chip" href="/livros/ux-ui">${l('UX/UI Pocket Mentor (Brewer · 8 mod.)','UX/UI Pocket Mentor (Brewer · 8 mód.)')}</a>
+    <a class="chip" href="/livros/teoria">${l('Game Design Theory (Burgun · 6 ch.)','Game Design Theory (Burgun · 6 caps.)')}</a>
+    <a class="chip" href="/livros/narrativa">${l('Narrative Toolbox (Heussner · 9 ch.)','Narrative Toolbox (Heussner · 9 caps.)')}</a>
+    <a class="chip" href="/livros/escrita">${l('Game Writing 2nd Ed. (Bateman · 9 mod.)','Game Writing 2ª Ed. (Bateman · 9 mód.)')}</a>
+    <a class="chip" href="/livros/storytelling">${l('Interactive Storytelling (Glassner · 7 mod.)','Interactive Storytelling (Glassner · 7 mód.)')}</a>
+    <a class="chip" href="/design#sellers">${l('Advanced Game Design (Sellers · 12 ch.)','Advanced Game Design (Sellers · 12 caps.)')}</a>
+    <a class="chip" href="/design#swink">${l('Game Feel (Swink · 19 ch.)','Game Feel (Swink · 19 caps.)')}</a>
   </div>
 </section>`;
 
@@ -97,6 +107,21 @@ const fontes=[
   linha('book','engine','livros/engine',icon('books'),LIVRO_ENGINE.titulo,LIVRO_ENGINE.autor,
     ENGINE.length+l(' chapters',' capítulos'),
     [LIVRO_ENGINE.autor,'gea','engine','architecture','arquitetura',...ENGINE.flatMap(e=>[e.pt,e.en,e.busca])].join(' ')),
+  linha('book','ux-ui','livros/ux-ui',icon('books'),LIVRO_UX.titulo,LIVRO_UX.autor,
+    CAPS_UX.length+l(' modules (11 chapters)',' módulos (11 capítulos)'),
+    [LIVRO_UX.autor,'ux','ui','brewer','gestalt','hud','diegetic','wcag','accessibility','playtest',...CAPS_UX.flatMap(c=>[c.pt,c.en,c.busca])].join(' ')),
+  linha('book','teoria','livros/teoria',icon('books'),LIVRO_TEORIA.titulo,LIVRO_TEORIA.autor,
+    CAPS_TEORIA.length+l(' chapters',' capítulos'),
+    [LIVRO_TEORIA.autor,'burgun','theory','teoria','elegance','elegancia','randomness','taxonomy',...CAPS_TEORIA.flatMap(c=>[c.pt,c.en,c.busca])].join(' ')),
+  linha('book','narrativa','livros/narrativa',icon('books'),LIVRO_NARRATIVA.titulo,LIVRO_NARRATIVA.autor,
+    CAPS_NARRATIVA.length+l(' chapters',' capítulos'),
+    [LIVRO_NARRATIVA.autor,'heussner','finley','hepler','lemay','narrative','toolbox','bible','barks','cutscenes',...CAPS_NARRATIVA.flatMap(c=>[c.pt,c.en,c.busca])].join(' ')),
+  linha('book','escrita','livros/escrita',icon('books'),LIVRO_ESCRITA.titulo,LIVRO_ESCRITA.autor,
+    CAPS_ESCRITA.length+l(' modules (18 chapters)',' módulos (18 capítulos)'),
+    [LIVRO_ESCRITA.autor,'bateman','writing','escrita','localization','vo','dialogue','cities','mask',...CAPS_ESCRITA.flatMap(c=>[c.pt,c.en,c.busca])].join(' ')),
+  linha('book','storytelling','livros/storytelling',icon('books'),LIVRO_STORYTELLING.titulo,LIVRO_STORYTELLING.autor,
+    CAPS_STORYTELLING.length+l(' modules (14 chapters)',' módulos (14 capítulos)'),
+    [LIVRO_STORYTELLING.autor,'glassner','storytelling','fiction','branching','foldback','storylets',...CAPS_STORYTELLING.flatMap(c=>[c.pt,c.en,c.busca])].join(' ')),
 ].join('');
 const exemplos=cenas.map(c=>linha('scene',c.id,'cenas/'+c.id,`<img src="/thumb/${c.capa}-com.webp" alt="" loading="lazy">`,c.nome,c.intro,
   c.etapas.length+l(' steps',' etapas'),c.autor+' '+(c.engine||''))).join('');

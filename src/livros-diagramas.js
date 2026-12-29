@@ -1,5 +1,6 @@
-// Theme-aware, zero-ID-collision inline SVG diagrams for all 36 chapters
-// (20 Game Programming Patterns + 16 Game Engine Architecture), 8 deep-dive specialty skills, and 2 hub overviews (46 SVGs).
+// Theme-aware, zero-ID-collision inline SVG diagrams for all 7 structured books
+// (GPP, GEA, UX/UI, Game Design Theory, Narrative Toolbox, Game Writing, Interactive Storytelling),
+// 60 Agent Skills, and 2 hub overviews (62 distinct SVGs + chapter aliases).
 // Every label is localized so English pages pass strict English-only validation.
 
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -32,57 +33,95 @@ const tag = (x, y, txt, hi = false, anchor = 'start') =>
 const wrap = (h, label, body) =>
   `<figure class="diagrama-svg"><svg viewBox="0 0 ${W} ${h}" role="img" aria-label="${esc(label)}">${body}</svg></figure>`;
 
+const ALIAS_DIAGRAMA = {
+  // UX & UI (Brewer) chapter -> bespoke SVG
+  'ux-vs-ui-papeis': 'game-ux-wireframing-playtesting',
+  'psicologia-ux-leis': 'game-ux-psychology-gestalt',
+  'gestalt-percepcao-visual': 'game-ux-psychology-gestalt',
+  'pesquisa-acessibilidade-testes': 'game-ux-wireframing-playtesting',
+  'representacao-ui-atencao': 'game-ui-diegetic-hud-layout',
+  'sistemas-ui-padroes': 'game-ui-diegetic-hud-layout',
+  'cor-tipografia-icones-movimento': 'game-ui-accessibility-contrast',
+  'critica-portfolio-equipe-ux': 'game-ux-wireframing-playtesting',
+  // Game Design Theory (Burgun) chapter -> bespoke SVG
+  'morte-do-tetris-taxonomia': 'game-systems-taxonomy-elegance',
+  'mecanismo-central-elegancia': 'game-systems-taxonomy-elegance',
+  'aleatoriedade-simetria-balanco': 'meaningful-decisions-randomness',
+  'falsas-escolhas-ensino-teoria-jogos': 'invisible-onboarding-teaching',
+  'critica-generos-digitais': 'meaningful-decisions-randomness',
+  'critica-jogos-tabuleiro-coop': 'invisible-onboarding-teaching',
+  // Narrative Toolbox (Heussner et al.) chapter -> bespoke SVG
+  'o-que-e-narrative-design': 'narrative-design-pillars-bible',
+  'conceito-pitch-jogue-nao-conte': 'narrative-design-pillars-bible',
+  'worldbuilding-iceberg': 'narrative-design-pillars-bible',
+  'personagens-ego-jogador': 'game-characters-player-mask',
+  'estrutura-historia-agencia': 'nonlinear-story-structures',
+  'implementacao-producao-espaco-narrativo': 'environmental-storytelling-cities',
+  'dialogo-ambiente-interativo': 'interactive-dialogue-trees-barks',
+  'cutscenes-cinematicas': 'cutscenes-pacing-troubleshooting',
+  'troubleshooting-revisao-narrativa': 'cutscenes-pacing-troubleshooting',
+  // Game Writing 2nd Ed. (Bateman et al.) chapter -> bespoke SVG
+  'narrativa-basico-escrita': 'narrative-design-pillars-bible',
+  'narrativa-nao-linear-golden-path': 'nonlinear-story-structures',
+  'personagens-comedia-licencas-publico': 'game-characters-player-mask',
+  'localizacao-armadilhas': 'narrative-localization-vo-pipeline',
+  'atores-de-voz-vo': 'narrative-localization-vo-pipeline',
+  'dialogo-intercambiavel-motores': 'dialogue-engines-interchangeable',
+  'mmo-storytelling-cidades': 'environmental-storytelling-cities',
+  'formatos-roteiro-interativo': 'narrative-localization-vo-pipeline',
+  'avatar-mascara-contratos-jogo': 'game-characters-player-mask',
+  // Interactive Storytelling (Glassner) chapter -> bespoke SVG
+  'pessoas-historias-personagem': 'game-characters-player-mask',
+  'trama-tecnicas-narrativas': 'cutscenes-pacing-troubleshooting',
+  'estrutura-jogo-regras-gameplay': 'narrative-design-pillars-bible',
+  'estruturas-fusao-ramificacao-hipertexto': 'nonlinear-story-structures',
+  'armadilhas-comuns-ficcao-interativa': 'cutscenes-pacing-troubleshooting',
+  'story-environments-intensidade-participacao': 'participatory-story-environments',
+  'design-para-participacao-experimentos': 'participatory-story-environments',
+};
+
 export function diagramaLivro(id, pt = false) {
   const t = (en, br) => (pt ? br : en);
+  const key = ALIAS_DIAGRAMA[id] || id;
 
-  switch (id) {
+  switch (key) {
     // ── HUB DIAGRAMS ──
     case 'hub-skills':
-      return wrap(195, t('From 2 game engineering books to 44 progressive-disclosure Agent Skills', 'De 2 livros de engenharia de jogos a 44 Agent Skills com carga progressiva'), `
-        ${tag(12, 18, t('1 · SOURCE BOOKS', '1 · LIVROS-FONTE'))}
+      return wrap(195, t('From 7 game development books to 60 progressive-disclosure Agent Skills', 'De 7 livros de desenvolvimento de jogos a 60 Agent Skills com carga progressiva'), `
+        ${tag(12, 18, t('1 · 7 SOURCE BOOKS', '1 · 7 LIVROS-FONTE'))}
         ${tag(226, 18, t('2 · AGENTSKILLS.IO SPEC', '2 · PADRAO AGENTSKILLS.IO'), true)}
         ${tag(474, 18, t('3 · RUNTIME & HUMANS', '3 · EXECUCAO E HUMANOS'))}
-        ${lbox(12, 28, 188, 68, 'Game Prog. Patterns', [t('20 ch. · 19 patterns', '20 caps. · 19 padroes'), t('Design, Loop, Memory', 'Design, Loop, Memoria')])}
-        ${lbox(12, 108, 188, 68, 'Game Engine Arch.', [t('16 ch. · 1,018 pp', '16 caps. · 1.018 pp'), t('Cache, GPU, Streaming', 'Cache, GPU, Streaming')])}
+        ${lbox(12, 28, 188, 68, t('Engine & Code (2)', 'Engine e Codigo (2)'), ['GPP (20) · GEA (16+8)', t('Cache, GPU, Streaming', 'Cache, GPU, Streaming')])}
+        ${lbox(12, 108, 188, 68, t('UX, Design & Story (5)', 'UX, Design e Historia (5)'), ['UX/UI · GDT · GNT', 'GW2 · Glassner (16)'])}
         ${arr(200, 62, 224, 78, true)}${arr(200, 142, 224, 126, true)}
-        ${lbox(226, 28, 220, 148, 'skills/<slug>/ (44)', [
+        ${lbox(226, 28, 220, 148, 'skills/<slug>/ (60)', [
           'SKILL.md (<300 lines)',
-          t('  36 ch. + 8 deep-dives', '  36 caps. + 8 avancadas'),
+          t('  9 game-dev domains', '  9 dominios de jogos'),
           t('  checklists & gotchas', '  checklists e armadilhas'),
           t('  validation gate', '  portao de validacao'),
           'references/chapter.md',
           t('  loaded only on demand', '  carregado sob demanda'),
         ], true)}
         ${arr(446, 70, 472, 62, true)}${arr(446, 134, 472, 142, true)}
-        ${lbox(474, 28, 194, 68, t('AI Agents (LLMs)', 'Agentes IA (LLMs)'), [t('llms.txt + raw SKILL.md', 'llms.txt + SKILL.md puro'), t('Zero-alloc, high FPS', 'Zero-alloc, alto FPS')], true)}
-        ${lbox(474, 108, 194, 68, t('Human Engineers', 'Engenheiros Humanos'), [t('46 SVG mental models', '46 modelos visuais SVG'), t('ADRs & measurable proofs', 'ADRs e provas medidas')])}
+        ${lbox(474, 28, 194, 68, t('AI Agents (LLMs)', 'Agentes IA (LLMs)'), [t('llms.txt + raw SKILL.md', 'llms.txt + SKILL.md puro'), t('Code, UX, Design, Story', 'Codigo, UX, Design, Story')], true)}
+        ${lbox(474, 108, 194, 68, t('Human Engineers', 'Engenheiros Humanos'), [t('62 SVG mental models', '62 modelos visuais SVG'), t('26 comparison matrices', '26 tabelas comparativas')])}
       `);
 
     case 'hub-livros':
-      return wrap(170, t('How the four books connect across architecture, engine systems, feel and visuals', 'Como os quatro livros se conectam entre arquitetura, motor, sensacao e graficos'), `
-        ${lbox(12, 18, 204, 134, t('Engineering Books (36 ch.)', 'Livros de Engenharia (36 caps.)'), [
-          'Game Programming Patterns',
-          t('  20 ch · code structure', '  20 caps · estrutura'),
-          'Game Engine Architecture',
-          t('  16 ch · hardware & GPU', '  16 caps · hardware e GPU'),
-          t('-> 44 installable Skills', '-> 44 Skills instalaveis'),
+      return wrap(185, t('How all 9 books connect across engineering, design, UX/UI and narrative', 'Como os 9 livros se conectam entre engenharia, design, UX/UI e narrativa'), `
+        ${lbox(12, 14, 206, 74, t('1 · Engine & Code (2)', '1 · Engine e Codigo (2)'), ['Game Programming Patterns', 'Game Engine Architecture'], true)}
+        ${lbox(12, 98, 206, 74, t('2 · Design & Feel (3)', '2 · Design e Feel (3)'), ['Sellers · Swink (31 sims)', 'Game Design Theory (Burgun)'])}
+        ${arr(218, 51, 246, 80, true)}${arr(218, 135, 246, 106, true)}
+        ${lbox(248, 24, 184, 138, t('9-Book Workbench', 'Bancada 9 Livros'), [
+          t('60 Agent Skills', '60 Agent Skills'),
+          t('59 Visual Diffs', '59 Tecnicas Visuais'),
+          t('65 Interactive Labs', '65 Labs Interativos'),
+          t('24 Prompt Recipes', '24 Roteiros Prompt'),
+          'llms.txt + .md twins',
         ], true)}
-        ${arr(216, 85, 246, 85, true)}
-        ${lbox(248, 18, 188, 134, t('Interactive Library', 'Biblioteca Interativa'), [
-          t('59 Visual Techniques', '59 Tecnicas Visuais'),
-          t('61 Glossary Labs', '61 Labs do Glossario'),
-          t('19 Prompt Recipes', '19 Roteiros de Prompt'),
-          t('6 Engineering Tracks', '6 Trilhas de Engenharia'),
-          'llms.txt + .md mirrors',
-        ])}
-        ${arr(436, 85, 466, 85)}
-        ${lbox(468, 18, 200, 134, t('Game Design Books (31 ch.)', 'Livros de Design (31 caps.)'), [
-          'Advanced Game Design',
-          t('  12 ch · systems/loops', '  12 caps · sistemas'),
-          'Game Feel (Swink)',
-          t('  19 ch · latency/control', '  19 caps · controle'),
-          t('-> 31 playable studies', '-> 31 estudos jogaveis'),
-        ])}
+        ${arr(432, 80, 460, 51, true)}${arr(432, 106, 460, 135, true)}
+        ${lbox(462, 14, 206, 74, t('3 · UX, UI & Access. (1)', '3 · UX, UI e Acess. (1)'), ['Video Game UX UI (Brewer)', t('Gestalt, HUD, CVD, Tests', 'Gestalt, HUD, CVD, Testes')])}
+        ${lbox(462, 98, 206, 74, t('4 · Narrative & Story (3)', '4 · Narrativa e Story (3)'), ['Narrative Toolbox · GW2', 'Interactive Storytelling'], true)}
       `);
 
     // ── GAME PROGRAMMING PATTERNS (20 CHAPTERS) ──
@@ -834,6 +873,272 @@ export function diagramaLivro(id, pt = false) {
           t('0 jittery extrapolation', '0 extrapolacao tremida'),
         ])}
         ${tag(340, 154, t('Action/FPS -> Authoritative Client-Server  ·  1,000+ Unit RTS -> Deterministic Lockstep Commands', 'Acao/FPS -> Client-Server Autoritativo · RTS 1.000+ unidades -> Lockstep Deterministico'), false, 'middle')}
+      `);
+
+    // ── 16 BESPOKE SVGS FOR UX/UI, GAME DESIGN THEORY & NARRATIVE BOOKS ──
+    case 'game-ux-psychology-gestalt':
+      return wrap(185, t('UX cognitive laws and Gestalt visual grouping for game HUDs and menus', 'Leis cognitivas de UX e agrupamento Gestalt para HUDs e menus de jogos'), `
+        ${lbox(14, 18, 316, 148, t('Behavioral Laws (Brewer Ch. 4)', 'Leis Cognitivas (Brewer Cap. 4)'), [
+          t('Hick: cap radial slices <= 4-8', 'Hick: limite menus radiais <= 4-8'),
+          t('Fitts: >= 44px thumb hit targets', 'Fitts: alvos >= 44px no polegar'),
+          t('Miller: <= 5-7 chunks in memory', 'Miller: <= 5-7 blocos em memoria'),
+          t('Doherty: feedback < 100-400 ms', 'Doherty: resposta < 100-400 ms'),
+          t('Jakob + Von Restorff: 1 CTA focus', 'Jakob + Von Restorff: 1 CTA claro'),
+        ], true)}
+        ${arr(330, 92, 356, 92, true)}
+        ${lbox(358, 18, 308, 148, t('Gestalt HUD Grouping', 'Agrupamento Gestalt no HUD'), [
+          t('Proximity: space beats heavy boxes', 'Proximidade: espaco > bordas'),
+          t('Similarity: shared shape = same role', 'Similaridade: forma = funcao'),
+          t('Figure-Ground: scrim over 3D scene', 'Figura-Fundo: scrim sobre 3D'),
+          t('Progressive Disclosure: ramp slow', 'Divulgacao Progressiva gradual'),
+          t('Recognition > hotkey recall', 'Reconhecimento > decorar teclas'),
+        ])}
+      `);
+
+    case 'game-ui-diegetic-hud-layout':
+      return wrap(195, t('4-quadrant game UI representation matrix and useful field of view', 'Matriz 4 quadrantes de representacao de UI em jogos e UFOV'), `
+        ${tag(222, 16, t('NOT IN 3D SPACE', 'FORA DO 3D'), false, 'middle')}
+        ${tag(504, 16, t('IN 3D WORLD SPACE', 'NO ESPACO 3D'), true, 'middle')}
+        ${tag(14, 64, t('OUTSIDE', 'FORA DA'))}${tag(14, 78, t('FICTION', 'FICCAO'))}
+        ${tag(14, 134, t('INSIDE', 'NA'), true)}${tag(14, 148, t('FICTION', 'FICCAO'), true)}
+        ${box(94, 26, 256, 62, t('Non-Diegetic (2D HUD)', 'Nao-Diegetica (HUD 2D)'), t('HP bar, minimap, fast read', 'Barra HP, minimapa, leitura rapida'))}
+        ${box(366, 26, 298, 62, t('Spatial (3D Overlay)', 'Espacial (Overlay 3D)'), t('Floating damage, floor guides, UFOV', 'Dano flutuante, setas, foco UFOV'), true)}
+        ${box(94, 100, 256, 62, t('Meta (Screen Fiction)', 'Meta (Ficcao na Tela)'), t('Blood/frost on lens, visceral cue', 'Sangue/gelo na lente, sinal visceral'))}
+        ${box(366, 100, 298, 62, t('Diegetic (In-World UI)', 'Diegetica (UI no Mundo)'), t('Dead Space RIG, Pip-Boy, car dash', 'Dead Space RIG, Pip-Boy, painel'), true)}
+        ${tag(340, 184, t('Keep critical alerts inside Combat UFOV · Gamepad Focus Stack must never strand focus', 'Mantenha alertas criticos no UFOV · Focus Stack de controle nunca perde o foco'), false, 'middle')}
+      `);
+
+    case 'game-ui-accessibility-contrast':
+      return wrap(180, t('Four pillars of accessible game UI: visual CVD, auditory, motor and cognitive', 'Quatro pilares de acessibilidade em UI de jogos: visual CVD, auditivo, motor e cognitivo'), `
+        ${lbox(14, 18, 154, 132, t('1 · Visual / CVD', '1 · Visual / CVD'), [t('Contrast >= 4.5:1', 'Contraste >= 4.5:1'), t('Shape + Icon', 'Forma + Icone'), t('Never color only', 'Nunca so cor'), t('+40% loc buffer', '+40% buffer loc')], true)}
+        ${lbox(180, 18, 154, 132, t('2 · Auditory', '2 · Auditivo'), [t('Speaker tags', 'Nome do falante'), t('Scalable subs', 'Legenda escalavel'), t('Visual SFX cues', 'Pista visual SFX'), t('Mono option', 'Opcao mono')])}
+        ${lbox(346, 18, 154, 132, t('3 · Motor', '3 · Motor'), [t('Full remapping', 'Remapeamento'), t('Hold -> Toggle', 'Segurar -> Toggle'), t('QTE / aim assist', 'Assist QTE/mira'), t('>= 44px targets', 'Alvos >= 44px')], true)}
+        ${lbox(512, 18, 154, 132, t('4 · Cognitive', '4 · Cognitivo'), [t('Reduced motion', 'Menos movimento'), t('Objective log', 'Lembrete meta'), t('Pacing / pause', 'Pausa flexivel'), t('Granular diff.', 'Dific. granular')])}
+        ${tag(340, 168, t('Accessibility Is for Everyone (Brewer Ch. 5 & 7) — bake in on day 1, never patch last', 'Acessibilidade e para Todos (Brewer Caps. 5 e 7) — desde o dia 1, nunca no fim'), false, 'middle')}
+      `);
+
+    case 'game-ux-wireframing-playtesting':
+      return wrap(170, t('Game UX iteration pipeline from user flows and greybox wireframes to unbiased playtesting', 'Ciclo de UX de jogos de user flows e wireframes cinza ate playtesting sem vies'), `
+        ${box(14, 24, 118, 56, t('1. Research', '1. Pesquisa'), t('Goal & platform', 'Meta e plataf.'))}
+        ${arr(132, 52, 154, 52, true)}
+        ${box(156, 24, 118, 56, t('2. User Flow', '2. User Flow'), t('Fewest presses', 'Minimo cliques'))}
+        ${arr(274, 52, 296, 52, true)}
+        ${box(298, 24, 132, 56, t('3. Greybox UI', '3. Wireframe'), t('All 6 edge states', '6 estados borda'), true)}
+        ${arr(430, 52, 452, 52, true)}
+        ${box(454, 24, 118, 56, t('4. Playtest', '4. Playtest'), t('Observe silently', 'Observar calado'), true)}
+        ${arr(572, 52, 594, 52, true)}
+        ${box(596, 24, 72, 56, t('5. Art', '5. Arte'), t('Polish', 'Polir'))}
+        <path d="M 513 80 L 513 122 L 215 122 L 215 86" fill="none" stroke="var(--link)" stroke-width="1.4" stroke-dasharray="4 3"/>
+        <polygon points="215,80 211,87 219,87" fill="var(--link)"/>
+        ${tag(340, 148, t('Kill accidental UX friction · Protect intentional challenge friction', 'Corte friccao acidental de UX · Proteja a friccao intencional do desafio'), false, 'middle')}
+      `);
+
+    case 'game-systems-taxonomy-elegance':
+      return wrap(195, t('Burgun concentric taxonomy of interactive systems and the Elegance ratio', 'Taxonomia concentrica de sistemas interativos de Burgun e a formula da Elegancia'), `
+        <rect x="14" y="14" width="320" height="166" rx="8" fill="var(--secondary)" stroke="var(--border)"/>
+        ${tag(26, 32, t('1. INTERACTIVE SYSTEMS (Toys / Sandboxes)', '1. SISTEMAS INTERATIVOS (Brinquedos)'))}
+        <rect x="28" y="42" width="292" height="128" rx="7" fill="var(--panel)" stroke="var(--border)"/>
+        ${tag(40, 60, t('2. PUZZLES (Fixed Optimal Answer)', '2. PUZZLES (Solucao Otima Fixa)'))}
+        <rect x="42" y="70" width="264" height="90" rx="6" fill="var(--secondary)" stroke="var(--border)"/>
+        ${tag(54, 88, t('3. CONTESTS (Measured Execution)', '3. CONTESTS (Execucao Medida)'))}
+        <rect x="56" y="98" width="236" height="52" rx="5" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.6"/>
+        <text x="174" y="121" text-anchor="middle" font-size="12" font-weight="700" fill="var(--link)">4. STRATEGY GAMES</text>
+        <text x="174" y="137" text-anchor="middle" font-size="10.5" fill="var(--foreground)">${t('Ambiguous Decisions', 'Decisoes Ambiguas')}</text>
+        ${lbox(352, 20, 314, 72, t('Elegance Ratio (Burgun Ch. 2)', 'Formula da Elegancia (Burgun Cap. 2)'), [
+          t('Elegance = Emergent Depth / Rules', 'Elegancia = Profundidade / Regras'),
+          t('1 Core Mechanism -> cut all bloat', '1 Mecanismo Central -> corte excesso'),
+        ], true)}
+        ${lbox(352, 104, 314, 72, t('Death of Tetris Warning', 'Alerta: A Morte do Tetris'), [
+          t('6 Next-Boxes + Hold Box kill risk', '6 Proximas + Hold Box matam o risco'),
+          t('Keep uncertainty inside core choices', 'Preserve incerteza no dilema central'),
+        ])}
+      `);
+
+    case 'meaningful-decisions-randomness':
+      return wrap(180, t('Input randomness before decisions versus output randomness after decisions and matchup scaling', 'Aleatoriedade de entrada antes da decisao vs. de saida depois e escala de matchups'), `
+        ${lbox(14, 18, 652, 54, t('INPUT RANDOMNESS (Healthy): [Procedural Situation] -> [Player Decides] -> [Reliable Execution]', 'INPUT RANDOMNESS (Saudavel): [Situacao Nova] -> [Jogador Decide] -> [Resultado Fiel]'), [
+          t('Creates fresh single-player dilemmas (Tetris piece, roguelike floor, card draw)', 'Cria dilemas ineditos em single-player (peca do Tetris, mapa roguelike, compra de carta)'),
+        ], true)}
+        ${lbox(14, 82, 376, 80, t('OUTPUT RANDOMNESS (Risky)', 'OUTPUT RANDOMNESS (Arriscada)'), [
+          t('[Smart Plan] -> [Random Whiff/Crit]', '[Bom Plano] -> [Falha Aleatoria]'),
+          t('Can punish optimal play -> keep tight!', 'Pune boas jogadas -> mantenha estreita!'),
+        ])}
+        ${lbox(404, 82, 262, 80, t('Asymmetry Balance Cost', 'Custo da Assimetria'), [
+          'Matchups = N * (N + 1) / 2',
+          t('10 = 55 · 30 = 465 matchups!', '10 = 55 · 30 = 465 matchups!'),
+        ])}
+      `);
+
+    case 'invisible-onboarding-teaching':
+      return wrap(170, t('Four-beat invisible onboarding loop teaching mechanics through safe play instead of text walls', 'Ciclo de 4 tempos de ensino invisivel substituindo paredes de texto de tutorial'), `
+        ${box(14, 24, 146, 62, t('1. Safe Sandbox', '1. Espaco Seguro'), t('Zero death, 1 verb', 'Zero morte, 1 verbo'), true)}
+        ${arr(160, 55, 186, 55, true)}
+        ${box(188, 24, 146, 62, t('2. Mild Stakes', '2. Risco Leve'), t('Practice timing', 'Praticar ritmo'))}
+        ${arr(334, 55, 360, 55, true)}
+        ${box(362, 24, 146, 62, t('3. Twist / Combine', '3. Combinar'), t('Mix w/ prior verb', 'Unir c/ anterior'), true)}
+        ${arr(508, 55, 534, 55, true)}
+        ${box(536, 24, 130, 62, t('4. Mastery Test', '4. Teste Real'), t('No popup text', 'Sem popups'))}
+        ${lbox(14, 104, 652, 50, t('Audit Checklist: Cut false choices · Cut grinding · Add 3D contact shadow under jumping characters', 'Auditoria: Corte falsas escolhas · Corte grinding · Sombra de contato vertical em saltos 3D'), [])}
+      `);
+
+    case 'narrative-design-pillars-bible':
+      return wrap(190, t('The Worldbuilding Iceberg showing 10 percent visible player tip and 90 percent submerged Story Bible', 'Iceberg de Worldbuilding mostrando 10 por cento visivel ao jogador e 90 por cento na Story Bible'), `
+        <polygon points="180,18 242,74 118,74" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.6"/>
+        <line x1="20" y1="74" x2="340" y2="74" stroke="var(--link)" stroke-width="1.5" stroke-dasharray="5 3"/>
+        <polygon points="118,74 242,74 294,172 66,172" fill="var(--secondary)" stroke="var(--border)"/>
+        <text x="180" y="56" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--link)">10% IN-GAME</text>
+        <text x="180" y="114" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--foreground)">90% STORY BIBLE</text>
+        <text x="180" y="134" text-anchor="middle" font-size="10" font-family="var(--mono)" fill="var(--muted-foreground)">${t('Economy · Laws · History', 'Economia · Leis · Historia')}</text>
+        <text x="180" y="150" text-anchor="middle" font-size="10" font-family="var(--mono)" fill="var(--muted-foreground)">${t('Never infodump!', 'Nunca despeje em texto!')}</text>
+        ${lbox(360, 20, 306, 152, t('Play, Do Not Tell (Heussner & Dansky)', 'Jogue, Nao Conte (Heussner e Dansky)'), [
+          t('1. High Concept = Core Play Verb', '1. High Concept = Verbo Jogavel'),
+          t('2. Triad: Immersion, Reward, ID', '2. Triade: Imersao, Recomp., ID'),
+          t('3. Score/XP === Story Theme', '3. XP / Loot === Tema da Historia'),
+          t('4. Lean 1-2p Team Docs', '4. Docs curtos de 1-2 paginas'),
+        ], true)}
+      `);
+
+    case 'nonlinear-story-structures':
+      return wrap(185, t('Comparison of String of Pearls, Foldback branching and exponential tree topologies', 'Comparativo de Colar de Perolas, Foldback e arvore exponencial 2^N'), `
+        ${lbox(14, 16, 206, 152, t('Pure Tree (2^N Trap)', 'Arvore Pura (Armadilha)'), [
+          '      ●',
+          '    /   \\',
+          '   ●     ●',
+          '  / \\   / \\',
+          t('10 picks = 1,024 ends!', '10 escolhas = 1.024 fins!'),
+        ])}
+        ${lbox(236, 16, 208, 152, t('Foldback / Braided (Best)', 'Foldback / Trancada'), [
+          '      ● (Set Flag)',
+          '    /   \\',
+          '  [A]   [B]',
+          '    \\   /',
+          t('      ● (Flags react!)', '      ● (Flags reagem!)'),
+        ], true)}
+        ${lbox(460, 16, 206, 152, t('Golden Path + Storylets', 'Golden Path + Storylets'), [
+          t('Spine -> Clear Landmarks', 'Espinha -> Marcos Claros'),
+          t('Side nodes -> Modular', 'Lados -> Modulares'),
+          t('Breadcrumbs -> No rails', 'Migalhas -> Sem trilho'),
+          t('Linear O(N) budget!', 'Custo linear O(N)!'),
+        ], true)}
+      `);
+
+    case 'interactive-dialogue-trees-barks':
+      return wrap(180, t('Hub-and-Spoke interactive dialogue topology paired with ambient combat bark rules', 'Topologia Hub-and-Spoke de dialogo interativo junto a regras de barks ambientes'), `
+        ${box(14, 62, 110, 48, t('Opening', 'Abertura'), t('10-20 words', '10-20 palavras'))}
+        ${arr(124, 86, 156, 86, true)}
+        ${box(158, 56, 130, 60, t('CENTRAL HUB', 'HUB CENTRAL'), t('Safe loop node', 'No central seguro'), true)}
+        ${arr(288, 70, 344, 40)}${arr(288, 86, 344, 86)}${arr(288, 102, 344, 132, true)}
+        ${box(346, 20, 150, 36, t('Lore Spoke A', 'Pergunta A'), t('Returns to Hub', 'Volta ao Hub'))}
+        ${box(346, 68, 150, 36, t('Clue Spoke B', 'Pista B'), t('Returns to Hub', 'Volta ao Hub'))}
+        ${box(346, 116, 150, 38, t('Commit / Exit', 'Decidir / Sair'), t('Sets flag + Next', 'Flag + Avanca'), true)}
+        ${lbox(512, 20, 154, 134, t('Bark Rules', 'Regras Barks'), [
+          t('3-8 words max', '3-8 palavras'),
+          t('3-5 variants', '3-5 variantes'),
+          t('Honest labels', 'Rotulo fiel'),
+          t('Read aloud!', 'Leia alto!'),
+        ])}
+      `);
+
+    case 'dialogue-engines-interchangeable':
+      return wrap(180, t('Criteria-scoring event-driven dialogue engine pipeline with specificity, exclusivity and TTL expiry', 'Motor de dialogo por criterios com especificidade, exclusividade de ator e TTL'), `
+        ${lbox(14, 22, 160, 120, t('1. Game Event', '1. Evento Jogo'), ['event: combat_hit', 'weather: rain', 'hpPct: 28', 'enemy: boss'])}
+        ${arr(174, 82, 202, 82, true)}
+        ${lbox(204, 22, 220, 120, t('2. Criteria Scorer', '2. Pontuador Regras'), [
+          t('Match world facts -> score', 'Conta fatos -> pontuacao'),
+          t('Most specific rule wins!', 'Mais especifica vence!'),
+          t('Skip lines on cooldown', 'Pula linhas em cooldown'),
+          t('Drop stale (>1.5s TTL)', 'Descarta > 1.5s TTL'),
+        ], true)}
+        ${arr(424, 82, 452, 82, true)}
+        ${lbox(454, 22, 212, 120, t('3. Voice Arbitrator', '3. Arbitro de Voz'), [
+          t('1 line / speaker max', '1 linha / ator max'),
+          t('Story > Combat > Idle', 'Historia > Luta > Idle'),
+          t('Interrupt & resume', 'Interrompe e retoma'),
+          t('Mark playedCount++', 'Marca como usada'),
+        ], true)}
+        ${tag(340, 164, t('Adams & Bateman (GW2 Ch. 13-14): zero crosstalk, zero stale alerts, zero robotic loops', 'Adams e Bateman (GW2 Caps. 13-14): zero sobreposicao, zero alerta atrasado'), false, 'middle')}
+      `);
+
+    case 'environmental-storytelling-cities':
+      return wrap(180, t('Three layers of urban environmental storytelling from skyline landmarks down to micro decals', 'Tres camadas de narrativa urbana ambiental de marcos no horizonte a micro detalhes'), `
+        ${lbox(14, 18, 204, 144, t('Macro · Urban Vision', 'Macro · Visao Urbana'), [
+          t('Where? When? Scale?', 'Onde? Quando? Escala?'),
+          t('Recreation/Insp./Inv.', 'Recriacao/Insp./Inv.'),
+          t('Tall skyline landmarks', 'Marcos altos no ceu'),
+          t('Sightlines = Breadcrumbs', 'Visadas = Migalhas'),
+        ], true)}
+        ${arr(218, 90, 244, 90, true)}
+        ${lbox(246, 18, 204, 144, t('Meso · Districts', 'Meso · Bairros'), [
+          t('Distinct height & roof', 'Altura e telhados'),
+          t('Era-coded facades', 'Fachadas por epoca'),
+          t('Foliage & street width', 'Verde e largura'),
+          t('Pass No-HUD test!', 'Passa teste sem HUD!'),
+        ])}
+        ${arr(450, 90, 476, 90, true)}
+        ${lbox(478, 18, 188, 144, t('Micro · Vignettes', 'Micro · Vinhetas'), [
+          t('Abandoned tools', 'Objetos deixados'),
+          t('Wear, stains, decals', 'Desgaste e decals'),
+          t('Signs & window glow', 'Placas e janelas'),
+          t('0 text boxes needed', '0 caixas de texto'),
+        ], true)}
+      `);
+
+    case 'game-characters-player-mask':
+      return wrap(180, t('Bateman Play Contract spectrum paired with Glassner three-layer character mask and flaw', 'Espectro de Contrato de Jogo de Bateman junto ao modelo Mascara e Falha de Glassner'), `
+        ${lbox(14, 18, 324, 144, t('Play Contract Spectrum (Bateman Ch. 18)', 'Contrato de Jogo (Bateman Cap. 18)'), [
+          t('1. Take Turns (Author Cutscene <-> Play)', '1. Alternancia (Cutscene <-> Jogo)'),
+          t('2. Curated Choices (RPG Dialogue Trees)', '2. Escolhas Curadas (Arvores RPG)'),
+          t('3. Solely a Mask (Silent Projection)', '3. Apenas Mascara (Avatar Silencioso)'),
+          t('4. Our World, Your Story (Sandbox)', '4. Nosso Mundo, Sua Historia'),
+          t('Rule: NEVER break contract mid-game!', 'Regra: NUNCA quebre o contrato!'),
+        ], true)}
+        ${lbox(356, 18, 310, 144, t('3-Layer Character (Glassner & Heussner)', 'Personagem 3 Camadas (Glassner)'), [
+          t('Public Mask  <->  Hidden Flaw / Fear', 'Mascara Publica <-> Falha Interna'),
+          t('Active Goal drives choices under heat', 'Meta ativa gera escolhas sob pressao'),
+          t('Voice Test: cover names -> still clear', 'Teste Voz: cubra nomes -> reconhecivel'),
+          t('NPCs aid — NEVER steal climax/puzzle!', 'NPC ajuda — NUNCA rouba o climax!'),
+        ])}
+      `);
+
+    case 'narrative-localization-vo-pipeline':
+      return wrap(175, t('Localization-safe narrative pipeline from structured String IDs to String Lock, VO booth and live LQA', 'Pipeline seguro de localizacao de String IDs estruturados a String Lock, VO e LQA'), `
+        ${box(14, 24, 134, 60, t('1. Sheet / Ink', '1. Planilha/Ink'), 'StringID + Context')}
+        ${arr(148, 54, 174, 54, true)}
+        ${box(176, 24, 134, 60, t('2. String Lock', '2. String Lock'), t('After greybox QA', 'Pos-playtest'), true)}
+        ${arr(310, 54, 336, 54, true)}
+        ${box(338, 24, 148, 60, t('3. Loc & VO Booth', '3. Loc e Estudio'), t('0 concat · +40% UI', '0 concat · +40% UI'), true)}
+        ${arr(486, 54, 512, 54, true)}
+        ${box(514, 24, 152, 60, t('4. In-Game LQA', '4. LQA no Jogo'), t('Clip & timing QA', 'Cortes e tempos'))}
+        ${lbox(14, 102, 652, 54, t('Langdell & Seifert Rules: NEVER concat translated words · Drive timers by audio length · Record screams LAST', 'Regras Langdell e Seifert: NUNCA concatene texto · Tempo guiado pelo audio · Grave gritos por ULTIMO'), [])}
+      `);
+
+    case 'cutscenes-pacing-troubleshooting':
+      return wrap(180, t('Smooth participation intensity pacing curve avoiding abrupt zero-agency cliffs and painful boss repeats', 'Curva suave de intensidade de participacao evitando quedas bruscas e repeticoes dolorosas'), `
+        ${tag(16, 20, t('PARTICIPATION INTENSITY (Glassner Ch. 12 — Keep Flow Smooth!)', 'INTENSIDADE DE PARTICIPACAO (Glassner Cap. 12 — Preserve o Flow!)'), true)}
+        <line x1="24" y1="108" x2="656" y2="108" stroke="var(--border)"/>
+        <path d="M 28 54 L 140 42 C 190 42 210 78 265 78 C 325 78 350 40 440 36 C 510 34 545 64 648 64" fill="none" stroke="var(--link)" stroke-width="2.4"/>
+        ${tag(84, 34, t('Combat 90%', 'Combate 90%'), false, 'middle')}
+        ${tag(265, 98, t('Walk-and-Talk 45% (smooth valley!)', 'Walk-and-Talk 45% (vale suave!)'), true, 'middle')}
+        ${tag(440, 28, t('Playable Climax 100%!', 'Climax Jogavel 100%!'), true, 'middle')}
+        ${tag(594, 54, t('Epilogue', 'Epilogo'), false, 'middle')}
+        ${lbox(14, 118, 652, 50, t('Repeat Painlessly: Checkpoint AFTER pre-boss speech · Every cutscene skippable · Keep plot beats portable', 'Repita sem Dor: Checkpoint DEPOIS do dialogo do chefe · Cutscenes pulaveis · Beats moveis p/ cortes'), [])}
+      `);
+
+    case 'participatory-story-environments':
+      return wrap(185, t('Adaptive Story Environment loop connecting player deeds, reputation, goal-driven NPCs and living world state', 'Ciclo de Story Environment adaptativo unindo acoes do jogador, reputacao, NPCs com metas e ambiente vivo'), `
+        ${box(14, 56, 140, 62, t('Player Deed', 'Acao Jogador'), t('Public or stealth', 'Publica ou furtiva'), true)}
+        ${arr(154, 87, 188, 87, true)}
+        ${lbox(190, 20, 210, 134, t('World & Reputation State', 'Estado e Reputacao'), [
+          t('Faction trust & rumors', 'Confianca e rumores'),
+          t('NPC personal goals', 'Metas proprias de NPC'),
+          t('Environment mood/weather', 'Clima e humor do lugar'),
+          t('LLM Sandbox guardrails', 'Limites Sandbox p/ IA'),
+        ], true)}
+        ${arr(400, 60, 444, 48, true)}${arr(400, 114, 444, 126, true)}
+        ${box(446, 20, 220, 56, t('Reactive NPCs & Barks', 'NPCs e Barks Reativos'), t('Greetings, prices, alliances', 'Falas, precos, aliancas'))}
+        ${box(446, 98, 220, 56, t('Story Director / World', 'Diretor / Ambiente'), t('New routes, lighting, beats', 'Rotas, luz, eventos'))}
+        <path d="M 556 154 L 556 172 L 84 172 L 84 124" fill="none" stroke="var(--muted-foreground)" stroke-width="1.3" stroke-dasharray="4 3"/>
+        <polygon points="84,118 80,125 88,125" fill="var(--muted-foreground)"/>
       `);
 
     default:

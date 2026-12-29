@@ -1,6 +1,6 @@
 # Ch. 7: Game Loop, Time & Multiprocessor Job Systems
 
-- **Book:** Game Engine Architecture (2nd ed.) — Jason Gregory
+- **Book:** Game Engine Architecture, 2nd Ed. (Jason Gregory)
 - **Part:** II · Low-Level Engine Systems
 - **Pages:** pp. 339-380
 - **Focus:** Parallelism & Pacing
@@ -37,7 +37,7 @@ Splits work into hundreds of tiny independent **jobs** drained by a fixed worker
 
 Contrasts **Client-Server** (authoritative server + client prediction, Quake II case study — standard for action/FPS) with **Peer-to-Peer Lockstep** (deterministic simulation of shared inputs — standard for RTS with thousands of units).
 
-## Architecture & data flow
+## Architecture & workflow
 
 ```text
 Scaling parallelism:
@@ -48,7 +48,7 @@ Scaling parallelism:
         Worker 2:  [Chunk2][AnimA][Decode]  <── automatic work-stealing load balance
 ```
 
-## Key engineering decisions
+## Key production decisions
 
 ### Why must game clocks use 64-bit integers?
 

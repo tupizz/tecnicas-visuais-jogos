@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Interactive Storytelling · 7 chapters · Game Development Library</title>
+<meta name="description" content="All 5 parts and 14 chapters (7 structured modules) of Interactive Storytelling (Andrew Glassner): character psychology, plot craft, game rules, branching vs. foldback, interactive pitfalls and story environments.">
+<meta property="og:title" content="Interactive Storytelling · 7 chapters"><meta property="og:url" content="https://tecnicas-visuais-jogos.vercel.app/livros/storytelling"><meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="pt_BR">
+<link rel="canonical" href="https://tecnicas-visuais-jogos.vercel.app/livros/storytelling"><link rel="alternate" hreflang="en" href="https://tecnicas-visuais-jogos.vercel.app/livros/storytelling"><link rel="alternate" hreflang="pt-BR" href="https://tecnicas-visuais-jogos.vercel.app/pt/livros/storytelling"><link rel="alternate" hreflang="x-default" href="https://tecnicas-visuais-jogos.vercel.app/livros/storytelling">
+<link rel="alternate" type="text/markdown" href="https://tecnicas-visuais-jogos.vercel.app/livros/storytelling.md">
+<link rel="modulepreload" href="/livros-busca.js">
+<style>
+:root{color-scheme:light dark;--background:#fff;--foreground:#171717;--muted-foreground:#5f6368;--border:#dcdee1;--secondary:#eff1f3;--secondary-foreground:#171717;--accent:#e0e4e8;--accent-foreground:#171717;--primary:#171717;--primary-foreground:#fff;--ring:#2563eb;--radius:10px}
+@media(prefers-color-scheme:dark){:root{--background:#131517;--foreground:#eceef0;--muted-foreground:#a2a8ae;--border:#2f3438;--secondary:#24282c;--secondary-foreground:#eceef0;--accent:#343a40;--accent-foreground:#fff;--primary:#eceef0;--primary-foreground:#131517;--ring:#7aa7ff}}
+main{max-width:1160px;margin:0 auto;padding:28px 18px 56px}h1{font-size:clamp(26px,6vw,38px);line-height:1.12;margin:0 0 26px;letter-spacing:-.02em;text-wrap:balance}footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--border)}
+*{box-sizing:border-box}html,body{margin:0}body{background:var(--background,#fff);color:var(--foreground,#171717);font:15px/1.45 var(--font-sans,system-ui,sans-serif)}
+h2{font-size:19px;margin:34px 0 10px;line-height:1.25}h2:first-child{margin-top:0}p{margin:0 0 12px}.mu{color:var(--muted-foreground,#666)}
+a{color:inherit;text-underline-offset:3px;text-decoration-color:var(--muted-foreground,#888)}
+table{width:100%;border-collapse:collapse}th{text-align:left;font-size:13px;font-weight:600;color:var(--muted-foreground,#666);padding:6px 12px 6px 0;border-bottom:1px solid var(--border,#ddd)}td{padding:10px 12px 10px 0;border-bottom:1px solid var(--border,#ddd);vertical-align:top}td:first-child{font-weight:600}
+.chip{display:inline-block;margin:0 5px 5px 0;padding:3px 9px;border-radius:7px;background:var(--secondary,#f0f0f0);color:var(--secondary-foreground,#171717);text-decoration:none;font-size:13.5px;font-weight:500}.chip:hover{background:var(--accent,#e5e5e5);color:var(--accent-foreground,#171717)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:26px 20px}.card{min-width:0;scroll-margin-top:12px}.card:target h3{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.mais{display:inline-block;margin-top:9px;font-weight:600;font-size:14.5px}h3 a{text-decoration:none}h3 a:hover{text-decoration:underline}.im{display:block;position:relative;border-radius:var(--radius,10px);overflow:hidden;aspect-ratio:12/5}.im img{width:100%;height:100%;display:block;object-fit:cover}.im span{position:absolute;bottom:6px;background:rgba(0,0,0,.72);color:#fff;font-size:12px;padding:1px 7px;border-radius:5px}.im .a{left:6px}.im .b{left:calc(50% + 6px)}
+.hd{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:9px 0 5px}h3{font-size:16px;margin:0;line-height:1.3}h3 small{display:block;font-weight:400;font-size:13px;color:var(--muted-foreground,#666)}
+.pe{flex:none;font-size:12.5px;font-weight:600;padding:2px 8px;border-radius:6px}.g{background:#d5efdc;color:#11512a}.y{background:#fbe9b5;color:#5f4300}.r{background:#f9d3cd;color:#7a1c10}
+dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14px}dt{color:var(--muted-foreground,#666)}dd{margin:0}
+@media(max-width:560px){.st thead{display:none}.st tr{display:block;padding:10px 0;border-bottom:1px solid var(--border,#ddd)}.st td{display:block;border:0;padding:0 0 5px}.st td[data-l]:before{content:attr(data-l) ": ";color:var(--muted-foreground,#666);font-size:13px}}
+.atalhos{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px;font-weight:600;flex-wrap:wrap}
+#cenas{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+#cenas a{text-decoration:none;display:block;line-height:1.25}
+#cenas a:hover strong{text-decoration:underline}
+#cenas img{width:100%;aspect-ratio:6/5;object-fit:cover;height:auto;display:block;border-radius:var(--radius)}
+#cenas strong{display:block;margin:9px 0 4px;text-wrap:balance}
+#cenas .mu,.etapas .mu{font-size:13px}
+#tecnicas{scroll-margin-top:18px}
+.busca{width:min(100%,520px);font:inherit;padding:11px 12px;border:1px solid var(--border);border-radius:8px;color:inherit;background:var(--background);margin:0 0 12px}
+[hidden]{display:none!important}
+.cena{max-width:924px;font-size:16px;line-height:1.48}
+.cena h1{margin-bottom:12px}
+.cena>p{max-width:660px}
+.cena>p.mu{font-size:14px}
+.etapas{padding:0;margin:24px 0 40px;list-style:none;border-bottom:1px solid var(--border)}
+.etapas li{display:grid;grid-template-columns:minmax(0,44%) minmax(0,1fr);gap:28px;align-items:center;padding:24px 0;scroll-margin-top:12px;border-top:1px solid var(--border)}
+.etapas li:target h2{text-decoration:underline;text-underline-offset:4px}
+.etapas h2{margin:4px 0 6px;font-size:21px}
+.etapas p{margin:0 0 6px}
+.etapas .link{font-size:15px;margin-right:15px;padding:6px 0;display:inline-block;font-weight:600}
+@media(max-width:700px){
+  #cenas{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}
+  #cenas a:last-child{grid-column:span 2;display:grid;grid-template-columns:calc(50% - 6px) 1fr;gap:4px 12px}
+  #cenas a:last-child img{grid-row:span 2;aspect-ratio:1.8;height:100%}
+  #cenas a:last-child strong{align-self:end;margin-top:0}
+  #cenas img{aspect-ratio:1.56;height:auto}
+  .etapas li{grid-template-columns:1fr;gap:12px}
+  .cena{padding-top:20px}
+}
+
+</style><link rel="stylesheet" href="/guia.css"><script src="/tema.js"></script><link rel="stylesheet" href="/biblioteca.css"></head><body>
+<main class="glossario livro-leitor">
+<nav class="principal" aria-label="Main">
+  <a href="/" class="marca-site"><svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true">
+  <path fill="#93c5fd" d="M2 12 20 2l18 10-18 10z"/><path fill="#2563eb" d="M2 15l16.5 9v14L2 29Z"/>
+  <path fill="#3b82f6" d="m38 15-16.5 9v14L38 29Z"/><path fill="#172554" d="m10 12 10-5 10 5-10 5Z"/></svg>
+  <span>Game Development Library</span></a>
+  <button type="button" aria-label="Menu" aria-controls="menu" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  <div id="menu">
+    <button type="button" class="ir-rapido" data-paleta aria-label="Quick jump across the library (Cmd+K)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M10 3a7 7 0 1 0 0 14 7 7 0 0 0 0-14Zm5 12 6 6"/></svg><span>Quick jump</span><kbd aria-hidden="true">⌘K</kbd></button>
+    <span class="nav-grupo">Diagnose</span><a href="/" data-page="explore" data-titulo="Game dev workbench"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM16 8l-2.5 5.5L8 16l2.5-5.5Z"/></svg><span class="nav-txt">Explore</span></a><a href="/orcamento" data-page="budget" data-titulo="Frame Budget"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M4 19h16M7 16V9m5 7V5m5 11v-4"/></svg><span class="nav-txt">Frame Budget</span><span class="nav-cnt">16ms</span></a><span class="nav-grupo">Visual & Labs</span><a href="/#visual" data-page="visual" data-titulo="Visual techniques"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M3 5h18v14H3zM3 16l6-6 5 5 3-3 4 4M16 8h.01"/></svg><span class="nav-txt">Visual techniques</span><span class="nav-cnt">59</span></a><a href="/#laboratorio" data-page="lab" data-titulo="Lab"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M9 3h6M10 3v6L4 19q-1 2 1 2h14q2 0 1-2L14 9V3M8 14h8"/></svg><span class="nav-txt">Lab</span><span class="nav-cnt">65</span></a><a href="/#cenas" data-page="scenes" data-titulo="Scenes"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M3 5h18v15H3zM3 10h18M10 5l-4 5M17 5l-4 5"/></svg><span class="nav-txt">Scenes</span><span class="nav-cnt">5</span></a><a href="/glossario" data-page="glossary" data-titulo="Glossary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M4 4h16v16H4zM8 9h8M8 13h5"/></svg><span class="nav-txt">Glossary</span><span class="nav-cnt">61</span></a><span class="nav-grupo">Books & Principles</span><a href="/livros" data-page="books" data-titulo="Books" aria-current="page"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M3 4q6-1 9 2 3-3 9-2v15q-6-1-9 2-3-3-9-2zM12 6v15"/></svg><span class="nav-txt">Books</span><span class="nav-cnt">9</span></a><a href="/design" data-page="design" data-titulo="Game Design"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 7h14l3 11-2 1-4-4H8l-4 4-2-1zM7 10v4m-2-2h4m7-1h.01M18 13h.01"/></svg><span class="nav-txt">Game Design</span><span class="nav-cnt">31</span></a><a href="/#engenharia" data-page="engineering" data-titulo="Game engineering"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M7 7l-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"/></svg><span class="nav-txt">Game engineering</span><span class="nav-cnt">61</span></a><span class="nav-grupo">AI & Agents</span><a href="/skills" data-page="skills" data-titulo="Skills"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M12 3l2.5 5 5.5.8-4 3.9.9 5.5L12 15.6 7.1 18.2l.9-5.5-4-3.9 5.5-.8Z"/></svg><span class="nav-txt">Skills</span><span class="nav-cnt">60</span></a><a href="/prompts" data-page="prompts" data-titulo="Prompts"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 6l6 6-6 6m8 0h7"/></svg><span class="nav-txt">Prompts</span><span class="nav-cnt">24</span></a>
+  </div>
+<a class="idioma" data-idioma="pt" href="/pt/livros/storytelling" hreflang="pt-BR" title="Ver em português" aria-label="PT, ver em português" lang="pt-BR">PT</a>
+<button type="button" data-tema aria-label="Use light theme" title="Use light theme">
+  <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+    <g><circle cx="12" cy="12" r="4"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/></g>
+    <path d="M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12Z"/>
+  </svg></button>
+</nav>
+
+  <nav class="voltar"><a class="topo" data-volta href="/livros">← All 9 books</a><a class="topo" href="/livros/ux-ui">Pocket Mentor UX UI (8 modules) →</a></nav>
+  <h1>Interactive Storytelling</h1>
+  <p class="mu">Andrew Glassner · 1st Edition (A K Peters / CRC Press, 2004 · 5 parts · 14 chapters · 529 pages) · <a href="https://www.routledge.com/Interactive-Storytelling-Techniques-for-21st-Century-Fiction/Glassner/p/book/9781568812212" target="_blank" rel="noopener">Publisher / book page ↗</a></p>
+  <div class="filtros livros-leitor-filtros">
+    <div class="pesquisa">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+  <input disabled class="busca" type="search" autocomplete="off" maxlength="150" aria-label="Storytelling technique (e.g. character arc, branching, foldback, story environment, agency)" placeholder="Storytelling technique (e.g. character arc, branching, foldback, story environment, agency)">
+  <kbd aria-hidden="true">/</kbd></div>
+    <select disabled id="parte" aria-label="Book part">
+      <option value="">All 3 parts</option>
+      <option value="narrativa">I-II · People, Characters, Plot & Story Technique (Ch. 1-4)</option><option value="jogo">III · Game Experience, Rules & Gameplay (Ch. 5-7)</option><option value="fusao">IV-V · Merging Structures, Pitfalls & Story Environments (Ch. 8-14)</option>
+    </select>
+  </div>
+  <div class="resultado"><span id="contador" role="status">7 chapters</span><button type="button" id="limpar" hidden>Clear search and filters</button></div>
+  <div class="bancada">
+    <nav class="indice" aria-label="Chapter index"></nav>
+    <div class="verbetes">
+      <div id="correspondencias"></div>
+      <section><h2>I-II · People, Characters, Plot & Story Technique (Ch. 1-4)</h2><details id="pessoas-historias-personagem" data-parte="narrativa" data-chaves="People, Stories, Games &amp; Character Psychology Public Mask, Internal Flaws &amp; Action Under Pressure (Glassner Ch. 1-2) Character Psychology glassner interactive storytelling people stories character psychology mask flaw arc goal I-II · People, Characters, Plot &amp; Story Technique (Ch. 1-4)">
+    <summary><strong>Ch. 1 · People, Stories, Games & Character Psychology</strong> <span>Public Mask, Internal Flaws & Action Under Pressure (Glassner Ch. 1-2) · Ch. 1-2 · pp. 3-52</span></summary>
+    <div class="conceito livro-conceito">
+      <p class="livro-meta"><span class="pe g">I-II · People, Characters, Plot & Story Technique (Ch. 1-4)</span> <span class="pe">Character Psychology</span> <span class="mu">Ch. 1-2 · pp. 3-52</span></p>
+      
+      <p class="intencao">Examines why humans love both stories and games, then builds Glassner’s <strong>3-Layer Character Model</strong> (public mask, hidden flaw/values and active goal under pressure).</p>
+      <h3>Visual concept diagram</h3>
+      <figure class="diagrama-svg"><svg viewBox="0 0 680 180" role="img" aria-label="Bateman Play Contract spectrum paired with Glassner three-layer character mask and flaw">
+        
+  <rect x="14" y="18" width="324" height="144" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.5"/>
+  <text x="26" y="38" font-size="11.5" font-weight="650" fill="var(--link)">Play Contract Spectrum (Bateman Ch. 18)</text>
+  <text x="26" y="55" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">1. Take Turns (Author Cutscene &lt;-&gt; Play)</text><text x="26" y="70" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">2. Curated Choices (RPG Dialogue Trees)</text><text x="26" y="85" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">3. Solely a Mask (Silent Projection)</text><text x="26" y="100" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">4. Our World, Your Story (Sandbox)</text><text x="26" y="115" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Rule: NEVER break contract mid-game!</text>
+        
+  <rect x="356" y="18" width="310" height="144" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+  <text x="368" y="38" font-size="11.5" font-weight="650" fill="var(--foreground)">3-Layer Character (Glassner &amp; Heussner)</text>
+  <text x="368" y="55" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Public Mask  &lt;-&gt;  Hidden Flaw / Fear</text><text x="368" y="70" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Active Goal drives choices under heat</text><text x="368" y="85" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Voice Test: cover names -&gt; still clear</text><text x="368" y="100" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">NPCs aid — NEVER steal climax/puzzle!</text>
+      </svg></figure>
+      <h3>Section map & core concepts</h3>
+      <dl class="secoes-livro"><dt><code>Ch. 1</code> People, Stories &amp; Games</dt><dd>Stories deliver author-shaped <strong>emotional transformation</strong>; games deliver player-steered <strong>agency and mastery</strong>. Merging both requires characters and worlds designed to respond dramatically to human decisions!</dd><dt><code>Ch. 2</code> Character Architecture (Mask, Flaw &amp; Arc)</dt><dd>Believable characters live in tension between their <strong>Public Mask</strong> (how they want to appear), their <strong>Inner Truth/Flaw</strong> (fear, pride, vulnerability) and an <strong>Active Goal</strong> forcing choices. Even a monster or alien only hits hard emotionally when it targets the protagonist’s specific vulnerability!</dd></dl>
+      <h3>Architecture & operational flow</h3>
+      <pre class="esquema"><code>Glassner’s Character Engine (Ch. 2):
+  [ Public Mask ]  &lt;── friction ──&gt;  [ Hidden Flaw / Fear ]
+         │                                     │
+         └──────────&gt; [ Choices Under Pressure ] &lt;┘  (reveals true character!)</code></pre>
+      <h3>Production design & engineering decisions</h3>
+      <dl class="decisoes"><dt>How do you make an antagonist or threat memorable?</dt><dd>Design the obstacle to challenge the hero’s exact <strong>psychological or physical weak spot</strong> so every encounter advances character growth.</dd></dl>
+      
+      <h3>Classic production pitfalls</h3>
+      <p>Defining characters only through visual style or stat sheets without naming what they fear losing or what inner contradiction drives them.</p>
+      <h3>Connections in the library</h3>
+      <div class="conexoes-livro">
+        <div><span class="trilha-rotulo">Game Programming Patterns</span><a class="chip" href="/livros/padroes#type-object">Ch. 13 · Type Object</a></div>
+        <div><span class="trilha-rotulo">Game Engine Architecture</span><a class="chip" href="/livros/engine#anatomia-mundo">Ch. 14 · Anatomy of a Game World, Editors & Data-Driven Engines</a></div>
+        <div><span class="trilha-rotulo">Visual techniques</span><a class="chip" href="/t/foco">Depth of field</a></div>
+        <div><span class="trilha-rotulo">Glossary experiments</span><a class="chip" href="/glossario#fsm">Finite state machine</a></div>
+      </div>
+      <div class="referencia">
+        <a href="/prompts#narrativa-ambiente">Build prompt · Environmental storytelling through world & city props →</a>
+        <a href="#pessoas-historias-personagem">Link to this chapter</a>
+      </div>
+    </div>
+  </details><details id="trama-tecnicas-narrativas" data-parte="narrativa" data-chaves="Plot Architecture, Tension Curves &amp; Story Technique Causality, Pacing Valleys, Foreshadowing, Irony &amp; Suspense (Ch. 3-4) Plot &amp; Pacing glassner plot tension curve pacing causality foreshadowing suspense dramatic irony point of view I-II · People, Characters, Plot &amp; Story Technique (Ch. 1-4)">
+    <summary><strong>Ch. 2 · Plot Architecture, Tension Curves & Story Technique</strong> <span>Causality, Pacing Valleys, Foreshadowing, Irony & Suspense (Ch. 3-4) · Ch. 3-4 · pp. 53-124</span></summary>
+    <div class="conceito livro-conceito">
+      <p class="livro-meta"><span class="pe g">I-II · People, Characters, Plot & Story Technique (Ch. 1-4)</span> <span class="pe">Plot & Pacing</span> <span class="mu">Ch. 3-4 · pp. 53-124</span></p>
+      
+      <p class="intencao">Covers the inner mechanics of <strong>Plot</strong> (causality, tension curves, turning points, subplots, setup/payoff) and classic <strong>Story Technique</strong> (POV, foreshadowing, dramatic irony and suspense).</p>
+      <h3>Visual concept diagram</h3>
+      <figure class="diagrama-svg"><svg viewBox="0 0 680 180" role="img" aria-label="Smooth participation intensity pacing curve avoiding abrupt zero-agency cliffs and painful boss repeats">
+        <text x="16" y="20" text-anchor="start" font-size="10.5" font-family="var(--mono)" font-weight="600" fill="var(--link)">PARTICIPATION INTENSITY (Glassner Ch. 12 — Keep Flow Smooth!)</text>
+        <line x1="24" y1="108" x2="656" y2="108" stroke="var(--border)"/>
+        <path d="M 28 54 L 140 42 C 190 42 210 78 265 78 C 325 78 350 40 440 36 C 510 34 545 64 648 64" fill="none" stroke="var(--link)" stroke-width="2.4"/>
+        <text x="84" y="34" text-anchor="middle" font-size="10.5" font-family="var(--mono)" font-weight="600" fill="var(--muted-foreground)">Combat 90%</text>
+        <text x="265" y="98" text-anchor="middle" font-size="10.5" font-family="var(--mono)" font-weight="600" fill="var(--link)">Walk-and-Talk 45% (smooth valley!)</text>
+        <text x="440" y="28" text-anchor="middle" font-size="10.5" font-family="var(--mono)" font-weight="600" fill="var(--link)">Playable Climax 100%!</text>
+        <text x="594" y="54" text-anchor="middle" font-size="10.5" font-family="var(--mono)" font-weight="600" fill="var(--muted-foreground)">Epilogue</text>
+        
+  <rect x="14" y="118" width="652" height="50" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+  <text x="26" y="138" font-size="11.5" font-weight="650" fill="var(--foreground)">Repeat Painlessly: Checkpoint AFTER pre-boss speech · Every cutscene skippable · Keep plot beats portable</text>
+  
+      </svg></figure>
+      <h3>Section map & core concepts</h3>
+      <dl class="secoes-livro"><dt><code>Ch. 3</code> Plot, Tension Curves &amp; Causality</dt><dd>Real plot is never "A and then B and then C" — it is <strong>"A, THEREFORE B, BUT C"</strong> (causality + conflict!). Alternate rising tension peaks with quiet recovery valleys — nonstop 100% intensity numbs players fast!</dd><dt><code>Ch. 4</code> Story Technique: Foreshadowing, Irony &amp; Suspense</dt><dd><strong>Foreshadowing</strong> plants visual/verbal clues early so twists feel earned and inevitable; <strong>Suspense</strong> comes from letting the audience spot the ticking bomb under the table, not cheap jump scares; <strong>Point of View</strong> controls what players know vs. what the world hides.</dd></dl>
+      <h3>Architecture & operational flow</h3>
+      <pre class="esquema"><code>Healthy Pacing Curve (Peaks + Recovery Valleys):
+  Tension ▲              /         /          │      /     /     /  /    (climax)
+          │  ___/  ___/    _/  /    ___ (resolution)
+          └────────────────────────────────&gt; Time (valleys make peaks hit harder!)</code></pre>
+      <h3>Production design & engineering decisions</h3>
+      <dl class="decisoes"><dt>How do you plant foreshadowing cleanly in games?</dt><dd>Introduce a threat, tool or character quirk in a low-stakes space 20 minutes before the climax so players feel sharp ("I saw the clues!") when it pays off.</dd></dl>
+      
+      <h3>Classic production pitfalls</h3>
+      <p>Running nonstop combat with zero breathing valleys (causes fatigue) or springing arbitrary twists with zero prior setup (<em>deus ex machina</em>).</p>
+      <h3>Connections in the library</h3>
+      <div class="conexoes-livro">
+        <div><span class="trilha-rotulo">Game Programming Patterns</span><a class="chip" href="/livros/padroes#state">Ch. 7 · State & Finite State Machines</a></div>
+        <div><span class="trilha-rotulo">Game Engine Architecture</span><a class="chip" href="/livros/engine#alem-do-motor">Ch. 16 · Cameras, Mechanics, AI & Multiplayer Networking</a></div>
+        <div><span class="trilha-rotulo">Visual techniques</span><a class="chip" href="/t/foco">Depth of field</a><a class="chip" href="/t/neblina">Fog with volume</a></div>
+        <div><span class="trilha-rotulo">Glossary experiments</span><a class="chip" href="/glossario#cadencia">Even frame delivery</a></div>
+      </div>
+      <div class="referencia">
+        <a href="/prompts#narrativa-ambiente">Build prompt · Environmental storytelling through world & city props →</a>
+        <a href="#trama-tecnicas-narrativas">Link to this chapter</a>
+      </div>
+    </div>
+  </details></section><section><h2>III · Game Experience, Rules & Gameplay (Ch. 5-7)</h2><details id="estrutura-jogo-regras-gameplay" data-parte="jogo" data-chaves="Game Experience, Rules, Scoring &amp; Gameplay Alignment Flow, Incentive Design &amp; Aligning Scoring with Theme (Ch. 5-7) Game Systems glassner game experience flow rules scoring gameplay dissonance incentives theme III · Game Experience, Rules &amp; Gameplay (Ch. 5-7)">
+    <summary><strong>Ch. 3 · Game Experience, Rules, Scoring & Gameplay Alignment</strong> <span>Flow, Incentive Design & Aligning Scoring with Theme (Ch. 5-7) · Ch. 5-7 · pp. 125-196</span></summary>
+    <div class="conceito livro-conceito">
+      <p class="livro-meta"><span class="pe g">III · Game Experience, Rules & Gameplay (Ch. 5-7)</span> <span class="pe">Game Systems</span> <span class="mu">Ch. 5-7 · pp. 125-196</span></p>
+      
+      <p class="intencao">Examines the gameplay half of the merger — <em>Flow</em>, the behavioral incentives baked into rules and scoring, and aligning mechanical rewards with dramatic themes.</p>
+      <h3>Visual concept diagram</h3>
+      <figure class="diagrama-svg"><svg viewBox="0 0 680 190" role="img" aria-label="The Worldbuilding Iceberg showing 10 percent visible player tip and 90 percent submerged Story Bible">
+        <polygon points="180,18 242,74 118,74" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.6"/>
+        <line x1="20" y1="74" x2="340" y2="74" stroke="var(--link)" stroke-width="1.5" stroke-dasharray="5 3"/>
+        <polygon points="118,74 242,74 294,172 66,172" fill="var(--secondary)" stroke="var(--border)"/>
+        <text x="180" y="56" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--link)">10% IN-GAME</text>
+        <text x="180" y="114" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--foreground)">90% STORY BIBLE</text>
+        <text x="180" y="134" text-anchor="middle" font-size="10" font-family="var(--mono)" fill="var(--muted-foreground)">Economy · Laws · History</text>
+        <text x="180" y="150" text-anchor="middle" font-size="10" font-family="var(--mono)" fill="var(--muted-foreground)">Never infodump!</text>
+        
+  <rect x="360" y="20" width="306" height="152" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.5"/>
+  <text x="372" y="40" font-size="11.5" font-weight="650" fill="var(--link)">Play, Do Not Tell (Heussner &amp; Dansky)</text>
+  <text x="372" y="57" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">1. High Concept = Core Play Verb</text><text x="372" y="72" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">2. Triad: Immersion, Reward, ID</text><text x="372" y="87" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">3. Score/XP === Story Theme</text><text x="372" y="102" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">4. Lean 1-2p Team Docs</text>
+      </svg></figure>
+      <h3>Section map & core concepts</h3>
+      <dl class="secoes-livro"><dt><code>Ch. 5</code> Game Experience &amp; Flow</dt><dd>Players enter <em>Flow</em> when challenge tracks rising skill with crystal-clear feedback; jarring UI friction, unfair rules or abrupt narrative stops shatter that state immediately.</dd><dt><code>Ch. 6-7</code> Rules, Scoring &amp; Theme-Aligned Gameplay</dt><dd><strong>Your rules and scoring system are your game’s true moral compass:</strong> if dialogue praises diplomacy while XP and loot reward only combat kills, players will follow the scoring! Align mechanical incentives with the dramatic arc.</dd></dl>
+      <h3>Architecture & operational flow</h3>
+      <pre class="esquema"><code>Mechanic &lt;-&gt; Theme Alignment (Glassner Ch. 6-7):
+  What XP / loot / score rewards  ===  What the story theme celebrates!
+  If they clash ──&gt; Ludonarrative Dissonance (players always follow the rules!)</code></pre>
+      <h3>Production design & engineering decisions</h3>
+      <dl class="decisoes"><dt>How do you prevent narrative-scoring conflict?</dt><dd>Audit every XP, currency and achievement source: if peaceful, stealth or curious play earns less reward than brute force, rebalance the reward curves!</dd></dl>
+      
+      <h3>Classic production pitfalls</h3>
+      <p>Writing a theme about empathy or mystery inside a ruleset that rewards only rapid destruction and grinding.</p>
+      <h3>Connections in the library</h3>
+      <div class="conexoes-livro">
+        <div><span class="trilha-rotulo">Game Programming Patterns</span><a class="chip" href="/livros/padroes#command">Ch. 2 · Command</a><a class="chip" href="/livros/padroes#state">Ch. 7 · State & Finite State Machines</a></div>
+        <div><span class="trilha-rotulo">Game Engine Architecture</span><a class="chip" href="/livros/engine#gameplay-chunks">Ch. 15 · World Streaming, Handles, Saves, Phased Updates & Scripting</a></div>
+        <div><span class="trilha-rotulo">Visual techniques</span><a class="chip" href="/t/foco">Depth of field</a></div>
+        <div><span class="trilha-rotulo">Glossary experiments</span><a class="chip" href="/glossario#loop">Game cycle</a><a class="chip" href="/glossario#checkpoint">Return point</a></div>
+      </div>
+      <div class="referencia">
+        <a href="/prompts#elegancia-regras">Build prompt · Core mechanism, real decisions & input randomness →</a>
+        <a href="#estrutura-jogo-regras-gameplay">Link to this chapter</a>
+      </div>
+    </div>
+  </details></section><section><h2>IV-V · Merging Structures, Pitfalls & Story Environments (Ch. 8-14)</h2><details id="estruturas-fusao-ramificacao-hipertexto" data-parte="fusao" data-chaves="Merging Structures, Branching Narratives &amp; Hypertext Combinatorial Explosion, String of Pearls, Foldback &amp; Storylets (Ch. 8-9) Interactive Structure glassner merging structures branching combinatorial explosion hypertext string of pearls foldback storylets IV-V · Merging Structures, Pitfalls &amp; Story Environments (Ch. 8-14)">
+    <summary><strong>Ch. 4 · Merging Structures, Branching Narratives & Hypertext</strong> <span>Combinatorial Explosion, String of Pearls, Foldback & Storylets (Ch. 8-9) · Ch. 8-9 · pp. 197-258</span></summary>
+    <div class="conceito livro-conceito">
+      <p class="livro-meta"><span class="pe g">IV-V · Merging Structures, Pitfalls & Story Environments (Ch. 8-14)</span> <span class="pe">Interactive Structure</span> <span class="mu">Ch. 8-9 · pp. 197-258</span></p>
+      <div class="skill-strip"><span class="pe g">agentskills.io</span><code>nonlinear-story-structures</code>
+    <a href="/skills/nonlinear-story-structures">Open Agent Skill →</a>
+    <a href="/skills/nonlinear-story-structures/SKILL.md" data-raw>SKILL.md</a>
+    <a href="/skills/nonlinear-story-structures/SKILL.md" download="nonlinear-story-structures-SKILL.md" data-raw>Download</a></div>
+      <p class="intencao">Dissects every topology trying to unite story and interactivity — <strong>Linear, Pure Branching, String of Pearls, Foldback/Braided, Open-Structure and Hypertext</strong> — pinpointing where each succeeds or explodes.</p>
+      <h3>Visual concept diagram</h3>
+      <figure class="diagrama-svg"><svg viewBox="0 0 680 185" role="img" aria-label="Comparison of String of Pearls, Foldback branching and exponential tree topologies">
+        
+  <rect x="14" y="16" width="206" height="152" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+  <text x="26" y="36" font-size="11.5" font-weight="650" fill="var(--foreground)">Pure Tree (2^N Trap)</text>
+  <text x="26" y="53" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">      ●</text><text x="26" y="68" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">    /   \</text><text x="26" y="83" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">   ●     ●</text><text x="26" y="98" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">  / \   / \</text><text x="26" y="113" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">10 picks = 1,024 ends!</text>
+        
+  <rect x="236" y="16" width="208" height="152" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.5"/>
+  <text x="248" y="36" font-size="11.5" font-weight="650" fill="var(--link)">Foldback / Braided (Best)</text>
+  <text x="248" y="53" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">      ● (Set Flag)</text><text x="248" y="68" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">    /   \</text><text x="248" y="83" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">  [A]   [B]</text><text x="248" y="98" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">    \   /</text><text x="248" y="113" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">      ● (Flags react!)</text>
+        
+  <rect x="460" y="16" width="206" height="152" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.5"/>
+  <text x="472" y="36" font-size="11.5" font-weight="650" fill="var(--link)">Golden Path + Storylets</text>
+  <text x="472" y="53" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Spine -&gt; Clear Landmarks</text><text x="472" y="68" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Side nodes -&gt; Modular</text><text x="472" y="83" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Breadcrumbs -&gt; No rails</text><text x="472" y="98" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Linear O(N) budget!</text>
+      </svg></figure>
+      <h3>Section map & core concepts</h3>
+      <dl class="secoes-livro"><dt><code>Ch. 8</code> Structures for Merging Story &amp; Game</dt><dd>Surveys the full spectrum (from fiction/film to tabletop and RPGs): <strong>String of Pearls</strong> (open playable arenas linked by authored story pearls), <strong>Foldback / Braided</strong> (branches diverge and reconverge with state memory) and <strong>Open-Structure</strong> world-state narratives.</dd><dt><code>Ch. 9</code> Pure Branching (Combinatorial Explosion) &amp; Hypertext</dt><dd>Proves the harsh math of naive trees: just 10 binary choices produce <code>2^10 = 1,024</code> distinct endings — 99.9% of authored content is never seen on one playthrough! Shows how <strong>hypertext / recombineable nodes</strong> and <strong>state variables</strong> sustain felt agency without exponential cost.</dd></dl>
+      <h3>Architecture & operational flow</h3>
+      <pre class="esquema"><code>Interactive Story Topologies (Glassner Ch. 8-9):
+  Pure Tree:        ● ─&gt; ●● ─&gt; ●●●● ─&gt; 2^N leaves (unsustainable!)
+  String of Pearls: [Open Arena] ─&gt; (Pearl) ─&gt; [Open Arena] ─&gt; (Pearl)
+  Foldback / Braid: ● ─&gt; [Branch A / B] ─&gt; (Shared beat + flags shift reactions!)</code></pre>
+      <h3>Production design & engineering decisions</h3>
+      <dl class="decisoes"><dt>Hypertext/Storylets vs. Foldback?</dt><dd>Pick <strong>Foldback</strong> when you want escalating dramatic acts and a tight climax; pick <strong>Storylets/Hypertext</strong> (nodes unlocked by state preconditions) for exploratory worlds and emergent tales (<em>80 Days</em>, <em>Fallen London</em>).</dd></dl>
+      <h3>Story x Game Merging Topologies (Glassner Ch. 8-9)</h3>
+  <div class="livro-tabela-wrap"><table class="livro-tabela">
+    <thead><tr><th>Topology</th><th>Content Growth</th><th>Felt Agency</th><th>Main Risk</th></tr></thead>
+    <tbody><tr><td>Pure Branching Tree</td><td>Exponential (2^N)</td><td>Very high</td><td>Unbuildable at scale; 95%+ unseen per run</td></tr><tr><td>String of Pearls</td><td>Linear O(N)</td><td>Local / tactical</td><td>Local choices rarely alter macro plot</td></tr><tr><td>Foldback / Braided</td><td>Linear + flags</td><td>High (if acknowledged)</td><td>Feels fake if convergence forgets choices</td></tr><tr><td>Storylets / Hypertext</td><td>Modular O(N)</td><td>Very high</td><td>Needs careful curation to sustain dramatic arcs</td></tr></tbody>
+  </table></div>
+      <h3>Classic production pitfalls</h3>
+      <p>Drawing an unconstrained branching tree with zero convergence nodes, or reconverging branches with zero character memory of what the player chose.</p>
+      <h3>Connections in the library</h3>
+      <div class="conexoes-livro">
+        <div><span class="trilha-rotulo">Game Programming Patterns</span><a class="chip" href="/livros/padroes#state">Ch. 7 · State & Finite State Machines</a><a class="chip" href="/livros/padroes#type-object">Ch. 13 · Type Object</a></div>
+        <div><span class="trilha-rotulo">Game Engine Architecture</span><a class="chip" href="/livros/engine#gameplay-chunks">Ch. 15 · World Streaming, Handles, Saves, Phased Updates & Scripting</a></div>
+        <div><span class="trilha-rotulo">Visual techniques</span><a class="chip" href="/t/foco">Depth of field</a></div>
+        <div><span class="trilha-rotulo">Glossary experiments</span><a class="chip" href="/glossario#fsm">Finite state machine</a><a class="chip" href="/glossario#checkpoint">Return point</a></div>
+      </div>
+      <div class="referencia">
+        <a href="/prompts#dialogo-arvore">Build prompt · Hub-and-Spoke dialogue tree, barks & criteria rules →</a>
+        <a href="#estruturas-fusao-ramificacao-hipertexto">Link to this chapter</a>
+      </div>
+    </div>
+  </details><details id="armadilhas-comuns-ficcao-interativa" data-parte="fusao" data-chaves="Common Pitfalls of Interactive Storytelling Myth of Interactivity, Moon Logic, Painful Repeats &amp; Climactic Cutscenes Pitfalls glassner common pitfalls myth of interactivity moon logic repeat painlessly climactic cutscenes agency theft deception IV-V · Merging Structures, Pitfalls &amp; Story Environments (Ch. 8-14)">
+    <summary><strong>Ch. 5 · Common Pitfalls of Interactive Storytelling</strong> <span>Myth of Interactivity, Moon Logic, Painful Repeats & Climactic Cutscenes · Ch. 10 · pp. 259-290</span></summary>
+    <div class="conceito livro-conceito">
+      <p class="livro-meta"><span class="pe g">IV-V · Merging Structures, Pitfalls & Story Environments (Ch. 8-14)</span> <span class="pe">Pitfalls</span> <span class="mu">Ch. 10 · pp. 259-290</span></p>
+      <div class="skill-strip"><span class="pe g">agentskills.io</span><code>cutscenes-pacing-troubleshooting</code>
+    <a href="/skills/cutscenes-pacing-troubleshooting">Open Agent Skill →</a>
+    <a href="/skills/cutscenes-pacing-troubleshooting/SKILL.md" data-raw>SKILL.md</a>
+    <a href="/skills/cutscenes-pacing-troubleshooting/SKILL.md" download="cutscenes-pacing-troubleshooting-SKILL.md" data-raw>Download</a></div>
+      <p class="intencao">One of the sharpest troubleshooting chapters in game narrative: catalogs immersion killers including <strong>The Myth of Interactivity, Needless Demands, Moon Logic, Painful Repetition, Hidden Actions and Climactic Cutscenes that Steal Agency</strong>.</p>
+      <h3>Visual concept diagram</h3>
+      <figure class="diagrama-svg"><svg viewBox="0 0 680 180" role="img" aria-label="Smooth participation intensity pacing curve avoiding abrupt zero-agency cliffs and painful boss repeats">
+        <text x="16" y="20" text-anchor="start" font-size="10.5" font-family="var(--mono)" font-weight="600" fill="var(--link)">PARTICIPATION INTENSITY (Glassner Ch. 12 — Keep Flow Smooth!)</text>
+        <line x1="24" y1="108" x2="656" y2="108" stroke="var(--border)"/>
+        <path d="M 28 54 L 140 42 C 190 42 210 78 265 78 C 325 78 350 40 440 36 C 510 34 545 64 648 64" fill="none" stroke="var(--link)" stroke-width="2.4"/>
+        <text x="84" y="34" text-anchor="middle" font-size="10.5" font-family="var(--mono)" font-weight="600" fill="var(--muted-foreground)">Combat 90%</text>
+        <text x="265" y="98" text-anchor="middle" font-size="10.5" font-family="var(--mono)" font-weight="600" fill="var(--link)">Walk-and-Talk 45% (smooth valley!)</text>
+        <text x="440" y="28" text-anchor="middle" font-size="10.5" font-family="var(--mono)" font-weight="600" fill="var(--link)">Playable Climax 100%!</text>
+        <text x="594" y="54" text-anchor="middle" font-size="10.5" font-family="var(--mono)" font-weight="600" fill="var(--muted-foreground)">Epilogue</text>
+        
+  <rect x="14" y="118" width="652" height="50" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+  <text x="26" y="138" font-size="11.5" font-weight="650" fill="var(--foreground)">Repeat Painlessly: Checkpoint AFTER pre-boss speech · Every cutscene skippable · Keep plot beats portable</text>
+  
+      </svg></figure>
+      <h3>Section map & core concepts</h3>
+      <dl class="secoes-livro"><dt><code>10.1</code> The Myth of Interactivity, Deception &amp; Hidden Actions</dt><dd>Hollow clicks with zero effect fake interactivity; <strong>Deception</strong> breaks implicit world rules; <strong>Hidden Actions</strong> and <strong>Arbitrary Complexity ("Moon Logic")</strong> force players to rub random inventory objects together just to progress!</dd><dt><code>10.2</code> Repeat Painlessly &amp; Broken Difficulty</dt><dd><strong>Repeat Painlessly:</strong> never force players to sit through a 2-minute dialogue or 5-minute walk every time they fail a boss! Place retry checkpoints immediately before the challenge so experimentation stays joyful.</dd><dt><code>10.3</code> Climactic Cutscenes (Agency Theft) &amp; Player Profiling</dt><dd><strong>The cardinal sin of interactive narrative:</strong> you play 10 hours to face the villain — and at the climactic instant the game takes control away and resolves the moment inside a <strong>climactic cutscene</strong> ("Wait — that character was ME!"). The climax MUST be played by the player!</dd></dl>
+      <h3>Architecture & operational flow</h3>
+      <pre class="esquema"><code>Interactive Narrative Blacklist (Glassner Ch. 10):
+  x Climactic cutscene snatching control during the decisive moment
+  x Painful repetition (die -&gt; rewatch long speech before boss)
+  x Moon Logic / hidden interactions with zero logical world clue
+  x Deception / breaking the player’s contract mid-story</code></pre>
+      <h3>Production design & engineering decisions</h3>
+      <dl class="decisoes"><dt>How do you stage a huge climax without stealing control?</dt><dd>Let the player execute the final decisive action or choice directly on the controller (with dynamic in-engine staging around them), saving cutscenes strictly for the aftermath.</dd></dl>
+      
+      <h3>Classic production pitfalls</h3>
+      <p>Putting checkpoints before long speeches, shipping illogical puzzle solutions only the writer could guess or stripping control during the emotional peak.</p>
+      <h3>Connections in the library</h3>
+      <div class="conexoes-livro">
+        <div><span class="trilha-rotulo">Game Programming Patterns</span><a class="chip" href="/livros/padroes#state">Ch. 7 · State & Finite State Machines</a><a class="chip" href="/livros/padroes#command">Ch. 2 · Command</a></div>
+        <div><span class="trilha-rotulo">Game Engine Architecture</span><a class="chip" href="/livros/engine#alem-do-motor">Ch. 16 · Cameras, Mechanics, AI & Multiplayer Networking</a><a class="chip" href="/livros/engine#gameplay-chunks">Ch. 15 · World Streaming, Handles, Saves, Phased Updates & Scripting</a></div>
+        <div><span class="trilha-rotulo">Visual techniques</span><a class="chip" href="/t/foco">Depth of field</a></div>
+        <div><span class="trilha-rotulo">Glossary experiments</span><a class="chip" href="/glossario#checkpoint">Return point</a><a class="chip" href="/glossario#cadencia">Even frame delivery</a></div>
+      </div>
+      <div class="referencia">
+        <a href="/prompts#dialogo-arvore">Build prompt · Hub-and-Spoke dialogue tree, barks & criteria rules →</a>
+        <a href="#armadilhas-comuns-ficcao-interativa">Link to this chapter</a>
+      </div>
+    </div>
+  </details><details id="story-environments-intensidade-participacao" data-parte="fusao" data-chaves="Story Environments, Participation Intensity &amp; Investment Adaptive Worlds, Participation Intensity Law &amp; Environment as Character Reactive Worlds glassner story environments participation intensity flow investment environment as character adaptive drama manager IV-V · Merging Structures, Pitfalls &amp; Story Environments (Ch. 8-14)">
+    <summary><strong>Ch. 6 · Story Environments, Participation Intensity & Investment</strong> <span>Adaptive Worlds, Participation Intensity Law & Environment as Character · Ch. 11-12 · pp. 291-396</span></summary>
+    <div class="conceito livro-conceito">
+      <p class="livro-meta"><span class="pe g">IV-V · Merging Structures, Pitfalls & Story Environments (Ch. 8-14)</span> <span class="pe">Reactive Worlds</span> <span class="mu">Ch. 11-12 · pp. 291-396</span></p>
+      <div class="skill-strip"><span class="pe g">agentskills.io</span><code>participatory-story-environments</code>
+    <a href="/skills/participatory-story-environments">Open Agent Skill →</a>
+    <a href="/skills/participatory-story-environments/SKILL.md" data-raw>SKILL.md</a>
+    <a href="/skills/participatory-story-environments/SKILL.md" download="participatory-story-environments-SKILL.md" data-raw>Download</a></div>
+      <p class="intencao">Glassner’s visionary centerpiece: <strong>Story Environments</strong> — adaptive worlds populated by goal-driven characters, the law of <strong>Participation Intensity</strong> (abrupt drops shatter <em>Flow</em>!) and separating <strong>Participation from Investment</strong>.</p>
+      <h3>Visual concept diagram</h3>
+      <figure class="diagrama-svg"><svg viewBox="0 0 680 185" role="img" aria-label="Adaptive Story Environment loop connecting player deeds, reputation, goal-driven NPCs and living world state">
+        
+  <rect x="14" y="56" width="140" height="62" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.6"/>
+  <text x="84" y="83" text-anchor="middle" font-size="12" font-weight="600" fill="var(--link)">Player Deed</text>
+  <text x="84" y="99" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">Public or stealth</text>
+        <line x1="154" y1="87" x2="183" y2="87" stroke="var(--link)" stroke-width="1.7"/>
+  <polygon points="188,87 181.7,90.0 181.7,84.0" fill="var(--link)"/>
+        
+  <rect x="190" y="20" width="210" height="134" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.5"/>
+  <text x="202" y="40" font-size="11.5" font-weight="650" fill="var(--link)">World &amp; Reputation State</text>
+  <text x="202" y="57" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Faction trust &amp; rumors</text><text x="202" y="72" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">NPC personal goals</text><text x="202" y="87" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Environment mood/weather</text><text x="202" y="102" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">LLM Sandbox guardrails</text>
+        <line x1="400" y1="60" x2="439.17618089381136" y2="49.31558702896054" stroke="var(--link)" stroke-width="1.7"/>
+  <polygon points="444,48 438.7,52.6 437.1,46.7" fill="var(--link)"/><line x1="400" y1="114" x2="439.17618089381136" y2="124.68441297103945" stroke="var(--link)" stroke-width="1.7"/>
+  <polygon points="444,126 437.1,127.3 438.7,121.4" fill="var(--link)"/>
+        
+  <rect x="446" y="20" width="220" height="56" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+  <text x="556" y="44" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">Reactive NPCs &amp; Barks</text>
+  <text x="556" y="60" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">Greetings, prices, alliances</text>
+        
+  <rect x="446" y="98" width="220" height="56" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+  <text x="556" y="122" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">Story Director / World</text>
+  <text x="556" y="138" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">New routes, lighting, beats</text>
+        <path d="M 556 154 L 556 172 L 84 172 L 84 124" fill="none" stroke="var(--muted-foreground)" stroke-width="1.3" stroke-dasharray="4 3"/>
+        <polygon points="84,118 80,125 88,125" fill="var(--muted-foreground)"/>
+      </svg></figure>
+      <h3>Section map & core concepts</h3>
+      <dl class="secoes-livro"><dt><code>12.1</code> Story Environment Architecture (Adaptation, Structure &amp; Presentation)</dt><dd>Moves beyond static scripts by separating: (1) <strong>Goal-Driven Characters</strong> living and acting even off-camera, (2) an <strong>Adaptive Structure Manager</strong> shaping beats around player actions and (3) coherent dramatic <strong>Presentation</strong>.</dd><dt><code>12.2</code> Participation Intensity (The Narrative Flow Law)</dt><dd>Glassner nails a key UX/narrative law: <strong>a sudden swing in Participation Intensity destroys Flow</strong>! Snapping harshly between 100% frenetic control and 0% passive watching (5-minute movie) jars players out of immersion — ramp participation gently or keep light active micro-agency!</dd><dt><code>12.3</code> Participation vs. Investment &amp; Environment as Character</dt><dd>Separates <strong>player investment</strong> from <strong>character investment</strong> (you care deeply about clearing a jump even if Mario never worries) and explores <strong>Environment as Character</strong> (weather, living city, mood-shifting architecture fueling systemic drama).</dd></dl>
+      <h3>Architecture & operational flow</h3>
+      <pre class="esquema"><code>Adaptive Story Environment (Glassner Ch. 12):
+  [ Goal-Driven Characters ] + [ Environment as Character ]
+              │                             │
+              ▼                             ▼
+  [ Adaptive Story Director ] ◀── Player Actions (Smooth Participation Intensity!)</code></pre>
+      <h3>Production design & engineering decisions</h3>
+      <dl class="decisoes"><dt>How do you smooth Participation Intensity shifts?</dt><dd>During story beats, keep players walking, looking around, picking lines or examining props (30-60% participation) instead of slamming from 100% straight to 0%!</dd></dl>
+      <h3>Scripted Plot vs. Adaptive Story Environment (Ch. 12)</h3>
+  <div class="livro-tabela-wrap"><table class="livro-tabela">
+    <thead><tr><th>Dimension</th><th>Static Script</th><th>Story Environment (Glassner)</th></tr></thead>
+    <tbody><tr><td>Off-camera NPCs</td><td>Frozen waiting for trigger box</td><td>Pursue personal goals and react to world state</td></tr><tr><td>Player participation</td><td>Jarring 100% play &lt;-&gt; 0% movie</td><td>Smooth continuous intensity (preserves Flow)</td></tr><tr><td>Role of environment</td><td>Static backdrop</td><td>Active living character shaping mood &amp; stakes</td></tr><tr><td>Replayability</td><td>Low (fixed beats)</td><td>High (stories emerge from player x world)</td></tr></tbody>
+  </table></div>
+      <h3>Classic production pitfalls</h3>
+      <p>Jerking players violently between frantic combat and 5-minute passive movies, or populating reactive worlds with passive NPCs who hold zero independent goals.</p>
+      <h3>Connections in the library</h3>
+      <div class="conexoes-livro">
+        <div><span class="trilha-rotulo">Game Programming Patterns</span><a class="chip" href="/livros/padroes#state">Ch. 7 · State & Finite State Machines</a><a class="chip" href="/livros/padroes#observer">Ch. 4 · Observer</a><a class="chip" href="/livros/padroes#event-queue">Ch. 15 · Event Queue</a></div>
+        <div><span class="trilha-rotulo">Game Engine Architecture</span><a class="chip" href="/livros/engine#gameplay-chunks">Ch. 15 · World Streaming, Handles, Saves, Phased Updates & Scripting</a><a class="chip" href="/livros/engine#anatomia-mundo">Ch. 14 · Anatomy of a Game World, Editors & Data-Driven Engines</a></div>
+        <div><span class="trilha-rotulo">Visual techniques</span><a class="chip" href="/t/foco">Depth of field</a><a class="chip" href="/t/vento">Wind gusts in the grass</a><a class="chip" href="/t/bruma">Distance haze</a></div>
+        <div><span class="trilha-rotulo">Glossary experiments</span><a class="chip" href="/glossario#fsm">Finite state machine</a><a class="chip" href="/glossario#navmesh">Navigation mesh</a></div>
+      </div>
+      <div class="referencia">
+        <a href="/prompts#narrativa-ambiente">Build prompt · Environmental storytelling through world & city props →</a>
+        <a href="#story-environments-intensidade-participacao">Link to this chapter</a>
+      </div>
+    </div>
+  </details><details id="design-para-participacao-experimentos" data-parte="fusao" data-chaves="Designing for Participation, Reputation &amp; Practical Experiments Stock vs. Rounded Characters, Reputation &amp; Emergent AI Drama (Ch. 13-14) Participation glassner designing for participation reputation stock characters experiments narrative ai emergent story IV-V · Merging Structures, Pitfalls &amp; Story Environments (Ch. 8-14)">
+    <summary><strong>Ch. 7 · Designing for Participation, Reputation & Practical Experiments</strong> <span>Stock vs. Rounded Characters, Reputation & Emergent AI Drama (Ch. 13-14) · Ch. 13-14 · pp. 397-470</span></summary>
+    <div class="conceito livro-conceito">
+      <p class="livro-meta"><span class="pe g">IV-V · Merging Structures, Pitfalls & Story Environments (Ch. 8-14)</span> <span class="pe">Participation</span> <span class="mu">Ch. 13-14 · pp. 397-470</span></p>
+      
+      <p class="intencao">Closes the book by translating theory into practice: balancing instantly readable stock characters against deep leads, building visible reputation systems and onboarding casual vs. veteran participants.</p>
+      <h3>Visual concept diagram</h3>
+      <figure class="diagrama-svg"><svg viewBox="0 0 680 185" role="img" aria-label="Adaptive Story Environment loop connecting player deeds, reputation, goal-driven NPCs and living world state">
+        
+  <rect x="14" y="56" width="140" height="62" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.6"/>
+  <text x="84" y="83" text-anchor="middle" font-size="12" font-weight="600" fill="var(--link)">Player Deed</text>
+  <text x="84" y="99" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">Public or stealth</text>
+        <line x1="154" y1="87" x2="183" y2="87" stroke="var(--link)" stroke-width="1.7"/>
+  <polygon points="188,87 181.7,90.0 181.7,84.0" fill="var(--link)"/>
+        
+  <rect x="190" y="20" width="210" height="134" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.5"/>
+  <text x="202" y="40" font-size="11.5" font-weight="650" fill="var(--link)">World &amp; Reputation State</text>
+  <text x="202" y="57" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Faction trust &amp; rumors</text><text x="202" y="72" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">NPC personal goals</text><text x="202" y="87" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Environment mood/weather</text><text x="202" y="102" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">LLM Sandbox guardrails</text>
+        <line x1="400" y1="60" x2="439.17618089381136" y2="49.31558702896054" stroke="var(--link)" stroke-width="1.7"/>
+  <polygon points="444,48 438.7,52.6 437.1,46.7" fill="var(--link)"/><line x1="400" y1="114" x2="439.17618089381136" y2="124.68441297103945" stroke="var(--link)" stroke-width="1.7"/>
+  <polygon points="444,126 437.1,127.3 438.7,121.4" fill="var(--link)"/>
+        
+  <rect x="446" y="20" width="220" height="56" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+  <text x="556" y="44" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">Reactive NPCs &amp; Barks</text>
+  <text x="556" y="60" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">Greetings, prices, alliances</text>
+        
+  <rect x="446" y="98" width="220" height="56" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+  <text x="556" y="122" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">Story Director / World</text>
+  <text x="556" y="138" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">New routes, lighting, beats</text>
+        <path d="M 556 154 L 556 172 L 84 172 L 84 124" fill="none" stroke="var(--muted-foreground)" stroke-width="1.3" stroke-dasharray="4 3"/>
+        <polygon points="84,118 80,125 88,125" fill="var(--muted-foreground)"/>
+      </svg></figure>
+      <h3>Section map & core concepts</h3>
+      <dl class="secoes-livro"><dt><code>Ch. 13</code> Designing for Participation (Characters, Reputation &amp; Roles)</dt><dd>Balances instantly legible <strong>stock supporting characters</strong> alongside nuanced leads, models <strong>visible reputation</strong> (public deeds build the player’s or villain’s fame across the world) and offers graceful participation on-ramps for newcomers and experts.</dd><dt><code>Ch. 14</code> Participatory Fiction Experiments</dt><dd>Applies the framework in concrete prototypes blending clean rules, NPC goals, spatial constraints and visible mood signals so memorable stories emerge organically — a direct foundation for modern AI-driven narrative worlds!</dd></dl>
+      <h3>Architecture & operational flow</h3>
+      <pre class="esquema"><code>Readable Reputation &amp; Participation Loop:
+  Public Player Action ─&gt; Updates World Reputation / NPC Mood
+       ─&gt; NPCs remark, shift stance or open/close routes ─&gt; Player feels living consequence!</code></pre>
+      <h3>Production design & engineering decisions</h3>
+      <dl class="decisoes"><dt>How do Story Environments apply in the LLM era?</dt><dd>Never hand an unconstrained LLM free-form prose: give every NPC explicit goals, reputation memory, personality guardrails and whitelisted action primitives (Sandbox + Story Environment) for coherent, verifiable emergent drama!</dd></dl>
+      
+      <h3>Classic production pitfalls</h3>
+      <p>Tracking hidden reputation scores that never visibly change how NPCs treat the player, or demanding open-ended improvisation without clear cues and boundaries.</p>
+      <h3>Connections in the library</h3>
+      <div class="conexoes-livro">
+        <div><span class="trilha-rotulo">Game Programming Patterns</span><a class="chip" href="/livros/padroes#subclass-sandbox">Ch. 12 · Subclass Sandbox</a><a class="chip" href="/livros/padroes#type-object">Ch. 13 · Type Object</a></div>
+        <div><span class="trilha-rotulo">Game Engine Architecture</span><a class="chip" href="/livros/engine#gameplay-chunks">Ch. 15 · World Streaming, Handles, Saves, Phased Updates & Scripting</a></div>
+        <div><span class="trilha-rotulo">Visual techniques</span><a class="chip" href="/t/foco">Depth of field</a></div>
+        <div><span class="trilha-rotulo">Glossary experiments</span><a class="chip" href="/glossario#fsm">Finite state machine</a></div>
+      </div>
+      <div class="referencia">
+        <a href="/prompts#dialogo-arvore">Build prompt · Hub-and-Spoke dialogue tree, barks & criteria rules →</a>
+        <a href="#design-para-participacao-experimentos">Link to this chapter</a>
+      </div>
+    </div>
+  </details></section>
+    </div>
+  </div>
+<footer class="mu"><p>LLM &amp; Agent access: <a href="/llms.txt" data-raw>llms.txt</a> · <a href="/livros/storytelling.md" data-raw>Raw Markdown</a> · <a href="/skills">60 Agent Skills (agentskills.io)</a>.</p></footer>
+</main>
+<script src="/comum.js"></script><script type="module" src="/livros-busca.js"></script><script type="module" src="/paleta.js"></script></body></html>

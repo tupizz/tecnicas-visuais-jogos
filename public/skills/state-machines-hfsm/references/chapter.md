@@ -1,6 +1,6 @@
 # Ch. 7: State & Finite State Machines
 
-- **Book:** Game Programming Patterns — Robert Nystrom
+- **Book:** Game Programming Patterns (Robert Nystrom)
 - **Part:** II · Design Patterns Revisited
 - **Pages:** pp. 97-116
 - **Focus:** Control Flow

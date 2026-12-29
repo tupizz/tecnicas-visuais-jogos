@@ -1,6 +1,6 @@
 # Ch. 1: Introduction & Runtime Engine Architecture
 
-- **Book:** Game Engine Architecture (2nd ed.) — Jason Gregory
+- **Book:** Game Engine Architecture, 2nd Ed. (Jason Gregory)
 - **Part:** I · Foundations
 - **Pages:** pp. 3-62
 - **Focus:** System Overview
@@ -37,7 +37,7 @@ DCC tools (Blender, Maya, Photoshop) output raw, heavy, human-friendly formats. 
 
 Contrasts standalone tools (stable, lightweight) vs. in-engine editors (true WYSIWYG) vs. web-based tool UIs connected to the live runtime over HTTP/WebSocket for real-time tuning.
 
-## Architecture & data flow
+## Architecture & workflow
 
 ```text
 ┌──────────────────────────────────────────────────────────┐
@@ -53,7 +53,7 @@ Contrasts standalone tools (stable, lightweight) vs. in-engine editors (true WYS
 └──────────────────────────────────────────────────────────┘
 ```
 
-## Key engineering decisions
+## Key production decisions
 
 ### Raw vs. conditioned assets
 

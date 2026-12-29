@@ -1,6 +1,6 @@
 # Ch. 14: Anatomy of a Game World, Editors & Data-Driven Engines
 
-- **Book:** Game Engine Architecture (2nd ed.) — Jason Gregory
+- **Book:** Game Engine Architecture, 2nd Ed. (Jason Gregory)
 - **Part:** IV · Gameplay
 - **Pages:** pp. 847-868
 - **Focus:** World Architecture
@@ -33,7 +33,7 @@ Moves archetypes, generation rules, placement, curves and tuning tables into sch
 
 Essential capabilities: chunk management, visualization modes (wireframe/lit/collision), navigation, selection, **layers** (so multiple creators edit the same map in parallel without binary merge conflicts!), **Property Grids**, snap/alignment aids, integrated asset pipelines and **live hot-reload** on target hardware.
 
-## Architecture & data flow
+## Architecture & workflow
 
 ```text
 Authoring / Editor Data (readable, artist layers, versioned)
@@ -43,7 +43,7 @@ Authoring / Editor Data (readable, artist layers, versioned)
 Runtime World Chunks (binary, compact, self-contained, streaming-ready)
 ```
 
-## Key engineering decisions
+## Key production decisions
 
 ### Seamless chunk boundaries
 

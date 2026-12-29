@@ -1,0 +1,322 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Planilhas de Localização, Preparo de VO e String Lock · Agent Skill · Biblioteca de Desenvolvimento de Jogos</title>
+<meta name="description" content="Eliminate catastrophic localization and voice-over bugs using structured String-ID spreadsheets/Ink/Yarn, zero string concatenation, mandatory translator context, +40% UI headroom, and vocal-cord-safe VO session scheduling (Langdell, Seifert, Despain). Use when preparing scripts, localization tables, or VO recording."><link rel="canonical" href="https://tecnicas-visuais-jogos.vercel.app/pt/skills/narrative-localization-vo-pipeline"><link rel="alternate" hreflang="en" href="https://tecnicas-visuais-jogos.vercel.app/skills/narrative-localization-vo-pipeline"><link rel="alternate" hreflang="pt-BR" href="https://tecnicas-visuais-jogos.vercel.app/pt/skills/narrative-localization-vo-pipeline"><link rel="alternate" hreflang="x-default" href="https://tecnicas-visuais-jogos.vercel.app/skills/narrative-localization-vo-pipeline">
+<link rel="alternate" type="text/markdown" href="https://tecnicas-visuais-jogos.vercel.app/skills/narrative-localization-vo-pipeline/SKILL.md">
+<meta property="og:title" content="Planilhas de Localização, Preparo de VO e String Lock · Agent Skill · Biblioteca de Desenvolvimento de Jogos"><meta property="og:description" content="Eliminate catastrophic localization and voice-over bugs using structured String-ID spreadsheets/Ink/Yarn, zero string concatenation, mandatory translator context, +40% UI headroom, and vocal-cord-safe VO session scheduling (Langdell, Seifert, Despain). Use when preparing scripts, localization tables, or VO recording."><meta property="og:image" content="https://tecnicas-visuais-jogos.vercel.app/og.jpg"><meta property="og:url" content="https://tecnicas-visuais-jogos.vercel.app/pt/skills/narrative-localization-vo-pipeline"><meta property="og:locale" content="pt_BR"><meta property="og:locale:alternate" content="en_US"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
+<style>
+:root{color-scheme:light dark;--background:#fff;--foreground:#171717;--muted-foreground:#5f6368;--border:#dcdee1;--secondary:#eff1f3;--secondary-foreground:#171717;--accent:#e0e4e8;--accent-foreground:#171717;--primary:#171717;--primary-foreground:#fff;--ring:#2563eb;--radius:10px}
+@media(prefers-color-scheme:dark){:root{--background:#131517;--foreground:#eceef0;--muted-foreground:#a2a8ae;--border:#2f3438;--secondary:#24282c;--secondary-foreground:#eceef0;--accent:#343a40;--accent-foreground:#fff;--primary:#eceef0;--primary-foreground:#131517;--ring:#7aa7ff}}
+main{max-width:1160px;margin:0 auto;padding:28px 18px 56px}h1{font-size:clamp(26px,6vw,38px);line-height:1.12;margin:0 0 26px;letter-spacing:-.02em;text-wrap:balance}footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--border)}
+*{box-sizing:border-box}html,body{margin:0}body{background:var(--background,#fff);color:var(--foreground,#171717);font:15px/1.45 var(--font-sans,system-ui,sans-serif)}
+h2{font-size:19px;margin:34px 0 10px;line-height:1.25}h2:first-child{margin-top:0}p{margin:0 0 12px}.mu{color:var(--muted-foreground,#666)}
+a{color:inherit;text-underline-offset:3px;text-decoration-color:var(--muted-foreground,#888)}
+table{width:100%;border-collapse:collapse}th{text-align:left;font-size:13px;font-weight:600;color:var(--muted-foreground,#666);padding:6px 12px 6px 0;border-bottom:1px solid var(--border,#ddd)}td{padding:10px 12px 10px 0;border-bottom:1px solid var(--border,#ddd);vertical-align:top}td:first-child{font-weight:600}
+.chip{display:inline-block;margin:0 5px 5px 0;padding:3px 9px;border-radius:7px;background:var(--secondary,#f0f0f0);color:var(--secondary-foreground,#171717);text-decoration:none;font-size:13.5px;font-weight:500}.chip:hover{background:var(--accent,#e5e5e5);color:var(--accent-foreground,#171717)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:26px 20px}.card{min-width:0;scroll-margin-top:12px}.card:target h3{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.mais{display:inline-block;margin-top:9px;font-weight:600;font-size:14.5px}h3 a{text-decoration:none}h3 a:hover{text-decoration:underline}.im{display:block;position:relative;border-radius:var(--radius,10px);overflow:hidden;aspect-ratio:12/5}.im img{width:100%;height:100%;display:block;object-fit:cover}.im span{position:absolute;bottom:6px;background:rgba(0,0,0,.72);color:#fff;font-size:12px;padding:1px 7px;border-radius:5px}.im .a{left:6px}.im .b{left:calc(50% + 6px)}
+.hd{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:9px 0 5px}h3{font-size:16px;margin:0;line-height:1.3}h3 small{display:block;font-weight:400;font-size:13px;color:var(--muted-foreground,#666)}
+.pe{flex:none;font-size:12.5px;font-weight:600;padding:2px 8px;border-radius:6px}.g{background:#d5efdc;color:#11512a}.y{background:#fbe9b5;color:#5f4300}.r{background:#f9d3cd;color:#7a1c10}
+dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14px}dt{color:var(--muted-foreground,#666)}dd{margin:0}
+@media(max-width:560px){.st thead{display:none}.st tr{display:block;padding:10px 0;border-bottom:1px solid var(--border,#ddd)}.st td{display:block;border:0;padding:0 0 5px}.st td[data-l]:before{content:attr(data-l) ": ";color:var(--muted-foreground,#666);font-size:13px}}
+.atalhos{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px;font-weight:600;flex-wrap:wrap}
+#cenas{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+#cenas a{text-decoration:none;display:block;line-height:1.25}
+#cenas a:hover strong{text-decoration:underline}
+#cenas img{width:100%;aspect-ratio:6/5;object-fit:cover;height:auto;display:block;border-radius:var(--radius)}
+#cenas strong{display:block;margin:9px 0 4px;text-wrap:balance}
+#cenas .mu,.etapas .mu{font-size:13px}
+#tecnicas{scroll-margin-top:18px}
+.busca{width:min(100%,520px);font:inherit;padding:11px 12px;border:1px solid var(--border);border-radius:8px;color:inherit;background:var(--background);margin:0 0 12px}
+[hidden]{display:none!important}
+.cena{max-width:924px;font-size:16px;line-height:1.48}
+.cena h1{margin-bottom:12px}
+.cena>p{max-width:660px}
+.cena>p.mu{font-size:14px}
+.etapas{padding:0;margin:24px 0 40px;list-style:none;border-bottom:1px solid var(--border)}
+.etapas li{display:grid;grid-template-columns:minmax(0,44%) minmax(0,1fr);gap:28px;align-items:center;padding:24px 0;scroll-margin-top:12px;border-top:1px solid var(--border)}
+.etapas li:target h2{text-decoration:underline;text-underline-offset:4px}
+.etapas h2{margin:4px 0 6px;font-size:21px}
+.etapas p{margin:0 0 6px}
+.etapas .link{font-size:15px;margin-right:15px;padding:6px 0;display:inline-block;font-weight:600}
+@media(max-width:700px){
+  #cenas{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}
+  #cenas a:last-child{grid-column:span 2;display:grid;grid-template-columns:calc(50% - 6px) 1fr;gap:4px 12px}
+  #cenas a:last-child img{grid-row:span 2;aspect-ratio:1.8;height:100%}
+  #cenas a:last-child strong{align-self:end;margin-top:0}
+  #cenas img{aspect-ratio:1.56;height:auto}
+  .etapas li{grid-template-columns:1fr;gap:12px}
+  .cena{padding-top:20px}
+}
+
+</style><link rel="stylesheet" href="/guia.css"><script src="/tema.js"></script><link rel="stylesheet" href="/biblioteca.css"></head><body><main class="livros-hub skill-pagina">
+<nav class="principal" aria-label="Principal">
+  <a href="/pt/" class="marca-site"><svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true">
+  <path fill="#93c5fd" d="M2 12 20 2l18 10-18 10z"/><path fill="#2563eb" d="M2 15l16.5 9v14L2 29Z"/>
+  <path fill="#3b82f6" d="m38 15-16.5 9v14L38 29Z"/><path fill="#172554" d="m10 12 10-5 10 5-10 5Z"/></svg>
+  <span>Biblioteca de Desenvolvimento de Jogos</span></a>
+  <button type="button" aria-label="Menu" aria-controls="menu" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  <div id="menu">
+    <button type="button" class="ir-rapido" data-paleta aria-label="Busca rápida na biblioteca (Cmd+K)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M10 3a7 7 0 1 0 0 14 7 7 0 0 0 0-14Zm5 12 6 6"/></svg><span>Ir rápido</span><kbd aria-hidden="true">⌘K</kbd></button>
+    <span class="nav-grupo">Diagnosticar</span><a href="/pt/" data-page="explore" data-titulo="Bancada de jogos"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM16 8l-2.5 5.5L8 16l2.5-5.5Z"/></svg><span class="nav-txt">Explorar</span></a><a href="/pt/orcamento" data-page="budget" data-titulo="Frame Budget"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M4 19h16M7 16V9m5 7V5m5 11v-4"/></svg><span class="nav-txt">Orçamento</span><span class="nav-cnt">16ms</span></a><span class="nav-grupo">Visual e Labs</span><a href="/pt/#visual" data-page="visual" data-titulo="Técnicas visuais"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M3 5h18v14H3zM3 16l6-6 5 5 3-3 4 4M16 8h.01"/></svg><span class="nav-txt">Técnicas visuais</span><span class="nav-cnt">59</span></a><a href="/pt/#laboratorio" data-page="lab" data-titulo="Laboratório"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M9 3h6M10 3v6L4 19q-1 2 1 2h14q2 0 1-2L14 9V3M8 14h8"/></svg><span class="nav-txt">Laboratório</span><span class="nav-cnt">65</span></a><a href="/pt/#cenas" data-page="scenes" data-titulo="Cenas"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M3 5h18v15H3zM3 10h18M10 5l-4 5M17 5l-4 5"/></svg><span class="nav-txt">Cenas</span><span class="nav-cnt">5</span></a><a href="/pt/glossario" data-page="glossary" data-titulo="Glossário"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M4 4h16v16H4zM8 9h8M8 13h5"/></svg><span class="nav-txt">Glossário</span><span class="nav-cnt">61</span></a><span class="nav-grupo">Livros e Princípios</span><a href="/pt/livros" data-page="books" data-titulo="Livros"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M3 4q6-1 9 2 3-3 9-2v15q-6-1-9 2-3-3-9-2zM12 6v15"/></svg><span class="nav-txt">Livros</span><span class="nav-cnt">9</span></a><a href="/pt/design" data-page="design" data-titulo="Game Design"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 7h14l3 11-2 1-4-4H8l-4 4-2-1zM7 10v4m-2-2h4m7-1h.01M18 13h.01"/></svg><span class="nav-txt">Game Design</span><span class="nav-cnt">31</span></a><a href="/pt/#engenharia" data-page="engineering" data-titulo="Engenharia de jogos"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M7 7l-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"/></svg><span class="nav-txt">Engenharia de jogos</span><span class="nav-cnt">61</span></a><span class="nav-grupo">IA e Agentes</span><a href="/pt/skills" data-page="skills" data-titulo="Skills" aria-current="page"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M12 3l2.5 5 5.5.8-4 3.9.9 5.5L12 15.6 7.1 18.2l.9-5.5-4-3.9 5.5-.8Z"/></svg><span class="nav-txt">Skills</span><span class="nav-cnt">60</span></a><a href="/pt/prompts" data-page="prompts" data-titulo="Prompts"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 6l6 6-6 6m8 0h7"/></svg><span class="nav-txt">Prompts</span><span class="nav-cnt">24</span></a>
+  </div>
+<a class="idioma" data-idioma="en" href="/skills/narrative-localization-vo-pipeline" hreflang="en" title="View in English" aria-label="EN, view in English" lang="en">EN</a>
+<button type="button" data-tema aria-label="Ativar tema claro" title="Ativar tema claro">
+  <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+    <g><circle cx="12" cy="12" r="4"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/></g>
+    <path d="M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12Z"/>
+  </svg></button>
+</nav>
+
+  <nav class="voltar"><a class="topo" data-volta href="/pt/skills">← Todas as 60 Agent Skills</a><a class="topo" href="/pt/livros/escrita#localizacao-armadilhas">Abrir capítulo do livro →</a></nav>
+  <p class="livro-meta">
+    <span class="pe g">agentskills.io · MIT</span>
+    
+    <span class="pe">Game Writing: Narrative Skills for Videogames · Cap. 4</span>
+    <span class="pe">Narrativa, Diálogo e Worldbuilding</span>
+    <span class="mu">Cap. 11 · pp. 217–226</span>
+  </p>
+  <h1>Planilhas de Localização, Preparo de VO e String Lock</h1>
+  <p class="skill-slug-lg"><code>skills/narrative-localization-vo-pipeline/SKILL.md</code></p>
+  <nav class="barra-mestria" aria-label="Caminho de estudo e implementação">
+    <a class="mestria-passo" href="/pt/livros/escrita#localizacao-armadilhas"><span class="m-num">1</span>Livro: GWR Cap. 4</a>
+    <a class="mestria-passo" href="/pt/t/foco"><span class="m-num">2</span>Visual: Profundidade de campo</a>
+    <a class="mestria-passo" href="/pt/glossario#perfil"><span class="m-num">3</span>Lab: Análise de desempenho</a>
+    <span class="mestria-passo ativo"><span class="m-num">4</span>Skill IA</span>
+    <a class="mestria-passo" href="/pt/prompts#acessibilidade"><span class="m-num">5</span>Prompt →</a>
+  </nav>
+
+  <div class="skill-toolbar">
+    <button type="button" class="cop" data-copiar="---
+name: narrative-localization-vo-pipeline
+description: &quot;Eliminate catastrophic localization and voice-over bugs using structured String-ID spreadsheets/Ink/Yarn, zero string concatenation, mandatory translator context, +40% UI headroom, and vocal-cord-safe VO session scheduling (Langdell, Seifert, Despain). Use when preparing scripts, localization tables, or VO recording.&quot;
+license: MIT
+metadata:
+  author: tupizz/tecnicas-visuais-jogos
+  version: &quot;1.0.0&quot;
+  source_book: &quot;Game Writing: Narrative Skills for Videogames, 2nd Ed. (Chris Bateman et al.)&quot;
+  source_chapter: &quot;Ch. 4: Beware of Localization (Tim Langdell’s Production Rules)&quot;
+  source_pages: &quot;Ch. 11 · pp. 217-226&quot;
+  domain: &quot;narrative&quot;
+  part: &quot;II · Localization, Voice, Interchangeable Lines &amp; Engines (Ch. 11-14)&quot;
+  canonical_url: &quot;https://tecnicas-visuais-jogos.vercel.app/skills/narrative-localization-vo-pipeline&quot;
+  raw_url: &quot;https://tecnicas-visuais-jogos.vercel.app/skills/narrative-localization-vo-pipeline/SKILL.md&quot;
+---
+
+# Localization-Safe Script Sheets, VO Booth Prep &amp; String Lock
+
+&gt; Source: **Game Writing: Narrative Skills for Videogames, 2nd Ed. (Chris Bateman et al.)** — Ch. 4 (Ch. 11 · pp. 217-226).
+&gt; Load [references/chapter.md](references/chapter.md) only if you need the full chapter section map, trade-off decisions, or extended context.
+
+## Default recommendation
+
+Store every line in structured CSV/JSON/Ink keyed by stable `StringID` + `Speaker` + `Context` + `MaxChars`, **NEVER concatenate translated fragments in code**, drive timing from localized audio length, and schedule screams/efforts at the END of VO sessions.
+
+## Workflow checklist
+
+Progress:
+- [ ] Step 1: Ban string concatenation (`&quot;Found &quot; + adj + &quot; &quot; + noun`) completely — author whole sentences with ICU plural/gender parameters.
+- [ ] Step 2: Author dialogue in engine-importable formats (**CSV/JSON/Ink/Yarn**, never raw `.docx`) containing `StringID`, `Speaker`, `Listener`, `Tone/Context`, `Pronunciation`, and `MaxChars`.
+- [ ] Step 3: Enforce **String Lock** after greybox pacing tests and BEFORE paying for VO recording or translation.
+- [ ] Step 4: In VO booth scripts, specify physical distance and emotion per line, record 3 takes (ABC) for key lines, and schedule combat screams/efforts LAST to protect vocal health.
+- [ ] Step 5: Run **pseudo-localization (+40% length + accented glyphs)** in CI and execute live **in-game LQA** (never spreadsheet-only!).
+
+## Structural blueprint
+
+```text
+Localization-Safe Row:
+  { id: &quot;Q04_GATE_01&quot;, speaker: &quot;GUARD&quot;, listener: &quot;PLAYER (5m)&quot;, maxChars: 64,
+    context: &quot;Opening city gate, warm relief&quot;, pron: &quot;Rio Preto = HEE-oh PREH-toh&quot;,
+    en: &quot;Gate is open. Welcome back, {name}.&quot; }
+```
+
+## Gotchas &amp; LLM anti-patterns
+
+- Concatenating adjectives and nouns breaks grammatical gender, cases, and word order in Portuguese, Spanish, German, French, and Slavic languages.
+- Translating `&quot;Fire!&quot;` without a context column turns a combat order into a building-fire warning.
+- Hardcoding English subtitle/cutscene timers (`2.2 s`) cuts off German/Portuguese voice clips mid-sentence.
+
+## Validation loop &amp; acceptance gate
+
+1. Apply the pattern behind a clean module boundary.
+2. Run verification: Run an automated pseudo-localization build (+40% width + diacritics) checking 0 clipped UI strings, 0 concatenated translation keys, and 100% populated `Context` columns before String Lock.
+3. If the gate fails, inspect the bottleneck or failing invariant, fix it, and re-run until green.
+
+## Why this matters in the AI era
+
+Saves indie and AI-assisted teams thousands of dollars in broken translations and wasted VO re-recordings.
+
+## Related library references
+
+- Full interactive chapter: https://tecnicas-visuais-jogos.vercel.app/livros/escrita#localizacao-armadilhas
+- Detailed chapter reference: [references/chapter.md](references/chapter.md)
+
+### Visual techniques
+- [Depth of field](https://tecnicas-visuais-jogos.vercel.app/t/foco.md)
+
+### Interactive glossary labs
+- Performance analysis (https://tecnicas-visuais-jogos.vercel.app/glossario#perfil)
+">Copiar SKILL.md</button>
+    <a class="btn-sec" href="/skills/narrative-localization-vo-pipeline/SKILL.md" download="SKILL.md" data-raw>Baixar SKILL.md</a>
+    <a class="btn-sec" href="/skills/narrative-localization-vo-pipeline/SKILL.md" data-raw>SKILL.md puro</a>
+    <a class="btn-sec" href="/skills/narrative-localization-vo-pipeline/references/chapter.md" data-raw>references/chapter.md</a>
+    <span class="mu status-cop" role="status"></span>
+  </div>
+
+  <figure class="diagrama-svg"><svg viewBox="0 0 680 175" role="img" aria-label="Pipeline seguro de localizacao de String IDs estruturados a String Lock, VO e LQA">
+        
+  <rect x="14" y="24" width="134" height="60" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+  <text x="81" y="50" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">1. Planilha/Ink</text>
+  <text x="81" y="66" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">StringID + Context</text>
+        <line x1="148" y1="54" x2="169" y2="54" stroke="var(--link)" stroke-width="1.7"/>
+  <polygon points="174,54 167.7,57.0 167.7,51.0" fill="var(--link)"/>
+        
+  <rect x="176" y="24" width="134" height="60" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.6"/>
+  <text x="243" y="50" text-anchor="middle" font-size="12" font-weight="600" fill="var(--link)">2. String Lock</text>
+  <text x="243" y="66" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">Pos-playtest</text>
+        <line x1="310" y1="54" x2="331" y2="54" stroke="var(--link)" stroke-width="1.7"/>
+  <polygon points="336,54 329.7,57.0 329.7,51.0" fill="var(--link)"/>
+        
+  <rect x="338" y="24" width="148" height="60" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.6"/>
+  <text x="412" y="50" text-anchor="middle" font-size="12" font-weight="600" fill="var(--link)">3. Loc e Estudio</text>
+  <text x="412" y="66" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">0 concat · +40% UI</text>
+        <line x1="486" y1="54" x2="507" y2="54" stroke="var(--link)" stroke-width="1.7"/>
+  <polygon points="512,54 505.7,57.0 505.7,51.0" fill="var(--link)"/>
+        
+  <rect x="514" y="24" width="152" height="60" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+  <text x="590" y="50" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">4. LQA no Jogo</text>
+  <text x="590" y="66" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">Cortes e tempos</text>
+        
+  <rect x="14" y="102" width="652" height="54" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+  <text x="26" y="122" font-size="11.5" font-weight="650" fill="var(--foreground)">Regras Langdell e Seifert: NUNCA concatene texto · Tempo guiado pelo audio · Grave gritos por ULTIMO</text>
+  
+      </svg></figure>
+
+  <div class="conceito livro-conceito">
+    <h2>Descrição de ativação (frontmatter)</h2>
+    <p class="intencao">Eliminate catastrophic localization and voice-over bugs using structured String-ID spreadsheets/Ink/Yarn, zero string concatenation, mandatory translator context, +40% UI headroom, and vocal-cord-safe VO session scheduling (Langdell, Seifert, Despain). Use when preparing scripts, localization tables, or VO recording.</p>
+
+    <h2>Recomendação padrão (default)</h2>
+    <p>Store every line in structured CSV/JSON/Ink keyed by stable <code>StringID</code> + <code>Speaker</code> + <code>Context</code> + <code>MaxChars</code>, <strong>NEVER concatenate translated fragments in code</strong>, drive timing from localized audio length, and schedule screams/efforts at the END of VO sessions.</p>
+
+    <h2>Checklist passo a passo</h2>
+    <ul class="skill-check"><li>Ban string concatenation (<code>"Found " + adj + " " + noun</code>) completely — author whole sentences with ICU plural/gender parameters.</li><li>Author dialogue in engine-importable formats (<strong>CSV/JSON/Ink/Yarn</strong>, never raw <code>.docx</code>) containing <code>StringID</code>, <code>Speaker</code>, <code>Listener</code>, <code>Tone/Context</code>, <code>Pronunciation</code>, and <code>MaxChars</code>.</li><li>Enforce <strong>String Lock</strong> after greybox pacing tests and BEFORE paying for VO recording or translation.</li><li>In VO booth scripts, specify physical distance and emotion per line, record 3 takes (ABC) for key lines, and schedule combat screams/efforts LAST to protect vocal health.</li><li>Run <strong>pseudo-localization (+40% length + accented glyphs)</strong> in CI and execute live <strong>in-game LQA</strong> (never spreadsheet-only!).</li></ul>
+
+    <h2>Esqueleto estrutural</h2>
+    <pre class="esquema"><code>Localization-Safe Row:
+  { id: "Q04_GATE_01", speaker: "GUARD", listener: "PLAYER (5m)", maxChars: 64,
+    context: "Opening city gate, warm relief", pron: "Rio Preto = HEE-oh PREH-toh",
+    en: "Gate is open. Welcome back, {name}." }</code></pre>
+
+    <div class="livro-duas">
+      <div>
+        <h2>Armadilhas e erros típicos de LLMs</h2>
+        <ul class="skill-gotchas"><li>Concatenating adjectives and nouns breaks grammatical gender, cases, and word order in Portuguese, Spanish, German, French, and Slavic languages.</li><li>Translating <code>"Fire!"</code> without a context column turns a combat order into a building-fire warning.</li><li>Hardcoding English subtitle/cutscene timers (<code>2.2 s</code>) cuts off German/Portuguese voice clips mid-sentence.</li></ul>
+      </div>
+      <div>
+        <h2>Loop de validação e critério de aceite</h2>
+        <p>Run an automated pseudo-localization build (+40% width + diacritics) checking 0 clipped UI strings, 0 concatenated translation keys, and 100% populated <code>Context</code> columns before String Lock.</p>
+        <h3>Por que importa na era de IA</h3>
+        <p>Saves indie and AI-assisted teams thousands of dollars in broken translations and wasted VO re-recordings.</p>
+      </div>
+    </div>
+
+    <h2>Instalar localmente (Claude Code, Codex, Cursor, Antigravity)</h2>
+    <div class="cmd-wrap">
+      <pre class="esquema"><code>mkdir -p ~/.agents/skills/narrative-localization-vo-pipeline/references &amp;&amp; \
+curl -fsSL https://tecnicas-visuais-jogos.vercel.app/skills/narrative-localization-vo-pipeline/SKILL.md -o ~/.agents/skills/narrative-localization-vo-pipeline/SKILL.md &amp;&amp; \
+curl -fsSL https://tecnicas-visuais-jogos.vercel.app/skills/narrative-localization-vo-pipeline/references/chapter.md -o ~/.agents/skills/narrative-localization-vo-pipeline/references/chapter.md</code></pre>
+      <button type="button" class="cop" data-copiar="mkdir -p ~/.agents/skills/narrative-localization-vo-pipeline/references &amp;&amp; \
+curl -fsSL https://tecnicas-visuais-jogos.vercel.app/skills/narrative-localization-vo-pipeline/SKILL.md -o ~/.agents/skills/narrative-localization-vo-pipeline/SKILL.md &amp;&amp; \
+curl -fsSL https://tecnicas-visuais-jogos.vercel.app/skills/narrative-localization-vo-pipeline/references/chapter.md -o ~/.agents/skills/narrative-localization-vo-pipeline/references/chapter.md">Copiar comando</button>
+      <span class="mu status-cop" role="status"></span>
+    </div>
+
+    <details class="raw-skill-box">
+      <summary>Ver SKILL.md completo em texto puro</summary>
+      <div class="raw-pre"><pre><code>---
+name: narrative-localization-vo-pipeline
+description: "Eliminate catastrophic localization and voice-over bugs using structured String-ID spreadsheets/Ink/Yarn, zero string concatenation, mandatory translator context, +40% UI headroom, and vocal-cord-safe VO session scheduling (Langdell, Seifert, Despain). Use when preparing scripts, localization tables, or VO recording."
+license: MIT
+metadata:
+  author: tupizz/tecnicas-visuais-jogos
+  version: "1.0.0"
+  source_book: "Game Writing: Narrative Skills for Videogames, 2nd Ed. (Chris Bateman et al.)"
+  source_chapter: "Ch. 4: Beware of Localization (Tim Langdell’s Production Rules)"
+  source_pages: "Ch. 11 · pp. 217-226"
+  domain: "narrative"
+  part: "II · Localization, Voice, Interchangeable Lines &amp; Engines (Ch. 11-14)"
+  canonical_url: "https://tecnicas-visuais-jogos.vercel.app/skills/narrative-localization-vo-pipeline"
+  raw_url: "https://tecnicas-visuais-jogos.vercel.app/skills/narrative-localization-vo-pipeline/SKILL.md"
+---
+
+# Localization-Safe Script Sheets, VO Booth Prep &amp; String Lock
+
+&gt; Source: **Game Writing: Narrative Skills for Videogames, 2nd Ed. (Chris Bateman et al.)** — Ch. 4 (Ch. 11 · pp. 217-226).
+&gt; Load [references/chapter.md](references/chapter.md) only if you need the full chapter section map, trade-off decisions, or extended context.
+
+## Default recommendation
+
+Store every line in structured CSV/JSON/Ink keyed by stable `StringID` + `Speaker` + `Context` + `MaxChars`, **NEVER concatenate translated fragments in code**, drive timing from localized audio length, and schedule screams/efforts at the END of VO sessions.
+
+## Workflow checklist
+
+Progress:
+- [ ] Step 1: Ban string concatenation (`"Found " + adj + " " + noun`) completely — author whole sentences with ICU plural/gender parameters.
+- [ ] Step 2: Author dialogue in engine-importable formats (**CSV/JSON/Ink/Yarn**, never raw `.docx`) containing `StringID`, `Speaker`, `Listener`, `Tone/Context`, `Pronunciation`, and `MaxChars`.
+- [ ] Step 3: Enforce **String Lock** after greybox pacing tests and BEFORE paying for VO recording or translation.
+- [ ] Step 4: In VO booth scripts, specify physical distance and emotion per line, record 3 takes (ABC) for key lines, and schedule combat screams/efforts LAST to protect vocal health.
+- [ ] Step 5: Run **pseudo-localization (+40% length + accented glyphs)** in CI and execute live **in-game LQA** (never spreadsheet-only!).
+
+## Structural blueprint
+
+```text
+Localization-Safe Row:
+  { id: "Q04_GATE_01", speaker: "GUARD", listener: "PLAYER (5m)", maxChars: 64,
+    context: "Opening city gate, warm relief", pron: "Rio Preto = HEE-oh PREH-toh",
+    en: "Gate is open. Welcome back, {name}." }
+```
+
+## Gotchas &amp; LLM anti-patterns
+
+- Concatenating adjectives and nouns breaks grammatical gender, cases, and word order in Portuguese, Spanish, German, French, and Slavic languages.
+- Translating `"Fire!"` without a context column turns a combat order into a building-fire warning.
+- Hardcoding English subtitle/cutscene timers (`2.2 s`) cuts off German/Portuguese voice clips mid-sentence.
+
+## Validation loop &amp; acceptance gate
+
+1. Apply the pattern behind a clean module boundary.
+2. Run verification: Run an automated pseudo-localization build (+40% width + diacritics) checking 0 clipped UI strings, 0 concatenated translation keys, and 100% populated `Context` columns before String Lock.
+3. If the gate fails, inspect the bottleneck or failing invariant, fix it, and re-run until green.
+
+## Why this matters in the AI era
+
+Saves indie and AI-assisted teams thousands of dollars in broken translations and wasted VO re-recordings.
+
+## Related library references
+
+- Full interactive chapter: https://tecnicas-visuais-jogos.vercel.app/livros/escrita#localizacao-armadilhas
+- Detailed chapter reference: [references/chapter.md](references/chapter.md)
+
+### Visual techniques
+- [Depth of field](https://tecnicas-visuais-jogos.vercel.app/t/foco.md)
+
+### Interactive glossary labs
+- Performance analysis (https://tecnicas-visuais-jogos.vercel.app/glossario#perfil)
+</code></pre></div>
+    </details>
+
+    <h2>Recursos conectados na biblioteca</h2>
+    <div class="conexoes-livro">
+      <div><span class="trilha-rotulo">Capítulo no livro</span><a class="chip" href="/pt/livros/escrita#localizacao-armadilhas">Game Writing: Narrative Skills for Videogames · Cap. 4 · Cuidado com a Localização (Regras de Ouro de Tim Langdell)</a></div>
+      <div><span class="trilha-rotulo">Skills complementares</span><a class="chip" href="/pt/skills/custom-memory-allocators">custom-memory-allocators</a><a class="chip" href="/pt/skills/3d-audio-dsp-mixer">3d-audio-dsp-mixer</a><a class="chip" href="/pt/skills/type-object-archetypes">type-object-archetypes</a><a class="chip" href="/pt/skills/dialogue-engines-interchangeable">dialogue-engines-interchangeable</a><a class="chip" href="/pt/skills/environmental-storytelling-cities">environmental-storytelling-cities</a><a class="chip" href="/pt/skills/game-characters-player-mask">game-characters-player-mask</a></div>
+      <div><span class="trilha-rotulo">Técnicas visuais</span><a class="chip" href="/pt/t/foco">Profundidade de campo</a></div>
+      <div><span class="trilha-rotulo">Experimentos do glossário</span><a class="chip" href="/pt/glossario#perfil">Análise de desempenho</a></div>
+      <div><span class="trilha-rotulo">Roteiro de prompt</span><a class="chip" href="/pt/prompts#acessibilidade">Contraste WCAG, legendas, remapeamento e daltonismo →</a></div>
+    </div>
+  </div>
+
+  <nav class="nav">
+    <a href="/pt/skills/game-characters-player-mask">← Personagens de Jogos, Voz Distinta e o Contrato da Máscara</a>
+    <a href="/pt/skills/cutscenes-pacing-troubleshooting">Disciplina de Cutscenes, Intensidade de Participação e Revisão →</a>
+  </nav>
+<footer class="mu"><p>Todas as 60 skills seguem a especificação aberta <a href="https://agentskills.io/skill-creation/best-practices" target="_blank" rel="noopener">agentskills.io</a> (licença MIT). Para LLMs e agentes: <a href="/llms.txt" data-raw>llms.txt</a> · <a href="/llms-full.txt" data-raw>llms-full.txt</a> · <a href="/skills/manifest.json" data-raw>manifest.json</a>.</p></footer>
+</main><script src="/comum.js"></script><script type="module" src="/skills-busca.js"></script><script type="module" src="/paleta.js"></script></body></html>

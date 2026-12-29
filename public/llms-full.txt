@@ -1,10 +1,10 @@
 # Game Development Library — Complete LLM Digest
 
 > Source: https://tecnicas-visuais-jogos.vercel.app · Spec: https://agentskills.io/specification
-> Contains: 44 agentskills.io SKILL.md specs + 20 Game Programming Patterns chapters + 16 Game Engine Architecture chapters + 59 visual techniques + 61 glossary terms.
+> Contains: 60 agentskills.io SKILL.md specs + 75 structured book chapters across 7 books + 59 visual techniques + 61 glossary terms.
 
 ========================================================================
-PART 1: ALL 44 AGENT SKILLS (AGENTSKILLS.IO FORMAT)
+PART 1: ALL 60 AGENT SKILLS (AGENTSKILLS.IO FORMAT)
 ========================================================================
 
 ---
@@ -3327,9 +3327,1142 @@ Stops LLMs from shipping naive "emit player.x over WebSocket" multiplayer that r
 - Even frame delivery (https://tecnicas-visuais-jogos.vercel.app/glossario#cadencia)
 - Navigation mesh (https://tecnicas-visuais-jogos.vercel.app/glossario#navmesh)
 
+---
+name: game-ux-psychology-gestalt
+description: "Design instantly readable HUDs, inventories, and menus grounded in Hick’s Law, Fitts’s Law, Miller’s chunking, Doherty’s <400ms threshold, Jakob’s mental models, and Gestalt visual grouping. Use when players feel overwhelmed by menus, miss HUD cues in combat, or hesitate over too many options."
+license: MIT
+metadata:
+  author: tupizz/tecnicas-visuais-jogos
+  version: "1.0.0"
+  source_book: "The Pocket Mentor for Video Game UX UI (Simon Brewer)"
+  source_chapter: "Ch. 2: UX Psychology & Core Cognitive Laws in Games"
+  source_pages: "Ch. 4 · pp. 28-46"
+  domain: "ux"
+  part: "I · UX Foundations & Player Psychology"
+  canonical_url: "https://tecnicas-visuais-jogos.vercel.app/skills/game-ux-psychology-gestalt"
+  raw_url: "https://tecnicas-visuais-jogos.vercel.app/skills/game-ux-psychology-gestalt/SKILL.md"
+---
+
+# Game UX Psychology, Cognitive Load & Gestalt Perception
+
+> Source: **The Pocket Mentor for Video Game UX UI (Simon Brewer)** — Ch. 2 (Ch. 4 · pp. 28-46).
+> Load [references/chapter.md](references/chapter.md) only if you need the full chapter section map, trade-off decisions, or extended context.
+
+## Default recommendation
+
+Chunk HUD/menu readouts into 3-5 Gestalt proximity clusters, cap real-time radial choices at 4-8 items (Hick), size frequent touch/gamepad targets generously (Fitts), confirm every input in <100-400 ms (Doherty), and reveal advanced controls via Progressive Disclosure.
+
+## Workflow checklist
+
+Progress:
+- [ ] Step 1: Audit working-memory load (Miller’s Law): group HUD stats into <= 4 clean clusters using **Proximity** spacing before adding decorative borders.
+- [ ] Step 2: Cap active combat menus/wheels to 4-8 slices (Hick’s Law) and highlight only ONE primary CTA or critical alert per screen (Von Restorff Effect).
+- [ ] Step 3: Guarantee multi-sensory feedback within `< 100-400 ms` on every press, hover, purchase, or loading state (Doherty Threshold).
+- [ ] Step 4: Honor player mental models (Jakob’s Law: standard icons, rarity scales, Back/Confirm buttons) and favor visual recognition over hotkey memorization.
+- [ ] Step 5: Enforce crisp Figure-Ground separation (subtle dark scrim, outline, or blur) so HUD text stays legible over bright skies, snow, and dark caves alike.
+
+## Structural blueprint
+
+```text
+Gestalt + Cognitive Budget:
+  [HP + Shield] (Proximity = survival)   [Ammo + Ability] (Proximity = offense)
+  Response < 400ms (Doherty) · Options <= 7 chunks (Miller/Hick) · 1 primary CTA (Von Restorff)
+```
+
+## Gotchas & LLM anti-patterns
+
+- Dumping 15 HUD counters and every subsystem in minute one triggers cognitive overload and tutorial abandonment.
+- Equally spacing every HUD label destroys Proximity grouping — players cannot tell which number belongs to which meter.
+- Floating white text with zero backdrop scrim vanishes completely whenever the camera turns toward bright sky or snow.
+
+## Validation loop & acceptance gate
+
+1. Apply the pattern behind a clean module boundary.
+2. Run verification: Run a 5-second squint/blink test with 3 fresh testers: they must locate HP, current objective, and primary action in `< 2 seconds` without coaching.
+3. If the gate fails, inspect the bottleneck or failing invariant, fix it, and re-run until green.
+
+## Why this matters in the AI era
+
+Stops AI-generated game UIs from turning into cluttered web dashboards packed with equal-weight buttons and tiny text.
+
+## Related library references
+
+- Full interactive chapter: https://tecnicas-visuais-jogos.vercel.app/livros/ux-ui#psicologia-ux-leis
+- Detailed chapter reference: [references/chapter.md](references/chapter.md)
+
+### Visual techniques
+- [Depth of field](https://tecnicas-visuais-jogos.vercel.app/t/foco.md)
+
+### Interactive glossary labs
+- Even frame delivery (https://tecnicas-visuais-jogos.vercel.app/glossario#cadencia)
+- Game cycle (https://tecnicas-visuais-jogos.vercel.app/glossario#loop)
+
+---
+name: game-ui-diegetic-hud-layout
+description: "Select the right UI representation (Non-Diegetic, Diegetic, Spatial, or Meta), position urgent combat cues inside the player’s Useful Field of View (UFOV), respect TV/mobile safe zones, and build resilient gamepad Menu & Focus Systems. Use when designing HUDs, console menus, or responsive mobile game interfaces."
+license: MIT
+metadata:
+  author: tupizz/tecnicas-visuais-jogos
+  version: "1.0.0"
+  source_book: "The Pocket Mentor for Video Game UX UI (Simon Brewer)"
+  source_chapter: "Ch. 5: UI Representation (Diegetic/Meta/Spatial/HUD) & Attention"
+  source_pages: "Ch. 6 · pp. 77-95"
+  domain: "ux"
+  part: "III · Visual Craft, UI Representation & Systems"
+  canonical_url: "https://tecnicas-visuais-jogos.vercel.app/skills/game-ui-diegetic-hud-layout"
+  raw_url: "https://tecnicas-visuais-jogos.vercel.app/skills/game-ui-diegetic-hud-layout/SKILL.md"
+---
+
+# Diegetic/Spatial HUD Matrix, UFOV & Gamepad Focus Systems
+
+> Source: **The Pocket Mentor for Video Game UX UI (Simon Brewer)** — Ch. 5 (Ch. 6 · pp. 77-95).
+> Load [references/chapter.md](references/chapter.md) only if you need the full chapter section map, trade-off decisions, or extended context.
+
+## Default recommendation
+
+Keep urgent combat warnings inside the focal UFOV (Spatial/Meta near reticle + audio cue), enforce 5-10% edge safe areas and >= 44 px mobile thumb targets, and manage gamepad/keyboard UI navigation via an explicit Focus Stack that never strands focus.
+
+## Workflow checklist
+
+Progress:
+- [ ] Step 1: Assign every UI indicator consciously to one quadrant: **Non-Diegetic** (fast precision HUD), **Diegetic** (in-world immersion), **Spatial** (in-3D world reticles/bars), or **Meta** (screen-edge damage/frost).
+- [ ] Step 2: Defeat **Inattentional Blindness**: bring critical low-HP, reload, or parry cues inside the player’s narrow combat UFOV rather than tucking them in far corners.
+- [ ] Step 3: Adapt to platform ergonomics: 10-ft TV safe zones + 100% gamepad focus (no sluggish virtual analog cursor!), PC hotkeys, or mobile thumb zones (`>= 44x44 px` hitboxes + notch padding).
+- [ ] Step 4: Build a strict **Menu Stack + Focus System**: every control has 5 clear states (`Idle`, `Focus`, `Pressed`, `Active`, `Disabled`), closing a modal restores prior focus, and glyphs swap live between Mouse/Keyboard/Gamepad.
+- [ ] Step 5: Keep UI transitions snappy and interruptible (`120-240 ms`) — never lock player input waiting for an animation to finish.
+
+## Structural blueprint
+
+```text
+4-Quadrant UI Matrix:
+  Non-Diegetic (2D HUD) | Spatial (3D world bars) | Meta (visor fx) | Diegetic (in-world rig)
+Focus Stack Invariant:
+  popModal() -> always restores valid focus handle (fallback to first focusable item if deleted!)
+```
+
+## Gotchas & LLM anti-patterns
+
+- Placing critical boss warnings in the top-left corner while the player’s eyes are locked on center screen guarantees Inattentional Blindness.
+- Deleting a list item on console without moving the focus pointer strands gamepad players permanently.
+- Blocking menu clicks during a 700 ms slide-in animation makes the entire game feel sluggish and unresponsive.
+
+## Validation loop & acceptance gate
+
+1. Apply the pattern behind a clean module boundary.
+2. Run verification: Navigate every screen end-to-end using gamepad-only, keyboard-only, and 390px touch viewports: 0 stranded focus states, 0 clipped notch/safe-area edges, and `< 250 ms` interruptible transitions.
+3. If the gate fails, inspect the bottleneck or failing invariant, fix it, and re-run until green.
+
+## Why this matters in the AI era
+
+Gives LLMs a concrete console/mobile game-UI architecture instead of mouse-only web CSS.
+
+## Related library references
+
+- Full interactive chapter: https://tecnicas-visuais-jogos.vercel.app/livros/ux-ui#representacao-ui-atencao
+- Detailed chapter reference: [references/chapter.md](references/chapter.md)
+
+### Visual techniques
+- [Depth of field](https://tecnicas-visuais-jogos.vercel.app/t/foco.md)
+- [Clean edges](https://tecnicas-visuais-jogos.vercel.app/t/aa.md)
+- [Glow that spills over](https://tecnicas-visuais-jogos.vercel.app/t/bloom.md)
+
+### Interactive glossary labs
+- Even frame delivery (https://tecnicas-visuais-jogos.vercel.app/glossario#cadencia)
+- Tone conversion (https://tecnicas-visuais-jogos.vercel.app/glossario#tom)
+
+---
+name: game-ui-accessibility-contrast
+description: "Bake universal accessibility and localization safety into game UI from day one: never rely on color alone (CVD shapes/icons), WCAG contrast, speaker-tagged subtitles with audio visualizers, motor remapping/toggles, and +40% text layout headroom. Use whenever styling HUDs, palettes, fonts, icons, or settings screens."
+license: MIT
+metadata:
+  author: tupizz/tecnicas-visuais-jogos
+  version: "1.0.0"
+  source_book: "The Pocket Mentor for Video Game UX UI (Simon Brewer)"
+  source_chapter: "Ch. 7: Color, Colorblindness (CVD), Typography, Icons, Motion & Audio"
+  source_pages: "Ch. 7 · pp. 108-125"
+  domain: "ux"
+  part: "III · Visual Craft, UI Representation & Systems"
+  canonical_url: "https://tecnicas-visuais-jogos.vercel.app/skills/game-ui-accessibility-contrast"
+  raw_url: "https://tecnicas-visuais-jogos.vercel.app/skills/game-ui-accessibility-contrast/SKILL.md"
+---
+
+# Game Accessibility: CVD Colorblind Safety, Subtitles & +40% Loc
+
+> Source: **The Pocket Mentor for Video Game UX UI (Simon Brewer)** — Ch. 7 (Ch. 7 · pp. 108-125).
+> Load [references/chapter.md](references/chapter.md) only if you need the full chapter section map, trade-off decisions, or extended context.
+
+## Default recommendation
+
+Limit functional HUD palettes to 2-4 high-contrast colors ALWAYS paired with distinct shapes/icons (zero color-only encoding), reserve +40% text width for localization, ship scalable speaker-tagged subtitles, and provide hold-to-toggle + full input remapping.
+
+## Workflow checklist
+
+Progress:
+- [ ] Step 1: Eliminate color-only encoding (Color Vision Deficiency / CVD): pair every team, rarity, health, or alert state with a distinct **shape, icon, pattern, or label** plus customizable CVD palettes.
+- [ ] Step 2: Verify text contrast `>= 4.5:1` over live 3D backgrounds (using soft scrims/outlines), legible font sizes on TV & mobile, and dyslexia-friendly spacing (avoid long ALL-CAPS blocks).
+- [ ] Step 3: Reserve a **+40% character buffer** in every button, badge, and tooltip so German, Portuguese, and Russian translations never clip or wrap awkwardly.
+- [ ] Step 4: Include auditory & visual redundancy: speaker-tagged scalable subtitles, visual directional indicators for critical off-screen sounds, and respect `prefers-reduced-motion` (screen shake/flash toggles).
+- [ ] Step 5: Provide motor & cognitive options: full key/button remapping, hold-vs-toggle accessibility switches, and clear objective reminders.
+
+## Structural blueprint
+
+```text
+Accessibility 4-Pillar Gate:
+  Visual:    Contrast >= 4.5:1 · Shape+Icon (CVD) · Text scale · +40% loc buffer
+  Auditory:  Speaker-tagged subtitles · Visual cues for critical SFX
+  Motor:     Full remapping · Hold-to-toggle · Aim/QTE assist
+  Cognitive: Reduced-motion toggle · Objective log · Granular difficulty
+```
+
+## Gotchas & LLM anti-patterns
+
+- Coloring enemies red and allies green with identical circles makes combat unreadable for ~8% of male players with red-green CVD.
+- Sizing buttons tightly around short English labels ("Play", "Bag") breaks layouts immediately in Portuguese/German.
+- Treating accessibility as a post-launch patch almost always causes it to get cut due to hardcoded HUD layouts and fixed keybindings.
+
+## Validation loop & acceptance gate
+
+1. Apply the pattern behind a clean module boundary.
+2. Run verification: Simulate Protanopia, Deuteranopia, Tritanopia, grayscale, +40% pseudo-localized strings, and mute audio: every gameplay state must remain 100% readable and playable.
+3. If the gate fails, inspect the bottleneck or failing invariant, fix it, and re-run until green.
+
+## Why this matters in the AI era
+
+Embeds inclusive AA/AAA accessibility standards automatically into every screen an AI agent builds.
+
+## Related library references
+
+- Full interactive chapter: https://tecnicas-visuais-jogos.vercel.app/livros/ux-ui#cor-tipografia-icones-movimento
+- Detailed chapter reference: [references/chapter.md](references/chapter.md)
+
+### Visual techniques
+- [Tone curve](https://tecnicas-visuais-jogos.vercel.app/t/aces.md)
+- [Clean edges](https://tecnicas-visuais-jogos.vercel.app/t/aa.md)
+- [Depth of field](https://tecnicas-visuais-jogos.vercel.app/t/foco.md)
+
+### Interactive glossary labs
+- Tone conversion (https://tecnicas-visuais-jogos.vercel.app/glossario#tom)
+- Texture residency (https://tecnicas-visuais-jogos.vercel.app/glossario#mip-streaming)
+
+---
+name: game-ux-wireframing-playtesting
+description: "Validate game menus, onboarding, and HUD flows cheaply before investing in final art or code using User Flows, greybox wireframes, complete edge-state specs, and silent think-aloud playtests. Use when designing new screens, fixing player confusion, or running usability tests."
+license: MIT
+metadata:
+  author: tupizz/tecnicas-visuais-jogos
+  version: "1.0.0"
+  source_book: "The Pocket Mentor for Video Game UX UI (Simon Brewer)"
+  source_chapter: "Ch. 4: UX Research, Accessible Design, Wireframes & Playtesting"
+  source_pages: "Ch. 5 · pp. 56-76"
+  domain: "ux"
+  part: "II · Research, Accessibility & Playtesting"
+  canonical_url: "https://tecnicas-visuais-jogos.vercel.app/skills/game-ux-wireframing-playtesting"
+  raw_url: "https://tecnicas-visuais-jogos.vercel.app/skills/game-ux-wireframing-playtesting/SKILL.md"
+---
+
+# Game UX Wireflows, Greybox Prototypes & Unbiased Playtesting
+
+> Source: **The Pocket Mentor for Video Game UX UI (Simon Brewer)** — Ch. 4 (Ch. 5 · pp. 56-76).
+> Load [references/chapter.md](references/chapter.md) only if you need the full chapter section map, trade-off decisions, or extended context.
+
+## Default recommendation
+
+Map User Flows -> greybox clickable wireframes -> test 3-5 fresh players silently on concrete tasks (never coaching!) -> document all 6 edge states (Idle, Focus, Active, Disabled, Empty, Error) before building polished UI Art.
+
+## Workflow checklist
+
+Progress:
+- [ ] Step 1: Define the player’s exact task and platform context before drawing any screen ("equip a stronger item during a 2-minute session").
+- [ ] Step 2: Draw a screen-to-screen **User Flow** minimizing clicks/button presses to the core gameplay loop.
+- [ ] Step 3: Build low-fidelity **greybox wireframes** covering ugly edge states: empty inventory, 40-char usernames, slow network, controller disconnect, and error recovery.
+- [ ] Step 4: Run unguided think-aloud playtests with fresh testers: give realistic goals, stay silent while they hunt, and log every hesitation or misclick.
+- [ ] Step 5: Distinguish **accidental UX friction** (fix ruthlessly!) from **intentional gameplay challenge** (protect!).
+
+## Structural blueprint
+
+```text
+UX Iteration Loop:
+  Task & Persona -> User Flow -> Greybox Wireframe (with Empty/Error states!)
+  -> Silent Think-Aloud Playtest (3-5 users) -> Fix accidental friction -> UI Art
+```
+
+## Gotchas & LLM anti-patterns
+
+- Designing only the "happy path" (1 short English item, zero errors) guarantees broken layouts in production.
+- Hinting during a playtest ("try pressing Y") or asking "do you like this menu?" invalidates the entire test.
+- Spending weeks on glossy UI art before testing the underlying flow makes teams emotionally unwilling to fix broken layouts.
+
+## Validation loop & acceptance gate
+
+1. Apply the pattern behind a clean module boundary.
+2. Run verification: Confirm >= 4 of 5 first-time testers complete core menu/HUD tasks unassisted within target step counts, and verify every screen renders Empty, Error, and +40% string states cleanly.
+3. If the gate fails, inspect the bottleneck or failing invariant, fix it, and re-run until green.
+
+## Why this matters in the AI era
+
+Stops LLMs from jumping straight to polished HTML/Canvas UI before validating screen flows and edge states.
+
+## Related library references
+
+- Full interactive chapter: https://tecnicas-visuais-jogos.vercel.app/livros/ux-ui#pesquisa-acessibilidade-testes
+- Detailed chapter reference: [references/chapter.md](references/chapter.md)
+
+### Visual techniques
+- [Depth of field](https://tecnicas-visuais-jogos.vercel.app/t/foco.md)
+
+### Interactive glossary labs
+- Performance analysis (https://tecnicas-visuais-jogos.vercel.app/glossario#perfil)
+
+---
+name: game-systems-taxonomy-elegance
+description: "Classify what you are building accurately (Toy/Sandbox vs. Puzzle vs. Contest vs. Ambiguous Strategy Game), anchor every rule around one Core Mechanism, and maximize Elegance (Emergent Depth / Inherent Complexity). Use when scoping a game concept, cutting feature bloat, or diagnosing why a complex game still feels shallow."
+license: MIT
+metadata:
+  author: tupizz/tecnicas-visuais-jogos
+  version: "1.0.0"
+  source_book: "Game Design Theory (Keith Burgun)"
+  source_chapter: "Ch. 2: Core Mechanism, Minimalism, Elegance & Space/Time"
+  source_pages: "Ch. 2 · pp. 40-55"
+  domain: "design"
+  part: "II · Design Principles, Elegance & Randomness"
+  canonical_url: "https://tecnicas-visuais-jogos.vercel.app/skills/game-systems-taxonomy-elegance"
+  raw_url: "https://tecnicas-visuais-jogos.vercel.app/skills/game-systems-taxonomy-elegance/SKILL.md"
+---
+
+# Interactive Taxonomy, Core Mechanism & Rule Elegance
+
+> Source: **Game Design Theory (Keith Burgun)** — Ch. 2 (Ch. 2 · pp. 40-55).
+> Load [references/chapter.md](references/chapter.md) only if you need the full chapter section map, trade-off decisions, or extended context.
+
+## Default recommendation
+
+Declare your exact interactive form (Toy, Puzzle, Contest, or Strategy Game), center everything on ONE strong Core Mechanism, and cut any rule or QoL feature that adds inherent complexity or erases the central risk dilemma ("Death of Tetris").
+
+## Workflow checklist
+
+Progress:
+- [ ] Step 1: Classify the core experience honestly: **Toy/Sandbox** (open play), **Puzzle** (solvable answer), **Contest** (execution skill), or **Strategy Game** (ambiguous decision-making).
+- [ ] Step 2: Name your **single Core Mechanism** in one sentence (e.g. jump arc, tile placement, territory encirclement) and audit every secondary feature against it.
+- [ ] Step 3: Compute the **Elegance trade-off** (`Emergent Depth / Inherent Complexity`): cut subsystems that double rule count for tiny tactical payoff ("hiding behind complexity").
+- [ ] Step 4: Audit convenience/QoL features against the **"Death of Tetris"** test: make sure previews, hold slots, or undo buttons do not delete the core risk-management dilemma.
+- [ ] Step 5: Choose discrete (grid/turn) vs. continuous (real-time/physics) space and time deliberately based on whether tactical clarity or motor execution is the star.
+
+## Structural blueprint
+
+```text
+Taxonomy: Interactive Form (Toy) > Puzzle > Contest > Strategy Game (Ambiguous Decisions)
+Elegance = Emergent Depth / Inherent Complexity
+Pruning Gate: Does feature X multiply dilemmas with the Core Mechanism? If NO -> Cut it!
+```
+
+## Gotchas & LLM anti-patterns
+
+- LLMs love padding game designs with crafting, skill trees, 8 armor slots, and crafting minigames that bloat Inherent Complexity while adding zero Emergent Depth.
+- Adding "friendly" conveniences (like 6 Next-Boxes + Hold Box in modern Tetris) can accidentally destroy the uncertainty that made the game timeless.
+- Treating a sandbox toy like a competitive strategy game (or vice versa) creates conflicting success criteria.
+
+## Validation loop & acceptance gate
+
+1. Apply the pattern behind a clean module boundary.
+2. Run verification: Explain all core rules in under 60 seconds and verify playtesters face genuinely ambiguous tactical trade-offs within the first 3 minutes of play.
+3. If the gate fails, inspect the bottleneck or failing invariant, fix it, and re-run until green.
+
+## Why this matters in the AI era
+
+Curbs the #1 LLM game-design vice: feature bloat ("let’s add 12 systems!") instead of deep, elegant core rules.
+
+## Related library references
+
+- Full interactive chapter: https://tecnicas-visuais-jogos.vercel.app/livros/teoria#mecanismo-central-elegancia
+- Detailed chapter reference: [references/chapter.md](references/chapter.md)
+
+### Visual techniques
+- [Wave function collapse](https://tecnicas-visuais-jogos.vercel.app/t/wfc.md)
+- [Shape grammar](https://tecnicas-visuais-jogos.vercel.app/t/gramatica.md)
+
+### Interactive glossary labs
+- Game cycle (https://tecnicas-visuais-jogos.vercel.app/glossario#loop)
+- Simulation step (https://tecnicas-visuais-jogos.vercel.app/glossario#passo)
+
+---
+name: meaningful-decisions-randomness
+description: "Eliminate false choices, dominant strategies, grinding, and toxic output randomness while keeping single-player games fresh via Input Randomness and controlling asymmetrical balance complexity. Use when designing combat math, loot, roguelikes, card games, or multiplayer rosters."
+license: MIT
+metadata:
+  author: tupizz/tecnicas-visuais-jogos
+  version: "1.0.0"
+  source_book: "Game Design Theory (Keith Burgun)"
+  source_chapter: "Ch. 3: Randomness (Input vs. Output), Symmetry & Matchup Explosion"
+  source_pages: "Ch. 2 · pp. 56-70"
+  domain: "design"
+  part: "II · Design Principles, Elegance & Randomness"
+  canonical_url: "https://tecnicas-visuais-jogos.vercel.app/skills/meaningful-decisions-randomness"
+  raw_url: "https://tecnicas-visuais-jogos.vercel.app/skills/meaningful-decisions-randomness/SKILL.md"
+---
+
+# Meaningful Decisions, Input vs. Output RNG & Matchup Balance
+
+> Source: **Game Design Theory (Keith Burgun)** — Ch. 3 (Ch. 2 · pp. 56-70).
+> Load [references/chapter.md](references/chapter.md) only if you need the full chapter section map, trade-off decisions, or extended context.
+
+## Default recommendation
+
+Put randomness BEFORE player decisions (**Input Randomness**: map/draw/spawn) and keep action resolution reliable (minimize harsh **Output Randomness**); audit out dominant moves, grinding, and save-scumming, and budget asymmetrical rosters for `N*(N+1)/2` matchups.
+
+## Workflow checklist
+
+Progress:
+- [ ] Step 1: Separate **Input Randomness** (generates fresh tactical situations BEFORE the player decides — essential in single-player!) from **Output Randomness** (random whiff/crit AFTER a smart move — keep tight or remove!).
+- [ ] Step 2: Audit every option for **False Choices / Dominant Strategies**: if choice A beats choice B in >90% of states, delete B or give B a distinct situational niche.
+- [ ] Step 3: Eliminate **Grinding** and **Save-Scumming** incentives: reward smarter tactical adaptation rather than repeating trivial chores or reloading until a dice roll succeeds.
+- [ ] Step 4: Budget asymmetrical balance realistically: `N` characters/factions require `N * (N + 1) / 2` matchups (10 = 55; 30 = 465) — prefer tight modular symmetry over bloated casts.
+- [ ] Step 5: In co-op games, defeat the **Alpha Player (Quarterbacking)** problem via hidden personal info, real-time pacing, or asymmetrical constraints.
+
+## Structural blueprint
+
+```text
+Input RNG (good):  [Procedural problem] -> [Player chooses] -> [Reliable outcome]
+Output RNG (risk): [Player plans well]  -> [Random miss!]   -> [Frustration]
+Choice Audit:      Dominant move? Cut. +1% stat clone? Cut. Grinding loophole? Cut.
+```
+
+## Gotchas & LLM anti-patterns
+
+- Generating 50 near-identical weapons (`+2% dmg`, `+3% dmg`) creates tedious choice bloat with zero genuine strategic difference.
+- Adding 20 asymmetrical factions without realizing balance effort scales quadratically (`O(N^2)`) leads to broken dominant builds.
+- Designing open-information turn-based co-op lets one expert dictate every teammate’s move.
+
+## Validation loop & acceptance gate
+
+1. Apply the pattern behind a clean module boundary.
+2. Run verification: Run simulated playouts / telemetry confirming no single option exceeds 65% pick-rate across scenarios, zero profitable grinding loops exist, and skilled players consistently outscore random bots.
+3. If the gate fails, inspect the bottleneck or failing invariant, fix it, and re-run until green.
+
+## Why this matters in the AI era
+
+Equips AI agents with formal game-balance math instead of arbitrary stat spreadsheets.
+
+## Related library references
+
+- Full interactive chapter: https://tecnicas-visuais-jogos.vercel.app/livros/teoria#aleatoriedade-simetria-balanco
+- Detailed chapter reference: [references/chapter.md](references/chapter.md)
+
+### Visual techniques
+- [Procedural noise](https://tecnicas-visuais-jogos.vercel.app/t/ruido.md)
+- [Wave function collapse](https://tecnicas-visuais-jogos.vercel.app/t/wfc.md)
+
+### Interactive glossary labs
+- Generation seed (https://tecnicas-visuais-jogos.vercel.app/glossario#semente)
+
+---
+name: invisible-onboarding-teaching
+description: "Replace front-loaded tutorial text walls with safe, isolated level encounters, crisp feedback, and gradual complexity ramps (plus 3D spatial depth cues like contact drop shadows). Use when onboarding new players or fixing high minute-1 drop-off."
+license: MIT
+metadata:
+  author: tupizz/tecnicas-visuais-jogos
+  version: "1.0.0"
+  source_book: "Game Design Theory (Keith Burgun)"
+  source_chapter: "Ch. 4: False Choices, Design Sins, Invisible Teaching & Game Theory"
+  source_pages: "Ch. 2 · pp. 71-94"
+  domain: "design"
+  part: "II · Design Principles, Elegance & Randomness"
+  canonical_url: "https://tecnicas-visuais-jogos.vercel.app/skills/invisible-onboarding-teaching"
+  raw_url: "https://tecnicas-visuais-jogos.vercel.app/skills/invisible-onboarding-teaching/SKILL.md"
+---
+
+# Invisible Onboarding & Teaching Rules Through Play
+
+> Source: **Game Design Theory (Keith Burgun)** — Ch. 4 (Ch. 2 · pp. 71-94).
+> Load [references/chapter.md](references/chapter.md) only if you need the full chapter section map, trade-off decisions, or extended context.
+
+## Default recommendation
+
+Teach ONE mechanic at a time inside a zero-penalty interactive setup where trying the verb gives immediate unmistakable feedback — cut modal tutorial popups by >= 80%.
+
+## Workflow checklist
+
+Progress:
+- [ ] Step 1: List the minimum verbs needed in minute 1 and strip every advanced system from the opening screen (Progressive Disclosure).
+- [ ] Step 2: Design a safe, isolated obstacle for each core mechanic that can only be solved by performing that verb — zero text wall required.
+- [ ] Step 3: Escalate in the classic 4-step beat: **Introduce safely -> Practice with mild stakes -> Twist/Combine -> Test mastery**.
+- [ ] Step 4: In 3D platforming/action, guarantee unmistakable spatial readability (vertical contact drop shadow straight under the character, clear silhouettes, coyote time).
+- [ ] Step 5: Playtest minute 1-5 silently with fresh players and fix every confusion point through level signifiers/feedback rather than adding another popup box.
+
+## Structural blueprint
+
+```text
+4-Beat Invisible Teaching Loop:
+  1. Safe Sandbox (zero death) -> 2. Mild Challenge -> 3. Combine w/ Prior Verb -> 4. Mastery Test
+```
+
+## Gotchas & LLM anti-patterns
+
+- Opening with 8 sequential modal tutorial popups causes players to spam-click "Skip" and immediately forget every rule.
+- Teaching 4 unrelated controls before the player gets 10 seconds of actual fun spikes early churn.
+- 3D jumps without a vertical ground-contact shadow make landing depth guesswork.
+
+## Validation loop & acceptance gate
+
+1. Apply the pattern behind a clean module boundary.
+2. Run verification: Watch 5 first-time players play the opening 5 minutes with zero hints: >= 4 of 5 must execute every core verb smoothly without reading a manual.
+3. If the gate fails, inspect the bottleneck or failing invariant, fix it, and re-run until green.
+
+## Why this matters in the AI era
+
+Stops AI prototypes from starting with a giant wall of "Press WASD to move, E to interact..." overlay text.
+
+## Related library references
+
+- Full interactive chapter: https://tecnicas-visuais-jogos.vercel.app/livros/teoria#falsas-escolhas-ensino-teoria-jogos
+- Detailed chapter reference: [references/chapter.md](references/chapter.md)
+
+### Visual techniques
+- [Depth of field](https://tecnicas-visuais-jogos.vercel.app/t/foco.md)
+
+### Interactive glossary labs
+- Return point (https://tecnicas-visuais-jogos.vercel.app/glossario#checkpoint)
+- Finite state machine (https://tecnicas-visuais-jogos.vercel.app/glossario#fsm)
+
+---
+name: narrative-design-pillars-bible
+description: "Architect coherent interactive stories from pre-production using \"Play, Do Not Tell\", a 1-sentence High Concept tied to the core gameplay verb, the 10/90 Worldbuilding Iceberg, and scannable Story Bibles. Use when kicking off a game’s narrative, writing world lore, or fixing ludonarrative dissonance."
+license: MIT
+metadata:
+  author: tupizz/tecnicas-visuais-jogos
+  version: "1.0.0"
+  source_book: "The Game Narrative Toolbox (Heussner, Finley, Hepler & Lemay)"
+  source_chapter: "Ch. 3: Worldbuilding: Macro vs. Micro & The Worldbuilding Iceberg"
+  source_pages: "Ch. 3 · pp. 49-76"
+  domain: "narrative"
+  part: "I · Foundations, Concept & Worldbuilding"
+  canonical_url: "https://tecnicas-visuais-jogos.vercel.app/skills/narrative-design-pillars-bible"
+  raw_url: "https://tecnicas-visuais-jogos.vercel.app/skills/narrative-design-pillars-bible/SKILL.md"
+---
+
+# Narrative Design Pillars, Play-Don’t-Tell & Worldbuilding Iceberg
+
+> Source: **The Game Narrative Toolbox (Heussner, Finley, Hepler & Lemay)** — Ch. 3 (Ch. 3 · pp. 49-76).
+> Load [references/chapter.md](references/chapter.md) only if you need the full chapter section map, trade-off decisions, or extended context.
+
+## Default recommendation
+
+Anchor the High Concept in what the player DOES minute-to-minute, align scoring/XP rewards with the story’s moral theme, keep 90% of deep world logic submerged in a concise 1-2 page team Bible, and show only the sharpest 10% tip in-game.
+
+## Workflow checklist
+
+Progress:
+- [ ] Step 1: Write a 1-sentence **High Concept** uniting protagonist fantasy + core gameplay verb + conflict + twist (fail it if it reads like a movie!).
+- [ ] Step 2: Apply **"Play, Do Not Tell"**: convert passive opening exposition into an interactive playable beat that reveals stakes through action.
+- [ ] Step 3: Build the **Worldbuilding Iceberg**: define consistent rules, economy, and limits in the 90% submerged Story Bible, but expose only the vivid 10% tip through streets, slang, props, and short lines.
+- [ ] Step 4: Audit **Mechanic <-> Theme Alignment**: confirm XP, loot, and win conditions reward the exact behavior the story celebrates (zero ludonarrative dissonance!).
+- [ ] Step 5: Keep documentation lean (1-2 page scannable briefs) so engineers, artists, and level designers actually read and use it.
+
+## Structural blueprint
+
+```text
+Iceberg Rule:  10% in-game (props, slang, short lines) / 90% Story Bible (rules, economy, history)
+High Concept:  [Fantasy] + [Core Play Verb] + [World/Conflict] + [Stakes]
+```
+
+## Gotchas & LLM anti-patterns
+
+- Opening a game with 5 paragraphs of ancient empire lore ("infodump") makes players skip straight past your story.
+- Writing a compassionate story inside a game that only awards XP for violent combat creates jarring ludonarrative dissonance.
+- Writing a 150-page prose lore book that no engineer or artist has time to read creates team misalignment.
+
+## Validation loop & acceptance gate
+
+1. Apply the pattern behind a clean module boundary.
+2. Run verification: Verify a fresh developer can read your Story Overview in `< 3 minutes` and accurately explain the core gameplay verb, world rules, and opening playable hook.
+3. If the gate fails, inspect the bottleneck or failing invariant, fix it, and re-run until green.
+
+## Why this matters in the AI era
+
+Prevents LLMs from dumping verbose fantasy prose and keeps AI-assisted narrative tightly welded to gameplay mechanics.
+
+## Related library references
+
+- Full interactive chapter: https://tecnicas-visuais-jogos.vercel.app/livros/narrativa#worldbuilding-iceberg
+- Detailed chapter reference: [references/chapter.md](references/chapter.md)
+
+### Visual techniques
+- [Shape grammar](https://tecnicas-visuais-jogos.vercel.app/t/gramatica.md)
+- [Color per piece](https://tecnicas-visuais-jogos.vercel.app/t/variacao.md)
+- [Decals](https://tecnicas-visuais-jogos.vercel.app/t/decal.md)
+
+### Interactive glossary labs
+- Generation seed (https://tecnicas-visuais-jogos.vercel.app/glossario#semente)
+
+---
+name: nonlinear-story-structures
+description: "Choose and architect sustainable interactive story topologies — String of Pearls, Foldback/Braided branching, Modular Layers, Golden Path with Breadcrumbing, or Storylets — avoiding 2^N combinatorial explosion. Use when structuring quests, RPG campaigns, or open-world narratives."
+license: MIT
+metadata:
+  author: tupizz/tecnicas-visuais-jogos
+  version: "1.0.0"
+  source_book: "Interactive Storytelling (Andrew Glassner)"
+  source_chapter: "Ch. 4: Merging Structures, Branching Narratives & Hypertext"
+  source_pages: "Ch. 8-9 · pp. 197-258"
+  domain: "narrative"
+  part: "IV-V · Merging Structures, Pitfalls & Story Environments (Ch. 8-14)"
+  canonical_url: "https://tecnicas-visuais-jogos.vercel.app/skills/nonlinear-story-structures"
+  raw_url: "https://tecnicas-visuais-jogos.vercel.app/skills/nonlinear-story-structures/SKILL.md"
+---
+
+# Nonlinear Story Structures: Foldback, Pearls, Golden Path & Storylets
+
+> Source: **Interactive Storytelling (Andrew Glassner)** — Ch. 4 (Ch. 8-9 · pp. 197-258).
+> Load [references/chapter.md](references/chapter.md) only if you need the full chapter section map, trade-off decisions, or extended context.
+
+## Default recommendation
+
+Avoid exponential pure branching trees (`2^N` explosion); default to **Foldback Branching** (choices set persistent state flags that reshape dialogue/allies across shared anchor beats) or **Storylets** with a clearly signposted **Golden Path**.
+
+## Workflow checklist
+
+Progress:
+- [ ] Step 1: Select the budget-matched topology: **String of Pearls** (tight cinematic pacing), **Foldback / Braided** (choice-driven RPG with shared anchors), **Modular Nonlinear** (order-independent beats), or **Storylets** (precondition-unlocked nodes).
+- [ ] Step 2: Map the **Spine / Golden Path** (minimum critical path to finish) and verify no optional branch can soft-lock progression.
+- [ ] Step 3: Make convergence feel honest: track key player choices as **state flags** referenced later in NPC reactions, available allies, and epilogues.
+- [ ] Step 4: Layer details cleanly (DeMarle): 1 brief mandatory spine layer + rich optional side layers for explorers.
+- [ ] Step 5: Guide players with subtle physical and verbal **Breadcrumbing** (lighting, landmarks, ambient lines) so freedom never turns into aimless wandering.
+
+## Structural blueprint
+
+```text
+Foldback Pattern (high agency, linear O(N) cost!):
+  Beat 1 -> [Choice A sets flag_ally=1 / Choice B sets flag_ally=0]
+         -> Converge on Beat 2 (dialogue, combat backup & ending check flag_ally!)
+```
+
+## Gotchas & LLM anti-patterns
+
+- 10 unconstrained binary branches require `2^10 = 1,024` endings — blowing past any studio budget while hiding 99% of writing.
+- Converging branches without ever acknowledging the player’s earlier choice exposes the "illusion of choice" and erodes trust.
+- Assuming in nonlinear module B that optional module A was already played causes broken continuity lines.
+
+## Validation loop & acceptance gate
+
+1. Apply the pattern behind a clean module boundary.
+2. Run verification: Graph-check the quest/story DAG: confirm 0 unreachable dead-end states, 0 broken flag dependencies across all valid play orders, and every major choice triggers >= 2 visible callbacks.
+3. If the gate fails, inspect the bottleneck or failing invariant, fix it, and re-run until green.
+
+## Why this matters in the AI era
+
+Gives AI agents concrete state-flag graph structures (Foldback/Storylets) instead of runaway dead-end trees.
+
+## Related library references
+
+- Full interactive chapter: https://tecnicas-visuais-jogos.vercel.app/livros/storytelling#estruturas-fusao-ramificacao-hipertexto
+- Detailed chapter reference: [references/chapter.md](references/chapter.md)
+
+### Visual techniques
+- [Depth of field](https://tecnicas-visuais-jogos.vercel.app/t/foco.md)
+
+### Interactive glossary labs
+- Finite state machine (https://tecnicas-visuais-jogos.vercel.app/glossario#fsm)
+- Return point (https://tecnicas-visuais-jogos.vercel.app/glossario#checkpoint)
+
+---
+name: interactive-dialogue-trees-barks
+description: "Write punchy, playable game dialogue using Hub-and-Spoke conversation graphs, tone-honest choice labels, 15-25 word spoken turn caps, and varied combat/ambient barks. Use when authoring NPC conversations, RPG choices, or ambient voice lines."
+license: MIT
+metadata:
+  author: tupizz/tecnicas-visuais-jogos
+  version: "1.0.0"
+  source_book: "The Game Narrative Toolbox (Heussner, Finley, Hepler & Lemay)"
+  source_chapter: "Ch. 7: Dialogue Craft: Ambient Barks vs. Interactive Trees"
+  source_pages: "Ch. 7 · pp. 159-184"
+  domain: "narrative"
+  part: "III · Production, Dialogue, Cutscenes & Troubleshooting"
+  canonical_url: "https://tecnicas-visuais-jogos.vercel.app/skills/interactive-dialogue-trees-barks"
+  raw_url: "https://tecnicas-visuais-jogos.vercel.app/skills/interactive-dialogue-trees-barks/SKILL.md"
+---
+
+# Interactive Dialogue Trees (Hub-and-Spoke) & Concise Barks
+
+> Source: **The Game Narrative Toolbox (Heussner, Finley, Hepler & Lemay)** — Ch. 7 (Ch. 7 · pp. 159-184).
+> Load [references/chapter.md](references/chapter.md) only if you need the full chapter section map, trade-off decisions, or extended context.
+
+## Default recommendation
+
+Structure interactive talks as **Hub-and-Spoke** graphs (optional lore questions loop cleanly back; one clear exit advances), cap spoken turns to ~15-25 words (3-8 words for combat barks), cut filler greetings, and make choice labels match spoken tone honestly.
+
+## Workflow checklist
+
+Progress:
+- [ ] Step 1: Enter every conversation late and leave early: delete empty "Hello, how are you?" small-talk nodes.
+- [ ] Step 2: Use **Hub-and-Spoke** for optional lore/investigation questions (marking asked spokes visited/dimmed) with an unmistakable forward/exit choice.
+- [ ] Step 3: Cap spoken turns at **~15-25 words** (1-2 crisp sentences) and ambient/combat barks at **3-8 words**; read every line aloud for natural breath.
+- [ ] Step 4: Audit choice paraphrase labels: the button summary MUST honestly signal the tone and consequence of what the character actually says.
+- [ ] Step 5: Author 3-5 variants per frequent bark (and flag comic punchlines as *play-once* so jokes never repeat awkwardly).
+
+## Structural blueprint
+
+```text
+Hub-and-Spoke Node:
+  [Opening 12 words] -> HUB: (Optional Q1 -> back) | (Optional Q2 -> back) | [Action/Leave -> next]
+```
+
+## Gotchas & LLM anti-patterns
+
+- LLMs naturally write 90-word literary paragraphs that overflow dialogue boxes and feel tedious to click through.
+- Misleading paraphrase choices (clicking "Calmly disagree" and hearing the hero scream insults) infuriate players.
+- Triggering exposition-heavy dialogue during intense combat ensures players miss both the story and the fight.
+
+## Validation loop & acceptance gate
+
+1. Apply the pattern behind a clean module boundary.
+2. Run verification: Run an automated lint over dialogue JSON/CSV asserting spoken turns `<= 28 words`, combat barks `<= 10 words`, 0 dead-end hub nodes, and every frequent bark has `>= 3` variants.
+3. If the gate fails, inspect the bottleneck or failing invariant, fix it, and re-run until green.
+
+## Why this matters in the AI era
+
+Directly fixes the #1 flaw of LLM-written game dialogue: bloated, robotic walls of text.
+
+## Related library references
+
+- Full interactive chapter: https://tecnicas-visuais-jogos.vercel.app/livros/narrativa#dialogo-ambiente-interativo
+- Detailed chapter reference: [references/chapter.md](references/chapter.md)
+
+### Visual techniques
+- [Depth of field](https://tecnicas-visuais-jogos.vercel.app/t/foco.md)
+
+### Interactive glossary labs
+- Finite state machine (https://tecnicas-visuais-jogos.vercel.app/glossario#fsm)
+- Object reserve (https://tecnicas-visuais-jogos.vercel.app/glossario#pool)
+
+---
+name: dialogue-engines-interchangeable
+description: "Engineer reactive, event- and criteria-driven Dialogue Engines (Adams & Bateman) that select the most context-specific unused line while enforcing speaker exclusivity, cooldowns, TTL expiry, and clean combat interruptions. Use when building dynamic NPC chatter, reactive companions, or sports/action commentary."
+license: MIT
+metadata:
+  author: tupizz/tecnicas-visuais-jogos
+  version: "1.0.0"
+  source_book: "Game Writing: Narrative Skills for Videogames, 2nd Ed. (Chris Bateman et al.)"
+  source_chapter: "Ch. 6: Interchangeable Dialogue & Dialogue Engines (Adams & Bateman)"
+  source_pages: "Ch. 13-14 · pp. 255-314"
+  domain: "narrative"
+  part: "II · Localization, Voice, Interchangeable Lines & Engines (Ch. 11-14)"
+  canonical_url: "https://tecnicas-visuais-jogos.vercel.app/skills/dialogue-engines-interchangeable"
+  raw_url: "https://tecnicas-visuais-jogos.vercel.app/skills/dialogue-engines-interchangeable/SKILL.md"
+---
+
+# Criteria-Driven Dialogue Engines & Interruptible Bark Systems
+
+> Source: **Game Writing: Narrative Skills for Videogames, 2nd Ed. (Chris Bateman et al.)** — Ch. 6 (Ch. 13-14 · pp. 255-314).
+> Load [references/chapter.md](references/chapter.md) only if you need the full chapter section map, trade-off decisions, or extended context.
+
+## Default recommendation
+
+Model dynamic barks as a **Criteria-Scoring Engine** (`event + worldFacts -> highest specificity unused line`) guarded by per-speaker exclusivity, group/line cooldowns, short queue TTL (`<= 1.5 s`), and explicit interruption priorities.
+
+## Workflow checklist
+
+Progress:
+- [ ] Step 1: Map the game’s **Speech Space**: list every discrete event (`onLowHP`, `onReload`, `onEnterRain`, `onKillBoss`) and its priority tier (Story > Combat Alert > Companion Banter > Idle).
+- [ ] Step 2: Score candidate lines by **criteria specificity** (lines matching 3 facts beat generic 1-fact lines) and track `playedCount`/`lastPlayedTime` to avoid repeats.
+- [ ] Step 3: Enforce **per-speaker exclusivity** (one character never talks over themselves) and **TTL expiry** (drop queued barks older than ~1.5 s so stale alerts never play late!).
+- [ ] Step 4: Support graceful **interrupt & resume** for walk-and-talk lines ("Wait, enemies!" -> combat ends -> "As I was saying...").
+- [ ] Step 5: If stitching interchangeable audio (sports/racing commentary), record declarative/imperative/interrogative inflections in the exact same mic/session.
+
+## Structural blueprint
+
+```text
+Criteria Rule Entry:
+  { id: "BARK_RAIN_BOSS", event: "combat_start",
+    when: { weather: "rain", enemyType: "boss", hpPct: "<40" }, // score = 3 (beats generic!)
+    priority: 80, cooldownSec: 45, playOnce: false, ttlMs: 1200 }
+```
+
+## Gotchas & LLM anti-patterns
+
+- Firing a queued "Watch out, grenade!" bark 6 seconds after the explosion makes AI companions sound broken.
+- Selecting barks purely at random without specificity scoring wastes handcrafted reactive context lines.
+- Concatenating recorded voice clips across different mic setups or vocal inflections creates robotic "Frankenstein" speech.
+
+## Validation loop & acceptance gate
+
+1. Apply the pattern behind a clean module boundary.
+2. Run verification: Simulate 100 rapid mixed game events and assert: 0 overlapping lines per speaker, 0 expired stale barks (`age > ttlMs`), highest-specificity line always wins, and no line repeats within cooldown.
+3. If the gate fails, inspect the bottleneck or failing invariant, fix it, and re-run until green.
+
+## Why this matters in the AI era
+
+Gives games Left 4 Dead / Hades-level reactive dialogue using tiny deterministic data tables — zero runtime LLM latency needed.
+
+## Related library references
+
+- Full interactive chapter: https://tecnicas-visuais-jogos.vercel.app/livros/escrita#dialogo-intercambiavel-motores
+- Detailed chapter reference: [references/chapter.md](references/chapter.md)
+
+### Visual techniques
+- [Depth of field](https://tecnicas-visuais-jogos.vercel.app/t/foco.md)
+
+### Interactive glossary labs
+- Finite state machine (https://tecnicas-visuais-jogos.vercel.app/glossario#fsm)
+- Object reserve (https://tecnicas-visuais-jogos.vercel.app/glossario#pool)
+
+---
+name: environmental-storytelling-cities
+description: "Tell rich stories purely through architecture, urban districts, landmarks, props, wear, and sightlines without exposition dumps (Dimopoulos & Heussner). Use when designing open-world neighborhoods, cities, dungeons, or visual Golden Paths."
+license: MIT
+metadata:
+  author: tupizz/tecnicas-visuais-jogos
+  version: "1.0.0"
+  source_book: "Game Writing: Narrative Skills for Videogames, 2nd Ed. (Chris Bateman et al.)"
+  source_chapter: "Ch. 7: MMO Storytelling & \"The Tales Cities Tell\""
+  source_pages: "Ch. 15-16 · pp. 315-364"
+  domain: "narrative"
+  part: "III · MMOs, Narrative Cities, Script Formats & Play Contracts (Ch. 15-18)"
+  canonical_url: "https://tecnicas-visuais-jogos.vercel.app/skills/environmental-storytelling-cities"
+  raw_url: "https://tecnicas-visuais-jogos.vercel.app/skills/environmental-storytelling-cities/SKILL.md"
+---
+
+# Environmental Storytelling & "The Tales Cities Tell"
+
+> Source: **Game Writing: Narrative Skills for Videogames, 2nd Ed. (Chris Bateman et al.)** — Ch. 7 (Ch. 15-16 · pp. 315-364).
+> Load [references/chapter.md](references/chapter.md) only if you need the full chapter section map, trade-off decisions, or extended context.
+
+## Default recommendation
+
+Answer the 3 urban anchors (Where? When? What scale?), pick Recreation / Inspiration / Invention, give every district unmistakable landmarks, materials, and wear history, and plant physical **Breadcrumbs** (light, props, sightlines) guiding the Golden Path.
+
+## Workflow checklist
+
+Progress:
+- [ ] Step 1: Lock the 3 urban anchors upfront: **Where is it? When do events happen? What is its scale?** and pick **Recreation, Inspiration, or Invention**.
+- [ ] Step 2: Establish **Urban Legibility**: 1-2 tall skyline landmarks visible across districts, distinct neighborhood material/foliage palettes, and clear avenues + transition seams.
+- [ ] Step 3: Embed micro-stories via **environmental vignettes** (abandoned tools, graffiti, weather stains, road repairs, window lights) answering "who lives here and what just happened?".
+- [ ] Step 4: Use **lighting, color contrast, and spatial sightlines** as silent physical breadcrumbs guiding players along the Golden Path without giant floating arrows.
+- [ ] Step 5: Verify every city block passes the "no-UI screenshot test": can a player tell which district they are in from 1 frame with the minimap hidden?
+
+## Structural blueprint
+
+```text
+City Storytelling Layers:
+  Macro: Skyline Landmarks + District Silhouette + Transport Spine
+  Meso:  Facade Eras + Street Width + Foliage Density + Lighting Mood
+  Micro: Decals, Signage, Worn Thresholds, Abandoned Props (0 words needed!)
+```
+
+## Gotchas & LLM anti-patterns
+
+- Copy-pasting uniform city blocks with identical height, color, and wear causes instant spatial disorientation.
+- Designing fantasy cities without basic urban logic (where do water, food, trash, and foot traffic go?) breaks subconscious believability.
+- Hiding all world history inside text codex pages while leaving 3D rooms sterile wastes the visual medium.
+
+## Validation loop & acceptance gate
+
+1. Apply the pattern behind a clean module boundary.
+2. Run verification: Hide the HUD/minimap and drop 3 testers into 4 different districts: they must orient toward the central landmark and distinguish each district’s identity/story within 5 seconds.
+3. If the gate fails, inspect the bottleneck or failing invariant, fix it, and re-run until green.
+
+## Why this matters in the AI era
+
+Directly bridges procedural/measured 3D city generation with human-scale visual storytelling.
+
+## Related library references
+
+- Full interactive chapter: https://tecnicas-visuais-jogos.vercel.app/livros/escrita#mmo-storytelling-cidades
+- Detailed chapter reference: [references/chapter.md](references/chapter.md)
+
+### Visual techniques
+- [Shape grammar](https://tecnicas-visuais-jogos.vercel.app/t/gramatica.md)
+- [Color per piece](https://tecnicas-visuais-jogos.vercel.app/t/variacao.md)
+- [Levels of detail](https://tecnicas-visuais-jogos.vercel.app/t/lod.md)
+- [Decals](https://tecnicas-visuais-jogos.vercel.app/t/decal.md)
+
+### Interactive glossary labs
+- Loading on demand (https://tecnicas-visuais-jogos.vercel.app/glossario#streaming)
+- Navigation mesh (https://tecnicas-visuais-jogos.vercel.app/glossario#navmesh)
+
+---
+name: game-characters-player-mask
+description: "Design compelling protagonists and NPCs anchored in Bateman’s Play Contracts (Avatar as Mask), Glassner’s 3-layer character tension (Mask/Flaw/Goal), distinct voice rhythms, and player-ego respect. Use when creating player characters, companions, or antagonists."
+license: MIT
+metadata:
+  author: tupizz/tecnicas-visuais-jogos
+  version: "1.0.0"
+  source_book: "Game Writing: Narrative Skills for Videogames, 2nd Ed. (Chris Bateman et al.)"
+  source_chapter: "Ch. 9: The Avatar, the Player’s Mask & Play Contracts"
+  source_pages: "Ch. 18 · pp. 379-400"
+  domain: "narrative"
+  part: "III · MMOs, Narrative Cities, Script Formats & Play Contracts (Ch. 15-18)"
+  canonical_url: "https://tecnicas-visuais-jogos.vercel.app/skills/game-characters-player-mask"
+  raw_url: "https://tecnicas-visuais-jogos.vercel.app/skills/game-characters-player-mask/SKILL.md"
+---
+
+# Game Characters, Distinct Voices & The Player’s Mask Contract
+
+> Source: **Game Writing: Narrative Skills for Videogames, 2nd Ed. (Chris Bateman et al.)** — Ch. 9 (Ch. 18 · pp. 379-400).
+> Load [references/chapter.md](references/chapter.md) only if you need the full chapter section map, trade-off decisions, or extended context.
+
+## Default recommendation
+
+Declare ONE explicit **Play Contract** (Mask, Take Turns, Curated Choices, or Our World Your Story) and keep it unbroken; build every lead around a Mask vs. Hidden Flaw tension and verify NPCs support — never steal — the player’s agency.
+
+## Workflow checklist
+
+Progress:
+- [ ] Step 1: Pick and document the exact **Play Contract** upfront (e.g. *Solely a Mask* silent avatar vs. *Curated Choices* hybrid vs. *Take Turns* defined hero) and never violate it in cutscenes.
+- [ ] Step 2: Define each major character in 4 lines: **Public Mask**, **Hidden Flaw/Fear**, **Concrete Goal**, and **Gameplay Role** (how they change play!).
+- [ ] Step 3: Pass the **Hidden-Name Voice Test**: cover speaker names on 10 sample lines — every cast member must remain recognizable by rhythm, vocabulary, and priorities.
+- [ ] Step 4: Protect the **Player’s Ego**: companions assist, react, and banter, but NEVER solve puzzles first or steal the decisive climax.
+- [ ] Step 5: Deepen tropes into human specifics (goals, contradictions) instead of flat stereotypes.
+
+## Structural blueprint
+
+```text
+Character Contract Card:
+  Play Contract: [Curated Choices / Defined Hero / Pure Mask]
+  Mask vs. Flaw: Confident leader (mask) <-> Terrified of repeating past failure (flaw)
+  Gameplay Role: Calls flanks & boosts stamina (NEVER steals boss kill or puzzle answer!)
+```
+
+## Gotchas & LLM anti-patterns
+
+- Letting an NPC companion bark the puzzle solution 4 seconds after entering a room destroys player satisfaction.
+- Giving players free moral choices for 8 hours and then violating the Play Contract with a forced out-of-character cutscene ruins trust.
+- Writing every character with the same quirky quippy tone makes the whole cast blur together.
+
+## Validation loop & acceptance gate
+
+1. Apply the pattern behind a clean module boundary.
+2. Run verification: Run the Hidden-Name Voice Test across 12 dialogue lines (team identifies >= 90% of speakers accurately) and audit all major beats against the declared Play Contract.
+3. If the gate fails, inspect the bottleneck or failing invariant, fix it, and re-run until green.
+
+## Why this matters in the AI era
+
+Forces LLMs out of generic "snarky sidekick / chosen one" cliches into distinct, contract-respecting characters.
+
+## Related library references
+
+- Full interactive chapter: https://tecnicas-visuais-jogos.vercel.app/livros/escrita#avatar-mascara-contratos-jogo
+- Detailed chapter reference: [references/chapter.md](references/chapter.md)
+
+### Visual techniques
+- [Depth of field](https://tecnicas-visuais-jogos.vercel.app/t/foco.md)
+
+### Interactive glossary labs
+- Finite state machine (https://tecnicas-visuais-jogos.vercel.app/glossario#fsm)
+
+---
+name: narrative-localization-vo-pipeline
+description: "Eliminate catastrophic localization and voice-over bugs using structured String-ID spreadsheets/Ink/Yarn, zero string concatenation, mandatory translator context, +40% UI headroom, and vocal-cord-safe VO session scheduling (Langdell, Seifert, Despain). Use when preparing scripts, localization tables, or VO recording."
+license: MIT
+metadata:
+  author: tupizz/tecnicas-visuais-jogos
+  version: "1.0.0"
+  source_book: "Game Writing: Narrative Skills for Videogames, 2nd Ed. (Chris Bateman et al.)"
+  source_chapter: "Ch. 4: Beware of Localization (Tim Langdell’s Production Rules)"
+  source_pages: "Ch. 11 · pp. 217-226"
+  domain: "narrative"
+  part: "II · Localization, Voice, Interchangeable Lines & Engines (Ch. 11-14)"
+  canonical_url: "https://tecnicas-visuais-jogos.vercel.app/skills/narrative-localization-vo-pipeline"
+  raw_url: "https://tecnicas-visuais-jogos.vercel.app/skills/narrative-localization-vo-pipeline/SKILL.md"
+---
+
+# Localization-Safe Script Sheets, VO Booth Prep & String Lock
+
+> Source: **Game Writing: Narrative Skills for Videogames, 2nd Ed. (Chris Bateman et al.)** — Ch. 4 (Ch. 11 · pp. 217-226).
+> Load [references/chapter.md](references/chapter.md) only if you need the full chapter section map, trade-off decisions, or extended context.
+
+## Default recommendation
+
+Store every line in structured CSV/JSON/Ink keyed by stable `StringID` + `Speaker` + `Context` + `MaxChars`, **NEVER concatenate translated fragments in code**, drive timing from localized audio length, and schedule screams/efforts at the END of VO sessions.
+
+## Workflow checklist
+
+Progress:
+- [ ] Step 1: Ban string concatenation (`"Found " + adj + " " + noun`) completely — author whole sentences with ICU plural/gender parameters.
+- [ ] Step 2: Author dialogue in engine-importable formats (**CSV/JSON/Ink/Yarn**, never raw `.docx`) containing `StringID`, `Speaker`, `Listener`, `Tone/Context`, `Pronunciation`, and `MaxChars`.
+- [ ] Step 3: Enforce **String Lock** after greybox pacing tests and BEFORE paying for VO recording or translation.
+- [ ] Step 4: In VO booth scripts, specify physical distance and emotion per line, record 3 takes (ABC) for key lines, and schedule combat screams/efforts LAST to protect vocal health.
+- [ ] Step 5: Run **pseudo-localization (+40% length + accented glyphs)** in CI and execute live **in-game LQA** (never spreadsheet-only!).
+
+## Structural blueprint
+
+```text
+Localization-Safe Row:
+  { id: "Q04_GATE_01", speaker: "GUARD", listener: "PLAYER (5m)", maxChars: 64,
+    context: "Opening city gate, warm relief", pron: "Rio Preto = HEE-oh PREH-toh",
+    en: "Gate is open. Welcome back, {name}." }
+```
+
+## Gotchas & LLM anti-patterns
+
+- Concatenating adjectives and nouns breaks grammatical gender, cases, and word order in Portuguese, Spanish, German, French, and Slavic languages.
+- Translating `"Fire!"` without a context column turns a combat order into a building-fire warning.
+- Hardcoding English subtitle/cutscene timers (`2.2 s`) cuts off German/Portuguese voice clips mid-sentence.
+
+## Validation loop & acceptance gate
+
+1. Apply the pattern behind a clean module boundary.
+2. Run verification: Run an automated pseudo-localization build (+40% width + diacritics) checking 0 clipped UI strings, 0 concatenated translation keys, and 100% populated `Context` columns before String Lock.
+3. If the gate fails, inspect the bottleneck or failing invariant, fix it, and re-run until green.
+
+## Why this matters in the AI era
+
+Saves indie and AI-assisted teams thousands of dollars in broken translations and wasted VO re-recordings.
+
+## Related library references
+
+- Full interactive chapter: https://tecnicas-visuais-jogos.vercel.app/livros/escrita#localizacao-armadilhas
+- Detailed chapter reference: [references/chapter.md](references/chapter.md)
+
+### Visual techniques
+- [Depth of field](https://tecnicas-visuais-jogos.vercel.app/t/foco.md)
+
+### Interactive glossary labs
+- Performance analysis (https://tecnicas-visuais-jogos.vercel.app/glossario#perfil)
+
+---
+name: cutscenes-pacing-troubleshooting
+description: "Preserve Flow and player agency by avoiding climactic agency-stealing cutscenes, smoothing Participation Intensity shifts, guaranteeing painless boss retries, and revising cleanly around scope cuts (Glassner Ch. 10 & Heussner Ch. 8-9). Use when pacing drags, players hate retries, or production cuts hit story beats."
+license: MIT
+metadata:
+  author: tupizz/tecnicas-visuais-jogos
+  version: "1.0.0"
+  source_book: "Interactive Storytelling (Andrew Glassner)"
+  source_chapter: "Ch. 5: Common Pitfalls of Interactive Storytelling"
+  source_pages: "Ch. 10 · pp. 259-290"
+  domain: "narrative"
+  part: "IV-V · Merging Structures, Pitfalls & Story Environments (Ch. 8-14)"
+  canonical_url: "https://tecnicas-visuais-jogos.vercel.app/skills/cutscenes-pacing-troubleshooting"
+  raw_url: "https://tecnicas-visuais-jogos.vercel.app/skills/cutscenes-pacing-troubleshooting/SKILL.md"
+---
+
+# Cutscene Discipline, Participation Intensity & Narrative Troubleshooting
+
+> Source: **Interactive Storytelling (Andrew Glassner)** — Ch. 5 (Ch. 10 · pp. 259-290).
+> Load [references/chapter.md](references/chapter.md) only if you need the full chapter section map, trade-off decisions, or extended context.
+
+## Default recommendation
+
+Play every dramatic beat you possibly can (scripted in-world events > skippable `< 90 s` cutscenes), **NEVER resolve the climax inside a passive cutscene**, keep checkpoints AFTER pre-boss dialogue (*Repeat Painlessly*), and keep load-bearing reveals portable across scope cuts.
+
+## Workflow checklist
+
+Progress:
+- [ ] Step 1: Apply the **Playable-First Gate**: convert passive cutscenes into in-world scripted events or *walk-and-talk* beats whenever facial close-ups are not essential.
+- [ ] Step 2: Smooth **Participation Intensity** (Glassner): avoid jarring 100%-combat-to-0%-movie cliffs — keep light movement, look, or choice engagement during story transitions.
+- [ ] Step 3: Enforce **Repeat Painlessly**: put retry checkpoints strictly AFTER pre-boss speeches/cutscenes and make every cutscene skippable with subtitles.
+- [ ] Step 4: Protect the **Climax**: the decisive blow, escape, or moral choice MUST happen on the player’s controller — never in a passive movie.
+- [ ] Step 5: Troubleshoot late cuts by relocating critical reveals into portable camp dialogues/environmental props, trimming 20-30% excess prose on a table read, and testing every conditional flag.
+
+## Structural blueprint
+
+```text
+Flow-Safe Pacing Check:
+  [Playable Beat] -> [Gentle Valley / Walk-and-Talk (40% active)] -> [Checkpoint] -> [Playable Climax!]
+  Blacklist: x Unskippable pre-boss speech  x Climactic cutscene stealing win  x Moon-logic puzzles
+```
+
+## Gotchas & LLM anti-patterns
+
+- Forcing players to watch a 45-second speech every time they retry a tough boss makes them despise the story.
+- Winning a hard boss fight only to watch your hero lose in the immediate cutscene creates intense player resentment.
+- Welding an essential plot reveal to an optional or cuttable mid-game level leaves gaping continuity holes.
+
+## Validation loop & acceptance gate
+
+1. Apply the pattern behind a clean module boundary.
+2. Run verification: Audit every boss/challenge retry loop (`<= 3 s` from death to retry, 0 repeated speeches), verify 100% of cutscenes are skippable, and confirm the climax is player-executed.
+3. If the gate fails, inspect the bottleneck or failing invariant, fix it, and re-run until green.
+
+## Why this matters in the AI era
+
+Stops AI-designed quests from falling into classic movie-envy traps (long unskippable cutscenes and painful retry loops).
+
+## Related library references
+
+- Full interactive chapter: https://tecnicas-visuais-jogos.vercel.app/livros/storytelling#armadilhas-comuns-ficcao-interativa
+- Detailed chapter reference: [references/chapter.md](references/chapter.md)
+
+### Visual techniques
+- [Depth of field](https://tecnicas-visuais-jogos.vercel.app/t/foco.md)
+
+### Interactive glossary labs
+- Return point (https://tecnicas-visuais-jogos.vercel.app/glossario#checkpoint)
+- Even frame delivery (https://tecnicas-visuais-jogos.vercel.app/glossario#cadencia)
+
+---
+name: participatory-story-environments
+description: "Architect reactive Story Environments (Glassner Ch. 12-14) where goal-driven NPCs, visible reputation systems, and a living Environment-as-Character create coherent emergent stories — ideal for systemic games and safe LLM-powered NPCs. Use when designing living towns, faction reputation, or AI-driven narrative agents."
+license: MIT
+metadata:
+  author: tupizz/tecnicas-visuais-jogos
+  version: "1.0.0"
+  source_book: "Interactive Storytelling (Andrew Glassner)"
+  source_chapter: "Ch. 6: Story Environments, Participation Intensity & Investment"
+  source_pages: "Ch. 11-12 · pp. 291-396"
+  domain: "narrative"
+  part: "IV-V · Merging Structures, Pitfalls & Story Environments (Ch. 8-14)"
+  canonical_url: "https://tecnicas-visuais-jogos.vercel.app/skills/participatory-story-environments"
+  raw_url: "https://tecnicas-visuais-jogos.vercel.app/skills/participatory-story-environments/SKILL.md"
+---
+
+# Adaptive Story Environments, Reputation & Emergent AI Drama
+
+> Source: **Interactive Storytelling (Andrew Glassner)** — Ch. 6 (Ch. 11-12 · pp. 291-396).
+> Load [references/chapter.md](references/chapter.md) only if you need the full chapter section map, trade-off decisions, or extended context.
+
+## Default recommendation
+
+Give every key NPC an explicit Goal + Mood + Reputation Memory + bounded action primitives (Subclass Sandbox), treat the environment itself as an active dramatic actor, and make every reputation shift visibly alter NPC behavior and world state.
+
+## Workflow checklist
+
+Progress:
+- [ ] Step 1: Give autonomous NPCs lightweight **Goals, Needs, and Mood states** so the world feels alive even when the player is not triggering a script box.
+- [ ] Step 2: Track **visible public Reputation / World Flags** (faction trust, rumor tags, recent player deeds) that directly change NPC greetings, prices, routes, and alliances.
+- [ ] Step 3: Design **Environment as Character**: shift weather, lighting, crowd density, signage, and ambient audio in response to dramatic tension or player impact.
+- [ ] Step 4: Build a **Story Director / Storylet Selector** that observes pacing valleys and triggers high-specificity dramatic beats without breaking player Flow.
+- [ ] Step 5: If integrating live LLMs for NPCs, cage them inside a **deterministic Sandbox** (read-only world facts + whitelisted state-change verbs + character guardrails — never raw unrestricted state mutation!).
+
+## Structural blueprint
+
+```text
+Reactive Story Environment Loop:
+  Player Deed -> Updates World Facts & Faction Reputation
+  -> NPC Goals + Story Director pick reactive beats/barks + Environment shifts mood
+  -> Player sees visible social & physical consequence in the world!
+```
+
+## Gotchas & LLM anti-patterns
+
+- Tracking hidden numerical karma/reputation scores that never visibly change NPC behavior or world mood feels completely dead.
+- Letting an unconstrained LLM improvise free-form lore or invent nonexistent items breaks game-world consistency immediately.
+- Over-simulating off-screen NPCs without clear dramatic surfacing wastes CPU on stories the player never notices.
+
+## Validation loop & acceptance gate
+
+1. Apply the pattern behind a clean module boundary.
+2. Run verification: Trigger 3 contrasting public player behaviors (helpful, reckless, stealthy) in a test town and verify NPC greetings, barks, available interactions, and environmental cues visibly diverge.
+3. If the gate fails, inspect the bottleneck or failing invariant, fix it, and re-run until green.
+
+## Why this matters in the AI era
+
+Unites Glassner’s 2004 Story Environment theory with modern AI agents — the blueprint for believable, guardrail-safe LLM NPCs.
+
+## Related library references
+
+- Full interactive chapter: https://tecnicas-visuais-jogos.vercel.app/livros/storytelling#story-environments-intensidade-participacao
+- Detailed chapter reference: [references/chapter.md](references/chapter.md)
+
+### Visual techniques
+- [Depth of field](https://tecnicas-visuais-jogos.vercel.app/t/foco.md)
+- [Wind gusts in the grass](https://tecnicas-visuais-jogos.vercel.app/t/vento.md)
+- [Distance haze](https://tecnicas-visuais-jogos.vercel.app/t/bruma.md)
+
+### Interactive glossary labs
+- Finite state machine (https://tecnicas-visuais-jogos.vercel.app/glossario#fsm)
+- Navigation mesh (https://tecnicas-visuais-jogos.vercel.app/glossario#navmesh)
+
 
 ========================================================================
-PART 2: GAME PROGRAMMING PATTERNS (ALL 20 CHAPTERS)
+PART 2: GAME PROGRAMMING PATTERNS (20 CHAPTERS)
 ========================================================================
 
 # Game Programming Patterns — Robert Nystrom
@@ -3349,7 +4482,7 @@ PART 2: GAME PROGRAMMING PATTERNS (ALL 20 CHAPTERS)
 
 # Ch. 1: Architecture, Performance, and Games
 
-- **Book:** Game Programming Patterns — Robert Nystrom
+- **Book:** Game Programming Patterns (Robert Nystrom)
 - **Part:** I · Introduction
 - **Pages:** pp. 17-27
 - **Focus:** Foundation
@@ -3411,7 +4544,7 @@ Label experiments clearly as disposable; once the mechanic proves fun, establish
 
 # Ch. 2: Command
 
-- **Book:** Game Programming Patterns — Robert Nystrom
+- **Book:** Game Programming Patterns (Robert Nystrom)
 - **Part:** II · Design Patterns Revisited
 - **Pages:** pp. 28-39
 - **Focus:** Decoupling
@@ -3476,7 +4609,7 @@ Cap undo history in a fixed ring buffer (e.g. last 128 commands) or recycle comm
 
 # Ch. 3: Flyweight
 
-- **Book:** Game Programming Patterns — Robert Nystrom
+- **Book:** Game Programming Patterns (Robert Nystrom)
 - **Part:** II · Design Patterns Revisited
 - **Pages:** pp. 40-49
 - **Focus:** Memory & GPU
@@ -3540,7 +4673,7 @@ Because there are very few intrinsic descriptors (e.g. 4 terrain kinds), they re
 
 # Ch. 4: Observer
 
-- **Book:** Game Programming Patterns — Robert Nystrom
+- **Book:** Game Programming Patterns (Robert Nystrom)
 - **Part:** II · Design Patterns Revisited
 - **Pages:** pp. 50-66
 - **Focus:** Decoupling
@@ -3601,7 +4734,7 @@ Observer executes inline (zero latency, risks stalling or re-entrancy); switch t
 
 # Ch. 5: Prototype
 
-- **Book:** Game Programming Patterns — Robert Nystrom
+- **Book:** Game Programming Patterns (Robert Nystrom)
 - **Part:** II · Design Patterns Revisited
 - **Pages:** pp. 67-81
 - **Focus:** Data Modeling
@@ -3665,7 +4798,7 @@ Live delegation propagates edits instantly inside editors; copy-on-load avoids w
 
 # Ch. 6: Singleton (and Why to Avoid It)
 
-- **Book:** Game Programming Patterns — Robert Nystrom
+- **Book:** Game Programming Patterns (Robert Nystrom)
 - **Part:** II · Design Patterns Revisited
 - **Pages:** pp. 82-96
 - **Focus:** Anti-Pattern
@@ -3730,7 +4863,7 @@ Top-level `const cache = new Map()` acts as an invisible Singleton: after WebGL 
 
 # Ch. 7: State & Finite State Machines
 
-- **Book:** Game Programming Patterns — Robert Nystrom
+- **Book:** Game Programming Patterns (Robert Nystrom)
 - **Part:** II · Design Patterns Revisited
 - **Pages:** pp. 97-116
 - **Focus:** Control Flow
@@ -3806,7 +4939,7 @@ Always inside `onEnter()` / `onExit()` on the state itself so no transition can 
 
 # Ch. 8: Double Buffer
 
-- **Book:** Game Programming Patterns — Robert Nystrom
+- **Book:** Game Programming Patterns (Robert Nystrom)
 - **Part:** III · Sequencing Patterns
 - **Pages:** pp. 117-132
 - **Focus:** Sequencing & Render
@@ -3871,7 +5004,7 @@ On high-DPR phones, size auxiliary ping-pong targets at half resolution or updat
 
 # Ch. 9: Game Loop
 
-- **Book:** Game Programming Patterns — Robert Nystrom
+- **Book:** Game Programming Patterns (Robert Nystrom)
 - **Part:** III · Sequencing Patterns
 - **Pages:** pp. 133-147
 - **Focus:** Time & Pacing
@@ -3948,7 +5081,7 @@ Cap max simulation sub-steps per frame (e.g. 4-5) and profile any update that ex
 
 # Ch. 10: Update Method
 
-- **Book:** Game Programming Patterns — Robert Nystrom
+- **Book:** Game Programming Patterns (Robert Nystrom)
 - **Part:** III · Sequencing Patterns
 - **Pages:** pp. 148-163
 - **Focus:** Simulation
@@ -4010,7 +5143,7 @@ Snapshot `initialCount` before iterating and queue removals until the end of the
 
 # Ch. 11: Bytecode (Virtual Machine)
 
-- **Book:** Game Programming Patterns — Robert Nystrom
+- **Book:** Game Programming Patterns (Robert Nystrom)
 - **Part:** IV · Behavioral Patterns
 - **Pages:** pp. 164-188
 - **Focus:** Executable Data
@@ -4076,7 +5209,7 @@ Build a small visual node graph or text compiler that catches syntax and type er
 
 # Ch. 12: Subclass Sandbox
 
-- **Book:** Game Programming Patterns — Robert Nystrom
+- **Book:** Game Programming Patterns (Robert Nystrom)
 - **Part:** IV · Behavioral Patterns
 - **Pages:** pp. 189-201
 - **Focus:** Behavior
@@ -4134,7 +5267,7 @@ Nystrom compares 4 options: (1) constructor pass-through (painful in subclasses)
 
 # Ch. 13: Type Object
 
-- **Book:** Game Programming Patterns — Robert Nystrom
+- **Book:** Game Programming Patterns (Robert Nystrom)
 - **Part:** IV · Behavioral Patterns
 - **Pages:** pp. 202-218
 - **Focus:** Data-Driven
@@ -4199,7 +5332,7 @@ Copy-down on load gives `O(1)` reads with zero pointer hops; dynamic delegation 
 
 # Ch. 14: Component
 
-- **Book:** Game Programming Patterns — Robert Nystrom
+- **Book:** Game Programming Patterns (Robert Nystrom)
 - **Part:** V · Decoupling Patterns
 - **Pages:** pp. 219-239
 - **Focus:** Decoupling
@@ -4262,7 +5395,7 @@ In contiguous per-type pools (Data Locality / Property-Centric) rather than scat
 
 # Ch. 15: Event Queue
 
-- **Book:** Game Programming Patterns — Robert Nystrom
+- **Book:** Game Programming Patterns (Robert Nystrom)
 - **Part:** V · Decoupling Patterns
 - **Pages:** pp. 240-258
 - **Focus:** Async & Budgets
@@ -4337,7 +5470,7 @@ Copy small structs by value directly inside the ring buffer (best cache, zero he
 
 # Ch. 16: Service Locator
 
-- **Book:** Game Programming Patterns — Robert Nystrom
+- **Book:** Game Programming Patterns (Robert Nystrom)
 - **Part:** V · Decoupling Patterns
 - **Pages:** pp. 259-273
 - **Focus:** Decoupling
@@ -4398,7 +5531,7 @@ Global access is convenient but widens coupling; restricting lookup to a subsyst
 
 # Ch. 17: Data Locality
 
-- **Book:** Game Programming Patterns — Robert Nystrom
+- **Book:** Game Programming Patterns (Robert Nystrom)
 - **Part:** VI · Optimization Patterns
 - **Pages:** pp. 274-295
 - **Focus:** Core Optimization
@@ -4468,7 +5601,7 @@ Replacing thousands of small JS objects and tiny `Float32Array`s with a few flat
 
 # Ch. 18: Dirty Flag
 
-- **Book:** Game Programming Patterns — Robert Nystrom
+- **Book:** Game Programming Patterns (Robert Nystrom)
 - **Part:** VI · Optimization Patterns
 - **Pages:** pp. 296-310
 - **Focus:** Core Optimization
@@ -4531,7 +5664,7 @@ An integer `version++` shines when multiple independent readers (e.g. main camer
 
 # Ch. 19: Object Pool
 
-- **Book:** Game Programming Patterns — Robert Nystrom
+- **Book:** Game Programming Patterns (Robert Nystrom)
 - **Part:** VI · Optimization Patterns
 - **Pages:** pp. 311-324
 - **Focus:** Core Optimization
@@ -4597,7 +5730,7 @@ Inside `pool.create(x, y)` guarantees full cleanup but couples the pool to const
 
 # Ch. 20: Spatial Partition
 
-- **Book:** Game Programming Patterns — Robert Nystrom
+- **Book:** Game Programming Patterns (Robert Nystrom)
 - **Part:** VI · Optimization Patterns
 - **Pages:** pp. 325-341
 - **Focus:** Core Optimization
@@ -4668,7 +5801,7 @@ Storing only in the partition (e.g. doubly-linked cell lists) saves memory; keep
 
 
 ========================================================================
-PART 3: GAME ENGINE ARCHITECTURE, 2ND ED. (ALL 16 CHAPTERS)
+PART 3: GAME ENGINE ARCHITECTURE (16 CHAPTERS)
 ========================================================================
 
 # Game Engine Architecture — Jason Gregory (Lead Programmer, Naughty Dog)
@@ -4688,7 +5821,7 @@ PART 3: GAME ENGINE ARCHITECTURE, 2ND ED. (ALL 16 CHAPTERS)
 
 # Ch. 1: Introduction & Runtime Engine Architecture
 
-- **Book:** Game Engine Architecture (2nd ed.) — Jason Gregory
+- **Book:** Game Engine Architecture, 2nd Ed. (Jason Gregory)
 - **Part:** I · Foundations
 - **Pages:** pp. 3-62
 - **Focus:** System Overview
@@ -4725,7 +5858,7 @@ DCC tools (Blender, Maya, Photoshop) output raw, heavy, human-friendly formats. 
 
 Contrasts standalone tools (stable, lightweight) vs. in-engine editors (true WYSIWYG) vs. web-based tool UIs connected to the live runtime over HTTP/WebSocket for real-time tuning.
 
-## Architecture & data flow
+## Architecture & workflow
 
 ```text
 ┌──────────────────────────────────────────────────────────┐
@@ -4741,7 +5874,7 @@ Contrasts standalone tools (stable, lightweight) vs. in-engine editors (true WYS
 └──────────────────────────────────────────────────────────┘
 ```
 
-## Key engineering decisions
+## Key production decisions
 
 ### Raw vs. conditioned assets
 
@@ -4774,7 +5907,7 @@ Mixing gameplay logic into rendering code, letting expensive asset conversion ha
 
 # Ch. 2: Tools of the Trade & Profiling
 
-- **Book:** Game Engine Architecture (2nd ed.) — Jason Gregory
+- **Book:** Game Engine Architecture, 2nd Ed. (Jason Gregory)
 - **Part:** I · Foundations
 - **Pages:** pp. 63-96
 - **Focus:** Engineering
@@ -4807,7 +5940,7 @@ Contrasts **instrumented profilers** (exact scope timing, distorts tiny frequent
 
 Tracks unmatched allocations without `free`/`dispose`, comparative heap snapshots (opening/closing a scene N times), *guard bytes* (catch buffer overruns immediately), sanitizers (ASan/UBSan) and use-after-free checks.
 
-## Architecture & data flow
+## Architecture & workflow
 
 ```text
 Reliable benchmarking discipline:
@@ -4817,7 +5950,7 @@ Reliable benchmarking discipline:
   4. Track median, p95/p99, CPU/GPU peaks and post-GC memory
 ```
 
-## Key engineering decisions
+## Key production decisions
 
 ### Sampling vs. Instrumentation
 
@@ -4839,7 +5972,7 @@ Benchmarking Debug builds, judging performance by average FPS (which hides p95/p
 
 # Ch. 3: Data, Memory, Pipelines & CPU Caches
 
-- **Book:** Game Engine Architecture (2nd ed.) — Jason Gregory
+- **Book:** Game Engine Architecture, 2nd Ed. (Jason Gregory)
 - **Part:** I · Foundations
 - **Pages:** pp. 97-164
 - **Focus:** Core Optimization
@@ -4876,7 +6009,7 @@ L1 (~4 cycles) vs. L2 (~12) vs. L3 (~40) vs. RAM (~250 cycles). Explains **64-by
 
 Deep superscalar pipelines stall ~15-20 cycles on unpredictable *branch mispredictions*; **Load-Hit-Store (LHS)** stalls when reading a memory address immediately after writing it — fix by keeping values in locals/registers and using branchless math.
 
-## Architecture & data flow
+## Architecture & workflow
 
 ```text
 Relative CPU memory access latency (and silicon hazards):
@@ -4891,7 +6024,7 @@ Silent hazards:
   2 threads on same 64B cache line  -> False Sharing -> pad/align to 64 B!
 ```
 
-## Key engineering decisions
+## Key production decisions
 
 ### Vertex attribute packing
 
@@ -4913,7 +6046,7 @@ Assuming fewer ALU ops always run faster (cheap recomputation beats a RAM miss),
 
 # Ch. 4: 3D Math, Bounding Volumes & SIMD
 
-- **Book:** Game Engine Architecture (2nd ed.) — Jason Gregory
+- **Book:** Game Engine Architecture, 2nd Ed. (Jason Gregory)
 - **Part:** I · Foundations
 - **Pages:** pp. 165-228
 - **Focus:** Math
@@ -4950,7 +6083,7 @@ Rays/segments (Moller-Trumbore intersection), planes (`n·p + d = 0`), bounding 
 
 128-bit registers (`__m128`) processing 4 floats per instruction (why **SoA** vectorizes 4 objects cleanly at 100% lane utilization vs. AoS!), plus fast deterministic PRNGs (LCG, Mersenne Twister, Mother-of-All and Xorshift) seeded per subsystem.
 
-## Architecture & data flow
+## Architecture & workflow
 
 ```text
 3D space pipeline:
@@ -4959,7 +6092,7 @@ Rays/segments (Moller-Trumbore intersection), planes (`n·p + d = 0`), bounding 
   Quaternion shortest-arc check:    if (dot(q1, q2) < 0) q2 = -q2;  // avoids 350-deg spin!
 ```
 
-## Key engineering decisions
+## Key production decisions
 
 ### SLERP vs. NLERP
 
@@ -4991,7 +6124,7 @@ Transforming normals with a non-uniformly scaled model matrix (skews lighting), 
 
 # Ch. 5: Start-Up, Memory Allocators, Containers & Strings
 
-- **Book:** Game Engine Architecture (2nd ed.) — Jason Gregory
+- **Book:** Game Engine Architecture, 2nd Ed. (Jason Gregory)
 - **Part:** II · Low-Level Engine Systems
 - **Pages:** pp. 231-296
 - **Focus:** Core Optimization
@@ -5028,7 +6161,7 @@ Dynamic strings compare slowly and fragment heaps: use **String Interning** and 
 
 Layered overrides (engine defaults -> project config -> per-user preferences -> command line -> live console), exemplified by Quake’s **CVars**, OGRE and *Uncharted*.
 
-## Architecture & data flow
+## Architecture & workflow
 
 ```text
 Allocators matched to lifetime:
@@ -5038,7 +6171,7 @@ Allocators matched to lifetime:
   [ Per-Frame Temp   ] ──> Single-Frame Scratch Buffer (reset cursor = 0 in O(1))
 ```
 
-## Key engineering decisions
+## Key production decisions
 
 ### Single-Frame scratch buffers in JS/WebGL
 
@@ -5071,7 +6204,7 @@ Letting fragmented GPU mega-buffers retain 40%+ dead space without incremental c
 
 # Ch. 6: File System & Resource Manager
 
-- **Book:** Game Engine Architecture (2nd ed.) — Jason Gregory
+- **Book:** Game Engine Architecture, 2nd Ed. (Jason Gregory)
 - **Part:** II · Low-Level Engine Systems
 - **Pages:** pp. 297-338
 - **Focus:** Loading & Streaming
@@ -5104,7 +6237,7 @@ Stable **Resource GUIDs** (survive folder renames), **Resource Registry** (hash 
 
 Resolves multi-asset graphs (model -> material -> texture) via **GUID lookups** or **pointer swizzling/fix-up** (turning stored binary file offsets into live memory pointers/handles right after load) followed by sliced GPU upload.
 
-## Architecture & data flow
+## Architecture & workflow
 
 ```text
 Resource Pipeline:
@@ -5113,7 +6246,7 @@ Resource Pipeline:
                     ─> Post-Load Fix-Up ─> Sliced GPU Upload ─> Free CPU RAM ─> Dispose (ref=0)
 ```
 
-## Key engineering decisions
+## Key production decisions
 
 ### One monolith or per-sector files?
 
@@ -5135,7 +6268,7 @@ Loading duplicate copies for lack of a registry, holding CPU TypedArrays alive a
 
 # Ch. 7: Game Loop, Time & Multiprocessor Job Systems
 
-- **Book:** Game Engine Architecture (2nd ed.) — Jason Gregory
+- **Book:** Game Engine Architecture, 2nd Ed. (Jason Gregory)
 - **Part:** II · Low-Level Engine Systems
 - **Pages:** pp. 339-380
 - **Focus:** Parallelism & Pacing
@@ -5172,7 +6305,7 @@ Splits work into hundreds of tiny independent **jobs** drained by a fixed worker
 
 Contrasts **Client-Server** (authoritative server + client prediction, Quake II case study — standard for action/FPS) with **Peer-to-Peer Lockstep** (deterministic simulation of shared inputs — standard for RTS with thousands of units).
 
-## Architecture & data flow
+## Architecture & workflow
 
 ```text
 Scaling parallelism:
@@ -5183,7 +6316,7 @@ Scaling parallelism:
         Worker 2:  [Chunk2][AnimA][Decode]  <── automatic work-stealing load balance
 ```
 
-## Key engineering decisions
+## Key production decisions
 
 ### Why must game clocks use 64-bit integers?
 
@@ -5214,7 +6347,7 @@ Storing accumulated time in `float32`, structured-cloning giant JS object graphs
 
 # Ch. 8: Human Interface Devices (HID)
 
-- **Book:** Game Engine Architecture (2nd ed.) — Jason Gregory
+- **Book:** Game Engine Architecture, 2nd Ed. (Jason Gregory)
 - **Part:** II · Low-Level Engine Systems
 - **Pages:** pp. 381-410
 - **Focus:** Interaction
@@ -5247,7 +6380,7 @@ Tracks 4 states (`down`, `wasDown`, `wentDown`, `wentUp`), detects **chords** (s
 
 Manages multiple local controllers (including clean pause on wireless disconnect!), physical-to-logical remapping, **input context stacks** (Modal > Inspect > Walk > Aerial), selective cutscene disabling and honoring `prefers-reduced-motion`.
 
-## Architecture & data flow
+## Architecture & workflow
 
 ```text
 Hardware (Keyboard / Mouse / Touch / Gamepad)
@@ -5257,7 +6390,7 @@ Hardware (Keyboard / Mouse / Touch / Gamepad)
    ─> Logical Action (Move, Look, Jump, Pick, Back)
 ```
 
-## Key engineering decisions
+## Key production decisions
 
 ### Tap vs. drag on touchscreens
 
@@ -5279,7 +6412,7 @@ Hardcoding raw key codes inside camera/character logic, using axial dead zones, 
 
 # Ch. 9: Debugging, Profiling & Memory Stats
 
-- **Book:** Game Engine Architecture (2nd ed.) — Jason Gregory
+- **Book:** Game Engine Architecture, 2nd Ed. (Jason Gregory)
 - **Part:** II · Low-Level Engine Systems
 - **Pages:** pp. 411-440
 - **Focus:** Observability
@@ -5312,7 +6445,7 @@ Automatic RAII scope timers (`PROFILE_SCOPE`), live on-screen frame breakdown (C
 
 Tagged allocation buckets (Textures, Geometry, Render Targets, Shadow Maps, JS Heap) with live **high-water marks** to prove flat memory across long walks.
 
-## Architecture & data flow
+## Architecture & workflow
 
 ```text
 In-Game Telemetry HUD (?perf=1 · zero cost when off):
@@ -5321,7 +6454,7 @@ In-Game Telemetry HUD (?perf=1 · zero cost when off):
   JS Heap + Active Slots / High-Water Mark + Debug Draw (?debug=bounds)
 ```
 
-## Key engineering decisions
+## Key production decisions
 
 ### Zero cost when disabled
 
@@ -5343,7 +6476,7 @@ Formatting debug log strings even when logging is disabled, refreshing DOM overl
 
 # Ch. 10: The Rendering Engine
 
-- **Book:** Game Engine Architecture (2nd ed.) — Jason Gregory
+- **Book:** Game Engine Architecture, 2nd Ed. (Jason Gregory)
 - **Part:** III · Graphics, Motion and Sound
 - **Pages:** pp. 443-542
 - **Focus:** Graphics & Performance
@@ -5392,7 +6525,7 @@ State sorting via packed **64-bit sort keys** (`layer | shader | material | dept
 
 Particles, **projected vs. geometry decals**, skies/atmosphere, terrain (heightmaps/clipmaps/splatting), water, **overlays & SDF fonts** (razor-sharp at any scale), single final gamma encode and full-screen post passes (bloom, ACES filmic tone mapping, DOF, motion blur, color LUTs).
 
-## Architecture & data flow
+## Architecture & workflow
 
 ```text
 Application Stage (CPU)                    GPU Pipeline
@@ -5403,7 +6536,7 @@ Application Stage (CPU)                    GPU Pipeline
        ─> GPU Command List                     ─> HDR Post (TAA, Bloom, ACES -> sRGB)
 ```
 
-## Key engineering decisions
+## Key production decisions
 
 ### Forward vs. Deferred on mobile/WebGL
 
@@ -5439,7 +6572,7 @@ Submitting 80-90% hidden street geometry without occlusion culling, creating 1 m
 
 # Ch. 11: Animation Systems
 
-- **Book:** Game Engine Architecture (2nd ed.) — Jason Gregory
+- **Book:** Game Engine Architecture, 2nd Ed. (Jason Gregory)
 - **Part:** III · Graphics, Motion and Sound
 - **Pages:** pp. 543-646
 - **Focus:** Motion
@@ -5484,7 +6617,7 @@ Static channel omission (most joints rotate only, never translate/scale), **smal
 
 Compares flat weighted averages vs. **Expression Blend Trees** evaluated in parallel jobs, **Action State Machines (ASM)** with a **Transition Matrix** (organizes N x N transitions cleanly), **Root Motion Extraction** (drives character motion directly from root-bone travel to eliminate foot sliding!), **Attachments** and interobject registration.
 
-## Architecture & data flow
+## Architecture & workflow
 
 ```text
 Compressed Clips (48-bit SQT) ─> Blend Tree / ASM (Transition Matrix + Phase u)
@@ -5492,7 +6625,7 @@ Compressed Clips (48-bit SQT) ─> Blend Tree / ASM (Transition Matrix + Phase u
   ─> Matrix Palette (K_j = M_j · B_j^-1) ─> Vertex Shader Skinning (<= 4 joints/vert)
 ```
 
-## Key engineering decisions
+## Key production decisions
 
 ### Vertex animation vs. skeletal skinning
 
@@ -5527,7 +6660,7 @@ Evaluating 60 Hz full skeletons off-screen, omitting `dot(q1,q2) < 0` in cross-f
 
 # Ch. 12: Collision & Rigid Body Dynamics
 
-- **Book:** Game Engine Architecture (2nd ed.) — Jason Gregory
+- **Book:** Game Engine Architecture, 2nd Ed. (Jason Gregory)
 - **Part:** III · Graphics, Motion and Sound
 - **Pages:** pp. 647-742
 - **Focus:** Physics & Space
@@ -5572,7 +6705,7 @@ Shows why **Penalty Forces** (stiff springs) blow up; production engines use **I
 
 Separates **Physics-Driven** bodies (crates/debris), **Game-Driven / Kinematic** bodies (elevators, characters — player controllers use kinematic shape sweeps, almost never raw rigid bodies!) and **Static** world geometry, plus bullet traces, blasts, destructibles and **camera anti-clip sweeps**.
 
-## Architecture & data flow
+## Architecture & workflow
 
 ```text
 Collision / Picking Pipeline (rejects 99% before narrowphase):
@@ -5585,7 +6718,7 @@ Stable Dynamics (Symplectic Euler on fixed dt):
   v += (F / m) * dt;   p += v * dt;   // velocity BEFORE position!
 ```
 
-## Key engineering decisions
+## Key production decisions
 
 ### Kinematic collision vs. full rigid-body player controller
 
@@ -5616,7 +6749,7 @@ Colliding against high-detail visual meshes (slow and snags players), using Expl
 
 # Ch. 13: Audio Technology & Architecture
 
-- **Book:** Game Engine Architecture (2nd ed.) — Jason Gregory
+- **Book:** Game Engine Architecture, 2nd Ed. (Jason Gregory)
 - **Part:** III · Graphics, Motion and Sound
 - **Pages:** pp. 743-844
 - **Focus:** Audio
@@ -5661,7 +6794,7 @@ Separates raw **Audio Clips**, logical **Sound Cues** (randomization of pitch/ga
 
 Multiple listeners in **split-screen**, full **Character Dialog Systems** (priority, interruption, per-speaker exclusivity, branching conversations, context-sensitive barks) and **Interactive Music** (**vertical remixing** fading stem layers + **horizontal re-sequencing** switching bars on exact musical beats).
 
-## Architecture & data flow
+## Architecture & workflow
 
 ```text
 3D Sources (Sound Cues + pitch +/-4% + rolloff)
@@ -5671,7 +6804,7 @@ Multiple listeners in **split-screen**, full **Character Dialog Systems** (prior
   ─> Master Mixer (Brickwall Limiter) ─> WebAudio / Hardware
 ```
 
-## Key engineering decisions
+## Key production decisions
 
 ### RAM-resident clips vs. streaming
 
@@ -5701,7 +6834,7 @@ Firing dozens of identical voices in the same millisecond (clipping & comb filte
 
 # Ch. 14: Anatomy of a Game World, Editors & Data-Driven Engines
 
-- **Book:** Game Engine Architecture (2nd ed.) — Jason Gregory
+- **Book:** Game Engine Architecture, 2nd Ed. (Jason Gregory)
 - **Part:** IV · Gameplay
 - **Pages:** pp. 847-868
 - **Focus:** World Architecture
@@ -5734,7 +6867,7 @@ Moves archetypes, generation rules, placement, curves and tuning tables into sch
 
 Essential capabilities: chunk management, visualization modes (wireframe/lit/collision), navigation, selection, **layers** (so multiple creators edit the same map in parallel without binary merge conflicts!), **Property Grids**, snap/alignment aids, integrated asset pipelines and **live hot-reload** on target hardware.
 
-## Architecture & data flow
+## Architecture & workflow
 
 ```text
 Authoring / Editor Data (readable, artist layers, versioned)
@@ -5744,7 +6877,7 @@ Authoring / Editor Data (readable, artist layers, versioned)
 Runtime World Chunks (binary, compact, self-contained, streaming-ready)
 ```
 
-## Key engineering decisions
+## Key production decisions
 
 ### Seamless chunk boundaries
 
@@ -5766,7 +6899,7 @@ Keeping heavy authoring/generation metadata pinned in RAM during exploration (cl
 
 # Ch. 15: World Streaming, Handles, Saves, Phased Updates & Scripting
 
-- **Book:** Game Engine Architecture (2nd ed.) — Jason Gregory
+- **Book:** Game Engine Architecture, 2nd Ed. (Jason Gregory)
 - **Part:** IV · Gameplay
 - **Pages:** pp. 869-978
 - **Focus:** Scale & Streaming
@@ -5815,7 +6948,7 @@ Encapsulated events with variant/key-value arguments, **Chains of Responsibility
 
 Contrasts data-definition vs. runtime scripting (Lua, UnrealScript, QuakeC, Python, Pawn), **Native <-> Script binding**, **scripted FSMs**, **coroutines / yielding scripts** across frames without stalling the loop, and top-level game-flow state machines.
 
-## Architecture & data flow
+## Architecture & workflow
 
 ```text
 Seamless World Streaming:
@@ -5828,7 +6961,7 @@ Seamless World Streaming:
   Phased + Bucketed Update: [Vehicles/Parents] ─> [Passengers/Attachments] ─> [Camera] (0 one-frame lag!)
 ```
 
-## Key engineering decisions
+## Key production decisions
 
 ### Why use Handles in streamed worlds?
 
@@ -5863,7 +6996,7 @@ Uploading an entire chunk to the GPU in one frame (hitch), forgetting generation
 
 # Ch. 16: Cameras, Mechanics, AI & Multiplayer Networking
 
-- **Book:** Game Engine Architecture (2nd ed.) — Jason Gregory
+- **Book:** Game Engine Architecture, 2nd Ed. (Jason Gregory)
 - **Part:** V · Conclusion
 - **Pages:** pp. 981-986
 - **Focus:** System Overview
@@ -5896,7 +7029,7 @@ Ledge/vault registration, downward slope ground snapping, max walk slope clampin
 
 Navigable space (**NavMesh + A* pathfinding** with funnel string-pulling), decision architectures (**Behavior Trees**, **Utility AI**, **GOAP**), tactical **Influence Maps** and frame-budgeted vision/hearing perception queries.
 
-## Architecture & data flow
+## Architecture & workflow
 
 ```text
 AAA Camera Pipeline:
@@ -5907,7 +7040,7 @@ Action Multiplayer Loop:
              ─> Reconcile (replay seq+1..) · Remotes interpolate ~100ms behind
 ```
 
-## Key engineering decisions
+## Key production decisions
 
 ### Dedicated camera controller
 
@@ -5927,7 +7060,2125 @@ Treating the camera as an afterthought (even at locked 60 FPS, a jittery or wall
 
 
 ========================================================================
-PART 4: 59 VISUAL TECHNIQUES
+PART 4: THE POCKET MENTOR FOR VIDEO GAME UX UI (8 CHAPTERS)
+========================================================================
+
+# The Pocket Mentor for Video Game UX UI — Simon Brewer (Principal UI/UX Designer, Supermassive Games)
+---
+
+
+---
+
+> 1st Edition (CRC Press / Routledge, 2025 · ISBN 978-1-003-36711-6 · 11 chapters · 195 pages)
+---
+
+> Interactive page: https://tecnicas-visuais-jogos.vercel.app/livros/ux-ui
+---
+
+
+---
+
+# Ch. 1: UX vs. UI, Studio Roles & Player-Centered Mindset
+
+- **Book:** The Pocket Mentor for Video Game UX UI (Simon Brewer)
+- **Part:** I · UX Foundations & Player Psychology
+- **Pages:** Ch. 1-3 · pp. 1-27
+- **Focus:** UX/UI Foundation
+- **Interactive web page:** https://tecnicas-visuais-jogos.vercel.app/livros/ux-ui#ux-vs-ui-papeis
+
+## Chapter summary
+
+Demystifies the boundary between UX (how players think, feel and accomplish goals) and UI (the visual and interactive interface elements), maps studio roles and establishes the golden rule: "it is not about you — it is about the player."
+
+## Section map & key mechanics
+
+### 1.1-1.3 — History is experience · Demystifying UX and UI
+
+UX (User Experience) governs flows, mental models, cognitive load and emotional arc before, during and after interaction; UI (User Interface) manifests that flow in screens, HUDs, icons, typography, animation and audio feedback.
+
+### 2.1-2.2 — Hunting the unicorn & real studio roles
+
+In larger teams UX Designer, UI Artist, UI Technical Designer (UMG/Unity UI engineering), UI Motion Designer and Games User Researcher are distinct specialties — indie teams wear multiple hats, yet must still separate flow design from visual polish.
+
+### 3.1-3.3 — Show vs. Tell & critical deconstruction
+
+Build game UX instincts by dissecting shipped games: count button presses to the core loop, spot attention traps and favor "Show, do not Tell" over text walls.
+
+## Architecture & workflow
+
+```text
+Game UX/UI Decision Hierarchy:
+  Player Goal (UX: what decision matters right now?)
+    ─> User Flow & Wireframe (fewest steps, clear controller focus?)
+    ─> Visual Interface (UI: hierarchy, contrast, color, icon, motion)
+    ─> Validation (Playtest with fresh players who did NOT build it)
+```
+
+## Key production decisions
+
+### When should UX start on a feature?
+
+During pre-production alongside game design — painting pretty UI Art over a broken flow late in development never fixes a confusing experience.
+
+### Friction in games vs. productivity apps
+
+As Jordan DeVries (Jedi Team) puts it in the book: *"A game with no friction is effectively a screensaver."* Eliminate **accidental friction** (clumsy menus, unreadable fonts) so only **intentional challenge friction** remains!
+
+## Common pitfalls
+
+Treating UI as last-minute visual polish, designing for developer muscle memory or copying web-app patterns onto gamepad/TV/mobile action loops.
+
+---
+
+# Ch. 2: UX Psychology & Core Cognitive Laws in Games
+
+- **Book:** The Pocket Mentor for Video Game UX UI (Simon Brewer)
+- **Part:** I · UX Foundations & Player Psychology
+- **Pages:** Ch. 4 · pp. 28-46
+- **Focus:** Psychology
+- **Skill:** `game-ux-psychology-gestalt` (https://tecnicas-visuais-jogos.vercel.app/skills/game-ux-psychology-gestalt/SKILL.md)
+- **Interactive web page:** https://tecnicas-visuais-jogos.vercel.app/livros/ux-ui#psicologia-ux-leis
+
+## Chapter summary
+
+Gathers the behavioral psychology laws governing player attention, working memory and split-second choices: Hick, Fitts, Miller, Tesler, Jakob, Von Restorff, Doherty (< 400 ms), mental models, progressive disclosure and aesthetic-usability.
+
+## Section map & key mechanics
+
+### 4.1 — Decision & Action Laws: Hick, Fitts & Doherty
+
+**Hick’s Law:** decision time grows logarithmically with options — trim and group combat choices. **Fitts’s Law:** time to hit a target depends on size and distance — frequent actions (and mobile touch controls) need generous hit targets near the thumb. **Doherty Threshold:** latency over **400 ms** breaks engagement (confirm every input immediately under 100-400 ms).
+
+### 4.2 — Working Memory: Miller, Tesler & Cognitive Load
+
+**Miller’s Law:** working memory holds ~5-7 chunks at once — chunk inventories and HUD gauges cleanly. **Tesler’s Law (Conservation of Complexity):** irreducible complexity lives either in the system or on the player — absorb tedious bookkeeping inside the UI without flattening meaningful gameplay decisions.
+
+### 4.3 — Mental Models, Jakob’s Law & Progressive Disclosure
+
+**Jakob’s Law:** players arrive with habits learned across thousands of games (gear icon = settings, rarity tiers grey->green->blue->purple->gold) — break conventions only for clear gain. **Progressive Disclosure:** unlock menus and telemetry gradually as mastery grows.
+
+### 4.4 — Perceptual Biases: Von Restorff, Aesthetic-Usability, Peak-End & Serial Position
+
+**Von Restorff Effect:** the visually distinct item wins attention and recall (reserve for the single primary CTA or lethal alert!). **Aesthetic-Usability:** polished UI feels easier and earns more patience. **Peak-End Rule** & **Serial Position:** players remember the first item, last item and emotional peak best.
+
+## Architecture & workflow
+
+```text
+Player Cognitive Budget Under Pressure:
+  [ Working Memory: 4-7 chunks ] ──> Chunk & cap options (Miller + Hick)
+  [ System Response: < 400 ms  ] ──> Immediate audio/visual feedback (Doherty)
+  [ Prior Conventions          ] ──> Honor mental models (Jakob)
+  [ Selective Attention        ] ──> 1 dominant highlight per screen (Von Restorff)
+```
+
+## Key production decisions
+
+### Recognition over Recall
+
+Always prefer visual recognition (live button glyphs + action previews) over forcing players to memorize 18 hidden hotkeys.
+
+### How do you tame cognitive load in deep RPG/RTS games?
+
+Apply **Progressive Disclosure**: tuck secondary stats behind inspect tooltips/tabs and introduce new panels only after players master the current loop.
+
+## Core UX Psychology Laws Applied to Games (Ch. 4)
+
+| Law / Effect | Cognitive Mechanism | Concrete Game Application |
+| --- | --- | --- |
+| Hick’s Law | More choices slow decisions | Cap radial weapon/ability wheels to 4-8 grouped slices |
+| Fitts’s Law | Bigger & closer targets win | Keep mobile touch targets >= 44-48 px inside thumb arcs |
+| Miller’s Law | Working memory holds ~5-7 chunks | Group character stats into 3-4 scannable clusters |
+| Doherty Threshold | Delays > 400 ms break flow | Show instant audio/visual feedback on clicks & loads |
+| Jakob’s Law | Players transfer prior UI habits | Respect standard icons, rarity scales and Back/Confirm keys |
+| Von Restorff Effect | The outlier grabs the eye first | Highlight only 1 primary CTA or lethal warning at a time |
+
+## Common pitfalls
+
+Dumping every system and 15 HUD counters in the first 2 minutes, overloading working memory during combat or reinventing universal icons for novelty.
+
+---
+
+# Ch. 3: Gestalt Theory, Visual Perception & Core UX Principles
+
+- **Book:** The Pocket Mentor for Video Game UX UI (Simon Brewer)
+- **Part:** I · UX Foundations & Player Psychology
+- **Pages:** Ch. 4 · pp. 47-55
+- **Focus:** Visual Perception
+- **Interactive web page:** https://tecnicas-visuais-jogos.vercel.app/livros/ux-ui#gestalt-percepcao-visual
+
+## Chapter summary
+
+Explains how human vision parses interfaces in milliseconds via Gestalt principles (Proximity, Similarity, Continuity, Closure and Figure-Ground) paired with Affordance, Hierarchy and Feedback.
+
+## Section map & key mechanics
+
+### 4.5.1 — Emergence, Proximity & Similarity
+
+**Proximity:** nearby elements read as one functional unit (ammo paired beside weapon silhouette without heavy boxes!). **Similarity:** shared shape, color and weight signal shared function (all destructive buttons or equippable gear follow one grammar).
+
+### 4.5.2 — Continuity, Closure & Figure-Ground
+
+**Continuity:** the eye rides smooth alignments and guides (clean menus and quest paths). **Closure:** the brain completes partial outlines, enabling crisp minimal icons. **Figure-Ground:** sharp separation between foreground HUD/menus and noisy 3D worlds behind them (soft scrims, drop shadows, subtle blur).
+
+### 4.6 — Core UX Principles: Affordance, Hierarchy, Feedback & Ergonomics
+
+**Affordance:** controls visibly signal whether they click, slide or toggle. **Hierarchy:** size, weight, contrast and placement dictate reading order. **Feedback:** every interaction returns instant multi-sensory confirmation.
+
+## Architecture & workflow
+
+```text
+Instant Gestalt Parsing (without heavy box clutter):
+  [HP Bar] [Shield]       <── Proximity = survival cluster
+  (generous whitespace)
+  [Ammo]   [Grenade]      <── Proximity = combat cluster
+  Subtle dark scrim / blur behind HUD ──> Crisp Figure-Ground over any 3D lighting
+```
+
+## Key production decisions
+
+### Whitespace vs. heavy borders
+
+Lead with **Proximity** (spacing) to group HUD readouts instead of boxing every stat — cuts clutter and lets the 3D scene breathe.
+
+### Legibility across dynamic 3D lighting
+
+Pure white HUD text vanishes against bright sky or snow: enforce **Figure-Ground** contrast with a subtle scrim, thin outline or consistent soft shadow across every biome.
+
+## Common pitfalls
+
+Equal spacing everywhere (players cannot tell which label owns which meter), floating text with zero backdrop contrast over bright 3D scenes or flat buttons indistinguishable from static labels.
+
+---
+
+# Ch. 4: UX Research, Accessible Design, Wireframes & Playtesting
+
+- **Book:** The Pocket Mentor for Video Game UX UI (Simon Brewer)
+- **Part:** II · Research, Accessibility & Playtesting
+- **Pages:** Ch. 5 · pp. 56-76
+- **Focus:** Process & Accessibility
+- **Skill:** `game-ux-wireframing-playtesting` (https://tecnicas-visuais-jogos.vercel.app/skills/game-ux-wireframing-playtesting/SKILL.md)
+- **Interactive web page:** https://tecnicas-visuais-jogos.vercel.app/livros/ux-ui#pesquisa-acessibilidade-testes
+
+## Chapter summary
+
+Walks through the UX workflow before visual art begins: competitive research and personas, day-one accessibility ("Accessibility Is for Everyone"), low-fidelity wireframes/prototypes and unguided usability playtesting.
+
+## Section map & key mechanics
+
+### 5.1-5.2 — Design Stages, Research & User Personas
+
+Iterative loop: **Research & Planning -> Ideation & Wireframes -> Prototyping -> Playtest -> Refine**. Data-backed personas (motivations, hardware, play length) and competitive audits prevent designing on guesswork.
+
+### 5.3 — Accessible Design ("Accessibility Is for Everyone")
+
+Covers all 4 game accessibility pillars: **Visual** (WCAG contrast, Color Vision Deficiency palettes, scalable text & high-contrast modes), **Auditory** (speaker-tagged subtitles, directional visual cues for critical SFX), **Motor** (full remapping, hold-vs-toggle options, aim/QTE assists) and **Cognitive** (granular difficulty, objective reminders, reduced motion).
+
+### 5.4 — Ideation, User Flows, Wireframes & Prototypes
+
+Sketch **User Flows** (screen-to-screen graphs) and greybox **Wireframes** before any art polish — cheap enough to iterate 5 times in a single day. Clickable prototypes validate real controller/touch paths before engineering builds final screens.
+
+### 5.5-5.6 — Usability Playtesting & UX Reality
+
+Watch fresh players quietly (think-aloud protocol) without coaching: if 3 of 5 players stumble on the same button, the UI failed — never blame the player! Pair qualitative observation with telemetry funnels.
+
+## Architecture & workflow
+
+```text
+UX Loop (cheap to fail early, pricey to fix late):
+  Research & Personas ─> User Flow ─> Greybox Wireframe ─> Interactive Prototype
+        ▲                                                          │
+        └───────── Fix flow ◀── Playtest (observe silently!) ◀─────┘
+```
+
+## Key production decisions
+
+### When should accessibility enter the pipeline?
+
+On day 1 of UI architecture (text scaling, HID remapping, shape+color redundancy). Bolting accessibility on at the end almost always gets cut under deadline pressure.
+
+### How do you keep playtests unbiased?
+
+Never hint ("click top right") or ask leading questions ("do you like this?"). Give realistic tasks ("equip stronger armor and save") and watch exactly where eyes and cursors hesitate.
+
+## Common pitfalls
+
+Jumping straight to glossy mockups before validating flows, relying solely on team opinions or treating accessibility as a post-launch patch.
+
+---
+
+# Ch. 5: UI Representation (Diegetic/Meta/Spatial/HUD) & Attention
+
+- **Book:** The Pocket Mentor for Video Game UX UI (Simon Brewer)
+- **Part:** III · Visual Craft, UI Representation & Systems
+- **Pages:** Ch. 6 · pp. 77-95
+- **Focus:** UI Craft
+- **Skill:** `game-ui-diegetic-hud-layout` (https://tecnicas-visuais-jogos.vercel.app/skills/game-ui-diegetic-hud-layout/SKILL.md)
+- **Interactive web page:** https://tecnicas-visuais-jogos.vercel.app/livros/ux-ui#representacao-ui-atencao
+
+## Chapter summary
+
+Covers the canonical 4-quadrant game UI representation matrix (Non-Diegetic, Diegetic, Spatial, Meta), platform ergonomics (10-ft TV vs. PC vs. Mobile), Attentional Spotlight / UFOV / Inattentional Blindness, UI channels and defining a Visual Route.
+
+## Section map & key mechanics
+
+### 6.1-6.3 — Form vs. Function, Platform Ergonomics & Visual Principles
+
+Clear function first, art amplifying function. **Know your platform:** 10-foot living-room TVs (large type, 100% gamepad focus, safe areas), PC (precise cursor, hotkeys, ultrawide anchoring) and Mobile (thumb zones, >= 44 px hit targets, notches, one-handed play).
+
+### 6.4 — The 4-Quadrant UI Representation Matrix
+
+Crosses two axes — **Exists in game fiction?** x **Exists in 3D space?** — yielding: **Non-Diegetic** (classic 2D HUD), **Diegetic** (inside world & fiction: *Dead Space* RIG spine, physical map/watch), **Spatial** (in 3D space, outside fiction: floating health bars, world outlines) and **Meta** (in fiction, on the 2D screen plane: visor cracks, blood splatter).
+
+### 6.5 — Attentional Spotlight, UFOV & Inattentional Blindness
+
+Explains **endogenous** (voluntary) vs. **exogenous** (motion/sound-captured) attention, **Useful Field of View (UFOV)** — peripheral awareness shrinks sharply under combat stress! — and **Inattentional Blindness** (players completely miss a corner notification while locked onto a boss!).
+
+### 6.6-6.7 — UI Channels & Visual Direction Routes (Style Guides)
+
+Anatomy of the 5 channels (**Start Screen**, **Frontend Menus**, **Settings/Options**, **HUD**, **In-Game Overlays**) and building a Visual **Route** (Name, Slogan, Pillars, Execution, Mood Boards, Style Guide, Mockups/Previs and balancing the *Rule of Cool* against legibility).
+
+## Architecture & workflow
+
+```text
+4-Quadrant Game UI Matrix (Fagerholt & Lorentzon / Brewer Ch. 6):
+                        In 3D world space?
+                    NO                YES
+  In fiction? NO   [ Non-Diegetic  ] [ Spatial       ]  (2D HUD · Floating bars)
+              YES  [ Meta          ] [ Diegetic      ]  (Visor frost · Dead Space RIG)
+```
+
+## Key production decisions
+
+### Diegetic vs. Non-Diegetic HUD?
+
+Diegetic UI maximizes immersion (horror, sims, VR) at the cost of slower scan time and harder scaling/accessibility; fast competitive games favor crisp Non-Diegetic or Spatial indicators near the focal reticle (UFOV).
+
+### How do you defeat Inattentional Blindness in combat?
+
+Bring urgent cues near the center of attention (around reticle/character via Spatial/Meta UI) paired with an audio cue — never rely on tiny corner text during intense action!
+
+## The 4 Game UI Representation Quadrants (Ch. 6)
+
+| Type | In Fiction? | In 3D Space? | Real Examples | Key Trade-Off |
+| --- | --- | --- | --- | --- |
+| Non-Diegetic | No | No (2D overlay) | Classic HP bar, minimap, inventory grid | Fastest read & scaling; breaks pure immersion |
+| Diegetic | Yes | Yes (in world) | Dead Space spine, Pip-Boy, car dashboard | Peak immersion; harder to read & scale cleanly |
+| Spatial | No | Yes (in world) | Floating damage numbers, floor arrows, outlines | Keeps eyes inside action center (UFOV) |
+| Meta | Yes | No (2D overlay) | Screen-edge blood, helmet frost/cracks | Visceral feeling with zero numbers; low precision |
+
+## Common pitfalls
+
+Parking urgent warnings outside the player’s UFOV, forcing illegible diegetic displays where precision matters or ignoring TV overscan safe areas and mobile notches.
+
+---
+
+# Ch. 6: UI Systems, Gamepad Focus & Menu Design Patterns
+
+- **Book:** The Pocket Mentor for Video Game UX UI (Simon Brewer)
+- **Part:** III · Visual Craft, UI Representation & Systems
+- **Pages:** Ch. 7 · pp. 96-107
+- **Focus:** UI Architecture
+- **Interactive web page:** https://tecnicas-visuais-jogos.vercel.app/livros/ux-ui#sistemas-ui-padroes
+
+## Chapter summary
+
+Dives into production UI engineering: Menu Stack Managers, Gamepad/Keyboard Focus Systems, dynamic input glyph switching and the full toolkit of game UI patterns (Radial, Tabs, Grids, Cross Menus, Cards, Modals, Sliders).
+
+## Section map & key mechanics
+
+### 7.1 — UI Systems Architecture: Menu Manager & Focus System
+
+**Menu Manager** owns screen stacks, modal guards and clean back-navigation. **Focus System** guarantees gamepad/keyboard focus is always visible, restores the previous item when closing submenus and swaps live input glyphs seamlessly when switching mouse <-> gamepad!
+
+### 7.2.1 — Text, Interactive States & Progress Bars
+
+Every control requires unmistakable **visual states**: Idle, Hover/Focus (high contrast for living-room gamepads!), Pressed, Selected/Active and Disabled — never indicated by color alone. Progress bars need clear scale, fill and delta feedback.
+
+### 7.2.2 — Menu Patterns Across Gamepad, Mouse & Touch
+
+Pattern selection: **Radial Menu** (fast analog stick combat selection, 4-8 slices), **Tab Menu** (shoulder-button L1/R1 switching), **Grid Menu** (inventories/shops — tune D-pad wrapping), **Cross Menu** (instant D-pad shortcuts), **Accordions/Dropdowns** (mouse-friendly, clumsy on sticks), **Cards**, **Modals**, **Notifications**, **Sliders/Steppers** and **Toggles**.
+
+## Architecture & workflow
+
+```text
+Resilient Game UI System:
+  Input Layer (live Mouse / Keyboard / Gamepad / Touch detection)
+    ─> Menu Stack Manager (Push Modal / Pop & Restore Prior Focus)
+    ─> Explicit Focus Graph (Up/Down/Left/Right — never strand focus!)
+    ─> Component States (Idle | Focus | Pressed | Active | Disabled)
+```
+
+## Key production decisions
+
+### Radial Menu vs. Grid Menu on controllers?
+
+Use a **Radial Menu** for real-time stick selection (weapons/items); use a **Grid + Shoulder Tabs (L1/R1)** for paused inventories with sorting and filtering.
+
+### Why do gamepad menus break so often?
+
+Deleting a focused item or closing a modal without restoring the focus handle strands players with zero cursor — treat UI focus as a strict state machine with guaranteed fallback!
+
+## Common pitfalls
+
+Forcing sluggish virtual analog cursors onto console grids, stranding focus when dynamic lists shrink or forgetting live button-prompt glyph switching.
+
+---
+
+# Ch. 7: Color, Colorblindness (CVD), Typography, Icons, Motion & Audio
+
+- **Book:** The Pocket Mentor for Video Game UX UI (Simon Brewer)
+- **Part:** III · Visual Craft, UI Representation & Systems
+- **Pages:** Ch. 7 · pp. 108-125
+- **Focus:** Visual & Accessibility
+- **Skill:** `game-ui-accessibility-contrast` (https://tecnicas-visuais-jogos.vercel.app/skills/game-ui-accessibility-contrast/SKILL.md)
+- **Interactive web page:** https://tecnicas-visuais-jogos.vercel.app/livros/ux-ui#cor-tipografia-icones-movimento
+
+## Chapter summary
+
+Delivers the visual and sensory survival guide: color semantics and Color Vision Deficiency (never color alone!), scalable typography with a +40% localization buffer, clear iconography, layout grids, responsive UI motion and accessible UI audio.
+
+## Section map & key mechanics
+
+### 7.3 — Color Theory, Contrast & Color Vision Deficiency (CVD)
+
+Restrict functional UI palettes to **2-4 semantic colors** (avoid rainbow clutter). For **Color Vision Deficiency (CVD)** — protanopia, deuteranopia, tritanopia — **never convey meaning through color alone**: always pair color + distinct shape/icon + label + customizable colorblind palettes!
+
+### 7.4 — Typography, Scaling & the +40% Localization Buffer
+
+Typography is your game’s voice: cap at 2 families (expressive display + ultra-clean sans body), size generously for TV and mobile, support dyslexia (clear spacing, avoid long ALL-CAPS paragraphs) and reserve a **+40% character buffer** in buttons and panels for longer languages (German, Portuguese, Russian).
+
+### 7.5-7.6 — Iconography & Layout
+
+Icons cross language barriers, yet bespoke abstract glyphs confuse players: pair new icons with labels/tooltips early, keep consistent stroke weight and grid geometry, and honor 5-10% screen-edge safe zones.
+
+### 7.7-7.9 — UI Animation, UI Audio & Asset Workflow
+
+**Functional motion:** conveys state change, continuity (*cloning*/morphing cards) and depth (background blur), while staying snappy (120-240 ms) and interruptible! **UI Audio:** reinforces focus, confirm, error and alerts — always paired with visual equivalents for deaf/HoH players. **Workflow:** clear naming (`T_`, `BG_`, `IC_`), compressed atlases and 9-slice panels to protect VRAM.
+
+## Architecture & workflow
+
+```text
+UI Visual Survival Checklist:
+  Color:      2-4 semantic colors · Contrast >= 4.5:1 · Shape + Icon redundancy (CVD!)
+  Typography: Legible on 10-ft TV & 390px Mobile · +40% localization buffer
+  Motion:     120-240 ms snappy · Interruptible input · Honors prefers-reduced-motion
+  Audio+Vis:  Every critical sound cue has a matching visual indicator
+```
+
+## Key production decisions
+
+### How fast should UI animations run?
+
+Keep transitions and hover feedback crisp and interruptible (120-250 ms): if a player already pressed Confirm or Back, accept input immediately — never lock controls waiting for an animation to finish!
+
+### Protecting VRAM in UI art
+
+Pack icons into compressed texture atlases and use *9-slice scaling* for frames instead of shipping dozens of raw full-screen 4K backgrounds.
+
+## Game UI Redundancy & Safety Standards (Ch. 7)
+
+| Element | Common Failure | Golden Rule (Brewer) |
+| --- | --- | --- |
+| Color & CVD | Red enemy vs. green ally with identical icons | Always pair color + distinct icon/shape + CVD palettes |
+| Typography | Button tightly fitted to English word length | Reserve +40% width buffer for localization + text scale |
+| Icons | Invented abstract symbol with no explanation | Simple silhouette + label/tooltip on first introduction |
+| UI Motion | Menu blocks input for 0.8 s while animating in | 120-240 ms, interruptible, reduced under reduced-motion |
+
+## Common pitfalls
+
+Using red/green alone for friend-or-foe, overflowing buttons in German/Portuguese without a 40% buffer, locking input during menu transitions or shipping un-sliced raw UI textures.
+
+---
+
+# Ch. 8: UI Critique, Process Specs & Cross-Discipline Collaboration
+
+- **Book:** The Pocket Mentor for Video Game UX UI (Simon Brewer)
+- **Part:** II · Research, Accessibility & Playtesting
+- **Pages:** Ch. 8-11 · pp. 126-174
+- **Focus:** Collaboration & Quality
+- **Interactive web page:** https://tecnicas-visuais-jogos.vercel.app/livros/ux-ui#critica-portfolio-equipe-ux
+
+## Chapter summary
+
+Closes the book showing how to document UX/UI reasoning (showing the *why* — flows, wireframes, playtest iterations — not only glossy final mockups), take ego-free critique and partner effectively with designers, artists and engineers.
+
+## Section map & key mechanics
+
+### 8.1-8.4 — Document the process, not just final pixels
+
+A strong UX spec (for both engineers and AI coding agents!) states the player goal, User Flow, greybox wireframe, platform constraints, playtest learnings and edge-case states.
+
+### 9-11 — Constructive critique, studio handoff & UX impact
+
+UX/UI bridges game-design rules, engine memory/frame budgets and art direction — explicit state tables, safe margins and player empathy elevate the entire title.
+
+## Architecture & workflow
+
+```text
+Clean UI Spec for Engineers & AI Agents:
+  1. Player task & context (combat / pause / mobile / gamepad)
+  2. Full state matrix (Idle, Focus, Pressed, Disabled, Empty, Error)
+  3. Contrast/CVD rules & +40% localization buffer
+  4. Measurable playtest acceptance criterion
+```
+
+## Key production decisions
+
+### How do you hand off UI specs with zero rework?
+
+Deliver screen flows + complete state sheets (including empty lists, long strings and network errors) + explicit focus maps before coding begins.
+
+## Common pitfalls
+
+Designing only the happy path (1 item, short English label, zero errors) and discovering late that empty states, long translations and disconnects shatter the layout.
+
+
+========================================================================
+PART 5: GAME DESIGN THEORY (6 CHAPTERS)
+========================================================================
+
+# Game Design Theory — Keith Burgun (Foreword by Reiner Knizia)
+---
+
+
+---
+
+> 1st Edition (CRC Press, 2013 · ISBN 978-1-4665-5421-4 · Intro + 5 chapters · 187 pages)
+---
+
+> Interactive page: https://tecnicas-visuais-jogos.vercel.app/livros/teoria
+---
+
+
+---
+
+# Ch. 1: The Death of Tetris & Taxonomy of Interactive Systems
+
+- **Book:** Game Design Theory (Keith Burgun)
+- **Part:** I · Definitions & Taxonomy of Interactive Systems
+- **Pages:** Intro & Ch. 1 · pp. xi-39
+- **Focus:** Taxonomy
+- **Interactive web page:** https://tecnicas-visuais-jogos.vercel.app/livros/teoria#morte-do-tetris-taxonomia
+
+## Chapter summary
+
+Opens with how modern Tetris undermined its own tension (6 Next-Boxes + Hold Box + Easy Spin) to build Burgun’s concentric taxonomy: Interactive Systems (Toys) > Puzzles > Contests > Games of Ambiguous Decision Making.
+
+## Section map & key mechanics
+
+### Intro — The Death of Tetris (how "convenience" kills dilemmas)
+
+1989 Game Boy Tetris shone through **risk management under uncertainty** (push luck waiting for the line piece or take a safe triple?). Adding 6 preview boxes, a *Hold Box* and *Easy Spin* removed decision ambiguity and turned a deep strategy game into a pure execution speed contest.
+
+### 1.1-1.2 — The 4 Concentric Interactive Forms
+
+Maps all interactive media into 4 nested circles: (1) **Interactive System / Toy / Sandbox** (open play with no fixed goal: *SimCity*, *Garry’s Mod*), (2) **Puzzle** (fixed optimal solution — once solved, mystery ends), (3) **Contest** (measures execution/speed with little strategic ambiguity: weightlifting, sprint) and (4) **Game** (*"a system of rules in which agents compete by making ambiguous decisions"*).
+
+### 1.3 — Why games degenerate into Puzzles or Contests
+
+One broken dominant tactic turns a game into a solved puzzle (like Tic-Tac-Toe for adults); letting raw execution drown out choice degrades a game into a pure reflex contest.
+
+## Architecture & workflow
+
+```text
+Concentric Map of Interactive Systems (Burgun Ch. 1):
+  ┌───────────────────────────────────────────────────────────┐
+  │ 1. Interactive Systems (Toys, Sandboxes, Simulators)      │
+  │  ┌─────────────────────────────────────────────────────┐  │
+  │  │ 2. Puzzles (problem with fixed optimal solution)    │  │
+  │  │  ┌───────────────────────────────────────────────┐  │  │
+  │  │  │ 3. Contests (measured execution competition)  │  │  │
+  │  │  │  ┌─────────────────────────────────────────┐  │  │  │
+  │  │  │  │ 4. GAMES (ambiguous decision making!)   │  │  │  │
+  │  │  │  └─────────────────────────────────────────┘  │  │  │
+  │  │  └───────────────────────────────────────────────┘  │  │
+  │  └─────────────────────────────────────────────────────┘  │
+  └───────────────────────────────────────────────────────────┘
+```
+
+## Key production decisions
+
+### Are toys or puzzles inferior to games?
+
+Not at all — theme parks, sandboxes and puzzles are rich art forms; the mistake is judging them by the wrong yardstick or bolting competitive score rules onto a sandbox carelessly.
+
+### How do you avoid "killing your Tetris" with QoL features?
+
+Before adding undo-anywhere, 6-turn previews or infinite pockets, ask: *does this remove tedious friction or delete the core risk dilemma itself?*
+
+## The 4 Interactive System Classes (Burgun Ch. 1)
+
+| Class | Fixed Goal? | What It Tests | Classic Examples |
+| --- | --- | --- | --- |
+| Toy / Sandbox | No (open) | Expression & exploration | SimCity, Garry’s Mod, Minecraft Creative |
+| Puzzle | Yes (solve) | Finding the right answer | Portal, crosswords, Tic-Tac-Toe |
+| Contest | Yes (win) | Physical/motor execution | 100m sprint, archery, pure rhythm |
+| Game (Strategy) | Yes (win) | Ambiguous choices under uncertainty | Go, Poker, Tetris (1989), Chess, StarCraft |
+
+## Common pitfalls
+
+Calling every interactive app a "game" and mixing contradictory goals (injecting random punishment into a puzzle or handing perfect foresight to a push-your-luck game).
+
+---
+
+# Ch. 2: Core Mechanism, Minimalism, Elegance & Space/Time
+
+- **Book:** Game Design Theory (Keith Burgun)
+- **Part:** II · Design Principles, Elegance & Randomness
+- **Pages:** Ch. 2 · pp. 40-55
+- **Focus:** Elegance
+- **Skill:** `game-systems-taxonomy-elegance` (https://tecnicas-visuais-jogos.vercel.app/skills/game-systems-taxonomy-elegance/SKILL.md)
+- **Interactive web page:** https://tecnicas-visuais-jogos.vercel.app/livros/teoria#mecanismo-central-elegancia
+
+## Chapter summary
+
+Establishes the bedrock of formal game design: build around one **Core Mechanism**, maximize **Elegance** (emergent depth divided by inherent complexity) and choose intentionally between discrete and continuous space/time.
+
+## Section map & key mechanics
+
+### 2.1-2.2 — Minimalism & the Core Mechanism
+
+Great poets express the most in the fewest words. Every strong game grows from **one core mechanism** (jumping in *Mario*, fitting tetriminos in *Tetris*, surrounding stones in *Go*) — cut every subsystem that fails to support or amplify it!
+
+### 2.3 — Inherent Complexity vs. Emergent Depth (Elegance)
+
+**Inherent Complexity** is the rule load players must memorize; **Emergent Depth** is the rich tactical space rising out of those rules (*Go* has tiny rules and vast depth). *"Hiding Behind Complexity"* piles on 40 bloated subsystems to disguise a shallow core.
+
+### 2.4 — Discrete vs. Continuous Space/Time · Execution vs. Decisions
+
+**Discrete space/time** (grids and turns, `X=5, Y=4`) keeps state exact so minds stay 100% on choices; **continuous space/time** (`X=0.4164`) injects motor execution and real-time reflexes — beware the digital habit of making everything continuous when a grid delivers sharper tactical clarity.
+
+## Architecture & workflow
+
+```text
+The Elegance Formula (Burgun Ch. 2):
+                 Emergent Depth (interesting decisions per turn)
+  Elegance  =  ──────────────────────────────────────────────────
+                 Inherent Complexity (rules to memorize)
+
+  Pruning rule: if a new rule doubles complexity for +5% depth -> CUT IT!
+```
+
+## Key production decisions
+
+### When does a new mechanic earn its keep?
+
+Only when it multiplies interesting interactions with the existing core mechanism — never to pad a feature list.
+
+### Discrete (grid/turn) or Continuous (real-time)?
+
+Choose discrete when clarity and tactical calculation lead; choose continuous when physical game feel and motor timing are the star.
+
+## Common pitfalls
+
+Equating "more systems" with "deeper game" (digital bloat), bolting unrelated minigames onto the main loop or mistaking bureaucratic complexity for strategic depth.
+
+---
+
+# Ch. 3: Randomness (Input vs. Output), Symmetry & Matchup Explosion
+
+- **Book:** Game Design Theory (Keith Burgun)
+- **Part:** II · Design Principles, Elegance & Randomness
+- **Pages:** Ch. 2 · pp. 56-70
+- **Focus:** Balance
+- **Skill:** `meaningful-decisions-randomness` (https://tecnicas-visuais-jogos.vercel.app/skills/meaningful-decisions-randomness/SKILL.md)
+- **Interactive web page:** https://tecnicas-visuais-jogos.vercel.app/livros/teoria#aleatoriedade-simetria-balanco
+
+## Chapter summary
+
+Dissects randomness (essential in single-player as **Input Randomness**, toxic as heavy **Output Randomness**), explains solvability and demonstrates the quadratic balance explosion of asymmetrical casts.
+
+## Section map & key mechanics
+
+### 2.5 — Randomness: Input vs. Output & Single-Player Ambiguity
+
+In single-player games without an unpredictable human opponent, **Input Randomness** (next Tetris piece, procedural roguelike room) prevents the game from turning into a memorizable puzzle! Heavy **Output Randomness** (missing a 95% shot after playing flawlessly) invalidates smart decisions and breeds frustration.
+
+### 2.6 — Information, Solvability & Healthy Difficulty
+
+Simple perfect-information games can be solved outright; hidden information or input randomness sustains ambiguity. Distinguishes healthy difficulty (demanding smarter choices) from **bad difficulty** (HP sponges, blind trial-and-error, random instant kills).
+
+### 2.7 — Symmetry vs. Asymmetry & Matchup Combinatorics
+
+Symmetrical games (*Go*, *Tetris*) self-balance naturally. In **asymmetrical** games with `N` fighters or factions, unique matchups explode quadratically (`N * (N + 1) / 2`): growing from 10 to 30 characters jumps from **55 to 465 matchups** to balance!
+
+## Architecture & workflow
+
+```text
+Healthy vs. Toxic Randomness:
+  Input Randomness  (BEFORE choice): [Fresh situation] ─> [Player decides] ─> [Reliable result] (GOOD!)
+  Output Randomness (AFTER choice):  [Player plans]    ─> [Dice roll]      ─> [Random whiff]    (RISKY!)
+
+Asymmetry Scaling: 10 classes = 55 matchups · 30 classes = 465 matchups!
+```
+
+## Key production decisions
+
+### How do you offer variety without breaking asymmetrical balance?
+
+Build crisp parametric twists over shared core rules (modular symmetry) instead of inventing 30 rule-breaking exceptions.
+
+### Where should randomness live in tactical games?
+
+Place variance **upstream in problem generation** (maps, card draws, enemy spawns) and keep **player action resolution** deterministic or tightly bounded.
+
+## Input Randomness vs. Output Randomness (Burgun Ch. 2)
+
+| Kind | Timing | Impact on Play | Examples |
+| --- | --- | --- | --- |
+| Input Randomness | Before the choice | Generates fresh tactical situations to adapt to | Next Tetris block, card draw, roguelike floor |
+| Output Randomness | After the choice | Can punish optimal play; risks frustration | 5% crit spike, random miss, post-plan dice |
+
+## Common pitfalls
+
+Using heavy output RNG to mask a thin ruleset, multiplying asymmetrical classes without a balance budget or mistaking bullet-sponge HP for real challenge.
+
+---
+
+# Ch. 4: False Choices, Design Sins, Invisible Teaching & Game Theory
+
+- **Book:** Game Design Theory (Keith Burgun)
+- **Part:** II · Design Principles, Elegance & Randomness
+- **Pages:** Ch. 2 · pp. 71-94
+- **Focus:** Meaningful Choices
+- **Skill:** `invisible-onboarding-teaching` (https://tecnicas-visuais-jogos.vercel.app/skills/invisible-onboarding-teaching/SKILL.md)
+- **Interactive web page:** https://tecnicas-visuais-jogos.vercel.app/livros/teoria#falsas-escolhas-ensino-teoria-jogos
+
+## Chapter summary
+
+Catalogs classic design sins (Save-Scumming, Grinding, False/Dominant Choices, Choice Bloat), urges questioning inherited genre clutter ("Take Nothing for Granted"), teaching without boring tutorials and applying Game Theory.
+
+## Section map & key mechanics
+
+### 2.8 — False Choices & Other Design Sins
+
+Exposes four enemies of real agency: **Save/Load anywhere** (destroys risk and invites *save-scumming*), **Grinding** (rewarding boring repetition instead of skill), **Dominant / False Choices** (one move mathematically dominates every situation) and **Too Many Choices** (40 near-identical weapons paralyze players without adding distinct decisions).
+
+### 2.9 — Take Nothing for Granted
+
+Challenges inherited genre baggage (e.g. why do roguelikes/RPGs automatically include 8 armor slots handing out `+3%` stat boosts?). If a convention creates upkeep without interesting dilemmas, cut it!
+
+### 2.10-2.11 — Teaching Your Game & Sister Disciplines (Game Theory)
+
+Text-heavy tutorials bore players: teach rules via **safe isolated spaces, instant visual feedback and gradual escalation** (*Mario* World 1-1 style). Connects game design to **Game Theory** (Prisoner’s Dilemma, Nash equilibrium, cooperate-vs-defect incentives) and psychology.
+
+## Architecture & workflow
+
+```text
+Real-Choice Audit (run on every mechanic):
+  1. Is one option strictly dominant in every state? ──> False Choice (cut or rebalance!)
+  2. Can players beat challenges purely by repeating easy chores? ──> Grinding (remove!)
+  3. Can players grasp the rule on try 1 without 5 text popups? ──> Invisible Teaching!
+```
+
+## Key production decisions
+
+### Save-anywhere vs. meaningful stakes?
+
+In tactical/roguelike games centered on risk management, *save-on-exit* or clean checkpoints preserve real tension — unrestricted save-loading turns risk into tedious reloading.
+
+### How do you replace text tutorial popups?
+
+Introduce a safe obstacle that can only be crossed with the new mechanic and provide crystal-clear visual/audio feedback immediately.
+
+## Common pitfalls
+
+Padding loot tables with `+1%` stat clones (false choices), rewarding grinding hours over mastery or opening with 10 minutes of tutorial text boxes.
+
+---
+
+# Ch. 5: Historical Lineage & Structural Video Game Genre Critiques
+
+- **Book:** Game Design Theory (Keith Burgun)
+- **Part:** III · History & Genre Critiques (Video & Board Games)
+- **Pages:** Ch. 3-4 · pp. 63-132
+- **Focus:** Genre Analysis
+- **Interactive web page:** https://tecnicas-visuais-jogos.vercel.app/livros/teoria#critica-generos-digitais
+
+## Chapter summary
+
+Traces ancient board games, cards and digital eras to audit structural pitfalls recurring across modern genres: Brawlers, 3D Action, RTS, TBS, RPGs, Racing, Fighting, FPS and Platformers.
+
+## Section map & key mechanics
+
+### 3.1-3.4 — Roots in board games, sports, cards & digital generations
+
+Highlights how classic games (*Go*, Chess, playing cards) enjoyed centuries of rule refinement, whereas video games raced ahead in graphics and tech far faster than formal rule theory.
+
+### 4.1-4.5 — Action, Strategy & RPGs under the decision lens
+
+**Common sins:** disposable filler content, broken power curves and uneven difficulty. **RTS:** raw APM execution often swamps strategy; **TBS:** preserves cleaner decision bandwidth; **RPGs:** stat inflation and grinding routinely replace genuine tactical choice.
+
+### 4.6-4.11 — Racing, Fighting, FPS, Platformers & the 3D Platformer Critique
+
+**Fighting:** rich balance of mind games (*yomi*), spacing and risk-reward; **FPS:** tense positioning and partial info; **Platformers:** pure tension-and-release in the jump — plus Burgun’s sharp critique of **3D platformers** (perspective depth ambiguity compared to 2D, demanding unmistakable drop shadows directly under feet!).
+
+## Architecture & workflow
+
+```text
+Genre Decision Audit (Burgun Ch. 4):
+  RTS / Action ─> Do players lose to poor tactics or to fighting UI/APM?
+  RPG          ─> Does combat reward positioning/synergy or raw level grinding?
+  Platformer   ─> Is landing depth 100% readable (strict drop shadow in 3D!)?
+```
+
+## Key production decisions
+
+### How do you fix depth perception in 3D platformers?
+
+Render a crisp vertical **blob/contact shadow** straight below the character at all jump heights, stabilize camera pitch and add generous ledge *coyote time*.
+
+### How do you stop RPGs from collapsing into stat grinding?
+
+Flatten vertical level scaling and design abilities as situational tactical tools (displace, interrupt, combo) rather than bigger numbers.
+
+## Common pitfalls
+
+Inheriting every legacy flaw of a genre (RPG grinding, ambiguous 3D jumps, punishing RTS macro) without testing what actually creates compelling choices.
+
+---
+
+# Ch. 6: Board Game Lessons: Area Control, Bidding, Co-op & Cards
+
+- **Book:** Game Design Theory (Keith Burgun)
+- **Part:** III · History & Genre Critiques (Video & Board Games)
+- **Pages:** Ch. 5 · pp. 133-175
+- **Focus:** Tabletop Systems
+- **Interactive web page:** https://tecnicas-visuais-jogos.vercel.app/livros/teoria#critica-jogos-tabuleiro-coop
+
+## Chapter summary
+
+Distills timeless lessons from Eurogames and tabletop classics for digital designers: area control, dynamic auctions, solving the "Alpha Player" co-op flaw, worker placement and deck-building.
+
+## Section map & key mechanics
+
+### 5.1-5.3 — Area Control, Bidding & Wargames
+
+**Area control:** tense shared-map interactions (watch out for *kingmaker* problems in 3+ player matches). **Bidding:** emergent player-driven pricing (cap bidding rounds to prevent sluggish stalls).
+
+### 5.4-5.6 — Cooperative Games (Alpha Player) & Worker Placement
+
+In open-information **co-op** games, the strongest player dictates everyone’s turns (*Alpha Player / Quarterbacking*). Classic fixes: **hidden personal information**, **limited communication**, **real-time pressure** or a **hidden traitor**! **Worker placement:** elegant indirect blocking without destructive combat.
+
+### 5.7 — Card Games, CCGs vs. Deck-Builders
+
+Explains why a 52-card deck is a masterclass in elegance, critiques pay-to-win and high draw luck in CCGs, and praises **Deck-Builders** (*Dominion*, *Puzzle Strike*) for making deck construction the actual game loop!
+
+## Architecture & workflow
+
+```text
+Fixing the "Alpha Player" Flaw in Co-op Games:
+  100% open info + zero clock ──> 1 expert plays for everyone (Quarterbacking)
+  Proven fixes: [Hidden hands] · [Real-time asymmetrical roles] · [Hidden traitor]
+```
+
+## Key production decisions
+
+### Why should digital designers study Eurogames?
+
+Without 3D spectacle to hide behind, tabletop designs are forced into **high elegance** — every single rule must earn its cognitive weight on the table.
+
+## Tabletop Mechanics & Digital Design Takeaways (Ch. 5)
+
+| Family | Core Strength | Classic Pitfall | Design Fix |
+| --- | --- | --- | --- |
+| Area Control | Multi-player spatial tension | Kingmaker (loser picks winner) | Hidden scoring or secret objectives |
+| Bidding / Auctions | Self-balancing player economy | Slow +1 increment stalls | Sealed single bid or 3-4 fixed tiers |
+| Cooperative | Shared teamwork vs. system | Alpha-player quarterbacking | Hidden info, real-time clock or hidden traitor |
+| Deck-Building | Engine building during the match | Snowballing / clogged decks | Card trashing & tight deck-cycle limits |
+
+## Common pitfalls
+
+Building turn-based co-op where one veteran solves every turn for the table, or importing high-luck card draws with no tactical mitigation.
+
+
+========================================================================
+PART 6: THE GAME NARRATIVE TOOLBOX (9 CHAPTERS)
+========================================================================
+
+# The Game Narrative Toolbox — Tobias Heussner, Toiya Kristen Finley, Jennifer Brandes Hepler & Ann Lemay
+---
+
+
+---
+
+> 1st Edition (Focal Press, 2015 · ISBN 978-1-138-78708-7 · 9 chapters · 263 pages)
+---
+
+> Interactive page: https://tecnicas-visuais-jogos.vercel.app/livros/narrativa
+---
+
+
+---
+
+# Ch. 1: What Is Narrative Design? Role & Team Nexus
+
+- **Book:** The Game Narrative Toolbox (Heussner, Finley, Hepler & Lemay)
+- **Part:** I · Foundations, Concept & Worldbuilding
+- **Pages:** Ch. 1 · pp. 1-22
+- **Focus:** Role & Team
+- **Interactive web page:** https://tecnicas-visuais-jogos.vercel.app/livros/narrativa#o-que-e-narrative-design
+
+## Chapter summary
+
+Clarifies the boundary between **Game Writer** (authors lines, scenes and lore) and **Narrative Designer** (architects *how* story fuses with mechanics, UI, audio and level design) — serving as the team’s information nexus.
+
+## Section map & key mechanics
+
+### 1.1 — Champion of the interactive story
+
+A Narrative Designer merges writer and game designer instincts: safeguarding harmony between gameplay and theme (preventing *ludonarrative dissonance*) and translating story into actionable tasks for art, code and levels.
+
+### 1.2 — Being a nexus of team information
+
+Keep the living story bible tight and scannable: engineers, artists and level designers rarely have time for 200 pages of prose — deliver crisp briefs, tables and visual references!
+
+### 1.3 — Scaling across AAA, Indie, Mobile & Social
+
+AAA teams split Lead Writer, Narrative Designer and Editor; indie/mobile teams balance 2-minute session hooks and tight screen-space text limits.
+
+## Architecture & workflow
+
+```text
+Clean Boundary:
+  Game Writer        ──> Crafts character voice, dialogue, lore and scripts
+  Narrative Designer ──> Designs HOW players experience story via mechanics,
+                         levels, UI, audio, pacing and choice systems
+```
+
+## Key production decisions
+
+### When should Narrative Design join production?
+
+Day one of pre-production: bolting story onto finished levels turns narrative into ignorable wallpaper.
+
+### Concise documentation rule
+
+Ship 1-2 page scannable briefs with clear bullets; if a level designer has to dig through 80 paragraphs to learn a room’s mood, the doc failed.
+
+## Common pitfalls
+
+Writing giant novels nobody on the team reads, isolating story from core gameplay verbs or confusing "more words" with "better narrative."
+
+---
+
+# Ch. 2: The Concept: "Play, Do Not Tell" & High-Concept Pitch
+
+- **Book:** The Game Narrative Toolbox (Heussner, Finley, Hepler & Lemay)
+- **Part:** I · Foundations, Concept & Worldbuilding
+- **Pages:** Ch. 2 · pp. 23-48
+- **Focus:** Concept
+- **Interactive web page:** https://tecnicas-visuais-jogos.vercel.app/livros/narrativa#conceito-pitch-jogue-nao-conte
+
+## Chapter summary
+
+Adapts classic "Show, do not Tell" for games — **"Play, do not Tell"** — and teaches how to distill an idea into a razor-sharp *High Concept* one-liner and compelling pitch.
+
+## Section map & key mechanics
+
+### 2.1 — Play, Do Not Tell
+
+Books tell; film shows; games let the player **act and feel the fallout**. Convert passive backstory dumps into playable opening actions that communicate conflict immediately.
+
+### 2.2-2.3 — The High Concept (One-Liner) & Pitch Doc
+
+One crisp sentence linking **protagonist fantasy + core gameplay verb + world/conflict + hook** ("You play X doing Y in Z before W"). Pitch docs present hook, audience, gameplay pillars and arc visually in a few pages.
+
+## Architecture & workflow
+
+```text
+High-Concept One-Liner Formula:
+  [Protagonist Fantasy] + [Core Gameplay Verb] + [World / Conflict] + [Stakes / Twist]
+  Litmus test: if it omits what players DO minute-to-minute, it is a movie — not a game!
+```
+
+## Key production decisions
+
+### How do you verify a concept works as a game?
+
+Strip away cutscenes and text from the pitch: if the core interactive verb alone sparks tension and curiosity, the concept holds.
+
+## Common pitfalls
+
+Pitching 500 years of fictional mythology without ever explaining what the player actually does with the controller.
+
+---
+
+# Ch. 3: Worldbuilding: Macro vs. Micro & The Worldbuilding Iceberg
+
+- **Book:** The Game Narrative Toolbox (Heussner, Finley, Hepler & Lemay)
+- **Part:** I · Foundations, Concept & Worldbuilding
+- **Pages:** Ch. 3 · pp. 49-76
+- **Focus:** Worldbuilding
+- **Skill:** `narrative-design-pillars-bible` (https://tecnicas-visuais-jogos.vercel.app/skills/narrative-design-pillars-bible/SKILL.md)
+- **Interactive web page:** https://tecnicas-visuais-jogos.vercel.app/livros/narrativa#worldbuilding-iceberg
+
+## Chapter summary
+
+Teaches credible worldbuilding balancing **Macro** (history, rules, ecology) and **Micro** (the street, doorway, daily object) through the **Worldbuilding Iceberg** and Chris Avellone’s insights.
+
+## Section map & key mechanics
+
+### 3.1-3.2 — Macro vs. Micro Worldbuilding & Research
+
+Starting **Macro** (cosmology, geopolitics, magic/tech rules) ensures global coherence; starting **Micro** (one tavern, one street, one worn tool) yields immediate lived-in texture where players stand. Draw from real history and life rather than recycling cliches from other games.
+
+### 3.3 — The Worldbuilding Iceberg
+
+The team must know 100% of the world’s internal logic (the submerged 90%: economy, laws, climate, architecture, taboos), while players directly see only the **top 10% tip** — dumping the submerged 90% turns play into a textbook lecture!
+
+### 3.4-3.5 — Experiencing the World & Licensed IPs
+
+Reveal worlds through **architecture, clothing, prices, slang, discarded props and level layout**, not just codex logs. On licensed IPs, respect canon and tone while protecting player agency.
+
+## Architecture & workflow
+
+```text
+The Worldbuilding Iceberg (Ch. 3):
+           ╱╲          10% SHOWN TO PLAYERS (streets, slang, props, concise lines)
+      ────╱──╲────     ← waterline (NEVER infodump the 90% in opening text!)
+         ╱    ╲
+        ╱ 90%  ╲       SUBMERGED IN STORY BIBLE (economy, laws, history, climate)
+       ╱________╲      Keeps art, sound, levels and writing invisibly coherent
+```
+
+## Key production decisions
+
+### How much lore belongs in opening dialogue?
+
+Only what makes the immediate action meaningful; tuck deeper lore into optional props, environments and side talks for curious players.
+
+### Consistent world rules
+
+Define firm costs and limits on magic or tech in the Story Bible — constraints create dramatic tension and smart puzzles; unlimited power kills stakes.
+
+## Common pitfalls
+
+Opening with encyclopedia infodumps, designing pretty settings without asking "how do people eat and work here?" or breaking your own established rules.
+
+---
+
+# Ch. 4: Player-Characters, NPCs & Supporting Player Ego
+
+- **Book:** The Game Narrative Toolbox (Heussner, Finley, Hepler & Lemay)
+- **Part:** II · Characters & Story Structure
+- **Pages:** Ch. 4 · pp. 77-104
+- **Focus:** Characters
+- **Interactive web page:** https://tecnicas-visuais-jogos.vercel.app/livros/narrativa#personagens-ego-jogador
+
+## Chapter summary
+
+Covers player-character archetypes (blank slate, defined, hybrid), crafting memorable NPCs that support — without stealing — the player’s spotlight, distinct voices and tropes vs. stereotypes (with Rhianna Pratchett).
+
+## Section map & key mechanics
+
+### 4.1 — Player-Character Archetypes
+
+Contrasts **Blank Slate** (maximum self-projection, *Skyrim*), **Defined Character** (deep emotional arc, *The Last of Us*) and **Hybrid** (core identity shaped by player tone choices, *Mass Effect* Shepard).
+
+### 4.2-4.3 — Memorable NPCs & Supporting Player Ego
+
+NPCs amplify the player’s journey: capable allies who **never steal the climax from the player** ("GMPC syndrome"), antagonists with understandable motives and voices recognizable even with speaker names hidden.
+
+### 4.4 — Diversity, Tropes vs. Stereotypes
+
+**Tropes** are shared cultural shorthand that you can deepen or subvert with real humanity; **stereotypes** flatten people into hollow caricatures. Diverse casts grow from authentic goals, flaws and lived contexts.
+
+## Architecture & workflow
+
+```text
+Lean Game Character Sheet:
+  Want (visible goal) · Need (hidden flaw) · Gameplay Role (ally/merchant/rival)
+  Voice Test: hide speaker names in the script — can you still tell who speaks?
+```
+
+## Key production decisions
+
+### Silent or voiced protagonist?
+
+Silent eases self-projection in systemic/FPS worlds and cuts VO cost; voiced unlocks rich dramatic chemistry and instant reactions, provided lines match player actions.
+
+### How do you stop companion NPCs from annoying players?
+
+Give genuine gameplay utility, stop doorway blocking, rotate barks with strict cooldowns and never let an NPC spoil a puzzle before the player tries!
+
+## Common pitfalls
+
+Creating a writer-favorite NPC who outshines the player in every cutscene, giving every cast member identical voice rhythms or relying on lazy stereotypes.
+
+---
+
+# Ch. 5: Story Structure, Player Agency & Narrative Docs
+
+- **Book:** The Game Narrative Toolbox (Heussner, Finley, Hepler & Lemay)
+- **Part:** II · Characters & Story Structure
+- **Pages:** Ch. 5 · pp. 105-134
+- **Focus:** Structure
+- **Interactive web page:** https://tecnicas-visuais-jogos.vercel.app/livros/narrativa#estrutura-historia-agencia
+
+## Chapter summary
+
+Examines **Player Agency**, compares **Linear**, **Branching** and **Open** narratives, balances epic vs. relatable stakes and lays out practical story documentation (with Tom Jubert).
+
+## Section map & key mechanics
+
+### 5.1-5.2 — Player Agency & What Makes a Game Story
+
+**Agency** is the felt truth that choices reshape events or meaning — far beyond picking ending A/B/C! Games weave **embedded** (authored) story with **emergent** (system-driven) player stories.
+
+### 5.3 — Structures: Linear, Branching & Open Narratives
+
+**Linear / String of Pearls:** tight cinematic pacing with tactical freedom inside arenas. **Branching / Foldback:** choices alter relationships and paths that reconverge at key nodes (tames budget!). **Open / Modular:** story nodes discovered in any order across open worlds.
+
+### 5.4-5.5 — Epic vs. Relatable Stakes & Story Documentation
+
+Saving the galaxy only lands if players care about a personal bond. Layer docs cleanly: **Story Overview (1 page) -> Beat Sheet -> Quest Docs -> Dialogue Spreadsheet**.
+
+## Architecture & workflow
+
+```text
+Layered Narrative Documentation:
+  1. High Concept (1 line) ─> 2. Story Overview (1-2 pp.)
+  ─> 3. Story Bible (world + cast) ─> 4. Beat Sheet / Quest Flow ─> 5. Dialogue Sheet
+```
+
+## Key production decisions
+
+### How do you deliver real agency without exploding scope?
+
+Pair **Foldback (Convergence)** with **World-State Flags**: shift NPC reactions, available allies and call-back lines using tracked flags instead of building 8 duplicate levels seen by 10% of players.
+
+## Game Story Structures Compared (Ch. 5)
+
+| Structure | Pacing Control | Production Cost | Best Fit |
+| --- | --- | --- | --- |
+| Linear / String of Pearls | Maximum | Low-Med | Cinematic action, horror, narrative platformers |
+| Foldback Branching | High | Med-High | Choice-driven RPGs (Mass Effect, The Witcher) |
+| Pure Exponential Branching | Medium | Exponential! | Short visual novels & compact interactive fiction |
+| Open / Modular (Hub & World) | Low (player-led) | High | Open worlds (Skyrim, Breath of the Wild) |
+
+## Common pitfalls
+
+Promising infinite branches without budget (`2^N` explosion), relying on generic "save the world" stakes with zero personal anchor or letting big choices go unacknowledged.
+
+---
+
+# Ch. 6: Implementation, Production, Perspective & Environmental Story
+
+- **Book:** The Game Narrative Toolbox (Heussner, Finley, Hepler & Lemay)
+- **Part:** III · Production, Dialogue, Cutscenes & Troubleshooting
+- **Pages:** Ch. 6 · pp. 135-158
+- **Focus:** Production
+- **Interactive web page:** https://tecnicas-visuais-jogos.vercel.app/livros/narrativa#implementacao-producao-espaco-narrativo
+
+## Chapter summary
+
+Shows how story actually lands in the engine: player attention budgets, graphical perspective (1st vs. 3rd vs. isometric) as a storytelling lens, **Environmental Narrative** and production milestones.
+
+## Section map & key mechanics
+
+### 6.1-6.2 — Narrative Space, Attention Span & Graphical Perspective
+
+Combat, traversal and UI split player attention — place story beats in quiet valleys! **Perspective shapes empathy:** 1st-person heightens immediacy and dread; 3rd-person showcases body language; isometric spotlights group tactics and living dioramas.
+
+### 6.3 — Environmental Narrative
+
+Turns the level itself into a silent narrator: an abandoned dinner table, claw marks across a doorway, torn posters and lighting tell what happened with zero spoken words!
+
+### 6.4 — Production Execution, Dependencies & Asset Sheets
+
+Syncs narrative to engineering schedules: **String Lock** before VO recording and localization, unique line IDs, audio/animation tags and weekly syncs across art, audio and code.
+
+## Architecture & workflow
+
+```text
+Real Narrative Production Pipeline:
+  Quest Design ─> Greybox Level ─> Draft Text / Temp TTS Playtest
+  ─> String Lock ─> VO Recording + Localization (+40% UI buffer) ─> In-Game QA
+```
+
+## Key production decisions
+
+### When should voice-over be recorded?
+
+Only after greybox levels and pacing pass playtesting with text or temp TTS — studio pick-up sessions after late design cuts burn budget fast!
+
+### Where should exposition live without halting gameplay?
+
+Blend environmental props + brief traversal *walk-and-talk* exchanges, never during intense firefights where players miss every word!
+
+## Common pitfalls
+
+Recording VO before pacing is locked, triggering plot-critical dialogue during loud combat or forgetting localization and animation lead times.
+
+---
+
+# Ch. 7: Dialogue Craft: Ambient Barks vs. Interactive Trees
+
+- **Book:** The Game Narrative Toolbox (Heussner, Finley, Hepler & Lemay)
+- **Part:** III · Production, Dialogue, Cutscenes & Troubleshooting
+- **Pages:** Ch. 7 · pp. 159-184
+- **Focus:** Dialogue
+- **Skill:** `interactive-dialogue-trees-barks` (https://tecnicas-visuais-jogos.vercel.app/skills/interactive-dialogue-trees-barks/SKILL.md)
+- **Interactive web page:** https://tecnicas-visuais-jogos.vercel.app/livros/narrativa#dialogo-ambiente-interativo
+
+## Chapter summary
+
+Hands-on craft for both core dialogue formats — **Ambient (*Barks*)** and **Interactive (Trees/Hubs)** — tailored to action games, RPGs, MMOs and mobile/social.
+
+## Section map & key mechanics
+
+### 7.1-7.2 — Ambient Dialogue (Barks) & Action Games
+
+*Barks* are ultra-short lines (3-10 words) triggered by engine events (combat, weather, idle, flanking). In action games every line communicates tactical state + personality instantly, backed by 3-5 variants and cooldowns to stop robotic looping.
+
+### 7.3 — Interactive Dialogue: Hub-and-Spoke & Honest Choice Labels
+
+Structure conversations around **Hub-and-Spoke** nodes (optional lore spokes return to the hub cleanly) plus forward-moving commitments. Choice paraphrase labels MUST accurately match the tone and intent of the spoken line!
+
+### 7.4-7.5 — MMOs, Mobile/Social & Universal Quality Rules
+
+Mobile/social games demand crisp 1-2 sentence bursts per tap. Universal rules: **cut empty small-talk greetings**, enter scenes late and leave early, read every line **out loud** and cap spoken turns to ~15-25 words!
+
+## Architecture & workflow
+
+```text
+Hub-and-Spoke Interactive Dialogue (clean, zero dead ends):
+                  ┌──> [Ask about Clue A] ──┐
+  [Opening] ──> [CENTRAL HUB] ◀─────────────┘
+                  ├──> [Ask about Lore B] ──┘
+                  └──> [Commit / Advance] ──> (Set flag + Next beat)
+```
+
+## Key production decisions
+
+### Paraphrase labels vs. verbatim choice text?
+
+Short paraphrases work smoothly in voiced games (stopping players from reading the exact line before hearing it), provided the tone never betrays player intent (e.g. clicking "Disagree" and watching your hero insult an ally!).
+
+### Ideal word count per spoken line?
+
+Target ~15-25 words (1-2 sentences) in RPG/action dialogue, and 3-8 words for combat barks.
+
+## Ambient Barks vs. Interactive Dialogue (Ch. 7)
+
+| Dimension | Ambient / Barks | Interactive (Trees / Hubs) |
+| --- | --- | --- |
+| Typical length | 3-10 words | 10-25 words per turn |
+| Trigger | Engine event (damage, alert, zone) | Player initiation / scene trigger |
+| Primary hazard | Annoying repetition ("machine gun") | Text walls / misleading choice labels |
+| Golden rule | 3-5 variants + cooldown + priority | Hub-and-Spoke + tone-honest labels |
+
+## Common pitfalls
+
+Cramming 8-line monologues into tiny boxes, surprising players with an out-of-character spoken line, looping one combat bark 20 times or never reading dialogue aloud.
+
+---
+
+# Ch. 8: Cutscenes, Cinematics & Protecting Player Agency
+
+- **Book:** The Game Narrative Toolbox (Heussner, Finley, Hepler & Lemay)
+- **Part:** III · Production, Dialogue, Cutscenes & Troubleshooting
+- **Pages:** Ch. 8 · pp. 185-204
+- **Focus:** Cinematics
+- **Interactive web page:** https://tecnicas-visuais-jogos.vercel.app/livros/narrativa#cutscenes-cinematicas
+
+## Chapter summary
+
+Separates real-time **Cutscenes** from pre-rendered **Cinematics**, shows when taking away control is truly earned and scales presentation across RPGs, MMOs and indie/mobile budgets.
+
+## Section map & key mechanics
+
+### 8.1 — Cutscenes vs. Cinematics & the Cost of Taking Control
+
+Removing player input is narrative’s priciest currency: cut only when exact facial acting, dramatic staging or time skips cannot be played — and **always allow skipping**!
+
+### 8.2-8.3 — Scaling by Budget & Genre
+
+AAA/RPG: real-time in-engine cutscenes preserve custom gear and load cleanly; Indie/Mobile: illustrated panels (*motion comics*), expressive portraits and tight intro/outro beats deliver heart at 1/20 the cost; MMOs: never trap one player in long movies while their party moves on!
+
+### 8.4 — Cutscene Script Formatting
+
+Use clean scene headers, concise visual action lines (only what the camera actually sees!), centered speaker cues and brief acting notes for animators and VO directors.
+
+## Architecture & workflow
+
+```text
+Cutscene Gatekeeper Checklist:
+  1. Can players PLAY this beat (scripted event / walk-and-talk)? -> PLAY IT!
+  2. If a cutscene is essential: brief (< 90 s), visually dynamic, skippable + subtitled!
+  3. Sacred rule: NEVER use a cutscene to steal a victory the player just earned!
+```
+
+## Key production decisions
+
+### Real-time engine cutscene vs. pre-rendered video?
+
+Real-time mirrors player outfits/state, shrinks install size and blends seamlessly back into play; pre-rendered fits stylized intros/outros or trailers.
+
+## Common pitfalls
+
+Putting an unskippable cutscene right before a tough boss with no checkpoint after it, or making the hero lose in a cutscene right after winning the gameplay fight!
+
+---
+
+# Ch. 9: Narrative Troubleshooting, Production Cuts & Pacing Fixes
+
+- **Book:** The Game Narrative Toolbox (Heussner, Finley, Hepler & Lemay)
+- **Part:** III · Production, Dialogue, Cutscenes & Troubleshooting
+- **Pages:** Ch. 9 · pp. 205-230
+- **Focus:** Editing & QA
+- **Interactive web page:** https://tecnicas-visuais-jogos.vercel.app/livros/narrativa#troubleshooting-revisao-narrativa
+
+## Chapter summary
+
+Tackles late-production reality: patching plot holes, tightening sluggish pacing, surviving cut levels/characters cleanly and running thorough conditional-flag narrative QA.
+
+## Section map & key mechanics
+
+### 9.1 — Surviving mid-production scope cuts
+
+Levels, bosses and side characters WILL get cut: keep load-bearing plot reveals portable (never welded to one cuttable room) and merge thin secondary NPCs into stronger combined characters!
+
+### 9.2 — Diagnosing pacing, motivation & dissonance
+
+Surgical playtest checks: *Can the player state their immediate goal AND why it matters? Where do energy valleys drag? Do any lines contradict what the player just did?*
+
+### 9.3 — Surgical trimming & Narrative QA
+
+Trim 20-30% excess text on the final edit pass, verify every conditional dialogue flag (zero lines mentioning a dead NPC!) and audit continuity after final level tweaks.
+
+## Architecture & workflow
+
+```text
+Pre-String-Lock Narrative QA Checklist:
+  [ ] Does every critical beat survive if an optional area is skipped?
+  [ ] Was 20-30% wordiness cut during an out-loud table read?
+  [ ] Were all state-flag combinations (alive/dead, quest order) tested?
+  [ ] Can fresh playtesters summarize their current motivation in 1 sentence?
+```
+
+## Key production decisions
+
+### How do you salvage a key reveal when its whole level gets cut?
+
+Relocate the reveal into a camp dialogue, an environmental radio/note in the next area or merge the cut NPC’s function into an existing ally — never leave a silent plot hole!
+
+## Common pitfalls
+
+Clinging to darling scenes that kill pacing, leaving orphaned lines referencing cut features or skipping state-flag permutation QA.
+
+
+========================================================================
+PART 7: GAME WRITING: NARRATIVE SKILLS FOR VIDEOGAMES (9 CHAPTERS)
+========================================================================
+
+# Game Writing: Narrative Skills for Videogames — Chris Bateman (ed.) · Dansky, DeMarle, Pratchett, Adams, Bartle, Dimopoulos, Despain & more
+---
+
+
+---
+
+> 2nd Edition (Bloomsbury Academic, 2021 · ISBN 978-1-5013-4895-2 · 18 chapters · 457 pages)
+---
+
+> Interactive page: https://tecnicas-visuais-jogos.vercel.app/livros/escrita
+---
+
+
+---
+
+# Ch. 1: Foundations of Game Narrative & Interactive Writing
+
+- **Book:** Game Writing: Narrative Skills for Videogames, 2nd Ed. (Chris Bateman et al.)
+- **Part:** I · Narrative Craft, Nonlinearity & Guiding Players (Ch. 1-10)
+- **Pages:** Ch. 1-3 · pp. 1-72
+- **Focus:** Foundations
+- **Interactive web page:** https://tecnicas-visuais-jogos.vercel.app/livros/escrita#narrativa-basico-escrita
+
+## Chapter summary
+
+Synthesizes the opening 3 chapters (Richard Dansky, Stephen Jacobs, Richard Boon): the 3 purposes of game narrative (**Immersion, Reward & Identification**), shared vocabulary and keeping gameplay inside every line.
+
+## Section map & key mechanics
+
+### Ch. 1 — The Purpose of Game Narrative (Richard Dansky)
+
+Game narrative serves three core roles: **Immersion** (grounds space and actions with emotional weight), **Reward** (reveals and payoffs honoring player effort) and **Identification** (anchors who you are and why you care). Separates story, character, setting, backstory, cutscenes, scripted events and in-game artifacts.
+
+### Ch. 2 — The Basics of Narrative (Stephen Jacobs)
+
+Adapts dramatic structure (setup, rising conflict, crisis, climax, resolution), theme, arcs and pacing to an interactive medium where players steer the tempo.
+
+### Ch. 3 — Writing for Games (Richard Boon)
+
+Teaches how to keep **gameplay inside the writing**: leverage the real tools the engine offers (dialogue, item descriptions, scripted events, UI) with lean collaborative craft.
+
+## Architecture & workflow
+
+```text
+The Game Narrative Triad (Dansky Ch. 1):
+  [ Immersion ]      ──> Grounds the 3D space with emotional weight
+  [ Reward ]         ──> Pays off mastery and exploration with revelations
+  [ Identification ] ──> Anchors the player’s role and motivation
+```
+
+## Key production decisions
+
+### Story vs. Backstory
+
+Backstory happened BEFORE the player picked up the controller; Story happens RIGHT NOW through player action — never let backstory crowd out the playable present!
+
+## Common pitfalls
+
+Writing a passive screenplay where players merely click through disconnected fights to reach the next movie.
+
+---
+
+# Ch. 2: Nonlinear Narrative & Keeping the Player on Track
+
+- **Book:** Game Writing: Narrative Skills for Videogames, 2nd Ed. (Chris Bateman et al.)
+- **Part:** I · Narrative Craft, Nonlinearity & Guiding Players (Ch. 1-10)
+- **Pages:** Ch. 4-5 · pp. 73-114
+- **Focus:** Flow & Guidance
+- **Interactive web page:** https://tecnicas-visuais-jogos.vercel.app/livros/escrita#narrativa-nao-linear-golden-path
+
+## Chapter summary
+
+Pairs **Mary DeMarle** (*Deus Ex*, *Guardians of the Galaxy*) on modular nonlinear storytelling with **Chris Bateman** on balancing freedom vs. clarity through **The Spine, Golden Path & Breadcrumbing**.
+
+## Section map & key mechanics
+
+### Ch. 4 — Modular Nonlinear Game Narrative (Mary DeMarle)
+
+Merge story and freedom without continuity breaks: (1) eliminate internal contradictions, (2) deploy **multiple storytelling vehicles** (architecture, comms, props, dialogue), (3) **layer details** (brief mandatory layer + deep optional layers) and (4) **think modular** (story beats that survive out-of-order discovery).
+
+### Ch. 5 — The Spine, Golden Path & Breadcrumbing (Chris Bateman)
+
+Resolves **Freedom vs. Clarity**: chart the **Spine** and **Golden Path** — the critical path completing the game — and nudge straying players with **Breadcrumbing** (physical breadcrumbs: lighting, landmarks, trails, sound + subtle dialogue/journal reminders) without heavy-handed rails!
+
+## Architecture & workflow
+
+```text
+Freedom Without Losing the Player:
+  [ Golden Path / Spine ] ──> Unmistakable primary arc (light, landmarks, dialogue)
+         ├──> [ Modular Side Branches ]         (optional depth layers)
+         └──> [ Physical & Verbal Breadcrumbs ] (gentle guidance, no invisible walls)
+```
+
+## Key production decisions
+
+### How strongly should you signpost?
+
+Signpost the Golden Path boldly (sightlines, light, landmarks) while rewarding curiosity on side trails — getting lost accidentally frustrates; wandering intentionally delights!
+
+## Common pitfalls
+
+Building open spaces where players have zero idea where to go next, or writing nonlinear modules that falsely assume an optional scene already occurred.
+
+---
+
+# Ch. 3: Characters, Scripted Events, Comedy, Licenses & Audience Needs
+
+- **Book:** Game Writing: Narrative Skills for Videogames, 2nd Ed. (Chris Bateman et al.)
+- **Part:** I · Narrative Craft, Nonlinearity & Guiding Players (Ch. 1-10)
+- **Pages:** Ch. 6-10 · pp. 115-216
+- **Focus:** Voice & Audience
+- **Interactive web page:** https://tecnicas-visuais-jogos.vercel.app/livros/escrita#personagens-comedia-licencas-publico
+
+## Chapter summary
+
+Gathers 5 craft chapters: game characters (Andrew S. Walsh), cutscenes & scripted events (Dansky), interactive comedy (Kuehnel & Entin), licensed worlds (James Swallow) and audience/disability needs (Rhianna Pratchett).
+
+## Section map & key mechanics
+
+### Ch. 6-7 — Characters in Motion & Scripted Events (Walsh & Dansky)
+
+Game characters prove who they are by how they **act under pressure** beside the player; real-time **scripted events** (*Half-Life* style without hijacking the camera) deliver spectacle while keeping control intact!
+
+### Ch. 8-9 — Writing Comedy & Licensed Worlds (Kuehnel/Entin & Swallow)
+
+**Game comedy** battles unpredictable player timing (lean on situational, physical and varied reactive humor — NEVER repeat a punchline!). On **licenses**, honor franchise DNA while carving room for fresh player agency.
+
+### Ch. 10 — Needs of the Audience & Players with Disabilities (Rhianna Pratchett)
+
+Serving your audience includes players with sensory, motor or cognitive disabilities: clean writing, thoughtful subtitles, pacing breathers and emotional clarity widen who can share your story.
+
+## Architecture & workflow
+
+```text
+Dramatic Delivery Ladder:
+  1. In-World Scripted Event (player keeps camera & controls!)
+  2. Crisp Reactive Dialogue / Situational Comedy (play-once jokes!)
+  3. Short Cutscene (only when bespoke staging/acting is irreplaceable)
+```
+
+## Key production decisions
+
+### Why do repeated jokes ruin game comedy?
+
+Comedy lives on surprise; an NPC repeating the exact same punchline 12 times turns hilarious into unbearable — flag comic barks as *play-once*!
+
+## Common pitfalls
+
+Looping comic barks indefinitely, neglecting subtitle timing/accessibility or snatching camera control for tiny routine events.
+
+---
+
+# Ch. 4: Beware of Localization (Tim Langdell’s Production Rules)
+
+- **Book:** Game Writing: Narrative Skills for Videogames, 2nd Ed. (Chris Bateman et al.)
+- **Part:** II · Localization, Voice, Interchangeable Lines & Engines (Ch. 11-14)
+- **Pages:** Ch. 11 · pp. 217-226
+- **Focus:** Localization
+- **Skill:** `narrative-localization-vo-pipeline` (https://tecnicas-visuais-jogos.vercel.app/skills/narrative-localization-vo-pipeline/SKILL.md)
+- **Interactive web page:** https://tecnicas-visuais-jogos.vercel.app/livros/escrita#localizacao-armadilhas
+
+## Chapter summary
+
+**Tim Langdell’s** field guide against the costliest localization mistakes in games: **never concatenate strings**, mandatory translator context notes, lip-sync timing, gender/plurals, cultural adaptation and in-game LQA.
+
+## Section map & key mechanics
+
+### 11.1 — Golden Rule: NEVER Concatenate Strings!
+
+Assembling `"You found " + num + " " + adj + " " + item` in code **breaks almost every non-English language** via word order, grammatical gender, declensions and plural rules (Slavic languages have 3+ plural forms!). Author whole parameterized sentences with ICU plural/gender support!
+
+### 11.2 — Translation Notes, Local Color & Cultural Pitfalls
+
+Without context notes, `"Fire!"` gets translated as "Flames!" instead of "Shoot!". Record **speaker, listener, tone, max character limit and UI context**; puns and idioms need *transcreation*, never literal translation.
+
+### 11.3 — Lip-Sync, Game-Literate Translators & In-Game LQA
+
+Translated VO often runs 20-40% longer (breaking lip-sync and hardcoded cutscene timers!). Hire translators who actually play games and run **LQA inside the compiled game** (not just spreadsheets) to catch UI truncation and inverted meaning.
+
+## Architecture & workflow
+
+```text
+Broken (fails localization):
+  msg = "You found " + adj + " " + noun;   // word order, gender & plurals fail!
+
+Safe (localization-ready):
+  { id: "UI_FOUND_ITEM", text: "You found {item_acc}.",
+    context: "HUD toast on pickup; max 36 chars; speaker: system" }
+```
+
+## Key production decisions
+
+### How much headroom should UI and audio timers reserve?
+
+Reserve **+35-40%** UI text width and drive dialogue/cutscene timing from the localized audio clip duration (never hardcode `sleep(2.4s)`!).
+
+## Common pitfalls
+
+Concatenating phrase fragments in code, sending bare spreadsheets with zero speaker/context column, hardcoding English subtitle durations or skipping live in-game LQA.
+
+---
+
+# Ch. 5: Writing for Voice Actors (VO) & Booth Direction
+
+- **Book:** Game Writing: Narrative Skills for Videogames, 2nd Ed. (Chris Bateman et al.)
+- **Part:** II · Localization, Voice, Interchangeable Lines & Engines (Ch. 11-14)
+- **Pages:** Ch. 12 · pp. 227-254
+- **Focus:** Voice Acting
+- **Interactive web page:** https://tecnicas-visuais-jogos.vercel.app/livros/escrita#atores-de-voz-vo
+
+## Chapter summary
+
+Shows how to write for the **spoken human voice** (not silent page reading), protect actor vocal cords during combat sessions, supply concrete booth direction and capture natural performances.
+
+## Section map & key mechanics
+
+### 12.1 — Spoken Word vs. Written Prose
+
+Eyes breeze past dense nested clauses; voices stumble! Write with natural breath rhythm, contractions and punchy phrasing — scrub tongue-twisters and harsh sibilant clusters (`s`/`sh`) right in front of the mic.
+
+### 12.2 — Accommodating the Human Voice & Session Order
+
+Schedule screaming, death and combat effort lines **at the end of the session** (never first — saves vocal cords!), include phonetic pronunciation guides for invented names and tell actors the **preceding beat and physical distance** (whispering beside vs. shouting across 20 m).
+
+## Architecture & workflow
+
+```text
+Pro VO Recording Line Entry:
+  ID: CH02_ALLY_044 | Speaker: MARA | Listener: PLAYER (15m, heavy rain)
+  Direction: [winded, tense urgency — DO NOT shout, guard nearby]
+  Pronunciation: "Kaelen" = KAY-len
+  Line: "Over here — Kaelen’s generator will not hold another minute."
+```
+
+## Key production decisions
+
+### How many takes per line in the booth?
+
+Usually **3 sequential takes (ABC)** for key lines and bark variants — gives audio editors rhythmic options without expensive re-bookings.
+
+## Common pitfalls
+
+Recording battle screams in hour one, omitting physical distance/emotion in booth scripts (flat "radio announcer" reads) or skipping pronunciation guides.
+
+---
+
+# Ch. 6: Interchangeable Dialogue & Dialogue Engines (Adams & Bateman)
+
+- **Book:** Game Writing: Narrative Skills for Videogames, 2nd Ed. (Chris Bateman et al.)
+- **Part:** II · Localization, Voice, Interchangeable Lines & Engines (Ch. 11-14)
+- **Pages:** Ch. 13-14 · pp. 255-314
+- **Focus:** Dialogue Systems
+- **Skill:** `dialogue-engines-interchangeable` (https://tecnicas-visuais-jogos.vercel.app/skills/dialogue-engines-interchangeable/SKILL.md)
+- **Interactive web page:** https://tecnicas-visuais-jogos.vercel.app/livros/escrita#dialogo-intercambiavel-motores
+
+## Chapter summary
+
+Two legendary technical chapters: **Dr. Ernest Adams** on mapping speech spaces, simultaneous events and vocal inflections; and **Chris Bateman** on engineering event-driven and state-aware **Dialogue Engines**.
+
+## Section map & key mechanics
+
+### Ch. 13.1 — Speech Space, Simultaneous Events & Interruptions (Ernest Adams)
+
+Maps every game event that triggers speech (single-line, optional multi-line, long commentary). Enforces strict **simultaneous-event & interruption rules** (priority, short expiry queue or clean cut — never overlapping crosstalk or stale lines firing 10 seconds late!).
+
+### Ch. 13.2 — Vocal Inflections & Modular Recording Rules
+
+When stitching dynamic commentary (e.g. sports play-by-play), pitch contour shifts by sentence role (**declarative, imperative, interrogative**)! To avoid "Frankenstein splicing", record **same time of day, same mic, fixed mic distance** and never mix clips across years!
+
+### Ch. 14 — Dialogue Engine Architectures (Chris Bateman)
+
+Classifies production engines: **Event-Driven** (direct actions, spatial triggers and game-state events, e.g. *eat pellet -> eat ghost*), **Choice Trees/Hubs** and **Rule/Criteria Engines** (score live world state to pick the most specific unused bark!).
+
+## Architecture & workflow
+
+```text
+Event & Criteria-Driven Dialogue Engine (Adams + Bateman):
+  Game Event (e.g. HP < 20% + Rain + Target = Boss)
+    ─> Score Criteria Specificity (most matching facts = highest priority!)
+    ─> Check Speaker Exclusivity + Cooldown + Interruption Queue
+    ─> Play sharpest matching clip (mark spent so next trigger varies!)
+```
+
+## Key production decisions
+
+### When should you splice interchangeable audio clips?
+
+Mainly in sports/racing commentary covering hundreds of names — and even then record multiple pitch inflections in the same booth session! Narrative games should record complete lines selected via criteria engines.
+
+## Game Dialogue Engine Types Compared (Bateman Ch. 14)
+
+| Engine Kind | How Lines Trigger | Best Use | Critical Safeguard |
+| --- | --- | --- | --- |
+| Linear / Sequential | Ordered list fired by triggers | Walk-and-talk, tight beats | Handle mid-sentence combat interruption cleanly |
+| Choice Tree / Hub | Explicit player picks + flags | RPGs, detective games, visual novels | Test flag permutations & tone-honest labels |
+| Event / Criteria Engine | Queries world state for sharpest match | Reactive barks (Left 4 Dead, Hades, Uncharted) | Cooldowns, per-speaker exclusivity & expiry TTL |
+
+## Common pitfalls
+
+Letting stale queued lines fire 8 seconds after combat ends, splicing clips recorded at different mic distances/inflections or omitting interruption priority.
+
+---
+
+# Ch. 7: MMO Storytelling & "The Tales Cities Tell"
+
+- **Book:** Game Writing: Narrative Skills for Videogames, 2nd Ed. (Chris Bateman et al.)
+- **Part:** III · MMOs, Narrative Cities, Script Formats & Play Contracts (Ch. 15-18)
+- **Pages:** Ch. 15-16 · pp. 315-364
+- **Focus:** Worlds & Cities
+- **Skill:** `environmental-storytelling-cities` (https://tecnicas-visuais-jogos.vercel.app/skills/environmental-storytelling-cities/SKILL.md)
+- **Interactive web page:** https://tecnicas-visuais-jogos.vercel.app/livros/escrita#mmo-storytelling-cidades
+
+## Chapter summary
+
+Unites **Dr. Richard Bartle** (MUD co-creator) on persistent-world MMO storytelling (**Phasing vs. Instancing**, Theme Park vs. Sandbox) with **Dr. Konstantinos Dimopoulos** (*Virtual Cities*) on **urban design and city storytelling**!
+
+## Section map & key mechanics
+
+### Ch. 15 — Massively Multiplayer Storytelling (Dr. Richard A. Bartle)
+
+Maps **Theme Park vs. Sandbox** at strategic and tactical levels, tackles **endlessness** and daily quests, and contrasts the two shared-world tools: **Instancing** (private copy for a party) vs. **Phasing** (the same open street changes visually based on each player’s quest progress!).
+
+### Ch. 16.1 — The Tales Cities Tell (Dr. Konstantinos Dimopoulos)
+
+Three urban-world approaches: **Recreation** (faithful real city), **Inspiration** (distilling real elements into a fresh layout) and **Invention** (coherent fantastical urbanism). Always open with 3 questions: *Where is the city? When do events occur? How big is it?*
+
+### Ch. 16.2 — Spot Rules for Great Narrative Game Cities
+
+Every memorable game city needs a **guiding vision**, **legible urban structure** (vertical landmarks, distinct districts with unmistakable materials/silhouettes, clear avenues, transition zones) so architecture itself tells social and economic history — with zero text dumps!
+
+## Architecture & workflow
+
+```text
+Urban Storytelling Blueprint (Dimopoulos Ch. 16):
+  1. 3 Opening Questions: Where? · When? · What scale?
+  2. Approach:            Recreation  |  Inspiration  |  Invention
+  3. Urban Legibility:    Landmarks + Distinct Districts + Sightline Axes + Facade History
+```
+
+## Key production decisions
+
+### Instancing vs. Phasing in shared worlds?
+
+Use **Instancing** for dramatic private climaxes without strangers photobombing; use **Phasing** to make an open city visibly evolve after player quests (watch out for splitting friends across phases!).
+
+### How does a city tell stories through architecture alone?
+
+Differentiate districts by height, density, materials, wear, foliage and lighting — every block should reveal who lives there, what era built it and what happened recently.
+
+## Three Approaches to Game Cities (Dimopoulos Ch. 16)
+
+| Approach | Fidelity | Narrative Strength | Main Watch-Out |
+| --- | --- | --- | --- |
+| Recreation | Real streets & facades | Historical authenticity & local recognition | True scale can create slow empty commutes |
+| Inspiration | Essence + spatial synthesis | Packs iconic landmarks without tedium | Keep material and climate logic consistent |
+| Invention | Original / fantastical | Maximum thematic & mechanical expression | Without urban logic (water, food, routes) feels fake |
+
+## Common pitfalls
+
+Building uniform copy-paste city blocks with zero landmarks or district identity, or breaking MMO immersion by making 40 players queue for the same unique boss respawn.
+
+---
+
+# Ch. 8: Interactive Script Formats (Screenplay, Flowchart, Sheet & Code)
+
+- **Book:** Game Writing: Narrative Skills for Videogames, 2nd Ed. (Chris Bateman et al.)
+- **Part:** III · MMOs, Narrative Cities, Script Formats & Play Contracts (Ch. 15-18)
+- **Pages:** Ch. 17 · pp. 365-378
+- **Focus:** Tools & Formats
+- **Interactive web page:** https://tecnicas-visuais-jogos.vercel.app/livros/escrita#formatos-roteiro-interativo
+
+## Chapter summary
+
+**Wendy Despain’s** practical guide to the 4 script formats shipped across real studios — weighing human readability, engine import, localization safety and conditional tokens.
+
+## Section map & key mechanics
+
+### 17.1 — Screenplay Format & Flowcharts / Graphs
+
+**Screenplays** (Final Draft, FadeIn, Celtx) read cleanly for linear cutscenes yet import poorly into engines. **Flowcharts / Node Graphs** (Twine, Articy, Yarn) map branching topology and bottlenecks visually!
+
+### 17.2 — Spreadsheets & Pseudo-Coded Scripts
+
+**Spreadsheets** (CSV/JSON holding `StringID`, `Speaker`, `Line`, `Context`, `Condition`, `MaxChars`, `AudioFile`) power real production localization, VO booths and automated engine import! **Pseudo-coded tokens** (`{LoveInterest:Princess|Prince}`) require strict localization care for gendered grammar!
+
+## Architecture & workflow
+
+```text
+Engine- & LLM-Ready Dialogue Sheet Schema:
+  | StringID      | Speaker | Condition       | MaxCh | Context / VO Dir      | Text (EN) |
+  | Q04_GUARD_01  | GUARD   | rep_city >= 2   | 64    | Gate, friendly nod    | Go ahead. |
+```
+
+## Key production decisions
+
+### Best format for indie or AI-assisted workflows?
+
+Author in **Ink / Yarn Spinner** (or structured JSON/CSV with `StringID` + `Condition` + `Context`) rather than `.docx` files: validates broken links at build time, exports cleanly to localization and stays 100% machine-readable!
+
+## The 4 Interactive Script Formats Compared (Despain Ch. 17)
+
+| Format | Human Reading | Engine Import | Best Application |
+| --- | --- | --- | --- |
+| Screenplay | Excellent | Poor (manual) | Linear cutscenes & table reads |
+| Flowchart / Graph | Great for topology | Good (Ink, Yarn, Articy) | Branching dialogue, hubs & quest trees |
+| Spreadsheet / CSV | Tabular / scalable | Excellent (automated) | Barks, localization, VO & large databases |
+| Pseudo-Code / Tokens | Technical | Direct in engine | Dynamic swaps (watch gendered languages!) |
+
+## Common pitfalls
+
+Writing thousands of lines in `.docx` without stable String IDs (nightmare for VO and localization) or abusing `{he/she}` token swaps that break inflected languages.
+
+---
+
+# Ch. 9: The Avatar, the Player’s Mask & Play Contracts
+
+- **Book:** Game Writing: Narrative Skills for Videogames, 2nd Ed. (Chris Bateman et al.)
+- **Part:** III · MMOs, Narrative Cities, Script Formats & Play Contracts (Ch. 15-18)
+- **Pages:** Ch. 18 · pp. 379-400
+- **Focus:** Identity & Contract
+- **Skill:** `game-characters-player-mask` (https://tecnicas-visuais-jogos.vercel.app/skills/game-characters-player-mask/SKILL.md)
+- **Interactive web page:** https://tecnicas-visuais-jogos.vercel.app/livros/escrita#avatar-mascara-contratos-jogo
+
+## Chapter summary
+
+Closes the 2nd edition with **Chris Bateman’s** theory of the **Play Contract** — mapping the 8 distinct ways a game avatar acts as an interactive mask between author and player.
+
+## Section map & key mechanics
+
+### 18.1 — Playing with Dolls: The Avatar as a Mask
+
+Unlike film (watching from outside), games hand the player a **mask** (the avatar): you are simultaneously yourself and the character. Violating the unspoken contract about who steers breaks trust instantly!
+
+### 18.2 — The 8 Play Contracts
+
+Maps every real contract: (1) **Solely a Mask** (silent avatar, pure projection), (2) **Player and Developer Take Turns** (play + cutscene rhythm), (3) **You Choose From Our Choices** (branching RPG), (4) **Our World, Your Story** (systemic sandbox), (5) **Your World, Our Rules** (builder/creator), (6) **Avatar as Mischief Maker** (*Untitled Goose Game*), (7) **Avatar as Witness** and (8) **Avatar as Invitation**.
+
+## Architecture & workflow
+
+```text
+The Play Contract Spectrum (Bateman Ch. 18):
+  [ Author Control ] ◀───────────────────────────────────────▶ [ Player Control ]
+  Take Turns (Cutscenes) · Curated Choices · Pure Mask · Our World, Your Story
+```
+
+## Key production decisions
+
+### Why declare your Play Contract upfront?
+
+Players embrace almost any contract as long as it stays **honest and consistent**! Promising "Our World, Your Story" and then forcing a betrayal inside a mandatory cutscene shatters immersion.
+
+## Common pitfalls
+
+Mixing conflicting contracts mid-game (granting total moral freedom for 10 hours, then forcing an out-of-character act in an unskippable cutscene).
+
+
+========================================================================
+PART 8: INTERACTIVE STORYTELLING (7 CHAPTERS)
+========================================================================
+
+# Interactive Storytelling — Andrew Glassner
+---
+
+
+---
+
+> 1st Edition (A K Peters / CRC Press, 2004 · 5 parts · 14 chapters · 529 pages)
+---
+
+> Interactive page: https://tecnicas-visuais-jogos.vercel.app/livros/storytelling
+---
+
+
+---
+
+# Ch. 1: People, Stories, Games & Character Psychology
+
+- **Book:** Interactive Storytelling (Andrew Glassner)
+- **Part:** I-II · People, Characters, Plot & Story Technique (Ch. 1-4)
+- **Pages:** Ch. 1-2 · pp. 3-52
+- **Focus:** Character Psychology
+- **Interactive web page:** https://tecnicas-visuais-jogos.vercel.app/livros/storytelling#pessoas-historias-personagem
+
+## Chapter summary
+
+Examines why humans love both stories and games, then builds Glassner’s **3-Layer Character Model** (public mask, hidden flaw/values and active goal under pressure).
+
+## Section map & key mechanics
+
+### Ch. 1 — People, Stories & Games
+
+Stories deliver author-shaped **emotional transformation**; games deliver player-steered **agency and mastery**. Merging both requires characters and worlds designed to respond dramatically to human decisions!
+
+### Ch. 2 — Character Architecture (Mask, Flaw & Arc)
+
+Believable characters live in tension between their **Public Mask** (how they want to appear), their **Inner Truth/Flaw** (fear, pride, vulnerability) and an **Active Goal** forcing choices. Even a monster or alien only hits hard emotionally when it targets the protagonist’s specific vulnerability!
+
+## Architecture & workflow
+
+```text
+Glassner’s Character Engine (Ch. 2):
+  [ Public Mask ]  <── friction ──>  [ Hidden Flaw / Fear ]
+         │                                     │
+         └──────────> [ Choices Under Pressure ] <┘  (reveals true character!)
+```
+
+## Key production decisions
+
+### How do you make an antagonist or threat memorable?
+
+Design the obstacle to challenge the hero’s exact **psychological or physical weak spot** so every encounter advances character growth.
+
+## Common pitfalls
+
+Defining characters only through visual style or stat sheets without naming what they fear losing or what inner contradiction drives them.
+
+---
+
+# Ch. 2: Plot Architecture, Tension Curves & Story Technique
+
+- **Book:** Interactive Storytelling (Andrew Glassner)
+- **Part:** I-II · People, Characters, Plot & Story Technique (Ch. 1-4)
+- **Pages:** Ch. 3-4 · pp. 53-124
+- **Focus:** Plot & Pacing
+- **Interactive web page:** https://tecnicas-visuais-jogos.vercel.app/livros/storytelling#trama-tecnicas-narrativas
+
+## Chapter summary
+
+Covers the inner mechanics of **Plot** (causality, tension curves, turning points, subplots, setup/payoff) and classic **Story Technique** (POV, foreshadowing, dramatic irony and suspense).
+
+## Section map & key mechanics
+
+### Ch. 3 — Plot, Tension Curves & Causality
+
+Real plot is never "A and then B and then C" — it is **"A, THEREFORE B, BUT C"** (causality + conflict!). Alternate rising tension peaks with quiet recovery valleys — nonstop 100% intensity numbs players fast!
+
+### Ch. 4 — Story Technique: Foreshadowing, Irony & Suspense
+
+**Foreshadowing** plants visual/verbal clues early so twists feel earned and inevitable; **Suspense** comes from letting the audience spot the ticking bomb under the table, not cheap jump scares; **Point of View** controls what players know vs. what the world hides.
+
+## Architecture & workflow
+
+```text
+Healthy Pacing Curve (Peaks + Recovery Valleys):
+  Tension ▲              /         /          │      /     /     /  /    (climax)
+          │  ___/  ___/    _/  /    ___ (resolution)
+          └────────────────────────────────> Time (valleys make peaks hit harder!)
+```
+
+## Key production decisions
+
+### How do you plant foreshadowing cleanly in games?
+
+Introduce a threat, tool or character quirk in a low-stakes space 20 minutes before the climax so players feel sharp ("I saw the clues!") when it pays off.
+
+## Common pitfalls
+
+Running nonstop combat with zero breathing valleys (causes fatigue) or springing arbitrary twists with zero prior setup (*deus ex machina*).
+
+---
+
+# Ch. 3: Game Experience, Rules, Scoring & Gameplay Alignment
+
+- **Book:** Interactive Storytelling (Andrew Glassner)
+- **Part:** III · Game Experience, Rules & Gameplay (Ch. 5-7)
+- **Pages:** Ch. 5-7 · pp. 125-196
+- **Focus:** Game Systems
+- **Interactive web page:** https://tecnicas-visuais-jogos.vercel.app/livros/storytelling#estrutura-jogo-regras-gameplay
+
+## Chapter summary
+
+Examines the gameplay half of the merger — *Flow*, the behavioral incentives baked into rules and scoring, and aligning mechanical rewards with dramatic themes.
+
+## Section map & key mechanics
+
+### Ch. 5 — Game Experience & Flow
+
+Players enter *Flow* when challenge tracks rising skill with crystal-clear feedback; jarring UI friction, unfair rules or abrupt narrative stops shatter that state immediately.
+
+### Ch. 6-7 — Rules, Scoring & Theme-Aligned Gameplay
+
+**Your rules and scoring system are your game’s true moral compass:** if dialogue praises diplomacy while XP and loot reward only combat kills, players will follow the scoring! Align mechanical incentives with the dramatic arc.
+
+## Architecture & workflow
+
+```text
+Mechanic <-> Theme Alignment (Glassner Ch. 6-7):
+  What XP / loot / score rewards  ===  What the story theme celebrates!
+  If they clash ──> Ludonarrative Dissonance (players always follow the rules!)
+```
+
+## Key production decisions
+
+### How do you prevent narrative-scoring conflict?
+
+Audit every XP, currency and achievement source: if peaceful, stealth or curious play earns less reward than brute force, rebalance the reward curves!
+
+## Common pitfalls
+
+Writing a theme about empathy or mystery inside a ruleset that rewards only rapid destruction and grinding.
+
+---
+
+# Ch. 4: Merging Structures, Branching Narratives & Hypertext
+
+- **Book:** Interactive Storytelling (Andrew Glassner)
+- **Part:** IV-V · Merging Structures, Pitfalls & Story Environments (Ch. 8-14)
+- **Pages:** Ch. 8-9 · pp. 197-258
+- **Focus:** Interactive Structure
+- **Skill:** `nonlinear-story-structures` (https://tecnicas-visuais-jogos.vercel.app/skills/nonlinear-story-structures/SKILL.md)
+- **Interactive web page:** https://tecnicas-visuais-jogos.vercel.app/livros/storytelling#estruturas-fusao-ramificacao-hipertexto
+
+## Chapter summary
+
+Dissects every topology trying to unite story and interactivity — **Linear, Pure Branching, String of Pearls, Foldback/Braided, Open-Structure and Hypertext** — pinpointing where each succeeds or explodes.
+
+## Section map & key mechanics
+
+### Ch. 8 — Structures for Merging Story & Game
+
+Surveys the full spectrum (from fiction/film to tabletop and RPGs): **String of Pearls** (open playable arenas linked by authored story pearls), **Foldback / Braided** (branches diverge and reconverge with state memory) and **Open-Structure** world-state narratives.
+
+### Ch. 9 — Pure Branching (Combinatorial Explosion) & Hypertext
+
+Proves the harsh math of naive trees: just 10 binary choices produce `2^10 = 1,024` distinct endings — 99.9% of authored content is never seen on one playthrough! Shows how **hypertext / recombineable nodes** and **state variables** sustain felt agency without exponential cost.
+
+## Architecture & workflow
+
+```text
+Interactive Story Topologies (Glassner Ch. 8-9):
+  Pure Tree:        ● ─> ●● ─> ●●●● ─> 2^N leaves (unsustainable!)
+  String of Pearls: [Open Arena] ─> (Pearl) ─> [Open Arena] ─> (Pearl)
+  Foldback / Braid: ● ─> [Branch A / B] ─> (Shared beat + flags shift reactions!)
+```
+
+## Key production decisions
+
+### Hypertext/Storylets vs. Foldback?
+
+Pick **Foldback** when you want escalating dramatic acts and a tight climax; pick **Storylets/Hypertext** (nodes unlocked by state preconditions) for exploratory worlds and emergent tales (*80 Days*, *Fallen London*).
+
+## Story x Game Merging Topologies (Glassner Ch. 8-9)
+
+| Topology | Content Growth | Felt Agency | Main Risk |
+| --- | --- | --- | --- |
+| Pure Branching Tree | Exponential (2^N) | Very high | Unbuildable at scale; 95%+ unseen per run |
+| String of Pearls | Linear O(N) | Local / tactical | Local choices rarely alter macro plot |
+| Foldback / Braided | Linear + flags | High (if acknowledged) | Feels fake if convergence forgets choices |
+| Storylets / Hypertext | Modular O(N) | Very high | Needs careful curation to sustain dramatic arcs |
+
+## Common pitfalls
+
+Drawing an unconstrained branching tree with zero convergence nodes, or reconverging branches with zero character memory of what the player chose.
+
+---
+
+# Ch. 5: Common Pitfalls of Interactive Storytelling
+
+- **Book:** Interactive Storytelling (Andrew Glassner)
+- **Part:** IV-V · Merging Structures, Pitfalls & Story Environments (Ch. 8-14)
+- **Pages:** Ch. 10 · pp. 259-290
+- **Focus:** Pitfalls
+- **Skill:** `cutscenes-pacing-troubleshooting` (https://tecnicas-visuais-jogos.vercel.app/skills/cutscenes-pacing-troubleshooting/SKILL.md)
+- **Interactive web page:** https://tecnicas-visuais-jogos.vercel.app/livros/storytelling#armadilhas-comuns-ficcao-interativa
+
+## Chapter summary
+
+One of the sharpest troubleshooting chapters in game narrative: catalogs immersion killers including **The Myth of Interactivity, Needless Demands, Moon Logic, Painful Repetition, Hidden Actions and Climactic Cutscenes that Steal Agency**.
+
+## Section map & key mechanics
+
+### 10.1 — The Myth of Interactivity, Deception & Hidden Actions
+
+Hollow clicks with zero effect fake interactivity; **Deception** breaks implicit world rules; **Hidden Actions** and **Arbitrary Complexity ("Moon Logic")** force players to rub random inventory objects together just to progress!
+
+### 10.2 — Repeat Painlessly & Broken Difficulty
+
+**Repeat Painlessly:** never force players to sit through a 2-minute dialogue or 5-minute walk every time they fail a boss! Place retry checkpoints immediately before the challenge so experimentation stays joyful.
+
+### 10.3 — Climactic Cutscenes (Agency Theft) & Player Profiling
+
+**The cardinal sin of interactive narrative:** you play 10 hours to face the villain — and at the climactic instant the game takes control away and resolves the moment inside a **climactic cutscene** ("Wait — that character was ME!"). The climax MUST be played by the player!
+
+## Architecture & workflow
+
+```text
+Interactive Narrative Blacklist (Glassner Ch. 10):
+  x Climactic cutscene snatching control during the decisive moment
+  x Painful repetition (die -> rewatch long speech before boss)
+  x Moon Logic / hidden interactions with zero logical world clue
+  x Deception / breaking the player’s contract mid-story
+```
+
+## Key production decisions
+
+### How do you stage a huge climax without stealing control?
+
+Let the player execute the final decisive action or choice directly on the controller (with dynamic in-engine staging around them), saving cutscenes strictly for the aftermath.
+
+## Common pitfalls
+
+Putting checkpoints before long speeches, shipping illogical puzzle solutions only the writer could guess or stripping control during the emotional peak.
+
+---
+
+# Ch. 6: Story Environments, Participation Intensity & Investment
+
+- **Book:** Interactive Storytelling (Andrew Glassner)
+- **Part:** IV-V · Merging Structures, Pitfalls & Story Environments (Ch. 8-14)
+- **Pages:** Ch. 11-12 · pp. 291-396
+- **Focus:** Reactive Worlds
+- **Skill:** `participatory-story-environments` (https://tecnicas-visuais-jogos.vercel.app/skills/participatory-story-environments/SKILL.md)
+- **Interactive web page:** https://tecnicas-visuais-jogos.vercel.app/livros/storytelling#story-environments-intensidade-participacao
+
+## Chapter summary
+
+Glassner’s visionary centerpiece: **Story Environments** — adaptive worlds populated by goal-driven characters, the law of **Participation Intensity** (abrupt drops shatter *Flow*!) and separating **Participation from Investment**.
+
+## Section map & key mechanics
+
+### 12.1 — Story Environment Architecture (Adaptation, Structure & Presentation)
+
+Moves beyond static scripts by separating: (1) **Goal-Driven Characters** living and acting even off-camera, (2) an **Adaptive Structure Manager** shaping beats around player actions and (3) coherent dramatic **Presentation**.
+
+### 12.2 — Participation Intensity (The Narrative Flow Law)
+
+Glassner nails a key UX/narrative law: **a sudden swing in Participation Intensity destroys Flow**! Snapping harshly between 100% frenetic control and 0% passive watching (5-minute movie) jars players out of immersion — ramp participation gently or keep light active micro-agency!
+
+### 12.3 — Participation vs. Investment & Environment as Character
+
+Separates **player investment** from **character investment** (you care deeply about clearing a jump even if Mario never worries) and explores **Environment as Character** (weather, living city, mood-shifting architecture fueling systemic drama).
+
+## Architecture & workflow
+
+```text
+Adaptive Story Environment (Glassner Ch. 12):
+  [ Goal-Driven Characters ] + [ Environment as Character ]
+              │                             │
+              ▼                             ▼
+  [ Adaptive Story Director ] ◀── Player Actions (Smooth Participation Intensity!)
+```
+
+## Key production decisions
+
+### How do you smooth Participation Intensity shifts?
+
+During story beats, keep players walking, looking around, picking lines or examining props (30-60% participation) instead of slamming from 100% straight to 0%!
+
+## Scripted Plot vs. Adaptive Story Environment (Ch. 12)
+
+| Dimension | Static Script | Story Environment (Glassner) |
+| --- | --- | --- |
+| Off-camera NPCs | Frozen waiting for trigger box | Pursue personal goals and react to world state |
+| Player participation | Jarring 100% play <-> 0% movie | Smooth continuous intensity (preserves Flow) |
+| Role of environment | Static backdrop | Active living character shaping mood & stakes |
+| Replayability | Low (fixed beats) | High (stories emerge from player x world) |
+
+## Common pitfalls
+
+Jerking players violently between frantic combat and 5-minute passive movies, or populating reactive worlds with passive NPCs who hold zero independent goals.
+
+---
+
+# Ch. 7: Designing for Participation, Reputation & Practical Experiments
+
+- **Book:** Interactive Storytelling (Andrew Glassner)
+- **Part:** IV-V · Merging Structures, Pitfalls & Story Environments (Ch. 8-14)
+- **Pages:** Ch. 13-14 · pp. 397-470
+- **Focus:** Participation
+- **Interactive web page:** https://tecnicas-visuais-jogos.vercel.app/livros/storytelling#design-para-participacao-experimentos
+
+## Chapter summary
+
+Closes the book by translating theory into practice: balancing instantly readable stock characters against deep leads, building visible reputation systems and onboarding casual vs. veteran participants.
+
+## Section map & key mechanics
+
+### Ch. 13 — Designing for Participation (Characters, Reputation & Roles)
+
+Balances instantly legible **stock supporting characters** alongside nuanced leads, models **visible reputation** (public deeds build the player’s or villain’s fame across the world) and offers graceful participation on-ramps for newcomers and experts.
+
+### Ch. 14 — Participatory Fiction Experiments
+
+Applies the framework in concrete prototypes blending clean rules, NPC goals, spatial constraints and visible mood signals so memorable stories emerge organically — a direct foundation for modern AI-driven narrative worlds!
+
+## Architecture & workflow
+
+```text
+Readable Reputation & Participation Loop:
+  Public Player Action ─> Updates World Reputation / NPC Mood
+       ─> NPCs remark, shift stance or open/close routes ─> Player feels living consequence!
+```
+
+## Key production decisions
+
+### How do Story Environments apply in the LLM era?
+
+Never hand an unconstrained LLM free-form prose: give every NPC explicit goals, reputation memory, personality guardrails and whitelisted action primitives (Sandbox + Story Environment) for coherent, verifiable emergent drama!
+
+## Common pitfalls
+
+Tracking hidden reputation scores that never visibly change how NPCs treat the player, or demanding open-ended improvisation without clear cues and boundaries.
+
+
+========================================================================
+PART 9: 59 VISUAL TECHNIQUES
 ========================================================================
 
 - **[Procedural noise](https://tecnicas-visuais-jogos.vercel.app/t/ruido.md)** (Perlin noise · fBm, mobile: Light): Terrain, clouds, sand and stains that must not repeat.
@@ -5991,7 +9242,7 @@ PART 4: 59 VISUAL TECHNIQUES
 - **[Flow map](https://tecnicas-visuais-jogos.vercel.app/t/fluxo.md)** (directional flow, mobile: Medium): Carrying foam downriver and bending waves around rocks.
 
 ========================================================================
-PART 5: 61 ENGINEERING GLOSSARY TERMS
+PART 10: 61 ENGINEERING GLOSSARY TERMS
 ========================================================================
 
 # Game Engineering Glossary (61 Interactive Terms)

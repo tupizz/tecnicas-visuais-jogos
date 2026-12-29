@@ -25,3 +25,5 @@ Give each roof tile a stable clay tone from its instance index. For the field, c
 - [flyweight-shared-state](https://tecnicas-visuais-jogos.vercel.app/skills/flyweight-shared-state/SKILL.md)
 - [prototype-data-templates](https://tecnicas-visuais-jogos.vercel.app/skills/prototype-data-templates/SKILL.md)
 - [type-object-archetypes](https://tecnicas-visuais-jogos.vercel.app/skills/type-object-archetypes/SKILL.md)
+- [narrative-design-pillars-bible](https://tecnicas-visuais-jogos.vercel.app/skills/narrative-design-pillars-bible/SKILL.md)
+- [environmental-storytelling-cities](https://tecnicas-visuais-jogos.vercel.app/skills/environmental-storytelling-cities/SKILL.md)

@@ -1,6 +1,6 @@
 # Ch. 9: Debugging, Profiling & Memory Stats
 
-- **Book:** Game Engine Architecture (2nd ed.) — Jason Gregory
+- **Book:** Game Engine Architecture, 2nd Ed. (Jason Gregory)
 - **Part:** II · Low-Level Engine Systems
 - **Pages:** pp. 411-440
 - **Focus:** Observability
@@ -33,7 +33,7 @@ Automatic RAII scope timers (`PROFILE_SCOPE`), live on-screen frame breakdown (C
 
 Tagged allocation buckets (Textures, Geometry, Render Targets, Shadow Maps, JS Heap) with live **high-water marks** to prove flat memory across long walks.
 
-## Architecture & data flow
+## Architecture & workflow
 
 ```text
 In-Game Telemetry HUD (?perf=1 · zero cost when off):
@@ -42,7 +42,7 @@ In-Game Telemetry HUD (?perf=1 · zero cost when off):
   JS Heap + Active Slots / High-Water Mark + Debug Draw (?debug=bounds)
 ```
 
-## Key engineering decisions
+## Key production decisions
 
 ### Zero cost when disabled
 

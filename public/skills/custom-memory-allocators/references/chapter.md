@@ -1,6 +1,6 @@
 # Ch. 5: Start-Up, Memory Allocators, Containers & Strings
 
-- **Book:** Game Engine Architecture (2nd ed.) — Jason Gregory
+- **Book:** Game Engine Architecture, 2nd Ed. (Jason Gregory)
 - **Part:** II · Low-Level Engine Systems
 - **Pages:** pp. 231-296
 - **Focus:** Core Optimization
@@ -37,7 +37,7 @@ Dynamic strings compare slowly and fragment heaps: use **String Interning** and 
 
 Layered overrides (engine defaults -> project config -> per-user preferences -> command line -> live console), exemplified by Quake’s **CVars**, OGRE and *Uncharted*.
 
-## Architecture & data flow
+## Architecture & workflow
 
 ```text
 Allocators matched to lifetime:
@@ -47,7 +47,7 @@ Allocators matched to lifetime:
   [ Per-Frame Temp   ] ──> Single-Frame Scratch Buffer (reset cursor = 0 in O(1))
 ```
 
-## Key engineering decisions
+## Key production decisions
 
 ### Single-Frame scratch buffers in JS/WebGL
 

@@ -1,6 +1,6 @@
 # Ch. 16: Cameras, Mechanics, AI & Multiplayer Networking
 
-- **Book:** Game Engine Architecture (2nd ed.) — Jason Gregory
+- **Book:** Game Engine Architecture, 2nd Ed. (Jason Gregory)
 - **Part:** V · Conclusion
 - **Pages:** pp. 981-986
 - **Focus:** System Overview
@@ -33,7 +33,7 @@ Ledge/vault registration, downward slope ground snapping, max walk slope clampin
 
 Navigable space (**NavMesh + A* pathfinding** with funnel string-pulling), decision architectures (**Behavior Trees**, **Utility AI**, **GOAP**), tactical **Influence Maps** and frame-budgeted vision/hearing perception queries.
 
-## Architecture & data flow
+## Architecture & workflow
 
 ```text
 AAA Camera Pipeline:
@@ -44,7 +44,7 @@ Action Multiplayer Loop:
              ─> Reconcile (replay seq+1..) · Remotes interpolate ~100ms behind
 ```
 
-## Key engineering decisions
+## Key production decisions
 
 ### Dedicated camera controller
 

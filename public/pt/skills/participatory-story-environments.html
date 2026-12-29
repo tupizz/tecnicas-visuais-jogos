@@ -1,0 +1,325 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Story Environments Adaptativos, Reputação e Drama Emergente c/ IA · Agent Skill · Biblioteca de Desenvolvimento de Jogos</title>
+<meta name="description" content="Architect reactive Story Environments (Glassner Ch. 12-14) where goal-driven NPCs, visible reputation systems, and a living Environment-as-Character create coherent emergent stories — ideal for systemic games and safe LLM-powered NPCs. Use when designing living towns, faction reputation, or AI-driven narrative agents."><link rel="canonical" href="https://tecnicas-visuais-jogos.vercel.app/pt/skills/participatory-story-environments"><link rel="alternate" hreflang="en" href="https://tecnicas-visuais-jogos.vercel.app/skills/participatory-story-environments"><link rel="alternate" hreflang="pt-BR" href="https://tecnicas-visuais-jogos.vercel.app/pt/skills/participatory-story-environments"><link rel="alternate" hreflang="x-default" href="https://tecnicas-visuais-jogos.vercel.app/skills/participatory-story-environments">
+<link rel="alternate" type="text/markdown" href="https://tecnicas-visuais-jogos.vercel.app/skills/participatory-story-environments/SKILL.md">
+<meta property="og:title" content="Story Environments Adaptativos, Reputação e Drama Emergente c/ IA · Agent Skill · Biblioteca de Desenvolvimento de Jogos"><meta property="og:description" content="Architect reactive Story Environments (Glassner Ch. 12-14) where goal-driven NPCs, visible reputation systems, and a living Environment-as-Character create coherent emergent stories — ideal for systemic games and safe LLM-powered NPCs. Use when designing living towns, faction reputation, or AI-driven narrative agents."><meta property="og:image" content="https://tecnicas-visuais-jogos.vercel.app/og.jpg"><meta property="og:url" content="https://tecnicas-visuais-jogos.vercel.app/pt/skills/participatory-story-environments"><meta property="og:locale" content="pt_BR"><meta property="og:locale:alternate" content="en_US"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
+<style>
+:root{color-scheme:light dark;--background:#fff;--foreground:#171717;--muted-foreground:#5f6368;--border:#dcdee1;--secondary:#eff1f3;--secondary-foreground:#171717;--accent:#e0e4e8;--accent-foreground:#171717;--primary:#171717;--primary-foreground:#fff;--ring:#2563eb;--radius:10px}
+@media(prefers-color-scheme:dark){:root{--background:#131517;--foreground:#eceef0;--muted-foreground:#a2a8ae;--border:#2f3438;--secondary:#24282c;--secondary-foreground:#eceef0;--accent:#343a40;--accent-foreground:#fff;--primary:#eceef0;--primary-foreground:#131517;--ring:#7aa7ff}}
+main{max-width:1160px;margin:0 auto;padding:28px 18px 56px}h1{font-size:clamp(26px,6vw,38px);line-height:1.12;margin:0 0 26px;letter-spacing:-.02em;text-wrap:balance}footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--border)}
+*{box-sizing:border-box}html,body{margin:0}body{background:var(--background,#fff);color:var(--foreground,#171717);font:15px/1.45 var(--font-sans,system-ui,sans-serif)}
+h2{font-size:19px;margin:34px 0 10px;line-height:1.25}h2:first-child{margin-top:0}p{margin:0 0 12px}.mu{color:var(--muted-foreground,#666)}
+a{color:inherit;text-underline-offset:3px;text-decoration-color:var(--muted-foreground,#888)}
+table{width:100%;border-collapse:collapse}th{text-align:left;font-size:13px;font-weight:600;color:var(--muted-foreground,#666);padding:6px 12px 6px 0;border-bottom:1px solid var(--border,#ddd)}td{padding:10px 12px 10px 0;border-bottom:1px solid var(--border,#ddd);vertical-align:top}td:first-child{font-weight:600}
+.chip{display:inline-block;margin:0 5px 5px 0;padding:3px 9px;border-radius:7px;background:var(--secondary,#f0f0f0);color:var(--secondary-foreground,#171717);text-decoration:none;font-size:13.5px;font-weight:500}.chip:hover{background:var(--accent,#e5e5e5);color:var(--accent-foreground,#171717)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:26px 20px}.card{min-width:0;scroll-margin-top:12px}.card:target h3{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.mais{display:inline-block;margin-top:9px;font-weight:600;font-size:14.5px}h3 a{text-decoration:none}h3 a:hover{text-decoration:underline}.im{display:block;position:relative;border-radius:var(--radius,10px);overflow:hidden;aspect-ratio:12/5}.im img{width:100%;height:100%;display:block;object-fit:cover}.im span{position:absolute;bottom:6px;background:rgba(0,0,0,.72);color:#fff;font-size:12px;padding:1px 7px;border-radius:5px}.im .a{left:6px}.im .b{left:calc(50% + 6px)}
+.hd{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:9px 0 5px}h3{font-size:16px;margin:0;line-height:1.3}h3 small{display:block;font-weight:400;font-size:13px;color:var(--muted-foreground,#666)}
+.pe{flex:none;font-size:12.5px;font-weight:600;padding:2px 8px;border-radius:6px}.g{background:#d5efdc;color:#11512a}.y{background:#fbe9b5;color:#5f4300}.r{background:#f9d3cd;color:#7a1c10}
+dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14px}dt{color:var(--muted-foreground,#666)}dd{margin:0}
+@media(max-width:560px){.st thead{display:none}.st tr{display:block;padding:10px 0;border-bottom:1px solid var(--border,#ddd)}.st td{display:block;border:0;padding:0 0 5px}.st td[data-l]:before{content:attr(data-l) ": ";color:var(--muted-foreground,#666);font-size:13px}}
+.atalhos{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px;font-weight:600;flex-wrap:wrap}
+#cenas{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+#cenas a{text-decoration:none;display:block;line-height:1.25}
+#cenas a:hover strong{text-decoration:underline}
+#cenas img{width:100%;aspect-ratio:6/5;object-fit:cover;height:auto;display:block;border-radius:var(--radius)}
+#cenas strong{display:block;margin:9px 0 4px;text-wrap:balance}
+#cenas .mu,.etapas .mu{font-size:13px}
+#tecnicas{scroll-margin-top:18px}
+.busca{width:min(100%,520px);font:inherit;padding:11px 12px;border:1px solid var(--border);border-radius:8px;color:inherit;background:var(--background);margin:0 0 12px}
+[hidden]{display:none!important}
+.cena{max-width:924px;font-size:16px;line-height:1.48}
+.cena h1{margin-bottom:12px}
+.cena>p{max-width:660px}
+.cena>p.mu{font-size:14px}
+.etapas{padding:0;margin:24px 0 40px;list-style:none;border-bottom:1px solid var(--border)}
+.etapas li{display:grid;grid-template-columns:minmax(0,44%) minmax(0,1fr);gap:28px;align-items:center;padding:24px 0;scroll-margin-top:12px;border-top:1px solid var(--border)}
+.etapas li:target h2{text-decoration:underline;text-underline-offset:4px}
+.etapas h2{margin:4px 0 6px;font-size:21px}
+.etapas p{margin:0 0 6px}
+.etapas .link{font-size:15px;margin-right:15px;padding:6px 0;display:inline-block;font-weight:600}
+@media(max-width:700px){
+  #cenas{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}
+  #cenas a:last-child{grid-column:span 2;display:grid;grid-template-columns:calc(50% - 6px) 1fr;gap:4px 12px}
+  #cenas a:last-child img{grid-row:span 2;aspect-ratio:1.8;height:100%}
+  #cenas a:last-child strong{align-self:end;margin-top:0}
+  #cenas img{aspect-ratio:1.56;height:auto}
+  .etapas li{grid-template-columns:1fr;gap:12px}
+  .cena{padding-top:20px}
+}
+
+</style><link rel="stylesheet" href="/guia.css"><script src="/tema.js"></script><link rel="stylesheet" href="/biblioteca.css"></head><body><main class="livros-hub skill-pagina">
+<nav class="principal" aria-label="Principal">
+  <a href="/pt/" class="marca-site"><svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true">
+  <path fill="#93c5fd" d="M2 12 20 2l18 10-18 10z"/><path fill="#2563eb" d="M2 15l16.5 9v14L2 29Z"/>
+  <path fill="#3b82f6" d="m38 15-16.5 9v14L38 29Z"/><path fill="#172554" d="m10 12 10-5 10 5-10 5Z"/></svg>
+  <span>Biblioteca de Desenvolvimento de Jogos</span></a>
+  <button type="button" aria-label="Menu" aria-controls="menu" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  <div id="menu">
+    <button type="button" class="ir-rapido" data-paleta aria-label="Busca rápida na biblioteca (Cmd+K)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M10 3a7 7 0 1 0 0 14 7 7 0 0 0 0-14Zm5 12 6 6"/></svg><span>Ir rápido</span><kbd aria-hidden="true">⌘K</kbd></button>
+    <span class="nav-grupo">Diagnosticar</span><a href="/pt/" data-page="explore" data-titulo="Bancada de jogos"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM16 8l-2.5 5.5L8 16l2.5-5.5Z"/></svg><span class="nav-txt">Explorar</span></a><a href="/pt/orcamento" data-page="budget" data-titulo="Frame Budget"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M4 19h16M7 16V9m5 7V5m5 11v-4"/></svg><span class="nav-txt">Orçamento</span><span class="nav-cnt">16ms</span></a><span class="nav-grupo">Visual e Labs</span><a href="/pt/#visual" data-page="visual" data-titulo="Técnicas visuais"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M3 5h18v14H3zM3 16l6-6 5 5 3-3 4 4M16 8h.01"/></svg><span class="nav-txt">Técnicas visuais</span><span class="nav-cnt">59</span></a><a href="/pt/#laboratorio" data-page="lab" data-titulo="Laboratório"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M9 3h6M10 3v6L4 19q-1 2 1 2h14q2 0 1-2L14 9V3M8 14h8"/></svg><span class="nav-txt">Laboratório</span><span class="nav-cnt">65</span></a><a href="/pt/#cenas" data-page="scenes" data-titulo="Cenas"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M3 5h18v15H3zM3 10h18M10 5l-4 5M17 5l-4 5"/></svg><span class="nav-txt">Cenas</span><span class="nav-cnt">5</span></a><a href="/pt/glossario" data-page="glossary" data-titulo="Glossário"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M4 4h16v16H4zM8 9h8M8 13h5"/></svg><span class="nav-txt">Glossário</span><span class="nav-cnt">61</span></a><span class="nav-grupo">Livros e Princípios</span><a href="/pt/livros" data-page="books" data-titulo="Livros"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M3 4q6-1 9 2 3-3 9-2v15q-6-1-9 2-3-3-9-2zM12 6v15"/></svg><span class="nav-txt">Livros</span><span class="nav-cnt">9</span></a><a href="/pt/design" data-page="design" data-titulo="Game Design"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 7h14l3 11-2 1-4-4H8l-4 4-2-1zM7 10v4m-2-2h4m7-1h.01M18 13h.01"/></svg><span class="nav-txt">Game Design</span><span class="nav-cnt">31</span></a><a href="/pt/#engenharia" data-page="engineering" data-titulo="Engenharia de jogos"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M7 7l-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"/></svg><span class="nav-txt">Engenharia de jogos</span><span class="nav-cnt">61</span></a><span class="nav-grupo">IA e Agentes</span><a href="/pt/skills" data-page="skills" data-titulo="Skills" aria-current="page"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M12 3l2.5 5 5.5.8-4 3.9.9 5.5L12 15.6 7.1 18.2l.9-5.5-4-3.9 5.5-.8Z"/></svg><span class="nav-txt">Skills</span><span class="nav-cnt">60</span></a><a href="/pt/prompts" data-page="prompts" data-titulo="Prompts"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 6l6 6-6 6m8 0h7"/></svg><span class="nav-txt">Prompts</span><span class="nav-cnt">24</span></a>
+  </div>
+<a class="idioma" data-idioma="en" href="/skills/participatory-story-environments" hreflang="en" title="View in English" aria-label="EN, view in English" lang="en">EN</a>
+<button type="button" data-tema aria-label="Ativar tema claro" title="Ativar tema claro">
+  <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+    <g><circle cx="12" cy="12" r="4"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/></g>
+    <path d="M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12Z"/>
+  </svg></button>
+</nav>
+
+  <nav class="voltar"><a class="topo" data-volta href="/pt/skills">← Todas as 60 Agent Skills</a><a class="topo" href="/pt/livros/storytelling#story-environments-intensidade-participacao">Abrir capítulo do livro →</a></nav>
+  <p class="livro-meta">
+    <span class="pe g">agentskills.io · MIT</span>
+    
+    <span class="pe">Interactive Storytelling · Cap. 6</span>
+    <span class="pe">Narrativa, Diálogo e Worldbuilding</span>
+    <span class="mu">Caps. 11–12 · pp. 291–396</span>
+  </p>
+  <h1>Story Environments Adaptativos, Reputação e Drama Emergente c/ IA</h1>
+  <p class="skill-slug-lg"><code>skills/participatory-story-environments/SKILL.md</code></p>
+  <nav class="barra-mestria" aria-label="Caminho de estudo e implementação">
+    <a class="mestria-passo" href="/pt/livros/storytelling#story-environments-intensidade-participacao"><span class="m-num">1</span>Livro: IST Cap. 6</a>
+    <a class="mestria-passo" href="/pt/t/foco"><span class="m-num">2</span>Visual: Profundidade de campo</a>
+    <a class="mestria-passo" href="/pt/glossario#fsm"><span class="m-num">3</span>Lab: Máquina de estados finitos</a>
+    <span class="mestria-passo ativo"><span class="m-num">4</span>Skill IA</span>
+    <a class="mestria-passo" href="/pt/prompts#narrativa-ambiente"><span class="m-num">5</span>Prompt →</a>
+  </nav>
+
+  <div class="skill-toolbar">
+    <button type="button" class="cop" data-copiar="---
+name: participatory-story-environments
+description: &quot;Architect reactive Story Environments (Glassner Ch. 12-14) where goal-driven NPCs, visible reputation systems, and a living Environment-as-Character create coherent emergent stories — ideal for systemic games and safe LLM-powered NPCs. Use when designing living towns, faction reputation, or AI-driven narrative agents.&quot;
+license: MIT
+metadata:
+  author: tupizz/tecnicas-visuais-jogos
+  version: &quot;1.0.0&quot;
+  source_book: &quot;Interactive Storytelling (Andrew Glassner)&quot;
+  source_chapter: &quot;Ch. 6: Story Environments, Participation Intensity &amp; Investment&quot;
+  source_pages: &quot;Ch. 11-12 · pp. 291-396&quot;
+  domain: &quot;narrative&quot;
+  part: &quot;IV-V · Merging Structures, Pitfalls &amp; Story Environments (Ch. 8-14)&quot;
+  canonical_url: &quot;https://tecnicas-visuais-jogos.vercel.app/skills/participatory-story-environments&quot;
+  raw_url: &quot;https://tecnicas-visuais-jogos.vercel.app/skills/participatory-story-environments/SKILL.md&quot;
+---
+
+# Adaptive Story Environments, Reputation &amp; Emergent AI Drama
+
+&gt; Source: **Interactive Storytelling (Andrew Glassner)** — Ch. 6 (Ch. 11-12 · pp. 291-396).
+&gt; Load [references/chapter.md](references/chapter.md) only if you need the full chapter section map, trade-off decisions, or extended context.
+
+## Default recommendation
+
+Give every key NPC an explicit Goal + Mood + Reputation Memory + bounded action primitives (Subclass Sandbox), treat the environment itself as an active dramatic actor, and make every reputation shift visibly alter NPC behavior and world state.
+
+## Workflow checklist
+
+Progress:
+- [ ] Step 1: Give autonomous NPCs lightweight **Goals, Needs, and Mood states** so the world feels alive even when the player is not triggering a script box.
+- [ ] Step 2: Track **visible public Reputation / World Flags** (faction trust, rumor tags, recent player deeds) that directly change NPC greetings, prices, routes, and alliances.
+- [ ] Step 3: Design **Environment as Character**: shift weather, lighting, crowd density, signage, and ambient audio in response to dramatic tension or player impact.
+- [ ] Step 4: Build a **Story Director / Storylet Selector** that observes pacing valleys and triggers high-specificity dramatic beats without breaking player Flow.
+- [ ] Step 5: If integrating live LLMs for NPCs, cage them inside a **deterministic Sandbox** (read-only world facts + whitelisted state-change verbs + character guardrails — never raw unrestricted state mutation!).
+
+## Structural blueprint
+
+```text
+Reactive Story Environment Loop:
+  Player Deed -&gt; Updates World Facts &amp; Faction Reputation
+  -&gt; NPC Goals + Story Director pick reactive beats/barks + Environment shifts mood
+  -&gt; Player sees visible social &amp; physical consequence in the world!
+```
+
+## Gotchas &amp; LLM anti-patterns
+
+- Tracking hidden numerical karma/reputation scores that never visibly change NPC behavior or world mood feels completely dead.
+- Letting an unconstrained LLM improvise free-form lore or invent nonexistent items breaks game-world consistency immediately.
+- Over-simulating off-screen NPCs without clear dramatic surfacing wastes CPU on stories the player never notices.
+
+## Validation loop &amp; acceptance gate
+
+1. Apply the pattern behind a clean module boundary.
+2. Run verification: Trigger 3 contrasting public player behaviors (helpful, reckless, stealthy) in a test town and verify NPC greetings, barks, available interactions, and environmental cues visibly diverge.
+3. If the gate fails, inspect the bottleneck or failing invariant, fix it, and re-run until green.
+
+## Why this matters in the AI era
+
+Unites Glassner’s 2004 Story Environment theory with modern AI agents — the blueprint for believable, guardrail-safe LLM NPCs.
+
+## Related library references
+
+- Full interactive chapter: https://tecnicas-visuais-jogos.vercel.app/livros/storytelling#story-environments-intensidade-participacao
+- Detailed chapter reference: [references/chapter.md](references/chapter.md)
+
+### Visual techniques
+- [Depth of field](https://tecnicas-visuais-jogos.vercel.app/t/foco.md)
+- [Wind gusts in the grass](https://tecnicas-visuais-jogos.vercel.app/t/vento.md)
+- [Distance haze](https://tecnicas-visuais-jogos.vercel.app/t/bruma.md)
+
+### Interactive glossary labs
+- Finite state machine (https://tecnicas-visuais-jogos.vercel.app/glossario#fsm)
+- Navigation mesh (https://tecnicas-visuais-jogos.vercel.app/glossario#navmesh)
+">Copiar SKILL.md</button>
+    <a class="btn-sec" href="/skills/participatory-story-environments/SKILL.md" download="SKILL.md" data-raw>Baixar SKILL.md</a>
+    <a class="btn-sec" href="/skills/participatory-story-environments/SKILL.md" data-raw>SKILL.md puro</a>
+    <a class="btn-sec" href="/skills/participatory-story-environments/references/chapter.md" data-raw>references/chapter.md</a>
+    <span class="mu status-cop" role="status"></span>
+  </div>
+
+  <figure class="diagrama-svg"><svg viewBox="0 0 680 185" role="img" aria-label="Ciclo de Story Environment adaptativo unindo acoes do jogador, reputacao, NPCs com metas e ambiente vivo">
+        
+  <rect x="14" y="56" width="140" height="62" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.6"/>
+  <text x="84" y="83" text-anchor="middle" font-size="12" font-weight="600" fill="var(--link)">Acao Jogador</text>
+  <text x="84" y="99" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">Publica ou furtiva</text>
+        <line x1="154" y1="87" x2="183" y2="87" stroke="var(--link)" stroke-width="1.7"/>
+  <polygon points="188,87 181.7,90.0 181.7,84.0" fill="var(--link)"/>
+        
+  <rect x="190" y="20" width="210" height="134" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.5"/>
+  <text x="202" y="40" font-size="11.5" font-weight="650" fill="var(--link)">Estado e Reputacao</text>
+  <text x="202" y="57" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Confianca e rumores</text><text x="202" y="72" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Metas proprias de NPC</text><text x="202" y="87" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Clima e humor do lugar</text><text x="202" y="102" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Limites Sandbox p/ IA</text>
+        <line x1="400" y1="60" x2="439.17618089381136" y2="49.31558702896054" stroke="var(--link)" stroke-width="1.7"/>
+  <polygon points="444,48 438.7,52.6 437.1,46.7" fill="var(--link)"/><line x1="400" y1="114" x2="439.17618089381136" y2="124.68441297103945" stroke="var(--link)" stroke-width="1.7"/>
+  <polygon points="444,126 437.1,127.3 438.7,121.4" fill="var(--link)"/>
+        
+  <rect x="446" y="20" width="220" height="56" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+  <text x="556" y="44" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">NPCs e Barks Reativos</text>
+  <text x="556" y="60" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">Falas, precos, aliancas</text>
+        
+  <rect x="446" y="98" width="220" height="56" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+  <text x="556" y="122" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">Diretor / Ambiente</text>
+  <text x="556" y="138" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">Rotas, luz, eventos</text>
+        <path d="M 556 154 L 556 172 L 84 172 L 84 124" fill="none" stroke="var(--muted-foreground)" stroke-width="1.3" stroke-dasharray="4 3"/>
+        <polygon points="84,118 80,125 88,125" fill="var(--muted-foreground)"/>
+      </svg></figure>
+
+  <div class="conceito livro-conceito">
+    <h2>Descrição de ativação (frontmatter)</h2>
+    <p class="intencao">Architect reactive Story Environments (Glassner Ch. 12-14) where goal-driven NPCs, visible reputation systems, and a living Environment-as-Character create coherent emergent stories — ideal for systemic games and safe LLM-powered NPCs. Use when designing living towns, faction reputation, or AI-driven narrative agents.</p>
+
+    <h2>Recomendação padrão (default)</h2>
+    <p>Give every key NPC an explicit Goal + Mood + Reputation Memory + bounded action primitives (Subclass Sandbox), treat the environment itself as an active dramatic actor, and make every reputation shift visibly alter NPC behavior and world state.</p>
+
+    <h2>Checklist passo a passo</h2>
+    <ul class="skill-check"><li>Give autonomous NPCs lightweight <strong>Goals, Needs, and Mood states</strong> so the world feels alive even when the player is not triggering a script box.</li><li>Track <strong>visible public Reputation / World Flags</strong> (faction trust, rumor tags, recent player deeds) that directly change NPC greetings, prices, routes, and alliances.</li><li>Design <strong>Environment as Character</strong>: shift weather, lighting, crowd density, signage, and ambient audio in response to dramatic tension or player impact.</li><li>Build a <strong>Story Director / Storylet Selector</strong> that observes pacing valleys and triggers high-specificity dramatic beats without breaking player Flow.</li><li>If integrating live LLMs for NPCs, cage them inside a <strong>deterministic Sandbox</strong> (read-only world facts + whitelisted state-change verbs + character guardrails — never raw unrestricted state mutation!).</li></ul>
+
+    <h2>Esqueleto estrutural</h2>
+    <pre class="esquema"><code>Reactive Story Environment Loop:
+  Player Deed -&gt; Updates World Facts &amp; Faction Reputation
+  -&gt; NPC Goals + Story Director pick reactive beats/barks + Environment shifts mood
+  -&gt; Player sees visible social &amp; physical consequence in the world!</code></pre>
+
+    <div class="livro-duas">
+      <div>
+        <h2>Armadilhas e erros típicos de LLMs</h2>
+        <ul class="skill-gotchas"><li>Tracking hidden numerical karma/reputation scores that never visibly change NPC behavior or world mood feels completely dead.</li><li>Letting an unconstrained LLM improvise free-form lore or invent nonexistent items breaks game-world consistency immediately.</li><li>Over-simulating off-screen NPCs without clear dramatic surfacing wastes CPU on stories the player never notices.</li></ul>
+      </div>
+      <div>
+        <h2>Loop de validação e critério de aceite</h2>
+        <p>Trigger 3 contrasting public player behaviors (helpful, reckless, stealthy) in a test town and verify NPC greetings, barks, available interactions, and environmental cues visibly diverge.</p>
+        <h3>Por que importa na era de IA</h3>
+        <p>Unites Glassner’s 2004 Story Environment theory with modern AI agents — the blueprint for believable, guardrail-safe LLM NPCs.</p>
+      </div>
+    </div>
+
+    <h2>Instalar localmente (Claude Code, Codex, Cursor, Antigravity)</h2>
+    <div class="cmd-wrap">
+      <pre class="esquema"><code>mkdir -p ~/.agents/skills/participatory-story-environments/references &amp;&amp; \
+curl -fsSL https://tecnicas-visuais-jogos.vercel.app/skills/participatory-story-environments/SKILL.md -o ~/.agents/skills/participatory-story-environments/SKILL.md &amp;&amp; \
+curl -fsSL https://tecnicas-visuais-jogos.vercel.app/skills/participatory-story-environments/references/chapter.md -o ~/.agents/skills/participatory-story-environments/references/chapter.md</code></pre>
+      <button type="button" class="cop" data-copiar="mkdir -p ~/.agents/skills/participatory-story-environments/references &amp;&amp; \
+curl -fsSL https://tecnicas-visuais-jogos.vercel.app/skills/participatory-story-environments/SKILL.md -o ~/.agents/skills/participatory-story-environments/SKILL.md &amp;&amp; \
+curl -fsSL https://tecnicas-visuais-jogos.vercel.app/skills/participatory-story-environments/references/chapter.md -o ~/.agents/skills/participatory-story-environments/references/chapter.md">Copiar comando</button>
+      <span class="mu status-cop" role="status"></span>
+    </div>
+
+    <details class="raw-skill-box">
+      <summary>Ver SKILL.md completo em texto puro</summary>
+      <div class="raw-pre"><pre><code>---
+name: participatory-story-environments
+description: "Architect reactive Story Environments (Glassner Ch. 12-14) where goal-driven NPCs, visible reputation systems, and a living Environment-as-Character create coherent emergent stories — ideal for systemic games and safe LLM-powered NPCs. Use when designing living towns, faction reputation, or AI-driven narrative agents."
+license: MIT
+metadata:
+  author: tupizz/tecnicas-visuais-jogos
+  version: "1.0.0"
+  source_book: "Interactive Storytelling (Andrew Glassner)"
+  source_chapter: "Ch. 6: Story Environments, Participation Intensity &amp; Investment"
+  source_pages: "Ch. 11-12 · pp. 291-396"
+  domain: "narrative"
+  part: "IV-V · Merging Structures, Pitfalls &amp; Story Environments (Ch. 8-14)"
+  canonical_url: "https://tecnicas-visuais-jogos.vercel.app/skills/participatory-story-environments"
+  raw_url: "https://tecnicas-visuais-jogos.vercel.app/skills/participatory-story-environments/SKILL.md"
+---
+
+# Adaptive Story Environments, Reputation &amp; Emergent AI Drama
+
+&gt; Source: **Interactive Storytelling (Andrew Glassner)** — Ch. 6 (Ch. 11-12 · pp. 291-396).
+&gt; Load [references/chapter.md](references/chapter.md) only if you need the full chapter section map, trade-off decisions, or extended context.
+
+## Default recommendation
+
+Give every key NPC an explicit Goal + Mood + Reputation Memory + bounded action primitives (Subclass Sandbox), treat the environment itself as an active dramatic actor, and make every reputation shift visibly alter NPC behavior and world state.
+
+## Workflow checklist
+
+Progress:
+- [ ] Step 1: Give autonomous NPCs lightweight **Goals, Needs, and Mood states** so the world feels alive even when the player is not triggering a script box.
+- [ ] Step 2: Track **visible public Reputation / World Flags** (faction trust, rumor tags, recent player deeds) that directly change NPC greetings, prices, routes, and alliances.
+- [ ] Step 3: Design **Environment as Character**: shift weather, lighting, crowd density, signage, and ambient audio in response to dramatic tension or player impact.
+- [ ] Step 4: Build a **Story Director / Storylet Selector** that observes pacing valleys and triggers high-specificity dramatic beats without breaking player Flow.
+- [ ] Step 5: If integrating live LLMs for NPCs, cage them inside a **deterministic Sandbox** (read-only world facts + whitelisted state-change verbs + character guardrails — never raw unrestricted state mutation!).
+
+## Structural blueprint
+
+```text
+Reactive Story Environment Loop:
+  Player Deed -&gt; Updates World Facts &amp; Faction Reputation
+  -&gt; NPC Goals + Story Director pick reactive beats/barks + Environment shifts mood
+  -&gt; Player sees visible social &amp; physical consequence in the world!
+```
+
+## Gotchas &amp; LLM anti-patterns
+
+- Tracking hidden numerical karma/reputation scores that never visibly change NPC behavior or world mood feels completely dead.
+- Letting an unconstrained LLM improvise free-form lore or invent nonexistent items breaks game-world consistency immediately.
+- Over-simulating off-screen NPCs without clear dramatic surfacing wastes CPU on stories the player never notices.
+
+## Validation loop &amp; acceptance gate
+
+1. Apply the pattern behind a clean module boundary.
+2. Run verification: Trigger 3 contrasting public player behaviors (helpful, reckless, stealthy) in a test town and verify NPC greetings, barks, available interactions, and environmental cues visibly diverge.
+3. If the gate fails, inspect the bottleneck or failing invariant, fix it, and re-run until green.
+
+## Why this matters in the AI era
+
+Unites Glassner’s 2004 Story Environment theory with modern AI agents — the blueprint for believable, guardrail-safe LLM NPCs.
+
+## Related library references
+
+- Full interactive chapter: https://tecnicas-visuais-jogos.vercel.app/livros/storytelling#story-environments-intensidade-participacao
+- Detailed chapter reference: [references/chapter.md](references/chapter.md)
+
+### Visual techniques
+- [Depth of field](https://tecnicas-visuais-jogos.vercel.app/t/foco.md)
+- [Wind gusts in the grass](https://tecnicas-visuais-jogos.vercel.app/t/vento.md)
+- [Distance haze](https://tecnicas-visuais-jogos.vercel.app/t/bruma.md)
+
+### Interactive glossary labs
+- Finite state machine (https://tecnicas-visuais-jogos.vercel.app/glossario#fsm)
+- Navigation mesh (https://tecnicas-visuais-jogos.vercel.app/glossario#navmesh)
+</code></pre></div>
+    </details>
+
+    <h2>Recursos conectados na biblioteca</h2>
+    <div class="conexoes-livro">
+      <div><span class="trilha-rotulo">Capítulo no livro</span><a class="chip" href="/pt/livros/storytelling#story-environments-intensidade-participacao">Interactive Storytelling · Cap. 6 · Story Environments, Intensidade de Participação e Investimento</a></div>
+      <div><span class="trilha-rotulo">Skills complementares</span><a class="chip" href="/pt/skills/world-streaming-handles-updates">world-streaming-handles-updates</a><a class="chip" href="/pt/skills/world-chunks-data-driven">world-chunks-data-driven</a><a class="chip" href="/pt/skills/state-machines-hfsm">state-machines-hfsm</a><a class="chip" href="/pt/skills/observer-decoupled-events">observer-decoupled-events</a><a class="chip" href="/pt/skills/event-queue-frame-budget">event-queue-frame-budget</a><a class="chip" href="/pt/skills/nonlinear-story-structures">nonlinear-story-structures</a></div>
+      <div><span class="trilha-rotulo">Técnicas visuais</span><a class="chip" href="/pt/t/foco">Profundidade de campo</a><a class="chip" href="/pt/t/vento">Rajadas no capim</a><a class="chip" href="/pt/t/bruma">Bruma por distância</a></div>
+      <div><span class="trilha-rotulo">Experimentos do glossário</span><a class="chip" href="/pt/glossario#fsm">Máquina de estados finitos</a><a class="chip" href="/pt/glossario#navmesh">Malha de navegação</a></div>
+      <div><span class="trilha-rotulo">Roteiro de prompt</span><a class="chip" href="/pt/prompts#narrativa-ambiente">Narrativa ambiental e história contada pelo cenário →</a></div>
+    </div>
+  </div>
+
+  <nav class="nav">
+    <a href="/pt/skills/cutscenes-pacing-troubleshooting">← Disciplina de Cutscenes, Intensidade de Participação e Revisão</a>
+    <a href="/pt/skills/game-architecture-tradeoffs">Arquitetura de Jogos e Acoplamento vs. Velocidade →</a>
+  </nav>
+<footer class="mu"><p>Todas as 60 skills seguem a especificação aberta <a href="https://agentskills.io/skill-creation/best-practices" target="_blank" rel="noopener">agentskills.io</a> (licença MIT). Para LLMs e agentes: <a href="/llms.txt" data-raw>llms.txt</a> · <a href="/llms-full.txt" data-raw>llms-full.txt</a> · <a href="/skills/manifest.json" data-raw>manifest.json</a>.</p></footer>
+</main><script src="/comum.js"></script><script type="module" src="/skills-busca.js"></script><script type="module" src="/paleta.js"></script></body></html>

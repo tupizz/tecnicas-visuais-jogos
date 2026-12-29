@@ -21,7 +21,12 @@ export const situacoes={
   'texturas-gpu':['Comprimir texturas para GPU (ASTC/KTX2) e carregar perto','splat','otimizar'],
   'job-system':['Dividir geração e decodificação em jobs e workers','clipmap','otimizar'],
   handles:['Referências estáveis por Handle em mundo com streaming','clipmap','corrigir'],
-  desacoplar:['Desacoplar entidades com Component, Type Object e FSM','gramatica','adicionar']
+  desacoplar:['Desacoplar entidades com Component, Type Object e FSM','gramatica','adicionar'],
+  'ux-hud':['HUD diegético/espacial, foco de menu e UFOV','blur','adicionar'],
+  acessibilidade:['Contraste WCAG, legendas, remapeamento e daltonismo','cor','adicionar'],
+  'elegancia-regras':['Mecanismo central, decisões reais e aleatoriedade de entrada','wfc','otimizar'],
+  'dialogo-arvore':['Árvore de diálogo (Hub-and-Spoke), barks e critérios','gramatica','adicionar'],
+  'narrativa-ambiente':['Narrativa ambiental e história contada pelo cenário','interior','adicionar']
 };
 export const roteiros={};
 function plano(id,grupo,alvo,adicionar,corrigir,otimizar,preservar,teste){
@@ -429,6 +434,31 @@ plano('desacoplar','logica','entidades modulares com Component, Type Object e m�
   'Elimine estados booleanos conflitantes e Singletons ocultos passando dependências explicitamente para permitir testes isolados e recarga limpa.',
   'Agrupe atualizações por domínio em lote (Batched Updates) para preservar localidade de cache mesmo com arquitetura desacoplada.',
   'todos os comportamentos atuais e a facilidade de adicionar novos tipos só por dados','adicione um novo tipo apenas na tabela e reinicie a cena duas vezes sem vazamento de estado');
+plano('ux-hud','tela','HUD claro, foco consistente de controle/teclado e hierarquia visual (UFOV)',
+  'Classifique cada dado do HUD (diegético, espacial, meta ou não diegético), posicione sinais críticos dentro do campo útil de visão (UFOV) e centralize a navegação em um Focus Manager.',
+  'Corrija focos perdidos ao fechar modais, sobreposições fora da área segura em 16:9/ultrawide/celular e indicadores que só aparecem fora do campo de atenção.',
+  'Agrupe elementos do HUD em atlas compartilhado, atualize barras só via dirty flag e oculte widgets inativos fora de combate para reduzir overdraw e carga cognitiva.',
+  'a legibilidade em movimento e o acesso imediato por controle, teclado e toque','navegue todos os menus só com direcional/teclado e teste em 16:9, 21:9 e celular vertical');
+plano('acessibilidade','tela','interface acessível com contraste WCAG, legendas, remapeamento e paleta segura para daltonismo',
+  'Garanta contraste mínimo 4.5:1 (texto) e 3:1 (ícones), adicione formas/padrões redundantes além da cor, ofereça escala de texto, legendas com fundo legível e remapeamento completo de botões.',
+  'Passe a cena em filtros de protanopia, deuteranopia e escala de cinza para corrigir sinais que dependem só de cor ou textos pequenos sem sombra nem caixa de contraste.',
+  'Implemente a simulação de daltonismo e escala de fonte via tokens/uniforms leves sem duplicar layouts nem alocar materiais extras por quadro.',
+  'a direção de arte, a nitidez do HUD e o tempo de resposta dos comandos','simule daltonismo e escala de cinza, teste legenda em cena clara e remapeie os comandos principais');
+plano('elegancia-regras','logica','regras enxutas em torno de um mecanismo central com decisões significativas e aleatoriedade de entrada',
+  'Defina um único mecanismo central de alto valor, substitua aleatoriedade de saída (rolagem pós-decisão) por aleatoriedade de entrada (estado/mapa visível antes da escolha) e corte regras acessórias.',
+  'Audite escolhas dominantes, loops degenerados ou fases que viram quebra-cabeça decorado e ajuste custos/restrições até que dois estilos distintos sejam viáveis.',
+  'Meça profundidade decisória por regra adicionada (elegância = complexidade emergente / regras), remova casos especiais e reduza texto de tutorial ensinando por affordances na fase 1.',
+  'a clareza do objetivo principal e a sensação de agência justa do jogador','jogue 10 partidas rápidas tentando forçar a mesma estratégia e observe se um novato entende sem manual');
+plano('dialogo-arvore','logica','sistema de diálogos Hub-and-Spoke, barks sensíveis ao contexto e string IDs localizáveis',
+  'Separe o grafo de diálogo em dados com IDs estáveis (sem strings hardcoded), aplique estrutura Hub-and-Spoke com memória de estado e crie uma tabela de barks filtrados por regras de contexto e cooldown.',
+  'Elimine nós mortos, falas repetidas em rajada e linhas longas demais para ler em combate; valide variáveis de estado e fallbacks de idioma ausente.',
+  'Avalie critérios de bark em lote com cooldown por categoria e pré-indexe linhas por evento/falante para consulta O(1) sem alocações de string no laço quente.',
+  'a voz distinta de cada personagem e a sincronia entre legenda, áudio e estado do mundo','teste o diálogo em ramos diferentes, dispare 5 eventos em sequência para checar cooldown e expanda strings em 35% para simular tradução');
+plano('narrativa-ambiente','mapa','narrativa ambiental em camadas (arquitetura, sinais de desgaste e micro-cenas) que conta a história do lugar',
+  'Organize o cenário em três camadas narrativas — macro (arquitetura/traçado), meso (desgaste, uso e placas) e micro (objetos largados e vinhetas) — ligadas ao passado recente da região.',
+  'Remova contradições de escala, materiais limpos demais em áreas abandonadas e objetos decorativos sem motivo funcional que quebrem a verossimilhança do bairro.',
+  'Reutilize props narrativos em instâncias/flyweight com variação por instância e concentre detalhes micro perto do caminho do jogador, mantendo silhuetas legíveis ao longe.',
+  'a leitura de navegação (linhas de guia), a colisão limpa e o orçamento de draw calls do setor','percorra o trecho sem nenhum diálogo ou texto e peça a alguém descrever quem viveu ali e o que aconteceu');
 
 // Ordem das orientações por motor: mundo, objetos, superfície, luz, imagem e jogabilidade.
 const ferramentas={

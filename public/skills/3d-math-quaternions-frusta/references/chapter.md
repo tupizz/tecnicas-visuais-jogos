@@ -1,6 +1,6 @@
 # Ch. 4: 3D Math, Bounding Volumes & SIMD
 
-- **Book:** Game Engine Architecture (2nd ed.) — Jason Gregory
+- **Book:** Game Engine Architecture, 2nd Ed. (Jason Gregory)
 - **Part:** I · Foundations
 - **Pages:** pp. 165-228
 - **Focus:** Math
@@ -37,7 +37,7 @@ Rays/segments (Moller-Trumbore intersection), planes (`n·p + d = 0`), bounding 
 
 128-bit registers (`__m128`) processing 4 floats per instruction (why **SoA** vectorizes 4 objects cleanly at 100% lane utilization vs. AoS!), plus fast deterministic PRNGs (LCG, Mersenne Twister, Mother-of-All and Xorshift) seeded per subsystem.
 
-## Architecture & data flow
+## Architecture & workflow
 
 ```text
 3D space pipeline:
@@ -46,7 +46,7 @@ Rays/segments (Moller-Trumbore intersection), planes (`n·p + d = 0`), bounding 
   Quaternion shortest-arc check:    if (dot(q1, q2) < 0) q2 = -q2;  // avoids 350-deg spin!
 ```
 
-## Key engineering decisions
+## Key production decisions
 
 ### SLERP vs. NLERP
 

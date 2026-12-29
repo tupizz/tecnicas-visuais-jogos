@@ -29,13 +29,13 @@ const grupos=[
     ['glossary','/glossario',l('Glossary','Glossário'),l('Glossary','Glossário'),'61'],
   ]],
   [l('Books & Principles','Livros e Princípios'),[
-    ['books','/livros',l('Books','Livros'),l('Books','Livros'),'4'],
+    ['books','/livros',l('Books','Livros'),l('Books','Livros'),'9'],
     ['design','/design','Game Design','Game Design','31'],
     ['engineering','/#engenharia',l('Game engineering','Engenharia de jogos'),l('Game engineering','Engenharia de jogos'),'61'],
   ]],
   [l('AI & Agents','IA e Agentes'),[
-    ['skills','/skills','Skills','Skills','44'],
-    ['prompts','/prompts','Prompts','Prompts','19'],
+    ['skills','/skills','Skills','Skills','60'],
+    ['prompts','/prompts','Prompts','Prompts','24'],
   ]],
 ];
 const ativoItem=(ativa,id,href)=>ativa===href||ativa.startsWith('/design/')&&id==='design'||ativa.startsWith('/livros')&&id==='books'||ativa.startsWith('/skills')&&id==='skills'||ativa==='/matsynth'&&id==='lab'||ativa==='/orcamento'&&id==='budget';

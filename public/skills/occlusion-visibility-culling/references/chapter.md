@@ -1,6 +1,6 @@
 # Ch. 10: The Rendering Engine
 
-- **Book:** Game Engine Architecture (2nd ed.) — Jason Gregory
+- **Book:** Game Engine Architecture, 2nd Ed. (Jason Gregory)
 - **Part:** III · Graphics, Motion and Sound
 - **Pages:** pp. 443-542
 - **Focus:** Graphics & Performance
@@ -49,7 +49,7 @@ State sorting via packed **64-bit sort keys** (`layer | shader | material | dept
 
 Particles, **projected vs. geometry decals**, skies/atmosphere, terrain (heightmaps/clipmaps/splatting), water, **overlays & SDF fonts** (razor-sharp at any scale), single final gamma encode and full-screen post passes (bloom, ACES filmic tone mapping, DOF, motion blur, color LUTs).
 
-## Architecture & data flow
+## Architecture & workflow
 
 ```text
 Application Stage (CPU)                    GPU Pipeline
@@ -60,7 +60,7 @@ Application Stage (CPU)                    GPU Pipeline
        ─> GPU Command List                     ─> HDR Post (TAA, Bloom, ACES -> sRGB)
 ```
 
-## Key engineering decisions
+## Key production decisions
 
 ### Forward vs. Deferred on mobile/WebGL
 

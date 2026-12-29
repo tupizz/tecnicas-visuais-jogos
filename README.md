@@ -23,10 +23,15 @@ The examples and experiments are original teaching models.
 | --- | --- | --- |
 | Robert Nystrom · Game Programming Patterns | [20 chapters & patterns](https://tecnicas-visuais-jogos.vercel.app/livros/padroes) | [20 capítulos e padrões](https://tecnicas-visuais-jogos.vercel.app/pt/livros/padroes) |
 | Jason Gregory · Game Engine Architecture (2nd ed.) | [16 chapters & subsystems](https://tecnicas-visuais-jogos.vercel.app/livros/engine) | [16 capítulos e subsistemas](https://tecnicas-visuais-jogos.vercel.app/pt/livros/engine) |
+| Simon Brewer · The Pocket Mentor for Video Game UX UI | [8 modules (11 chapters)](https://tecnicas-visuais-jogos.vercel.app/livros/ux-ui) | [8 módulos (11 capítulos)](https://tecnicas-visuais-jogos.vercel.app/pt/livros/ux-ui) |
+| Keith Burgun · Game Design Theory | [6 chapters & systems theory](https://tecnicas-visuais-jogos.vercel.app/livros/teoria) | [6 capítulos e teoria](https://tecnicas-visuais-jogos.vercel.app/pt/livros/teoria) |
+| Tobias Heussner et al. · The Game Narrative Toolbox | [9 narrative chapters](https://tecnicas-visuais-jogos.vercel.app/livros/narrativa) | [9 capítulos de narrativa](https://tecnicas-visuais-jogos.vercel.app/pt/livros/narrativa) |
+| Chris Bateman (ed.) · Game Writing (2nd ed.) | [9 modules (18 chapters)](https://tecnicas-visuais-jogos.vercel.app/livros/escrita) | [9 módulos (18 capítulos)](https://tecnicas-visuais-jogos.vercel.app/pt/livros/escrita) |
+| Andrew Glassner · Interactive Storytelling | [7 modules (14 chapters)](https://tecnicas-visuais-jogos.vercel.app/livros/storytelling) | [7 módulos (14 capítulos)](https://tecnicas-visuais-jogos.vercel.app/pt/livros/storytelling) |
 | Michael Sellers · Advanced Game Design | [12 chapters](docs/design/en/README.md#sellers) · [When does the second machine arrive?](docs/design/en/sellers-2.md) | [12 capítulos](docs/design/pt/README.md#sellers) · [Quando chega a segunda máquina?](docs/design/pt/sellers-2.md) |
 | Steve Swink · Game Feel | [19 chapters](docs/design/en/README.md#swink) · [Can a longer press clear the gap?](docs/design/en/swink-13.md) | [19 capítulos](docs/design/pt/README.md#swink) · [Segurar o botão basta para cruzar o vão?](docs/design/pt/swink-13.md) |
 
-Browse all four books and the six architecture problem tracks in the [Books hub](https://tecnicas-visuais-jogos.vercel.app/livros) ([em português](https://tecnicas-visuais-jogos.vercel.app/pt/livros)), or install any of the **44 shareable [Agent Skills](https://tecnicas-visuais-jogos.vercel.app/skills)** (`agentskills.io` format — 36 chapter skills + 8 deep-dive specialties, each with `SKILL.md`, `references/chapter.md`, and 46 inline SVG diagrams).
+Browse all **9 classic books** and **9 problem tracks** in the [Books hub](https://tecnicas-visuais-jogos.vercel.app/livros) ([em português](https://tecnicas-visuais-jogos.vercel.app/pt/livros)), or install any of the **60 shareable [Agent Skills](https://tecnicas-visuais-jogos.vercel.app/skills)** (`agentskills.io` format — each with `SKILL.md`, `references/chapter.md`, 62 inline SVG diagrams, and 26 comparison matrices).
 
 For LLMs and AI agents, the library exposes [`/llms.txt`](https://tecnicas-visuais-jogos.vercel.app/llms.txt), [`/llms-full.txt`](https://tecnicas-visuais-jogos.vercel.app/llms-full.txt), [`/skills/manifest.json`](https://tecnicas-visuais-jogos.vercel.app/skills/manifest.json), and clean `.md` mirrors for every book, skill, glossary entry, and visual technique.
 
@@ -69,7 +74,7 @@ O segundo mostra até quando soltar o botão ainda muda o pouso.
 - **Budget frames & diagnose bottlenecks.**
   Open the [Frame Budget & Diagnostics Workbench](https://tecnicas-visuais-jogos.vercel.app/orcamento) to model 16.6 ms / 33.3 ms frame waterfalls, compare ASTC 4×4 vs. RGBA8 VRAM, and run a 3-step game triage that generates a custom engineering plan and `agentskills.io` skill pack.
 - **Jump anywhere with `⌘K` / `Ctrl+K`.**
-  A global command palette searches across all 240+ visuals, labs, books, skills, and prompts from any page (press `Shift+Enter` on a skill to copy its raw `SKILL.md` straight to clipboard).
+  A global command palette searches across all 300+ visuals, labs, books, skills, and prompts from any page (press `Shift+Enter` on a skill to copy its raw `SKILL.md` straight to clipboard).
 - **Test materials.**
   The [Matsynth guide](https://tecnicas-visuais-jogos.vercel.app/matsynth) compares bark, a dry floor and a wet floor with two seeds.
   The viewer reads maps made ahead of time and approximates the lighting in the browser.
@@ -119,8 +124,8 @@ This is what each part does.
 | `src/engenharia.js` | The glossary terms, linked to techniques and sources. |
 | `src/roteiros.js` | The prompts, with specific actions, constraints and checks. |
 | `src/cenas.js`, `src/fontes.js` | The steps of each scene and what each reference is useful for. |
-| `src/livros-padroes.js`, `src/livros-engine.js`, `src/livros-diagramas.js`, `src/livros.js`, `src/livros-busca.js` | Complete bilingual guides for *Game Programming Patterns* (20 chapters) and *Game Engine Architecture* (16 chapters, 949 subsections, 13 reference matrices), 46 inline SVG diagrams, the `/livros` hub, problem tracks, and cross-links. |
-| `src/skills-dados.js`, `src/skills.js`, `src/skills-busca.js` | Generator for 44 `agentskills.io` skills (36 chapter + 8 deep-dive `SKILL.md` + `references/chapter.md`), `/skills` pack builder, `manifest.json`, `search-index.json`, `/llms.txt`, `/llms-full.txt`, and `.md` twins. |
+| `src/livros-*.js`, `src/livros-diagramas.js`, `src/livros.js`, `src/livros-busca.js` | Complete bilingual guides for 7 structured books (GPP 20 ch., GEA 16 ch., Brewer UX/UI 8 mod., Burgun Theory 6 ch., Narrative Toolbox 9 ch., Game Writing 9 mod., Interactive Storytelling 7 mod. — 75 chapters, 26 reference matrices, 62 inline SVGs), the `/livros` 9-book hub, 9 problem tracks, and cross-links. |
+| `src/skills-dados.js`, `src/skills.js`, `src/skills-busca.js` | Generator for 60 `agentskills.io` skills (`SKILL.md` + `references/chapter.md`), `/skills` pack builder with 8 curated presets, `manifest.json`, `search-index.json`, `/llms.txt`, `/llms-full.txt`, and `.md` twins for all 7 structured books. |
 | `src/orcamento.js`, `src/orcamento-app.js`, `src/paleta.js` | Interactive Frame Budget & Mobile VRAM estimator + 3-step game triage (`/orcamento`) and global `⌘K` Command Palette (`paleta.js`). |
 | `src/en/` | The English text, in files with the same names. Links and ids come from the originals. |
 | `src/textos.js` | Picks the language for the build. |
@@ -243,7 +248,7 @@ Video playback depends on the original service and is not tested.
 
 ## What is ready
 
-The 59 techniques, the 61 terms, the five scenes, the prompt editor, the Matsynth guide, and the engineering book guides (*Game Programming Patterns*, 20 chapters; *Game Engine Architecture*, 16 chapters) are complete in both languages.
+The 59 techniques, the 61 terms, the five scenes, the prompt editor (24 custom situations + 59 techniques), the Matsynth guide, the Frame Budget workbench, 60 installable Agent Skills, and 7 complete structured book guides (75 chapters across Engine, Patterns, UX/UI, Design Theory, Narrative Design, Game Writing, and Interactive Storytelling) are complete in both languages.
 The design guide covers all 12 chapters of *Advanced Game Design* and 19 of *Game Feel*.
 
 ## Limits

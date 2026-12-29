@@ -1,6 +1,6 @@
 # Ch. 12: Collision & Rigid Body Dynamics
 
-- **Book:** Game Engine Architecture (2nd ed.) — Jason Gregory
+- **Book:** Game Engine Architecture, 2nd Ed. (Jason Gregory)
 - **Part:** III · Graphics, Motion and Sound
 - **Pages:** pp. 647-742
 - **Focus:** Physics & Space
@@ -45,7 +45,7 @@ Shows why **Penalty Forces** (stiff springs) blow up; production engines use **I
 
 Separates **Physics-Driven** bodies (crates/debris), **Game-Driven / Kinematic** bodies (elevators, characters — player controllers use kinematic shape sweeps, almost never raw rigid bodies!) and **Static** world geometry, plus bullet traces, blasts, destructibles and **camera anti-clip sweeps**.
 
-## Architecture & data flow
+## Architecture & workflow
 
 ```text
 Collision / Picking Pipeline (rejects 99% before narrowphase):
@@ -58,7 +58,7 @@ Stable Dynamics (Symplectic Euler on fixed dt):
   v += (F / m) * dt;   p += v * dt;   // velocity BEFORE position!
 ```
 
-## Key engineering decisions
+## Key production decisions
 
 ### Kinematic collision vs. full rigid-body player controller
 

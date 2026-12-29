@@ -16,6 +16,8 @@ if(retorno && origem && history.length>1) {
     retorno.textContent='← '+(pagina(url)==='/'?l('Back to the library','Voltar à biblioteca'):
       pagina(url)==='/glossario'?l('Back to the glossary','Voltar ao glossário'):pagina(url)==='/prompts'?l('Back to the prompt','Voltar ao prompt'):
       pagina(url)==='/livros'?l('Back to books','Voltar aos livros'):pagina(url)==='/livros/padroes'?'Game Programming Patterns':pagina(url)==='/livros/engine'?'Game Engine Architecture':
+      pagina(url)==='/livros/ux-ui'?'Pocket Mentor UX UI':pagina(url)==='/livros/teoria'?'Game Design Theory':pagina(url)==='/livros/narrativa'?'Game Narrative Toolbox':
+      pagina(url)==='/livros/escrita'?'Game Writing':pagina(url)==='/livros/storytelling'?'Interactive Storytelling':
       pagina(url)==='/skills'?l('Back to Agent Skills','Voltar às Agent Skills'):pagina(url).startsWith('/skills/')?l('Back to skill','Voltar à skill'):
       pagina(url)==='/orcamento'?l('Back to Frame Budget','Voltar ao Orçamento'):
       pagina(url).startsWith('/design')?'Game Design':

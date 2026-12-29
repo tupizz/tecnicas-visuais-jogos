@@ -1,6 +1,8 @@
-// Complete catalog of 44 shareable, agentskills.io-compliant Agent Skills
-// distilled from "Game Programming Patterns" (20 chapter skills) and
-// "Game Engine Architecture, 2nd Ed." (16 chapter skills + 8 deep-dive specialty skills).
+// Complete catalog of 60 shareable, agentskills.io-compliant Agent Skills
+// distilled from 7 classic game development books:
+// Game Programming Patterns (20), Game Engine Architecture (16 + 8 deep-dives),
+// Video Game UX/UI (4), Game Design Theory (3), Game Narrative Toolbox (3),
+// Game Writing 2nd Ed. (4), and Interactive Storytelling (2).
 // Every entry strictly follows https://agentskills.io/skill-creation/best-practices:
 // - Intent-driven trigger description (what + when to use)
 // - Defaults over menus (calibrated control)
@@ -16,6 +18,9 @@ export const DOMINIOS_SKILLS = {
   streaming: ['World Chunks & Streaming', 'Chunks de Mundo e Streaming'],
   architecture: ['Architecture & LLM-Safe DSLs', 'Arquitetura e DSLs Seguros p/ IA'],
   loops: ['Loops, Parallelism, Feel & Profiling', 'Loops, Paralelismo, Áudio e Profiling'],
+  ux: ['Game UX, HUD & Accessibility', 'UX de Jogos, HUD e Acessibilidade'],
+  design: ['Game Design Theory & Balance', 'Teoria de Game Design e Balanço'],
+  narrative: ['Narrative, Dialogue & Worldbuilding', 'Narrativa, Diálogo e Worldbuilding'],
 };
 
 export const SKILLS_DADOS = [
@@ -1284,6 +1289,471 @@ Server Hit Validation:    Rewind target hitboxes to (shotTime - clientRTT/2) [La
     ],
     validation: 'Test under simulated `120 ms RTT + 30 ms jitter + 3% packet loss`: local movement feels 0 ms responsive, reconciliation causes zero visible rubber-banding on normal motion, and remote players move smoothly.',
     aiEraTip: 'Stops LLMs from shipping naive "emit player.x over WebSocket" multiplayer that rubber-bands and breaks under real internet latency.',
+  },
+
+  // ═══════════════════════════════════════════════════════════════
+  // BOOK 3: VIDEO GAME UX & UI — SIMON BREWER (4 SKILLS)
+  // ═══════════════════════════════════════════════════════════════
+  {
+    name: 'game-ux-psychology-gestalt',
+    book: 'ux-ui',
+    chapterId: 'psicologia-ux-leis',
+    diagramId: 'game-ux-psychology-gestalt',
+    domain: 'ux',
+    title: 'Game UX Psychology, Cognitive Load & Gestalt Perception',
+    titlePt: 'Psicologia UX de Jogos, Carga Cognitiva e Gestalt',
+    description: 'Design instantly readable HUDs, inventories, and menus grounded in Hick’s Law, Fitts’s Law, Miller’s chunking, Doherty’s <400ms threshold, Jakob’s mental models, and Gestalt visual grouping. Use when players feel overwhelmed by menus, miss HUD cues in combat, or hesitate over too many options.',
+    defaultRule: 'Chunk HUD/menu readouts into 3-5 Gestalt proximity clusters, cap real-time radial choices at 4-8 items (Hick), size frequent touch/gamepad targets generously (Fitts), confirm every input in <100-400 ms (Doherty), and reveal advanced controls via Progressive Disclosure.',
+    checklist: [
+      'Audit working-memory load (Miller’s Law): group HUD stats into <= 4 clean clusters using **Proximity** spacing before adding decorative borders.',
+      'Cap active combat menus/wheels to 4-8 slices (Hick’s Law) and highlight only ONE primary CTA or critical alert per screen (Von Restorff Effect).',
+      'Guarantee multi-sensory feedback within `< 100-400 ms` on every press, hover, purchase, or loading state (Doherty Threshold).',
+      'Honor player mental models (Jakob’s Law: standard icons, rarity scales, Back/Confirm buttons) and favor visual recognition over hotkey memorization.',
+      'Enforce crisp Figure-Ground separation (subtle dark scrim, outline, or blur) so HUD text stays legible over bright skies, snow, and dark caves alike.',
+    ],
+    blueprint: `Gestalt + Cognitive Budget:
+  [HP + Shield] (Proximity = survival)   [Ammo + Ability] (Proximity = offense)
+  Response < 400ms (Doherty) · Options <= 7 chunks (Miller/Hick) · 1 primary CTA (Von Restorff)`,
+    gotchas: [
+      'Dumping 15 HUD counters and every subsystem in minute one triggers cognitive overload and tutorial abandonment.',
+      'Equally spacing every HUD label destroys Proximity grouping — players cannot tell which number belongs to which meter.',
+      'Floating white text with zero backdrop scrim vanishes completely whenever the camera turns toward bright sky or snow.',
+    ],
+    validation: 'Run a 5-second squint/blink test with 3 fresh testers: they must locate HP, current objective, and primary action in `< 2 seconds` without coaching.',
+    aiEraTip: 'Stops AI-generated game UIs from turning into cluttered web dashboards packed with equal-weight buttons and tiny text.',
+  },
+  {
+    name: 'game-ui-diegetic-hud-layout',
+    book: 'ux-ui',
+    chapterId: 'representacao-ui-atencao',
+    diagramId: 'game-ui-diegetic-hud-layout',
+    domain: 'ux',
+    title: 'Diegetic/Spatial HUD Matrix, UFOV & Gamepad Focus Systems',
+    titlePt: 'Matriz de HUD Diegético/Espacial, UFOV e Sistema de Foco',
+    description: 'Select the right UI representation (Non-Diegetic, Diegetic, Spatial, or Meta), position urgent combat cues inside the player’s Useful Field of View (UFOV), respect TV/mobile safe zones, and build resilient gamepad Menu & Focus Systems. Use when designing HUDs, console menus, or responsive mobile game interfaces.',
+    defaultRule: 'Keep urgent combat warnings inside the focal UFOV (Spatial/Meta near reticle + audio cue), enforce 5-10% edge safe areas and >= 44 px mobile thumb targets, and manage gamepad/keyboard UI navigation via an explicit Focus Stack that never strands focus.',
+    checklist: [
+      'Assign every UI indicator consciously to one quadrant: **Non-Diegetic** (fast precision HUD), **Diegetic** (in-world immersion), **Spatial** (in-3D world reticles/bars), or **Meta** (screen-edge damage/frost).',
+      'Defeat **Inattentional Blindness**: bring critical low-HP, reload, or parry cues inside the player’s narrow combat UFOV rather than tucking them in far corners.',
+      'Adapt to platform ergonomics: 10-ft TV safe zones + 100% gamepad focus (no sluggish virtual analog cursor!), PC hotkeys, or mobile thumb zones (`>= 44x44 px` hitboxes + notch padding).',
+      'Build a strict **Menu Stack + Focus System**: every control has 5 clear states (`Idle`, `Focus`, `Pressed`, `Active`, `Disabled`), closing a modal restores prior focus, and glyphs swap live between Mouse/Keyboard/Gamepad.',
+      'Keep UI transitions snappy and interruptible (`120-240 ms`) — never lock player input waiting for an animation to finish.',
+    ],
+    blueprint: `4-Quadrant UI Matrix:
+  Non-Diegetic (2D HUD) | Spatial (3D world bars) | Meta (visor fx) | Diegetic (in-world rig)
+Focus Stack Invariant:
+  popModal() -> always restores valid focus handle (fallback to first focusable item if deleted!)`,
+    gotchas: [
+      'Placing critical boss warnings in the top-left corner while the player’s eyes are locked on center screen guarantees Inattentional Blindness.',
+      'Deleting a list item on console without moving the focus pointer strands gamepad players permanently.',
+      'Blocking menu clicks during a 700 ms slide-in animation makes the entire game feel sluggish and unresponsive.',
+    ],
+    validation: 'Navigate every screen end-to-end using gamepad-only, keyboard-only, and 390px touch viewports: 0 stranded focus states, 0 clipped notch/safe-area edges, and `< 250 ms` interruptible transitions.',
+    aiEraTip: 'Gives LLMs a concrete console/mobile game-UI architecture instead of mouse-only web CSS.',
+  },
+  {
+    name: 'game-ui-accessibility-contrast',
+    book: 'ux-ui',
+    chapterId: 'cor-tipografia-icones-movimento',
+    diagramId: 'game-ui-accessibility-contrast',
+    domain: 'ux',
+    title: 'Game Accessibility: CVD Colorblind Safety, Subtitles & +40% Loc',
+    titlePt: 'Acessibilidade em Jogos: Daltonismo (CVD), Legendas e +40% Loc',
+    description: 'Bake universal accessibility and localization safety into game UI from day one: never rely on color alone (CVD shapes/icons), WCAG contrast, speaker-tagged subtitles with audio visualizers, motor remapping/toggles, and +40% text layout headroom. Use whenever styling HUDs, palettes, fonts, icons, or settings screens.',
+    defaultRule: 'Limit functional HUD palettes to 2-4 high-contrast colors ALWAYS paired with distinct shapes/icons (zero color-only encoding), reserve +40% text width for localization, ship scalable speaker-tagged subtitles, and provide hold-to-toggle + full input remapping.',
+    checklist: [
+      'Eliminate color-only encoding (Color Vision Deficiency / CVD): pair every team, rarity, health, or alert state with a distinct **shape, icon, pattern, or label** plus customizable CVD palettes.',
+      'Verify text contrast `>= 4.5:1` over live 3D backgrounds (using soft scrims/outlines), legible font sizes on TV & mobile, and dyslexia-friendly spacing (avoid long ALL-CAPS blocks).',
+      'Reserve a **+40% character buffer** in every button, badge, and tooltip so German, Portuguese, and Russian translations never clip or wrap awkwardly.',
+      'Include auditory & visual redundancy: speaker-tagged scalable subtitles, visual directional indicators for critical off-screen sounds, and respect `prefers-reduced-motion` (screen shake/flash toggles).',
+      'Provide motor & cognitive options: full key/button remapping, hold-vs-toggle accessibility switches, and clear objective reminders.',
+    ],
+    blueprint: `Accessibility 4-Pillar Gate:
+  Visual:    Contrast >= 4.5:1 · Shape+Icon (CVD) · Text scale · +40% loc buffer
+  Auditory:  Speaker-tagged subtitles · Visual cues for critical SFX
+  Motor:     Full remapping · Hold-to-toggle · Aim/QTE assist
+  Cognitive: Reduced-motion toggle · Objective log · Granular difficulty`,
+    gotchas: [
+      'Coloring enemies red and allies green with identical circles makes combat unreadable for ~8% of male players with red-green CVD.',
+      'Sizing buttons tightly around short English labels ("Play", "Bag") breaks layouts immediately in Portuguese/German.',
+      'Treating accessibility as a post-launch patch almost always causes it to get cut due to hardcoded HUD layouts and fixed keybindings.',
+    ],
+    validation: 'Simulate Protanopia, Deuteranopia, Tritanopia, grayscale, +40% pseudo-localized strings, and mute audio: every gameplay state must remain 100% readable and playable.',
+    aiEraTip: 'Embeds inclusive AA/AAA accessibility standards automatically into every screen an AI agent builds.',
+  },
+  {
+    name: 'game-ux-wireframing-playtesting',
+    book: 'ux-ui',
+    chapterId: 'pesquisa-acessibilidade-testes',
+    diagramId: 'game-ux-wireframing-playtesting',
+    domain: 'ux',
+    title: 'Game UX Wireflows, Greybox Prototypes & Unbiased Playtesting',
+    titlePt: 'Wireflows de UX, Protótipos Cinza e Playtesting sem Viés',
+    description: 'Validate game menus, onboarding, and HUD flows cheaply before investing in final art or code using User Flows, greybox wireframes, complete edge-state specs, and silent think-aloud playtests. Use when designing new screens, fixing player confusion, or running usability tests.',
+    defaultRule: 'Map User Flows -> greybox clickable wireframes -> test 3-5 fresh players silently on concrete tasks (never coaching!) -> document all 6 edge states (Idle, Focus, Active, Disabled, Empty, Error) before building polished UI Art.',
+    checklist: [
+      'Define the player’s exact task and platform context before drawing any screen ("equip a stronger item during a 2-minute session").',
+      'Draw a screen-to-screen **User Flow** minimizing clicks/button presses to the core gameplay loop.',
+      'Build low-fidelity **greybox wireframes** covering ugly edge states: empty inventory, 40-char usernames, slow network, controller disconnect, and error recovery.',
+      'Run unguided think-aloud playtests with fresh testers: give realistic goals, stay silent while they hunt, and log every hesitation or misclick.',
+      'Distinguish **accidental UX friction** (fix ruthlessly!) from **intentional gameplay challenge** (protect!).',
+    ],
+    blueprint: `UX Iteration Loop:
+  Task & Persona -> User Flow -> Greybox Wireframe (with Empty/Error states!)
+  -> Silent Think-Aloud Playtest (3-5 users) -> Fix accidental friction -> UI Art`,
+    gotchas: [
+      'Designing only the "happy path" (1 short English item, zero errors) guarantees broken layouts in production.',
+      'Hinting during a playtest ("try pressing Y") or asking "do you like this menu?" invalidates the entire test.',
+      'Spending weeks on glossy UI art before testing the underlying flow makes teams emotionally unwilling to fix broken layouts.',
+    ],
+    validation: 'Confirm >= 4 of 5 first-time testers complete core menu/HUD tasks unassisted within target step counts, and verify every screen renders Empty, Error, and +40% string states cleanly.',
+    aiEraTip: 'Stops LLMs from jumping straight to polished HTML/Canvas UI before validating screen flows and edge states.',
+  },
+
+  // ═══════════════════════════════════════════════════════════════
+  // BOOK 4: GAME DESIGN THEORY — KEITH BURGUN (3 SKILLS)
+  // ═══════════════════════════════════════════════════════════════
+  {
+    name: 'game-systems-taxonomy-elegance',
+    book: 'teoria',
+    chapterId: 'mecanismo-central-elegancia',
+    diagramId: 'game-systems-taxonomy-elegance',
+    domain: 'design',
+    title: 'Interactive Taxonomy, Core Mechanism & Rule Elegance',
+    titlePt: 'Taxonomia Interativa, Mecanismo Central e Elegância de Regras',
+    description: 'Classify what you are building accurately (Toy/Sandbox vs. Puzzle vs. Contest vs. Ambiguous Strategy Game), anchor every rule around one Core Mechanism, and maximize Elegance (Emergent Depth / Inherent Complexity). Use when scoping a game concept, cutting feature bloat, or diagnosing why a complex game still feels shallow.',
+    defaultRule: 'Declare your exact interactive form (Toy, Puzzle, Contest, or Strategy Game), center everything on ONE strong Core Mechanism, and cut any rule or QoL feature that adds inherent complexity or erases the central risk dilemma ("Death of Tetris").',
+    checklist: [
+      'Classify the core experience honestly: **Toy/Sandbox** (open play), **Puzzle** (solvable answer), **Contest** (execution skill), or **Strategy Game** (ambiguous decision-making).',
+      'Name your **single Core Mechanism** in one sentence (e.g. jump arc, tile placement, territory encirclement) and audit every secondary feature against it.',
+      'Compute the **Elegance trade-off** (`Emergent Depth / Inherent Complexity`): cut subsystems that double rule count for tiny tactical payoff ("hiding behind complexity").',
+      'Audit convenience/QoL features against the **"Death of Tetris"** test: make sure previews, hold slots, or undo buttons do not delete the core risk-management dilemma.',
+      'Choose discrete (grid/turn) vs. continuous (real-time/physics) space and time deliberately based on whether tactical clarity or motor execution is the star.',
+    ],
+    blueprint: `Taxonomy: Interactive Form (Toy) > Puzzle > Contest > Strategy Game (Ambiguous Decisions)
+Elegance = Emergent Depth / Inherent Complexity
+Pruning Gate: Does feature X multiply dilemmas with the Core Mechanism? If NO -> Cut it!`,
+    gotchas: [
+      'LLMs love padding game designs with crafting, skill trees, 8 armor slots, and crafting minigames that bloat Inherent Complexity while adding zero Emergent Depth.',
+      'Adding "friendly" conveniences (like 6 Next-Boxes + Hold Box in modern Tetris) can accidentally destroy the uncertainty that made the game timeless.',
+      'Treating a sandbox toy like a competitive strategy game (or vice versa) creates conflicting success criteria.',
+    ],
+    validation: 'Explain all core rules in under 60 seconds and verify playtesters face genuinely ambiguous tactical trade-offs within the first 3 minutes of play.',
+    aiEraTip: 'Curbs the #1 LLM game-design vice: feature bloat ("let’s add 12 systems!") instead of deep, elegant core rules.',
+  },
+  {
+    name: 'meaningful-decisions-randomness',
+    book: 'teoria',
+    chapterId: 'aleatoriedade-simetria-balanco',
+    diagramId: 'meaningful-decisions-randomness',
+    domain: 'design',
+    title: 'Meaningful Decisions, Input vs. Output RNG & Matchup Balance',
+    titlePt: 'Decisões Reais, Aleatoriedade Input vs. Output e Balanço',
+    description: 'Eliminate false choices, dominant strategies, grinding, and toxic output randomness while keeping single-player games fresh via Input Randomness and controlling asymmetrical balance complexity. Use when designing combat math, loot, roguelikes, card games, or multiplayer rosters.',
+    defaultRule: 'Put randomness BEFORE player decisions (**Input Randomness**: map/draw/spawn) and keep action resolution reliable (minimize harsh **Output Randomness**); audit out dominant moves, grinding, and save-scumming, and budget asymmetrical rosters for `N*(N+1)/2` matchups.',
+    checklist: [
+      'Separate **Input Randomness** (generates fresh tactical situations BEFORE the player decides — essential in single-player!) from **Output Randomness** (random whiff/crit AFTER a smart move — keep tight or remove!).',
+      'Audit every option for **False Choices / Dominant Strategies**: if choice A beats choice B in >90% of states, delete B or give B a distinct situational niche.',
+      'Eliminate **Grinding** and **Save-Scumming** incentives: reward smarter tactical adaptation rather than repeating trivial chores or reloading until a dice roll succeeds.',
+      'Budget asymmetrical balance realistically: `N` characters/factions require `N * (N + 1) / 2` matchups (10 = 55; 30 = 465) — prefer tight modular symmetry over bloated casts.',
+      'In co-op games, defeat the **Alpha Player (Quarterbacking)** problem via hidden personal info, real-time pacing, or asymmetrical constraints.',
+    ],
+    blueprint: `Input RNG (good):  [Procedural problem] -> [Player chooses] -> [Reliable outcome]
+Output RNG (risk): [Player plans well]  -> [Random miss!]   -> [Frustration]
+Choice Audit:      Dominant move? Cut. +1% stat clone? Cut. Grinding loophole? Cut.`,
+    gotchas: [
+      'Generating 50 near-identical weapons (`+2% dmg`, `+3% dmg`) creates tedious choice bloat with zero genuine strategic difference.',
+      'Adding 20 asymmetrical factions without realizing balance effort scales quadratically (`O(N^2)`) leads to broken dominant builds.',
+      'Designing open-information turn-based co-op lets one expert dictate every teammate’s move.',
+    ],
+    validation: 'Run simulated playouts / telemetry confirming no single option exceeds 65% pick-rate across scenarios, zero profitable grinding loops exist, and skilled players consistently outscore random bots.',
+    aiEraTip: 'Equips AI agents with formal game-balance math instead of arbitrary stat spreadsheets.',
+  },
+  {
+    name: 'invisible-onboarding-teaching',
+    book: 'teoria',
+    chapterId: 'falsas-escolhas-ensino-teoria-jogos',
+    diagramId: 'invisible-onboarding-teaching',
+    domain: 'design',
+    title: 'Invisible Onboarding & Teaching Rules Through Play',
+    titlePt: 'Onboarding Invisível e Ensino de Regras Jogando',
+    description: 'Replace front-loaded tutorial text walls with safe, isolated level encounters, crisp feedback, and gradual complexity ramps (plus 3D spatial depth cues like contact drop shadows). Use when onboarding new players or fixing high minute-1 drop-off.',
+    defaultRule: 'Teach ONE mechanic at a time inside a zero-penalty interactive setup where trying the verb gives immediate unmistakable feedback — cut modal tutorial popups by >= 80%.',
+    checklist: [
+      'List the minimum verbs needed in minute 1 and strip every advanced system from the opening screen (Progressive Disclosure).',
+      'Design a safe, isolated obstacle for each core mechanic that can only be solved by performing that verb — zero text wall required.',
+      'Escalate in the classic 4-step beat: **Introduce safely -> Practice with mild stakes -> Twist/Combine -> Test mastery**.',
+      'In 3D platforming/action, guarantee unmistakable spatial readability (vertical contact drop shadow straight under the character, clear silhouettes, coyote time).',
+      'Playtest minute 1-5 silently with fresh players and fix every confusion point through level signifiers/feedback rather than adding another popup box.',
+    ],
+    blueprint: `4-Beat Invisible Teaching Loop:
+  1. Safe Sandbox (zero death) -> 2. Mild Challenge -> 3. Combine w/ Prior Verb -> 4. Mastery Test`,
+    gotchas: [
+      'Opening with 8 sequential modal tutorial popups causes players to spam-click "Skip" and immediately forget every rule.',
+      'Teaching 4 unrelated controls before the player gets 10 seconds of actual fun spikes early churn.',
+      '3D jumps without a vertical ground-contact shadow make landing depth guesswork.',
+    ],
+    validation: 'Watch 5 first-time players play the opening 5 minutes with zero hints: >= 4 of 5 must execute every core verb smoothly without reading a manual.',
+    aiEraTip: 'Stops AI prototypes from starting with a giant wall of "Press WASD to move, E to interact..." overlay text.',
+  },
+
+  // ═══════════════════════════════════════════════════════════════
+  // BOOKS 5–7: NARRATIVE, GAME WRITING & INTERACTIVE STORYTELLING (9 SKILLS)
+  // ═══════════════════════════════════════════════════════════════
+  {
+    name: 'narrative-design-pillars-bible',
+    book: 'narrativa',
+    chapterId: 'worldbuilding-iceberg',
+    diagramId: 'narrative-design-pillars-bible',
+    domain: 'narrative',
+    title: 'Narrative Design Pillars, Play-Don’t-Tell & Worldbuilding Iceberg',
+    titlePt: 'Pilares de Narrative Design, Jogue-Não-Conte e Iceberg de Mundo',
+    description: 'Architect coherent interactive stories from pre-production using "Play, Do Not Tell", a 1-sentence High Concept tied to the core gameplay verb, the 10/90 Worldbuilding Iceberg, and scannable Story Bibles. Use when kicking off a game’s narrative, writing world lore, or fixing ludonarrative dissonance.',
+    defaultRule: 'Anchor the High Concept in what the player DOES minute-to-minute, align scoring/XP rewards with the story’s moral theme, keep 90% of deep world logic submerged in a concise 1-2 page team Bible, and show only the sharpest 10% tip in-game.',
+    checklist: [
+      'Write a 1-sentence **High Concept** uniting protagonist fantasy + core gameplay verb + conflict + twist (fail it if it reads like a movie!).',
+      'Apply **"Play, Do Not Tell"**: convert passive opening exposition into an interactive playable beat that reveals stakes through action.',
+      'Build the **Worldbuilding Iceberg**: define consistent rules, economy, and limits in the 90% submerged Story Bible, but expose only the vivid 10% tip through streets, slang, props, and short lines.',
+      'Audit **Mechanic <-> Theme Alignment**: confirm XP, loot, and win conditions reward the exact behavior the story celebrates (zero ludonarrative dissonance!).',
+      'Keep documentation lean (1-2 page scannable briefs) so engineers, artists, and level designers actually read and use it.',
+    ],
+    blueprint: `Iceberg Rule:  10% in-game (props, slang, short lines) / 90% Story Bible (rules, economy, history)
+High Concept:  [Fantasy] + [Core Play Verb] + [World/Conflict] + [Stakes]`,
+    gotchas: [
+      'Opening a game with 5 paragraphs of ancient empire lore ("infodump") makes players skip straight past your story.',
+      'Writing a compassionate story inside a game that only awards XP for violent combat creates jarring ludonarrative dissonance.',
+      'Writing a 150-page prose lore book that no engineer or artist has time to read creates team misalignment.',
+    ],
+    validation: 'Verify a fresh developer can read your Story Overview in `< 3 minutes` and accurately explain the core gameplay verb, world rules, and opening playable hook.',
+    aiEraTip: 'Prevents LLMs from dumping verbose fantasy prose and keeps AI-assisted narrative tightly welded to gameplay mechanics.',
+  },
+  {
+    name: 'nonlinear-story-structures',
+    book: 'storytelling',
+    chapterId: 'estruturas-fusao-ramificacao-hipertexto',
+    diagramId: 'nonlinear-story-structures',
+    domain: 'narrative',
+    title: 'Nonlinear Story Structures: Foldback, Pearls, Golden Path & Storylets',
+    titlePt: 'Estruturas Não Lineares: Foldback, Pérolas, Golden Path e Storylets',
+    description: 'Choose and architect sustainable interactive story topologies — String of Pearls, Foldback/Braided branching, Modular Layers, Golden Path with Breadcrumbing, or Storylets — avoiding 2^N combinatorial explosion. Use when structuring quests, RPG campaigns, or open-world narratives.',
+    defaultRule: 'Avoid exponential pure branching trees (`2^N` explosion); default to **Foldback Branching** (choices set persistent state flags that reshape dialogue/allies across shared anchor beats) or **Storylets** with a clearly signposted **Golden Path**.',
+    checklist: [
+      'Select the budget-matched topology: **String of Pearls** (tight cinematic pacing), **Foldback / Braided** (choice-driven RPG with shared anchors), **Modular Nonlinear** (order-independent beats), or **Storylets** (precondition-unlocked nodes).',
+      'Map the **Spine / Golden Path** (minimum critical path to finish) and verify no optional branch can soft-lock progression.',
+      'Make convergence feel honest: track key player choices as **state flags** referenced later in NPC reactions, available allies, and epilogues.',
+      'Layer details cleanly (DeMarle): 1 brief mandatory spine layer + rich optional side layers for explorers.',
+      'Guide players with subtle physical and verbal **Breadcrumbing** (lighting, landmarks, ambient lines) so freedom never turns into aimless wandering.',
+    ],
+    blueprint: `Foldback Pattern (high agency, linear O(N) cost!):
+  Beat 1 -> [Choice A sets flag_ally=1 / Choice B sets flag_ally=0]
+         -> Converge on Beat 2 (dialogue, combat backup & ending check flag_ally!)`,
+    gotchas: [
+      '10 unconstrained binary branches require `2^10 = 1,024` endings — blowing past any studio budget while hiding 99% of writing.',
+      'Converging branches without ever acknowledging the player’s earlier choice exposes the "illusion of choice" and erodes trust.',
+      'Assuming in nonlinear module B that optional module A was already played causes broken continuity lines.',
+    ],
+    validation: 'Graph-check the quest/story DAG: confirm 0 unreachable dead-end states, 0 broken flag dependencies across all valid play orders, and every major choice triggers >= 2 visible callbacks.',
+    aiEraTip: 'Gives AI agents concrete state-flag graph structures (Foldback/Storylets) instead of runaway dead-end trees.',
+  },
+  {
+    name: 'interactive-dialogue-trees-barks',
+    book: 'narrativa',
+    chapterId: 'dialogo-ambiente-interativo',
+    diagramId: 'interactive-dialogue-trees-barks',
+    domain: 'narrative',
+    title: 'Interactive Dialogue Trees (Hub-and-Spoke) & Concise Barks',
+    titlePt: 'Árvores de Diálogo (Hub-and-Spoke) e Barks Concisos',
+    description: 'Write punchy, playable game dialogue using Hub-and-Spoke conversation graphs, tone-honest choice labels, 15-25 word spoken turn caps, and varied combat/ambient barks. Use when authoring NPC conversations, RPG choices, or ambient voice lines.',
+    defaultRule: 'Structure interactive talks as **Hub-and-Spoke** graphs (optional lore questions loop cleanly back; one clear exit advances), cap spoken turns to ~15-25 words (3-8 words for combat barks), cut filler greetings, and make choice labels match spoken tone honestly.',
+    checklist: [
+      'Enter every conversation late and leave early: delete empty "Hello, how are you?" small-talk nodes.',
+      'Use **Hub-and-Spoke** for optional lore/investigation questions (marking asked spokes visited/dimmed) with an unmistakable forward/exit choice.',
+      'Cap spoken turns at **~15-25 words** (1-2 crisp sentences) and ambient/combat barks at **3-8 words**; read every line aloud for natural breath.',
+      'Audit choice paraphrase labels: the button summary MUST honestly signal the tone and consequence of what the character actually says.',
+      'Author 3-5 variants per frequent bark (and flag comic punchlines as *play-once* so jokes never repeat awkwardly).',
+    ],
+    blueprint: `Hub-and-Spoke Node:
+  [Opening 12 words] -> HUB: (Optional Q1 -> back) | (Optional Q2 -> back) | [Action/Leave -> next]`,
+    gotchas: [
+      'LLMs naturally write 90-word literary paragraphs that overflow dialogue boxes and feel tedious to click through.',
+      'Misleading paraphrase choices (clicking "Calmly disagree" and hearing the hero scream insults) infuriate players.',
+      'Triggering exposition-heavy dialogue during intense combat ensures players miss both the story and the fight.',
+    ],
+    validation: 'Run an automated lint over dialogue JSON/CSV asserting spoken turns `<= 28 words`, combat barks `<= 10 words`, 0 dead-end hub nodes, and every frequent bark has `>= 3` variants.',
+    aiEraTip: 'Directly fixes the #1 flaw of LLM-written game dialogue: bloated, robotic walls of text.',
+  },
+  {
+    name: 'dialogue-engines-interchangeable',
+    book: 'escrita',
+    chapterId: 'dialogo-intercambiavel-motores',
+    diagramId: 'dialogue-engines-interchangeable',
+    domain: 'narrative',
+    title: 'Criteria-Driven Dialogue Engines & Interruptible Bark Systems',
+    titlePt: 'Motores de Diálogo por Critérios e Sistemas de Barks',
+    description: 'Engineer reactive, event- and criteria-driven Dialogue Engines (Adams & Bateman) that select the most context-specific unused line while enforcing speaker exclusivity, cooldowns, TTL expiry, and clean combat interruptions. Use when building dynamic NPC chatter, reactive companions, or sports/action commentary.',
+    defaultRule: 'Model dynamic barks as a **Criteria-Scoring Engine** (`event + worldFacts -> highest specificity unused line`) guarded by per-speaker exclusivity, group/line cooldowns, short queue TTL (`<= 1.5 s`), and explicit interruption priorities.',
+    checklist: [
+      'Map the game’s **Speech Space**: list every discrete event (`onLowHP`, `onReload`, `onEnterRain`, `onKillBoss`) and its priority tier (Story > Combat Alert > Companion Banter > Idle).',
+      'Score candidate lines by **criteria specificity** (lines matching 3 facts beat generic 1-fact lines) and track `playedCount`/`lastPlayedTime` to avoid repeats.',
+      'Enforce **per-speaker exclusivity** (one character never talks over themselves) and **TTL expiry** (drop queued barks older than ~1.5 s so stale alerts never play late!).',
+      'Support graceful **interrupt & resume** for walk-and-talk lines ("Wait, enemies!" -> combat ends -> "As I was saying...").',
+      'If stitching interchangeable audio (sports/racing commentary), record declarative/imperative/interrogative inflections in the exact same mic/session.',
+    ],
+    blueprint: `Criteria Rule Entry:
+  { id: "BARK_RAIN_BOSS", event: "combat_start",
+    when: { weather: "rain", enemyType: "boss", hpPct: "<40" }, // score = 3 (beats generic!)
+    priority: 80, cooldownSec: 45, playOnce: false, ttlMs: 1200 }`,
+    gotchas: [
+      'Firing a queued "Watch out, grenade!" bark 6 seconds after the explosion makes AI companions sound broken.',
+      'Selecting barks purely at random without specificity scoring wastes handcrafted reactive context lines.',
+      'Concatenating recorded voice clips across different mic setups or vocal inflections creates robotic "Frankenstein" speech.',
+    ],
+    validation: 'Simulate 100 rapid mixed game events and assert: 0 overlapping lines per speaker, 0 expired stale barks (`age > ttlMs`), highest-specificity line always wins, and no line repeats within cooldown.',
+    aiEraTip: 'Gives games Left 4 Dead / Hades-level reactive dialogue using tiny deterministic data tables — zero runtime LLM latency needed.',
+  },
+  {
+    name: 'environmental-storytelling-cities',
+    book: 'escrita',
+    chapterId: 'mmo-storytelling-cidades',
+    diagramId: 'environmental-storytelling-cities',
+    domain: 'narrative',
+    title: 'Environmental Storytelling & "The Tales Cities Tell"',
+    titlePt: 'Narrativa Ambiental e "As Histórias que as Cidades Contam"',
+    description: 'Tell rich stories purely through architecture, urban districts, landmarks, props, wear, and sightlines without exposition dumps (Dimopoulos & Heussner). Use when designing open-world neighborhoods, cities, dungeons, or visual Golden Paths.',
+    defaultRule: 'Answer the 3 urban anchors (Where? When? What scale?), pick Recreation / Inspiration / Invention, give every district unmistakable landmarks, materials, and wear history, and plant physical **Breadcrumbs** (light, props, sightlines) guiding the Golden Path.',
+    checklist: [
+      'Lock the 3 urban anchors upfront: **Where is it? When do events happen? What is its scale?** and pick **Recreation, Inspiration, or Invention**.',
+      'Establish **Urban Legibility**: 1-2 tall skyline landmarks visible across districts, distinct neighborhood material/foliage palettes, and clear avenues + transition seams.',
+      'Embed micro-stories via **environmental vignettes** (abandoned tools, graffiti, weather stains, road repairs, window lights) answering "who lives here and what just happened?".',
+      'Use **lighting, color contrast, and spatial sightlines** as silent physical breadcrumbs guiding players along the Golden Path without giant floating arrows.',
+      'Verify every city block passes the "no-UI screenshot test": can a player tell which district they are in from 1 frame with the minimap hidden?',
+    ],
+    blueprint: `City Storytelling Layers:
+  Macro: Skyline Landmarks + District Silhouette + Transport Spine
+  Meso:  Facade Eras + Street Width + Foliage Density + Lighting Mood
+  Micro: Decals, Signage, Worn Thresholds, Abandoned Props (0 words needed!)`,
+    gotchas: [
+      'Copy-pasting uniform city blocks with identical height, color, and wear causes instant spatial disorientation.',
+      'Designing fantasy cities without basic urban logic (where do water, food, trash, and foot traffic go?) breaks subconscious believability.',
+      'Hiding all world history inside text codex pages while leaving 3D rooms sterile wastes the visual medium.',
+    ],
+    validation: 'Hide the HUD/minimap and drop 3 testers into 4 different districts: they must orient toward the central landmark and distinguish each district’s identity/story within 5 seconds.',
+    aiEraTip: 'Directly bridges procedural/measured 3D city generation with human-scale visual storytelling.',
+  },
+  {
+    name: 'game-characters-player-mask',
+    book: 'escrita',
+    chapterId: 'avatar-mascara-contratos-jogo',
+    diagramId: 'game-characters-player-mask',
+    domain: 'narrative',
+    title: 'Game Characters, Distinct Voices & The Player’s Mask Contract',
+    titlePt: 'Personagens de Jogos, Voz Distinta e o Contrato da Máscara',
+    description: 'Design compelling protagonists and NPCs anchored in Bateman’s Play Contracts (Avatar as Mask), Glassner’s 3-layer character tension (Mask/Flaw/Goal), distinct voice rhythms, and player-ego respect. Use when creating player characters, companions, or antagonists.',
+    defaultRule: 'Declare ONE explicit **Play Contract** (Mask, Take Turns, Curated Choices, or Our World Your Story) and keep it unbroken; build every lead around a Mask vs. Hidden Flaw tension and verify NPCs support — never steal — the player’s agency.',
+    checklist: [
+      'Pick and document the exact **Play Contract** upfront (e.g. *Solely a Mask* silent avatar vs. *Curated Choices* hybrid vs. *Take Turns* defined hero) and never violate it in cutscenes.',
+      'Define each major character in 4 lines: **Public Mask**, **Hidden Flaw/Fear**, **Concrete Goal**, and **Gameplay Role** (how they change play!).',
+      'Pass the **Hidden-Name Voice Test**: cover speaker names on 10 sample lines — every cast member must remain recognizable by rhythm, vocabulary, and priorities.',
+      'Protect the **Player’s Ego**: companions assist, react, and banter, but NEVER solve puzzles first or steal the decisive climax.',
+      'Deepen tropes into human specifics (goals, contradictions) instead of flat stereotypes.',
+    ],
+    blueprint: `Character Contract Card:
+  Play Contract: [Curated Choices / Defined Hero / Pure Mask]
+  Mask vs. Flaw: Confident leader (mask) <-> Terrified of repeating past failure (flaw)
+  Gameplay Role: Calls flanks & boosts stamina (NEVER steals boss kill or puzzle answer!)`,
+    gotchas: [
+      'Letting an NPC companion bark the puzzle solution 4 seconds after entering a room destroys player satisfaction.',
+      'Giving players free moral choices for 8 hours and then violating the Play Contract with a forced out-of-character cutscene ruins trust.',
+      'Writing every character with the same quirky quippy tone makes the whole cast blur together.',
+    ],
+    validation: 'Run the Hidden-Name Voice Test across 12 dialogue lines (team identifies >= 90% of speakers accurately) and audit all major beats against the declared Play Contract.',
+    aiEraTip: 'Forces LLMs out of generic "snarky sidekick / chosen one" cliches into distinct, contract-respecting characters.',
+  },
+  {
+    name: 'narrative-localization-vo-pipeline',
+    book: 'escrita',
+    chapterId: 'localizacao-armadilhas',
+    diagramId: 'narrative-localization-vo-pipeline',
+    domain: 'narrative',
+    title: 'Localization-Safe Script Sheets, VO Booth Prep & String Lock',
+    titlePt: 'Planilhas de Localização, Preparo de VO e String Lock',
+    description: 'Eliminate catastrophic localization and voice-over bugs using structured String-ID spreadsheets/Ink/Yarn, zero string concatenation, mandatory translator context, +40% UI headroom, and vocal-cord-safe VO session scheduling (Langdell, Seifert, Despain). Use when preparing scripts, localization tables, or VO recording.',
+    defaultRule: 'Store every line in structured CSV/JSON/Ink keyed by stable `StringID` + `Speaker` + `Context` + `MaxChars`, **NEVER concatenate translated fragments in code**, drive timing from localized audio length, and schedule screams/efforts at the END of VO sessions.',
+    checklist: [
+      'Ban string concatenation (`"Found " + adj + " " + noun`) completely — author whole sentences with ICU plural/gender parameters.',
+      'Author dialogue in engine-importable formats (**CSV/JSON/Ink/Yarn**, never raw `.docx`) containing `StringID`, `Speaker`, `Listener`, `Tone/Context`, `Pronunciation`, and `MaxChars`.',
+      'Enforce **String Lock** after greybox pacing tests and BEFORE paying for VO recording or translation.',
+      'In VO booth scripts, specify physical distance and emotion per line, record 3 takes (ABC) for key lines, and schedule combat screams/efforts LAST to protect vocal health.',
+      'Run **pseudo-localization (+40% length + accented glyphs)** in CI and execute live **in-game LQA** (never spreadsheet-only!).',
+    ],
+    blueprint: `Localization-Safe Row:
+  { id: "Q04_GATE_01", speaker: "GUARD", listener: "PLAYER (5m)", maxChars: 64,
+    context: "Opening city gate, warm relief", pron: "Rio Preto = HEE-oh PREH-toh",
+    en: "Gate is open. Welcome back, {name}." }`,
+    gotchas: [
+      'Concatenating adjectives and nouns breaks grammatical gender, cases, and word order in Portuguese, Spanish, German, French, and Slavic languages.',
+      'Translating `"Fire!"` without a context column turns a combat order into a building-fire warning.',
+      'Hardcoding English subtitle/cutscene timers (`2.2 s`) cuts off German/Portuguese voice clips mid-sentence.',
+    ],
+    validation: 'Run an automated pseudo-localization build (+40% width + diacritics) checking 0 clipped UI strings, 0 concatenated translation keys, and 100% populated `Context` columns before String Lock.',
+    aiEraTip: 'Saves indie and AI-assisted teams thousands of dollars in broken translations and wasted VO re-recordings.',
+  },
+  {
+    name: 'cutscenes-pacing-troubleshooting',
+    book: 'storytelling',
+    chapterId: 'armadilhas-comuns-ficcao-interativa',
+    diagramId: 'cutscenes-pacing-troubleshooting',
+    domain: 'narrative',
+    title: 'Cutscene Discipline, Participation Intensity & Narrative Troubleshooting',
+    titlePt: 'Disciplina de Cutscenes, Intensidade de Participação e Revisão',
+    description: 'Preserve Flow and player agency by avoiding climactic agency-stealing cutscenes, smoothing Participation Intensity shifts, guaranteeing painless boss retries, and revising cleanly around scope cuts (Glassner Ch. 10 & Heussner Ch. 8-9). Use when pacing drags, players hate retries, or production cuts hit story beats.',
+    defaultRule: 'Play every dramatic beat you possibly can (scripted in-world events > skippable `< 90 s` cutscenes), **NEVER resolve the climax inside a passive cutscene**, keep checkpoints AFTER pre-boss dialogue (*Repeat Painlessly*), and keep load-bearing reveals portable across scope cuts.',
+    checklist: [
+      'Apply the **Playable-First Gate**: convert passive cutscenes into in-world scripted events or *walk-and-talk* beats whenever facial close-ups are not essential.',
+      'Smooth **Participation Intensity** (Glassner): avoid jarring 100%-combat-to-0%-movie cliffs — keep light movement, look, or choice engagement during story transitions.',
+      'Enforce **Repeat Painlessly**: put retry checkpoints strictly AFTER pre-boss speeches/cutscenes and make every cutscene skippable with subtitles.',
+      'Protect the **Climax**: the decisive blow, escape, or moral choice MUST happen on the player’s controller — never in a passive movie.',
+      'Troubleshoot late cuts by relocating critical reveals into portable camp dialogues/environmental props, trimming 20-30% excess prose on a table read, and testing every conditional flag.',
+    ],
+    blueprint: `Flow-Safe Pacing Check:
+  [Playable Beat] -> [Gentle Valley / Walk-and-Talk (40% active)] -> [Checkpoint] -> [Playable Climax!]
+  Blacklist: x Unskippable pre-boss speech  x Climactic cutscene stealing win  x Moon-logic puzzles`,
+    gotchas: [
+      'Forcing players to watch a 45-second speech every time they retry a tough boss makes them despise the story.',
+      'Winning a hard boss fight only to watch your hero lose in the immediate cutscene creates intense player resentment.',
+      'Welding an essential plot reveal to an optional or cuttable mid-game level leaves gaping continuity holes.',
+    ],
+    validation: 'Audit every boss/challenge retry loop (`<= 3 s` from death to retry, 0 repeated speeches), verify 100% of cutscenes are skippable, and confirm the climax is player-executed.',
+    aiEraTip: 'Stops AI-designed quests from falling into classic movie-envy traps (long unskippable cutscenes and painful retry loops).',
+  },
+  {
+    name: 'participatory-story-environments',
+    book: 'storytelling',
+    chapterId: 'story-environments-intensidade-participacao',
+    diagramId: 'participatory-story-environments',
+    domain: 'narrative',
+    title: 'Adaptive Story Environments, Reputation & Emergent AI Drama',
+    titlePt: 'Story Environments Adaptativos, Reputação e Drama Emergente c/ IA',
+    description: 'Architect reactive Story Environments (Glassner Ch. 12-14) where goal-driven NPCs, visible reputation systems, and a living Environment-as-Character create coherent emergent stories — ideal for systemic games and safe LLM-powered NPCs. Use when designing living towns, faction reputation, or AI-driven narrative agents.',
+    defaultRule: 'Give every key NPC an explicit Goal + Mood + Reputation Memory + bounded action primitives (Subclass Sandbox), treat the environment itself as an active dramatic actor, and make every reputation shift visibly alter NPC behavior and world state.',
+    checklist: [
+      'Give autonomous NPCs lightweight **Goals, Needs, and Mood states** so the world feels alive even when the player is not triggering a script box.',
+      'Track **visible public Reputation / World Flags** (faction trust, rumor tags, recent player deeds) that directly change NPC greetings, prices, routes, and alliances.',
+      'Design **Environment as Character**: shift weather, lighting, crowd density, signage, and ambient audio in response to dramatic tension or player impact.',
+      'Build a **Story Director / Storylet Selector** that observes pacing valleys and triggers high-specificity dramatic beats without breaking player Flow.',
+      'If integrating live LLMs for NPCs, cage them inside a **deterministic Sandbox** (read-only world facts + whitelisted state-change verbs + character guardrails — never raw unrestricted state mutation!).',
+    ],
+    blueprint: `Reactive Story Environment Loop:
+  Player Deed -> Updates World Facts & Faction Reputation
+  -> NPC Goals + Story Director pick reactive beats/barks + Environment shifts mood
+  -> Player sees visible social & physical consequence in the world!`,
+    gotchas: [
+      'Tracking hidden numerical karma/reputation scores that never visibly change NPC behavior or world mood feels completely dead.',
+      'Letting an unconstrained LLM improvise free-form lore or invent nonexistent items breaks game-world consistency immediately.',
+      'Over-simulating off-screen NPCs without clear dramatic surfacing wastes CPU on stories the player never notices.',
+    ],
+    validation: 'Trigger 3 contrasting public player behaviors (helpful, reckless, stealthy) in a test town and verify NPC greetings, barks, available interactions, and environmental cues visibly diverge.',
+    aiEraTip: 'Unites Glassner’s 2004 Story Environment theory with modern AI agents — the blueprint for believable, guardrail-safe LLM NPCs.',
   },
 ];
 

@@ -15,7 +15,7 @@
 
 # Ch. 1: Architecture, Performance, and Games
 
-- **Book:** Game Programming Patterns — Robert Nystrom
+- **Book:** Game Programming Patterns (Robert Nystrom)
 - **Part:** I · Introduction
 - **Pages:** pp. 17-27
 - **Focus:** Foundation
@@ -77,7 +77,7 @@ Label experiments clearly as disposable; once the mechanic proves fun, establish
 
 # Ch. 2: Command
 
-- **Book:** Game Programming Patterns — Robert Nystrom
+- **Book:** Game Programming Patterns (Robert Nystrom)
 - **Part:** II · Design Patterns Revisited
 - **Pages:** pp. 28-39
 - **Focus:** Decoupling
@@ -142,7 +142,7 @@ Cap undo history in a fixed ring buffer (e.g. last 128 commands) or recycle comm
 
 # Ch. 3: Flyweight
 
-- **Book:** Game Programming Patterns — Robert Nystrom
+- **Book:** Game Programming Patterns (Robert Nystrom)
 - **Part:** II · Design Patterns Revisited
 - **Pages:** pp. 40-49
 - **Focus:** Memory & GPU
@@ -206,7 +206,7 @@ Because there are very few intrinsic descriptors (e.g. 4 terrain kinds), they re
 
 # Ch. 4: Observer
 
-- **Book:** Game Programming Patterns — Robert Nystrom
+- **Book:** Game Programming Patterns (Robert Nystrom)
 - **Part:** II · Design Patterns Revisited
 - **Pages:** pp. 50-66
 - **Focus:** Decoupling
@@ -267,7 +267,7 @@ Observer executes inline (zero latency, risks stalling or re-entrancy); switch t
 
 # Ch. 5: Prototype
 
-- **Book:** Game Programming Patterns — Robert Nystrom
+- **Book:** Game Programming Patterns (Robert Nystrom)
 - **Part:** II · Design Patterns Revisited
 - **Pages:** pp. 67-81
 - **Focus:** Data Modeling
@@ -331,7 +331,7 @@ Live delegation propagates edits instantly inside editors; copy-on-load avoids w
 
 # Ch. 6: Singleton (and Why to Avoid It)
 
-- **Book:** Game Programming Patterns — Robert Nystrom
+- **Book:** Game Programming Patterns (Robert Nystrom)
 - **Part:** II · Design Patterns Revisited
 - **Pages:** pp. 82-96
 - **Focus:** Anti-Pattern
@@ -396,7 +396,7 @@ Top-level `const cache = new Map()` acts as an invisible Singleton: after WebGL 
 
 # Ch. 7: State & Finite State Machines
 
-- **Book:** Game Programming Patterns — Robert Nystrom
+- **Book:** Game Programming Patterns (Robert Nystrom)
 - **Part:** II · Design Patterns Revisited
 - **Pages:** pp. 97-116
 - **Focus:** Control Flow
@@ -472,7 +472,7 @@ Always inside `onEnter()` / `onExit()` on the state itself so no transition can 
 
 # Ch. 8: Double Buffer
 
-- **Book:** Game Programming Patterns — Robert Nystrom
+- **Book:** Game Programming Patterns (Robert Nystrom)
 - **Part:** III · Sequencing Patterns
 - **Pages:** pp. 117-132
 - **Focus:** Sequencing & Render
@@ -537,7 +537,7 @@ On high-DPR phones, size auxiliary ping-pong targets at half resolution or updat
 
 # Ch. 9: Game Loop
 
-- **Book:** Game Programming Patterns — Robert Nystrom
+- **Book:** Game Programming Patterns (Robert Nystrom)
 - **Part:** III · Sequencing Patterns
 - **Pages:** pp. 133-147
 - **Focus:** Time & Pacing
@@ -614,7 +614,7 @@ Cap max simulation sub-steps per frame (e.g. 4-5) and profile any update that ex
 
 # Ch. 10: Update Method
 
-- **Book:** Game Programming Patterns — Robert Nystrom
+- **Book:** Game Programming Patterns (Robert Nystrom)
 - **Part:** III · Sequencing Patterns
 - **Pages:** pp. 148-163
 - **Focus:** Simulation
@@ -676,7 +676,7 @@ Snapshot `initialCount` before iterating and queue removals until the end of the
 
 # Ch. 11: Bytecode (Virtual Machine)
 
-- **Book:** Game Programming Patterns — Robert Nystrom
+- **Book:** Game Programming Patterns (Robert Nystrom)
 - **Part:** IV · Behavioral Patterns
 - **Pages:** pp. 164-188
 - **Focus:** Executable Data
@@ -742,7 +742,7 @@ Build a small visual node graph or text compiler that catches syntax and type er
 
 # Ch. 12: Subclass Sandbox
 
-- **Book:** Game Programming Patterns — Robert Nystrom
+- **Book:** Game Programming Patterns (Robert Nystrom)
 - **Part:** IV · Behavioral Patterns
 - **Pages:** pp. 189-201
 - **Focus:** Behavior
@@ -800,7 +800,7 @@ Nystrom compares 4 options: (1) constructor pass-through (painful in subclasses)
 
 # Ch. 13: Type Object
 
-- **Book:** Game Programming Patterns — Robert Nystrom
+- **Book:** Game Programming Patterns (Robert Nystrom)
 - **Part:** IV · Behavioral Patterns
 - **Pages:** pp. 202-218
 - **Focus:** Data-Driven
@@ -865,7 +865,7 @@ Copy-down on load gives `O(1)` reads with zero pointer hops; dynamic delegation 
 
 # Ch. 14: Component
 
-- **Book:** Game Programming Patterns — Robert Nystrom
+- **Book:** Game Programming Patterns (Robert Nystrom)
 - **Part:** V · Decoupling Patterns
 - **Pages:** pp. 219-239
 - **Focus:** Decoupling
@@ -928,7 +928,7 @@ In contiguous per-type pools (Data Locality / Property-Centric) rather than scat
 
 # Ch. 15: Event Queue
 
-- **Book:** Game Programming Patterns — Robert Nystrom
+- **Book:** Game Programming Patterns (Robert Nystrom)
 - **Part:** V · Decoupling Patterns
 - **Pages:** pp. 240-258
 - **Focus:** Async & Budgets
@@ -1003,7 +1003,7 @@ Copy small structs by value directly inside the ring buffer (best cache, zero he
 
 # Ch. 16: Service Locator
 
-- **Book:** Game Programming Patterns — Robert Nystrom
+- **Book:** Game Programming Patterns (Robert Nystrom)
 - **Part:** V · Decoupling Patterns
 - **Pages:** pp. 259-273
 - **Focus:** Decoupling
@@ -1064,7 +1064,7 @@ Global access is convenient but widens coupling; restricting lookup to a subsyst
 
 # Ch. 17: Data Locality
 
-- **Book:** Game Programming Patterns — Robert Nystrom
+- **Book:** Game Programming Patterns (Robert Nystrom)
 - **Part:** VI · Optimization Patterns
 - **Pages:** pp. 274-295
 - **Focus:** Core Optimization
@@ -1134,7 +1134,7 @@ Replacing thousands of small JS objects and tiny `Float32Array`s with a few flat
 
 # Ch. 18: Dirty Flag
 
-- **Book:** Game Programming Patterns — Robert Nystrom
+- **Book:** Game Programming Patterns (Robert Nystrom)
 - **Part:** VI · Optimization Patterns
 - **Pages:** pp. 296-310
 - **Focus:** Core Optimization
@@ -1197,7 +1197,7 @@ An integer `version++` shines when multiple independent readers (e.g. main camer
 
 # Ch. 19: Object Pool
 
-- **Book:** Game Programming Patterns — Robert Nystrom
+- **Book:** Game Programming Patterns (Robert Nystrom)
 - **Part:** VI · Optimization Patterns
 - **Pages:** pp. 311-324
 - **Focus:** Core Optimization
@@ -1263,7 +1263,7 @@ Inside `pool.create(x, y)` guarantees full cleanup but couples the pool to const
 
 # Ch. 20: Spatial Partition
 
-- **Book:** Game Programming Patterns — Robert Nystrom
+- **Book:** Game Programming Patterns (Robert Nystrom)
 - **Part:** VI · Optimization Patterns
 - **Pages:** pp. 325-341
 - **Focus:** Core Optimization

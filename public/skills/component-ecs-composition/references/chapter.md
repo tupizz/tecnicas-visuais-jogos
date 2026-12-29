@@ -1,6 +1,6 @@
 # Ch. 14: Component
 
-- **Book:** Game Programming Patterns — Robert Nystrom
+- **Book:** Game Programming Patterns (Robert Nystrom)
 - **Part:** V · Decoupling Patterns
 - **Pages:** pp. 219-239
 - **Focus:** Decoupling

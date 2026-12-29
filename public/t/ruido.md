@@ -23,3 +23,4 @@ Generate the sand with 5-layer fractal noise (fBm). Use a wide layer for the dun
 ## Related Agent Skills
 
 - [3d-math-quaternions-frusta](https://tecnicas-visuais-jogos.vercel.app/skills/3d-math-quaternions-frusta/SKILL.md)
+- [meaningful-decisions-randomness](https://tecnicas-visuais-jogos.vercel.app/skills/meaningful-decisions-randomness/SKILL.md)

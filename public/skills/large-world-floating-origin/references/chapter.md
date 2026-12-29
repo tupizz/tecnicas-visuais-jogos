@@ -1,6 +1,6 @@
 # Ch. 3: Data, Memory, Pipelines & CPU Caches
 
-- **Book:** Game Engine Architecture (2nd ed.) — Jason Gregory
+- **Book:** Game Engine Architecture, 2nd Ed. (Jason Gregory)
 - **Part:** I · Foundations
 - **Pages:** pp. 97-164
 - **Focus:** Core Optimization
@@ -37,7 +37,7 @@ L1 (~4 cycles) vs. L2 (~12) vs. L3 (~40) vs. RAM (~250 cycles). Explains **64-by
 
 Deep superscalar pipelines stall ~15-20 cycles on unpredictable *branch mispredictions*; **Load-Hit-Store (LHS)** stalls when reading a memory address immediately after writing it — fix by keeping values in locals/registers and using branchless math.
 
-## Architecture & data flow
+## Architecture & workflow
 
 ```text
 Relative CPU memory access latency (and silicon hazards):
@@ -52,7 +52,7 @@ Silent hazards:
   2 threads on same 64B cache line  -> False Sharing -> pad/align to 64 B!
 ```
 
-## Key engineering decisions
+## Key production decisions
 
 ### Vertex attribute packing
 

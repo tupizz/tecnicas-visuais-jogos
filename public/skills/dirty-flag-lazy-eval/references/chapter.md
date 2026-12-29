@@ -1,6 +1,6 @@
 # Ch. 18: Dirty Flag
 
-- **Book:** Game Programming Patterns — Robert Nystrom
+- **Book:** Game Programming Patterns (Robert Nystrom)
 - **Part:** VI · Optimization Patterns
 - **Pages:** pp. 296-310
 - **Focus:** Core Optimization

@@ -1,6 +1,6 @@
 # Ch. 3: Flyweight
 
-- **Book:** Game Programming Patterns — Robert Nystrom
+- **Book:** Game Programming Patterns (Robert Nystrom)
 - **Part:** II · Design Patterns Revisited
 - **Pages:** pp. 40-49
 - **Focus:** Memory & GPU

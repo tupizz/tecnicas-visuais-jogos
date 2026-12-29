@@ -29,3 +29,5 @@ Spread decals on the wall with a reason for each: drips below the edge, moisture
 - [occlusion-visibility-culling](https://tecnicas-visuais-jogos.vercel.app/skills/occlusion-visibility-culling/SKILL.md)
 - [pbr-linear-shadows-lighting](https://tecnicas-visuais-jogos.vercel.app/skills/pbr-linear-shadows-lighting/SKILL.md)
 - [rigid-body-integrators-constraints](https://tecnicas-visuais-jogos.vercel.app/skills/rigid-body-integrators-constraints/SKILL.md)
+- [narrative-design-pillars-bible](https://tecnicas-visuais-jogos.vercel.app/skills/narrative-design-pillars-bible/SKILL.md)
+- [environmental-storytelling-cities](https://tecnicas-visuais-jogos.vercel.app/skills/environmental-storytelling-cities/SKILL.md)

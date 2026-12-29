@@ -19,3 +19,7 @@ The nearby fence keeps its dark tones. The distant mountains get closer to the c
 ## AI prompt template
 
 Separate three planes of mountains with haze based on the distance to the camera. Preserve the foreground and bring the last plane close to the sky without erasing the horizon line. Compare it with the haze turned off.
+
+## Related Agent Skills
+
+- [participatory-story-environments](https://tecnicas-visuais-jogos.vercel.app/skills/participatory-story-environments/SKILL.md)

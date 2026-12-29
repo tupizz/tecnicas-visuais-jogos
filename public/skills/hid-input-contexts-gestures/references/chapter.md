@@ -1,6 +1,6 @@
 # Ch. 8: Human Interface Devices (HID)
 
-- **Book:** Game Engine Architecture (2nd ed.) — Jason Gregory
+- **Book:** Game Engine Architecture, 2nd Ed. (Jason Gregory)
 - **Part:** II · Low-Level Engine Systems
 - **Pages:** pp. 381-410
 - **Focus:** Interaction
@@ -33,7 +33,7 @@ Tracks 4 states (`down`, `wasDown`, `wentDown`, `wentUp`), detects **chords** (s
 
 Manages multiple local controllers (including clean pause on wireless disconnect!), physical-to-logical remapping, **input context stacks** (Modal > Inspect > Walk > Aerial), selective cutscene disabling and honoring `prefers-reduced-motion`.
 
-## Architecture & data flow
+## Architecture & workflow
 
 ```text
 Hardware (Keyboard / Mouse / Touch / Gamepad)
@@ -43,7 +43,7 @@ Hardware (Keyboard / Mouse / Touch / Gamepad)
    ─> Logical Action (Move, Look, Jump, Pick, Back)
 ```
 
-## Key engineering decisions
+## Key production decisions
 
 ### Tap vs. drag on touchscreens
 

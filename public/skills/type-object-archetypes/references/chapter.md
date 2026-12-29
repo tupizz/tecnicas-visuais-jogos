@@ -1,6 +1,6 @@
 # Ch. 13: Type Object
 
-- **Book:** Game Programming Patterns — Robert Nystrom
+- **Book:** Game Programming Patterns (Robert Nystrom)
 - **Part:** IV · Behavioral Patterns
 - **Pages:** pp. 202-218
 - **Focus:** Data-Driven

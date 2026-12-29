@@ -1,24 +1,29 @@
 # Game Development Library
 
-> Bilingual open reference for game graphics, engine architecture, programming patterns, game feel, and 44 installable agentskills.io Agent Skills.
+> Bilingual open reference for game graphics, engine architecture, programming patterns, UX/UI, game design theory, game feel, interactive narrative, and 60 installable agentskills.io Agent Skills across 9 classic books.
 > Every skill, book chapter, visual technique, and glossary entry is available in clean Markdown with zero HTML chrome.
 
 ## Full Digest & Machine Catalogs
 
-- [Complete Markdown digest (all books, skills, techniques & glossary)](https://tecnicas-visuais-jogos.vercel.app/llms-full.txt): Single-file knowledge corpus
-- [Agent Skills JSON manifest](https://tecnicas-visuais-jogos.vercel.app/skills/manifest.json): Machine-readable metadata for all 44 skills
-- [Agent Skills Markdown index](https://tecnicas-visuais-jogos.vercel.app/skills.md): All 44 skills grouped by book
+- [Complete Markdown digest (all 7 structured books, 60 skills, 59 visuals & 61 glossary terms)](https://tecnicas-visuais-jogos.vercel.app/llms-full.txt): Single-file knowledge corpus
+- [Agent Skills JSON manifest](https://tecnicas-visuais-jogos.vercel.app/skills/manifest.json): Machine-readable metadata for all 60 skills
+- [Agent Skills Markdown index](https://tecnicas-visuais-jogos.vercel.app/skills.md): All 60 skills grouped by book
 - [Frame Budget & Diagnostics Reference](https://tecnicas-visuais-jogos.vercel.app/orcamento.md): Production FPS, draw-call, VRAM & symptom triage targets
-- [Global Search Index JSON](https://tecnicas-visuais-jogos.vercel.app/search-index.json): Structured index of all 240+ techniques, skills, books, labs & prompts
+- [Global Search Index JSON](https://tecnicas-visuais-jogos.vercel.app/search-index.json): Structured index of all 315 techniques, skills, book chapters, labs & prompts
 
 ## Complete Book Guides (Markdown)
 
-- [Game Programming Patterns — Robert Nystrom (20 chapters)](https://tecnicas-visuais-jogos.vercel.app/livros/padroes.md): Full guide to all 19 patterns + architecture foundations
-- [Game Engine Architecture, 2nd Ed. — Jason Gregory (16 chapters)](https://tecnicas-visuais-jogos.vercel.app/livros/engine.md): Full guide to runtime layers, caches, allocators, streaming, Job Systems, GPU pipeline, animation, physics, audio & world chunks
-- [Books Hub](https://tecnicas-visuais-jogos.vercel.app/livros.md): Overview connecting engineering and game design books
+- [Game Programming Patterns (Robert Nystrom) (20 chapters)](https://tecnicas-visuais-jogos.vercel.app/livros/padroes.md): Complete edition (2009-2015 · 6 parts · 20 chapters · 19 patterns)
+- [Game Engine Architecture, 2nd Ed. (Jason Gregory) (16 chapters)](https://tecnicas-visuais-jogos.vercel.app/livros/engine.md): 2nd Edition (CRC Press, 2015 · ISBN 978-1-4665-6006-2 · 5 parts · 16 chapters · 1,018 pages)
+- [The Pocket Mentor for Video Game UX UI (Simon Brewer) (8 chapters)](https://tecnicas-visuais-jogos.vercel.app/livros/ux-ui.md): 1st Edition (CRC Press / Routledge, 2025 · ISBN 978-1-003-36711-6 · 11 chapters · 195 pages)
+- [Game Design Theory (Keith Burgun) (6 chapters)](https://tecnicas-visuais-jogos.vercel.app/livros/teoria.md): 1st Edition (CRC Press, 2013 · ISBN 978-1-4665-5421-4 · Intro + 5 chapters · 187 pages)
+- [The Game Narrative Toolbox (Heussner, Finley, Hepler & Lemay) (9 chapters)](https://tecnicas-visuais-jogos.vercel.app/livros/narrativa.md): 1st Edition (Focal Press, 2015 · ISBN 978-1-138-78708-7 · 9 chapters · 263 pages)
+- [Game Writing: Narrative Skills for Videogames, 2nd Ed. (Chris Bateman et al.) (9 chapters)](https://tecnicas-visuais-jogos.vercel.app/livros/escrita.md): 2nd Edition (Bloomsbury Academic, 2021 · ISBN 978-1-5013-4895-2 · 18 chapters · 457 pages)
+- [Interactive Storytelling (Andrew Glassner) (7 chapters)](https://tecnicas-visuais-jogos.vercel.app/livros/storytelling.md): 1st Edition (A K Peters / CRC Press, 2004 · 5 parts · 14 chapters · 529 pages)
+- [Books Hub (9 books)](https://tecnicas-visuais-jogos.vercel.app/livros.md): Overview connecting engine, design, UX/UI and narrative books
 - [Engineering Glossary (61 terms)](https://tecnicas-visuais-jogos.vercel.app/glossario.md): Definitions, mechanics and game verification checks
 
-## Agent Skills — Game Programming Patterns (20 SKILL.md files)
+## Agent Skills — Game Programming Patterns (Robert Nystrom) (20 SKILL.md files)
 
 - [game-architecture-tradeoffs](https://tecnicas-visuais-jogos.vercel.app/skills/game-architecture-tradeoffs/SKILL.md): Game Architecture & Coupling vs. Speed (Ch. 1, pp. 17-27) — [chapter reference](https://tecnicas-visuais-jogos.vercel.app/skills/game-architecture-tradeoffs/references/chapter.md)
 - [command-pattern-replay](https://tecnicas-visuais-jogos.vercel.app/skills/command-pattern-replay/SKILL.md): Command Pattern for Input, Undo & Deterministic Replay (Ch. 2, pp. 28-39) — [chapter reference](https://tecnicas-visuais-jogos.vercel.app/skills/command-pattern-replay/references/chapter.md)
@@ -41,7 +46,7 @@
 - [object-pool-zero-alloc](https://tecnicas-visuais-jogos.vercel.app/skills/object-pool-zero-alloc/SKILL.md): Object Pool & Zero-Allocation Hot Loops (Ch. 19, pp. 311-324) — [chapter reference](https://tecnicas-visuais-jogos.vercel.app/skills/object-pool-zero-alloc/references/chapter.md)
 - [spatial-partition-indexing](https://tecnicas-visuais-jogos.vercel.app/skills/spatial-partition-indexing/SKILL.md): Spatial Partitioning (Grid, Quadtree, Octree & BVH) (Ch. 20, pp. 325-341) — [chapter reference](https://tecnicas-visuais-jogos.vercel.app/skills/spatial-partition-indexing/references/chapter.md)
 
-## Agent Skills — Game Engine Architecture (16 chapter + 8 deep-dive SKILL.md files)
+## Agent Skills — Game Engine Architecture, 2nd Ed. (Jason Gregory) (24 SKILL.md files)
 
 - [runtime-engine-layers](https://tecnicas-visuais-jogos.vercel.app/skills/runtime-engine-layers/SKILL.md): Layered Runtime Engine Stack & Offline Asset Boundary (Ch. 1, pp. 3-62) — [chapter reference](https://tecnicas-visuais-jogos.vercel.app/skills/runtime-engine-layers/references/chapter.md)
 - [profiling-benchmarking-discipline](https://tecnicas-visuais-jogos.vercel.app/skills/profiling-benchmarking-discipline/SKILL.md): Scientific Profiling, Paired A/B Benchmarks & Leak Checks (Ch. 2, pp. 63-96) — [chapter reference](https://tecnicas-visuais-jogos.vercel.app/skills/profiling-benchmarking-discipline/references/chapter.md)
@@ -67,6 +72,37 @@
 - [acoustic-portals-dialog-music](https://tecnicas-visuais-jogos.vercel.app/skills/acoustic-portals-dialog-music/SKILL.md): Constant-Power Pan, Acoustic Portals, Dialog & Interactive Music (Deep-Dive · Ch. 13, pp. 743-844) — [chapter reference](https://tecnicas-visuais-jogos.vercel.app/skills/acoustic-portals-dialog-music/references/chapter.md)
 - [save-games-phased-updates](https://tecnicas-visuais-jogos.vercel.app/skills/save-games-phased-updates/SKILL.md): Versioned Save Games & Phased/Bucketed Updates (0-Frame Lag) (Deep-Dive · Ch. 15, pp. 869-978) — [chapter reference](https://tecnicas-visuais-jogos.vercel.app/skills/save-games-phased-updates/references/chapter.md)
 - [multiplayer-prediction-lag-comp](https://tecnicas-visuais-jogos.vercel.app/skills/multiplayer-prediction-lag-comp/SKILL.md): Multiplayer Netcode: Prediction, Reconciliation & Lag Comp (Deep-Dive · Ch. 16, pp. 981-986) — [chapter reference](https://tecnicas-visuais-jogos.vercel.app/skills/multiplayer-prediction-lag-comp/references/chapter.md)
+
+## Agent Skills — The Pocket Mentor for Video Game UX UI (Simon Brewer) (4 SKILL.md files)
+
+- [game-ux-psychology-gestalt](https://tecnicas-visuais-jogos.vercel.app/skills/game-ux-psychology-gestalt/SKILL.md): Game UX Psychology, Cognitive Load & Gestalt Perception (Ch. 2, Ch. 4 · pp. 28-46) — [chapter reference](https://tecnicas-visuais-jogos.vercel.app/skills/game-ux-psychology-gestalt/references/chapter.md)
+- [game-ui-diegetic-hud-layout](https://tecnicas-visuais-jogos.vercel.app/skills/game-ui-diegetic-hud-layout/SKILL.md): Diegetic/Spatial HUD Matrix, UFOV & Gamepad Focus Systems (Ch. 5, Ch. 6 · pp. 77-95) — [chapter reference](https://tecnicas-visuais-jogos.vercel.app/skills/game-ui-diegetic-hud-layout/references/chapter.md)
+- [game-ui-accessibility-contrast](https://tecnicas-visuais-jogos.vercel.app/skills/game-ui-accessibility-contrast/SKILL.md): Game Accessibility: CVD Colorblind Safety, Subtitles & +40% Loc (Ch. 7, Ch. 7 · pp. 108-125) — [chapter reference](https://tecnicas-visuais-jogos.vercel.app/skills/game-ui-accessibility-contrast/references/chapter.md)
+- [game-ux-wireframing-playtesting](https://tecnicas-visuais-jogos.vercel.app/skills/game-ux-wireframing-playtesting/SKILL.md): Game UX Wireflows, Greybox Prototypes & Unbiased Playtesting (Ch. 4, Ch. 5 · pp. 56-76) — [chapter reference](https://tecnicas-visuais-jogos.vercel.app/skills/game-ux-wireframing-playtesting/references/chapter.md)
+
+## Agent Skills — Game Design Theory (Keith Burgun) (3 SKILL.md files)
+
+- [game-systems-taxonomy-elegance](https://tecnicas-visuais-jogos.vercel.app/skills/game-systems-taxonomy-elegance/SKILL.md): Interactive Taxonomy, Core Mechanism & Rule Elegance (Ch. 2, Ch. 2 · pp. 40-55) — [chapter reference](https://tecnicas-visuais-jogos.vercel.app/skills/game-systems-taxonomy-elegance/references/chapter.md)
+- [meaningful-decisions-randomness](https://tecnicas-visuais-jogos.vercel.app/skills/meaningful-decisions-randomness/SKILL.md): Meaningful Decisions, Input vs. Output RNG & Matchup Balance (Ch. 3, Ch. 2 · pp. 56-70) — [chapter reference](https://tecnicas-visuais-jogos.vercel.app/skills/meaningful-decisions-randomness/references/chapter.md)
+- [invisible-onboarding-teaching](https://tecnicas-visuais-jogos.vercel.app/skills/invisible-onboarding-teaching/SKILL.md): Invisible Onboarding & Teaching Rules Through Play (Ch. 4, Ch. 2 · pp. 71-94) — [chapter reference](https://tecnicas-visuais-jogos.vercel.app/skills/invisible-onboarding-teaching/references/chapter.md)
+
+## Agent Skills — The Game Narrative Toolbox (Heussner, Finley, Hepler & Lemay) (2 SKILL.md files)
+
+- [narrative-design-pillars-bible](https://tecnicas-visuais-jogos.vercel.app/skills/narrative-design-pillars-bible/SKILL.md): Narrative Design Pillars, Play-Don’t-Tell & Worldbuilding Iceberg (Ch. 3, Ch. 3 · pp. 49-76) — [chapter reference](https://tecnicas-visuais-jogos.vercel.app/skills/narrative-design-pillars-bible/references/chapter.md)
+- [interactive-dialogue-trees-barks](https://tecnicas-visuais-jogos.vercel.app/skills/interactive-dialogue-trees-barks/SKILL.md): Interactive Dialogue Trees (Hub-and-Spoke) & Concise Barks (Ch. 7, Ch. 7 · pp. 159-184) — [chapter reference](https://tecnicas-visuais-jogos.vercel.app/skills/interactive-dialogue-trees-barks/references/chapter.md)
+
+## Agent Skills — Game Writing: Narrative Skills for Videogames, 2nd Ed. (Chris Bateman et al.) (4 SKILL.md files)
+
+- [dialogue-engines-interchangeable](https://tecnicas-visuais-jogos.vercel.app/skills/dialogue-engines-interchangeable/SKILL.md): Criteria-Driven Dialogue Engines & Interruptible Bark Systems (Ch. 6, Ch. 13-14 · pp. 255-314) — [chapter reference](https://tecnicas-visuais-jogos.vercel.app/skills/dialogue-engines-interchangeable/references/chapter.md)
+- [environmental-storytelling-cities](https://tecnicas-visuais-jogos.vercel.app/skills/environmental-storytelling-cities/SKILL.md): Environmental Storytelling & "The Tales Cities Tell" (Ch. 7, Ch. 15-16 · pp. 315-364) — [chapter reference](https://tecnicas-visuais-jogos.vercel.app/skills/environmental-storytelling-cities/references/chapter.md)
+- [game-characters-player-mask](https://tecnicas-visuais-jogos.vercel.app/skills/game-characters-player-mask/SKILL.md): Game Characters, Distinct Voices & The Player’s Mask Contract (Ch. 9, Ch. 18 · pp. 379-400) — [chapter reference](https://tecnicas-visuais-jogos.vercel.app/skills/game-characters-player-mask/references/chapter.md)
+- [narrative-localization-vo-pipeline](https://tecnicas-visuais-jogos.vercel.app/skills/narrative-localization-vo-pipeline/SKILL.md): Localization-Safe Script Sheets, VO Booth Prep & String Lock (Ch. 4, Ch. 11 · pp. 217-226) — [chapter reference](https://tecnicas-visuais-jogos.vercel.app/skills/narrative-localization-vo-pipeline/references/chapter.md)
+
+## Agent Skills — Interactive Storytelling (Andrew Glassner) (3 SKILL.md files)
+
+- [nonlinear-story-structures](https://tecnicas-visuais-jogos.vercel.app/skills/nonlinear-story-structures/SKILL.md): Nonlinear Story Structures: Foldback, Pearls, Golden Path & Storylets (Ch. 4, Ch. 8-9 · pp. 197-258) — [chapter reference](https://tecnicas-visuais-jogos.vercel.app/skills/nonlinear-story-structures/references/chapter.md)
+- [cutscenes-pacing-troubleshooting](https://tecnicas-visuais-jogos.vercel.app/skills/cutscenes-pacing-troubleshooting/SKILL.md): Cutscene Discipline, Participation Intensity & Narrative Troubleshooting (Ch. 5, Ch. 10 · pp. 259-290) — [chapter reference](https://tecnicas-visuais-jogos.vercel.app/skills/cutscenes-pacing-troubleshooting/references/chapter.md)
+- [participatory-story-environments](https://tecnicas-visuais-jogos.vercel.app/skills/participatory-story-environments/SKILL.md): Adaptive Story Environments, Reputation & Emergent AI Drama (Ch. 6, Ch. 11-12 · pp. 291-396) — [chapter reference](https://tecnicas-visuais-jogos.vercel.app/skills/participatory-story-environments/references/chapter.md)
 
 ## Visual Techniques (59 Markdown pages)
 

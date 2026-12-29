@@ -1,6 +1,6 @@
 # Ch. 6: File System & Resource Manager
 
-- **Book:** Game Engine Architecture (2nd ed.) — Jason Gregory
+- **Book:** Game Engine Architecture, 2nd Ed. (Jason Gregory)
 - **Part:** II · Low-Level Engine Systems
 - **Pages:** pp. 297-338
 - **Focus:** Loading & Streaming
@@ -33,7 +33,7 @@ Stable **Resource GUIDs** (survive folder renames), **Resource Registry** (hash 
 
 Resolves multi-asset graphs (model -> material -> texture) via **GUID lookups** or **pointer swizzling/fix-up** (turning stored binary file offsets into live memory pointers/handles right after load) followed by sliced GPU upload.
 
-## Architecture & data flow
+## Architecture & workflow
 
 ```text
 Resource Pipeline:
@@ -42,7 +42,7 @@ Resource Pipeline:
                     ─> Post-Load Fix-Up ─> Sliced GPU Upload ─> Free CPU RAM ─> Dispose (ref=0)
 ```
 
-## Key engineering decisions
+## Key production decisions
 
 ### One monolith or per-sector files?
 

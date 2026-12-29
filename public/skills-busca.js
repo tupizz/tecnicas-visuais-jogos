@@ -44,6 +44,9 @@ if (packCmd && packTarget) {
     llm: ['game-architecture-tradeoffs', 'type-object-archetypes', 'subclass-sandbox-dsl', 'component-ecs-composition', 'in-game-debug-telemetry', 'profiling-benchmarking-discipline'],
     webgl: ['flyweight-shared-state', 'dirty-flag-lazy-eval', 'object-pool-zero-alloc', 'spatial-partition-indexing', 'rendering-pipeline-culling-pbr', 'pbr-linear-shadows-lighting', 'resource-manager-asset-pipeline'],
     multi: ['multiplayer-prediction-lag-comp', 'save-games-phased-updates', 'acoustic-portals-dialog-music', 'command-pattern-replay', 'game-loop-fixed-timestep'],
+    ux: ['game-ux-psychology-gestalt', 'game-ui-diegetic-hud-layout', 'game-ui-accessibility-contrast', 'game-ux-wireframing-playtesting', 'invisible-onboarding-teaching'],
+    narrative: ['narrative-design-pillars-bible', 'nonlinear-story-structures', 'interactive-dialogue-trees-barks', 'dialogue-engines-interchangeable', 'environmental-storytelling-cities', 'game-characters-player-mask', 'participatory-story-environments'],
+    design: ['game-systems-taxonomy-elegance', 'meaningful-decisions-randomness', 'invisible-onboarding-teaching', 'game-ux-wireframing-playtesting', 'game-architecture-tradeoffs'],
     clear: [],
   };
 

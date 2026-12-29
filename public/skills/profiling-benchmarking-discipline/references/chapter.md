@@ -1,6 +1,6 @@
 # Ch. 2: Tools of the Trade & Profiling
 
-- **Book:** Game Engine Architecture (2nd ed.) — Jason Gregory
+- **Book:** Game Engine Architecture, 2nd Ed. (Jason Gregory)
 - **Part:** I · Foundations
 - **Pages:** pp. 63-96
 - **Focus:** Engineering
@@ -33,7 +33,7 @@ Contrasts **instrumented profilers** (exact scope timing, distorts tiny frequent
 
 Tracks unmatched allocations without `free`/`dispose`, comparative heap snapshots (opening/closing a scene N times), *guard bytes* (catch buffer overruns immediately), sanitizers (ASan/UBSan) and use-after-free checks.
 
-## Architecture & data flow
+## Architecture & workflow
 
 ```text
 Reliable benchmarking discipline:
@@ -43,7 +43,7 @@ Reliable benchmarking discipline:
   4. Track median, p95/p99, CPU/GPU peaks and post-GC memory
 ```
 
-## Key engineering decisions
+## Key production decisions
 
 ### Sampling vs. Instrumentation
 

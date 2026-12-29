@@ -1,6 +1,6 @@
 # Ch. 4: Observer
 
-- **Book:** Game Programming Patterns — Robert Nystrom
+- **Book:** Game Programming Patterns (Robert Nystrom)
 - **Part:** II · Design Patterns Revisited
 - **Pages:** pp. 50-66
 - **Focus:** Decoupling

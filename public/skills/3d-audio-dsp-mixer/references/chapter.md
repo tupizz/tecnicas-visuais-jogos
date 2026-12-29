@@ -1,6 +1,6 @@
 # Ch. 13: Audio Technology & Architecture
 
-- **Book:** Game Engine Architecture (2nd ed.) — Jason Gregory
+- **Book:** Game Engine Architecture, 2nd Ed. (Jason Gregory)
 - **Part:** III · Graphics, Motion and Sound
 - **Pages:** pp. 743-844
 - **Focus:** Audio
@@ -45,7 +45,7 @@ Separates raw **Audio Clips**, logical **Sound Cues** (randomization of pitch/ga
 
 Multiple listeners in **split-screen**, full **Character Dialog Systems** (priority, interruption, per-speaker exclusivity, branching conversations, context-sensitive barks) and **Interactive Music** (**vertical remixing** fading stem layers + **horizontal re-sequencing** switching bars on exact musical beats).
 
-## Architecture & data flow
+## Architecture & workflow
 
 ```text
 3D Sources (Sound Cues + pitch +/-4% + rolloff)
@@ -55,7 +55,7 @@ Multiple listeners in **split-screen**, full **Character Dialog Systems** (prior
   ─> Master Mixer (Brickwall Limiter) ─> WebAudio / Hardware
 ```
 
-## Key engineering decisions
+## Key production decisions
 
 ### RAM-resident clips vs. streaming
 

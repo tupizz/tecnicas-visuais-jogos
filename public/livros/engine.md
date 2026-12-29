@@ -15,7 +15,7 @@
 
 # Ch. 1: Introduction & Runtime Engine Architecture
 
-- **Book:** Game Engine Architecture (2nd ed.) — Jason Gregory
+- **Book:** Game Engine Architecture, 2nd Ed. (Jason Gregory)
 - **Part:** I · Foundations
 - **Pages:** pp. 3-62
 - **Focus:** System Overview
@@ -52,7 +52,7 @@ DCC tools (Blender, Maya, Photoshop) output raw, heavy, human-friendly formats. 
 
 Contrasts standalone tools (stable, lightweight) vs. in-engine editors (true WYSIWYG) vs. web-based tool UIs connected to the live runtime over HTTP/WebSocket for real-time tuning.
 
-## Architecture & data flow
+## Architecture & workflow
 
 ```text
 ┌──────────────────────────────────────────────────────────┐
@@ -68,7 +68,7 @@ Contrasts standalone tools (stable, lightweight) vs. in-engine editors (true WYS
 └──────────────────────────────────────────────────────────┘
 ```
 
-## Key engineering decisions
+## Key production decisions
 
 ### Raw vs. conditioned assets
 
@@ -101,7 +101,7 @@ Mixing gameplay logic into rendering code, letting expensive asset conversion ha
 
 # Ch. 2: Tools of the Trade & Profiling
 
-- **Book:** Game Engine Architecture (2nd ed.) — Jason Gregory
+- **Book:** Game Engine Architecture, 2nd Ed. (Jason Gregory)
 - **Part:** I · Foundations
 - **Pages:** pp. 63-96
 - **Focus:** Engineering
@@ -134,7 +134,7 @@ Contrasts **instrumented profilers** (exact scope timing, distorts tiny frequent
 
 Tracks unmatched allocations without `free`/`dispose`, comparative heap snapshots (opening/closing a scene N times), *guard bytes* (catch buffer overruns immediately), sanitizers (ASan/UBSan) and use-after-free checks.
 
-## Architecture & data flow
+## Architecture & workflow
 
 ```text
 Reliable benchmarking discipline:
@@ -144,7 +144,7 @@ Reliable benchmarking discipline:
   4. Track median, p95/p99, CPU/GPU peaks and post-GC memory
 ```
 
-## Key engineering decisions
+## Key production decisions
 
 ### Sampling vs. Instrumentation
 
@@ -166,7 +166,7 @@ Benchmarking Debug builds, judging performance by average FPS (which hides p95/p
 
 # Ch. 3: Data, Memory, Pipelines & CPU Caches
 
-- **Book:** Game Engine Architecture (2nd ed.) — Jason Gregory
+- **Book:** Game Engine Architecture, 2nd Ed. (Jason Gregory)
 - **Part:** I · Foundations
 - **Pages:** pp. 97-164
 - **Focus:** Core Optimization
@@ -203,7 +203,7 @@ L1 (~4 cycles) vs. L2 (~12) vs. L3 (~40) vs. RAM (~250 cycles). Explains **64-by
 
 Deep superscalar pipelines stall ~15-20 cycles on unpredictable *branch mispredictions*; **Load-Hit-Store (LHS)** stalls when reading a memory address immediately after writing it — fix by keeping values in locals/registers and using branchless math.
 
-## Architecture & data flow
+## Architecture & workflow
 
 ```text
 Relative CPU memory access latency (and silicon hazards):
@@ -218,7 +218,7 @@ Silent hazards:
   2 threads on same 64B cache line  -> False Sharing -> pad/align to 64 B!
 ```
 
-## Key engineering decisions
+## Key production decisions
 
 ### Vertex attribute packing
 
@@ -240,7 +240,7 @@ Assuming fewer ALU ops always run faster (cheap recomputation beats a RAM miss),
 
 # Ch. 4: 3D Math, Bounding Volumes & SIMD
 
-- **Book:** Game Engine Architecture (2nd ed.) — Jason Gregory
+- **Book:** Game Engine Architecture, 2nd Ed. (Jason Gregory)
 - **Part:** I · Foundations
 - **Pages:** pp. 165-228
 - **Focus:** Math
@@ -277,7 +277,7 @@ Rays/segments (Moller-Trumbore intersection), planes (`n·p + d = 0`), bounding 
 
 128-bit registers (`__m128`) processing 4 floats per instruction (why **SoA** vectorizes 4 objects cleanly at 100% lane utilization vs. AoS!), plus fast deterministic PRNGs (LCG, Mersenne Twister, Mother-of-All and Xorshift) seeded per subsystem.
 
-## Architecture & data flow
+## Architecture & workflow
 
 ```text
 3D space pipeline:
@@ -286,7 +286,7 @@ Rays/segments (Moller-Trumbore intersection), planes (`n·p + d = 0`), bounding 
   Quaternion shortest-arc check:    if (dot(q1, q2) < 0) q2 = -q2;  // avoids 350-deg spin!
 ```
 
-## Key engineering decisions
+## Key production decisions
 
 ### SLERP vs. NLERP
 
@@ -318,7 +318,7 @@ Transforming normals with a non-uniformly scaled model matrix (skews lighting), 
 
 # Ch. 5: Start-Up, Memory Allocators, Containers & Strings
 
-- **Book:** Game Engine Architecture (2nd ed.) — Jason Gregory
+- **Book:** Game Engine Architecture, 2nd Ed. (Jason Gregory)
 - **Part:** II · Low-Level Engine Systems
 - **Pages:** pp. 231-296
 - **Focus:** Core Optimization
@@ -355,7 +355,7 @@ Dynamic strings compare slowly and fragment heaps: use **String Interning** and 
 
 Layered overrides (engine defaults -> project config -> per-user preferences -> command line -> live console), exemplified by Quake’s **CVars**, OGRE and *Uncharted*.
 
-## Architecture & data flow
+## Architecture & workflow
 
 ```text
 Allocators matched to lifetime:
@@ -365,7 +365,7 @@ Allocators matched to lifetime:
   [ Per-Frame Temp   ] ──> Single-Frame Scratch Buffer (reset cursor = 0 in O(1))
 ```
 
-## Key engineering decisions
+## Key production decisions
 
 ### Single-Frame scratch buffers in JS/WebGL
 
@@ -398,7 +398,7 @@ Letting fragmented GPU mega-buffers retain 40%+ dead space without incremental c
 
 # Ch. 6: File System & Resource Manager
 
-- **Book:** Game Engine Architecture (2nd ed.) — Jason Gregory
+- **Book:** Game Engine Architecture, 2nd Ed. (Jason Gregory)
 - **Part:** II · Low-Level Engine Systems
 - **Pages:** pp. 297-338
 - **Focus:** Loading & Streaming
@@ -431,7 +431,7 @@ Stable **Resource GUIDs** (survive folder renames), **Resource Registry** (hash 
 
 Resolves multi-asset graphs (model -> material -> texture) via **GUID lookups** or **pointer swizzling/fix-up** (turning stored binary file offsets into live memory pointers/handles right after load) followed by sliced GPU upload.
 
-## Architecture & data flow
+## Architecture & workflow
 
 ```text
 Resource Pipeline:
@@ -440,7 +440,7 @@ Resource Pipeline:
                     ─> Post-Load Fix-Up ─> Sliced GPU Upload ─> Free CPU RAM ─> Dispose (ref=0)
 ```
 
-## Key engineering decisions
+## Key production decisions
 
 ### One monolith or per-sector files?
 
@@ -462,7 +462,7 @@ Loading duplicate copies for lack of a registry, holding CPU TypedArrays alive a
 
 # Ch. 7: Game Loop, Time & Multiprocessor Job Systems
 
-- **Book:** Game Engine Architecture (2nd ed.) — Jason Gregory
+- **Book:** Game Engine Architecture, 2nd Ed. (Jason Gregory)
 - **Part:** II · Low-Level Engine Systems
 - **Pages:** pp. 339-380
 - **Focus:** Parallelism & Pacing
@@ -499,7 +499,7 @@ Splits work into hundreds of tiny independent **jobs** drained by a fixed worker
 
 Contrasts **Client-Server** (authoritative server + client prediction, Quake II case study — standard for action/FPS) with **Peer-to-Peer Lockstep** (deterministic simulation of shared inputs — standard for RTS with thousands of units).
 
-## Architecture & data flow
+## Architecture & workflow
 
 ```text
 Scaling parallelism:
@@ -510,7 +510,7 @@ Scaling parallelism:
         Worker 2:  [Chunk2][AnimA][Decode]  <── automatic work-stealing load balance
 ```
 
-## Key engineering decisions
+## Key production decisions
 
 ### Why must game clocks use 64-bit integers?
 
@@ -541,7 +541,7 @@ Storing accumulated time in `float32`, structured-cloning giant JS object graphs
 
 # Ch. 8: Human Interface Devices (HID)
 
-- **Book:** Game Engine Architecture (2nd ed.) — Jason Gregory
+- **Book:** Game Engine Architecture, 2nd Ed. (Jason Gregory)
 - **Part:** II · Low-Level Engine Systems
 - **Pages:** pp. 381-410
 - **Focus:** Interaction
@@ -574,7 +574,7 @@ Tracks 4 states (`down`, `wasDown`, `wentDown`, `wentUp`), detects **chords** (s
 
 Manages multiple local controllers (including clean pause on wireless disconnect!), physical-to-logical remapping, **input context stacks** (Modal > Inspect > Walk > Aerial), selective cutscene disabling and honoring `prefers-reduced-motion`.
 
-## Architecture & data flow
+## Architecture & workflow
 
 ```text
 Hardware (Keyboard / Mouse / Touch / Gamepad)
@@ -584,7 +584,7 @@ Hardware (Keyboard / Mouse / Touch / Gamepad)
    ─> Logical Action (Move, Look, Jump, Pick, Back)
 ```
 
-## Key engineering decisions
+## Key production decisions
 
 ### Tap vs. drag on touchscreens
 
@@ -606,7 +606,7 @@ Hardcoding raw key codes inside camera/character logic, using axial dead zones, 
 
 # Ch. 9: Debugging, Profiling & Memory Stats
 
-- **Book:** Game Engine Architecture (2nd ed.) — Jason Gregory
+- **Book:** Game Engine Architecture, 2nd Ed. (Jason Gregory)
 - **Part:** II · Low-Level Engine Systems
 - **Pages:** pp. 411-440
 - **Focus:** Observability
@@ -639,7 +639,7 @@ Automatic RAII scope timers (`PROFILE_SCOPE`), live on-screen frame breakdown (C
 
 Tagged allocation buckets (Textures, Geometry, Render Targets, Shadow Maps, JS Heap) with live **high-water marks** to prove flat memory across long walks.
 
-## Architecture & data flow
+## Architecture & workflow
 
 ```text
 In-Game Telemetry HUD (?perf=1 · zero cost when off):
@@ -648,7 +648,7 @@ In-Game Telemetry HUD (?perf=1 · zero cost when off):
   JS Heap + Active Slots / High-Water Mark + Debug Draw (?debug=bounds)
 ```
 
-## Key engineering decisions
+## Key production decisions
 
 ### Zero cost when disabled
 
@@ -670,7 +670,7 @@ Formatting debug log strings even when logging is disabled, refreshing DOM overl
 
 # Ch. 10: The Rendering Engine
 
-- **Book:** Game Engine Architecture (2nd ed.) — Jason Gregory
+- **Book:** Game Engine Architecture, 2nd Ed. (Jason Gregory)
 - **Part:** III · Graphics, Motion and Sound
 - **Pages:** pp. 443-542
 - **Focus:** Graphics & Performance
@@ -719,7 +719,7 @@ State sorting via packed **64-bit sort keys** (`layer | shader | material | dept
 
 Particles, **projected vs. geometry decals**, skies/atmosphere, terrain (heightmaps/clipmaps/splatting), water, **overlays & SDF fonts** (razor-sharp at any scale), single final gamma encode and full-screen post passes (bloom, ACES filmic tone mapping, DOF, motion blur, color LUTs).
 
-## Architecture & data flow
+## Architecture & workflow
 
 ```text
 Application Stage (CPU)                    GPU Pipeline
@@ -730,7 +730,7 @@ Application Stage (CPU)                    GPU Pipeline
        ─> GPU Command List                     ─> HDR Post (TAA, Bloom, ACES -> sRGB)
 ```
 
-## Key engineering decisions
+## Key production decisions
 
 ### Forward vs. Deferred on mobile/WebGL
 
@@ -766,7 +766,7 @@ Submitting 80-90% hidden street geometry without occlusion culling, creating 1 m
 
 # Ch. 11: Animation Systems
 
-- **Book:** Game Engine Architecture (2nd ed.) — Jason Gregory
+- **Book:** Game Engine Architecture, 2nd Ed. (Jason Gregory)
 - **Part:** III · Graphics, Motion and Sound
 - **Pages:** pp. 543-646
 - **Focus:** Motion
@@ -811,7 +811,7 @@ Static channel omission (most joints rotate only, never translate/scale), **smal
 
 Compares flat weighted averages vs. **Expression Blend Trees** evaluated in parallel jobs, **Action State Machines (ASM)** with a **Transition Matrix** (organizes N x N transitions cleanly), **Root Motion Extraction** (drives character motion directly from root-bone travel to eliminate foot sliding!), **Attachments** and interobject registration.
 
-## Architecture & data flow
+## Architecture & workflow
 
 ```text
 Compressed Clips (48-bit SQT) ─> Blend Tree / ASM (Transition Matrix + Phase u)
@@ -819,7 +819,7 @@ Compressed Clips (48-bit SQT) ─> Blend Tree / ASM (Transition Matrix + Phase u
   ─> Matrix Palette (K_j = M_j · B_j^-1) ─> Vertex Shader Skinning (<= 4 joints/vert)
 ```
 
-## Key engineering decisions
+## Key production decisions
 
 ### Vertex animation vs. skeletal skinning
 
@@ -854,7 +854,7 @@ Evaluating 60 Hz full skeletons off-screen, omitting `dot(q1,q2) < 0` in cross-f
 
 # Ch. 12: Collision & Rigid Body Dynamics
 
-- **Book:** Game Engine Architecture (2nd ed.) — Jason Gregory
+- **Book:** Game Engine Architecture, 2nd Ed. (Jason Gregory)
 - **Part:** III · Graphics, Motion and Sound
 - **Pages:** pp. 647-742
 - **Focus:** Physics & Space
@@ -899,7 +899,7 @@ Shows why **Penalty Forces** (stiff springs) blow up; production engines use **I
 
 Separates **Physics-Driven** bodies (crates/debris), **Game-Driven / Kinematic** bodies (elevators, characters — player controllers use kinematic shape sweeps, almost never raw rigid bodies!) and **Static** world geometry, plus bullet traces, blasts, destructibles and **camera anti-clip sweeps**.
 
-## Architecture & data flow
+## Architecture & workflow
 
 ```text
 Collision / Picking Pipeline (rejects 99% before narrowphase):
@@ -912,7 +912,7 @@ Stable Dynamics (Symplectic Euler on fixed dt):
   v += (F / m) * dt;   p += v * dt;   // velocity BEFORE position!
 ```
 
-## Key engineering decisions
+## Key production decisions
 
 ### Kinematic collision vs. full rigid-body player controller
 
@@ -943,7 +943,7 @@ Colliding against high-detail visual meshes (slow and snags players), using Expl
 
 # Ch. 13: Audio Technology & Architecture
 
-- **Book:** Game Engine Architecture (2nd ed.) — Jason Gregory
+- **Book:** Game Engine Architecture, 2nd Ed. (Jason Gregory)
 - **Part:** III · Graphics, Motion and Sound
 - **Pages:** pp. 743-844
 - **Focus:** Audio
@@ -988,7 +988,7 @@ Separates raw **Audio Clips**, logical **Sound Cues** (randomization of pitch/ga
 
 Multiple listeners in **split-screen**, full **Character Dialog Systems** (priority, interruption, per-speaker exclusivity, branching conversations, context-sensitive barks) and **Interactive Music** (**vertical remixing** fading stem layers + **horizontal re-sequencing** switching bars on exact musical beats).
 
-## Architecture & data flow
+## Architecture & workflow
 
 ```text
 3D Sources (Sound Cues + pitch +/-4% + rolloff)
@@ -998,7 +998,7 @@ Multiple listeners in **split-screen**, full **Character Dialog Systems** (prior
   ─> Master Mixer (Brickwall Limiter) ─> WebAudio / Hardware
 ```
 
-## Key engineering decisions
+## Key production decisions
 
 ### RAM-resident clips vs. streaming
 
@@ -1028,7 +1028,7 @@ Firing dozens of identical voices in the same millisecond (clipping & comb filte
 
 # Ch. 14: Anatomy of a Game World, Editors & Data-Driven Engines
 
-- **Book:** Game Engine Architecture (2nd ed.) — Jason Gregory
+- **Book:** Game Engine Architecture, 2nd Ed. (Jason Gregory)
 - **Part:** IV · Gameplay
 - **Pages:** pp. 847-868
 - **Focus:** World Architecture
@@ -1061,7 +1061,7 @@ Moves archetypes, generation rules, placement, curves and tuning tables into sch
 
 Essential capabilities: chunk management, visualization modes (wireframe/lit/collision), navigation, selection, **layers** (so multiple creators edit the same map in parallel without binary merge conflicts!), **Property Grids**, snap/alignment aids, integrated asset pipelines and **live hot-reload** on target hardware.
 
-## Architecture & data flow
+## Architecture & workflow
 
 ```text
 Authoring / Editor Data (readable, artist layers, versioned)
@@ -1071,7 +1071,7 @@ Authoring / Editor Data (readable, artist layers, versioned)
 Runtime World Chunks (binary, compact, self-contained, streaming-ready)
 ```
 
-## Key engineering decisions
+## Key production decisions
 
 ### Seamless chunk boundaries
 
@@ -1093,7 +1093,7 @@ Keeping heavy authoring/generation metadata pinned in RAM during exploration (cl
 
 # Ch. 15: World Streaming, Handles, Saves, Phased Updates & Scripting
 
-- **Book:** Game Engine Architecture (2nd ed.) — Jason Gregory
+- **Book:** Game Engine Architecture, 2nd Ed. (Jason Gregory)
 - **Part:** IV · Gameplay
 - **Pages:** pp. 869-978
 - **Focus:** Scale & Streaming
@@ -1142,7 +1142,7 @@ Encapsulated events with variant/key-value arguments, **Chains of Responsibility
 
 Contrasts data-definition vs. runtime scripting (Lua, UnrealScript, QuakeC, Python, Pawn), **Native <-> Script binding**, **scripted FSMs**, **coroutines / yielding scripts** across frames without stalling the loop, and top-level game-flow state machines.
 
-## Architecture & data flow
+## Architecture & workflow
 
 ```text
 Seamless World Streaming:
@@ -1155,7 +1155,7 @@ Seamless World Streaming:
   Phased + Bucketed Update: [Vehicles/Parents] ─> [Passengers/Attachments] ─> [Camera] (0 one-frame lag!)
 ```
 
-## Key engineering decisions
+## Key production decisions
 
 ### Why use Handles in streamed worlds?
 
@@ -1190,7 +1190,7 @@ Uploading an entire chunk to the GPU in one frame (hitch), forgetting generation
 
 # Ch. 16: Cameras, Mechanics, AI & Multiplayer Networking
 
-- **Book:** Game Engine Architecture (2nd ed.) — Jason Gregory
+- **Book:** Game Engine Architecture, 2nd Ed. (Jason Gregory)
 - **Part:** V · Conclusion
 - **Pages:** pp. 981-986
 - **Focus:** System Overview
@@ -1223,7 +1223,7 @@ Ledge/vault registration, downward slope ground snapping, max walk slope clampin
 
 Navigable space (**NavMesh + A* pathfinding** with funnel string-pulling), decision architectures (**Behavior Trees**, **Utility AI**, **GOAP**), tactical **Influence Maps** and frame-budgeted vision/hearing perception queries.
 
-## Architecture & data flow
+## Architecture & workflow
 
 ```text
 AAA Camera Pipeline:
@@ -1234,7 +1234,7 @@ Action Multiplayer Loop:
              ─> Reconcile (replay seq+1..) · Remotes interpolate ~100ms behind
 ```
 
-## Key engineering decisions
+## Key production decisions
 
 ### Dedicated camera controller
 

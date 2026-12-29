@@ -1,6 +1,6 @@
 # Ch. 12: Subclass Sandbox
 
-- **Book:** Game Programming Patterns — Robert Nystrom
+- **Book:** Game Programming Patterns (Robert Nystrom)
 - **Part:** IV · Behavioral Patterns
 - **Pages:** pp. 189-201
 - **Focus:** Behavior

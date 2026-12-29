@@ -1,6 +1,6 @@
 # Ch. 15: Event Queue
 
-- **Book:** Game Programming Patterns — Robert Nystrom
+- **Book:** Game Programming Patterns (Robert Nystrom)
 - **Part:** V · Decoupling Patterns
 - **Pages:** pp. 240-258
 - **Focus:** Async & Budgets

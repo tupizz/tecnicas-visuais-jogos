@@ -1,0 +1,570 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Game Writing: Narrative Skills for Videogames · 9 capítulos · Biblioteca de Desenvolvimento de Jogos</title>
+<meta name="description" content="Todos os 18 capítulos (9 módulos) de Game Writing: Narrative Skills for Videogames, 2ª Ed. (Chris Bateman et al.): golden path, localização, VO, motores de diálogo, cidades e máscara do jogador.">
+<meta property="og:title" content="Game Writing: Narrative Skills for Videogames · 9 capítulos"><meta property="og:url" content="https://tecnicas-visuais-jogos.vercel.app/pt/livros/escrita"><meta property="og:locale" content="pt_BR"><meta property="og:locale:alternate" content="en_US">
+<link rel="canonical" href="https://tecnicas-visuais-jogos.vercel.app/pt/livros/escrita"><link rel="alternate" hreflang="en" href="https://tecnicas-visuais-jogos.vercel.app/livros/escrita"><link rel="alternate" hreflang="pt-BR" href="https://tecnicas-visuais-jogos.vercel.app/pt/livros/escrita"><link rel="alternate" hreflang="x-default" href="https://tecnicas-visuais-jogos.vercel.app/livros/escrita">
+<link rel="alternate" type="text/markdown" href="https://tecnicas-visuais-jogos.vercel.app/livros/escrita.md">
+<link rel="modulepreload" href="/livros-busca.js">
+<style>
+:root{color-scheme:light dark;--background:#fff;--foreground:#171717;--muted-foreground:#5f6368;--border:#dcdee1;--secondary:#eff1f3;--secondary-foreground:#171717;--accent:#e0e4e8;--accent-foreground:#171717;--primary:#171717;--primary-foreground:#fff;--ring:#2563eb;--radius:10px}
+@media(prefers-color-scheme:dark){:root{--background:#131517;--foreground:#eceef0;--muted-foreground:#a2a8ae;--border:#2f3438;--secondary:#24282c;--secondary-foreground:#eceef0;--accent:#343a40;--accent-foreground:#fff;--primary:#eceef0;--primary-foreground:#131517;--ring:#7aa7ff}}
+main{max-width:1160px;margin:0 auto;padding:28px 18px 56px}h1{font-size:clamp(26px,6vw,38px);line-height:1.12;margin:0 0 26px;letter-spacing:-.02em;text-wrap:balance}footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--border)}
+*{box-sizing:border-box}html,body{margin:0}body{background:var(--background,#fff);color:var(--foreground,#171717);font:15px/1.45 var(--font-sans,system-ui,sans-serif)}
+h2{font-size:19px;margin:34px 0 10px;line-height:1.25}h2:first-child{margin-top:0}p{margin:0 0 12px}.mu{color:var(--muted-foreground,#666)}
+a{color:inherit;text-underline-offset:3px;text-decoration-color:var(--muted-foreground,#888)}
+table{width:100%;border-collapse:collapse}th{text-align:left;font-size:13px;font-weight:600;color:var(--muted-foreground,#666);padding:6px 12px 6px 0;border-bottom:1px solid var(--border,#ddd)}td{padding:10px 12px 10px 0;border-bottom:1px solid var(--border,#ddd);vertical-align:top}td:first-child{font-weight:600}
+.chip{display:inline-block;margin:0 5px 5px 0;padding:3px 9px;border-radius:7px;background:var(--secondary,#f0f0f0);color:var(--secondary-foreground,#171717);text-decoration:none;font-size:13.5px;font-weight:500}.chip:hover{background:var(--accent,#e5e5e5);color:var(--accent-foreground,#171717)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:26px 20px}.card{min-width:0;scroll-margin-top:12px}.card:target h3{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.mais{display:inline-block;margin-top:9px;font-weight:600;font-size:14.5px}h3 a{text-decoration:none}h3 a:hover{text-decoration:underline}.im{display:block;position:relative;border-radius:var(--radius,10px);overflow:hidden;aspect-ratio:12/5}.im img{width:100%;height:100%;display:block;object-fit:cover}.im span{position:absolute;bottom:6px;background:rgba(0,0,0,.72);color:#fff;font-size:12px;padding:1px 7px;border-radius:5px}.im .a{left:6px}.im .b{left:calc(50% + 6px)}
+.hd{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:9px 0 5px}h3{font-size:16px;margin:0;line-height:1.3}h3 small{display:block;font-weight:400;font-size:13px;color:var(--muted-foreground,#666)}
+.pe{flex:none;font-size:12.5px;font-weight:600;padding:2px 8px;border-radius:6px}.g{background:#d5efdc;color:#11512a}.y{background:#fbe9b5;color:#5f4300}.r{background:#f9d3cd;color:#7a1c10}
+dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14px}dt{color:var(--muted-foreground,#666)}dd{margin:0}
+@media(max-width:560px){.st thead{display:none}.st tr{display:block;padding:10px 0;border-bottom:1px solid var(--border,#ddd)}.st td{display:block;border:0;padding:0 0 5px}.st td[data-l]:before{content:attr(data-l) ": ";color:var(--muted-foreground,#666);font-size:13px}}
+.atalhos{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px;font-weight:600;flex-wrap:wrap}
+#cenas{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+#cenas a{text-decoration:none;display:block;line-height:1.25}
+#cenas a:hover strong{text-decoration:underline}
+#cenas img{width:100%;aspect-ratio:6/5;object-fit:cover;height:auto;display:block;border-radius:var(--radius)}
+#cenas strong{display:block;margin:9px 0 4px;text-wrap:balance}
+#cenas .mu,.etapas .mu{font-size:13px}
+#tecnicas{scroll-margin-top:18px}
+.busca{width:min(100%,520px);font:inherit;padding:11px 12px;border:1px solid var(--border);border-radius:8px;color:inherit;background:var(--background);margin:0 0 12px}
+[hidden]{display:none!important}
+.cena{max-width:924px;font-size:16px;line-height:1.48}
+.cena h1{margin-bottom:12px}
+.cena>p{max-width:660px}
+.cena>p.mu{font-size:14px}
+.etapas{padding:0;margin:24px 0 40px;list-style:none;border-bottom:1px solid var(--border)}
+.etapas li{display:grid;grid-template-columns:minmax(0,44%) minmax(0,1fr);gap:28px;align-items:center;padding:24px 0;scroll-margin-top:12px;border-top:1px solid var(--border)}
+.etapas li:target h2{text-decoration:underline;text-underline-offset:4px}
+.etapas h2{margin:4px 0 6px;font-size:21px}
+.etapas p{margin:0 0 6px}
+.etapas .link{font-size:15px;margin-right:15px;padding:6px 0;display:inline-block;font-weight:600}
+@media(max-width:700px){
+  #cenas{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}
+  #cenas a:last-child{grid-column:span 2;display:grid;grid-template-columns:calc(50% - 6px) 1fr;gap:4px 12px}
+  #cenas a:last-child img{grid-row:span 2;aspect-ratio:1.8;height:100%}
+  #cenas a:last-child strong{align-self:end;margin-top:0}
+  #cenas img{aspect-ratio:1.56;height:auto}
+  .etapas li{grid-template-columns:1fr;gap:12px}
+  .cena{padding-top:20px}
+}
+
+</style><link rel="stylesheet" href="/guia.css"><script src="/tema.js"></script><link rel="stylesheet" href="/biblioteca.css"></head><body>
+<main class="glossario livro-leitor">
+<nav class="principal" aria-label="Principal">
+  <a href="/pt/" class="marca-site"><svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true">
+  <path fill="#93c5fd" d="M2 12 20 2l18 10-18 10z"/><path fill="#2563eb" d="M2 15l16.5 9v14L2 29Z"/>
+  <path fill="#3b82f6" d="m38 15-16.5 9v14L38 29Z"/><path fill="#172554" d="m10 12 10-5 10 5-10 5Z"/></svg>
+  <span>Biblioteca de Desenvolvimento de Jogos</span></a>
+  <button type="button" aria-label="Menu" aria-controls="menu" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  <div id="menu">
+    <button type="button" class="ir-rapido" data-paleta aria-label="Busca rápida na biblioteca (Cmd+K)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M10 3a7 7 0 1 0 0 14 7 7 0 0 0 0-14Zm5 12 6 6"/></svg><span>Ir rápido</span><kbd aria-hidden="true">⌘K</kbd></button>
+    <span class="nav-grupo">Diagnosticar</span><a href="/pt/" data-page="explore" data-titulo="Bancada de jogos"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM16 8l-2.5 5.5L8 16l2.5-5.5Z"/></svg><span class="nav-txt">Explorar</span></a><a href="/pt/orcamento" data-page="budget" data-titulo="Frame Budget"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M4 19h16M7 16V9m5 7V5m5 11v-4"/></svg><span class="nav-txt">Orçamento</span><span class="nav-cnt">16ms</span></a><span class="nav-grupo">Visual e Labs</span><a href="/pt/#visual" data-page="visual" data-titulo="Técnicas visuais"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M3 5h18v14H3zM3 16l6-6 5 5 3-3 4 4M16 8h.01"/></svg><span class="nav-txt">Técnicas visuais</span><span class="nav-cnt">59</span></a><a href="/pt/#laboratorio" data-page="lab" data-titulo="Laboratório"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M9 3h6M10 3v6L4 19q-1 2 1 2h14q2 0 1-2L14 9V3M8 14h8"/></svg><span class="nav-txt">Laboratório</span><span class="nav-cnt">65</span></a><a href="/pt/#cenas" data-page="scenes" data-titulo="Cenas"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M3 5h18v15H3zM3 10h18M10 5l-4 5M17 5l-4 5"/></svg><span class="nav-txt">Cenas</span><span class="nav-cnt">5</span></a><a href="/pt/glossario" data-page="glossary" data-titulo="Glossário"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M4 4h16v16H4zM8 9h8M8 13h5"/></svg><span class="nav-txt">Glossário</span><span class="nav-cnt">61</span></a><span class="nav-grupo">Livros e Princípios</span><a href="/pt/livros" data-page="books" data-titulo="Livros" aria-current="page"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M3 4q6-1 9 2 3-3 9-2v15q-6-1-9 2-3-3-9-2zM12 6v15"/></svg><span class="nav-txt">Livros</span><span class="nav-cnt">9</span></a><a href="/pt/design" data-page="design" data-titulo="Game Design"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 7h14l3 11-2 1-4-4H8l-4 4-2-1zM7 10v4m-2-2h4m7-1h.01M18 13h.01"/></svg><span class="nav-txt">Game Design</span><span class="nav-cnt">31</span></a><a href="/pt/#engenharia" data-page="engineering" data-titulo="Engenharia de jogos"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M7 7l-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"/></svg><span class="nav-txt">Engenharia de jogos</span><span class="nav-cnt">61</span></a><span class="nav-grupo">IA e Agentes</span><a href="/pt/skills" data-page="skills" data-titulo="Skills"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M12 3l2.5 5 5.5.8-4 3.9.9 5.5L12 15.6 7.1 18.2l.9-5.5-4-3.9 5.5-.8Z"/></svg><span class="nav-txt">Skills</span><span class="nav-cnt">60</span></a><a href="/pt/prompts" data-page="prompts" data-titulo="Prompts"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 6l6 6-6 6m8 0h7"/></svg><span class="nav-txt">Prompts</span><span class="nav-cnt">24</span></a>
+  </div>
+<a class="idioma" data-idioma="en" href="/livros/escrita" hreflang="en" title="View in English" aria-label="EN, view in English" lang="en">EN</a>
+<button type="button" data-tema aria-label="Ativar tema claro" title="Ativar tema claro">
+  <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+    <g><circle cx="12" cy="12" r="4"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/></g>
+    <path d="M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12Z"/>
+  </svg></button>
+</nav>
+
+  <nav class="voltar"><a class="topo" data-volta href="/pt/livros">← Todos os 9 livros</a><a class="topo" href="/pt/livros/storytelling">Interactive Storytelling (7 módulos) →</a></nav>
+  <h1>Game Writing: Narrative Skills for Videogames</h1>
+  <p class="mu">Chris Bateman (org.) · Dansky, DeMarle, Pratchett, Adams, Bartle, Dimopoulos, Despain & outros · 2ª Edição (Bloomsbury Academic, © 2021 · ISBN 978-1-5013-4895-2 · 18 capítulos · 457 páginas) · <a href="https://www.bloomsbury.com/uk/game-writing-9781501348969/" target="_blank" rel="noopener">Página do livro ↗</a></p>
+  <div class="filtros livros-leitor-filtros">
+    <div class="pesquisa">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+  <input disabled class="busca" type="search" autocomplete="off" maxlength="150" aria-label="Técnica de escrita ou pipeline (ex.: golden path, localização, VO, motor de diálogo, cidades, máscara)" placeholder="Técnica de escrita ou pipeline (ex.: golden path, localização, VO, motor de diálogo, cidades, máscara)">
+  <kbd aria-hidden="true">/</kbd></div>
+    <select disabled id="parte" aria-label="Parte do livro">
+      <option value="">Todas as 3 partes</option>
+      <option value="oficio">I · Fundamentos, Não-Linearidade e Direção do Jogador (Caps. 1–10)</option><option value="sistemas">II · Localização, Voz, Diálogo Intercambiável e Motores (Caps. 11–14)</option><option value="mundos">III · MMOs, Cidades Narrativas, Formatos e A Máscara do Avatar (Caps. 15–18)</option>
+    </select>
+  </div>
+  <div class="resultado"><span id="contador" role="status">9 capítulos</span><button type="button" id="limpar" hidden>Limpar busca e filtros</button></div>
+  <div class="bancada">
+    <nav class="indice" aria-label="Índice dos capítulos"></nav>
+    <div class="verbetes">
+      <div id="correspondencias"></div>
+      <section><h2>I · Fundamentos, Não-Linearidade e Direção do Jogador (Caps. 1–10)</h2><details id="narrativa-basico-escrita" data-parte="oficio" data-chaves="Fundamentos da Narrativa em Jogos e Escrita para Interatividade Intro to Game Narrative, Basics &amp; Writing for Games (Dansky, Jacobs, Boon) Fundamentos game writing dansky jacobs boon imersao recompensa identificacao backstory escrita interativa artefatos I · Fundamentos, Não-Linearidade e Direção do Jogador (Caps. 1–10)">
+    <summary><strong>Cap. 1 · Fundamentos da Narrativa em Jogos e Escrita para Interatividade</strong> <span>Intro to Game Narrative, Basics & Writing for Games (Dansky, Jacobs, Boon) · Caps. 1–3 · pp. 1–72</span></summary>
+    <div class="conceito livro-conceito">
+      <p class="livro-meta"><span class="pe g">I · Fundamentos, Não-Linearidade e Direção do Jogador (Caps. 1–10)</span> <span class="pe">Fundamentos</span> <span class="mu">Caps. 1–3 · pp. 1–72</span></p>
+      
+      <p class="intencao">Reúne os 3 capítulos de abertura (Richard Dansky, Stephen Jacobs, Richard Boon): os 3 propósitos da narrativa em jogos (<strong>Imersão, Recompensa e Identificação</strong>), vocabulário essencial e como manter o gameplay sempre dentro da escrita.</p>
+      <h3>Diagrama visual do conceito</h3>
+      <figure class="diagrama-svg"><svg viewBox="0 0 680 190" role="img" aria-label="Iceberg de Worldbuilding mostrando 10 por cento visivel ao jogador e 90 por cento na Story Bible">
+        <polygon points="180,18 242,74 118,74" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.6"/>
+        <line x1="20" y1="74" x2="340" y2="74" stroke="var(--link)" stroke-width="1.5" stroke-dasharray="5 3"/>
+        <polygon points="118,74 242,74 294,172 66,172" fill="var(--secondary)" stroke="var(--border)"/>
+        <text x="180" y="56" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--link)">10% IN-GAME</text>
+        <text x="180" y="114" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--foreground)">90% STORY BIBLE</text>
+        <text x="180" y="134" text-anchor="middle" font-size="10" font-family="var(--mono)" fill="var(--muted-foreground)">Economia · Leis · Historia</text>
+        <text x="180" y="150" text-anchor="middle" font-size="10" font-family="var(--mono)" fill="var(--muted-foreground)">Nunca despeje em texto!</text>
+        
+  <rect x="360" y="20" width="306" height="152" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.5"/>
+  <text x="372" y="40" font-size="11.5" font-weight="650" fill="var(--link)">Jogue, Nao Conte (Heussner e Dansky)</text>
+  <text x="372" y="57" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">1. High Concept = Verbo Jogavel</text><text x="372" y="72" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">2. Triade: Imersao, Recomp., ID</text><text x="372" y="87" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">3. XP / Loot === Tema da Historia</text><text x="372" y="102" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">4. Docs curtos de 1-2 paginas</text>
+      </svg></figure>
+      <h3>Mapa das seções e conceitos-chave</h3>
+      <dl class="secoes-livro"><dt><code>Cap. 1</code> Propósitos da Narrativa em Jogos (Richard Dansky)</dt><dd>A narrativa em jogos cumpre três funções vitais: <strong>Imersão</strong> (dá sentido emocional ao espaço e às ações), <strong>Recompensa</strong> (revelações e desfechos que premiam esforço do jogador) e <strong>Identificação</strong> (explica quem você é e por que se importa). Separa história, personagem, cenário, backstory, cutscenes, eventos roteirizados e artefatos in-game.</dd><dt><code>Cap. 2</code> Bases da Narrativa (Stephen Jacobs)</dt><dd>Adapta estrutura dramática clássica (exposição, conflito crescente, crise, clímax e resolução), tema, arcos e ritmo ao espaço interativo onde o jogador controla a cadência.</dd><dt><code>Cap. 3</code> Escrevendo para Jogos (Richard Boon)</dt><dd>Ensina a manter o <strong>gameplay dentro da escrita</strong>: usar as ferramentas reais do motor (diálogos, textos de apoio/itens, eventos roteirizados, UI) escrevendo de forma enxuta e colaborativa.</dd></dl>
+      <h3>Arquitetura e fluxo prático</h3>
+      <pre class="esquema"><code>Tríade da Narrativa em Jogos (Dansky Cap. 1):
+  [ Imersão ]       ──▶ Dá peso e verossimilhança ao mundo 3D
+  [ Recompensa ]    ──▶ Premia domínio e exploração com revelações
+  [ Identificação ] ──▶ Ancora o papel e o desejo do jogador no mundo</code></pre>
+      <h3>Decisões práticas de produção</h3>
+      <dl class="decisoes"><dt>Story vs. Backstory</dt><dd>Backstory é o que aconteceu ANTES de o jogador segurar o controle; Story é o que acontece AGORA através das ações do jogador — nunca deixe a backstory ofuscar o presente jogável!</dd></dl>
+      
+      <h3>Armadilhas clássicas em produção</h3>
+      <p>Tratar a história do jogo como um roteiro de cinema passivo onde o jogador apenas aperta "próximo" entre combates desconectados.</p>
+      <h3>Conexões na biblioteca</h3>
+      <div class="conexoes-livro">
+        <div><span class="trilha-rotulo">Game Programming Patterns</span><a class="chip" href="/pt/livros/padroes#arquitetura-performance">Cap. 1 · Arquitetura, desempenho e jogos</a></div>
+        <div><span class="trilha-rotulo">Game Engine Architecture</span><a class="chip" href="/pt/livros/engine#anatomia-mundo">Cap. 14 · Anatomia do mundo, editores e motores orientados a dados</a></div>
+        <div><span class="trilha-rotulo">Técnicas visuais</span><a class="chip" href="/pt/t/foco">Profundidade de campo</a></div>
+        <div><span class="trilha-rotulo">Experimentos do glossário</span><a class="chip" href="/pt/glossario#loop">Ciclo do jogo</a></div>
+      </div>
+      <div class="referencia">
+        <a href="/pt/prompts#narrativa-ambiente">Montar prompt · Narrativa ambiental e história contada pelo cenário →</a>
+        <a href="#narrativa-basico-escrita">Link deste capítulo</a>
+      </div>
+    </div>
+  </details><details id="narrativa-nao-linear-golden-path" data-parte="oficio" data-chaves="Narrativa Não Linear e Manter o Jogador no Caminho (Golden Path) Nonlinear Narrative &amp; Keeping the Player on Track (DeMarle, Bateman) Fluxo e Orientação narrativa nao linear mary demarle modular camadas golden path spine breadcrumbing chris bateman liberdade clareza signposting I · Fundamentos, Não-Linearidade e Direção do Jogador (Caps. 1–10)">
+    <summary><strong>Cap. 2 · Narrativa Não Linear e Manter o Jogador no Caminho (Golden Path)</strong> <span>Nonlinear Narrative & Keeping the Player on Track (DeMarle, Bateman) · Caps. 4–5 · pp. 73–114</span></summary>
+    <div class="conceito livro-conceito">
+      <p class="livro-meta"><span class="pe g">I · Fundamentos, Não-Linearidade e Direção do Jogador (Caps. 1–10)</span> <span class="pe">Fluxo e Orientação</span> <span class="mu">Caps. 4–5 · pp. 73–114</span></p>
+      
+      <p class="intencao">Combina <strong>Mary DeMarle</strong> (<em>Deus Ex</em>, <em>Guardians of the Galaxy</em>) sobre narrativa modular não linear e <strong>Chris Bateman</strong> sobre o equilíbrio entre liberdade e clareza via <strong>Spine, Golden Path e Breadcrumbing</strong>.</p>
+      <h3>Diagrama visual do conceito</h3>
+      <figure class="diagrama-svg"><svg viewBox="0 0 680 185" role="img" aria-label="Comparativo de Colar de Perolas, Foldback e arvore exponencial 2^N">
+        
+  <rect x="14" y="16" width="206" height="152" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+  <text x="26" y="36" font-size="11.5" font-weight="650" fill="var(--foreground)">Arvore Pura (Armadilha)</text>
+  <text x="26" y="53" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">      ●</text><text x="26" y="68" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">    /   \</text><text x="26" y="83" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">   ●     ●</text><text x="26" y="98" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">  / \   / \</text><text x="26" y="113" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">10 escolhas = 1.024 fins!</text>
+        
+  <rect x="236" y="16" width="208" height="152" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.5"/>
+  <text x="248" y="36" font-size="11.5" font-weight="650" fill="var(--link)">Foldback / Trancada</text>
+  <text x="248" y="53" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">      ● (Set Flag)</text><text x="248" y="68" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">    /   \</text><text x="248" y="83" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">  [A]   [B]</text><text x="248" y="98" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">    \   /</text><text x="248" y="113" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">      ● (Flags reagem!)</text>
+        
+  <rect x="460" y="16" width="206" height="152" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.5"/>
+  <text x="472" y="36" font-size="11.5" font-weight="650" fill="var(--link)">Golden Path + Storylets</text>
+  <text x="472" y="53" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Espinha -&gt; Marcos Claros</text><text x="472" y="68" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Lados -&gt; Modulares</text><text x="472" y="83" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Migalhas -&gt; Sem trilho</text><text x="472" y="98" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Custo linear O(N)!</text>
+      </svg></figure>
+      <h3>Mapa das seções e conceitos-chave</h3>
+      <dl class="secoes-livro"><dt><code>Cap. 4</code> Narrativa Não Linear Modular (Mary DeMarle)</dt><dd>Para fundir história e liberdade sem quebrar continuidade: (1) elimine inconsistências internas, (2) identifique <strong>veículos narrativos múltiplos</strong> (cenário, rádio, objetos, diálogos), (3) <strong>camadas de detalhe</strong> (camada obrigatória curta + camadas opcionais ricas) e (4) <strong>pense modular</strong> (blocos que funcionam em várias ordens).</dd><dt><code>Cap. 5</code> O Golden Path e Breadcrumbing (Chris Bateman)</dt><dd>Resolve a tensão <strong>Liberdade vs. Clareza</strong>: defina a <strong>Espinha (Spine)</strong> e o <strong>Caminho Dourado (Golden Path)</strong> — o trajeto mínimo que fecha a história — e guie jogadores perdidos com <strong>Breadcrumbing</strong> (migalhas físicas: luz, marcas, arquitetura, som + migalhas sutis em diálogo e diário) sem setas invasivas!</dd></dl>
+      <h3>Arquitetura e fluxo prático</h3>
+      <pre class="esquema"><code>Arquitetura de Liberdade sem Perder o Jogador:
+  [ Golden Path / Spine ] ──▶ Caminho principal claro (iluminação, marcos, diálogo sutil)
+         ├──▶ [ Ramos Modulares / Side Stories ] (camadas opcionais de detalhe)
+         └──▶ [ Breadcrumbing Físico &amp; Verbal ]  (traz de volta sem forçar muro invisível)</code></pre>
+      <h3>Decisões práticas de produção</h3>
+      <dl class="decisoes"><dt>Quanto sinalizar (<em>signposting</em>)?</dt><dd>Sinalize forte no Golden Path (visibilidade de marcos, luz, linhas guia) e deixe rotas secundárias premiarem curiosidade — perder-se sem querer frustra; desviar por vontade própria encanta!</dd></dl>
+      
+      <h3>Armadilhas clássicas em produção</h3>
+      <p>Criar um mundo aberto onde o jogador não sabe o que fazer em seguida, ou construir blocos não lineares que assumem que uma cena opcional já aconteceu.</p>
+      <h3>Conexões na biblioteca</h3>
+      <div class="conexoes-livro">
+        <div><span class="trilha-rotulo">Game Programming Patterns</span><a class="chip" href="/pt/livros/padroes#state">Cap. 7 · Estado e Máquinas de Estados</a></div>
+        <div><span class="trilha-rotulo">Game Engine Architecture</span><a class="chip" href="/pt/livros/engine#anatomia-mundo">Cap. 14 · Anatomia do mundo, editores e motores orientados a dados</a><a class="chip" href="/pt/livros/engine#gameplay-chunks">Cap. 15 · Streaming de mundos, handles, updates em fases, saves e scripting</a></div>
+        <div><span class="trilha-rotulo">Técnicas visuais</span><a class="chip" href="/pt/t/foco">Profundidade de campo</a><a class="chip" href="/pt/t/sombra">Sombra suave do sol</a><a class="chip" href="/pt/t/neblina">Neblina com volume</a></div>
+        <div><span class="trilha-rotulo">Experimentos do glossário</span><a class="chip" href="/pt/glossario#navmesh">Malha de navegação</a><a class="chip" href="/pt/glossario#checkpoint">Ponto de retorno</a></div>
+      </div>
+      <div class="referencia">
+        <a href="/pt/prompts#narrativa-ambiente">Montar prompt · Narrativa ambiental e história contada pelo cenário →</a>
+        <a href="#narrativa-nao-linear-golden-path">Link deste capítulo</a>
+      </div>
+    </div>
+  </details><details id="personagens-comedia-licencas-publico" data-parte="oficio" data-chaves="Personagens, Cutscenes, Comédia, Licenças e Acessibilidade do Público Characters, Scripted Events, Comedy, Licenses &amp; Audience Needs Voz e Público personagens scripted events comedia humor timing licencas audience publico acessibilidade rhianna pratchett walsh dansky I · Fundamentos, Não-Linearidade e Direção do Jogador (Caps. 1–10)">
+    <summary><strong>Cap. 3 · Personagens, Cutscenes, Comédia, Licenças e Acessibilidade do Público</strong> <span>Characters, Scripted Events, Comedy, Licenses & Audience Needs · Caps. 6–10 · pp. 115–216</span></summary>
+    <div class="conceito livro-conceito">
+      <p class="livro-meta"><span class="pe g">I · Fundamentos, Não-Linearidade e Direção do Jogador (Caps. 1–10)</span> <span class="pe">Voz e Público</span> <span class="mu">Caps. 6–10 · pp. 115–216</span></p>
+      
+      <p class="intencao">Reúne 5 capítulos de ofício prático: personagens (Andrew S. Walsh), cutscenes/eventos roteirizados (Dansky), escrita de comédia interativa (Kuehnel &amp; Entin), trabalho sob licenças (James Swallow) e necessidades/acessibilidade do público (Rhianna Pratchett).</p>
+      <h3>Diagrama visual do conceito</h3>
+      <figure class="diagrama-svg"><svg viewBox="0 0 680 180" role="img" aria-label="Espectro de Contrato de Jogo de Bateman junto ao modelo Mascara e Falha de Glassner">
+        
+  <rect x="14" y="18" width="324" height="144" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.5"/>
+  <text x="26" y="38" font-size="11.5" font-weight="650" fill="var(--link)">Contrato de Jogo (Bateman Cap. 18)</text>
+  <text x="26" y="55" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">1. Alternancia (Cutscene &lt;-&gt; Jogo)</text><text x="26" y="70" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">2. Escolhas Curadas (Arvores RPG)</text><text x="26" y="85" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">3. Apenas Mascara (Avatar Silencioso)</text><text x="26" y="100" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">4. Nosso Mundo, Sua Historia</text><text x="26" y="115" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Regra: NUNCA quebre o contrato!</text>
+        
+  <rect x="356" y="18" width="310" height="144" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+  <text x="368" y="38" font-size="11.5" font-weight="650" fill="var(--foreground)">Personagem 3 Camadas (Glassner)</text>
+  <text x="368" y="55" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Mascara Publica &lt;-&gt; Falha Interna</text><text x="368" y="70" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Meta ativa gera escolhas sob pressao</text><text x="368" y="85" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Teste Voz: cubra nomes -&gt; reconhecivel</text><text x="368" y="100" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">NPC ajuda — NUNCA rouba o climax!</text>
+      </svg></figure>
+      <h3>Mapa das seções e conceitos-chave</h3>
+      <dl class="secoes-livro"><dt><code>Caps. 6–7</code> Personagens em Ação e Eventos Roteirizados (Walsh &amp; Dansky)</dt><dd>Personagens de jogos revelam caráter pelo que <strong>fazem sob pressão</strong> junto ao jogador; eventos roteirizados (<em>scripted events</em> em tempo real sem cortar a câmera, estilo <em>Half-Life</em>) entregam espetáculo preservando controle!</dd><dt><code>Caps. 8–9</code> Comédia em Jogos e Escrita para Licenças (Kuehnel/Entin &amp; Swallow)</dt><dd><strong>Comédia em jogos</strong> luta contra o timing imprevisível do jogador (use humor situacional, visual e <em>barks</em> variados — jamais repita a mesma piada duas vezes!). Em <strong>licenças</strong>, respeite o DNA da franquia enquanto cria espaço fresco para interatividade.</dd><dt><code>Cap. 10</code> Necessidades do Público e Inclusão (Rhianna Pratchett)</dt><dd>Conhecer o público inclui jogadores com deficiências sensoriais, motoras ou cognitivas: texto claro, ritmo respirável, legendas bem projetadas e respeito emocional ampliam quem consegue viver sua história.</dd></dl>
+      <h3>Arquitetura e fluxo prático</h3>
+      <pre class="esquema"><code>Hierarquia de Entrega Dramática:
+  1. Evento Roteirizado In-World (jogador mantém câmera e controle!)
+  2. Diálogo Curto / Humor Situacional (zero repetição de piadas!)
+  3. Cutscene Curta (só quando direção de câmera/atuação for insubstituível)</code></pre>
+      <h3>Decisões práticas de produção</h3>
+      <dl class="decisoes"><dt>Por que piadas repetidas quebram comédia em jogos?</dt><dd>Humor depende de surpresa; um NPC que conta a mesma piada 12 vezes ao passar perto vira irritação imediata — marque falas cômicas como <em>play-once</em> (tocar uma única vez)!</dd></dl>
+      
+      <h3>Armadilhas clássicas em produção</h3>
+      <p>Repetir linhas cômicas em loop infinito, ignorar acessibilidade narrativa (legendas mal cronometradas) ou tirar o controle do jogador para qualquer evento pequeno.</p>
+      <h3>Conexões na biblioteca</h3>
+      <div class="conexoes-livro">
+        <div><span class="trilha-rotulo">Game Programming Patterns</span><a class="chip" href="/pt/livros/padroes#state">Cap. 7 · Estado e Máquinas de Estados</a><a class="chip" href="/pt/livros/padroes#observer">Cap. 4 · Observador</a></div>
+        <div><span class="trilha-rotulo">Game Engine Architecture</span><a class="chip" href="/pt/livros/engine#sistema-audio">Cap. 13 · Tecnologia e Arquitetura de Áudio</a></div>
+        <div><span class="trilha-rotulo">Técnicas visuais</span><a class="chip" href="/pt/t/foco">Profundidade de campo</a></div>
+        <div><span class="trilha-rotulo">Experimentos do glossário</span><a class="chip" href="/pt/glossario#fsm">Máquina de estados finitos</a></div>
+      </div>
+      <div class="referencia">
+        <a href="/pt/prompts#dialogo-arvore">Montar prompt · Árvore de diálogo (Hub-and-Spoke), barks e critérios →</a>
+        <a href="#personagens-comedia-licencas-publico">Link deste capítulo</a>
+      </div>
+    </div>
+  </details></section><section><h2>II · Localização, Voz, Diálogo Intercambiável e Motores (Caps. 11–14)</h2><details id="localizacao-armadilhas" data-parte="sistemas" data-chaves="Cuidado com a Localização (Regras de Ouro de Tim Langdell) Beware of Localization: Concatenation, Context, Lip-Sync &amp; Culture Localização localizacao tim langdell concatenacao strings contexto plural genero lip sync lqa traducao cultura II · Localização, Voz, Diálogo Intercambiável e Motores (Caps. 11–14)">
+    <summary><strong>Cap. 4 · Cuidado com a Localização (Regras de Ouro de Tim Langdell)</strong> <span>Beware of Localization: Concatenation, Context, Lip-Sync & Culture · Cap. 11 · pp. 217–226</span></summary>
+    <div class="conceito livro-conceito">
+      <p class="livro-meta"><span class="pe g">II · Localização, Voz, Diálogo Intercambiável e Motores (Caps. 11–14)</span> <span class="pe">Localização</span> <span class="mu">Cap. 11 · pp. 217–226</span></p>
+      <div class="skill-strip"><span class="pe g">agentskills.io</span><code>narrative-localization-vo-pipeline</code>
+    <a href="/pt/skills/narrative-localization-vo-pipeline">Abrir Agent Skill →</a>
+    <a href="/skills/narrative-localization-vo-pipeline/SKILL.md" data-raw>SKILL.md</a>
+    <a href="/skills/narrative-localization-vo-pipeline/SKILL.md" download="narrative-localization-vo-pipeline-SKILL.md" data-raw>Baixar</a></div>
+      <p class="intencao">O guia indispensável de <strong>Tim Langdell</strong> contra os erros mais caros de localização em jogos: <strong>jamais concatenar strings</strong>, notas de contexto obrigatórias, lip-sync, gênero/pluralização, cor local e QA linguístico.</p>
+      <h3>Diagrama visual do conceito</h3>
+      <figure class="diagrama-svg"><svg viewBox="0 0 680 175" role="img" aria-label="Pipeline seguro de localizacao de String IDs estruturados a String Lock, VO e LQA">
+        
+  <rect x="14" y="24" width="134" height="60" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+  <text x="81" y="50" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">1. Planilha/Ink</text>
+  <text x="81" y="66" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">StringID + Context</text>
+        <line x1="148" y1="54" x2="169" y2="54" stroke="var(--link)" stroke-width="1.7"/>
+  <polygon points="174,54 167.7,57.0 167.7,51.0" fill="var(--link)"/>
+        
+  <rect x="176" y="24" width="134" height="60" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.6"/>
+  <text x="243" y="50" text-anchor="middle" font-size="12" font-weight="600" fill="var(--link)">2. String Lock</text>
+  <text x="243" y="66" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">Pos-playtest</text>
+        <line x1="310" y1="54" x2="331" y2="54" stroke="var(--link)" stroke-width="1.7"/>
+  <polygon points="336,54 329.7,57.0 329.7,51.0" fill="var(--link)"/>
+        
+  <rect x="338" y="24" width="148" height="60" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.6"/>
+  <text x="412" y="50" text-anchor="middle" font-size="12" font-weight="600" fill="var(--link)">3. Loc e Estudio</text>
+  <text x="412" y="66" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">0 concat · +40% UI</text>
+        <line x1="486" y1="54" x2="507" y2="54" stroke="var(--link)" stroke-width="1.7"/>
+  <polygon points="512,54 505.7,57.0 505.7,51.0" fill="var(--link)"/>
+        
+  <rect x="514" y="24" width="152" height="60" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+  <text x="590" y="50" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">4. LQA no Jogo</text>
+  <text x="590" y="66" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">Cortes e tempos</text>
+        
+  <rect x="14" y="102" width="652" height="54" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+  <text x="26" y="122" font-size="11.5" font-weight="650" fill="var(--foreground)">Regras Langdell e Seifert: NUNCA concatene texto · Tempo guiado pelo audio · Grave gritos por ULTIMO</text>
+  
+      </svg></figure>
+      <h3>Mapa das seções e conceitos-chave</h3>
+      <dl class="secoes-livro"><dt><code>11.1</code> A Regra de Ouro: NUNCA Concatene Strings!</dt><dd>Montar <code>"Você achou " + num + " " + adjetivo + " " + item</code> em código <strong>quebra em quase todo idioma fora do inglês</strong> por ordem de palavras, gênero gramatical (o/a), declinações e regras de plural (russo/polonês têm 3+ formas plurais!). Escreva frases completas parametrizadas com suporte ICU/pluralização!</dd><dt><code>11.2</code> Notas de Tradução, Cor Local e Diferenças Culturais</dt><dd>Sem nota de contexto, <code>"Fire!"</code> pode ser traduzido como "Fogo!" (incêndio) em vez de "Atire!". Anote <strong>quem fala, para quem, tom, limite de caracteres e contexto visual</strong>; trocadilhos e referências regionais precisam de <em>transcriação</em>, não tradução literal.</dd><dt><code>11.3</code> Lip-Sync, Tradutores que Jogam e QA Linguístico (LQA)</dt><dd>Falas dubladas em outros idiomas podem ficar 20–40% mais longas (estourando lip-sync e temporizadores de cutscene!). Contrate tradutores familiarizados com jogos e rode <strong>LQA dentro do jogo compilado</strong> (não só em planilhas) para capturar cortes de tela e sentido invertido.</dd></dl>
+      <h3>Arquitetura e fluxo prático</h3>
+      <pre class="esquema"><code>Errado (quebra localização):
+  msg = "You found " + adj + " " + noun;   // ordem, gênero e plural quebram em PT/DE/RU!
+
+Certo (localização segura):
+  { id: "UI_FOUND_ITEM", text: "You found {item_acc}.",
+    context: "HUD toast when picking up loot; max 36 chars; speaker: system" }</code></pre>
+      <h3>Decisões práticas de produção</h3>
+      <dl class="decisoes"><dt>Quanto espaço extra deixar na UI e nos tempos de áudio?</dt><dd>Reserve <strong>+35–40%</strong> de largura na UI e permita que o motor estenda a duração do evento de diálogo ao comprimento real do clipe de áudio localizado (nunca fixe <code>sleep(2.4s)</code> no código!).</dd></dl>
+      
+      <h3>Armadilhas clássicas em produção</h3>
+      <p>Concatenar pedaços de frase no código, enviar planilhas sem coluna de contexto/quem fala, fixar tempos de legenda/cutscene pelo áudio em inglês ou esquecer LQA no jogo rodando.</p>
+      <h3>Conexões na biblioteca</h3>
+      <div class="conexoes-livro">
+        <div><span class="trilha-rotulo">Game Programming Patterns</span><a class="chip" href="/pt/livros/padroes#type-object">Cap. 13 · Objeto de Tipo</a></div>
+        <div><span class="trilha-rotulo">Game Engine Architecture</span><a class="chip" href="/pt/livros/engine#sistemas-memoria">Cap. 5 · Inicialização, alocadores de memória, contêineres e strings</a><a class="chip" href="/pt/livros/engine#sistema-audio">Cap. 13 · Tecnologia e Arquitetura de Áudio</a></div>
+        <div><span class="trilha-rotulo">Técnicas visuais</span><a class="chip" href="/pt/t/foco">Profundidade de campo</a></div>
+        <div><span class="trilha-rotulo">Experimentos do glossário</span><a class="chip" href="/pt/glossario#perfil">Análise de desempenho</a></div>
+      </div>
+      <div class="referencia">
+        <a href="/pt/prompts#acessibilidade">Montar prompt · Contraste WCAG, legendas, remapeamento e daltonismo →</a>
+        <a href="#localizacao-armadilhas">Link deste capítulo</a>
+      </div>
+    </div>
+  </details><details id="atores-de-voz-vo" data-parte="sistemas" data-chaves="Escrevendo para Atores de Voz (VO) e Direção de Gravação Adding Magic: Writing for the Spoken Human Voice (Coray Seifert) Voz e Dublagem voz dublagem voice acting vo coray seifert palavra falada pronuncia direcao sessao tomadas II · Localização, Voz, Diálogo Intercambiável e Motores (Caps. 11–14)">
+    <summary><strong>Cap. 5 · Escrevendo para Atores de Voz (VO) e Direção de Gravação</strong> <span>Adding Magic: Writing for the Spoken Human Voice (Coray Seifert) · Cap. 12 · pp. 227–254</span></summary>
+    <div class="conceito livro-conceito">
+      <p class="livro-meta"><span class="pe g">II · Localização, Voz, Diálogo Intercambiável e Motores (Caps. 11–14)</span> <span class="pe">Voz e Dublagem</span> <span class="mu">Cap. 12 · pp. 227–254</span></p>
+      
+      <p class="intencao">Ensina como escrever para a <strong>voz humana falada</strong> (não para leitura silenciosa), proteger a garganta dos atores em sessões de combate, fornecer direção clara de contexto e extrair atuações naturais.</p>
+      <h3>Diagrama visual do conceito</h3>
+      <figure class="diagrama-svg"><svg viewBox="0 0 680 175" role="img" aria-label="Pipeline seguro de localizacao de String IDs estruturados a String Lock, VO e LQA">
+        
+  <rect x="14" y="24" width="134" height="60" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+  <text x="81" y="50" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">1. Planilha/Ink</text>
+  <text x="81" y="66" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">StringID + Context</text>
+        <line x1="148" y1="54" x2="169" y2="54" stroke="var(--link)" stroke-width="1.7"/>
+  <polygon points="174,54 167.7,57.0 167.7,51.0" fill="var(--link)"/>
+        
+  <rect x="176" y="24" width="134" height="60" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.6"/>
+  <text x="243" y="50" text-anchor="middle" font-size="12" font-weight="600" fill="var(--link)">2. String Lock</text>
+  <text x="243" y="66" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">Pos-playtest</text>
+        <line x1="310" y1="54" x2="331" y2="54" stroke="var(--link)" stroke-width="1.7"/>
+  <polygon points="336,54 329.7,57.0 329.7,51.0" fill="var(--link)"/>
+        
+  <rect x="338" y="24" width="148" height="60" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.6"/>
+  <text x="412" y="50" text-anchor="middle" font-size="12" font-weight="600" fill="var(--link)">3. Loc e Estudio</text>
+  <text x="412" y="66" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">0 concat · +40% UI</text>
+        <line x1="486" y1="54" x2="507" y2="54" stroke="var(--link)" stroke-width="1.7"/>
+  <polygon points="512,54 505.7,57.0 505.7,51.0" fill="var(--link)"/>
+        
+  <rect x="514" y="24" width="152" height="60" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+  <text x="590" y="50" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">4. LQA no Jogo</text>
+  <text x="590" y="66" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">Cortes e tempos</text>
+        
+  <rect x="14" y="102" width="652" height="54" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+  <text x="26" y="122" font-size="11.5" font-weight="650" fill="var(--foreground)">Regras Langdell e Seifert: NUNCA concatene texto · Tempo guiado pelo audio · Grave gritos por ULTIMO</text>
+  
+      </svg></figure>
+      <h3>Mapa das seções e conceitos-chave</h3>
+      <dl class="secoes-livro"><dt><code>12.1</code> Palavra Falada vs. Palavra Escrita</dt><dd>O olho lê orações longas cheias de vírgulas; o ouvido tropeça! Escreva com ritmo respirável, contrações naturais, frases curtas e evite trava-línguas e sequências repetidas de sibilantes (<code>s</code>/<code>ch</code>) perto do microfone.</dd><dt><code>12.2</code> Acomodando a Voz Humana e Consistência de Sessão</dt><dd>Agrupe gritos de esforço/morte/combate <strong>no fim da sessão</strong> (nunca no início — poupa as cordas vocais do ator!), inclua guia de pronúncia fonética para nomes fictícios e dê ao ator a <strong>ação anterior e a distância física</strong> (sussurrando perto vs. gritando a 20 m).</dd></dl>
+      <h3>Arquitetura e fluxo prático</h3>
+      <pre class="esquema"><code>Anatomia de uma Linha de Script de VO Profissional:
+  ID: CH02_ALLY_044 | Falante: MARA | Ouvinte: JOGADOR (15m, chuva forte)
+  Direção: [ofegante, urgência contida — NÃO gritar, inimigo perto]
+  Pronúncia: "Kaelen" = KAY-len
+  Fala: "Por aqui — o gerador de Kaelen não aguenta mais um minuto."</code></pre>
+      <h3>Decisões práticas de produção</h3>
+      <dl class="decisoes"><dt>Quantas tomadas gravar por linha?</dt><dd>Normalmente <strong>3 tomadas em sequência (ABC)</strong> para linhas importantes e variantes de barks — dá opções de ritmo e entonação na mixagem sem precisar chamar o ator de volta.</dd></dl>
+      
+      <h3>Armadilhas clássicas em produção</h3>
+      <p>Gravar gritos na primeira hora da sessão, omitir distância/emoção no roteiro (o ator lê neutro como locutor de rádio) ou esquecer guia fonético de nomes inventados.</p>
+      <h3>Conexões na biblioteca</h3>
+      <div class="conexoes-livro">
+        <div><span class="trilha-rotulo">Game Programming Patterns</span><a class="chip" href="/pt/livros/padroes#event-queue">Cap. 15 · Fila de Eventos</a></div>
+        <div><span class="trilha-rotulo">Game Engine Architecture</span><a class="chip" href="/pt/livros/engine#sistema-audio">Cap. 13 · Tecnologia e Arquitetura de Áudio</a></div>
+        <div><span class="trilha-rotulo">Técnicas visuais</span><a class="chip" href="/pt/t/foco">Profundidade de campo</a></div>
+        <div><span class="trilha-rotulo">Experimentos do glossário</span><a class="chip" href="/pt/glossario#pool">Reserva de objetos</a></div>
+      </div>
+      <div class="referencia">
+        <a href="/pt/prompts#dialogo-arvore">Montar prompt · Árvore de diálogo (Hub-and-Spoke), barks e critérios →</a>
+        <a href="#atores-de-voz-vo">Link deste capítulo</a>
+      </div>
+    </div>
+  </details><details id="dialogo-intercambiavel-motores" data-parte="sistemas" data-chaves="Conteúdo Intercambiável e Motores de Diálogo (Adams &amp; Bateman) Interchangeable Dialogue Content &amp; Dialogue Engines Sistemas de Diálogo dialogo intercambiavel ernest adams motores de dialogo dialogue engines chris bateman event driven triggers criterios infleccao interrupcao barks II · Localização, Voz, Diálogo Intercambiável e Motores (Caps. 11–14)">
+    <summary><strong>Cap. 6 · Conteúdo Intercambiável e Motores de Diálogo (Adams & Bateman)</strong> <span>Interchangeable Dialogue Content & Dialogue Engines · Caps. 13–14 · pp. 255–314</span></summary>
+    <div class="conceito livro-conceito">
+      <p class="livro-meta"><span class="pe g">II · Localização, Voz, Diálogo Intercambiável e Motores (Caps. 11–14)</span> <span class="pe">Sistemas de Diálogo</span> <span class="mu">Caps. 13–14 · pp. 255–314</span></p>
+      <div class="skill-strip"><span class="pe g">agentskills.io</span><code>dialogue-engines-interchangeable</code>
+    <a href="/pt/skills/dialogue-engines-interchangeable">Abrir Agent Skill →</a>
+    <a href="/skills/dialogue-engines-interchangeable/SKILL.md" data-raw>SKILL.md</a>
+    <a href="/skills/dialogue-engines-interchangeable/SKILL.md" download="dialogue-engines-interchangeable-SKILL.md" data-raw>Baixar</a></div>
+      <p class="intencao">Dois capítulos técnicos lendários: <strong>Dr. Ernest Adams</strong> sobre espaços de fala, eventos simultâneos e inflecções vocais gravadas; e <strong>Chris Bateman</strong> sobre a engenharia de <strong>Motores de Diálogo</strong> orientados a eventos e estado.</p>
+      <h3>Diagrama visual do conceito</h3>
+      <figure class="diagrama-svg"><svg viewBox="0 0 680 180" role="img" aria-label="Motor de dialogo por criterios com especificidade, exclusividade de ator e TTL">
+        
+  <rect x="14" y="22" width="160" height="120" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+  <text x="26" y="42" font-size="11.5" font-weight="650" fill="var(--foreground)">1. Evento Jogo</text>
+  <text x="26" y="59" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">event: combat_hit</text><text x="26" y="74" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">weather: rain</text><text x="26" y="89" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">hpPct: 28</text><text x="26" y="104" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">enemy: boss</text>
+        <line x1="174" y1="82" x2="197" y2="82" stroke="var(--link)" stroke-width="1.7"/>
+  <polygon points="202,82 195.7,85.0 195.7,79.0" fill="var(--link)"/>
+        
+  <rect x="204" y="22" width="220" height="120" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.5"/>
+  <text x="216" y="42" font-size="11.5" font-weight="650" fill="var(--link)">2. Pontuador Regras</text>
+  <text x="216" y="59" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Conta fatos -&gt; pontuacao</text><text x="216" y="74" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Mais especifica vence!</text><text x="216" y="89" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Pula linhas em cooldown</text><text x="216" y="104" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Descarta &gt; 1.5s TTL</text>
+        <line x1="424" y1="82" x2="447" y2="82" stroke="var(--link)" stroke-width="1.7"/>
+  <polygon points="452,82 445.7,85.0 445.7,79.0" fill="var(--link)"/>
+        
+  <rect x="454" y="22" width="212" height="120" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.5"/>
+  <text x="466" y="42" font-size="11.5" font-weight="650" fill="var(--link)">3. Arbitro de Voz</text>
+  <text x="466" y="59" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">1 linha / ator max</text><text x="466" y="74" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Historia &gt; Luta &gt; Idle</text><text x="466" y="89" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Interrompe e retoma</text><text x="466" y="104" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Marca como usada</text>
+        <text x="340" y="164" text-anchor="middle" font-size="10.5" font-family="var(--mono)" font-weight="600" fill="var(--muted-foreground)">Adams e Bateman (GW2 Caps. 13-14): zero sobreposicao, zero alerta atrasado</text>
+      </svg></figure>
+      <h3>Mapa das seções e conceitos-chave</h3>
+      <dl class="secoes-livro"><dt><code>Cap. 13.1</code> Espaço de Fala, Eventos Simultâneos e Interrupções (Ernest Adams)</dt><dd>Mapeia todos os eventos de jogo que podem falar (linha única, múltiplas opcionais, linhas longas). Define regras estritas para <strong>eventos simultâneos e interrupções</strong> (prioridade, fila curta ou cancelamento limpo — nunca duas vozes falando juntas nem comentários atrasados de 10 segundos atrás!).</dd><dt><code>Cap. 13.2</code> Inflecções Vocais e Regras de Gravação Modular</dt><dd>Ao montar frases dinâmicas (ex.: narração esportiva), a entonação muda se uma palavra está no início, meio ou fim da frase (<strong>declarativa, imperativa, interrogativa</strong>)! Para unir clipes sem "efeito Frankenstein", grave <strong>no mesmo horário, mesmo microfone, mesma distância</strong> e jamais misture sessões de anos diferentes!</dd><dt><code>Cap. 14</code> Arquitetura de Motores de Diálogo (Chris Bateman)</dt><dd>Classifica motores de diálogo: <strong>Event-Driven</strong> (gatilhos de ação direta, zonas e mudanças de estado do mundo, ex.: <em>comer pílula -&gt; comer fantasma</em>), <strong>Árvores/Hubs de Escolha</strong> e <strong>Sistemas Baseados em Regras/Critérios</strong> (pontuam o estado atual para escolher o bark mais específico e nunca repetir!).</dd></dl>
+      <h3>Arquitetura e fluxo prático</h3>
+      <pre class="esquema"><code>Motor de Diálogo Orientado a Eventos &amp; Critérios (Adams + Bateman):
+  Evento do Jogo (ex.: HP &lt; 20% + Chuva + Inimigo = Chefe)
+    ─▶ Avalia Regras &amp; Especificidade (mais critérios batendo = maior prioridade!)
+    ─▶ Checa Exclusividade do Falante + Cooldown + Fila de Interrupção
+    ─▶ Toca clipe mais específico (e marca como usado para variar na próxima!)</code></pre>
+      <h3>Decisões práticas de produção</h3>
+      <dl class="decisoes"><dt>Quando vale montar falas concatenando áudio (sports commentary)?</dt><dd>Quase só em jogos de esporte/corrida com centenas de nomes de jogadores — e mesmo lá exige gravar múltiplas inflecções (subindo/descendo/final) na mesma sessão! Em jogos narrativos, grave falas inteiras e use um motor orientado a critérios/barks.</dd></dl>
+      <h3>Tipos de Motores de Diálogo em Jogos (Bateman Cap. 14)</h3>
+  <div class="livro-tabela-wrap"><table class="livro-tabela">
+    <thead><tr><th>Tipo de Motor</th><th>Como decide a fala</th><th>Melhor uso</th><th>Cuidado crítico</th></tr></thead>
+    <tbody><tr><td>Linear / Sequencial</td><td>Lista fixa acionada por gatilhos</td><td>Walk-and-talk, tutoriais curtos</td><td>Lidar com interrupção se combate começar no meio</td></tr><tr><td>Árvore / Hub-and-Spoke</td><td>Escolha explícita do jogador + flags</td><td>RPGs, investigações, visual novels</td><td>Testar combinações de flags e rótulos honestos</td></tr><tr><td>Event-Driven / Critérios</td><td>Consulta estado do mundo e escolhe mais específico</td><td>Barks dinâmicos (Left 4 Dead, Hades, Uncharted)</td><td>Cooldown, exclusividade por ator e prioridades</td></tr></tbody>
+  </table></div>
+      <h3>Armadilhas clássicas em produção</h3>
+      <p>Deixar comentários de eventos antigos tocarem 8 segundos depois que o perigo já passou, misturar áudios com entonações/microfones diferentes ou não implementar prioridade de interrupção.</p>
+      <h3>Conexões na biblioteca</h3>
+      <div class="conexoes-livro">
+        <div><span class="trilha-rotulo">Game Programming Patterns</span><a class="chip" href="/pt/livros/padroes#event-queue">Cap. 15 · Fila de Eventos</a><a class="chip" href="/pt/livros/padroes#state">Cap. 7 · Estado e Máquinas de Estados</a><a class="chip" href="/pt/livros/padroes#type-object">Cap. 13 · Objeto de Tipo</a></div>
+        <div><span class="trilha-rotulo">Game Engine Architecture</span><a class="chip" href="/pt/livros/engine#sistema-audio">Cap. 13 · Tecnologia e Arquitetura de Áudio</a><a class="chip" href="/pt/livros/engine#gameplay-chunks">Cap. 15 · Streaming de mundos, handles, updates em fases, saves e scripting</a></div>
+        <div><span class="trilha-rotulo">Técnicas visuais</span><a class="chip" href="/pt/t/foco">Profundidade de campo</a></div>
+        <div><span class="trilha-rotulo">Experimentos do glossário</span><a class="chip" href="/pt/glossario#fsm">Máquina de estados finitos</a><a class="chip" href="/pt/glossario#pool">Reserva de objetos</a></div>
+      </div>
+      <div class="referencia">
+        <a href="/pt/prompts#dialogo-arvore">Montar prompt · Árvore de diálogo (Hub-and-Spoke), barks e critérios →</a>
+        <a href="#dialogo-intercambiavel-motores">Link deste capítulo</a>
+      </div>
+    </div>
+  </details></section><section><h2>III · MMOs, Cidades Narrativas, Formatos e A Máscara do Avatar (Caps. 15–18)</h2><details id="mmo-storytelling-cidades" data-parte="mundos" data-chaves="Narrativa em MMOs e "As Histórias que as Cidades Contam" MMO Storytelling (Bartle) &amp; The Tales Cities Tell (Dimopoulos) Mundos e Cidades mmo storytelling richard bartle phasing instancing theme park sandbox cidades narrativas dimopoulos tales cities tell urbanismo landmarks recreacao inspiracao invencao III · MMOs, Cidades Narrativas, Formatos e A Máscara do Avatar (Caps. 15–18)">
+    <summary><strong>Cap. 7 · Narrativa em MMOs e "As Histórias que as Cidades Contam"</strong> <span>MMO Storytelling (Bartle) & The Tales Cities Tell (Dimopoulos) · Caps. 15–16 · pp. 315–364</span></summary>
+    <div class="conceito livro-conceito">
+      <p class="livro-meta"><span class="pe g">III · MMOs, Cidades Narrativas, Formatos e A Máscara do Avatar (Caps. 15–18)</span> <span class="pe">Mundos e Cidades</span> <span class="mu">Caps. 15–16 · pp. 315–364</span></p>
+      <div class="skill-strip"><span class="pe g">agentskills.io</span><code>environmental-storytelling-cities</code>
+    <a href="/pt/skills/environmental-storytelling-cities">Abrir Agent Skill →</a>
+    <a href="/skills/environmental-storytelling-cities/SKILL.md" data-raw>SKILL.md</a>
+    <a href="/skills/environmental-storytelling-cities/SKILL.md" download="environmental-storytelling-cities-SKILL.md" data-raw>Baixar</a></div>
+      <p class="intencao">Une <strong>Dr. Richard Bartle</strong> (co-criador dos MUDs) sobre narrativa em mundos persistentes/MMOs (<strong>Phasing vs. Instancing</strong>, Theme Park vs. Sandbox) e <strong>Dr. Konstantinos Dimopoulos</strong> (<em>Virtual Cities</em>) sobre <strong>urbanismo e narrativa ambiental em cidades de jogos</strong>!</p>
+      <h3>Diagrama visual do conceito</h3>
+      <figure class="diagrama-svg"><svg viewBox="0 0 680 180" role="img" aria-label="Tres camadas de narrativa urbana ambiental de marcos no horizonte a micro detalhes">
+        
+  <rect x="14" y="18" width="204" height="144" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.5"/>
+  <text x="26" y="38" font-size="11.5" font-weight="650" fill="var(--link)">Macro · Visao Urbana</text>
+  <text x="26" y="55" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Onde? Quando? Escala?</text><text x="26" y="70" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Recriacao/Insp./Inv.</text><text x="26" y="85" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Marcos altos no ceu</text><text x="26" y="100" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Visadas = Migalhas</text>
+        <line x1="218" y1="90" x2="239" y2="90" stroke="var(--link)" stroke-width="1.7"/>
+  <polygon points="244,90 237.7,93.0 237.7,87.0" fill="var(--link)"/>
+        
+  <rect x="246" y="18" width="204" height="144" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+  <text x="258" y="38" font-size="11.5" font-weight="650" fill="var(--foreground)">Meso · Bairros</text>
+  <text x="258" y="55" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Altura e telhados</text><text x="258" y="70" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Fachadas por epoca</text><text x="258" y="85" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Verde e largura</text><text x="258" y="100" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Passa teste sem HUD!</text>
+        <line x1="450" y1="90" x2="471" y2="90" stroke="var(--link)" stroke-width="1.7"/>
+  <polygon points="476,90 469.7,93.0 469.7,87.0" fill="var(--link)"/>
+        
+  <rect x="478" y="18" width="188" height="144" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.5"/>
+  <text x="490" y="38" font-size="11.5" font-weight="650" fill="var(--link)">Micro · Vinhetas</text>
+  <text x="490" y="55" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Objetos deixados</text><text x="490" y="70" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Desgaste e decals</text><text x="490" y="85" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Placas e janelas</text><text x="490" y="100" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">0 caixas de texto</text>
+      </svg></figure>
+      <h3>Mapa das seções e conceitos-chave</h3>
+      <dl class="secoes-livro"><dt><code>Cap. 15</code> Narrativa em MMOs (Dr. Richard A. Bartle)</dt><dd>Analisa a matriz <strong>Theme Park vs. Sandbox</strong> nos níveis estratégico e tático, o desafio da <strong>infinidade (endlessness)</strong> e das <em>daily quests</em>, e os dois mecanismos de mudança de mundo para milhares de jogadores simultâneos: <strong>Instancing</strong> (cópia privada para o grupo) vs. <strong>Phasing</strong> (o mesmo espaço aberto muda visualmente conforme o progresso individual do jogador!).</dd><dt><code>Cap. 16.1</code> As Histórias que as Cidades Contam (Dr. Konstantinos Dimopoulos)</dt><dd>Três abordagens de design urbano em jogos: <strong>Recriação</strong> (fidelidade a uma cidade real), <strong>Inspiração</strong> (combinar elementos reais em nova geografia) e <strong>Invenção</strong> (urbanismo fantástico coerente). Responda sempre às 3 perguntas de abertura: <em>Onde fica? Quando ocorre? Qual o tamanho?</em></dd><dt><code>Cap. 16.2</code> Regras Práticas para Grandes Cidades em Jogos</dt><dd>Uma cidade narrativa precisa de <strong>visão guia clara</strong>, <strong>estrutura urbana legível</strong> (marcos verticais/landmarks, bairros distintos com identidade visual/arquitetônica própria, eixos de circulação, zonas de transição) para que a própria arquitetura conte a história econômica e social do lugar — sem uma única linha de texto!</dd></dl>
+      <h3>Arquitetura e fluxo prático</h3>
+      <pre class="esquema"><code>Arquitetura Narrativa de uma Cidade em Jogos (Dimopoulos Cap. 16):
+  1. 3 Perguntas: Onde? · Quando? · Qual escala?
+  2. Abordagem:   Recriação  |  Inspiração  |  Invenção
+  3. Legibilidade Urbana: Marcos (Landmarks) + Bairros Distintos + Eixos + História nas Fachadas</code></pre>
+      <h3>Decisões práticas de produção</h3>
+      <dl class="decisoes"><dt>Instancing vs. Phasing em mundos compartilhados?</dt><dd>Use <strong>Instancing</strong> para clímax dramáticos privados sem estranhos pulando na tela; use <strong>Phasing</strong> para fazer uma cidade parecer reagir permanentemente às escolhas do jogador (cuidado para não separar amigos em fases diferentes!).</dd><dt>Como fazer uma cidade contar história só pela arquitetura?</dt><dd>Contraste bairros por altura, densidade, materiais, desgaste, vegetação e iluminação — cada quarteirão deve revelar quem mora ali, qual época o construiu e o que aconteceu recentemente.</dd></dl>
+      <h3>Três Abordagens para Cidades em Jogos (Dimopoulos Cap. 16)</h3>
+  <div class="livro-tabela-wrap"><table class="livro-tabela">
+    <thead><tr><th>Abordagem</th><th>Fidelidade</th><th>Força narrativa</th><th>Cuidado principal</th></tr></thead>
+    <tbody><tr><td>Recriação</td><td>Mapa/fachadas reais</td><td>Autenticidade histórica e pertencimento</td><td>Escala real pode gerar deslocamentos vazios</td></tr><tr><td>Inspiração</td><td>Essência + síntese espacial</td><td>Condensa marcos icônicos sem tédio</td><td>Manter coerência de materiais e clima</td></tr><tr><td>Invenção</td><td>Original / fantástica</td><td>Expressão máxima do tema/mecânica</td><td>Sem lógica urbana (água, comida, vias) parece cenário falso</td></tr></tbody>
+  </table></div>
+      <h3>Armadilhas clássicas em produção</h3>
+      <p>Construir cidades onde todos os quarteirões parecem cópias sem identidade ou marcos de orientação, ou quebrar a imersão de um MMO colocando 40 jogadores na fila esperando o mesmo "chefe único" renascer.</p>
+      <h3>Conexões na biblioteca</h3>
+      <div class="conexoes-livro">
+        <div><span class="trilha-rotulo">Game Programming Patterns</span><a class="chip" href="/pt/livros/padroes#type-object">Cap. 13 · Objeto de Tipo</a><a class="chip" href="/pt/livros/padroes#flyweight">Cap. 3 · Peso-mosca</a></div>
+        <div><span class="trilha-rotulo">Game Engine Architecture</span><a class="chip" href="/pt/livros/engine#anatomia-mundo">Cap. 14 · Anatomia do mundo, editores e motores orientados a dados</a><a class="chip" href="/pt/livros/engine#gameplay-chunks">Cap. 15 · Streaming de mundos, handles, updates em fases, saves e scripting</a></div>
+        <div><span class="trilha-rotulo">Técnicas visuais</span><a class="chip" href="/pt/t/gramatica">Gramática de formas</a><a class="chip" href="/pt/t/variacao">Cor por peça</a><a class="chip" href="/pt/t/lod">Níveis de detalhe</a><a class="chip" href="/pt/t/decal">Adesivos</a></div>
+        <div><span class="trilha-rotulo">Experimentos do glossário</span><a class="chip" href="/pt/glossario#streaming">Carregamento sob demanda</a><a class="chip" href="/pt/glossario#navmesh">Malha de navegação</a></div>
+      </div>
+      <div class="referencia">
+        <a href="/pt/prompts#narrativa-ambiente">Montar prompt · Narrativa ambiental e história contada pelo cenário →</a>
+        <a href="#mmo-storytelling-cidades">Link deste capítulo</a>
+      </div>
+    </div>
+  </details><details id="formatos-roteiro-interativo" data-parte="mundos" data-chaves="Formatos de Roteiro Interativo (Roteiro, Fluxograma, Planilha e Pseudo-Código) Interactive Script Formats (Wendy Despain) Ferramentas e Formatos formatos roteiro interativo wendy despain screenplay flowchart spreadsheet planilha csv pseudo codigo ink yarn string id III · MMOs, Cidades Narrativas, Formatos e A Máscara do Avatar (Caps. 15–18)">
+    <summary><strong>Cap. 8 · Formatos de Roteiro Interativo (Roteiro, Fluxograma, Planilha e Pseudo-Código)</strong> <span>Interactive Script Formats (Wendy Despain) · Cap. 17 · pp. 365–378</span></summary>
+    <div class="conceito livro-conceito">
+      <p class="livro-meta"><span class="pe g">III · MMOs, Cidades Narrativas, Formatos e A Máscara do Avatar (Caps. 15–18)</span> <span class="pe">Ferramentas e Formatos</span> <span class="mu">Cap. 17 · pp. 365–378</span></p>
+      
+      <p class="intencao">O guia definitivo de <strong>Wendy Despain</strong> sobre os 4 formatos usados na indústria para escrever e importar texto no motor do jogo — com prós, contras e tokens condicionais seguros.</p>
+      <h3>Diagrama visual do conceito</h3>
+      <figure class="diagrama-svg"><svg viewBox="0 0 680 175" role="img" aria-label="Pipeline seguro de localizacao de String IDs estruturados a String Lock, VO e LQA">
+        
+  <rect x="14" y="24" width="134" height="60" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+  <text x="81" y="50" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">1. Planilha/Ink</text>
+  <text x="81" y="66" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">StringID + Context</text>
+        <line x1="148" y1="54" x2="169" y2="54" stroke="var(--link)" stroke-width="1.7"/>
+  <polygon points="174,54 167.7,57.0 167.7,51.0" fill="var(--link)"/>
+        
+  <rect x="176" y="24" width="134" height="60" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.6"/>
+  <text x="243" y="50" text-anchor="middle" font-size="12" font-weight="600" fill="var(--link)">2. String Lock</text>
+  <text x="243" y="66" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">Pos-playtest</text>
+        <line x1="310" y1="54" x2="331" y2="54" stroke="var(--link)" stroke-width="1.7"/>
+  <polygon points="336,54 329.7,57.0 329.7,51.0" fill="var(--link)"/>
+        
+  <rect x="338" y="24" width="148" height="60" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.6"/>
+  <text x="412" y="50" text-anchor="middle" font-size="12" font-weight="600" fill="var(--link)">3. Loc e Estudio</text>
+  <text x="412" y="66" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">0 concat · +40% UI</text>
+        <line x1="486" y1="54" x2="507" y2="54" stroke="var(--link)" stroke-width="1.7"/>
+  <polygon points="512,54 505.7,57.0 505.7,51.0" fill="var(--link)"/>
+        
+  <rect x="514" y="24" width="152" height="60" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+  <text x="590" y="50" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">4. LQA no Jogo</text>
+  <text x="590" y="66" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">Cortes e tempos</text>
+        
+  <rect x="14" y="102" width="652" height="54" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+  <text x="26" y="122" font-size="11.5" font-weight="650" fill="var(--foreground)">Regras Langdell e Seifert: NUNCA concatene texto · Tempo guiado pelo audio · Grave gritos por ULTIMO</text>
+  
+      </svg></figure>
+      <h3>Mapa das seções e conceitos-chave</h3>
+      <dl class="secoes-livro"><dt><code>17.1</code> Formato Roteiro (Screenplay) e Fluxogramas (Flowcharts)</dt><dd><strong>Screenplay</strong> (Final Draft, FadeIn, Celtx) é ótimo para humanos lerem cutscenes lineares, mas péssimo para importar em motores. <strong>Fluxogramas/Grafos</strong> (Twine, Articy, Yarn) dão mapa visual imediato de ramificações e gargalos!</dd><dt><code>17.2</code> Planilhas (Spreadsheets) e Scripts Pseudo-Codificados</dt><dd><strong>Planilhas</strong> (CSV/JSON com <code>StringID</code>, <code>Speaker</code>, <code>Line</code>, <code>Context</code>, <code>Condition</code>, <code>MaxChars</code>, <code>AudioFile</code>) são o padrão real de produção para localizar, gravar VO e importar direto no motor! <strong>Pseudo-código / tokens</strong> (<code>{LoveInterest:Princesa|Príncipe}</code>) exigem cuidado extremo com gênero e concordância na localização!</dd></dl>
+      <h3>Arquitetura e fluxo prático</h3>
+      <pre class="esquema"><code>Esquema de Planilha / JSON Pronto para Engine &amp; LLM:
+  | StringID      | Speaker | Condition       | MaxCh | Context / VO Dir      | Text (EN) |
+  | Q04_GUARD_01  | GUARD   | rep_city &gt;= 2   | 64    | Gate, friendly nod    | Go ahead. |</code></pre>
+      <h3>Decisões práticas de produção</h3>
+      <dl class="decisoes"><dt>Qual formato escolher para um projeto indie/AI?</dt><dd>Use <strong>Yarn Spinner / Ink</strong> (ou JSON/CSV estruturado com <code>StringID</code> + <code>Condition</code> + <code>Context</code>) em vez de documentos Word: valida links quebrados no build, exporta fácil para localização e é 100% legível por engenheiros e LLMs!</dd></dl>
+      <h3>Os 4 Formatos de Roteiro Interativo (Despain Cap. 17)</h3>
+  <div class="livro-tabela-wrap"><table class="livro-tabela">
+    <thead><tr><th>Formato</th><th>Leitura humana</th><th>Importação no motor</th><th>Melhor aplicação</th></tr></thead>
+    <tbody><tr><td>Screenplay</td><td>Excelente</td><td>Difícil (manual)</td><td>Cutscenes lineares e leituras dramáticas</td></tr><tr><td>Fluxograma / Grafo</td><td>Ótima para estrutura</td><td>Boa (Ink, Yarn, Articy)</td><td>Diálogos ramificados, hubs e quests</td></tr><tr><td>Planilha / CSV</td><td>Funcional (tabular)</td><td>Excelente (automática)</td><td>Barks, localização, VO e bases grandes</td></tr><tr><td>Pseudo-Código / Tokens</td><td>Técnica</td><td>Direta no motor</td><td>Variações dinâmicas (cuidado c/ localização!)</td></tr></tbody>
+  </table></div>
+      <h3>Armadilhas clássicas em produção</h3>
+      <p>Escrever milhares de falas em arquivos <code>.docx</code> sem IDs estáveis (causando retrabalho manual na engine e na localização) ou abusar de substituição de pronomes <code>{he/she}</code> que quebra em idiomas flexionados.</p>
+      <h3>Conexões na biblioteca</h3>
+      <div class="conexoes-livro">
+        <div><span class="trilha-rotulo">Game Programming Patterns</span><a class="chip" href="/pt/livros/padroes#bytecode">Cap. 11 · Bytecode (Máquina Virtual)</a><a class="chip" href="/pt/livros/padroes#type-object">Cap. 13 · Objeto de Tipo</a></div>
+        <div><span class="trilha-rotulo">Game Engine Architecture</span><a class="chip" href="/pt/livros/engine#sistemas-memoria">Cap. 5 · Inicialização, alocadores de memória, contêineres e strings</a><a class="chip" href="/pt/livros/engine#gameplay-chunks">Cap. 15 · Streaming de mundos, handles, updates em fases, saves e scripting</a></div>
+        <div><span class="trilha-rotulo">Técnicas visuais</span><a class="chip" href="/pt/t/foco">Profundidade de campo</a></div>
+        <div><span class="trilha-rotulo">Experimentos do glossário</span><a class="chip" href="/pt/glossario#fsm">Máquina de estados finitos</a></div>
+      </div>
+      <div class="referencia">
+        <a href="/pt/prompts#dialogo-arvore">Montar prompt · Árvore de diálogo (Hub-and-Spoke), barks e critérios →</a>
+        <a href="#formatos-roteiro-interativo">Link deste capítulo</a>
+      </div>
+    </div>
+  </details><details id="avatar-mascara-contratos-jogo" data-parte="mundos" data-chaves="O Avatar, a Máscara do Jogador e os Contratos de Jogo The Avatar, the Player’s Mask &amp; Play Contracts (Chris Bateman) Identidade e Contrato avatar mascara jogador play contract contrato de jogo chris bateman witness mischief maker temas identidade III · MMOs, Cidades Narrativas, Formatos e A Máscara do Avatar (Caps. 15–18)">
+    <summary><strong>Cap. 9 · O Avatar, a Máscara do Jogador e os Contratos de Jogo</strong> <span>The Avatar, the Player’s Mask & Play Contracts (Chris Bateman) · Cap. 18 · pp. 379–400</span></summary>
+    <div class="conceito livro-conceito">
+      <p class="livro-meta"><span class="pe g">III · MMOs, Cidades Narrativas, Formatos e A Máscara do Avatar (Caps. 15–18)</span> <span class="pe">Identidade e Contrato</span> <span class="mu">Cap. 18 · pp. 379–400</span></p>
+      <div class="skill-strip"><span class="pe g">agentskills.io</span><code>game-characters-player-mask</code>
+    <a href="/pt/skills/game-characters-player-mask">Abrir Agent Skill →</a>
+    <a href="/skills/game-characters-player-mask/SKILL.md" data-raw>SKILL.md</a>
+    <a href="/skills/game-characters-player-mask/SKILL.md" download="game-characters-player-mask-SKILL.md" data-raw>Baixar</a></div>
+      <p class="intencao">Fecha a 2ª edição com a teoria de <strong>Chris Bateman</strong> sobre o <strong>Contrato de Jogo (Play Contract)</strong> entre criador e jogador — explicando as 8 formas distintas pelas quais o avatar funciona como "máscara" interativa.</p>
+      <h3>Diagrama visual do conceito</h3>
+      <figure class="diagrama-svg"><svg viewBox="0 0 680 180" role="img" aria-label="Espectro de Contrato de Jogo de Bateman junto ao modelo Mascara e Falha de Glassner">
+        
+  <rect x="14" y="18" width="324" height="144" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.5"/>
+  <text x="26" y="38" font-size="11.5" font-weight="650" fill="var(--link)">Contrato de Jogo (Bateman Cap. 18)</text>
+  <text x="26" y="55" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">1. Alternancia (Cutscene &lt;-&gt; Jogo)</text><text x="26" y="70" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">2. Escolhas Curadas (Arvores RPG)</text><text x="26" y="85" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">3. Apenas Mascara (Avatar Silencioso)</text><text x="26" y="100" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">4. Nosso Mundo, Sua Historia</text><text x="26" y="115" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Regra: NUNCA quebre o contrato!</text>
+        
+  <rect x="356" y="18" width="310" height="144" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+  <text x="368" y="38" font-size="11.5" font-weight="650" fill="var(--foreground)">Personagem 3 Camadas (Glassner)</text>
+  <text x="368" y="55" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Mascara Publica &lt;-&gt; Falha Interna</text><text x="368" y="70" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Meta ativa gera escolhas sob pressao</text><text x="368" y="85" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Teste Voz: cubra nomes -&gt; reconhecivel</text><text x="368" y="100" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">NPC ajuda — NUNCA rouba o climax!</text>
+      </svg></figure>
+      <h3>Mapa das seções e conceitos-chave</h3>
+      <dl class="secoes-livro"><dt><code>18.1</code> Brincando de Bonecas: o Avatar como Máscara</dt><dd>Diferente do cinema (onde assistimos de fora), em jogos vestimos uma <strong>máscara</strong> (o avatar): somos ao mesmo tempo nós mesmos e o personagem. Quebrar o contrato implícito sobre quem está no comando causa alienação imediata!</dd><dt><code>18.2</code> Os Contratos de Jogo (Play Contracts)</dt><dd>Cataloga os contratos reais: (1) <strong>Apenas uma Máscara</strong> (avatar silencioso, projeção pura), (2) <strong>Alternância de Turnos</strong> (<em>Player and Developer Take Turns</em> — gameplay + cutscene), (3) <strong>Você Escolhe das Nossas Opções</strong> (RPG ramificado), (4) <strong>Nosso Mundo, Sua História</strong> (sandbox sistêmico), (5) <strong>Seu Mundo, Nossas Regras</strong> (criação/construtor), (6) <strong>Avatar como Travesso</strong> (<em>Mischief Maker</em> — <em>Untitled Goose Game</em>), (7) <strong>Avatar como Testemunha</strong> e (8) <strong>Avatar como Convite</strong>.</dd></dl>
+      <h3>Arquitetura e fluxo prático</h3>
+      <pre class="esquema"><code>Espectro do Contrato de Jogo (Bateman Cap. 18):
+  [ Controle do Autor ] ◀────────────────────────────────────▶ [ Controle do Jogador ]
+  Alternância (Cutscene) · Escolhas Curadas · Máscara Pura · Nosso Mundo, Sua História</code></pre>
+      <h3>Decisões práticas de produção</h3>
+      <dl class="decisoes"><dt>Por que definir o Play Contract cedo evita frustração?</dt><dd>Jogadores aceitam qualquer contrato — desde que seja <strong>honesto e consistente</strong>! Prometer "Nosso Mundo, Sua História" e depois forçar o herói a cometer uma traição numa cutscene viola o contrato e quebra confiança.</dd></dl>
+      
+      <h3>Armadilhas clássicas em produção</h3>
+      <p>Misturar contratos contraditórios sem avisar (dar total liberdade de personalidade durante 10 horas e depois forçar uma atitude contrária ao jogador numa cutscene obrigatória).</p>
+      <h3>Conexões na biblioteca</h3>
+      <div class="conexoes-livro">
+        <div><span class="trilha-rotulo">Game Programming Patterns</span><a class="chip" href="/pt/livros/padroes#state">Cap. 7 · Estado e Máquinas de Estados</a></div>
+        <div><span class="trilha-rotulo">Game Engine Architecture</span><a class="chip" href="/pt/livros/engine#alem-do-motor">Cap. 16 · Câmeras, mecânicas, IA e rede multiplayer</a></div>
+        <div><span class="trilha-rotulo">Técnicas visuais</span><a class="chip" href="/pt/t/foco">Profundidade de campo</a></div>
+        <div><span class="trilha-rotulo">Experimentos do glossário</span><a class="chip" href="/pt/glossario#fsm">Máquina de estados finitos</a></div>
+      </div>
+      <div class="referencia">
+        <a href="/pt/prompts#narrativa-ambiente">Montar prompt · Narrativa ambiental e história contada pelo cenário →</a>
+        <a href="#avatar-mascara-contratos-jogo">Link deste capítulo</a>
+      </div>
+    </div>
+  </details></section>
+    </div>
+  </div>
+<footer class="mu"><p>Acesso para LLMs e Agentes: <a href="/llms.txt" data-raw>llms.txt</a> · <a href="/livros/escrita.md" data-raw>Markdown puro</a> · <a href="/pt/skills">60 Agent Skills (agentskills.io)</a>.</p></footer>
+</main>
+<script src="/comum.js"></script><script type="module" src="/livros-busca.js"></script><script type="module" src="/paleta.js"></script></body></html>

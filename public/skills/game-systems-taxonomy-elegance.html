@@ -1,0 +1,314 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Interactive Taxonomy, Core Mechanism &amp; Rule Elegance · Agent Skill · Game Development Library</title>
+<meta name="description" content="Classify what you are building accurately (Toy/Sandbox vs. Puzzle vs. Contest vs. Ambiguous Strategy Game), anchor every rule around one Core Mechanism, and maximize Elegance (Emergent Depth / Inherent Complexity). Use when scoping a game concept, cutting feature bloat, or diagnosing why a complex game still feels shallow."><link rel="canonical" href="https://tecnicas-visuais-jogos.vercel.app/skills/game-systems-taxonomy-elegance"><link rel="alternate" hreflang="en" href="https://tecnicas-visuais-jogos.vercel.app/skills/game-systems-taxonomy-elegance"><link rel="alternate" hreflang="pt-BR" href="https://tecnicas-visuais-jogos.vercel.app/pt/skills/game-systems-taxonomy-elegance"><link rel="alternate" hreflang="x-default" href="https://tecnicas-visuais-jogos.vercel.app/skills/game-systems-taxonomy-elegance">
+<link rel="alternate" type="text/markdown" href="https://tecnicas-visuais-jogos.vercel.app/skills/game-systems-taxonomy-elegance/SKILL.md">
+<meta property="og:title" content="Interactive Taxonomy, Core Mechanism &amp; Rule Elegance · Agent Skill · Game Development Library"><meta property="og:description" content="Classify what you are building accurately (Toy/Sandbox vs. Puzzle vs. Contest vs. Ambiguous Strategy Game), anchor every rule around one Core Mechanism, and maximize Elegance (Emergent Depth / Inherent Complexity). Use when scoping a game concept, cutting feature bloat, or diagnosing why a complex game still feels shallow."><meta property="og:image" content="https://tecnicas-visuais-jogos.vercel.app/og.jpg"><meta property="og:url" content="https://tecnicas-visuais-jogos.vercel.app/skills/game-systems-taxonomy-elegance"><meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
+<style>
+:root{color-scheme:light dark;--background:#fff;--foreground:#171717;--muted-foreground:#5f6368;--border:#dcdee1;--secondary:#eff1f3;--secondary-foreground:#171717;--accent:#e0e4e8;--accent-foreground:#171717;--primary:#171717;--primary-foreground:#fff;--ring:#2563eb;--radius:10px}
+@media(prefers-color-scheme:dark){:root{--background:#131517;--foreground:#eceef0;--muted-foreground:#a2a8ae;--border:#2f3438;--secondary:#24282c;--secondary-foreground:#eceef0;--accent:#343a40;--accent-foreground:#fff;--primary:#eceef0;--primary-foreground:#131517;--ring:#7aa7ff}}
+main{max-width:1160px;margin:0 auto;padding:28px 18px 56px}h1{font-size:clamp(26px,6vw,38px);line-height:1.12;margin:0 0 26px;letter-spacing:-.02em;text-wrap:balance}footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--border)}
+*{box-sizing:border-box}html,body{margin:0}body{background:var(--background,#fff);color:var(--foreground,#171717);font:15px/1.45 var(--font-sans,system-ui,sans-serif)}
+h2{font-size:19px;margin:34px 0 10px;line-height:1.25}h2:first-child{margin-top:0}p{margin:0 0 12px}.mu{color:var(--muted-foreground,#666)}
+a{color:inherit;text-underline-offset:3px;text-decoration-color:var(--muted-foreground,#888)}
+table{width:100%;border-collapse:collapse}th{text-align:left;font-size:13px;font-weight:600;color:var(--muted-foreground,#666);padding:6px 12px 6px 0;border-bottom:1px solid var(--border,#ddd)}td{padding:10px 12px 10px 0;border-bottom:1px solid var(--border,#ddd);vertical-align:top}td:first-child{font-weight:600}
+.chip{display:inline-block;margin:0 5px 5px 0;padding:3px 9px;border-radius:7px;background:var(--secondary,#f0f0f0);color:var(--secondary-foreground,#171717);text-decoration:none;font-size:13.5px;font-weight:500}.chip:hover{background:var(--accent,#e5e5e5);color:var(--accent-foreground,#171717)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:26px 20px}.card{min-width:0;scroll-margin-top:12px}.card:target h3{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.mais{display:inline-block;margin-top:9px;font-weight:600;font-size:14.5px}h3 a{text-decoration:none}h3 a:hover{text-decoration:underline}.im{display:block;position:relative;border-radius:var(--radius,10px);overflow:hidden;aspect-ratio:12/5}.im img{width:100%;height:100%;display:block;object-fit:cover}.im span{position:absolute;bottom:6px;background:rgba(0,0,0,.72);color:#fff;font-size:12px;padding:1px 7px;border-radius:5px}.im .a{left:6px}.im .b{left:calc(50% + 6px)}
+.hd{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:9px 0 5px}h3{font-size:16px;margin:0;line-height:1.3}h3 small{display:block;font-weight:400;font-size:13px;color:var(--muted-foreground,#666)}
+.pe{flex:none;font-size:12.5px;font-weight:600;padding:2px 8px;border-radius:6px}.g{background:#d5efdc;color:#11512a}.y{background:#fbe9b5;color:#5f4300}.r{background:#f9d3cd;color:#7a1c10}
+dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14px}dt{color:var(--muted-foreground,#666)}dd{margin:0}
+@media(max-width:560px){.st thead{display:none}.st tr{display:block;padding:10px 0;border-bottom:1px solid var(--border,#ddd)}.st td{display:block;border:0;padding:0 0 5px}.st td[data-l]:before{content:attr(data-l) ": ";color:var(--muted-foreground,#666);font-size:13px}}
+.atalhos{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px;font-weight:600;flex-wrap:wrap}
+#cenas{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+#cenas a{text-decoration:none;display:block;line-height:1.25}
+#cenas a:hover strong{text-decoration:underline}
+#cenas img{width:100%;aspect-ratio:6/5;object-fit:cover;height:auto;display:block;border-radius:var(--radius)}
+#cenas strong{display:block;margin:9px 0 4px;text-wrap:balance}
+#cenas .mu,.etapas .mu{font-size:13px}
+#tecnicas{scroll-margin-top:18px}
+.busca{width:min(100%,520px);font:inherit;padding:11px 12px;border:1px solid var(--border);border-radius:8px;color:inherit;background:var(--background);margin:0 0 12px}
+[hidden]{display:none!important}
+.cena{max-width:924px;font-size:16px;line-height:1.48}
+.cena h1{margin-bottom:12px}
+.cena>p{max-width:660px}
+.cena>p.mu{font-size:14px}
+.etapas{padding:0;margin:24px 0 40px;list-style:none;border-bottom:1px solid var(--border)}
+.etapas li{display:grid;grid-template-columns:minmax(0,44%) minmax(0,1fr);gap:28px;align-items:center;padding:24px 0;scroll-margin-top:12px;border-top:1px solid var(--border)}
+.etapas li:target h2{text-decoration:underline;text-underline-offset:4px}
+.etapas h2{margin:4px 0 6px;font-size:21px}
+.etapas p{margin:0 0 6px}
+.etapas .link{font-size:15px;margin-right:15px;padding:6px 0;display:inline-block;font-weight:600}
+@media(max-width:700px){
+  #cenas{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}
+  #cenas a:last-child{grid-column:span 2;display:grid;grid-template-columns:calc(50% - 6px) 1fr;gap:4px 12px}
+  #cenas a:last-child img{grid-row:span 2;aspect-ratio:1.8;height:100%}
+  #cenas a:last-child strong{align-self:end;margin-top:0}
+  #cenas img{aspect-ratio:1.56;height:auto}
+  .etapas li{grid-template-columns:1fr;gap:12px}
+  .cena{padding-top:20px}
+}
+
+</style><link rel="stylesheet" href="/guia.css"><script src="/tema.js"></script><link rel="stylesheet" href="/biblioteca.css"></head><body><main class="livros-hub skill-pagina">
+<nav class="principal" aria-label="Main">
+  <a href="/" class="marca-site"><svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true">
+  <path fill="#93c5fd" d="M2 12 20 2l18 10-18 10z"/><path fill="#2563eb" d="M2 15l16.5 9v14L2 29Z"/>
+  <path fill="#3b82f6" d="m38 15-16.5 9v14L38 29Z"/><path fill="#172554" d="m10 12 10-5 10 5-10 5Z"/></svg>
+  <span>Game Development Library</span></a>
+  <button type="button" aria-label="Menu" aria-controls="menu" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  <div id="menu">
+    <button type="button" class="ir-rapido" data-paleta aria-label="Quick jump across the library (Cmd+K)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M10 3a7 7 0 1 0 0 14 7 7 0 0 0 0-14Zm5 12 6 6"/></svg><span>Quick jump</span><kbd aria-hidden="true">⌘K</kbd></button>
+    <span class="nav-grupo">Diagnose</span><a href="/" data-page="explore" data-titulo="Game dev workbench"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM16 8l-2.5 5.5L8 16l2.5-5.5Z"/></svg><span class="nav-txt">Explore</span></a><a href="/orcamento" data-page="budget" data-titulo="Frame Budget"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M4 19h16M7 16V9m5 7V5m5 11v-4"/></svg><span class="nav-txt">Frame Budget</span><span class="nav-cnt">16ms</span></a><span class="nav-grupo">Visual & Labs</span><a href="/#visual" data-page="visual" data-titulo="Visual techniques"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M3 5h18v14H3zM3 16l6-6 5 5 3-3 4 4M16 8h.01"/></svg><span class="nav-txt">Visual techniques</span><span class="nav-cnt">59</span></a><a href="/#laboratorio" data-page="lab" data-titulo="Lab"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M9 3h6M10 3v6L4 19q-1 2 1 2h14q2 0 1-2L14 9V3M8 14h8"/></svg><span class="nav-txt">Lab</span><span class="nav-cnt">65</span></a><a href="/#cenas" data-page="scenes" data-titulo="Scenes"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M3 5h18v15H3zM3 10h18M10 5l-4 5M17 5l-4 5"/></svg><span class="nav-txt">Scenes</span><span class="nav-cnt">5</span></a><a href="/glossario" data-page="glossary" data-titulo="Glossary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M4 4h16v16H4zM8 9h8M8 13h5"/></svg><span class="nav-txt">Glossary</span><span class="nav-cnt">61</span></a><span class="nav-grupo">Books & Principles</span><a href="/livros" data-page="books" data-titulo="Books"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M3 4q6-1 9 2 3-3 9-2v15q-6-1-9 2-3-3-9-2zM12 6v15"/></svg><span class="nav-txt">Books</span><span class="nav-cnt">9</span></a><a href="/design" data-page="design" data-titulo="Game Design"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 7h14l3 11-2 1-4-4H8l-4 4-2-1zM7 10v4m-2-2h4m7-1h.01M18 13h.01"/></svg><span class="nav-txt">Game Design</span><span class="nav-cnt">31</span></a><a href="/#engenharia" data-page="engineering" data-titulo="Game engineering"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M7 7l-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"/></svg><span class="nav-txt">Game engineering</span><span class="nav-cnt">61</span></a><span class="nav-grupo">AI & Agents</span><a href="/skills" data-page="skills" data-titulo="Skills" aria-current="page"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M12 3l2.5 5 5.5.8-4 3.9.9 5.5L12 15.6 7.1 18.2l.9-5.5-4-3.9 5.5-.8Z"/></svg><span class="nav-txt">Skills</span><span class="nav-cnt">60</span></a><a href="/prompts" data-page="prompts" data-titulo="Prompts"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 6l6 6-6 6m8 0h7"/></svg><span class="nav-txt">Prompts</span><span class="nav-cnt">24</span></a>
+  </div>
+<a class="idioma" data-idioma="pt" href="/pt/skills/game-systems-taxonomy-elegance" hreflang="pt-BR" title="Ver em português" aria-label="PT, ver em português" lang="pt-BR">PT</a>
+<button type="button" data-tema aria-label="Use light theme" title="Use light theme">
+  <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+    <g><circle cx="12" cy="12" r="4"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/></g>
+    <path d="M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12Z"/>
+  </svg></button>
+</nav>
+
+  <nav class="voltar"><a class="topo" data-volta href="/skills">← All 60 Agent Skills</a><a class="topo" href="/livros/teoria#mecanismo-central-elegancia">Open book chapter →</a></nav>
+  <p class="livro-meta">
+    <span class="pe g">agentskills.io · MIT</span>
+    
+    <span class="pe">Game Design Theory · Ch. 2</span>
+    <span class="pe">Game Design Theory & Balance</span>
+    <span class="mu">Ch. 2 · pp. 40-55</span>
+  </p>
+  <h1>Interactive Taxonomy, Core Mechanism &amp; Rule Elegance</h1>
+  <p class="skill-slug-lg"><code>skills/game-systems-taxonomy-elegance/SKILL.md</code></p>
+  <nav class="barra-mestria" aria-label="Learning and implementation path">
+    <a class="mestria-passo" href="/livros/teoria#mecanismo-central-elegancia"><span class="m-num">1</span>Book: GDT Ch. 2</a>
+    <a class="mestria-passo" href="/t/wfc"><span class="m-num">2</span>Visual: Wave function collapse</a>
+    <a class="mestria-passo" href="/glossario#loop"><span class="m-num">3</span>Lab: Game cycle</a>
+    <span class="mestria-passo ativo"><span class="m-num">4</span>AI Skill</span>
+    <a class="mestria-passo" href="/prompts#elegancia-regras"><span class="m-num">5</span>Prompt →</a>
+  </nav>
+
+  <div class="skill-toolbar">
+    <button type="button" class="cop" data-copiar="---
+name: game-systems-taxonomy-elegance
+description: &quot;Classify what you are building accurately (Toy/Sandbox vs. Puzzle vs. Contest vs. Ambiguous Strategy Game), anchor every rule around one Core Mechanism, and maximize Elegance (Emergent Depth / Inherent Complexity). Use when scoping a game concept, cutting feature bloat, or diagnosing why a complex game still feels shallow.&quot;
+license: MIT
+metadata:
+  author: tupizz/tecnicas-visuais-jogos
+  version: &quot;1.0.0&quot;
+  source_book: &quot;Game Design Theory (Keith Burgun)&quot;
+  source_chapter: &quot;Ch. 2: Core Mechanism, Minimalism, Elegance &amp; Space/Time&quot;
+  source_pages: &quot;Ch. 2 · pp. 40-55&quot;
+  domain: &quot;design&quot;
+  part: &quot;II · Design Principles, Elegance &amp; Randomness&quot;
+  canonical_url: &quot;https://tecnicas-visuais-jogos.vercel.app/skills/game-systems-taxonomy-elegance&quot;
+  raw_url: &quot;https://tecnicas-visuais-jogos.vercel.app/skills/game-systems-taxonomy-elegance/SKILL.md&quot;
+---
+
+# Interactive Taxonomy, Core Mechanism &amp; Rule Elegance
+
+&gt; Source: **Game Design Theory (Keith Burgun)** — Ch. 2 (Ch. 2 · pp. 40-55).
+&gt; Load [references/chapter.md](references/chapter.md) only if you need the full chapter section map, trade-off decisions, or extended context.
+
+## Default recommendation
+
+Declare your exact interactive form (Toy, Puzzle, Contest, or Strategy Game), center everything on ONE strong Core Mechanism, and cut any rule or QoL feature that adds inherent complexity or erases the central risk dilemma (&quot;Death of Tetris&quot;).
+
+## Workflow checklist
+
+Progress:
+- [ ] Step 1: Classify the core experience honestly: **Toy/Sandbox** (open play), **Puzzle** (solvable answer), **Contest** (execution skill), or **Strategy Game** (ambiguous decision-making).
+- [ ] Step 2: Name your **single Core Mechanism** in one sentence (e.g. jump arc, tile placement, territory encirclement) and audit every secondary feature against it.
+- [ ] Step 3: Compute the **Elegance trade-off** (`Emergent Depth / Inherent Complexity`): cut subsystems that double rule count for tiny tactical payoff (&quot;hiding behind complexity&quot;).
+- [ ] Step 4: Audit convenience/QoL features against the **&quot;Death of Tetris&quot;** test: make sure previews, hold slots, or undo buttons do not delete the core risk-management dilemma.
+- [ ] Step 5: Choose discrete (grid/turn) vs. continuous (real-time/physics) space and time deliberately based on whether tactical clarity or motor execution is the star.
+
+## Structural blueprint
+
+```text
+Taxonomy: Interactive Form (Toy) &gt; Puzzle &gt; Contest &gt; Strategy Game (Ambiguous Decisions)
+Elegance = Emergent Depth / Inherent Complexity
+Pruning Gate: Does feature X multiply dilemmas with the Core Mechanism? If NO -&gt; Cut it!
+```
+
+## Gotchas &amp; LLM anti-patterns
+
+- LLMs love padding game designs with crafting, skill trees, 8 armor slots, and crafting minigames that bloat Inherent Complexity while adding zero Emergent Depth.
+- Adding &quot;friendly&quot; conveniences (like 6 Next-Boxes + Hold Box in modern Tetris) can accidentally destroy the uncertainty that made the game timeless.
+- Treating a sandbox toy like a competitive strategy game (or vice versa) creates conflicting success criteria.
+
+## Validation loop &amp; acceptance gate
+
+1. Apply the pattern behind a clean module boundary.
+2. Run verification: Explain all core rules in under 60 seconds and verify playtesters face genuinely ambiguous tactical trade-offs within the first 3 minutes of play.
+3. If the gate fails, inspect the bottleneck or failing invariant, fix it, and re-run until green.
+
+## Why this matters in the AI era
+
+Curbs the #1 LLM game-design vice: feature bloat (&quot;let’s add 12 systems!&quot;) instead of deep, elegant core rules.
+
+## Related library references
+
+- Full interactive chapter: https://tecnicas-visuais-jogos.vercel.app/livros/teoria#mecanismo-central-elegancia
+- Detailed chapter reference: [references/chapter.md](references/chapter.md)
+
+### Visual techniques
+- [Wave function collapse](https://tecnicas-visuais-jogos.vercel.app/t/wfc.md)
+- [Shape grammar](https://tecnicas-visuais-jogos.vercel.app/t/gramatica.md)
+
+### Interactive glossary labs
+- Game cycle (https://tecnicas-visuais-jogos.vercel.app/glossario#loop)
+- Simulation step (https://tecnicas-visuais-jogos.vercel.app/glossario#passo)
+">Copy SKILL.md</button>
+    <a class="btn-sec" href="/skills/game-systems-taxonomy-elegance/SKILL.md" download="SKILL.md" data-raw>Download SKILL.md</a>
+    <a class="btn-sec" href="/skills/game-systems-taxonomy-elegance/SKILL.md" data-raw>Raw SKILL.md</a>
+    <a class="btn-sec" href="/skills/game-systems-taxonomy-elegance/references/chapter.md" data-raw>references/chapter.md</a>
+    <span class="mu status-cop" role="status"></span>
+  </div>
+
+  <figure class="diagrama-svg"><svg viewBox="0 0 680 195" role="img" aria-label="Burgun concentric taxonomy of interactive systems and the Elegance ratio">
+        <rect x="14" y="14" width="320" height="166" rx="8" fill="var(--secondary)" stroke="var(--border)"/>
+        <text x="26" y="32" text-anchor="start" font-size="10.5" font-family="var(--mono)" font-weight="600" fill="var(--muted-foreground)">1. INTERACTIVE SYSTEMS (Toys / Sandboxes)</text>
+        <rect x="28" y="42" width="292" height="128" rx="7" fill="var(--panel)" stroke="var(--border)"/>
+        <text x="40" y="60" text-anchor="start" font-size="10.5" font-family="var(--mono)" font-weight="600" fill="var(--muted-foreground)">2. PUZZLES (Fixed Optimal Answer)</text>
+        <rect x="42" y="70" width="264" height="90" rx="6" fill="var(--secondary)" stroke="var(--border)"/>
+        <text x="54" y="88" text-anchor="start" font-size="10.5" font-family="var(--mono)" font-weight="600" fill="var(--muted-foreground)">3. CONTESTS (Measured Execution)</text>
+        <rect x="56" y="98" width="236" height="52" rx="5" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.6"/>
+        <text x="174" y="121" text-anchor="middle" font-size="12" font-weight="700" fill="var(--link)">4. STRATEGY GAMES</text>
+        <text x="174" y="137" text-anchor="middle" font-size="10.5" fill="var(--foreground)">Ambiguous Decisions</text>
+        
+  <rect x="352" y="20" width="314" height="72" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.5"/>
+  <text x="364" y="40" font-size="11.5" font-weight="650" fill="var(--link)">Elegance Ratio (Burgun Ch. 2)</text>
+  <text x="364" y="57" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Elegance = Emergent Depth / Rules</text><text x="364" y="72" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">1 Core Mechanism -&gt; cut all bloat</text>
+        
+  <rect x="352" y="104" width="314" height="72" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+  <text x="364" y="124" font-size="11.5" font-weight="650" fill="var(--foreground)">Death of Tetris Warning</text>
+  <text x="364" y="141" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">6 Next-Boxes + Hold Box kill risk</text><text x="364" y="156" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Keep uncertainty inside core choices</text>
+      </svg></figure>
+
+  <div class="conceito livro-conceito">
+    <h2>Trigger description (frontmatter)</h2>
+    <p class="intencao">Classify what you are building accurately (Toy/Sandbox vs. Puzzle vs. Contest vs. Ambiguous Strategy Game), anchor every rule around one Core Mechanism, and maximize Elegance (Emergent Depth / Inherent Complexity). Use when scoping a game concept, cutting feature bloat, or diagnosing why a complex game still feels shallow.</p>
+
+    <h2>Default recommendation</h2>
+    <p>Declare your exact interactive form (Toy, Puzzle, Contest, or Strategy Game), center everything on ONE strong Core Mechanism, and cut any rule or QoL feature that adds inherent complexity or erases the central risk dilemma ("Death of Tetris").</p>
+
+    <h2>Step-by-step workflow checklist</h2>
+    <ul class="skill-check"><li>Classify the core experience honestly: <strong>Toy/Sandbox</strong> (open play), <strong>Puzzle</strong> (solvable answer), <strong>Contest</strong> (execution skill), or <strong>Strategy Game</strong> (ambiguous decision-making).</li><li>Name your <strong>single Core Mechanism</strong> in one sentence (e.g. jump arc, tile placement, territory encirclement) and audit every secondary feature against it.</li><li>Compute the <strong>Elegance trade-off</strong> (<code>Emergent Depth / Inherent Complexity</code>): cut subsystems that double rule count for tiny tactical payoff ("hiding behind complexity").</li><li>Audit convenience/QoL features against the <strong>"Death of Tetris"</strong> test: make sure previews, hold slots, or undo buttons do not delete the core risk-management dilemma.</li><li>Choose discrete (grid/turn) vs. continuous (real-time/physics) space and time deliberately based on whether tactical clarity or motor execution is the star.</li></ul>
+
+    <h2>Structural blueprint</h2>
+    <pre class="esquema"><code>Taxonomy: Interactive Form (Toy) &gt; Puzzle &gt; Contest &gt; Strategy Game (Ambiguous Decisions)
+Elegance = Emergent Depth / Inherent Complexity
+Pruning Gate: Does feature X multiply dilemmas with the Core Mechanism? If NO -&gt; Cut it!</code></pre>
+
+    <div class="livro-duas">
+      <div>
+        <h2>Gotchas & LLM anti-patterns</h2>
+        <ul class="skill-gotchas"><li>LLMs love padding game designs with crafting, skill trees, 8 armor slots, and crafting minigames that bloat Inherent Complexity while adding zero Emergent Depth.</li><li>Adding "friendly" conveniences (like 6 Next-Boxes + Hold Box in modern Tetris) can accidentally destroy the uncertainty that made the game timeless.</li><li>Treating a sandbox toy like a competitive strategy game (or vice versa) creates conflicting success criteria.</li></ul>
+      </div>
+      <div>
+        <h2>Validation loop & acceptance gate</h2>
+        <p>Explain all core rules in under 60 seconds and verify playtesters face genuinely ambiguous tactical trade-offs within the first 3 minutes of play.</p>
+        <h3>Why it matters in the AI era</h3>
+        <p>Curbs the #1 LLM game-design vice: feature bloat ("let’s add 12 systems!") instead of deep, elegant core rules.</p>
+      </div>
+    </div>
+
+    <h2>Install locally (Claude Code, Codex, Cursor, Antigravity)</h2>
+    <div class="cmd-wrap">
+      <pre class="esquema"><code>mkdir -p ~/.agents/skills/game-systems-taxonomy-elegance/references &amp;&amp; \
+curl -fsSL https://tecnicas-visuais-jogos.vercel.app/skills/game-systems-taxonomy-elegance/SKILL.md -o ~/.agents/skills/game-systems-taxonomy-elegance/SKILL.md &amp;&amp; \
+curl -fsSL https://tecnicas-visuais-jogos.vercel.app/skills/game-systems-taxonomy-elegance/references/chapter.md -o ~/.agents/skills/game-systems-taxonomy-elegance/references/chapter.md</code></pre>
+      <button type="button" class="cop" data-copiar="mkdir -p ~/.agents/skills/game-systems-taxonomy-elegance/references &amp;&amp; \
+curl -fsSL https://tecnicas-visuais-jogos.vercel.app/skills/game-systems-taxonomy-elegance/SKILL.md -o ~/.agents/skills/game-systems-taxonomy-elegance/SKILL.md &amp;&amp; \
+curl -fsSL https://tecnicas-visuais-jogos.vercel.app/skills/game-systems-taxonomy-elegance/references/chapter.md -o ~/.agents/skills/game-systems-taxonomy-elegance/references/chapter.md">Copy install snippet</button>
+      <span class="mu status-cop" role="status"></span>
+    </div>
+
+    <details class="raw-skill-box">
+      <summary>Preview complete raw SKILL.md</summary>
+      <div class="raw-pre"><pre><code>---
+name: game-systems-taxonomy-elegance
+description: "Classify what you are building accurately (Toy/Sandbox vs. Puzzle vs. Contest vs. Ambiguous Strategy Game), anchor every rule around one Core Mechanism, and maximize Elegance (Emergent Depth / Inherent Complexity). Use when scoping a game concept, cutting feature bloat, or diagnosing why a complex game still feels shallow."
+license: MIT
+metadata:
+  author: tupizz/tecnicas-visuais-jogos
+  version: "1.0.0"
+  source_book: "Game Design Theory (Keith Burgun)"
+  source_chapter: "Ch. 2: Core Mechanism, Minimalism, Elegance &amp; Space/Time"
+  source_pages: "Ch. 2 · pp. 40-55"
+  domain: "design"
+  part: "II · Design Principles, Elegance &amp; Randomness"
+  canonical_url: "https://tecnicas-visuais-jogos.vercel.app/skills/game-systems-taxonomy-elegance"
+  raw_url: "https://tecnicas-visuais-jogos.vercel.app/skills/game-systems-taxonomy-elegance/SKILL.md"
+---
+
+# Interactive Taxonomy, Core Mechanism &amp; Rule Elegance
+
+&gt; Source: **Game Design Theory (Keith Burgun)** — Ch. 2 (Ch. 2 · pp. 40-55).
+&gt; Load [references/chapter.md](references/chapter.md) only if you need the full chapter section map, trade-off decisions, or extended context.
+
+## Default recommendation
+
+Declare your exact interactive form (Toy, Puzzle, Contest, or Strategy Game), center everything on ONE strong Core Mechanism, and cut any rule or QoL feature that adds inherent complexity or erases the central risk dilemma ("Death of Tetris").
+
+## Workflow checklist
+
+Progress:
+- [ ] Step 1: Classify the core experience honestly: **Toy/Sandbox** (open play), **Puzzle** (solvable answer), **Contest** (execution skill), or **Strategy Game** (ambiguous decision-making).
+- [ ] Step 2: Name your **single Core Mechanism** in one sentence (e.g. jump arc, tile placement, territory encirclement) and audit every secondary feature against it.
+- [ ] Step 3: Compute the **Elegance trade-off** (`Emergent Depth / Inherent Complexity`): cut subsystems that double rule count for tiny tactical payoff ("hiding behind complexity").
+- [ ] Step 4: Audit convenience/QoL features against the **"Death of Tetris"** test: make sure previews, hold slots, or undo buttons do not delete the core risk-management dilemma.
+- [ ] Step 5: Choose discrete (grid/turn) vs. continuous (real-time/physics) space and time deliberately based on whether tactical clarity or motor execution is the star.
+
+## Structural blueprint
+
+```text
+Taxonomy: Interactive Form (Toy) &gt; Puzzle &gt; Contest &gt; Strategy Game (Ambiguous Decisions)
+Elegance = Emergent Depth / Inherent Complexity
+Pruning Gate: Does feature X multiply dilemmas with the Core Mechanism? If NO -&gt; Cut it!
+```
+
+## Gotchas &amp; LLM anti-patterns
+
+- LLMs love padding game designs with crafting, skill trees, 8 armor slots, and crafting minigames that bloat Inherent Complexity while adding zero Emergent Depth.
+- Adding "friendly" conveniences (like 6 Next-Boxes + Hold Box in modern Tetris) can accidentally destroy the uncertainty that made the game timeless.
+- Treating a sandbox toy like a competitive strategy game (or vice versa) creates conflicting success criteria.
+
+## Validation loop &amp; acceptance gate
+
+1. Apply the pattern behind a clean module boundary.
+2. Run verification: Explain all core rules in under 60 seconds and verify playtesters face genuinely ambiguous tactical trade-offs within the first 3 minutes of play.
+3. If the gate fails, inspect the bottleneck or failing invariant, fix it, and re-run until green.
+
+## Why this matters in the AI era
+
+Curbs the #1 LLM game-design vice: feature bloat ("let’s add 12 systems!") instead of deep, elegant core rules.
+
+## Related library references
+
+- Full interactive chapter: https://tecnicas-visuais-jogos.vercel.app/livros/teoria#mecanismo-central-elegancia
+- Detailed chapter reference: [references/chapter.md](references/chapter.md)
+
+### Visual techniques
+- [Wave function collapse](https://tecnicas-visuais-jogos.vercel.app/t/wfc.md)
+- [Shape grammar](https://tecnicas-visuais-jogos.vercel.app/t/gramatica.md)
+
+### Interactive glossary labs
+- Game cycle (https://tecnicas-visuais-jogos.vercel.app/glossario#loop)
+- Simulation step (https://tecnicas-visuais-jogos.vercel.app/glossario#passo)
+</code></pre></div>
+    </details>
+
+    <h2>Connected resources in this library</h2>
+    <div class="conexoes-livro">
+      <div><span class="trilha-rotulo">Source book chapter</span><a class="chip" href="/livros/teoria#mecanismo-central-elegancia">Game Design Theory · Ch. 2 · Core Mechanism, Minimalism, Elegance & Space/Time</a></div>
+      <div><span class="trilha-rotulo">Complementary skills</span><a class="chip" href="/skills/world-chunks-data-driven">world-chunks-data-driven</a><a class="chip" href="/skills/game-architecture-tradeoffs">game-architecture-tradeoffs</a><a class="chip" href="/skills/type-object-archetypes">type-object-archetypes</a><a class="chip" href="/skills/meaningful-decisions-randomness">meaningful-decisions-randomness</a><a class="chip" href="/skills/invisible-onboarding-teaching">invisible-onboarding-teaching</a></div>
+      <div><span class="trilha-rotulo">Visual techniques</span><a class="chip" href="/t/wfc">Wave function collapse</a><a class="chip" href="/t/gramatica">Shape grammar</a></div>
+      <div><span class="trilha-rotulo">Interactive glossary labs</span><a class="chip" href="/glossario#loop">Game cycle</a><a class="chip" href="/glossario#passo">Simulation step</a></div>
+      <div><span class="trilha-rotulo">Prompt recipe</span><a class="chip" href="/prompts#elegancia-regras">Core mechanism, real decisions & input randomness →</a></div>
+    </div>
+  </div>
+
+  <nav class="nav">
+    <a href="/skills/game-ux-wireframing-playtesting">← Game UX Wireflows, Greybox Prototypes &amp; Unbiased Playtesting</a>
+    <a href="/skills/meaningful-decisions-randomness">Meaningful Decisions, Input vs. Output RNG &amp; Matchup Balance →</a>
+  </nav>
+<footer class="mu"><p>All 60 skills follow the open <a href="https://agentskills.io/skill-creation/best-practices" target="_blank" rel="noopener">agentskills.io</a> specification (MIT license). For LLMs &amp; crawlers: <a href="/llms.txt" data-raw>llms.txt</a> · <a href="/llms-full.txt" data-raw>llms-full.txt</a> · <a href="/skills/manifest.json" data-raw>manifest.json</a>.</p></footer>
+</main><script src="/comum.js"></script><script type="module" src="/skills-busca.js"></script><script type="module" src="/paleta.js"></script></body></html>

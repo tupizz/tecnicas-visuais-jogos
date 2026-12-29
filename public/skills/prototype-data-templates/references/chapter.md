@@ -1,6 +1,6 @@
 # Ch. 5: Prototype
 
-- **Book:** Game Programming Patterns — Robert Nystrom
+- **Book:** Game Programming Patterns (Robert Nystrom)
 - **Part:** II · Design Patterns Revisited
 - **Pages:** pp. 67-81
 - **Focus:** Data Modeling

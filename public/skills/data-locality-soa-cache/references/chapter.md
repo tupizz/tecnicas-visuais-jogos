@@ -1,6 +1,6 @@
 # Ch. 17: Data Locality
 
-- **Book:** Game Programming Patterns — Robert Nystrom
+- **Book:** Game Programming Patterns (Robert Nystrom)
 - **Part:** VI · Optimization Patterns
 - **Pages:** pp. 274-295
 - **Focus:** Core Optimization

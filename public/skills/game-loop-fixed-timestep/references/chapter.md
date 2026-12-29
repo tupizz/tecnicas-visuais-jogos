@@ -1,6 +1,6 @@
 # Ch. 9: Game Loop
 
-- **Book:** Game Programming Patterns — Robert Nystrom
+- **Book:** Game Programming Patterns (Robert Nystrom)
 - **Part:** III · Sequencing Patterns
 - **Pages:** pp. 133-147
 - **Focus:** Time & Pacing

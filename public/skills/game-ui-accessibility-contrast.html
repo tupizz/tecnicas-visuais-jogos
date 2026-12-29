@@ -1,0 +1,322 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Game Accessibility: CVD Colorblind Safety, Subtitles &amp; +40% Loc · Agent Skill · Game Development Library</title>
+<meta name="description" content="Bake universal accessibility and localization safety into game UI from day one: never rely on color alone (CVD shapes/icons), WCAG contrast, speaker-tagged subtitles with audio visualizers, motor remapping/toggles, and +40% text layout headroom. Use whenever styling HUDs, palettes, fonts, icons, or settings screens."><link rel="canonical" href="https://tecnicas-visuais-jogos.vercel.app/skills/game-ui-accessibility-contrast"><link rel="alternate" hreflang="en" href="https://tecnicas-visuais-jogos.vercel.app/skills/game-ui-accessibility-contrast"><link rel="alternate" hreflang="pt-BR" href="https://tecnicas-visuais-jogos.vercel.app/pt/skills/game-ui-accessibility-contrast"><link rel="alternate" hreflang="x-default" href="https://tecnicas-visuais-jogos.vercel.app/skills/game-ui-accessibility-contrast">
+<link rel="alternate" type="text/markdown" href="https://tecnicas-visuais-jogos.vercel.app/skills/game-ui-accessibility-contrast/SKILL.md">
+<meta property="og:title" content="Game Accessibility: CVD Colorblind Safety, Subtitles &amp; +40% Loc · Agent Skill · Game Development Library"><meta property="og:description" content="Bake universal accessibility and localization safety into game UI from day one: never rely on color alone (CVD shapes/icons), WCAG contrast, speaker-tagged subtitles with audio visualizers, motor remapping/toggles, and +40% text layout headroom. Use whenever styling HUDs, palettes, fonts, icons, or settings screens."><meta property="og:image" content="https://tecnicas-visuais-jogos.vercel.app/og.jpg"><meta property="og:url" content="https://tecnicas-visuais-jogos.vercel.app/skills/game-ui-accessibility-contrast"><meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
+<style>
+:root{color-scheme:light dark;--background:#fff;--foreground:#171717;--muted-foreground:#5f6368;--border:#dcdee1;--secondary:#eff1f3;--secondary-foreground:#171717;--accent:#e0e4e8;--accent-foreground:#171717;--primary:#171717;--primary-foreground:#fff;--ring:#2563eb;--radius:10px}
+@media(prefers-color-scheme:dark){:root{--background:#131517;--foreground:#eceef0;--muted-foreground:#a2a8ae;--border:#2f3438;--secondary:#24282c;--secondary-foreground:#eceef0;--accent:#343a40;--accent-foreground:#fff;--primary:#eceef0;--primary-foreground:#131517;--ring:#7aa7ff}}
+main{max-width:1160px;margin:0 auto;padding:28px 18px 56px}h1{font-size:clamp(26px,6vw,38px);line-height:1.12;margin:0 0 26px;letter-spacing:-.02em;text-wrap:balance}footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--border)}
+*{box-sizing:border-box}html,body{margin:0}body{background:var(--background,#fff);color:var(--foreground,#171717);font:15px/1.45 var(--font-sans,system-ui,sans-serif)}
+h2{font-size:19px;margin:34px 0 10px;line-height:1.25}h2:first-child{margin-top:0}p{margin:0 0 12px}.mu{color:var(--muted-foreground,#666)}
+a{color:inherit;text-underline-offset:3px;text-decoration-color:var(--muted-foreground,#888)}
+table{width:100%;border-collapse:collapse}th{text-align:left;font-size:13px;font-weight:600;color:var(--muted-foreground,#666);padding:6px 12px 6px 0;border-bottom:1px solid var(--border,#ddd)}td{padding:10px 12px 10px 0;border-bottom:1px solid var(--border,#ddd);vertical-align:top}td:first-child{font-weight:600}
+.chip{display:inline-block;margin:0 5px 5px 0;padding:3px 9px;border-radius:7px;background:var(--secondary,#f0f0f0);color:var(--secondary-foreground,#171717);text-decoration:none;font-size:13.5px;font-weight:500}.chip:hover{background:var(--accent,#e5e5e5);color:var(--accent-foreground,#171717)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:26px 20px}.card{min-width:0;scroll-margin-top:12px}.card:target h3{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.mais{display:inline-block;margin-top:9px;font-weight:600;font-size:14.5px}h3 a{text-decoration:none}h3 a:hover{text-decoration:underline}.im{display:block;position:relative;border-radius:var(--radius,10px);overflow:hidden;aspect-ratio:12/5}.im img{width:100%;height:100%;display:block;object-fit:cover}.im span{position:absolute;bottom:6px;background:rgba(0,0,0,.72);color:#fff;font-size:12px;padding:1px 7px;border-radius:5px}.im .a{left:6px}.im .b{left:calc(50% + 6px)}
+.hd{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:9px 0 5px}h3{font-size:16px;margin:0;line-height:1.3}h3 small{display:block;font-weight:400;font-size:13px;color:var(--muted-foreground,#666)}
+.pe{flex:none;font-size:12.5px;font-weight:600;padding:2px 8px;border-radius:6px}.g{background:#d5efdc;color:#11512a}.y{background:#fbe9b5;color:#5f4300}.r{background:#f9d3cd;color:#7a1c10}
+dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14px}dt{color:var(--muted-foreground,#666)}dd{margin:0}
+@media(max-width:560px){.st thead{display:none}.st tr{display:block;padding:10px 0;border-bottom:1px solid var(--border,#ddd)}.st td{display:block;border:0;padding:0 0 5px}.st td[data-l]:before{content:attr(data-l) ": ";color:var(--muted-foreground,#666);font-size:13px}}
+.atalhos{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px;font-weight:600;flex-wrap:wrap}
+#cenas{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+#cenas a{text-decoration:none;display:block;line-height:1.25}
+#cenas a:hover strong{text-decoration:underline}
+#cenas img{width:100%;aspect-ratio:6/5;object-fit:cover;height:auto;display:block;border-radius:var(--radius)}
+#cenas strong{display:block;margin:9px 0 4px;text-wrap:balance}
+#cenas .mu,.etapas .mu{font-size:13px}
+#tecnicas{scroll-margin-top:18px}
+.busca{width:min(100%,520px);font:inherit;padding:11px 12px;border:1px solid var(--border);border-radius:8px;color:inherit;background:var(--background);margin:0 0 12px}
+[hidden]{display:none!important}
+.cena{max-width:924px;font-size:16px;line-height:1.48}
+.cena h1{margin-bottom:12px}
+.cena>p{max-width:660px}
+.cena>p.mu{font-size:14px}
+.etapas{padding:0;margin:24px 0 40px;list-style:none;border-bottom:1px solid var(--border)}
+.etapas li{display:grid;grid-template-columns:minmax(0,44%) minmax(0,1fr);gap:28px;align-items:center;padding:24px 0;scroll-margin-top:12px;border-top:1px solid var(--border)}
+.etapas li:target h2{text-decoration:underline;text-underline-offset:4px}
+.etapas h2{margin:4px 0 6px;font-size:21px}
+.etapas p{margin:0 0 6px}
+.etapas .link{font-size:15px;margin-right:15px;padding:6px 0;display:inline-block;font-weight:600}
+@media(max-width:700px){
+  #cenas{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}
+  #cenas a:last-child{grid-column:span 2;display:grid;grid-template-columns:calc(50% - 6px) 1fr;gap:4px 12px}
+  #cenas a:last-child img{grid-row:span 2;aspect-ratio:1.8;height:100%}
+  #cenas a:last-child strong{align-self:end;margin-top:0}
+  #cenas img{aspect-ratio:1.56;height:auto}
+  .etapas li{grid-template-columns:1fr;gap:12px}
+  .cena{padding-top:20px}
+}
+
+</style><link rel="stylesheet" href="/guia.css"><script src="/tema.js"></script><link rel="stylesheet" href="/biblioteca.css"></head><body><main class="livros-hub skill-pagina">
+<nav class="principal" aria-label="Main">
+  <a href="/" class="marca-site"><svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true">
+  <path fill="#93c5fd" d="M2 12 20 2l18 10-18 10z"/><path fill="#2563eb" d="M2 15l16.5 9v14L2 29Z"/>
+  <path fill="#3b82f6" d="m38 15-16.5 9v14L38 29Z"/><path fill="#172554" d="m10 12 10-5 10 5-10 5Z"/></svg>
+  <span>Game Development Library</span></a>
+  <button type="button" aria-label="Menu" aria-controls="menu" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  <div id="menu">
+    <button type="button" class="ir-rapido" data-paleta aria-label="Quick jump across the library (Cmd+K)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M10 3a7 7 0 1 0 0 14 7 7 0 0 0 0-14Zm5 12 6 6"/></svg><span>Quick jump</span><kbd aria-hidden="true">⌘K</kbd></button>
+    <span class="nav-grupo">Diagnose</span><a href="/" data-page="explore" data-titulo="Game dev workbench"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM16 8l-2.5 5.5L8 16l2.5-5.5Z"/></svg><span class="nav-txt">Explore</span></a><a href="/orcamento" data-page="budget" data-titulo="Frame Budget"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M4 19h16M7 16V9m5 7V5m5 11v-4"/></svg><span class="nav-txt">Frame Budget</span><span class="nav-cnt">16ms</span></a><span class="nav-grupo">Visual & Labs</span><a href="/#visual" data-page="visual" data-titulo="Visual techniques"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M3 5h18v14H3zM3 16l6-6 5 5 3-3 4 4M16 8h.01"/></svg><span class="nav-txt">Visual techniques</span><span class="nav-cnt">59</span></a><a href="/#laboratorio" data-page="lab" data-titulo="Lab"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M9 3h6M10 3v6L4 19q-1 2 1 2h14q2 0 1-2L14 9V3M8 14h8"/></svg><span class="nav-txt">Lab</span><span class="nav-cnt">65</span></a><a href="/#cenas" data-page="scenes" data-titulo="Scenes"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M3 5h18v15H3zM3 10h18M10 5l-4 5M17 5l-4 5"/></svg><span class="nav-txt">Scenes</span><span class="nav-cnt">5</span></a><a href="/glossario" data-page="glossary" data-titulo="Glossary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M4 4h16v16H4zM8 9h8M8 13h5"/></svg><span class="nav-txt">Glossary</span><span class="nav-cnt">61</span></a><span class="nav-grupo">Books & Principles</span><a href="/livros" data-page="books" data-titulo="Books"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M3 4q6-1 9 2 3-3 9-2v15q-6-1-9 2-3-3-9-2zM12 6v15"/></svg><span class="nav-txt">Books</span><span class="nav-cnt">9</span></a><a href="/design" data-page="design" data-titulo="Game Design"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 7h14l3 11-2 1-4-4H8l-4 4-2-1zM7 10v4m-2-2h4m7-1h.01M18 13h.01"/></svg><span class="nav-txt">Game Design</span><span class="nav-cnt">31</span></a><a href="/#engenharia" data-page="engineering" data-titulo="Game engineering"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M7 7l-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"/></svg><span class="nav-txt">Game engineering</span><span class="nav-cnt">61</span></a><span class="nav-grupo">AI & Agents</span><a href="/skills" data-page="skills" data-titulo="Skills" aria-current="page"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M12 3l2.5 5 5.5.8-4 3.9.9 5.5L12 15.6 7.1 18.2l.9-5.5-4-3.9 5.5-.8Z"/></svg><span class="nav-txt">Skills</span><span class="nav-cnt">60</span></a><a href="/prompts" data-page="prompts" data-titulo="Prompts"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 6l6 6-6 6m8 0h7"/></svg><span class="nav-txt">Prompts</span><span class="nav-cnt">24</span></a>
+  </div>
+<a class="idioma" data-idioma="pt" href="/pt/skills/game-ui-accessibility-contrast" hreflang="pt-BR" title="Ver em português" aria-label="PT, ver em português" lang="pt-BR">PT</a>
+<button type="button" data-tema aria-label="Use light theme" title="Use light theme">
+  <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+    <g><circle cx="12" cy="12" r="4"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/></g>
+    <path d="M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12Z"/>
+  </svg></button>
+</nav>
+
+  <nav class="voltar"><a class="topo" data-volta href="/skills">← All 60 Agent Skills</a><a class="topo" href="/livros/ux-ui#cor-tipografia-icones-movimento">Open book chapter →</a></nav>
+  <p class="livro-meta">
+    <span class="pe g">agentskills.io · MIT</span>
+    
+    <span class="pe">The Pocket Mentor for Video Game UX UI · Ch. 7</span>
+    <span class="pe">Game UX, HUD & Accessibility</span>
+    <span class="mu">Ch. 7 · pp. 108-125</span>
+  </p>
+  <h1>Game Accessibility: CVD Colorblind Safety, Subtitles &amp; +40% Loc</h1>
+  <p class="skill-slug-lg"><code>skills/game-ui-accessibility-contrast/SKILL.md</code></p>
+  <nav class="barra-mestria" aria-label="Learning and implementation path">
+    <a class="mestria-passo" href="/livros/ux-ui#cor-tipografia-icones-movimento"><span class="m-num">1</span>Book: UXUI Ch. 7</a>
+    <a class="mestria-passo" href="/t/aces"><span class="m-num">2</span>Visual: Tone curve</a>
+    <a class="mestria-passo" href="/glossario#tom"><span class="m-num">3</span>Lab: Tone conversion</a>
+    <span class="mestria-passo ativo"><span class="m-num">4</span>AI Skill</span>
+    <a class="mestria-passo" href="/prompts#acessibilidade"><span class="m-num">5</span>Prompt →</a>
+  </nav>
+
+  <div class="skill-toolbar">
+    <button type="button" class="cop" data-copiar="---
+name: game-ui-accessibility-contrast
+description: &quot;Bake universal accessibility and localization safety into game UI from day one: never rely on color alone (CVD shapes/icons), WCAG contrast, speaker-tagged subtitles with audio visualizers, motor remapping/toggles, and +40% text layout headroom. Use whenever styling HUDs, palettes, fonts, icons, or settings screens.&quot;
+license: MIT
+metadata:
+  author: tupizz/tecnicas-visuais-jogos
+  version: &quot;1.0.0&quot;
+  source_book: &quot;The Pocket Mentor for Video Game UX UI (Simon Brewer)&quot;
+  source_chapter: &quot;Ch. 7: Color, Colorblindness (CVD), Typography, Icons, Motion &amp; Audio&quot;
+  source_pages: &quot;Ch. 7 · pp. 108-125&quot;
+  domain: &quot;ux&quot;
+  part: &quot;III · Visual Craft, UI Representation &amp; Systems&quot;
+  canonical_url: &quot;https://tecnicas-visuais-jogos.vercel.app/skills/game-ui-accessibility-contrast&quot;
+  raw_url: &quot;https://tecnicas-visuais-jogos.vercel.app/skills/game-ui-accessibility-contrast/SKILL.md&quot;
+---
+
+# Game Accessibility: CVD Colorblind Safety, Subtitles &amp; +40% Loc
+
+&gt; Source: **The Pocket Mentor for Video Game UX UI (Simon Brewer)** — Ch. 7 (Ch. 7 · pp. 108-125).
+&gt; Load [references/chapter.md](references/chapter.md) only if you need the full chapter section map, trade-off decisions, or extended context.
+
+## Default recommendation
+
+Limit functional HUD palettes to 2-4 high-contrast colors ALWAYS paired with distinct shapes/icons (zero color-only encoding), reserve +40% text width for localization, ship scalable speaker-tagged subtitles, and provide hold-to-toggle + full input remapping.
+
+## Workflow checklist
+
+Progress:
+- [ ] Step 1: Eliminate color-only encoding (Color Vision Deficiency / CVD): pair every team, rarity, health, or alert state with a distinct **shape, icon, pattern, or label** plus customizable CVD palettes.
+- [ ] Step 2: Verify text contrast `&gt;= 4.5:1` over live 3D backgrounds (using soft scrims/outlines), legible font sizes on TV &amp; mobile, and dyslexia-friendly spacing (avoid long ALL-CAPS blocks).
+- [ ] Step 3: Reserve a **+40% character buffer** in every button, badge, and tooltip so German, Portuguese, and Russian translations never clip or wrap awkwardly.
+- [ ] Step 4: Include auditory &amp; visual redundancy: speaker-tagged scalable subtitles, visual directional indicators for critical off-screen sounds, and respect `prefers-reduced-motion` (screen shake/flash toggles).
+- [ ] Step 5: Provide motor &amp; cognitive options: full key/button remapping, hold-vs-toggle accessibility switches, and clear objective reminders.
+
+## Structural blueprint
+
+```text
+Accessibility 4-Pillar Gate:
+  Visual:    Contrast &gt;= 4.5:1 · Shape+Icon (CVD) · Text scale · +40% loc buffer
+  Auditory:  Speaker-tagged subtitles · Visual cues for critical SFX
+  Motor:     Full remapping · Hold-to-toggle · Aim/QTE assist
+  Cognitive: Reduced-motion toggle · Objective log · Granular difficulty
+```
+
+## Gotchas &amp; LLM anti-patterns
+
+- Coloring enemies red and allies green with identical circles makes combat unreadable for ~8% of male players with red-green CVD.
+- Sizing buttons tightly around short English labels (&quot;Play&quot;, &quot;Bag&quot;) breaks layouts immediately in Portuguese/German.
+- Treating accessibility as a post-launch patch almost always causes it to get cut due to hardcoded HUD layouts and fixed keybindings.
+
+## Validation loop &amp; acceptance gate
+
+1. Apply the pattern behind a clean module boundary.
+2. Run verification: Simulate Protanopia, Deuteranopia, Tritanopia, grayscale, +40% pseudo-localized strings, and mute audio: every gameplay state must remain 100% readable and playable.
+3. If the gate fails, inspect the bottleneck or failing invariant, fix it, and re-run until green.
+
+## Why this matters in the AI era
+
+Embeds inclusive AA/AAA accessibility standards automatically into every screen an AI agent builds.
+
+## Related library references
+
+- Full interactive chapter: https://tecnicas-visuais-jogos.vercel.app/livros/ux-ui#cor-tipografia-icones-movimento
+- Detailed chapter reference: [references/chapter.md](references/chapter.md)
+
+### Visual techniques
+- [Tone curve](https://tecnicas-visuais-jogos.vercel.app/t/aces.md)
+- [Clean edges](https://tecnicas-visuais-jogos.vercel.app/t/aa.md)
+- [Depth of field](https://tecnicas-visuais-jogos.vercel.app/t/foco.md)
+
+### Interactive glossary labs
+- Tone conversion (https://tecnicas-visuais-jogos.vercel.app/glossario#tom)
+- Texture residency (https://tecnicas-visuais-jogos.vercel.app/glossario#mip-streaming)
+">Copy SKILL.md</button>
+    <a class="btn-sec" href="/skills/game-ui-accessibility-contrast/SKILL.md" download="SKILL.md" data-raw>Download SKILL.md</a>
+    <a class="btn-sec" href="/skills/game-ui-accessibility-contrast/SKILL.md" data-raw>Raw SKILL.md</a>
+    <a class="btn-sec" href="/skills/game-ui-accessibility-contrast/references/chapter.md" data-raw>references/chapter.md</a>
+    <span class="mu status-cop" role="status"></span>
+  </div>
+
+  <figure class="diagrama-svg"><svg viewBox="0 0 680 180" role="img" aria-label="Four pillars of accessible game UI: visual CVD, auditory, motor and cognitive">
+        
+  <rect x="14" y="18" width="154" height="132" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.5"/>
+  <text x="26" y="38" font-size="11.5" font-weight="650" fill="var(--link)">1 · Visual / CVD</text>
+  <text x="26" y="55" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Contrast &gt;= 4.5:1</text><text x="26" y="70" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Shape + Icon</text><text x="26" y="85" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Never color only</text><text x="26" y="100" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">+40% loc buffer</text>
+        
+  <rect x="180" y="18" width="154" height="132" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+  <text x="192" y="38" font-size="11.5" font-weight="650" fill="var(--foreground)">2 · Auditory</text>
+  <text x="192" y="55" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Speaker tags</text><text x="192" y="70" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Scalable subs</text><text x="192" y="85" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Visual SFX cues</text><text x="192" y="100" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Mono option</text>
+        
+  <rect x="346" y="18" width="154" height="132" rx="4" fill="var(--destaque)" stroke="var(--link)" stroke-width="1.5"/>
+  <text x="358" y="38" font-size="11.5" font-weight="650" fill="var(--link)">3 · Motor</text>
+  <text x="358" y="55" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Full remapping</text><text x="358" y="70" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Hold -&gt; Toggle</text><text x="358" y="85" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">QTE / aim assist</text><text x="358" y="100" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">&gt;= 44px targets</text>
+        
+  <rect x="512" y="18" width="154" height="132" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+  <text x="524" y="38" font-size="11.5" font-weight="650" fill="var(--foreground)">4 · Cognitive</text>
+  <text x="524" y="55" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Reduced motion</text><text x="524" y="70" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Objective log</text><text x="524" y="85" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Pacing / pause</text><text x="524" y="100" font-size="10.5" font-family="var(--mono)" fill="var(--muted-foreground)">Granular diff.</text>
+        <text x="340" y="168" text-anchor="middle" font-size="10.5" font-family="var(--mono)" font-weight="600" fill="var(--muted-foreground)">Accessibility Is for Everyone (Brewer Ch. 5 &amp; 7) — bake in on day 1, never patch last</text>
+      </svg></figure>
+
+  <div class="conceito livro-conceito">
+    <h2>Trigger description (frontmatter)</h2>
+    <p class="intencao">Bake universal accessibility and localization safety into game UI from day one: never rely on color alone (CVD shapes/icons), WCAG contrast, speaker-tagged subtitles with audio visualizers, motor remapping/toggles, and +40% text layout headroom. Use whenever styling HUDs, palettes, fonts, icons, or settings screens.</p>
+
+    <h2>Default recommendation</h2>
+    <p>Limit functional HUD palettes to 2-4 high-contrast colors ALWAYS paired with distinct shapes/icons (zero color-only encoding), reserve +40% text width for localization, ship scalable speaker-tagged subtitles, and provide hold-to-toggle + full input remapping.</p>
+
+    <h2>Step-by-step workflow checklist</h2>
+    <ul class="skill-check"><li>Eliminate color-only encoding (Color Vision Deficiency / CVD): pair every team, rarity, health, or alert state with a distinct <strong>shape, icon, pattern, or label</strong> plus customizable CVD palettes.</li><li>Verify text contrast <code>&gt;= 4.5:1</code> over live 3D backgrounds (using soft scrims/outlines), legible font sizes on TV &amp; mobile, and dyslexia-friendly spacing (avoid long ALL-CAPS blocks).</li><li>Reserve a <strong>+40% character buffer</strong> in every button, badge, and tooltip so German, Portuguese, and Russian translations never clip or wrap awkwardly.</li><li>Include auditory &amp; visual redundancy: speaker-tagged scalable subtitles, visual directional indicators for critical off-screen sounds, and respect <code>prefers-reduced-motion</code> (screen shake/flash toggles).</li><li>Provide motor &amp; cognitive options: full key/button remapping, hold-vs-toggle accessibility switches, and clear objective reminders.</li></ul>
+
+    <h2>Structural blueprint</h2>
+    <pre class="esquema"><code>Accessibility 4-Pillar Gate:
+  Visual:    Contrast &gt;= 4.5:1 · Shape+Icon (CVD) · Text scale · +40% loc buffer
+  Auditory:  Speaker-tagged subtitles · Visual cues for critical SFX
+  Motor:     Full remapping · Hold-to-toggle · Aim/QTE assist
+  Cognitive: Reduced-motion toggle · Objective log · Granular difficulty</code></pre>
+
+    <div class="livro-duas">
+      <div>
+        <h2>Gotchas & LLM anti-patterns</h2>
+        <ul class="skill-gotchas"><li>Coloring enemies red and allies green with identical circles makes combat unreadable for ~8% of male players with red-green CVD.</li><li>Sizing buttons tightly around short English labels ("Play", "Bag") breaks layouts immediately in Portuguese/German.</li><li>Treating accessibility as a post-launch patch almost always causes it to get cut due to hardcoded HUD layouts and fixed keybindings.</li></ul>
+      </div>
+      <div>
+        <h2>Validation loop & acceptance gate</h2>
+        <p>Simulate Protanopia, Deuteranopia, Tritanopia, grayscale, +40% pseudo-localized strings, and mute audio: every gameplay state must remain 100% readable and playable.</p>
+        <h3>Why it matters in the AI era</h3>
+        <p>Embeds inclusive AA/AAA accessibility standards automatically into every screen an AI agent builds.</p>
+      </div>
+    </div>
+
+    <h2>Install locally (Claude Code, Codex, Cursor, Antigravity)</h2>
+    <div class="cmd-wrap">
+      <pre class="esquema"><code>mkdir -p ~/.agents/skills/game-ui-accessibility-contrast/references &amp;&amp; \
+curl -fsSL https://tecnicas-visuais-jogos.vercel.app/skills/game-ui-accessibility-contrast/SKILL.md -o ~/.agents/skills/game-ui-accessibility-contrast/SKILL.md &amp;&amp; \
+curl -fsSL https://tecnicas-visuais-jogos.vercel.app/skills/game-ui-accessibility-contrast/references/chapter.md -o ~/.agents/skills/game-ui-accessibility-contrast/references/chapter.md</code></pre>
+      <button type="button" class="cop" data-copiar="mkdir -p ~/.agents/skills/game-ui-accessibility-contrast/references &amp;&amp; \
+curl -fsSL https://tecnicas-visuais-jogos.vercel.app/skills/game-ui-accessibility-contrast/SKILL.md -o ~/.agents/skills/game-ui-accessibility-contrast/SKILL.md &amp;&amp; \
+curl -fsSL https://tecnicas-visuais-jogos.vercel.app/skills/game-ui-accessibility-contrast/references/chapter.md -o ~/.agents/skills/game-ui-accessibility-contrast/references/chapter.md">Copy install snippet</button>
+      <span class="mu status-cop" role="status"></span>
+    </div>
+
+    <details class="raw-skill-box">
+      <summary>Preview complete raw SKILL.md</summary>
+      <div class="raw-pre"><pre><code>---
+name: game-ui-accessibility-contrast
+description: "Bake universal accessibility and localization safety into game UI from day one: never rely on color alone (CVD shapes/icons), WCAG contrast, speaker-tagged subtitles with audio visualizers, motor remapping/toggles, and +40% text layout headroom. Use whenever styling HUDs, palettes, fonts, icons, or settings screens."
+license: MIT
+metadata:
+  author: tupizz/tecnicas-visuais-jogos
+  version: "1.0.0"
+  source_book: "The Pocket Mentor for Video Game UX UI (Simon Brewer)"
+  source_chapter: "Ch. 7: Color, Colorblindness (CVD), Typography, Icons, Motion &amp; Audio"
+  source_pages: "Ch. 7 · pp. 108-125"
+  domain: "ux"
+  part: "III · Visual Craft, UI Representation &amp; Systems"
+  canonical_url: "https://tecnicas-visuais-jogos.vercel.app/skills/game-ui-accessibility-contrast"
+  raw_url: "https://tecnicas-visuais-jogos.vercel.app/skills/game-ui-accessibility-contrast/SKILL.md"
+---
+
+# Game Accessibility: CVD Colorblind Safety, Subtitles &amp; +40% Loc
+
+&gt; Source: **The Pocket Mentor for Video Game UX UI (Simon Brewer)** — Ch. 7 (Ch. 7 · pp. 108-125).
+&gt; Load [references/chapter.md](references/chapter.md) only if you need the full chapter section map, trade-off decisions, or extended context.
+
+## Default recommendation
+
+Limit functional HUD palettes to 2-4 high-contrast colors ALWAYS paired with distinct shapes/icons (zero color-only encoding), reserve +40% text width for localization, ship scalable speaker-tagged subtitles, and provide hold-to-toggle + full input remapping.
+
+## Workflow checklist
+
+Progress:
+- [ ] Step 1: Eliminate color-only encoding (Color Vision Deficiency / CVD): pair every team, rarity, health, or alert state with a distinct **shape, icon, pattern, or label** plus customizable CVD palettes.
+- [ ] Step 2: Verify text contrast `&gt;= 4.5:1` over live 3D backgrounds (using soft scrims/outlines), legible font sizes on TV &amp; mobile, and dyslexia-friendly spacing (avoid long ALL-CAPS blocks).
+- [ ] Step 3: Reserve a **+40% character buffer** in every button, badge, and tooltip so German, Portuguese, and Russian translations never clip or wrap awkwardly.
+- [ ] Step 4: Include auditory &amp; visual redundancy: speaker-tagged scalable subtitles, visual directional indicators for critical off-screen sounds, and respect `prefers-reduced-motion` (screen shake/flash toggles).
+- [ ] Step 5: Provide motor &amp; cognitive options: full key/button remapping, hold-vs-toggle accessibility switches, and clear objective reminders.
+
+## Structural blueprint
+
+```text
+Accessibility 4-Pillar Gate:
+  Visual:    Contrast &gt;= 4.5:1 · Shape+Icon (CVD) · Text scale · +40% loc buffer
+  Auditory:  Speaker-tagged subtitles · Visual cues for critical SFX
+  Motor:     Full remapping · Hold-to-toggle · Aim/QTE assist
+  Cognitive: Reduced-motion toggle · Objective log · Granular difficulty
+```
+
+## Gotchas &amp; LLM anti-patterns
+
+- Coloring enemies red and allies green with identical circles makes combat unreadable for ~8% of male players with red-green CVD.
+- Sizing buttons tightly around short English labels ("Play", "Bag") breaks layouts immediately in Portuguese/German.
+- Treating accessibility as a post-launch patch almost always causes it to get cut due to hardcoded HUD layouts and fixed keybindings.
+
+## Validation loop &amp; acceptance gate
+
+1. Apply the pattern behind a clean module boundary.
+2. Run verification: Simulate Protanopia, Deuteranopia, Tritanopia, grayscale, +40% pseudo-localized strings, and mute audio: every gameplay state must remain 100% readable and playable.
+3. If the gate fails, inspect the bottleneck or failing invariant, fix it, and re-run until green.
+
+## Why this matters in the AI era
+
+Embeds inclusive AA/AAA accessibility standards automatically into every screen an AI agent builds.
+
+## Related library references
+
+- Full interactive chapter: https://tecnicas-visuais-jogos.vercel.app/livros/ux-ui#cor-tipografia-icones-movimento
+- Detailed chapter reference: [references/chapter.md](references/chapter.md)
+
+### Visual techniques
+- [Tone curve](https://tecnicas-visuais-jogos.vercel.app/t/aces.md)
+- [Clean edges](https://tecnicas-visuais-jogos.vercel.app/t/aa.md)
+- [Depth of field](https://tecnicas-visuais-jogos.vercel.app/t/foco.md)
+
+### Interactive glossary labs
+- Tone conversion (https://tecnicas-visuais-jogos.vercel.app/glossario#tom)
+- Texture residency (https://tecnicas-visuais-jogos.vercel.app/glossario#mip-streaming)
+</code></pre></div>
+    </details>
+
+    <h2>Connected resources in this library</h2>
+    <div class="conexoes-livro">
+      <div><span class="trilha-rotulo">Source book chapter</span><a class="chip" href="/livros/ux-ui#cor-tipografia-icones-movimento">The Pocket Mentor for Video Game UX UI · Ch. 7 · Color, Colorblindness (CVD), Typography, Icons, Motion & Audio</a></div>
+      <div><span class="trilha-rotulo">Complementary skills</span><a class="chip" href="/skills/rendering-pipeline-culling-pbr">rendering-pipeline-culling-pbr</a><a class="chip" href="/skills/3d-audio-dsp-mixer">3d-audio-dsp-mixer</a><a class="chip" href="/skills/flyweight-shared-state">flyweight-shared-state</a><a class="chip" href="/skills/state-machines-hfsm">state-machines-hfsm</a><a class="chip" href="/skills/game-ux-psychology-gestalt">game-ux-psychology-gestalt</a><a class="chip" href="/skills/game-ui-diegetic-hud-layout">game-ui-diegetic-hud-layout</a></div>
+      <div><span class="trilha-rotulo">Visual techniques</span><a class="chip" href="/t/aces">Tone curve</a><a class="chip" href="/t/aa">Clean edges</a><a class="chip" href="/t/foco">Depth of field</a></div>
+      <div><span class="trilha-rotulo">Interactive glossary labs</span><a class="chip" href="/glossario#tom">Tone conversion</a><a class="chip" href="/glossario#mip-streaming">Texture residency</a></div>
+      <div><span class="trilha-rotulo">Prompt recipe</span><a class="chip" href="/prompts#acessibilidade">WCAG contrast, captions, remapping & colorblind safety →</a></div>
+    </div>
+  </div>
+
+  <nav class="nav">
+    <a href="/skills/game-ui-diegetic-hud-layout">← Diegetic/Spatial HUD Matrix, UFOV &amp; Gamepad Focus Systems</a>
+    <a href="/skills/game-ux-wireframing-playtesting">Game UX Wireflows, Greybox Prototypes &amp; Unbiased Playtesting →</a>
+  </nav>
+<footer class="mu"><p>All 60 skills follow the open <a href="https://agentskills.io/skill-creation/best-practices" target="_blank" rel="noopener">agentskills.io</a> specification (MIT license). For LLMs &amp; crawlers: <a href="/llms.txt" data-raw>llms.txt</a> · <a href="/llms-full.txt" data-raw>llms-full.txt</a> · <a href="/skills/manifest.json" data-raw>manifest.json</a>.</p></footer>
+</main><script src="/comum.js"></script><script type="module" src="/skills-busca.js"></script><script type="module" src="/paleta.js"></script></body></html>

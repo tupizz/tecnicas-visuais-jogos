@@ -2,7 +2,7 @@
   "spec": "https://agentskills.io/specification",
   "bestPractices": "https://agentskills.io/skill-creation/best-practices",
   "library": "https://tecnicas-visuais-jogos.vercel.app",
-  "count": 44,
+  "count": 60,
   "skills": [
     {
       "name": "game-architecture-tradeoffs",
@@ -1246,6 +1246,398 @@
         "quaternion",
         "interpolacao",
         "cadencia",
+        "navmesh"
+      ]
+    },
+    {
+      "name": "game-ux-psychology-gestalt",
+      "title": "Game UX Psychology, Cognitive Load & Gestalt Perception",
+      "titlePt": "Psicologia UX de Jogos, Carga Cognitiva e Gestalt",
+      "description": "Design instantly readable HUDs, inventories, and menus grounded in Hick’s Law, Fitts’s Law, Miller’s chunking, Doherty’s <400ms threshold, Jakob’s mental models, and Gestalt visual grouping. Use when players feel overwhelmed by menus, miss HUD cues in combat, or hesitate over too many options.",
+      "book": "ux-ui",
+      "specialty": false,
+      "bookTitle": "The Pocket Mentor for Video Game UX UI",
+      "chapter": 2,
+      "chapterId": "psicologia-ux-leis",
+      "pages": "Ch. 4 · pp. 28-46",
+      "domain": "ux",
+      "skillUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/game-ux-psychology-gestalt/SKILL.md",
+      "referenceUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/game-ux-psychology-gestalt/references/chapter.md",
+      "pageUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/game-ux-psychology-gestalt",
+      "chapterUrl": "https://tecnicas-visuais-jogos.vercel.app/livros/ux-ui#psicologia-ux-leis",
+      "relatedTechniques": [
+        "foco"
+      ],
+      "relatedGlossary": [
+        "cadencia",
+        "loop"
+      ]
+    },
+    {
+      "name": "game-ui-diegetic-hud-layout",
+      "title": "Diegetic/Spatial HUD Matrix, UFOV & Gamepad Focus Systems",
+      "titlePt": "Matriz de HUD Diegético/Espacial, UFOV e Sistema de Foco",
+      "description": "Select the right UI representation (Non-Diegetic, Diegetic, Spatial, or Meta), position urgent combat cues inside the player’s Useful Field of View (UFOV), respect TV/mobile safe zones, and build resilient gamepad Menu & Focus Systems. Use when designing HUDs, console menus, or responsive mobile game interfaces.",
+      "book": "ux-ui",
+      "specialty": false,
+      "bookTitle": "The Pocket Mentor for Video Game UX UI",
+      "chapter": 5,
+      "chapterId": "representacao-ui-atencao",
+      "pages": "Ch. 6 · pp. 77-95",
+      "domain": "ux",
+      "skillUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/game-ui-diegetic-hud-layout/SKILL.md",
+      "referenceUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/game-ui-diegetic-hud-layout/references/chapter.md",
+      "pageUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/game-ui-diegetic-hud-layout",
+      "chapterUrl": "https://tecnicas-visuais-jogos.vercel.app/livros/ux-ui#representacao-ui-atencao",
+      "relatedTechniques": [
+        "foco",
+        "aa",
+        "bloom"
+      ],
+      "relatedGlossary": [
+        "cadencia",
+        "tom"
+      ]
+    },
+    {
+      "name": "game-ui-accessibility-contrast",
+      "title": "Game Accessibility: CVD Colorblind Safety, Subtitles & +40% Loc",
+      "titlePt": "Acessibilidade em Jogos: Daltonismo (CVD), Legendas e +40% Loc",
+      "description": "Bake universal accessibility and localization safety into game UI from day one: never rely on color alone (CVD shapes/icons), WCAG contrast, speaker-tagged subtitles with audio visualizers, motor remapping/toggles, and +40% text layout headroom. Use whenever styling HUDs, palettes, fonts, icons, or settings screens.",
+      "book": "ux-ui",
+      "specialty": false,
+      "bookTitle": "The Pocket Mentor for Video Game UX UI",
+      "chapter": 7,
+      "chapterId": "cor-tipografia-icones-movimento",
+      "pages": "Ch. 7 · pp. 108-125",
+      "domain": "ux",
+      "skillUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/game-ui-accessibility-contrast/SKILL.md",
+      "referenceUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/game-ui-accessibility-contrast/references/chapter.md",
+      "pageUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/game-ui-accessibility-contrast",
+      "chapterUrl": "https://tecnicas-visuais-jogos.vercel.app/livros/ux-ui#cor-tipografia-icones-movimento",
+      "relatedTechniques": [
+        "aces",
+        "aa",
+        "foco"
+      ],
+      "relatedGlossary": [
+        "tom",
+        "mip-streaming"
+      ]
+    },
+    {
+      "name": "game-ux-wireframing-playtesting",
+      "title": "Game UX Wireflows, Greybox Prototypes & Unbiased Playtesting",
+      "titlePt": "Wireflows de UX, Protótipos Cinza e Playtesting sem Viés",
+      "description": "Validate game menus, onboarding, and HUD flows cheaply before investing in final art or code using User Flows, greybox wireframes, complete edge-state specs, and silent think-aloud playtests. Use when designing new screens, fixing player confusion, or running usability tests.",
+      "book": "ux-ui",
+      "specialty": false,
+      "bookTitle": "The Pocket Mentor for Video Game UX UI",
+      "chapter": 4,
+      "chapterId": "pesquisa-acessibilidade-testes",
+      "pages": "Ch. 5 · pp. 56-76",
+      "domain": "ux",
+      "skillUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/game-ux-wireframing-playtesting/SKILL.md",
+      "referenceUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/game-ux-wireframing-playtesting/references/chapter.md",
+      "pageUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/game-ux-wireframing-playtesting",
+      "chapterUrl": "https://tecnicas-visuais-jogos.vercel.app/livros/ux-ui#pesquisa-acessibilidade-testes",
+      "relatedTechniques": [
+        "foco"
+      ],
+      "relatedGlossary": [
+        "perfil"
+      ]
+    },
+    {
+      "name": "game-systems-taxonomy-elegance",
+      "title": "Interactive Taxonomy, Core Mechanism & Rule Elegance",
+      "titlePt": "Taxonomia Interativa, Mecanismo Central e Elegância de Regras",
+      "description": "Classify what you are building accurately (Toy/Sandbox vs. Puzzle vs. Contest vs. Ambiguous Strategy Game), anchor every rule around one Core Mechanism, and maximize Elegance (Emergent Depth / Inherent Complexity). Use when scoping a game concept, cutting feature bloat, or diagnosing why a complex game still feels shallow.",
+      "book": "teoria",
+      "specialty": false,
+      "bookTitle": "Game Design Theory",
+      "chapter": 2,
+      "chapterId": "mecanismo-central-elegancia",
+      "pages": "Ch. 2 · pp. 40-55",
+      "domain": "design",
+      "skillUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/game-systems-taxonomy-elegance/SKILL.md",
+      "referenceUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/game-systems-taxonomy-elegance/references/chapter.md",
+      "pageUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/game-systems-taxonomy-elegance",
+      "chapterUrl": "https://tecnicas-visuais-jogos.vercel.app/livros/teoria#mecanismo-central-elegancia",
+      "relatedTechniques": [
+        "wfc",
+        "gramatica"
+      ],
+      "relatedGlossary": [
+        "loop",
+        "passo"
+      ]
+    },
+    {
+      "name": "meaningful-decisions-randomness",
+      "title": "Meaningful Decisions, Input vs. Output RNG & Matchup Balance",
+      "titlePt": "Decisões Reais, Aleatoriedade Input vs. Output e Balanço",
+      "description": "Eliminate false choices, dominant strategies, grinding, and toxic output randomness while keeping single-player games fresh via Input Randomness and controlling asymmetrical balance complexity. Use when designing combat math, loot, roguelikes, card games, or multiplayer rosters.",
+      "book": "teoria",
+      "specialty": false,
+      "bookTitle": "Game Design Theory",
+      "chapter": 3,
+      "chapterId": "aleatoriedade-simetria-balanco",
+      "pages": "Ch. 2 · pp. 56-70",
+      "domain": "design",
+      "skillUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/meaningful-decisions-randomness/SKILL.md",
+      "referenceUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/meaningful-decisions-randomness/references/chapter.md",
+      "pageUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/meaningful-decisions-randomness",
+      "chapterUrl": "https://tecnicas-visuais-jogos.vercel.app/livros/teoria#aleatoriedade-simetria-balanco",
+      "relatedTechniques": [
+        "ruido",
+        "wfc"
+      ],
+      "relatedGlossary": [
+        "semente"
+      ]
+    },
+    {
+      "name": "invisible-onboarding-teaching",
+      "title": "Invisible Onboarding & Teaching Rules Through Play",
+      "titlePt": "Onboarding Invisível e Ensino de Regras Jogando",
+      "description": "Replace front-loaded tutorial text walls with safe, isolated level encounters, crisp feedback, and gradual complexity ramps (plus 3D spatial depth cues like contact drop shadows). Use when onboarding new players or fixing high minute-1 drop-off.",
+      "book": "teoria",
+      "specialty": false,
+      "bookTitle": "Game Design Theory",
+      "chapter": 4,
+      "chapterId": "falsas-escolhas-ensino-teoria-jogos",
+      "pages": "Ch. 2 · pp. 71-94",
+      "domain": "design",
+      "skillUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/invisible-onboarding-teaching/SKILL.md",
+      "referenceUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/invisible-onboarding-teaching/references/chapter.md",
+      "pageUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/invisible-onboarding-teaching",
+      "chapterUrl": "https://tecnicas-visuais-jogos.vercel.app/livros/teoria#falsas-escolhas-ensino-teoria-jogos",
+      "relatedTechniques": [
+        "foco"
+      ],
+      "relatedGlossary": [
+        "checkpoint",
+        "fsm"
+      ]
+    },
+    {
+      "name": "narrative-design-pillars-bible",
+      "title": "Narrative Design Pillars, Play-Don’t-Tell & Worldbuilding Iceberg",
+      "titlePt": "Pilares de Narrative Design, Jogue-Não-Conte e Iceberg de Mundo",
+      "description": "Architect coherent interactive stories from pre-production using \"Play, Do Not Tell\", a 1-sentence High Concept tied to the core gameplay verb, the 10/90 Worldbuilding Iceberg, and scannable Story Bibles. Use when kicking off a game’s narrative, writing world lore, or fixing ludonarrative dissonance.",
+      "book": "narrativa",
+      "specialty": false,
+      "bookTitle": "The Game Narrative Toolbox",
+      "chapter": 3,
+      "chapterId": "worldbuilding-iceberg",
+      "pages": "Ch. 3 · pp. 49-76",
+      "domain": "narrative",
+      "skillUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/narrative-design-pillars-bible/SKILL.md",
+      "referenceUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/narrative-design-pillars-bible/references/chapter.md",
+      "pageUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/narrative-design-pillars-bible",
+      "chapterUrl": "https://tecnicas-visuais-jogos.vercel.app/livros/narrativa#worldbuilding-iceberg",
+      "relatedTechniques": [
+        "gramatica",
+        "variacao",
+        "decal"
+      ],
+      "relatedGlossary": [
+        "semente"
+      ]
+    },
+    {
+      "name": "nonlinear-story-structures",
+      "title": "Nonlinear Story Structures: Foldback, Pearls, Golden Path & Storylets",
+      "titlePt": "Estruturas Não Lineares: Foldback, Pérolas, Golden Path e Storylets",
+      "description": "Choose and architect sustainable interactive story topologies — String of Pearls, Foldback/Braided branching, Modular Layers, Golden Path with Breadcrumbing, or Storylets — avoiding 2^N combinatorial explosion. Use when structuring quests, RPG campaigns, or open-world narratives.",
+      "book": "storytelling",
+      "specialty": false,
+      "bookTitle": "Interactive Storytelling",
+      "chapter": 4,
+      "chapterId": "estruturas-fusao-ramificacao-hipertexto",
+      "pages": "Ch. 8-9 · pp. 197-258",
+      "domain": "narrative",
+      "skillUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/nonlinear-story-structures/SKILL.md",
+      "referenceUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/nonlinear-story-structures/references/chapter.md",
+      "pageUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/nonlinear-story-structures",
+      "chapterUrl": "https://tecnicas-visuais-jogos.vercel.app/livros/storytelling#estruturas-fusao-ramificacao-hipertexto",
+      "relatedTechniques": [
+        "foco"
+      ],
+      "relatedGlossary": [
+        "fsm",
+        "checkpoint"
+      ]
+    },
+    {
+      "name": "interactive-dialogue-trees-barks",
+      "title": "Interactive Dialogue Trees (Hub-and-Spoke) & Concise Barks",
+      "titlePt": "Árvores de Diálogo (Hub-and-Spoke) e Barks Concisos",
+      "description": "Write punchy, playable game dialogue using Hub-and-Spoke conversation graphs, tone-honest choice labels, 15-25 word spoken turn caps, and varied combat/ambient barks. Use when authoring NPC conversations, RPG choices, or ambient voice lines.",
+      "book": "narrativa",
+      "specialty": false,
+      "bookTitle": "The Game Narrative Toolbox",
+      "chapter": 7,
+      "chapterId": "dialogo-ambiente-interativo",
+      "pages": "Ch. 7 · pp. 159-184",
+      "domain": "narrative",
+      "skillUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/interactive-dialogue-trees-barks/SKILL.md",
+      "referenceUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/interactive-dialogue-trees-barks/references/chapter.md",
+      "pageUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/interactive-dialogue-trees-barks",
+      "chapterUrl": "https://tecnicas-visuais-jogos.vercel.app/livros/narrativa#dialogo-ambiente-interativo",
+      "relatedTechniques": [
+        "foco"
+      ],
+      "relatedGlossary": [
+        "fsm",
+        "pool"
+      ]
+    },
+    {
+      "name": "dialogue-engines-interchangeable",
+      "title": "Criteria-Driven Dialogue Engines & Interruptible Bark Systems",
+      "titlePt": "Motores de Diálogo por Critérios e Sistemas de Barks",
+      "description": "Engineer reactive, event- and criteria-driven Dialogue Engines (Adams & Bateman) that select the most context-specific unused line while enforcing speaker exclusivity, cooldowns, TTL expiry, and clean combat interruptions. Use when building dynamic NPC chatter, reactive companions, or sports/action commentary.",
+      "book": "escrita",
+      "specialty": false,
+      "bookTitle": "Game Writing: Narrative Skills for Videogames",
+      "chapter": 6,
+      "chapterId": "dialogo-intercambiavel-motores",
+      "pages": "Ch. 13-14 · pp. 255-314",
+      "domain": "narrative",
+      "skillUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/dialogue-engines-interchangeable/SKILL.md",
+      "referenceUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/dialogue-engines-interchangeable/references/chapter.md",
+      "pageUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/dialogue-engines-interchangeable",
+      "chapterUrl": "https://tecnicas-visuais-jogos.vercel.app/livros/escrita#dialogo-intercambiavel-motores",
+      "relatedTechniques": [
+        "foco"
+      ],
+      "relatedGlossary": [
+        "fsm",
+        "pool"
+      ]
+    },
+    {
+      "name": "environmental-storytelling-cities",
+      "title": "Environmental Storytelling & \"The Tales Cities Tell\"",
+      "titlePt": "Narrativa Ambiental e \"As Histórias que as Cidades Contam\"",
+      "description": "Tell rich stories purely through architecture, urban districts, landmarks, props, wear, and sightlines without exposition dumps (Dimopoulos & Heussner). Use when designing open-world neighborhoods, cities, dungeons, or visual Golden Paths.",
+      "book": "escrita",
+      "specialty": false,
+      "bookTitle": "Game Writing: Narrative Skills for Videogames",
+      "chapter": 7,
+      "chapterId": "mmo-storytelling-cidades",
+      "pages": "Ch. 15-16 · pp. 315-364",
+      "domain": "narrative",
+      "skillUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/environmental-storytelling-cities/SKILL.md",
+      "referenceUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/environmental-storytelling-cities/references/chapter.md",
+      "pageUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/environmental-storytelling-cities",
+      "chapterUrl": "https://tecnicas-visuais-jogos.vercel.app/livros/escrita#mmo-storytelling-cidades",
+      "relatedTechniques": [
+        "gramatica",
+        "variacao",
+        "lod",
+        "decal"
+      ],
+      "relatedGlossary": [
+        "streaming",
+        "navmesh"
+      ]
+    },
+    {
+      "name": "game-characters-player-mask",
+      "title": "Game Characters, Distinct Voices & The Player’s Mask Contract",
+      "titlePt": "Personagens de Jogos, Voz Distinta e o Contrato da Máscara",
+      "description": "Design compelling protagonists and NPCs anchored in Bateman’s Play Contracts (Avatar as Mask), Glassner’s 3-layer character tension (Mask/Flaw/Goal), distinct voice rhythms, and player-ego respect. Use when creating player characters, companions, or antagonists.",
+      "book": "escrita",
+      "specialty": false,
+      "bookTitle": "Game Writing: Narrative Skills for Videogames",
+      "chapter": 9,
+      "chapterId": "avatar-mascara-contratos-jogo",
+      "pages": "Ch. 18 · pp. 379-400",
+      "domain": "narrative",
+      "skillUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/game-characters-player-mask/SKILL.md",
+      "referenceUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/game-characters-player-mask/references/chapter.md",
+      "pageUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/game-characters-player-mask",
+      "chapterUrl": "https://tecnicas-visuais-jogos.vercel.app/livros/escrita#avatar-mascara-contratos-jogo",
+      "relatedTechniques": [
+        "foco"
+      ],
+      "relatedGlossary": [
+        "fsm"
+      ]
+    },
+    {
+      "name": "narrative-localization-vo-pipeline",
+      "title": "Localization-Safe Script Sheets, VO Booth Prep & String Lock",
+      "titlePt": "Planilhas de Localização, Preparo de VO e String Lock",
+      "description": "Eliminate catastrophic localization and voice-over bugs using structured String-ID spreadsheets/Ink/Yarn, zero string concatenation, mandatory translator context, +40% UI headroom, and vocal-cord-safe VO session scheduling (Langdell, Seifert, Despain). Use when preparing scripts, localization tables, or VO recording.",
+      "book": "escrita",
+      "specialty": false,
+      "bookTitle": "Game Writing: Narrative Skills for Videogames",
+      "chapter": 4,
+      "chapterId": "localizacao-armadilhas",
+      "pages": "Ch. 11 · pp. 217-226",
+      "domain": "narrative",
+      "skillUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/narrative-localization-vo-pipeline/SKILL.md",
+      "referenceUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/narrative-localization-vo-pipeline/references/chapter.md",
+      "pageUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/narrative-localization-vo-pipeline",
+      "chapterUrl": "https://tecnicas-visuais-jogos.vercel.app/livros/escrita#localizacao-armadilhas",
+      "relatedTechniques": [
+        "foco"
+      ],
+      "relatedGlossary": [
+        "perfil"
+      ]
+    },
+    {
+      "name": "cutscenes-pacing-troubleshooting",
+      "title": "Cutscene Discipline, Participation Intensity & Narrative Troubleshooting",
+      "titlePt": "Disciplina de Cutscenes, Intensidade de Participação e Revisão",
+      "description": "Preserve Flow and player agency by avoiding climactic agency-stealing cutscenes, smoothing Participation Intensity shifts, guaranteeing painless boss retries, and revising cleanly around scope cuts (Glassner Ch. 10 & Heussner Ch. 8-9). Use when pacing drags, players hate retries, or production cuts hit story beats.",
+      "book": "storytelling",
+      "specialty": false,
+      "bookTitle": "Interactive Storytelling",
+      "chapter": 5,
+      "chapterId": "armadilhas-comuns-ficcao-interativa",
+      "pages": "Ch. 10 · pp. 259-290",
+      "domain": "narrative",
+      "skillUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/cutscenes-pacing-troubleshooting/SKILL.md",
+      "referenceUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/cutscenes-pacing-troubleshooting/references/chapter.md",
+      "pageUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/cutscenes-pacing-troubleshooting",
+      "chapterUrl": "https://tecnicas-visuais-jogos.vercel.app/livros/storytelling#armadilhas-comuns-ficcao-interativa",
+      "relatedTechniques": [
+        "foco"
+      ],
+      "relatedGlossary": [
+        "checkpoint",
+        "cadencia"
+      ]
+    },
+    {
+      "name": "participatory-story-environments",
+      "title": "Adaptive Story Environments, Reputation & Emergent AI Drama",
+      "titlePt": "Story Environments Adaptativos, Reputação e Drama Emergente c/ IA",
+      "description": "Architect reactive Story Environments (Glassner Ch. 12-14) where goal-driven NPCs, visible reputation systems, and a living Environment-as-Character create coherent emergent stories — ideal for systemic games and safe LLM-powered NPCs. Use when designing living towns, faction reputation, or AI-driven narrative agents.",
+      "book": "storytelling",
+      "specialty": false,
+      "bookTitle": "Interactive Storytelling",
+      "chapter": 6,
+      "chapterId": "story-environments-intensidade-participacao",
+      "pages": "Ch. 11-12 · pp. 291-396",
+      "domain": "narrative",
+      "skillUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/participatory-story-environments/SKILL.md",
+      "referenceUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/participatory-story-environments/references/chapter.md",
+      "pageUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/participatory-story-environments",
+      "chapterUrl": "https://tecnicas-visuais-jogos.vercel.app/livros/storytelling#story-environments-intensidade-participacao",
+      "relatedTechniques": [
+        "foco",
+        "vento",
+        "bruma"
+      ],
+      "relatedGlossary": [
+        "fsm",
         "navmesh"
       ]
     }

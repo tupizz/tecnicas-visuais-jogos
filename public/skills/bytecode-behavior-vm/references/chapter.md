@@ -1,6 +1,6 @@
 # Ch. 11: Bytecode (Virtual Machine)
 
-- **Book:** Game Programming Patterns — Robert Nystrom
+- **Book:** Game Programming Patterns (Robert Nystrom)
 - **Part:** IV · Behavioral Patterns
 - **Pages:** pp. 164-188
 - **Focus:** Executable Data
