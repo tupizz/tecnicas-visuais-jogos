@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Livros, arquitetura e padrões · Biblioteca de Desenvolvimento de Jogos</title>
+<meta name="description" content="Guia completo em português dos 20 capítulos de Game Programming Patterns e dos 16 capítulos de Game Engine Architecture, conectados às técnicas visuais e ao laboratório.">
+<meta property="og:title" content="Livros, arquitetura e padrões"><meta property="og:url" content="https://tecnicas-visuais-jogos.vercel.app/pt/livros"><meta property="og:locale" content="pt_BR"><meta property="og:locale:alternate" content="en_US">
+<link rel="canonical" href="https://tecnicas-visuais-jogos.vercel.app/pt/livros"><link rel="alternate" hreflang="en" href="https://tecnicas-visuais-jogos.vercel.app/livros"><link rel="alternate" hreflang="pt-BR" href="https://tecnicas-visuais-jogos.vercel.app/pt/livros"><link rel="alternate" hreflang="x-default" href="https://tecnicas-visuais-jogos.vercel.app/livros">
+<link rel="modulepreload" href="/livros-busca.js">
+<style>
+:root{color-scheme:light dark;--background:#fff;--foreground:#171717;--muted-foreground:#5f6368;--border:#dcdee1;--secondary:#eff1f3;--secondary-foreground:#171717;--accent:#e0e4e8;--accent-foreground:#171717;--primary:#171717;--primary-foreground:#fff;--ring:#2563eb;--radius:10px}
+@media(prefers-color-scheme:dark){:root{--background:#131517;--foreground:#eceef0;--muted-foreground:#a2a8ae;--border:#2f3438;--secondary:#24282c;--secondary-foreground:#eceef0;--accent:#343a40;--accent-foreground:#fff;--primary:#eceef0;--primary-foreground:#131517;--ring:#7aa7ff}}
+main{max-width:1160px;margin:0 auto;padding:28px 18px 56px}h1{font-size:clamp(26px,6vw,38px);line-height:1.12;margin:0 0 26px;letter-spacing:-.02em;text-wrap:balance}footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--border)}
+*{box-sizing:border-box}html,body{margin:0}body{background:var(--background,#fff);color:var(--foreground,#171717);font:15px/1.45 var(--font-sans,system-ui,sans-serif)}
+h2{font-size:19px;margin:34px 0 10px;line-height:1.25}h2:first-child{margin-top:0}p{margin:0 0 12px}.mu{color:var(--muted-foreground,#666)}
+a{color:inherit;text-underline-offset:3px;text-decoration-color:var(--muted-foreground,#888)}
+table{width:100%;border-collapse:collapse}th{text-align:left;font-size:13px;font-weight:600;color:var(--muted-foreground,#666);padding:6px 12px 6px 0;border-bottom:1px solid var(--border,#ddd)}td{padding:10px 12px 10px 0;border-bottom:1px solid var(--border,#ddd);vertical-align:top}td:first-child{font-weight:600}
+.chip{display:inline-block;margin:0 5px 5px 0;padding:3px 9px;border-radius:7px;background:var(--secondary,#f0f0f0);color:var(--secondary-foreground,#171717);text-decoration:none;font-size:13.5px;font-weight:500}.chip:hover{background:var(--accent,#e5e5e5);color:var(--accent-foreground,#171717)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:26px 20px}.card{min-width:0;scroll-margin-top:12px}.card:target h3{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.mais{display:inline-block;margin-top:9px;font-weight:600;font-size:14.5px}h3 a{text-decoration:none}h3 a:hover{text-decoration:underline}.im{display:block;position:relative;border-radius:var(--radius,10px);overflow:hidden;aspect-ratio:12/5}.im img{width:100%;height:100%;display:block;object-fit:cover}.im span{position:absolute;bottom:6px;background:rgba(0,0,0,.72);color:#fff;font-size:12px;padding:1px 7px;border-radius:5px}.im .a{left:6px}.im .b{left:calc(50% + 6px)}
+.hd{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:9px 0 5px}h3{font-size:16px;margin:0;line-height:1.3}h3 small{display:block;font-weight:400;font-size:13px;color:var(--muted-foreground,#666)}
+.pe{flex:none;font-size:12.5px;font-weight:600;padding:2px 8px;border-radius:6px}.g{background:#d5efdc;color:#11512a}.y{background:#fbe9b5;color:#5f4300}.r{background:#f9d3cd;color:#7a1c10}
+dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14px}dt{color:var(--muted-foreground,#666)}dd{margin:0}
+@media(max-width:560px){.st thead{display:none}.st tr{display:block;padding:10px 0;border-bottom:1px solid var(--border,#ddd)}.st td{display:block;border:0;padding:0 0 5px}.st td[data-l]:before{content:attr(data-l) ": ";color:var(--muted-foreground,#666);font-size:13px}}
+.atalhos{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px;font-weight:600;flex-wrap:wrap}
+#cenas{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+#cenas a{text-decoration:none;display:block;line-height:1.25}
+#cenas a:hover strong{text-decoration:underline}
+#cenas img{width:100%;aspect-ratio:6/5;object-fit:cover;height:auto;display:block;border-radius:var(--radius)}
+#cenas strong{display:block;margin:9px 0 4px;text-wrap:balance}
+#cenas .mu,.etapas .mu{font-size:13px}
+#tecnicas{scroll-margin-top:18px}
+.busca{width:min(100%,520px);font:inherit;padding:11px 12px;border:1px solid var(--border);border-radius:8px;color:inherit;background:var(--background);margin:0 0 12px}
+[hidden]{display:none!important}
+.cena{max-width:924px;font-size:16px;line-height:1.48}
+.cena h1{margin-bottom:12px}
+.cena>p{max-width:660px}
+.cena>p.mu{font-size:14px}
+.etapas{padding:0;margin:24px 0 40px;list-style:none;border-bottom:1px solid var(--border)}
+.etapas li{display:grid;grid-template-columns:minmax(0,44%) minmax(0,1fr);gap:28px;align-items:center;padding:24px 0;scroll-margin-top:12px;border-top:1px solid var(--border)}
+.etapas li:target h2{text-decoration:underline;text-underline-offset:4px}
+.etapas h2{margin:4px 0 6px;font-size:21px}
+.etapas p{margin:0 0 6px}
+.etapas .link{font-size:15px;margin-right:15px;padding:6px 0;display:inline-block;font-weight:600}
+@media(max-width:700px){
+  #cenas{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}
+  #cenas a:last-child{grid-column:span 2;display:grid;grid-template-columns:calc(50% - 6px) 1fr;gap:4px 12px}
+  #cenas a:last-child img{grid-row:span 2;aspect-ratio:1.8;height:100%}
+  #cenas a:last-child strong{align-self:end;margin-top:0}
+  #cenas img{aspect-ratio:1.56;height:auto}
+  .etapas li{grid-template-columns:1fr;gap:12px}
+  .cena{padding-top:20px}
+}
+
+</style><link rel="stylesheet" href="/guia.css"><script src="/tema.js"></script><link rel="stylesheet" href="/biblioteca.css"></head><body>
+<main class="livros-hub">
+<nav class="principal" aria-label="Principal">
+  <a href="/pt/" class="marca-site"><svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true">
+  <path fill="#55eaa9" d="M2 12 20 2l18 10-18 10z"/><path fill="#21996a" d="M2 15l16.5 9v14L2 29Z"/>
+  <path fill="#3bc68e" d="m38 15-16.5 9v14L38 29Z"/><path fill="#14352c" d="m10 12 10-5 10 5-10 5Z"/></svg>
+  <span>Biblioteca de Desenvolvimento de Jogos</span></a>
+  <button type="button" aria-label="Menu" aria-controls="menu" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  <div id="menu"><a href="/pt/" data-page="explore"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM16 8l-2.5 5.5L8 16l2.5-5.5Z"/></svg>Explorar</a><a href="/pt/#visual" data-page="visual"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M3 5h18v14H3zM3 16l6-6 5 5 3-3 4 4M16 8h.01"/></svg>Técnicas visuais</a><a href="/pt/design" data-page="design"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 7h14l3 11-2 1-4-4H8l-4 4-2-1zM7 10v4m-2-2h4m7-1h.01M18 13h.01"/></svg>Game Design</a><a href="/pt/#engenharia" data-page="engineering"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M7 7l-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"/></svg>Engenharia de jogos</a><a href="/pt/#laboratorio" data-page="lab"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M9 3h6M10 3v6L4 19q-1 2 1 2h14q2 0 1-2L14 9V3M8 14h8"/></svg>Laboratório</a><a href="/pt/livros" data-page="books" aria-current="page"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M3 4q6-1 9 2 3-3 9-2v15q-6-1-9 2-3-3-9-2zM12 6v15"/></svg>Livros</a><a href="/pt/#cenas" data-page="scenes"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M3 5h18v15H3zM3 10h18M10 5l-4 5M17 5l-4 5"/></svg>Cenas</a><a href="/pt/glossario" data-page="glossary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M4 4h16v16H4zM8 9h8M8 13h5"/></svg>Glossário</a><a href="/pt/prompts" data-page="prompts"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 6l6 6-6 6m8 0h7"/></svg>Prompts</a></div>
+<a class="idioma" data-idioma="en" href="/livros" hreflang="en" title="View in English" aria-label="EN, view in English" lang="en">EN</a>
+<button type="button" data-tema aria-label="Ativar tema claro" title="Ativar tema claro">
+  <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+    <g><circle cx="12" cy="12" r="4"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/></g>
+    <path d="M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12Z"/>
+  </svg></button>
+</nav>
+
+  <a class="topo" data-volta href="/pt/">← Biblioteca</a>
+  <h1>Livros, arquitetura e padrões</h1>
+  <p class="intro-livros">Todo o conteúdo estruturado de <strong>Game Programming Patterns</strong> (20 capítulos) e <strong>Game Engine Architecture</strong> (16 capítulos), organizado por livro, subsistema e problema prático — ao lado dos estudos interativos de Game Design.</p>
+
+  <h2 class="livros-secao-titulo">Arquitetura de motores e padrões</h2>
+  <div class="livros-grade livros-destaque">
+    <a class="livro-cartao" href="/pt/livros/padroes">
+      <span class="livro-tag">Livro 1 · 20 capítulos · 19 padrões</span>
+      <strong>Game Programming Patterns</strong>
+      <span class="mu">Robert Nystrom · Edição completa (© 2009–2015 · 6 partes · 20 capítulos · 19 padrões)</span>
+      <span class="livro-cta">Abrir todos os 20 capítulos →</span>
+    </a>
+    <a class="livro-cartao" href="/pt/livros/engine">
+      <span class="livro-tag">Livro 2 · 16 capítulos · 1.018 páginas</span>
+      <strong>Game Engine Architecture</strong>
+      <span class="mu">Jason Gregory (Lead Programmer, Naughty Dog) · 2ª Edição (CRC Press, © 2015 · ISBN 978-1-4665-6006-2 · 5 partes · 16 capítulos · 1.018 páginas)</span>
+      <span class="livro-cta">Abrir todos os 16 capítulos →</span>
+    </a>
+  </div>
+
+  <h2 class="livros-secao-titulo">Game design e game feel (capítulos interativos)</h2>
+  <div class="livros-grade">
+    <a class="livro-cartao" href="/pt/design#sellers">
+      <span class="livro-tag">12 capítulos jogáveis</span>
+      <strong>Advanced Game Design: A Systems Approach</strong>
+      <span class="mu">Michael Sellers · Acompanhe uma escolha para entender como as regras se combinam. Sellers liga as peças do jogo à experiência de quem joga e ao trabalho da equipe que o cria.</span>
+      <span class="livro-cta">Abrir índice de capítulos →</span>
+    </a><a class="livro-cartao" href="/pt/design#swink">
+      <span class="livro-tag">19 capítulos jogáveis</span>
+      <strong>Game Feel: A Game Designer’s Guide to Virtual Sensation</strong>
+      <span class="mu">Steve Swink · Por que fazer uma curva dá gosto em um jogo e é tão difícil em outro? Swink acompanha o movimento desde o gesto da mão até a resposta na tela e a próxima correção.</span>
+      <span class="livro-cta">Abrir índice de capítulos →</span>
+    </a>
+  </div>
+
+  <section id="trilhas" class="trilhas-bloco">
+    <h2>Comece pelo problema que você quer resolver</h2>
+    <div class="trilhas-grade">
+      <article class="trilha" id="trilha-memoria">
+        <h3>Memória, cache e pausas de GC</h3>
+        <p class="mu">Quando o jogo trava por alocações repetidas, fragmentação, objetos espalhados na heap ou excesso de VRAM no celular.</p>
+        <div class="trilha-links">
+          <span class="trilha-rotulo">Padrões (GPP)</span><div><a class="chip" href="/pt/livros/padroes#data-locality">Cap. 17 · Localidade de Dados</a><a class="chip" href="/pt/livros/padroes#object-pool">Cap. 19 · Reserva de Objetos (Object Pool)</a><a class="chip" href="/pt/livros/padroes#flyweight">Cap. 3 · Peso-mosca</a></div>
+          <span class="trilha-rotulo">Engine (GEA)</span><div><a class="chip" href="/pt/livros/engine#engenharia-cache">Cap. 3 · Dados, memória, pipelines e cache de CPU</a><a class="chip" href="/pt/livros/engine#sistemas-memoria">Cap. 5 · Inicialização, alocadores de memória e contêineres</a><a class="chip" href="/pt/livros/engine#ferramentas-perfil">Cap. 2 · Ferramentas, profilers e vazamentos</a></div>
+          <span class="trilha-rotulo">Visual e glossário</span><div><a class="chip" href="/pt/t/instancia">Instâncias</a><a class="chip" href="/pt/t/particulas">Partículas</a><a class="chip" href="/pt/t/decal">Adesivos</a><a class="chip" href="/pt/glossario#pool">Reserva de objetos</a><a class="chip" href="/pt/glossario#cpu">Processador</a><a class="chip" href="/pt/glossario#perfil">Análise de desempenho</a><a class="chip" href="/pt/glossario#mip-streaming">Residência de texturas</a></div>
+        </div>
+        <a class="atalho-prompt" href="/pt/prompts#alocadores">Montar prompt · Reduzir lixo de memória e fragmentação com pools →</a>
+      </article><article class="trilha" id="trilha-streaming">
+        <h3>Mundos grandes, chunks e streaming</h3>
+        <p class="mu">Como dividir uma cidade ou mapa enorme em setores carregados e descartados sob demanda, sem congelar a tela nem vazar memória.</p>
+        <div class="trilha-links">
+          <span class="trilha-rotulo">Padrões (GPP)</span><div><a class="chip" href="/pt/livros/padroes#spatial-partition">Cap. 20 · Partição Espacial</a><a class="chip" href="/pt/livros/padroes#state">Cap. 7 · Estado e Máquinas de Estados</a><a class="chip" href="/pt/livros/padroes#event-queue">Cap. 15 · Fila de Eventos</a><a class="chip" href="/pt/livros/padroes#object-pool">Cap. 19 · Reserva de Objetos (Object Pool)</a></div>
+          <span class="trilha-rotulo">Engine (GEA)</span><div><a class="chip" href="/pt/livros/engine#recursos-streaming">Cap. 6 · Sistema de arquivos e Gerenciador de Recursos</a><a class="chip" href="/pt/livros/engine#anatomia-mundo">Cap. 14 · Anatomia do mundo e motores orientados a dados</a><a class="chip" href="/pt/livros/engine#gameplay-chunks">Cap. 15 · Streaming de mundos, handles, updates em lote e eventos</a></div>
+          <span class="trilha-rotulo">Visual e glossário</span><div><a class="chip" href="/pt/t/lod">Níveis de detalhe</a><a class="chip" href="/pt/t/clipmap">Malha em anéis</a><a class="chip" href="/pt/t/impostor">Impostor</a><a class="chip" href="/pt/glossario#streaming">Carregamento sob demanda</a><a class="chip" href="/pt/glossario#mip-streaming">Residência de texturas</a><a class="chip" href="/pt/glossario#checkpoint">Ponto de retorno</a></div>
+        </div>
+        <a class="atalho-prompt" href="/pt/prompts#setores">Montar prompt · Carregamento por setores →</a>
+      </article><article class="trilha" id="trilha-visibilidade">
+        <h3>Visibilidade, culling e desenho em lote</h3>
+        <p class="mu">Parar de enviar 80–90% de geometria oculta à GPU, reduzir chamadas de desenho e manter triângulos sob controle em ruas e florestas.</p>
+        <div class="trilha-links">
+          <span class="trilha-rotulo">Padrões (GPP)</span><div><a class="chip" href="/pt/livros/padroes#spatial-partition">Cap. 20 · Partição Espacial</a><a class="chip" href="/pt/livros/padroes#dirty-flag">Cap. 18 · Marcador de Sujo (Dirty Flag)</a><a class="chip" href="/pt/livros/padroes#flyweight">Cap. 3 · Peso-mosca</a><a class="chip" href="/pt/livros/padroes#data-locality">Cap. 17 · Localidade de Dados</a></div>
+          <span class="trilha-rotulo">Engine (GEA)</span><div><a class="chip" href="/pt/livros/engine#motor-renderizacao">Cap. 10 · O Motor de Renderização</a><a class="chip" href="/pt/livros/engine#colisao-fisica">Cap. 12 · Colisão e Dinâmica de Corpos Rígidos</a><a class="chip" href="/pt/livros/engine#matematica-3d">Cap. 4 · Matemática 3D, volumes e SIMD</a></div>
+          <span class="trilha-rotulo">Visual e glossário</span><div><a class="chip" href="/pt/t/culling">Descarte do que não se vê</a><a class="chip" href="/pt/t/instancia">Instâncias</a><a class="chip" href="/pt/t/lod">Níveis de detalhe</a><a class="chip" href="/pt/t/recorte">Folhas em planos recortados</a><a class="chip" href="/pt/t/interior">Interior falso</a><a class="chip" href="/pt/glossario#culling">Descarte por visibilidade</a><a class="chip" href="/pt/glossario#draw-call">Chamada de desenho</a><a class="chip" href="/pt/glossario#batching">Agrupamento de desenhos</a><a class="chip" href="/pt/glossario#instancing">Repetição por instâncias</a><a class="chip" href="/pt/glossario#overdraw">Redesenho do mesmo pixel</a></div>
+        </div>
+        <a class="atalho-prompt" href="/pt/prompts#spatial-partition">Montar prompt · Índice espacial 2D/3D (grade, quadtree ou BVH) →</a>
+      </article><article class="trilha" id="trilha-loop-paralelo">
+        <h3>Laço de jogo, cadência e paralelismo</h3>
+        <p class="mu">Manter física estável em qualquer taxa de tela, evitar stutters e distribuir geração/decodificação entre workers sem duplicar memória.</p>
+        <div class="trilha-links">
+          <span class="trilha-rotulo">Padrões (GPP)</span><div><a class="chip" href="/pt/livros/padroes#game-loop">Cap. 9 · Laço de Jogo</a><a class="chip" href="/pt/livros/padroes#double-buffer">Cap. 8 · Buffer Duplo</a><a class="chip" href="/pt/livros/padroes#update-method">Cap. 10 · Método de Atualização</a><a class="chip" href="/pt/livros/padroes#event-queue">Cap. 15 · Fila de Eventos</a></div>
+          <span class="trilha-rotulo">Engine (GEA)</span><div><a class="chip" href="/pt/livros/engine#loop-multiprocessamento">Cap. 7 · Laço de jogo, tempo e multiprocessamento</a><a class="chip" href="/pt/livros/engine#depuracao-profiling">Cap. 9 · Depuração, visualização técnica e telemetria in-game</a><a class="chip" href="/pt/livros/engine#entrada-hid">Cap. 8 · Dispositivos de entrada (HID)</a></div>
+          <span class="trilha-rotulo">Visual e glossário</span><div><a class="chip" href="/pt/t/quaternion">Giro sem travar</a><a class="chip" href="/pt/t/aa">Bordas limpas</a><a class="chip" href="/pt/t/sombra">Sombra suave do sol</a><a class="chip" href="/pt/glossario#loop">Ciclo do jogo</a><a class="chip" href="/pt/glossario#passo">Passo da simulação</a><a class="chip" href="/pt/glossario#cadencia">Cadência dos quadros</a><a class="chip" href="/pt/glossario#orcamento">Orçamento de quadro</a></div>
+        </div>
+        <a class="atalho-prompt" href="/pt/prompts#job-system">Montar prompt · Dividir geração e decodificação em jobs e workers →</a>
+      </article><article class="trilha" id="trilha-desacoplamento">
+        <h3>Desacoplamento e arquitetura orientada a dados</h3>
+        <p class="mu">Escalar tipos de prédios, espécies, inimigos e subsistemas sem virar um emaranhado de herança rígida nem Singletons ocultos.</p>
+        <div class="trilha-links">
+          <span class="trilha-rotulo">Padrões (GPP)</span><div><a class="chip" href="/pt/livros/padroes#arquitetura-performance">Cap. 1 · Arquitetura, desempenho e jogos</a><a class="chip" href="/pt/livros/padroes#component">Cap. 14 · Componente</a><a class="chip" href="/pt/livros/padroes#type-object">Cap. 13 · Objeto de Tipo</a><a class="chip" href="/pt/livros/padroes#prototype">Cap. 5 · Protótipo</a><a class="chip" href="/pt/livros/padroes#observer">Cap. 4 · Observador</a><a class="chip" href="/pt/livros/padroes#command">Cap. 2 · Comando</a><a class="chip" href="/pt/livros/padroes#singleton">Cap. 6 · Singleton (e por que evitar)</a></div>
+          <span class="trilha-rotulo">Engine (GEA)</span><div><a class="chip" href="/pt/livros/engine#arquitetura-runtime">Cap. 1 · Introdução e arquitetura de runtime</a><a class="chip" href="/pt/livros/engine#anatomia-mundo">Cap. 14 · Anatomia do mundo e motores orientados a dados</a><a class="chip" href="/pt/livros/engine#gameplay-chunks">Cap. 15 · Streaming de mundos, handles, updates em lote e eventos</a></div>
+          <span class="trilha-rotulo">Visual e glossário</span><div><a class="chip" href="/pt/t/gramatica">Gramática de formas</a><a class="chip" href="/pt/t/variacao">Cor por peça</a><a class="chip" href="/pt/t/wfc">Colapso de função de onda</a><a class="chip" href="/pt/glossario#fsm">Máquina de estados finitos</a><a class="chip" href="/pt/glossario#semente">Semente de geração</a></div>
+        </div>
+        <a class="atalho-prompt" href="/pt/prompts#desacoplar">Montar prompt · Desacoplar entidades com Component, Type Object e FSM →</a>
+      </article><article class="trilha" id="trilha-graficos-som">
+        <h3>Pipeline gráfico, iluminação, movimento e áudio</h3>
+        <p class="mu">Da precisão de profundidade (Reversed-Z) e texturas comprimidas (ASTC) até PBR, sombras em cascata, TAA, animação e áudio 3D.</p>
+        <div class="trilha-links">
+          <span class="trilha-rotulo">Padrões (GPP)</span><div><a class="chip" href="/pt/livros/padroes#double-buffer">Cap. 8 · Buffer Duplo</a><a class="chip" href="/pt/livros/padroes#flyweight">Cap. 3 · Peso-mosca</a><a class="chip" href="/pt/livros/padroes#state">Cap. 7 · Estado e Máquinas de Estados</a></div>
+          <span class="trilha-rotulo">Engine (GEA)</span><div><a class="chip" href="/pt/livros/engine#motor-renderizacao">Cap. 10 · O Motor de Renderização</a><a class="chip" href="/pt/livros/engine#sistema-animacao">Cap. 11 · Sistemas de Animação</a><a class="chip" href="/pt/livros/engine#sistema-audio">Cap. 13 · Tecnologia e Arquitetura de Áudio</a><a class="chip" href="/pt/livros/engine#alem-do-motor">Cap. 16 · Sistemas adicionais e camadas de gameplay</a></div>
+          <span class="trilha-rotulo">Visual e glossário</span><div><a class="chip" href="/pt/t/pbr">Aspereza e metal</a><a class="chip" href="/pt/t/ibl">Luz do ambiente</a><a class="chip" href="/pt/t/sombra">Sombra suave do sol</a><a class="chip" href="/pt/t/aa">Bordas limpas</a><a class="chip" href="/pt/t/aces">Tratamento de cor</a><a class="chip" href="/pt/t/bruma">Bruma por distância</a><a class="chip" href="/pt/t/rayleigh">Azul da distância</a><a class="chip" href="/pt/glossario#profundidade">Mapa de profundidade</a><a class="chip" href="/pt/glossario#z-fighting">Superfícies em disputa</a><a class="chip" href="/pt/glossario#pbr">Materiais com base física</a><a class="chip" href="/pt/glossario#hdr">Faixa dinâmica ampla</a><a class="chip" href="/pt/glossario#taa">Suavização temporal</a><a class="chip" href="/pt/glossario#deformacao">Animação dos vértices</a></div>
+        </div>
+        <a class="atalho-prompt" href="/pt/prompts#texturas-gpu">Montar prompt · Comprimir texturas para GPU (ASTC/KTX2) e carregar perto →</a>
+      </article>
+    </div>
+  </section>
+
+  <section id="catalogo-livros" class="catalogo-livros">
+    <h2>Buscar em todos os 36 capítulos</h2>
+    <div class="filtros livros-filtros">
+      <div class="pesquisa">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+  <input disabled class="busca" type="search" autocomplete="off" maxlength="150" aria-label="Padrão, subsistema, sigla ou sintoma (ex.: SoA, ASTC, BVH, pool, streaming)" placeholder="Padrão, subsistema, sigla ou sintoma (ex.: SoA, ASTC, BVH, pool, streaming)">
+  <kbd aria-hidden="true">/</kbd></div>
+      <select disabled id="livro" aria-label="Livro">
+        <option value="">Os dois livros</option>
+        <option value="padroes">Game Programming Patterns (20)</option>
+        <option value="engine">Game Engine Architecture (16)</option>
+      </select>
+      <select disabled id="trilha" aria-label="Trilha de estudo">
+        <option value="">Todas as trilhas</option>
+        <option value="memoria">Memória, cache e pausas de GC</option><option value="streaming">Mundos grandes, chunks e streaming</option><option value="visibilidade">Visibilidade, culling e desenho em lote</option><option value="loop-paralelo">Laço de jogo, cadência e paralelismo</option><option value="desacoplamento">Desacoplamento e arquitetura orientada a dados</option><option value="graficos-som">Pipeline gráfico, iluminação, movimento e áudio</option>
+      </select>
+    </div>
+    <div class="resultado"><span id="contador" role="status">36 capítulos</span><button type="button" id="limpar" hidden>Limpar busca e filtros</button></div>
+    <div class="lista-capitulos">
+      <a class="cap-linha" href="/pt/livros/padroes#arquitetura-performance" data-livro="padroes" data-trilhas="desacoplamento" data-chaves="Arquitetura, desempenho e jogos Architecture, Performance, and Games Fundação Equilibrar clareza para mudar rápido com desempenho real em tempo de execução — sem abstrações especulativas nem otimização cega antes de medir. arquitetura acoplamento desacoplamento otimizacao prematura abstracao trade-off performance codigo limpo I · Introdução gpp nystrom patterns padroes">
+        <span class="cap-meta"><span class="pe g">GPP Cap. 1</span> <span class="mu">I · Introdução · pp. 17–27</span></span>
+        <strong>Arquitetura, desempenho e jogos</strong>
+        <span class="cap-en">Architecture, Performance, and Games</span>
+        <span class="cap-resumo">Equilibrar clareza para mudar rápido com desempenho real em tempo de execução — sem abstrações especulativas nem otimização cega antes de medir.</span>
+      </a><a class="cap-linha" href="/pt/livros/padroes#command" data-livro="padroes" data-trilhas="desacoplamento" data-chaves="Comando Command Desacoplamento Transformar uma chamada de método ou pedido de ação em um objeto/registro de dados de primeira classe, permitindo enfileirar, remapear, gravar, reproduzir e desfazer ações. command entrada input remapear controles undo desfazer replay ia fila de comandos II · Padrões de projeto revisitados gpp nystrom patterns padroes">
+        <span class="cap-meta"><span class="pe g">GPP Cap. 2</span> <span class="mu">II · Padrões de projeto revisitados · pp. 28–39</span></span>
+        <strong>Comando</strong>
+        <span class="cap-en">Command</span>
+        <span class="cap-resumo">Transformar uma chamada de método ou pedido de ação em um objeto/registro de dados de primeira classe, permitindo enfileirar, remapear, gravar, reproduzir e desfazer ações.</span>
+      </a><a class="cap-linha" href="/pt/livros/padroes#flyweight" data-livro="padroes" data-trilhas="memoria visibilidade graficos-som" data-chaves="Peso-mosca Flyweight Memória e GPU Reduzir drasticamente memória e chamadas de desenho separando o estado intrínseco (compartilhado e imutável) do estado extrínseco (único por instância). flyweight estado intrinseco extrinseco compartilhar malha material tabela instancing memoria vram II · Padrões de projeto revisitados gpp nystrom patterns padroes">
+        <span class="cap-meta"><span class="pe g">GPP Cap. 3</span> <span class="mu">II · Padrões de projeto revisitados · pp. 40–49</span></span>
+        <strong>Peso-mosca</strong>
+        <span class="cap-en">Flyweight</span>
+        <span class="cap-resumo">Reduzir drasticamente memória e chamadas de desenho separando o estado intrínseco (compartilhado e imutável) do estado extrínseco (único por instância).</span>
+      </a><a class="cap-linha" href="/pt/livros/padroes#observer" data-livro="padroes" data-trilhas="desacoplamento" data-chaves="Observador Observer Desacoplamento Permitir que um sistema notifique outros interessados quando algo acontece sem que o emissor precise conhecer quem está escutando. observer eventos pub sub sinais callback listener vazamento memoria desacoplar II · Padrões de projeto revisitados gpp nystrom patterns padroes">
+        <span class="cap-meta"><span class="pe g">GPP Cap. 4</span> <span class="mu">II · Padrões de projeto revisitados · pp. 50–66</span></span>
+        <strong>Observador</strong>
+        <span class="cap-en">Observer</span>
+        <span class="cap-resumo">Permitir que um sistema notifique outros interessados quando algo acontece sem que o emissor precise conhecer quem está escutando.</span>
+      </a><a class="cap-linha" href="/pt/livros/padroes#prototype" data-livro="padroes" data-trilhas="desacoplamento" data-chaves="Protótipo Prototype Modelagem de dados Especificar tipos de objetos usando uma instância modelo (ou template de dados com delegação) e criar novos objetos clonando ou herdando atributos desse protótipo. prototype clone template heranca de dados json prefab familia variacoes II · Padrões de projeto revisitados gpp nystrom patterns padroes">
+        <span class="cap-meta"><span class="pe g">GPP Cap. 5</span> <span class="mu">II · Padrões de projeto revisitados · pp. 67–81</span></span>
+        <strong>Protótipo</strong>
+        <span class="cap-en">Prototype</span>
+        <span class="cap-resumo">Especificar tipos de objetos usando uma instância modelo (ou template de dados com delegação) e criar novos objetos clonando ou herdando atributos desse protótipo.</span>
+      </a><a class="cap-linha" href="/pt/livros/padroes#singleton" data-livro="padroes" data-trilhas="desacoplamento" data-chaves="Singleton (e por que evitar) Singleton Antipadrão Garantir uma única instância global de uma classe com acesso global — capítulo dedicado a mostrar por que quase sempre causa mais dano do que benefício em jogos. singleton global antipadrao estado global acoplamento inicializacao context loss II · Padrões de projeto revisitados gpp nystrom patterns padroes">
+        <span class="cap-meta"><span class="pe g">GPP Cap. 6</span> <span class="mu">II · Padrões de projeto revisitados · pp. 82–96</span></span>
+        <strong>Singleton (e por que evitar)</strong>
+        <span class="cap-en">Singleton</span>
+        <span class="cap-resumo">Garantir uma única instância global de uma classe com acesso global — capítulo dedicado a mostrar por que quase sempre causa mais dano do que benefício em jogos.</span>
+      </a><a class="cap-linha" href="/pt/livros/padroes#state" data-livro="padroes" data-trilhas="streaming graficos-som" data-chaves="Estado e Máquinas de Estados State · FSM, HFSM &amp; Pushdown Automata Controle de fluxo Permitir que um objeto altere seu comportamento conforme seu estado interno usando Máquinas de Estados Finitos (FSM), estados concorrentes, hierárquicos (HFSM) ou pilha (Pushdown). state fsm maquina de estados hfsm hierarquica pushdown pilha transicoes ciclo de vida ia II · Padrões de projeto revisitados gpp nystrom patterns padroes">
+        <span class="cap-meta"><span class="pe g">GPP Cap. 7</span> <span class="mu">II · Padrões de projeto revisitados · pp. 97–116</span></span>
+        <strong>Estado e Máquinas de Estados</strong>
+        <span class="cap-en">State · FSM, HFSM & Pushdown Automata</span>
+        <span class="cap-resumo">Permitir que um objeto altere seu comportamento conforme seu estado interno usando Máquinas de Estados Finitos (FSM), estados concorrentes, hierárquicos (HFSM) ou pilha (Pushdown).</span>
+      </a><a class="cap-linha" href="/pt/livros/padroes#double-buffer" data-livro="padroes" data-trilhas="loop-paralelo graficos-som" data-chaves="Buffer Duplo Double Buffer Sequência e Render Fazer com que uma sequência de operações parciais e demoradas apareça para quem lê como se tivesse acontecido de forma instantânea e atômica. double buffer ping pong swap chain tearing taa sombra atomico dois buffers III · Padrões de sequência gpp nystrom patterns padroes">
+        <span class="cap-meta"><span class="pe g">GPP Cap. 8</span> <span class="mu">III · Padrões de sequência · pp. 117–132</span></span>
+        <strong>Buffer Duplo</strong>
+        <span class="cap-en">Double Buffer</span>
+        <span class="cap-resumo">Fazer com que uma sequência de operações parciais e demoradas apareça para quem lê como se tivesse acontecido de forma instantânea e atômica.</span>
+      </a><a class="cap-linha" href="/pt/livros/padroes#game-loop" data-livro="padroes" data-trilhas="loop-paralelo" data-chaves="Laço de Jogo Game Loop Tempo e Cadência Desacoplar a progressão do tempo da simulação tanto da entrada do usuário quanto da velocidade real do processador e da taxa de atualização da tela. game loop timestep passo fixo delta time interpolacao requestanimationframe espiral da morte cadencia III · Padrões de sequência gpp nystrom patterns padroes">
+        <span class="cap-meta"><span class="pe g">GPP Cap. 9</span> <span class="mu">III · Padrões de sequência · pp. 133–147</span></span>
+        <strong>Laço de Jogo</strong>
+        <span class="cap-en">Game Loop</span>
+        <span class="cap-resumo">Desacoplar a progressão do tempo da simulação tanto da entrada do usuário quanto da velocidade real do processador e da taxa de atualização da tela.</span>
+      </a><a class="cap-linha" href="/pt/livros/padroes#update-method" data-livro="padroes" data-trilhas="loop-paralelo" data-chaves="Método de Atualização Update Method Simulação Simular uma coleção de objetos independentes instruindo cada um a avançar exatamente um pequeno passo de comportamento por quadro. update method atualizar entidades comportamento por quadro corrotina fatias dormentes III · Padrões de sequência gpp nystrom patterns padroes">
+        <span class="cap-meta"><span class="pe g">GPP Cap. 10</span> <span class="mu">III · Padrões de sequência · pp. 148–163</span></span>
+        <strong>Método de Atualização</strong>
+        <span class="cap-en">Update Method</span>
+        <span class="cap-resumo">Simular uma coleção de objetos independentes instruindo cada um a avançar exatamente um pequeno passo de comportamento por quadro.</span>
+      </a><a class="cap-linha" href="/pt/livros/padroes#bytecode" data-livro="padroes" data-trilhas="" data-chaves="Bytecode (Máquina Virtual) Bytecode Dados executáveis Dar ao comportamento a flexibilidade de dados codificando-o como instruções compactas executadas por uma máquina virtual simples e isolada. bytecode vm maquina virtual pilha opcodes scripting regras dados executaveis IV · Padrões de comportamento gpp nystrom patterns padroes">
+        <span class="cap-meta"><span class="pe g">GPP Cap. 11</span> <span class="mu">IV · Padrões de comportamento · pp. 164–188</span></span>
+        <strong>Bytecode (Máquina Virtual)</strong>
+        <span class="cap-en">Bytecode</span>
+        <span class="cap-resumo">Dar ao comportamento a flexibilidade de dados codificando-o como instruções compactas executadas por uma máquina virtual simples e isolada.</span>
+      </a><a class="cap-linha" href="/pt/livros/padroes#subclass-sandbox" data-livro="padroes" data-trilhas="" data-chaves="Caixa de Areia de Subclasse Subclass Sandbox Comportamento Definir comportamentos variados em muitas subclasses usando apenas um conjunto restrito e protegido de operações de alto nível fornecidas pela classe base. subclass sandbox caixa de areia heranca classe base primitivas poderes comportamentos IV · Padrões de comportamento gpp nystrom patterns padroes">
+        <span class="cap-meta"><span class="pe g">GPP Cap. 12</span> <span class="mu">IV · Padrões de comportamento · pp. 189–201</span></span>
+        <strong>Caixa de Areia de Subclasse</strong>
+        <span class="cap-en">Subclass Sandbox</span>
+        <span class="cap-resumo">Definir comportamentos variados em muitas subclasses usando apenas um conjunto restrito e protegido de operações de alto nível fornecidas pela classe base.</span>
+      </a><a class="cap-linha" href="/pt/livros/padroes#type-object" data-livro="padroes" data-trilhas="desacoplamento" data-chaves="Objeto de Tipo Type Object Orientação a dados Permitir a criação flexível de novos "tipos" em dados sem criar novas classes em código, usando uma classe genérica onde cada instância aponta para um objeto descritor de tipo. type object objeto de tipo especies familias data driven catalogo configuracao tabela IV · Padrões de comportamento gpp nystrom patterns padroes">
+        <span class="cap-meta"><span class="pe g">GPP Cap. 13</span> <span class="mu">IV · Padrões de comportamento · pp. 202–218</span></span>
+        <strong>Objeto de Tipo</strong>
+        <span class="cap-en">Type Object</span>
+        <span class="cap-resumo">Permitir a criação flexível de novos "tipos" em dados sem criar novas classes em código, usando uma classe genérica onde cada instância aponta para um objeto descritor de tipo.</span>
+      </a><a class="cap-linha" href="/pt/livros/padroes#component" data-livro="padroes" data-trilhas="desacoplamento" data-chaves="Componente Component Desacoplamento Permitir que uma única entidade participe de vários domínios independentes (entrada, física, renderização, áudio) sem acoplar esses domínios entre si. component componente ecs composicao dominios fisica render audio desacoplar V · Padrões de desacoplamento gpp nystrom patterns padroes">
+        <span class="cap-meta"><span class="pe g">GPP Cap. 14</span> <span class="mu">V · Padrões de desacoplamento · pp. 219–239</span></span>
+        <strong>Componente</strong>
+        <span class="cap-en">Component</span>
+        <span class="cap-resumo">Permitir que uma única entidade participe de vários domínios independentes (entrada, física, renderização, áudio) sem acoplar esses domínios entre si.</span>
+      </a><a class="cap-linha" href="/pt/livros/padroes#event-queue" data-livro="padroes" data-trilhas="streaming loop-paralelo" data-chaves="Fila de Eventos Event Queue Assincronia e Orçamento Desacoplar **quando** uma mensagem ou trabalho é enviado de **quando** ele é processado, usando um buffer FIFO (frequentemente circular / ring buffer). event queue fila de eventos ring buffer assincrono coalescing mensagens audio upload gpu V · Padrões de desacoplamento gpp nystrom patterns padroes">
+        <span class="cap-meta"><span class="pe g">GPP Cap. 15</span> <span class="mu">V · Padrões de desacoplamento · pp. 240–258</span></span>
+        <strong>Fila de Eventos</strong>
+        <span class="cap-en">Event Queue</span>
+        <span class="cap-resumo">Desacoplar <strong>quando</strong> uma mensagem ou trabalho é enviado de <strong>quando</strong> ele é processado, usando um buffer FIFO (frequentemente circular / ring buffer).</span>
+      </a><a class="cap-linha" href="/pt/livros/padroes#service-locator" data-livro="padroes" data-trilhas="" data-chaves="Localizador de Serviços Service Locator Desacoplamento Fornecer um ponto central de acesso a um serviço por trás de uma interface abstrata, sem acoplar os chamadores à implementação concreta. service locator localizador servicos null service decorator audio logger profiler injecao V · Padrões de desacoplamento gpp nystrom patterns padroes">
+        <span class="cap-meta"><span class="pe g">GPP Cap. 16</span> <span class="mu">V · Padrões de desacoplamento · pp. 259–273</span></span>
+        <strong>Localizador de Serviços</strong>
+        <span class="cap-en">Service Locator</span>
+        <span class="cap-resumo">Fornecer um ponto central de acesso a um serviço por trás de uma interface abstrata, sem acoplar os chamadores à implementação concreta.</span>
+      </a><a class="cap-linha" href="/pt/livros/padroes#data-locality" data-livro="padroes" data-trilhas="memoria visibilidade" data-chaves="Localidade de Dados Data Locality · Cache, SoA &amp; Hot/Cold Splitting Otimização crítica Acelerar dramaticamente o acesso à memória organizando dados contiguamente para aproveitar as linhas de cache L1/L2 da CPU. data locality localidade dados cache miss l1 l2 soa aos hot cold splitting typedarray gc swap and pop VI · Padrões de otimização gpp nystrom patterns padroes">
+        <span class="cap-meta"><span class="pe g">GPP Cap. 17</span> <span class="mu">VI · Padrões de otimização · pp. 274–295</span></span>
+        <strong>Localidade de Dados</strong>
+        <span class="cap-en">Data Locality · Cache, SoA & Hot/Cold Splitting</span>
+        <span class="cap-resumo">Acelerar dramaticamente o acesso à memória organizando dados contiguamente para aproveitar as linhas de cache L1/L2 da CPU.</span>
+      </a><a class="cap-linha" href="/pt/livros/padroes#dirty-flag" data-livro="padroes" data-trilhas="visibilidade" data-chaves="Marcador de Sujo (Dirty Flag) Dirty Flag Otimização crítica Evitar trabalho derivado caro adiando seu recálculo até que o resultado seja realmente necessário — e apenas quando os dados de entrada mudaram. dirty flag sujo cache preguicoso adiar calculo grafo de cena matrizes frustum sombra VI · Padrões de otimização gpp nystrom patterns padroes">
+        <span class="cap-meta"><span class="pe g">GPP Cap. 18</span> <span class="mu">VI · Padrões de otimização · pp. 296–310</span></span>
+        <strong>Marcador de Sujo (Dirty Flag)</strong>
+        <span class="cap-en">Dirty Flag</span>
+        <span class="cap-resumo">Evitar trabalho derivado caro adiando seu recálculo até que o resultado seja realmente necessário — e apenas quando os dados de entrada mudaram.</span>
+      </a><a class="cap-linha" href="/pt/livros/padroes#object-pool" data-livro="padroes" data-trilhas="memoria streaming" data-chaves="Reserva de Objetos (Object Pool) Object Pool Otimização crítica Melhorar desempenho e previsibilidade de memória pré-alocando um bloco fixo de objetos ou buffers reutilizáveis em vez de criar e destruir dinamicamente. object pool reserva pooling free list alocacao garbage collector fragmentacao particulas slots VI · Padrões de otimização gpp nystrom patterns padroes">
+        <span class="cap-meta"><span class="pe g">GPP Cap. 19</span> <span class="mu">VI · Padrões de otimização · pp. 311–324</span></span>
+        <strong>Reserva de Objetos (Object Pool)</strong>
+        <span class="cap-en">Object Pool</span>
+        <span class="cap-resumo">Melhorar desempenho e previsibilidade de memória pré-alocando um bloco fixo de objetos ou buffers reutilizáveis em vez de criar e destruir dinamicamente.</span>
+      </a><a class="cap-linha" href="/pt/livros/padroes#spatial-partition" data-livro="padroes" data-trilhas="streaming visibilidade" data-chaves="Partição Espacial Spatial Partition · Grid, Quadtree, Octree, BVH &amp; k-d Tree Otimização crítica Localizar objetos por posição de forma eficiente armazenando-os em uma estrutura de dados organizada pelo espaço, transformando buscas `O(n)` ou `O(n²)` em `O(1)` ou `O(log n)`. spatial partition particao espacial grid grade uniforme quadtree octree bvh kd tree bsp broadphase raycast frustum VI · Padrões de otimização gpp nystrom patterns padroes">
+        <span class="cap-meta"><span class="pe g">GPP Cap. 20</span> <span class="mu">VI · Padrões de otimização · pp. 325–341</span></span>
+        <strong>Partição Espacial</strong>
+        <span class="cap-en">Spatial Partition · Grid, Quadtree, Octree, BVH & k-d Tree</span>
+        <span class="cap-resumo">Localizar objetos por posição de forma eficiente armazenando-os em uma estrutura de dados organizada pelo espaço, transformando buscas <code>O(n)</code> ou <code>O(n²)</code> em <code>O(1)</code> ou <code>O(log n)</code>.</span>
+      </a><a class="cap-linha" href="/pt/livros/engine#arquitetura-runtime" data-livro="engine" data-trilhas="desacoplamento" data-chaves="Introdução e arquitetura de runtime Introduction &amp; Runtime Engine Architecture Visão de sistema Apresenta o motor de jogo como uma simulação interativa em tempo real macio (soft real-time), organiza a pilha completa em camadas — do hardware e drivers até gameplay — e separa claramente o pipeline de ferramentas offline do motor em execução. arquitetura camadas runtime asset conditioning pipeline dcc motores unreal unity naughty dog soft real time I · Fundações Equipe, jogo e motor Diferenças por gênero e panorama de engines Arquitetura em camadas de runtime Ferramentas e Asset Conditioning Pipeline gea gregory engine">
+        <span class="cap-meta"><span class="pe g">GEA Cap. 1</span> <span class="mu">I · Fundações · pp. 3–62</span></span>
+        <strong>Introdução e arquitetura de runtime</strong>
+        <span class="cap-en">Introduction & Runtime Engine Architecture</span>
+        <span class="cap-resumo">Apresenta o motor de jogo como uma simulação interativa em tempo real macio (soft real-time), organiza a pilha completa em camadas — do hardware e drivers até gameplay — e separa claramente o pipeline de ferramentas offline do motor em execução.</span>
+      </a><a class="cap-linha" href="/pt/livros/engine#ferramentas-perfil" data-livro="engine" data-trilhas="memoria" data-chaves="Ferramentas, profilers e vazamentos Tools of the Trade &amp; Profiling Engenharia Cobre o ferramental indispensável para desenvolver motores robustos: controle de versão (incluindo ativos binários grandes), builds/compilação, profilers de CPU/GPU e detectores de vazamento e corrupção de memória. profiler profiling amostragem instrumentacao memory leak vazamento memoria benchmark build release I · Fundações Controle de versão e configuração de build Ferramentas de Profiling Detecção de vazamento e corrupção de memória gea gregory engine">
+        <span class="cap-meta"><span class="pe g">GEA Cap. 2</span> <span class="mu">I · Fundações · pp. 63–96</span></span>
+        <strong>Ferramentas, profilers e vazamentos</strong>
+        <span class="cap-en">Tools of the Trade & Profiling</span>
+        <span class="cap-resumo">Cobre o ferramental indispensável para desenvolver motores robustos: controle de versão (incluindo ativos binários grandes), builds/compilação, profilers de CPU/GPU e detectores de vazamento e corrupção de memória.</span>
+      </a><a class="cap-linha" href="/pt/livros/engine#engenharia-cache" data-livro="engine" data-trilhas="memoria" data-chaves="Dados, memória, pipelines e cache de CPU Fundamentals of Software Engineering · Pipelines &amp; Caches Otimização crítica Desce ao nível do silício para explicar representação numérica, alinhamento em memória, hierarquia de caches (L1/L2/L3), pipelines de instruções superescalares e por que o layout dos dados domina a performance moderna. cache l1 l2 l3 ram cache line padding alinhamento half float pipeline branch misprediction simd I · Fundações Representação de dados e layout de memória Detecção e tratamento de erros A mudança de paradigma para paralelismo Caches de memória (I-Cache e D-Cache) Pipelining de instruções e CPUs superescalares gea gregory engine">
+        <span class="cap-meta"><span class="pe g">GEA Cap. 3</span> <span class="mu">I · Fundações · pp. 97–164</span></span>
+        <strong>Dados, memória, pipelines e cache de CPU</strong>
+        <span class="cap-en">Fundamentals of Software Engineering · Pipelines & Caches</span>
+        <span class="cap-resumo">Desce ao nível do silício para explicar representação numérica, alinhamento em memória, hierarquia de caches (L1/L2/L3), pipelines de instruções superescalares e por que o layout dos dados domina a performance moderna.</span>
+      </a><a class="cap-linha" href="/pt/livros/engine#matematica-3d" data-livro="engine" data-trilhas="visibilidade" data-chaves="Matemática 3D, volumes e SIMD 3D Math for Games · Vectors, Matrices, Quaternions &amp; SIMD Matemática Consolida a álgebra linear aplicada a jogos: sistemas de coordenadas, produtos escalar e vetorial, matrizes de transformação e normais, quatérnios e SQT, volumes envoltórios (AABB, OBB, esferas, frustums), SIMD e PRNGs determinísticos. matematica 3d vetores matrizes dot cross quaternion slerp nlerp gimbal lock aabb obb frustum simd prng semente I · Fundações Pontos, vetores e espaços Matrizes e espaços de coordenadas Quatérnios, Euler, SQT e Dual Quaternions Objetos geométricos úteis SIMD e geradores pseudoaleatórios (PRNG) gea gregory engine">
+        <span class="cap-meta"><span class="pe g">GEA Cap. 4</span> <span class="mu">I · Fundações · pp. 165–228</span></span>
+        <strong>Matemática 3D, volumes e SIMD</strong>
+        <span class="cap-en">3D Math for Games · Vectors, Matrices, Quaternions & SIMD</span>
+        <span class="cap-resumo">Consolida a álgebra linear aplicada a jogos: sistemas de coordenadas, produtos escalar e vetorial, matrizes de transformação e normais, quatérnios e SQT, volumes envoltórios (AABB, OBB, esferas, frustums), SIMD e PRNGs determinísticos.</span>
+      </a><a class="cap-linha" href="/pt/livros/engine#sistemas-memoria" data-livro="engine" data-trilhas="memoria" data-chaves="Inicialização, alocadores de memória e contêineres Engine Support Systems · Memory Management, Containers &amp; Strings Otimização crítica Explica como motores reais eliminam lentidão e fragmentação de memória com alocadores sob medida (Stack, Pool, Single-Frame, Double-Buffered), contêineres amigáveis ao cache e identificadores numéricos no lugar de strings. memoria alocador stack allocator pool single frame double buffered fragmentacao defragmentacao compactacao string hash sid container II · Sistemas de baixo nível Start-up e Shut-down determinísticos Alocadores customizados de alto desempenho Fragmentação de memória e realocação/compactação Contêineres e complexidade algorítmica Strings, Hashed String IDs (SIDs) e configuração gea gregory engine">
+        <span class="cap-meta"><span class="pe g">GEA Cap. 5</span> <span class="mu">II · Sistemas de baixo nível · pp. 231–296</span></span>
+        <strong>Inicialização, alocadores de memória e contêineres</strong>
+        <span class="cap-en">Engine Support Systems · Memory Management, Containers & Strings</span>
+        <span class="cap-resumo">Explica como motores reais eliminam lentidão e fragmentação de memória com alocadores sob medida (Stack, Pool, Single-Frame, Double-Buffered), contêineres amigáveis ao cache e identificadores numéricos no lugar de strings.</span>
+      </a><a class="cap-linha" href="/pt/livros/engine#recursos-streaming" data-livro="engine" data-trilhas="streaming" data-chaves="Sistema de arquivos e Gerenciador de Recursos Resources and the File System · Async I/O &amp; Resource Manager Carregamento e Streaming Detalha como organizar, empacotar, identificar, carregar de forma assíncrona, manter em cache e descartar deterministically todos os ativos de um jogo (malhas, texturas, áudio, chunks de mundo). resource manager recursos arquivos async io streaming guid registry refcount asset pipeline dispose cache vram II · Sistemas de baixo nível Sistema de arquivos e I/O Assíncrono Gerenciamento offline e banco de recursos Gerenciador de recursos em runtime gea gregory engine">
+        <span class="cap-meta"><span class="pe g">GEA Cap. 6</span> <span class="mu">II · Sistemas de baixo nível · pp. 297–338</span></span>
+        <strong>Sistema de arquivos e Gerenciador de Recursos</strong>
+        <span class="cap-en">Resources and the File System · Async I/O & Resource Manager</span>
+        <span class="cap-resumo">Detalha como organizar, empacotar, identificar, carregar de forma assíncrona, manter em cache e descartar deterministically todos os ativos de um jogo (malhas, texturas, áudio, chunks de mundo).</span>
+      </a><a class="cap-linha" href="/pt/livros/engine#loop-multiprocessamento" data-livro="engine" data-trilhas="loop-paralelo" data-chaves="Laço de jogo, tempo e multiprocessamento The Game Loop, Real-Time Simulation &amp; Multiprocessor Job Systems Paralelismo e Cadência Aprofunda o gerenciamento de múltiplas linhas do tempo (tempo real, tempo de jogo, relógios locais pausáveis), medição de tempo de alta resolução e arquiteturas paralelas modernas — culminando em Job Systems. game loop relogio timeline multiprocessamento threads workers job system fork join paralelo assincrono transferable II · Sistemas de baixo nível Estilos arquiteturais de Game Loop Linhas do tempo abstratas e medição de tempo De Fork/Join e One-Thread-per-Subsystem ao paralelismo real Job Systems e design assíncrono Loops em rede (Client-Server e Peer-to-Peer) gea gregory engine">
+        <span class="cap-meta"><span class="pe g">GEA Cap. 7</span> <span class="mu">II · Sistemas de baixo nível · pp. 339–380</span></span>
+        <strong>Laço de jogo, tempo e multiprocessamento</strong>
+        <span class="cap-en">The Game Loop, Real-Time Simulation & Multiprocessor Job Systems</span>
+        <span class="cap-resumo">Aprofunda o gerenciamento de múltiplas linhas do tempo (tempo real, tempo de jogo, relógios locais pausáveis), medição de tempo de alta resolução e arquiteturas paralelas modernas — culminando em Job Systems.</span>
+      </a><a class="cap-linha" href="/pt/livros/engine#entrada-hid" data-livro="engine" data-trilhas="loop-paralelo" data-chaves="Dispositivos de entrada (HID) Human Interface Devices (HID) Interação Mostra como abstrair teclado, mouse, toque e controles analógicos em ações lógicas limpas, tratando zonas mortas, filtragem de ruído, detecção de gestos/sequências e troca de contexto de entrada. hid entrada input teclado mouse toque dead zone gesto contexto controle gamepad II · Sistemas de baixo nível Tipos de dispositivos, polling vs. eventos e saídas Arquitetura de um sistema de HID HID na prática gea gregory engine">
+        <span class="cap-meta"><span class="pe g">GEA Cap. 8</span> <span class="mu">II · Sistemas de baixo nível · pp. 381–410</span></span>
+        <strong>Dispositivos de entrada (HID)</strong>
+        <span class="cap-en">Human Interface Devices (HID)</span>
+        <span class="cap-resumo">Mostra como abstrair teclado, mouse, toque e controles analógicos em ações lógicas limpas, tratando zonas mortas, filtragem de ruído, detecção de gestos/sequências e troca de contexto de entrada.</span>
+      </a><a class="cap-linha" href="/pt/livros/engine#depuracao-profiling" data-livro="engine" data-trilhas="loop-paralelo" data-chaves="Depuração, visualização técnica e telemetria in-game Tools for Debugging and Development · In-Game Profiling &amp; Memory Stats Observabilidade Reúne as ferramentas internas que toda engine madura embute para enxergar bugs invisíveis: desenho de debug (caixas, raios, vetores), câmera livre, captura determinística, profiler hierárquico e contadores de memória por subsistema. debug depuracao profiling telemetria hud memoria stats vazamento camera livre captura log II · Sistemas de baixo nível Logging por canais/verbosidade e Debug Drawing Menus de debug, console, câmera livre e capturas Profiling embutido (In-Game Profiling) Estatísticas de memória e detecção de vazamentos gea gregory engine">
+        <span class="cap-meta"><span class="pe g">GEA Cap. 9</span> <span class="mu">II · Sistemas de baixo nível · pp. 411–440</span></span>
+        <strong>Depuração, visualização técnica e telemetria in-game</strong>
+        <span class="cap-en">Tools for Debugging and Development · In-Game Profiling & Memory Stats</span>
+        <span class="cap-resumo">Reúne as ferramentas internas que toda engine madura embute para enxergar bugs invisíveis: desenho de debug (caixas, raios, vetores), câmera livre, captura determinística, profiler hierárquico e contadores de memória por subsistema.</span>
+      </a><a class="cap-linha" href="/pt/livros/engine#motor-renderizacao" data-livro="engine" data-trilhas="visibilidade graficos-som" data-chaves="O Motor de Renderização The Rendering Engine · Pipeline, Culling, Batching, Lighting &amp; Post Gráficos e Performance O capítulo central de gráficos do livro: rasterização com Z-buffer, compressão de texturas, pipeline da GPU (Early-Z, shaders, MSAA/TAA), estágio de aplicação (frustum/occlusion culling, PVS, portais, ordenação de estado, batching, instancing, LOD), PBR/IBL/HDR/GI/Deferred e pós-processamento. rendering pipeline rasterizacao z buffer reversed depth early z frustum occlusion pvs portais batching instancing multi draw lod pbr ibl hdr deferred shadow maps astc textura III · Gráficos, movimento e som Fundações da rasterização com Depth Buffer O Pipeline da GPU, Shaders e Antialiasing Estágio de Aplicação (o coração da performance) Iluminação avançada e Global Illumination Efeitos visuais, sombras e pós-processamento gea gregory engine">
+        <span class="cap-meta"><span class="pe g">GEA Cap. 10</span> <span class="mu">III · Gráficos, movimento e som · pp. 443–542</span></span>
+        <strong>O Motor de Renderização</strong>
+        <span class="cap-en">The Rendering Engine · Pipeline, Culling, Batching, Lighting & Post</span>
+        <span class="cap-resumo">O capítulo central de gráficos do livro: rasterização com Z-buffer, compressão de texturas, pipeline da GPU (Early-Z, shaders, MSAA/TAA), estágio de aplicação (frustum/occlusion culling, PVS, portais, ordenação de estado, batching, instancing, LOD), PBR/IBL/HDR/GI/Deferred e pós-processamento.</span>
+      </a><a class="cap-linha" href="/pt/livros/engine#sistema-animacao" data-livro="engine" data-trilhas="graficos-som" data-chaves="Sistemas de Animação Animation Systems · Skeletons, Skinning, Blending &amp; State Machines Movimento Cobre animação de personagens e objetos articulados: esqueletos hierárquicos, poses em SQT, clipes temporais, skinning por paleta de matrizes na GPU, blending linear/aditivo/parcial, IK, compressão de curvas e Máquinas de Estado de Ação (ASM). animacao esqueleto skinning blend sqt ik cinematica inversa compressao action state machine asm III · Gráficos, movimento e som Tipos de animação, esqueletos, poses e clipes Skinning e paleta de matrizes Blending de animações e pós-processamento Compressão, pipeline paralelo e Action State Machines gea gregory engine">
+        <span class="cap-meta"><span class="pe g">GEA Cap. 11</span> <span class="mu">III · Gráficos, movimento e som · pp. 543–646</span></span>
+        <strong>Sistemas de Animação</strong>
+        <span class="cap-en">Animation Systems · Skeletons, Skinning, Blending & State Machines</span>
+        <span class="cap-resumo">Cobre animação de personagens e objetos articulados: esqueletos hierárquicos, poses em SQT, clipes temporais, skinning por paleta de matrizes na GPU, blending linear/aditivo/parcial, IK, compressão de curvas e Máquinas de Estado de Ação (ASM).</span>
+      </a><a class="cap-linha" href="/pt/livros/engine#colisao-fisica" data-livro="engine" data-trilhas="visibilidade" data-chaves="Colisão e Dinâmica de Corpos Rígidos Collision and Rigid Body Dynamics · Broadphase, Queries &amp; Integration Física e Espaço Explica como construir ou integrar detecção de colisão rápida (pipeline Broadphase → Midphase → Narrowphase, primitivas analíticas, SAT/GJK, raycasts/sweeps) e simulação física estável (integração numérica, impulsos e restrições). colisao fisica broadphase narrowphase bvh sweep and prune sat gjk raycast shape cast capsula bitmask integracao III · Gráficos, movimento e som Quando usar física e middleware Primitivas e testes analíticos (Narrowphase) Otimizações de desempenho (Broadphase &amp; Coerência) Consultas espaciais e filtragem Dinâmica de corpos rígidos e integração gea gregory engine">
+        <span class="cap-meta"><span class="pe g">GEA Cap. 12</span> <span class="mu">III · Gráficos, movimento e som · pp. 647–742</span></span>
+        <strong>Colisão e Dinâmica de Corpos Rígidos</strong>
+        <span class="cap-en">Collision and Rigid Body Dynamics · Broadphase, Queries & Integration</span>
+        <span class="cap-resumo">Explica como construir ou integrar detecção de colisão rápida (pipeline Broadphase → Midphase → Narrowphase, primitivas analíticas, SAT/GJK, raycasts/sweeps) e simulação física estável (integração numérica, impulsos e restrições).</span>
+      </a><a class="cap-linha" href="/pt/livros/engine#sistema-audio" data-livro="engine" data-trilhas="graficos-som" data-chaves="Tecnologia e Arquitetura de Áudio Audio · Physics, DSP, 3D Sound &amp; Engine Architecture Áudio Capítulo introduzido na 2ª edição: cobre física e percepção sonora (decibéis, localização binaural), matemática de sinais/DSP (convolução, filtros, Fourier), renderização 3D (atenuação, pan, reverberação, Doppler) e arquitetura de mixagem por barramentos (buses). audio som 3d dsp mixer bus voz polifonia reverb oclusao sonora passos webaudio III · Gráficos, movimento e som Física, matemática e tecnologia digital do som Renderização de áudio em 3D Arquitetura de motor de áudio e recursos de jogo gea gregory engine">
+        <span class="cap-meta"><span class="pe g">GEA Cap. 13</span> <span class="mu">III · Gráficos, movimento e som · pp. 743–844</span></span>
+        <strong>Tecnologia e Arquitetura de Áudio</strong>
+        <span class="cap-en">Audio · Physics, DSP, 3D Sound & Engine Architecture</span>
+        <span class="cap-resumo">Capítulo introduzido na 2ª edição: cobre física e percepção sonora (decibéis, localização binaural), matemática de sinais/DSP (convolução, filtros, Fourier), renderização 3D (atenuação, pan, reverberação, Doppler) e arquitetura de mixagem por barramentos (buses).</span>
+      </a><a class="cap-linha" href="/pt/livros/engine#anatomia-mundo" data-livro="engine" data-trilhas="streaming desacoplamento" data-chaves="Anatomia do mundo e motores orientados a dados Introduction to Gameplay Systems · World Chunks &amp; Data-Driven Design Arquitetura de mundo Faz a ponte entre o motor de baixo nível e o mundo do jogo: classifica elementos estáticos e dinâmicos, define a divisão espacial em **World Chunks** e estabelece os princípios de motores orientados a dados (Data-Driven). anatomia mundo world chunks setores data driven orientado a dados editor runtime IV · Gameplay e mundos Anatomia de um mundo de jogo e World Chunks Modelo de objetos em ferramenta vs. runtime Motores orientados a dados e editor de mundo gea gregory engine">
+        <span class="cap-meta"><span class="pe g">GEA Cap. 14</span> <span class="mu">IV · Gameplay e mundos · pp. 847–868</span></span>
+        <strong>Anatomia do mundo e motores orientados a dados</strong>
+        <span class="cap-en">Introduction to Gameplay Systems · World Chunks & Data-Driven Design</span>
+        <span class="cap-resumo">Faz a ponte entre o motor de baixo nível e o mundo do jogo: classifica elementos estáticos e dinâmicos, define a divisão espacial em <strong>World Chunks</strong> e estabelece os princípios de motores orientados a dados (Data-Driven).</span>
+      </a><a class="cap-linha" href="/pt/livros/engine#gameplay-chunks" data-livro="engine" data-trilhas="streaming desacoplamento" data-chaves="Streaming de mundos, handles, updates em lote e eventos Runtime Gameplay Foundation · Streaming, Handles, Batched Updates &amp; Scripting Escala e Streaming O guia definitivo de engenharia de mundos vivos: compara modelos de objeto, formatos binários de chunks, carregamento contínuo (**Game World Streaming**), referências seguras por **Handles**, atualizações em lote paralelizáveis, mensageria e scripting. streaming world chunks lsr binary object image handles ponteiros batched updates property centric ecs air lock histerese IV · Gameplay e mundos Arquitetura Object-Centric vs. Property-Centric Formatos de dados de World Chunks Carregamento e Streaming de Mundos Referências de objetos: Ponteiros vs. Handles Atualização em tempo real: Batched Updates e paralelismo Eventos, Scripting e fluxo de jogo gea gregory engine">
+        <span class="cap-meta"><span class="pe g">GEA Cap. 15</span> <span class="mu">IV · Gameplay e mundos · pp. 869–978</span></span>
+        <strong>Streaming de mundos, handles, updates em lote e eventos</strong>
+        <span class="cap-en">Runtime Gameplay Foundation · Streaming, Handles, Batched Updates & Scripting</span>
+        <span class="cap-resumo">O guia definitivo de engenharia de mundos vivos: compara modelos de objeto, formatos binários de chunks, carregamento contínuo (<strong>Game World Streaming</strong>), referências seguras por <strong>Handles</strong>, atualizações em lote paralelizáveis, mensageria e scripting.</span>
+      </a><a class="cap-linha" href="/pt/livros/engine#alem-do-motor" data-livro="engine" data-trilhas="graficos-som" data-chaves="Sistemas adicionais e camadas de gameplay You Mean There’s More? · Cameras, Mechanics &amp; Networking Visão de sistema Fecha o livro conectando o motor às camadas de experiência percebida pelo jogador — sistemas de câmera, mecânicas de movimento, IA, vídeo e rede — reforçando que a arquitetura existe para servir à fluidez e clareza da experiência. camera mecanicas movimento gameplay experiencia rede video V · Conclusão e além Subsistemas complementares do motor Sistemas de Gameplay: Mecânicas e Câmeras gea gregory engine">
+        <span class="cap-meta"><span class="pe g">GEA Cap. 16</span> <span class="mu">V · Conclusão e além · pp. 981–986</span></span>
+        <strong>Sistemas adicionais e camadas de gameplay</strong>
+        <span class="cap-en">You Mean There’s More? · Cameras, Mechanics & Networking</span>
+        <span class="cap-resumo">Fecha o livro conectando o motor às camadas de experiência percebida pelo jogador — sistemas de câmera, mecânicas de movimento, IA, vídeo e rede — reforçando que a arquitetura existe para servir à fluidez e clareza da experiência.</span>
+      </a>
+    </div>
+  </section>
+</main>
+<script src="/comum.js"></script><script type="module" src="/livros-busca.js"></script></body></html>

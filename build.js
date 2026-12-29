@@ -4,12 +4,13 @@ import {
   idioma, l, lang, cenas, oficina, exercicios, extras, DETALHES, TECNICAS, SITUACOES, GENEROS, EXTRAS, PESOS, ids
 } from './src/textos.js';
 import { acoes, cabecalho, descoberta, editor, glossario, termosDaFicha, voltar } from './src/guia.js';
+import { livrosDaFicha, paginaEngine, paginaLivros, paginaPadroes } from './src/livros.js';
 import { aprofundar, galeria, leituras, outras, paginaCena, prancha, videoCena } from './src/paginas.js';
 import fs from 'node:fs';
 import { guias } from './src/design/guia.js';
 import { documentar } from './src/design/markdown.js';
 import { marca, simbolos } from './src/navegacao.js';
-import { problemas, resultados } from './src/biblioteca.js';
+import { livrosEngenharia, problemas, resultados } from './src/biblioteca.js';
 // One run per language. English goes to public/ and Portuguese to public/pt/.
 if (!process.env.IDIOMA) {
   for (const IDIOMA of ['en','pt']) {
@@ -48,7 +49,7 @@ ${simbolos}
 <h1 id="explorar">${l('Explore','Explorar')}</h1>
 ${descoberta}
 <div id="inicio">${problemas}
-<section class="galeria"><h2>${l('Explore by scene','Explorar por cena')}</h2>${galeria}</section></div>
+<section class="galeria"><h2>${l('Explore by scene','Explorar por cena')}</h2>${galeria}</section>${livrosEngenharia}</div>
 <div id="visual"><div class="resultado" id="lista"><h2 id="contador" role="status">${TECNICAS.length} ${l('visual techniques','técnicas visuais')}</h2>
 <a class="convite" hidden></a></div>
 <div id="vazio" hidden><p>${l('Try a shorter phrase or check the spelling.','Tente uma frase mais curta ou confira a grafia.')}</p></div>
@@ -96,7 +97,7 @@ ${fonte('ficha.css')}
 <div class="g2"><div>
 ${prancha(id,nome)}
 ${oficina[id]?'<p class="observacao">'+l('Teaching illustration from this library. The result in a game depends on the implementation.','Ilustração didática da biblioteca. O resultado no jogo depende da implementação.')+'</p>':''}
-<h2>${l('What to notice','Repare')}</h2><p>${x.repare}</p>${outras(id)}${termosDaFicha(id)}</div>
+<h2>${l('What to notice','Repare')}</h2><p>${x.repare}</p>${outras(id)}${termosDaFicha(id)}${livrosDaFicha(id)}</div>
 <div><h2 style="margin-top:0">${l('How it works','Como funciona')}</h2><ol>${x.passos.map(p => `<li>${p}</li>`).join('')}</ol>
 <h2>${l('When to use it','Quando usar')}</h2><dl><dt>Use</dt><dd>${use}</dd><dt>${l('Avoid','Evite')}</dt><dd>${evite}</dd><dt>${l('Weight','Peso')}</dt><dd>${PESOS[peso][0]} ${l('on phones, estimated','no celular, em estimativa')}</dd><dt>${l('Games','Jogos')}</dt><dd>${jogos}</dd></dl>${aprofundar(id)}</div></div>
 <div class="g2"><div><h2>${l('How to ask an AI for it','Como pedir para uma IA')}</h2>${acoes(id)}${pedido(x.pedido)}${exercicios[id]?'<h2>'+l('Scene exercise','Exercício da cena')+'</h2>'+pedido(exercicios[id]):''}
@@ -135,7 +136,7 @@ TECNICAS.forEach((d, i) => {
 publicar('index',html);
 for(const k of Object.keys(extras)) for(const lado of ['', '-sem', '-com']) existe(k+lado);
 const estilo=html.slice(html.indexOf('<style>') + 7,html.indexOf('</style>'));
-for(const [rota,gerar] of Object.entries({glossario,prompts:editor,matsynth})) {
+for(const [rota,gerar] of Object.entries({glossario,prompts:editor,matsynth,livros:paginaLivros,'livros/padroes':paginaPadroes,'livros/engine':paginaEngine})) {
   publicar(rota,gerar(estilo));
 }
 for(const [rota,conteudo] of Object.entries(guias(estilo)))publicar(rota,conteudo);
@@ -152,7 +153,7 @@ fs.cpSync(new URL('src/design/jogar/',import.meta.url),new URL('public/design/jo
 for(const arq of ['guia.css','jogar.css','modelos.js','simulador.js','indice.js']){
   fs.writeFileSync(new URL('public/design/'+arq,import.meta.url),fonte('design/'+arq));
 }
-for(const arq of ['biblioteca.css','comparar.js','ilustracoes.js','comum.js','busca.js','guia.css','tema.js','matsynth.css','matsynth.js']) {
+for(const arq of ['biblioteca.css','comparar.js','ilustracoes.js','comum.js','busca.js','livros-busca.js','guia.css','tema.js','matsynth.css','matsynth.js']) {
   fs.writeFileSync(new URL('public/'+arq,import.meta.url),fonte(arq));
 }
 fs.mkdirSync(new URL('public/lab/',import.meta.url),{recursive:true});

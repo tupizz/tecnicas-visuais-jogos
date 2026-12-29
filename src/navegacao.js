@@ -19,7 +19,7 @@ const paginas=[
   ['design','/design','Game Design'],
   ['engineering','/#engenharia',l('Game engineering','Engenharia de jogos')],
   ['lab','/#laboratorio',l('Lab','Laboratório')],
-  ['books','/design#capitulos',l('Books','Livros')],
+  ['books','/livros',l('Books','Livros')],
   ['scenes','/#cenas',l('Scenes','Cenas')],
   ['glossary','/glossario',l('Glossary','Glossário')],
   ['prompts','/prompts','Prompts']
@@ -30,7 +30,7 @@ export const navegacao=ativa=>`<a href="/" class="marca-site"><svg viewBox="0 0 
   <span>${marca}</span></a>
   <button type="button" aria-label="Menu" aria-controls="menu" aria-expanded="false">${icon('menu')}</button>
   <div id="menu">${paginas.map(([id,href,nome])=>
-    `<a href="${href}" data-page="${id}"${ativa===href||ativa.startsWith('/design/')&&id==='design'||ativa==='/matsynth'&&id==='lab'?' aria-current="page"':''}>${icon(id)}${nome}</a>`).join('')}</div>`;
+    `<a href="${href}" data-page="${id}"${ativa===href||ativa.startsWith('/design/')&&id==='design'||ativa.startsWith('/livros')&&id==='books'||ativa==='/matsynth'&&id==='lab'?' aria-current="page"':''}>${icon(id)}${nome}</a>`).join('')}</div>`;
 
 // Small diagrams drawn on a shared grid. A symbol is defined once, even for long result lists.
 const desenhos={

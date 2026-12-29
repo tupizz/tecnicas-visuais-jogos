@@ -51,6 +51,7 @@ const glossario=lista('.verbetes details').map(el=>({
 const acervo=lista('.cards>article').map(el=>({
   el,id:el.id.replace(/^(t|hit)-/,''),kind:el.dataset.kind,
   titulo:ajustar(el.querySelector('h3').textContent),outro:ajustar(el.querySelector('small')?.textContent||''),
+  autor:ajustar(el.querySelector('p')?.textContent||''),
   detalhe:ajustar(el.textContent+' '+el.dataset.chaves),caps:el.dataset.caps?.split(' ')||[]
 }));
 const exemplos=[
@@ -137,7 +138,7 @@ function pesquisar(termos,prioridade,destaques,exemplo){
     const {id,kind,el,caps}=item;
     if(capitulo||numero)return caps.some(coincide)?300:0;
     if(!termos.length)return 1;
-    if(kind==='book'&&chave.length>1&&(item.titulo.includes(chave)||item.detalhe.includes(chave)))return 290;
+    if(kind==='book'&&chave.length>1&&(item.titulo.includes(chave)||item.autor.includes(chave)))return 290;
     if(kind==='lab'&&id==='matsynth'&&exemplo?.[0]==='matsynth')return 290;
     const indice=destaque.indexOf(kind==='visual'?'t-'+id:id);
     if(indice!==-1)return 250-indice;

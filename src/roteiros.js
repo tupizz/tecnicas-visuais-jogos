@@ -11,7 +11,17 @@ export const situacoes={
   setores:['Carregamento por setores','clipmap'],
   patrulha:['Guarda que investiga ruídos','culling'],
   matsynth:['Materiais do Matsynth','pbr'],
-  checkpoint:['Salvar e retomar a partida','wfc']
+  checkpoint:['Salvar e retomar a partida','wfc'],
+  'data-locality':['Reorganizar dados quentes em SoA e cache','instancia','otimizar'],
+  'spatial-partition':['Índice espacial 2D/3D (grade, quadtree ou BVH)','culling','otimizar'],
+  'dirty-flag':['Evitar recálculos por quadro com Dirty Flag','culling','otimizar'],
+  'double-buffer':['Troca atômica sem piscar com Double Buffer','sombra','adicionar'],
+  'event-queue':['Fila priorizada com orçamento por quadro','lod','otimizar'],
+  alocadores:['Reduzir lixo de memória e fragmentação com pools','particulas','otimizar'],
+  'texturas-gpu':['Comprimir texturas para GPU (ASTC/KTX2) e carregar perto','splat','otimizar'],
+  'job-system':['Dividir geração e decodificação em jobs e workers','clipmap','otimizar'],
+  handles:['Referências estáveis por Handle em mundo com streaming','clipmap','corrigir'],
+  desacoplar:['Desacoplar entidades com Component, Type Object e FSM','gramatica','adicionar']
 };
 export const roteiros={};
 function plano(id,grupo,alvo,adicionar,corrigir,otimizar,preservar,teste){
@@ -368,6 +378,57 @@ plano('checkpoint','logica','retorno seguro ao último ponto salvo',
   'Se o jogador cair ao carregar, espere a colisão do setor e valide o ponto de retorno. Trate arquivo inválido sem sobrescrever o original.',
   'Meça tamanho e tempo de gravação e registre só as mudanças necessárias para reconstruir o setor.',
   'as partidas antigas e os itens já coletados','salve após abrir um baú, reinicie e carregue duas vezes. Simule falha só numa cópia de teste');
+
+plano('data-locality','objetos','dados quentes contíguos em arrays planos (SoA)',
+  'Separe os campos lidos todo quadro (posição, raio, visibilidade) em TypedArrays ou arrays contíguos distintos dos metadados frios.',
+  'Confira o sincronismo de índices após remoções com swap-and-pop e garanta que nenhuma referência antiga aponte para o elemento trocado.',
+  'Meça o tempo de CPU do laço de culling ou atualização e as pausas de GC antes e depois de remover micro-alocações e objetos dispersos.',
+  'o resultado visual, a ordenação e os testes existentes','percorra o trecho mais denso do mapa comparando mediana, p95 e snapshot de heap');
+plano('spatial-partition','objetos','consultas espaciais rápidas por grade 2D, quadtree ou BVH',
+  'Indexe objetos estáticos ou móveis por célula espacial e percorra apenas as células dentro do frustum ou cruzadas pelo raio (DDA).',
+  'Verifique objetos nas bordas das células e limites expandidos por vento ou inclinação para que nada suma ou deixe de ser clicável.',
+  'Compare o tempo de culling e raycast dobrando a área do mapa; o custo por quadro na rua deve permanecer quase constante.',
+  'a precisão da seleção, das sombras e das colisões','teste cliques em quinas de setores e caminhe por 10 quadras medindo CPU por quadro');
+plano('dirty-flag','objetos','recálculo sob demanda apenas quando as entradas mudam',
+  'Adicione um marcador de versão ou flag suja aos dados primários (câmera, lote, transformação) e reutilize a lista derivada enquanto nada mudar.',
+  'Localize todos os caminhos de mutação (edição, teleporte, redimensionamento) que esqueceram de marcar sujo e causaram estado obsoleto.',
+  'Meça o tempo de CPU com a câmera parada e durante movimentos curtos; frustum culling, ordenação e reconstrução de mapas parados devem zerar.',
+  'a resposta imediata ao mover a câmera ou editar um objeto','fique parado 3 segundos, gire devagar e dê um salto de câmera verificando cada quadro');
+plano('double-buffer','luz','troca atômica entre buffer em exibição e buffer em preparo',
+  'Mantenha um buffer em leitura enquanto o próximo é preenchido ao longo de vários quadros e troque apenas as referências ao concluir.',
+  'Garanta que o buffer em escrita seja limpo ou copiado integralmente antes da troca e que cancelamentos não deixem dados pela metade.',
+  'Meça a memória extra do segundo buffer e distribua a escrita em fatias com teto fixo de triângulos ou bytes por quadro.',
+  'a continuidade visual sem piscar nem rasgar durante a transição','caminhe continuamente enquanto o mapa ou buffer atualiza e revise quadro a quadro');
+plano('event-queue','logica','fila priorizada de eventos ou uploads com orçamento por quadro',
+  'Armazene pedidos em uma fila fixa (ring buffer), drene só até o limite de tempo/bytes do quadro e mescle pedidos repetidos (coalescing).',
+  'Cancele pedidos obsoletos quando o jogador sair da área e proteja a fila contra estouro descartando itens cosméticos primeiro.',
+  'Meça picos de tempo de quadro e bytes enviados à GPU durante chegadas simultâneas de setores ou rajadas de som.',
+  'a ordem causal dos eventos críticos e a resposta imediata de controles','dispare uma rajada de eventos ou salte entre regiões conferindo p95 e zero vazamento');
+plano('alocadores','logica','memória previsível com Object Pool e buffers temporários reutilizáveis',
+  'Pré-alocar pools fixos com lista livre O(1) para itens recorrentes e buffers de rascunho de quadro único (Single-Frame) para cálculos temporários.',
+  'Zere todo o estado ao devolver um slot ao pool e libere buffers transitórios logo após o envio à GPU para evitar retenção fantasma.',
+  'Compare o pico de heap, o lixo acumulado após 15 minutos e o número de pausas de GC antes e depois de remover chaves de string e alocações por quadro.',
+  'o comportamento quando o teto do pool é atingido','faça um percurso longo indo e voltando pelos mesmos setores e confirme que a memória estabiliza');
+plano('texturas-gpu','material','texturas comprimidas em hardware (ASTC/KTX2) carregadas por proximidade',
+  'Converta texturas no build para formato de bloco nativo (ASTC 4x4 no iOS/WebKit, BC7/ETC2 com fallback) separando mapas sRGB de mapas lineares de dados.',
+  'Inspecione canais de normais, aspereza e máscaras em busca de blocos ou inversão de espaço de cor após a compressão.',
+  'Meça VRAM total de texturas, largura de banda no celular e tempo de download carregando superfícies detalhadas apenas perto da câmera.',
+  'a nitidez de perto e a leitura correta de normais e máscaras','compare lado a lado no aparelho real VRAM, tempo de abertura e capturas aproximadas');
+plano('job-system','mapa','geração e decodificação em fila de jobs paralelos com transferência zero-copy',
+  'Separe o trabalho em jobs autocontidos por setor, rode em um pool enxuto (1 worker magro no celular) e devolva TypedArrays via transferência zero-copy.',
+  'Associe cada job a um identificador de geração/semente para descartar respostas atrasadas após mudança de cena ou teleporte.',
+  'Meça tempo até primeiro quadro, pico simultâneo de RAM (página + workers) e tempo na thread principal durante a travessia.',
+  'o determinismo do mundo independentemente da ordem em que os workers terminam','teste com 1 worker, 4 workers e sem workers e compare os resultados byte a byte');
+plano('handles','logica','referências seguras por Handle (índice + geração) em setores com streaming',
+  'Substitua ponteiros ou índices posicionais por um Handle compacto contendo índice de tabela e contador de geração validado a cada acesso.',
+  'Reproduza a descarga e recarga de um setor enquanto uma referência antiga ainda existe e garanta retorno nulo seguro em vez de acertar outro objeto.',
+  'Meça o custo de lookup O(1) na tabela densa e garanta reciclagem dos slots via free list sem vazamento.',
+  'a identificação exata de cada objeto tocado ou selecionado','descarregue, recarregue em outra ordem e toque nos mesmos objetos confirmando identidade exata');
+plano('desacoplar','logica','entidades modulares com Component, Type Object e máquina de estados (FSM)',
+  'Separe domínios ortogonais em componentes, mova famílias/espécies para tabelas de Type Object e controle transições por uma FSM com onEnter/onExit.',
+  'Elimine estados booleanos conflitantes e Singletons ocultos passando dependências explicitamente para permitir testes isolados e recarga limpa.',
+  'Agrupe atualizações por domínio em lote (Batched Updates) para preservar localidade de cache mesmo com arquitetura desacoplada.',
+  'todos os comportamentos atuais e a facilidade de adicionar novos tipos só por dados','adicione um novo tipo apenas na tabela e reinicie a cena duas vezes sem vazamento de estado');
 
 // Ordem das orientações por motor: mundo, objetos, superfície, luz, imagem e jogabilidade.
 const ferramentas={

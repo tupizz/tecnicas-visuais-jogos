@@ -1,6 +1,6 @@
 import {
   l, lang, TECNICAS, ids, CATEGORIAS, SITUACOES, GENEROS, PESOS, areas, termos, bibliografia,
-  situacoes, modos, engines, plataformas, outroTermo
+  situacoes, modos, engines, plataformas, outroTermo, PADROES, ENGINE
 } from './textos.js';
 
 import { navegacao, icon, marca } from './navegacao.js';
@@ -79,6 +79,16 @@ ${cabecalho('/'+rota)}<div class="retorno">${voltar('/',l('Library','Biblioteca'
 function experimento(id,grupo){
   return `<div class="laboratorio" data-estudo="${id}" data-grupo="${grupo}"><noscript>${l('Turn on JavaScript to try it.','Ative o JavaScript para experimentar.')}</noscript></div>`;
 }
+function livrosDoTermo(id) {
+  const ps = PADROES.filter(p => p.termos.includes(id));
+  const es = ENGINE.filter(e => e.termos.includes(id));
+  if (!ps.length && !es.length) return '';
+  const ch = l('Ch.', 'Cap.');
+  return `<h3>${l('In the books', 'Nos livros')}</h3><p class="links">${[
+    ...ps.map(p => `<a href="/livros/padroes#${p.id}">${p.pt} (GPP ${ch} ${p.num})</a>`),
+    ...es.map(e => `<a href="/livros/engine#${e.id}">${e.pt} (GEA ${ch} ${e.num})</a>`),
+  ].join(' ')}</p>`;
+}
 function verbete(t) {
   const [fonte,url]=bibliografia[t.fonte];
   const id=t.pedido||t.fichas[0];
@@ -87,6 +97,7 @@ function verbete(t) {
     <div class="descricao"><span class="tipo">[ ${l('Teaching simulation','Simulação didática')} ]</span>
     ${experimento(t.id,t.area)}
     <div class="conceito"><p>${t.definicao}</p><h3>${l('In the game','No jogo')}</h3><p>${t.exemplo}</p><h3>${l('How to check','Como conferir')}</h3><p>${t.teste}</p>
+    ${livrosDoTermo(t.id)}
     <p class="links">${[t.fichas.map(comparar).join(' '),relacionadas('glossario#'+t.id)].filter(Boolean).join(' ')}</p>
     ${termosMat.has(t.id)?guiaMat:''}<p>${prompt(id,l('Build a prompt','Montar prompt')+' · '+nome(id))}</p>
     <div class="referencia"><a href="${url}" target="_blank" rel="noopener">${fonte} ↗</a><span class="mu">${l('In English','Em inglês')}</span><a href="#${t.id}">${l('Link to this term','Link deste termo')}</a></div></div></div></details>`;
@@ -99,11 +110,13 @@ export const glossario = estilo=>pagina('glossario',l('Game engineering glossary
 
 const lista = (itens)=>itens.map(id=>`<option value="${id}">${nome(id)}</option>`).join('');
 const grupo= (label,itens)=>`<optgroup label="${label}">${lista(itens)}</optgroup>`;
+const situacoesJogo = Object.keys(situacoes).slice(0, 9);
+const situacoesLivros = Object.keys(situacoes).slice(9);
 export const editor = estilo=>pagina('prompts',l('Build a prompt','Montar um prompt'),estilo,`
   <nav class="favoritos" aria-label="${l('Prompt examples','Exemplos de prompts')}">${favoritos.map(([id,n])=>`<a href="#${id}" data-exemplo="${id}"><img width="94" height="72" src="/img/${situacoes[id]?.[1]||id}-com.jpg" alt="">${n}</a>`).join('')}</nav>
   <div class="montagem">
   <div class="escolhas">
-    <label>${l('What do you want to change','O que você quer mudar')}<select disabled id="assunto">${grupo(l('Game situations','Situações de jogo'),Object.keys(situacoes))}${Object.entries(CATEGORIAS).map(([k,n])=>
+    <label>${l('What do you want to change','O que você quer mudar')}<select disabled id="assunto">${grupo(l('Game situations','Situações de jogo'),situacoesJogo)}${grupo(l('Architecture & optimization (books)','Arquitetura e otimização (livros)'),situacoesLivros)}${Object.entries(CATEGORIAS).map(([k,n])=>
       grupo(n,TECNICAS.filter(t=>t[1]===k).sort(ordem).map(t=>t[0]))).join('')}</select></label>
     <fieldset disabled><legend>${l('Goal','Objetivo')}</legend><div>${Object.entries(modos).map(([k,n])=>`<label><input type="radio" name="modo" value="${k}"><span>${n}</span></label>`).join('')}</div></fieldset>
     <div class="ambiente"><label>Engine<select disabled id="engine">${opcoes({...engines,atual:l('From the project','Do projeto')})}</select></label>

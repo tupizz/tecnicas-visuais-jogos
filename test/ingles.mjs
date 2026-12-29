@@ -5,7 +5,7 @@ import { estudos, frase, leitura, estudo, faltam } from '../src/lab/en.js';
 import { ferramentas } from '../src/lab/arte.js';
 const publico=new URL('../public/',import.meta.url);
 const ler=rota=>fs.readFileSync(new URL(rota,publico),'utf8');
-const rotas=[...fs.readdirSync(publico),...['t','cenas','design'].flatMap(p=>fs.readdirSync(new URL(p,publico)).map(f=>p+'/'+f))].filter(f=>f.endsWith('.html'));
+const rotas=[...fs.readdirSync(publico),...['t','cenas','design','livros'].flatMap(p=>fs.readdirSync(new URL(p,publico)).map(f=>p+'/'+f))].filter(f=>f.endsWith('.html'));
 // Palavras comuns do português que não existem em inglês. Nomes de pessoas e títulos com acento entram na lista de exceções.
 const palavras=/(?<![\p{L}\d.\/_-])(não|você|para|com|uma?|dos?|das?|nos?|nas?|pel[ao]|que|quando|onde|como|ou|seu|sua|isso|mais|menos|cada|sem|luz|sombra|água|cor|cena|jogo|imagem|fonte|abrir|copiar|voltar|buscar|usar|montar|etapas?|técnicas?|termos?|semente|piso|casca|chuva|capim)(?![\p{L}\d.\/_-])/giu;
 const aceitas=/Courrèges|Ver em português|ver em português|<i>(piso|casca)<\/i>/g;

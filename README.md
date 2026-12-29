@@ -21,8 +21,12 @@ The examples and experiments are original teaching models.
 
 | Book | English | Português |
 | --- | --- | --- |
+| Robert Nystrom · Game Programming Patterns | [20 chapters & patterns](https://tecnicas-visuais-jogos.vercel.app/livros/padroes) | [20 capítulos e padrões](https://tecnicas-visuais-jogos.vercel.app/pt/livros/padroes) |
+| Jason Gregory · Game Engine Architecture (2nd ed.) | [16 chapters & subsystems](https://tecnicas-visuais-jogos.vercel.app/livros/engine) | [16 capítulos e subsistemas](https://tecnicas-visuais-jogos.vercel.app/pt/livros/engine) |
 | Michael Sellers · Advanced Game Design | [12 chapters](docs/design/en/README.md#sellers) · [When does the second machine arrive?](docs/design/en/sellers-2.md) | [12 capítulos](docs/design/pt/README.md#sellers) · [Quando chega a segunda máquina?](docs/design/pt/sellers-2.md) |
 | Steve Swink · Game Feel | [19 chapters](docs/design/en/README.md#swink) · [Can a longer press clear the gap?](docs/design/en/swink-13.md) | [19 capítulos](docs/design/pt/README.md#swink) · [Segurar o botão basta para cruzar o vão?](docs/design/pt/swink-13.md) |
+
+Browse all four books and the six architecture problem tracks in the [Books hub](https://tecnicas-visuais-jogos.vercel.app/livros) ([em português](https://tecnicas-visuais-jogos.vercel.app/pt/livros)).
 
 Try [Sellers 8](docs/design/en/sellers-8.md) alongside [Swink 13](docs/design/en/swink-13.md).
 One explains when the game accepts a jump, the other how long the player can still shorten it.
@@ -109,6 +113,7 @@ This is what each part does.
 | `src/engenharia.js` | The glossary terms, linked to techniques and sources. |
 | `src/roteiros.js` | The prompts, with specific actions, constraints and checks. |
 | `src/cenas.js`, `src/fontes.js` | The steps of each scene and what each reference is useful for. |
+| `src/livros-padroes.js`, `src/livros-engine.js`, `src/livros.js`, `src/livros-busca.js` | Complete bilingual guides for *Game Programming Patterns* (20 chapters) and *Game Engine Architecture* (16 chapters), the `/livros` hub, problem tracks, and cross-links. |
 | `src/en/` | The English text, in files with the same names. Links and ids come from the originals. |
 | `src/textos.js` | Picks the language for the build. |
 | `src/biblioteca.js`, `src/navegacao.js`, `src/guia.js`, `src/paginas.js`, `src/guia-matsynth.js` | Page templates. |
@@ -179,6 +184,8 @@ IDIOMA=pt node test/engenharia.mjs
 node test/ingles.mjs
 node --test test/modelos.mjs
 node test/design.mjs
+node test/livros.mjs
+IDIOMA=pt node test/livros.mjs
 ```
 
 They check the links in both directions, the sources, the prompts and the text of every page.
@@ -227,7 +234,7 @@ Video playback depends on the original service and is not tested.
 
 ## What is ready
 
-The 59 techniques, the 61 terms, the five scenes, the prompt editor and the Matsynth guide are complete in both languages.
+The 59 techniques, the 61 terms, the five scenes, the prompt editor, the Matsynth guide, and the engineering book guides (*Game Programming Patterns*, 20 chapters; *Game Engine Architecture*, 16 chapters) are complete in both languages.
 The design guide covers all 12 chapters of *Advanced Game Design* and 19 of *Game Feel*.
 
 ## Limits

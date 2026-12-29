@@ -12,7 +12,17 @@ export const situacoes={
   setores:['Loading by sectors','clipmap'],
   patrulha:['Guard that investigates noises','culling'],
   matsynth:['Matsynth materials','pbr'],
-  checkpoint:['Saving and resuming the game','wfc']
+  checkpoint:['Saving and resuming the game','wfc'],
+  'data-locality':['Pack hot data into SoA arrays for CPU cache','instancia','otimizar'],
+  'spatial-partition':['2D/3D spatial index (grid, quadtree or BVH)','culling','otimizar'],
+  'dirty-flag':['Skip redundant per-frame work with Dirty Flag','culling','otimizar'],
+  'double-buffer':['Atomic tear-free swap with Double Buffer','sombra','adicionar'],
+  'event-queue':['Prioritized frame-budgeted Event Queue','lod','otimizar'],
+  alocadores:['Cut GC churn and fragmentation with pools','particulas','otimizar'],
+  'texturas-gpu':['Hardware-compressed GPU textures (ASTC/KTX2)','splat','otimizar'],
+  'job-system':['Split chunk generation and decode into parallel jobs','clipmap','otimizar'],
+  handles:['Safe generational Handles for streamed worlds','clipmap','corrigir'],
+  desacoplar:['Decouple entities with Component, Type Object & FSM','gramatica','adicionar']
 };
 export const roteiros={};
 function plano(id,grupo,alvo,adicionar,corrigir,otimizar,preservar,teste){
@@ -369,6 +379,57 @@ plano('checkpoint','logica','a safe return to the last saved point',
   'If the player falls when loading, wait for the sector collision and validate the return point. Handle an invalid file without overwriting the original.',
   'Measure the size and time of the save and record only the changes needed to rebuild the sector.',
   'old saves and the items already collected','save after opening a chest, restart and load twice. Simulate a failure only on a test copy');
+
+plano('data-locality','objetos','contiguous hot data in flat SoA arrays',
+  'Separate fields read every frame (position, radius, visibility) into contiguous TypedArrays or flat arrays separate from cold metadata.',
+  'Check index sync after swap-and-pop removals and ensure no stale reference points to the swapped element.',
+  'Measure CPU time of the culling or update loop and GC pauses before and after removing micro-allocations and scattered objects.',
+  'visual output, draw ordering and existing tests','walk the densest stretch of the map comparing median, p95 and heap snapshots');
+plano('spatial-partition','objetos','fast spatial queries via 2D grid, quadtree or BVH',
+  'Index static or moving objects by spatial cell and visit only cells inside the frustum or crossed by the ray (2D DDA).',
+  'Check objects near cell borders and bounds expanded for wind or lean so nothing vanishes or stops being pickable.',
+  'Compare culling and raycast time after doubling map area; street-level CPU cost per frame should stay nearly flat.',
+  'picking accuracy, shadows and collisions','test clicks at sector corners and walk 10 blocks measuring CPU ms per frame');
+plano('dirty-flag','objetos','on-demand recomputation only when inputs change',
+  'Add a dirty flag or version counter to primary state (camera, lot, transform) and reuse the derived list while clean.',
+  'Audit every mutation path (edits, teleports, resizes) that forgot to mark dirty and left stale visuals behind.',
+  'Measure CPU time with a still camera and short turns; frustum culling, batch sorting and static map rebuilds should drop near zero.',
+  'immediate response when moving the camera or editing an object','stand still 3 seconds, turn slowly and jump to a new spot checking every frame');
+plano('double-buffer','luz','atomic swap between displayed and staging buffers',
+  'Keep one buffer read-only for display while filling the next across several frames, flipping references only when complete.',
+  'Ensure the staging buffer is fully cleared or rebuilt before swap and that cancellations never expose half-written data.',
+  'Measure the extra memory of the second buffer and slice writes under a strict triangle or byte cap per frame.',
+  'flicker-free visual continuity during transitions','walk continuously while the map or buffer updates and inspect frame by frame');
+plano('event-queue','logica','a prioritized ring-buffer queue under a frame budget',
+  'Push requests into a fixed ring buffer, drain only up to the per-frame time/byte budget and coalesce duplicate requests.',
+  'Cancel stale entries when the camera leaves a zone and guard against overflow by dropping cosmetic items first.',
+  'Measure frame-time spikes and GPU bytes uploaded during simultaneous chunk arrivals or sound bursts.',
+  'causal order of critical events and immediate input response','trigger a burst of events or jump across sectors checking p95 and zero leaks');
+plano('alocadores','logica','predictable memory with Object Pools and scratch buffers',
+  'Preallocate fixed pools with O(1) free lists for recurring items and single-frame scratch buffers for temporary per-frame work.',
+  'Reset every field when returning a slot to the pool and release transient CPU buffers right after GPU upload.',
+  'Compare peak heap, uncollected garbage after 15 minutes and GC pause counts before and after removing string keys and per-frame allocations.',
+  'behavior when pool capacity is reached','walk a long loop revisiting the same sectors and confirm memory flattens');
+plano('texturas-gpu','material','hardware-compressed textures (ASTC/KTX2) loaded by proximity',
+  'Condition textures at build time into native block formats (ASTC 4x4 on iOS/WebKit, BC7/ETC2 fallback), separating sRGB albedo from linear data maps.',
+  'Inspect normal, roughness and class masks for block artifacts or inverted color space after compression.',
+  'Measure texture VRAM, mobile bandwidth and download time while loading detailed surfaces only near the camera.',
+  'close-up sharpness and accurate normal/mask reads','compare VRAM, startup time and close-up captures side by side on a real device');
+plano('job-system','mapa','parallel chunk generation and decoding with zero-copy transfers',
+  'Split work into self-contained per-sector jobs, run on a lean pool (1 lean worker on phones) and return TypedArrays via zero-copy Transferables.',
+  'Tag every job with a generation/seed ID to discard late replies after a scene reset or teleport.',
+  'Measure time to first frame, simultaneous peak RAM (page + workers) and main-thread time during traversal.',
+  'world determinism regardless of worker completion order','test with 1 worker, 4 workers and no workers and compare outputs byte for byte');
+plano('handles','logica','safe generational Handles (index + generation) in streamed sectors',
+  'Replace raw pointers or array indices with a compact Handle packing table index and generation counter checked on every lookup.',
+  'Unload and reload a sector while an old reference is still held and verify a safe null return instead of hitting a different object.',
+  'Measure O(1) lookup cost in the dense table and verify free-list slot recycling with zero leaks.',
+  'exact identity of every picked or selected object','unload, reload in a different order and tap the same objects confirming exact identity');
+plano('desacoplar','logica','modular entities with Component, Type Object and FSM',
+  'Split orthogonal domains into components, move families/species into Type Object tables and drive transitions through an FSM with onEnter/onExit.',
+  'Remove conflicting boolean flags and hidden Singletons by passing dependencies explicitly for isolated tests and clean reloads.',
+  'Group updates by domain in Batched Updates to preserve CPU cache locality alongside clean decoupling.',
+  'all current behaviors and easy data-only expansion','add one new family purely in data and reload the scene twice with zero leaked state');
 
 // Guidance per engine, in this order: world, objects, surface, light, image and gameplay.
 const ferramentas={

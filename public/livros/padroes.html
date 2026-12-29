@@ -1,0 +1,758 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Game Programming Patterns · 20 chapters · Game Development Library</title>
+<meta name="description" content="All 20 chapters and 19 patterns from Game Programming Patterns (Robert Nystrom) with mechanisms, design decisions, costs and technical links.">
+<meta property="og:title" content="Game Programming Patterns · 20 chapters"><meta property="og:url" content="https://tecnicas-visuais-jogos.vercel.app/livros/padroes"><meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="pt_BR">
+<link rel="canonical" href="https://tecnicas-visuais-jogos.vercel.app/livros/padroes"><link rel="alternate" hreflang="en" href="https://tecnicas-visuais-jogos.vercel.app/livros/padroes"><link rel="alternate" hreflang="pt-BR" href="https://tecnicas-visuais-jogos.vercel.app/pt/livros/padroes"><link rel="alternate" hreflang="x-default" href="https://tecnicas-visuais-jogos.vercel.app/livros/padroes">
+<link rel="modulepreload" href="/livros-busca.js">
+<style>
+:root{color-scheme:light dark;--background:#fff;--foreground:#171717;--muted-foreground:#5f6368;--border:#dcdee1;--secondary:#eff1f3;--secondary-foreground:#171717;--accent:#e0e4e8;--accent-foreground:#171717;--primary:#171717;--primary-foreground:#fff;--ring:#2563eb;--radius:10px}
+@media(prefers-color-scheme:dark){:root{--background:#131517;--foreground:#eceef0;--muted-foreground:#a2a8ae;--border:#2f3438;--secondary:#24282c;--secondary-foreground:#eceef0;--accent:#343a40;--accent-foreground:#fff;--primary:#eceef0;--primary-foreground:#131517;--ring:#7aa7ff}}
+main{max-width:1160px;margin:0 auto;padding:28px 18px 56px}h1{font-size:clamp(26px,6vw,38px);line-height:1.12;margin:0 0 26px;letter-spacing:-.02em;text-wrap:balance}footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--border)}
+*{box-sizing:border-box}html,body{margin:0}body{background:var(--background,#fff);color:var(--foreground,#171717);font:15px/1.45 var(--font-sans,system-ui,sans-serif)}
+h2{font-size:19px;margin:34px 0 10px;line-height:1.25}h2:first-child{margin-top:0}p{margin:0 0 12px}.mu{color:var(--muted-foreground,#666)}
+a{color:inherit;text-underline-offset:3px;text-decoration-color:var(--muted-foreground,#888)}
+table{width:100%;border-collapse:collapse}th{text-align:left;font-size:13px;font-weight:600;color:var(--muted-foreground,#666);padding:6px 12px 6px 0;border-bottom:1px solid var(--border,#ddd)}td{padding:10px 12px 10px 0;border-bottom:1px solid var(--border,#ddd);vertical-align:top}td:first-child{font-weight:600}
+.chip{display:inline-block;margin:0 5px 5px 0;padding:3px 9px;border-radius:7px;background:var(--secondary,#f0f0f0);color:var(--secondary-foreground,#171717);text-decoration:none;font-size:13.5px;font-weight:500}.chip:hover{background:var(--accent,#e5e5e5);color:var(--accent-foreground,#171717)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:26px 20px}.card{min-width:0;scroll-margin-top:12px}.card:target h3{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.mais{display:inline-block;margin-top:9px;font-weight:600;font-size:14.5px}h3 a{text-decoration:none}h3 a:hover{text-decoration:underline}.im{display:block;position:relative;border-radius:var(--radius,10px);overflow:hidden;aspect-ratio:12/5}.im img{width:100%;height:100%;display:block;object-fit:cover}.im span{position:absolute;bottom:6px;background:rgba(0,0,0,.72);color:#fff;font-size:12px;padding:1px 7px;border-radius:5px}.im .a{left:6px}.im .b{left:calc(50% + 6px)}
+.hd{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:9px 0 5px}h3{font-size:16px;margin:0;line-height:1.3}h3 small{display:block;font-weight:400;font-size:13px;color:var(--muted-foreground,#666)}
+.pe{flex:none;font-size:12.5px;font-weight:600;padding:2px 8px;border-radius:6px}.g{background:#d5efdc;color:#11512a}.y{background:#fbe9b5;color:#5f4300}.r{background:#f9d3cd;color:#7a1c10}
+dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14px}dt{color:var(--muted-foreground,#666)}dd{margin:0}
+@media(max-width:560px){.st thead{display:none}.st tr{display:block;padding:10px 0;border-bottom:1px solid var(--border,#ddd)}.st td{display:block;border:0;padding:0 0 5px}.st td[data-l]:before{content:attr(data-l) ": ";color:var(--muted-foreground,#666);font-size:13px}}
+.atalhos{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px;font-weight:600;flex-wrap:wrap}
+#cenas{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+#cenas a{text-decoration:none;display:block;line-height:1.25}
+#cenas a:hover strong{text-decoration:underline}
+#cenas img{width:100%;aspect-ratio:6/5;object-fit:cover;height:auto;display:block;border-radius:var(--radius)}
+#cenas strong{display:block;margin:9px 0 4px;text-wrap:balance}
+#cenas .mu,.etapas .mu{font-size:13px}
+#tecnicas{scroll-margin-top:18px}
+.busca{width:min(100%,520px);font:inherit;padding:11px 12px;border:1px solid var(--border);border-radius:8px;color:inherit;background:var(--background);margin:0 0 12px}
+[hidden]{display:none!important}
+.cena{max-width:924px;font-size:16px;line-height:1.48}
+.cena h1{margin-bottom:12px}
+.cena>p{max-width:660px}
+.cena>p.mu{font-size:14px}
+.etapas{padding:0;margin:24px 0 40px;list-style:none;border-bottom:1px solid var(--border)}
+.etapas li{display:grid;grid-template-columns:minmax(0,44%) minmax(0,1fr);gap:28px;align-items:center;padding:24px 0;scroll-margin-top:12px;border-top:1px solid var(--border)}
+.etapas li:target h2{text-decoration:underline;text-underline-offset:4px}
+.etapas h2{margin:4px 0 6px;font-size:21px}
+.etapas p{margin:0 0 6px}
+.etapas .link{font-size:15px;margin-right:15px;padding:6px 0;display:inline-block;font-weight:600}
+@media(max-width:700px){
+  #cenas{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}
+  #cenas a:last-child{grid-column:span 2;display:grid;grid-template-columns:calc(50% - 6px) 1fr;gap:4px 12px}
+  #cenas a:last-child img{grid-row:span 2;aspect-ratio:1.8;height:100%}
+  #cenas a:last-child strong{align-self:end;margin-top:0}
+  #cenas img{aspect-ratio:1.56;height:auto}
+  .etapas li{grid-template-columns:1fr;gap:12px}
+  .cena{padding-top:20px}
+}
+
+</style><link rel="stylesheet" href="/guia.css"><script src="/tema.js"></script><link rel="stylesheet" href="/biblioteca.css"></head><body>
+<main class="glossario livro-leitor">
+<nav class="principal" aria-label="Main">
+  <a href="/" class="marca-site"><svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true">
+  <path fill="#55eaa9" d="M2 12 20 2l18 10-18 10z"/><path fill="#21996a" d="M2 15l16.5 9v14L2 29Z"/>
+  <path fill="#3bc68e" d="m38 15-16.5 9v14L38 29Z"/><path fill="#14352c" d="m10 12 10-5 10 5-10 5Z"/></svg>
+  <span>Game Development Library</span></a>
+  <button type="button" aria-label="Menu" aria-controls="menu" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  <div id="menu"><a href="/" data-page="explore"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM16 8l-2.5 5.5L8 16l2.5-5.5Z"/></svg>Explore</a><a href="/#visual" data-page="visual"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M3 5h18v14H3zM3 16l6-6 5 5 3-3 4 4M16 8h.01"/></svg>Visual techniques</a><a href="/design" data-page="design"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 7h14l3 11-2 1-4-4H8l-4 4-2-1zM7 10v4m-2-2h4m7-1h.01M18 13h.01"/></svg>Game Design</a><a href="/#engenharia" data-page="engineering"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M7 7l-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"/></svg>Game engineering</a><a href="/#laboratorio" data-page="lab"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M9 3h6M10 3v6L4 19q-1 2 1 2h14q2 0 1-2L14 9V3M8 14h8"/></svg>Lab</a><a href="/livros" data-page="books" aria-current="page"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M3 4q6-1 9 2 3-3 9-2v15q-6-1-9 2-3-3-9-2zM12 6v15"/></svg>Books</a><a href="/#cenas" data-page="scenes"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M3 5h18v15H3zM3 10h18M10 5l-4 5M17 5l-4 5"/></svg>Scenes</a><a href="/glossario" data-page="glossary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M4 4h16v16H4zM8 9h8M8 13h5"/></svg>Glossary</a><a href="/prompts" data-page="prompts"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 6l6 6-6 6m8 0h7"/></svg>Prompts</a></div>
+<a class="idioma" data-idioma="pt" href="/pt/livros/padroes" hreflang="pt-BR" title="Ver em português" aria-label="PT, ver em português" lang="pt-BR">PT</a>
+<button type="button" data-tema aria-label="Use light theme" title="Use light theme">
+  <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+    <g><circle cx="12" cy="12" r="4"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/></g>
+    <path d="M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12Z"/>
+  </svg></button>
+</nav>
+
+  <nav class="voltar"><a class="topo" data-volta href="/livros">← Books & architecture</a><a class="topo" href="/livros/engine">Game Engine Architecture (16 ch.) →</a></nav>
+  <h1>Game Programming Patterns</h1>
+  <p class="mu">Robert Nystrom · Complete edition (2009-2015 · 6 parts · 20 chapters · 19 patterns) · <a href="https://gameprogrammingpatterns.com/" target="_blank" rel="noopener">Original web book ↗</a></p>
+  <div class="filtros livros-leitor-filtros">
+    <div class="pesquisa">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+  <input disabled class="busca" type="search" autocomplete="off" maxlength="150" aria-label="Pattern, symptom or term (e.g. cache, pool, dirty flag, quadtree, FSM)" placeholder="Pattern, symptom or term (e.g. cache, pool, dirty flag, quadtree, FSM)">
+  <kbd aria-hidden="true">/</kbd></div>
+    <select disabled id="parte" aria-label="Book part">
+      <option value="">All 6 parts</option>
+      <option value="intro">I · Introduction</option><option value="revisitados">II · Design Patterns Revisited</option><option value="sequencia">III · Sequencing Patterns</option><option value="comportamento">IV · Behavioral Patterns</option><option value="desacoplamento">V · Decoupling Patterns</option><option value="otimizacao">VI · Optimization Patterns</option>
+    </select>
+  </div>
+  <div class="resultado"><span id="contador" role="status">20 chapters</span><button type="button" id="limpar" hidden>Clear search and filters</button></div>
+  <div class="bancada">
+    <nav class="indice" aria-label="Chapter index"></nav>
+    <div class="verbetes">
+      <div id="correspondencias"></div>
+      <section><h2>I · Introduction</h2><details id="arquitetura-performance" data-parte="intro" data-chaves="Architecture, Performance, and Games Foundations · Coupling vs. Speed Foundation Balance clean architecture for fast iteration with real runtime speed — without speculative abstractions or blind premature optimization. architecture coupling decoupling premature optimization abstraction trade-off performance clean code I · Introduction">
+    <summary><strong>Ch. 1 · Architecture, Performance, and Games</strong> <span>Foundations · Coupling vs. Speed · pp. 17-27</span></summary>
+    <div class="conceito livro-conceito">
+      <p class="livro-meta"><span class="pe g">I · Introduction</span> <span class="pe">Foundation</span> <span class="mu">pp. 17-27</span></p>
+      <p class="intencao">Balance clean architecture for fast iteration with real runtime speed — without speculative abstractions or blind premature optimization.</p>
+      <h3>How it works in practice</h3>
+      <p>Good software architecture minimizes how much code you must load into your head before making a safe change. Lower coupling between subsystems lowers the risk of distant regressions.</p><p>Performance and decoupling pull in opposite directions: abstractions add indirection (pointers, virtual dispatch, copies) that hurt CPU caches. Optimizing too early freezes iteration; over-abstracting slows the game down.</p><p>The practical game-dev rule is to keep boundaries simple, iterate quickly, and focus heavy engineering on the 10% of code where a profiler proves 90% of frame time is spent.</p>
+      <h3>Structure & flow</h3>
+      <pre class="esquema"><code>Production balance loop:
+  1. Keep pure rules and data separate from rendering and I/O
+  2. Ship the simplest design that preserves the clean boundary
+  3. Measure on target hardware (median, p95, memory peaks, GC)
+  4. Optimize the proven hotspot behind a stable interface</code></pre>
+      <div class="livro-duas">
+        <div><h3>When to use it</h3><p>Before introducing a generic framework or rewriting a module on a hunch about speed.</p></div>
+        <div><h3>When to avoid & pitfalls</h3><p>Building future-proof frameworks for hypothetical features, or scattering obscure micro-optimizations across cold startup code.</p></div>
+      </div>
+      <h3>Design decisions in the chapter</h3>
+      <dl class="decisoes"><dt>When should you abstract?</dt><dd>Only when real duplication or frequent change justifies the indirection. Every extra layer carries cognitive and memory cost.</dd><dt>When should you trade encapsulation for speed?</dt><dd>Only after profiling exposes a hot path (frame loop, culling, physics, streaming), keeping the ugly fast path behind a clear API.</dd></dl>
+      <div class="livro-duas">
+        <div><h3>Cost & trade-off</h3><p>Zero runtime overhead by itself; governs the complexity budget of the whole codebase.</p></div>
+        <div><h3>How to verify in your game</h3><p>Measure how long it takes to add a new level or material variant alongside CPU/GPU times in your main loop.</p></div>
+      </div>
+      <h3>Connections in the library</h3>
+      <div class="conexoes-livro">
+        <div><span class="trilha-rotulo">Game Engine Architecture</span><a class="chip" href="/livros/engine#arquitetura-runtime">Ch. 1 · Introduction & Runtime Engine Architecture</a><a class="chip" href="/livros/engine#engenharia-cache">Ch. 3 · Data, Memory, Pipelines & CPU Caches</a><a class="chip" href="/livros/engine#depuracao-profiling">Ch. 9 · Debugging, Profiling & Memory Stats</a></div>
+        <div><span class="trilha-rotulo">Visual techniques</span><a class="chip" href="/t/instancia">Instanced copies</a><a class="chip" href="/t/lod">Levels of detail</a><a class="chip" href="/t/culling">Hidden object culling</a></div>
+        <div><span class="trilha-rotulo">Glossary experiments</span><a class="chip" href="/glossario#perfil">Performance analysis</a><a class="chip" href="/glossario#orcamento">Frame budget</a><a class="chip" href="/glossario#cpu">Processor</a><a class="chip" href="/glossario#gpu">Graphics processor</a></div>
+      </div>
+      <div class="referencia">
+        <a href="/prompts#floresta">Build prompt · Stuttering in a dense forest →</a>
+        <a href="#arquitetura-performance">Link to this chapter</a>
+      </div>
+    </div>
+  </details></section><section><h2>II · Design Patterns Revisited</h2><details id="command" data-parte="revisitados" data-chaves="Command Reified Actions · Input, Undo &amp; Replay Decoupling Encapsulate a method call or action request as a first-class data object so you can remap controls, queue work, record replays and undo actions. command input remapping controls undo redo replay ai action queue II · Design Patterns Revisited">
+    <summary><strong>Ch. 2 · Command</strong> <span>Reified Actions · Input, Undo & Replay · pp. 28-39</span></summary>
+    <div class="conceito livro-conceito">
+      <p class="livro-meta"><span class="pe g">II · Design Patterns Revisited</span> <span class="pe">Decoupling</span> <span class="mu">pp. 28-39</span></p>
+      <p class="intencao">Encapsulate a method call or action request as a first-class data object so you can remap controls, queue work, record replays and undo actions.</p>
+      <h3>How it works in practice</h3>
+      <p>Instead of binding a key directly to <code>jump()</code>, the input handler emits a parameterized command (<code>execute(actor)</code>).</p><p>Because a command is plain data, the same stream drives player controls, AI agents, deterministic replays, networked lockstep and editor undo/redo stacks.</p><p>To support undo, each command stores the minimal prior state needed (such as previous tile coordinates) and implements <code>undo()</code>.</p>
+      <h3>Structure & flow</h3>
+      <pre class="esquema"><code>Input / AI ──&gt; Command { kind, target, payload, priorState }
+                    │
+                    ├──&gt; execute()    (applies action to actor/scene)
+                    ├──&gt; undo()       (restores priorState)
+                    └──&gt; serialize()  (replay, network or frame queue)</code></pre>
+      <div class="livro-duas">
+        <div><h3>When to use it</h3><p>Remappable controls, RTS/AI order queues, level editors with undo/redo, deterministic benchmark routes and GPU/streaming command queues.</p></div>
+        <div><h3>When to avoid & pitfalls</h3><p>Allocating <code>new Command()</code> every frame in garbage-collected runtimes without pooling or reusing immutable command objects.</p></div>
+      </div>
+      <h3>Design decisions in the chapter</h3>
+      <dl class="decisoes"><dt>Polymorphic class or flat struct/record?</dt><dd>Flat records in a ring buffer avoid heap allocations and stay cache-friendly; classes help mainly in tools with many bespoke behaviors.</dd><dt>Bind the actor inside the command or pass it at execute time?</dt><dd>Passing the actor to <code>execute(actor)</code> lets you share one immutable command instance (Flyweight-style) across player and AI.</dd></dl>
+      <div class="livro-duas">
+        <div><h3>Cost & trade-off</h3><p>Very low CPU cost; watch heap allocations if commands are created per frame without an Object Pool.</p></div>
+        <div><h3>How to verify in your game</h3><p>Record a short walk/camera command stream and replay it twice: path and measured frame times should match.</p></div>
+      </div>
+      <h3>Connections in the library</h3>
+      <div class="conexoes-livro">
+        <div><span class="trilha-rotulo">Game Engine Architecture</span><a class="chip" href="/livros/engine#entrada-hid">Ch. 8 · Human Interface Devices (HID)</a><a class="chip" href="/livros/engine#gameplay-chunks">Ch. 15 · World Streaming, Handles, Batched Updates & Events</a></div>
+        <div><span class="trilha-rotulo">Visual techniques</span><a class="chip" href="/t/quaternion">Rotation without gimbal lock</a><a class="chip" href="/t/aa">Clean edges</a></div>
+        <div><span class="trilha-rotulo">Glossary experiments</span><a class="chip" href="/glossario#loop">Game cycle</a><a class="chip" href="/glossario#cadencia">Even frame delivery</a><a class="chip" href="/glossario#pool">Object reserve</a></div>
+      </div>
+      <div class="referencia">
+        <a href="/prompts#camera">Build prompt · Camera that follows the player →</a>
+        <a href="#command">Link to this chapter</a>
+      </div>
+    </div>
+  </details><details id="flyweight" data-parte="revisitados" data-chaves="Flyweight Intrinsic vs. Extrinsic Shared State Memory &amp; GPU Slash memory and draw calls by separating intrinsic state (shared and immutable) from extrinsic state (unique per instance). flyweight intrinsic extrinsic shared mesh material table instancing memory vram II · Design Patterns Revisited">
+    <summary><strong>Ch. 3 · Flyweight</strong> <span>Intrinsic vs. Extrinsic Shared State · pp. 40-49</span></summary>
+    <div class="conceito livro-conceito">
+      <p class="livro-meta"><span class="pe g">II · Design Patterns Revisited</span> <span class="pe">Memory & GPU</span> <span class="mu">pp. 40-49</span></p>
+      <p class="intencao">Slash memory and draw calls by separating intrinsic state (shared and immutable) from extrinsic state (unique per instance).</p>
+      <h3>How it works in practice</h3>
+      <p>A forest of 10,000 trees never stores 10,000 copies of mesh vertices, bark and leaf textures: every tree shares one intrinsic model.</p><p>Each instance stores only what differs — position, scale, rotation, tint and seed (extrinsic state) — packed into a compact instance buffer or data texture.</p><p>The same pattern governs terrain grids: instead of duplicating grass, road or water properties per cell, each tile holds a small 1-byte index into a shared finish table.</p>
+      <h3>Structure & flow</h3>
+      <pre class="esquema"><code>Intrinsic (1x in RAM / VRAM):
+  TreeModel { mesh, leafAtlas, shader }
+  FinishTable[256] { baseColor, roughness, relief }
+
+Extrinsic (Nx compact in TypedArray / InstanceBuffer):
+  Instance[i] = { x, y, z, yaw, scale, finishId }</code></pre>
+      <div class="livro-duas">
+        <div><h3>When to use it</h3><p>Foliage, crowds, bricks, modular facades, terrain tiles, shared material lookup tables and GPU instancing.</p></div>
+        <div><h3>When to avoid & pitfalls</h3><p>When every instance must mutate its own geometry or texture at runtime, or when only a handful of copies exist.</p></div>
+      </div>
+      <h3>Design decisions in the chapter</h3>
+      <dl class="decisoes"><dt>Create flyweights eagerly or lazily?</dt><dd>Eager creation removes runtime checks when the catalog is finite (e.g. material table); lazy caching saves memory when combinations are sparse.</dd><dt>Pointer or small integer index?</dt><dd>8-bit or 16-bit indices (<code>Uint8Array</code>/<code>Uint16Array</code>) use 4x-8x less memory than 64-bit pointers and can be fetched directly inside shaders via <code>texelFetch</code>.</dd></dl>
+      <div class="livro-duas">
+        <div><h3>Cost & trade-off</h3><p>Massive reduction in RAM, VRAM and draw calls; requires strict immutability of shared data.</p></div>
+        <div><h3>How to verify in your game</h3><p>Count unique meshes, materials and textures needed to draw 1,000 copies of a prop and verify draw calls stay flat.</p></div>
+      </div>
+      <h3>Connections in the library</h3>
+      <div class="conexoes-livro">
+        <div><span class="trilha-rotulo">Game Engine Architecture</span><a class="chip" href="/livros/engine#motor-renderizacao">Ch. 10 · The Rendering Engine</a><a class="chip" href="/livros/engine#recursos-streaming">Ch. 6 · File System & Resource Manager</a><a class="chip" href="/livros/engine#sistemas-memoria">Ch. 5 · Start-Up, Memory Allocators & Containers</a></div>
+        <div><span class="trilha-rotulo">Visual techniques</span><a class="chip" href="/t/instancia">Instanced copies</a><a class="chip" href="/t/variacao">Color per piece</a><a class="chip" href="/t/gramatica">Shape grammar</a><a class="chip" href="/t/recorte">Leaves on cutout cards</a></div>
+        <div><span class="trilha-rotulo">Glossary experiments</span><a class="chip" href="/glossario#instancing">Instanced copies</a><a class="chip" href="/glossario#batching">Grouped draws</a><a class="chip" href="/glossario#draw-call">Draw command</a></div>
+      </div>
+      <div class="referencia">
+        <a href="/prompts#instancia">Build prompt · Instanced copies →</a>
+        <a href="#flyweight">Link to this chapter</a>
+      </div>
+    </div>
+  </details><details id="observer" data-parte="revisitados" data-chaves="Observer Synchronous Event Notification Decoupling Allow one subsystem to notify interested listeners when something happens without knowing who is listening. observer events pub sub signals callback listener memory leak decoupling II · Design Patterns Revisited">
+    <summary><strong>Ch. 4 · Observer</strong> <span>Synchronous Event Notification · pp. 50-66</span></summary>
+    <div class="conceito livro-conceito">
+      <p class="livro-meta"><span class="pe g">II · Design Patterns Revisited</span> <span class="pe">Decoupling</span> <span class="mu">pp. 50-66</span></p>
+      <p class="intencao">Allow one subsystem to notify interested listeners when something happens without knowing who is listening.</p>
+      <h3>How it works in practice</h3>
+      <p>A subject (physics, weather, quality governor) holds a list of observers and invokes <code>notify(event)</code> when state changes.</p><p>Unrelated domains such as audio, achievements, HUD or shadow-map invalidation subscribe without polluting the subject with cross-dependencies.</p><p>For high-performance engines, Nystrom highlights intrusive linked lists of observers (zero heap allocation on subscribe/unsubscribe) or a fixed pool of listener nodes.</p>
+      <h3>Structure & flow</h3>
+      <pre class="esquema"><code>Subject (e.g. QualityChanged / Collision)
+  ├── listeners ──&gt; [Audio] ──&gt; [HUD] ──&gt; [ShadowMap]
+  └── notify(event) calls each listener synchronously</code></pre>
+      <div class="livro-duas">
+        <div><h3>When to use it</h3><p>Cross-domain notifications (physics to sound/achievements, scene change to HUD, WebGL context loss to recovery).</p></div>
+        <div><h3>When to avoid & pitfalls</h3><p>Inside tight per-frame/per-particle loops, or deep chains where A notifies B which notifies C and execution order becomes untraceable.</p></div>
+      </div>
+      <h3>Design decisions in the chapter</h3>
+      <dl class="decisoes"><dt>What happens when an observer is destroyed?</dt><dd>The classic lapsed-listener leak: in JS/C# forgotten closures pin megabytes in memory; in C++ they become dangling pointers. Always unsubscribe in <code>dispose()</code>.</dd><dt>Dynamic array or intrusive linked list?</dt><dd>Intrusive lists eliminate heap allocations, though each observer can only watch one subject per next-pointer unless backed by a node pool.</dd><dt>Synchronous (Observer) or asynchronous (Event Queue)?</dt><dd>Observer runs inline on the caller stack (can stall the emitter); switch to Event Queue when you need frame-budgeted deferral.</dd></dl>
+      <div class="livro-duas">
+        <div><h3>Cost & trade-off</h3><p>Fast dispatch, but synchronous; high memory-leak risk if subscriptions are not cleaned up.</p></div>
+        <div><h3>How to verify in your game</h3><p>Open and close a scene 10 times and inspect a heap snapshot to verify listener/closure counts do not climb.</p></div>
+      </div>
+      <h3>Connections in the library</h3>
+      <div class="conexoes-livro">
+        <div><span class="trilha-rotulo">Game Engine Architecture</span><a class="chip" href="/livros/engine#gameplay-chunks">Ch. 15 · World Streaming, Handles, Batched Updates & Events</a><a class="chip" href="/livros/engine#sistemas-memoria">Ch. 5 · Start-Up, Memory Allocators & Containers</a></div>
+        <div><span class="trilha-rotulo">Visual techniques</span><a class="chip" href="/t/sombra">Soft sun shadows</a><a class="chip" href="/t/aa">Clean edges</a></div>
+        <div><span class="trilha-rotulo">Glossary experiments</span><a class="chip" href="/glossario#loop">Game cycle</a><a class="chip" href="/glossario#perfil">Performance analysis</a></div>
+      </div>
+      <div class="referencia">
+        <a href="/prompts#desacoplar">Build prompt · Decouple entities with Component, Type Object & FSM →</a>
+        <a href="#observer">Link to this chapter</a>
+      </div>
+    </div>
+  </details><details id="prototype" data-parte="revisitados" data-chaves="Prototype Cloning &amp; Data-Driven Delegation Data Modeling Define object archetypes with a template instance (or delegating data record) and create variants by cloning or overriding only changed fields. prototype clone template data inheritance json prefab family variants II · Design Patterns Revisited">
+    <summary><strong>Ch. 5 · Prototype</strong> <span>Cloning & Data-Driven Delegation · pp. 67-81</span></summary>
+    <div class="conceito livro-conceito">
+      <p class="livro-meta"><span class="pe g">II · Design Patterns Revisited</span> <span class="pe">Data Modeling</span> <span class="mu">pp. 67-81</span></p>
+      <p class="intencao">Define object archetypes with a template instance (or delegating data record) and create variants by cloning or overriding only changed fields.</p>
+      <h3>How it works in practice</h3>
+      <p>Instead of coding separate factory classes (<code>SpawnGreenGhost</code>, <code>SpawnBlueGhost</code>), one spawner takes a configured prototype and clones its properties.</p><p>In modern engines, Nystrom emphasizes <strong>prototype-based data modeling</strong>: JSON/YAML records where a building or enemy sets <code>"prototype": "tower-70s"</code> and overrides only what differs.</p><p>This removes massive data duplication across catalogs without building brittle class hierarchies.</p>
+      <h3>Structure & flow</h3>
+      <pre class="esquema"><code>BasePrototype ("residential_base"): { floorHeight: 3.0, setback: 2.5, window: "slider" }
+        ▲ delegates missing fields
+Variant ("tower_1970s"): { prototype: "residential_base", floors: 12, louver: true }</code></pre>
+      <div class="livro-duas">
+        <div><h3>When to use it</h3><p>Species catalogs, architectural families, vehicle presets, enemy archetypes and item databases.</p></div>
+        <div><h3>When to avoid & pitfalls</h3><p>Deep-cloning heavy geometries, textures or large TypedArrays at runtime: clone lightweight metadata and share immutable buffers (Flyweight).</p></div>
+      </div>
+      <h3>Design decisions in the chapter</h3>
+      <dl class="decisoes"><dt>Resolve inheritance at runtime or build time?</dt><dd>Flattening prototype chains during the offline Asset Conditioning step gives fast, flat runtime records with zero lookup cost.</dd><dt>Live delegation or copy-on-load?</dt><dd>Copy-on-load keeps runtime lookups O(1); live delegation is mainly useful inside editors.</dd></dl>
+      <div class="livro-duas">
+        <div><h3>Cost & trade-off</h3><p>Near-zero if flattened at load/build time; watch out for accidental deep copies of large buffers.</p></div>
+        <div><h3>How to verify in your game</h3><p>Edit one field on a base family prototype and verify every child variant inherits the change without duplicating files.</p></div>
+      </div>
+      <h3>Connections in the library</h3>
+      <div class="conexoes-livro">
+        <div><span class="trilha-rotulo">Game Engine Architecture</span><a class="chip" href="/livros/engine#anatomia-mundo">Ch. 14 · Anatomy of a Game World & Data-Driven Engines</a><a class="chip" href="/livros/engine#gameplay-chunks">Ch. 15 · World Streaming, Handles, Batched Updates & Events</a></div>
+        <div><span class="trilha-rotulo">Visual techniques</span><a class="chip" href="/t/gramatica">Shape grammar</a><a class="chip" href="/t/variacao">Color per piece</a><a class="chip" href="/t/fractal">Branching tree</a></div>
+        <div><span class="trilha-rotulo">Glossary experiments</span><a class="chip" href="/glossario#semente">Generation seed</a></div>
+      </div>
+      <div class="referencia">
+        <a href="/prompts#desacoplar">Build prompt · Decouple entities with Component, Type Object & FSM →</a>
+        <a href="#prototype">Link to this chapter</a>
+      </div>
+    </div>
+  </details><details id="singleton" data-parte="revisitados" data-chaves="Singleton (and Why to Avoid It) Global State Anti-Pattern Anti-Pattern Ensure a class has only one global instance — a chapter dedicated to showing why Singletons usually cause more harm than good in games. singleton global anti-pattern hidden state coupling initialization context loss II · Design Patterns Revisited">
+    <summary><strong>Ch. 6 · Singleton (and Why to Avoid It)</strong> <span>Global State Anti-Pattern · pp. 82-96</span></summary>
+    <div class="conceito livro-conceito">
+      <p class="livro-meta"><span class="pe g">II · Design Patterns Revisited</span> <span class="pe">Anti-Pattern</span> <span class="mu">pp. 82-96</span></p>
+      <p class="intencao">Ensure a class has only one global instance — a chapter dedicated to showing why Singletons usually cause more harm than good in games.</p>
+      <h3>How it works in practice</h3>
+      <p>Singleton fuses two unrelated problems: enforcing a single instance and providing global access. Most code only wanted global convenience yet pays the cost of hidden coupling.</p><p>Because it is global mutable state in disguise, it hides dependencies, breaks parallelism (Web Workers / threads), ruins isolated unit tests and leaks stale state across scene reloads or graphics context loss.</p><p>Better alternatives: pass dependencies explicitly via factory arguments, grab services from an owning context object, use a private assertion to guard hardware uniqueness without global access, or use a scoped Service Locator.</p>
+      <h3>Structure & flow</h3>
+      <pre class="esquema"><code>Avoid:  Renderer.instance().draw()        (hidden dependency, breaks workers/tests)
+Prefer: createDrawing({ renderer, light }) (explicit injection, multi-instance safe)</code></pre>
+      <div class="livro-duas">
+        <div><h3>When to use it</h3><p>Almost never. At most, a private debug guard preventing duplicate initialization of a single physical device.</p></div>
+        <div><h3>When to avoid & pitfalls</h3><p>Scene managers, material caches, camera state, workers, audio engines or anything that must reset cleanly after reload or context loss.</p></div>
+      </div>
+      <h3>Design decisions in the chapter</h3>
+      <dl class="decisoes"><dt>Do you actually need global access?</dt><dd>Passing a context object into factory functions (<code>createDrawing(view)</code>) is cleaner, testable headless and concurrency-safe.</dd><dt>What about module-level caches in JavaScript?</dt><dd>Top-level <code>const cache = new Map()</code> acts as a hidden Singleton: after WebGL context loss or seed changes, it can retain dead GPU resources.</dd></dl>
+      <div class="livro-duas">
+        <div><h3>Cost & trade-off</h3><p>High hidden maintenance cost, initialization/shutdown order bugs and blocked concurrency.</p></div>
+        <div><h3>How to verify in your game</h3><p>Instantiate two independent scenes or trigger WebGL context loss and reload: any state leaking between sessions exposes a hidden Singleton.</p></div>
+      </div>
+      <h3>Connections in the library</h3>
+      <div class="conexoes-livro">
+        <div><span class="trilha-rotulo">Game Engine Architecture</span><a class="chip" href="/livros/engine#sistemas-memoria">Ch. 5 · Start-Up, Memory Allocators & Containers</a><a class="chip" href="/livros/engine#arquitetura-runtime">Ch. 1 · Introduction & Runtime Engine Architecture</a></div>
+        <div><span class="trilha-rotulo">Visual techniques</span><a class="chip" href="/t/culling">Hidden object culling</a></div>
+        <div><span class="trilha-rotulo">Glossary experiments</span><a class="chip" href="/glossario#cpu">Processor</a></div>
+      </div>
+      <div class="referencia">
+        <a href="/prompts#desacoplar">Build prompt · Decouple entities with Component, Type Object & FSM →</a>
+        <a href="#singleton">Link to this chapter</a>
+      </div>
+    </div>
+  </details><details id="state" data-parte="revisitados" data-chaves="State &amp; Finite State Machines FSM, Concurrent, Hierarchical (HFSM) &amp; Pushdown Control Flow Let an object change behavior cleanly based on internal state using FSMs, concurrent machines, hierarchical states (HFSM) or pushdown stacks. state fsm finite state machine hfsm hierarchical pushdown stack transitions lifecycle ai II · Design Patterns Revisited">
+    <summary><strong>Ch. 7 · State & Finite State Machines</strong> <span>FSM, Concurrent, Hierarchical (HFSM) & Pushdown · pp. 97-116</span></summary>
+    <div class="conceito livro-conceito">
+      <p class="livro-meta"><span class="pe g">II · Design Patterns Revisited</span> <span class="pe">Control Flow</span> <span class="mu">pp. 97-116</span></p>
+      <p class="intencao">Let an object change behavior cleanly based on internal state using FSMs, concurrent machines, hierarchical states (HFSM) or pushdown stacks.</p>
+      <h3>How it works in practice</h3>
+      <p>Instead of tangled booleans (<code>isJumping</code>, <code>isDucking</code>, <code>isLoading</code>) that permit impossible combinations, an FSM enforces exactly one valid state at a time.</p><p>Each state owns <code>onEnter()</code>, <code>update()</code> and <code>onExit()</code> hooks, guaranteeing deterministic cleanup (such as aborting fetches and calling <code>geometry.dispose()</code> when leaving <code>LOADING</code>).</p><p>Beyond basic FSMs, the chapter introduces: (1) <strong>Concurrent FSMs</strong> (movement independent from equipment), (2) <strong>HFSM</strong> (substates inherit shared transitions from a superstate like <code>OnGround</code>) and (3) <strong>Pushdown Automata</strong> (push <code>Paused</code> or <code>Firing</code> and pop right back to the previous state).</p>
+      <h3>Structure & flow</h3>
+      <pre class="esquema"><code>Streaming chunk lifecycle (FSM):
+  UNLOADED ─&gt; QUEUED ─&gt; FETCHING ─&gt; DECODING ─&gt; UPLOADING ─&gt; RESIDENT
+      ▲         │          │           │            │           │
+      └─────────┴──────────┴───────────┴────────────┴──(leave)──┘
+            onExit() guarantees AbortController + deterministic dispose()</code></pre>
+      <div class="livro-duas">
+        <div><h3>When to use it</h3><p>Character/AI behavior, streaming chunk lifecycles, adaptive quality governors, UI screens and game flow.</p></div>
+        <div><h3>When to avoid & pitfalls</h3><p>Purely continuous mathematical behavior (interpolation/physics) or deep tactical AI better served by Behavior Trees.</p></div>
+      </div>
+      <h3>Design decisions in the chapter</h3>
+      <dl class="decisoes"><dt>Static Flyweight states or allocated per transition?</dt><dd>Stateless states can be shared statically (0 allocation). Stateful ones should store timers on the owner or allocate from a pool.</dd><dt>Where do enter/exit side effects belong?</dt><dd>Always inside <code>onEnter()</code> / <code>onExit()</code> on the state itself so no transition can forget to clean up timers, sounds or GPU handles.</dd></dl>
+      <div class="livro-duas">
+        <div><h3>Cost & trade-off</h3><p>Minimal CPU (one branch or switch); prevents inconsistent state bugs and resource leaks on cancellation.</p></div>
+        <div><h3>How to verify in your game</h3><p>Log current state and transition cause; interrupt operations mid-flight (turn away while a chunk loads) to verify <code>onExit()</code> leaves zero leaks.</p></div>
+      </div>
+      <h3>Connections in the library</h3>
+      <div class="conexoes-livro">
+        <div><span class="trilha-rotulo">Game Engine Architecture</span><a class="chip" href="/livros/engine#sistema-animacao">Ch. 11 · Animation Systems</a><a class="chip" href="/livros/engine#gameplay-chunks">Ch. 15 · World Streaming, Handles, Batched Updates & Events</a></div>
+        <div><span class="trilha-rotulo">Visual techniques</span><a class="chip" href="/t/carpas">Swimming koi</a><a class="chip" href="/t/quaternion">Rotation without gimbal lock</a><a class="chip" href="/t/lod">Levels of detail</a></div>
+        <div><span class="trilha-rotulo">Glossary experiments</span><a class="chip" href="/glossario#fsm">Finite state machine</a><a class="chip" href="/glossario#transicao">Animation transition</a><a class="chip" href="/glossario#streaming">Loading on demand</a></div>
+      </div>
+      <div class="referencia">
+        <a href="/prompts#patrulha">Build prompt · Guard that investigates noises →</a>
+        <a href="#state">Link to this chapter</a>
+      </div>
+    </div>
+  </details></section><section><h2>III · Sequencing Patterns</h2><details id="double-buffer" data-parte="sequencia" data-chaves="Double Buffer Atomic Swap &amp; Ping-Pong Buffers Sequencing &amp; Render Make a sequence of slow incremental writes appear instantaneous and atomic to readers. double buffer ping pong swap chain tearing taa shadow atomic two buffers III · Sequencing Patterns">
+    <summary><strong>Ch. 8 · Double Buffer</strong> <span>Atomic Swap & Ping-Pong Buffers · pp. 117-132</span></summary>
+    <div class="conceito livro-conceito">
+      <p class="livro-meta"><span class="pe g">III · Sequencing Patterns</span> <span class="pe">Sequencing & Render</span> <span class="mu">pp. 117-132</span></p>
+      <p class="intencao">Make a sequence of slow incremental writes appear instantaneous and atomic to readers.</p>
+      <h3>How it works in practice</h3>
+      <p>Maintain two identical buffers: a <strong>current</strong> buffer (read-only for display or queries) and a <strong>next</strong> buffer (write-only for the producer).</p><p>While the producer writes pixels, updates cellular agents or renders a shadow cascade across several frames, readers keep seeing the intact current buffer with zero tearing or half-baked state.</p><p>When writing completes, <code>swap()</code> flips only the two references in <code>O(1)</code> time without copying data.</p>
+      <h3>Structure & flow</h3>
+      <pre class="esquema"><code>Frame N:   [Buffer A: reading/displaying]   [Buffer B: writing in slices...]
+                                  │
+                     swap() (flip pointers in O(1))
+                                  ▼
+Frame N+1: [Buffer B: reading/displaying]   [Buffer A: ready for next write]</code></pre>
+      <div class="livro-duas">
+        <div><h3>When to use it</h3><p>Swap chains, TAA history ping-pong targets, multi-frame spread shadow maps, incremental vertex-page compaction, simulation step isolation and worker handoffs.</p></div>
+        <div><h3>When to avoid & pitfalls</h3><p>When doubling a huge mobile VRAM target pushes total GPU memory past the device budget (prefer sliced partial updates instead).</p></div>
+      </div>
+      <h3>Design decisions in the chapter</h3>
+      <dl class="decisoes"><dt>Swap pointers or copy buffer contents?</dt><dd>Swapping pointers is <code>O(1)</code> and instant, but requires overwriting or clearing the entire next buffer (or ping-ponging with history).</dd><dt>What granularity should be buffered?</dt><dd>Either one monolithic buffer (framebuffer, shadow map) or per-entity <code>current</code>/<code>next</code> fields.</dd></dl>
+      <div class="livro-duas">
+        <div><h3>Cost & trade-off</h3><p><code>O(1)</code> swap; main cost is <strong>2x memory</strong> for the buffered resource.</p></div>
+        <div><h3>How to verify in your game</h3><p>Spread a shadow-map rebuild over 4 frames and confirm the player never sees half-drawn shadows or flicker during the swap.</p></div>
+      </div>
+      <h3>Connections in the library</h3>
+      <div class="conexoes-livro">
+        <div><span class="trilha-rotulo">Game Engine Architecture</span><a class="chip" href="/livros/engine#motor-renderizacao">Ch. 10 · The Rendering Engine</a><a class="chip" href="/livros/engine#sistemas-memoria">Ch. 5 · Start-Up, Memory Allocators & Containers</a><a class="chip" href="/livros/engine#loop-multiprocessamento">Ch. 7 · Game Loop, Time & Multiprocessor Job Systems</a></div>
+        <div><span class="trilha-rotulo">Visual techniques</span><a class="chip" href="/t/aa">Clean edges</a><a class="chip" href="/t/sombra">Soft sun shadows</a><a class="chip" href="/t/reflexo">Water reflection</a></div>
+        <div><span class="trilha-rotulo">Glossary experiments</span><a class="chip" href="/glossario#framebuffer">Image memory</a><a class="chip" href="/glossario#taa">Temporal smoothing</a><a class="chip" href="/glossario#cadencia">Even frame delivery</a></div>
+      </div>
+      <div class="referencia">
+        <a href="/prompts#double-buffer">Build prompt · Atomic tear-free swap with Double Buffer →</a>
+        <a href="#double-buffer">Link to this chapter</a>
+      </div>
+    </div>
+  </details><details id="game-loop" data-parte="sequencia" data-chaves="Game Loop Fixed Timestep, Interpolation &amp; Pacing Time &amp; Pacing Decouple the progression of simulation time from user input, processor speed and display refresh rate. game loop timestep fixed delta time interpolation requestanimationframe spiral of death pacing III · Sequencing Patterns">
+    <summary><strong>Ch. 9 · Game Loop</strong> <span>Fixed Timestep, Interpolation & Pacing · pp. 133-147</span></summary>
+    <div class="conceito livro-conceito">
+      <p class="livro-meta"><span class="pe g">III · Sequencing Patterns</span> <span class="pe">Time & Pacing</span> <span class="mu">pp. 133-147</span></p>
+      <p class="intencao">Decouple the progression of simulation time from user input, processor speed and display refresh rate.</p>
+      <h3>How it works in practice</h3>
+      <p>Measure elapsed wall time, clamp spikes (e.g. max 100 ms), accumulate into <code>lag</code>, step simulation in fixed deterministic chunks (<code>MS_PER_UPDATE</code>, e.g. 16 ms), and render an interpolated pose using <code>lag / MS_PER_UPDATE</code>.</p><p>Fixed timesteps guarantee identical jumps, collisions and physics on 30, 60 and 120 Hz screens, avoiding numerical blow-ups from variable <code>dt</code>.</p><p>Clamping elapsed time protects against the "spiral of death" after tab switches, breakpoints or slow frames.</p>
+      <h3>Structure & flow</h3>
+      <pre class="esquema"><code>lag += min(now - previous, 0.1)
+while (lag &gt;= FIXED_STEP):
+  updateSimulation(FIXED_STEP)
+  lag -= FIXED_STEP
+render(alpha = lag / FIXED_STEP)</code></pre>
+      <div class="livro-duas">
+        <div><h3>When to use it</h3><p>Every interactive real-time simulation or game; vital for stable physics and smooth frame pacing.</p></div>
+        <div><h3>When to avoid & pitfalls</h3><p>Feeding raw variable <code>dt</code> straight into physics integration, or spinning at 120 Hz when the scene is idle on phones (use idle throttling to save battery and thermals).</p></div>
+      </div>
+      <h3>Design decisions in the chapter</h3>
+      <dl class="decisoes"><dt>Do you own the loop or does the platform?</dt><dd>In browsers (<code>requestAnimationFrame</code>) and iOS (<code>CADisplayLink</code>), the platform drives display callbacks; your code manages the fixed-step accumulator and per-frame work budget inside each tick.</dd><dt>How do you manage power on mobile?</dt><dd>Drop render cadence to 20-30 Hz while the camera and scene rest, while restoring full refresh rate on the very first touch or key event.</dd><dt>How do you prevent the spiral of death?</dt><dd>Cap the max simulation sub-steps per frame and profile any update that exceeds <code>FIXED_STEP</code>.</dd></dl>
+      <div class="livro-duas">
+        <div><h3>Cost & trade-off</h3><p>The single hottest loop in the engine; directly controls frame pacing, input latency and thermal throttling.</p></div>
+        <div><h3>How to verify in your game</h3><p>Run the same jump and camera path at 30 Hz, 60 Hz and after backgrounding the tab for 10 seconds: speed and height must stay identical.</p></div>
+      </div>
+      <h3>Connections in the library</h3>
+      <div class="conexoes-livro">
+        <div><span class="trilha-rotulo">Game Engine Architecture</span><a class="chip" href="/livros/engine#loop-multiprocessamento">Ch. 7 · Game Loop, Time & Multiprocessor Job Systems</a><a class="chip" href="/livros/engine#colisao-fisica">Ch. 12 · Collision & Rigid Body Dynamics</a></div>
+        <div><span class="trilha-rotulo">Visual techniques</span><a class="chip" href="/t/quaternion">Rotation without gimbal lock</a><a class="chip" href="/t/vento">Wind gusts in the grass</a><a class="chip" href="/t/carpas">Swimming koi</a></div>
+        <div><span class="trilha-rotulo">Glossary experiments</span><a class="chip" href="/glossario#loop">Game cycle</a><a class="chip" href="/glossario#passo">Simulation step</a><a class="chip" href="/glossario#interpolacao">Motion between steps</a><a class="chip" href="/glossario#orcamento">Frame budget</a><a class="chip" href="/glossario#cadencia">Even frame delivery</a></div>
+      </div>
+      <div class="referencia">
+        <a href="/prompts#pulo">Build prompt · Jump with a consistent response →</a>
+        <a href="#game-loop">Link to this chapter</a>
+      </div>
+    </div>
+  </details><details id="update-method" data-parte="sequencia" data-chaves="Update Method Per-Frame Cooperative Simulation Simulation Simulate a collection of independent objects by telling each to process one small frame slice of behavior at a time. update method simulate entities per frame coroutine time slicing dormant III · Sequencing Patterns">
+    <summary><strong>Ch. 10 · Update Method</strong> <span>Per-Frame Cooperative Simulation · pp. 148-163</span></summary>
+    <div class="conceito livro-conceito">
+      <p class="livro-meta"><span class="pe g">III · Sequencing Patterns</span> <span class="pe">Simulation</span> <span class="mu">pp. 148-163</span></p>
+      <p class="intencao">Simulate a collection of independent objects by telling each to process one small frame slice of behavior at a time.</p>
+      <h3>How it works in practice</h3>
+      <p>The world holds a list of active entities and invokes <code>update(dt)</code> on each during every frame so all progress concurrently without blocking one another.</p><p>Long-running behaviors (patrolling, time-sliced mesh building, opening doors) save explicit progress across frames or use cooperative generators/coroutines.</p><p>Never mutate the active list mid-iteration directly: defer additions and removals until after the pass so entities are neither skipped nor double-updated.</p>
+      <h3>Structure & flow</h3>
+      <pre class="esquema"><code>for each entity in world.active (or batched by subsystem):
+  entity.update(dt)
+flushPendingSpawnsAndRemovals()</code></pre>
+      <div class="livro-duas">
+        <div><h3>When to use it</h3><p>Independent dynamic actors (AI, projectiles, animations, time-sliced streaming tasks).</p></div>
+        <div><h3>When to avoid & pitfalls</h3><p>Polymorphic per-object <code>update()</code> calls across tens of thousands of static or dormant props (buildings, trees, rocks) — ruins CPU cache. Use batched subsystem updates instead.</p></div>
+      </div>
+      <h3>Design decisions in the chapter</h3>
+      <dl class="decisoes"><dt>Where does <code>update()</code> live?</dt><dd>On the entity (simple), on homogeneous component arrays (cache-friendly), or in batched subsystem managers.</dd><dt>How should dormant objects be handled?</dt><dd>Pack active objects at the front of the array (Data Locality) or keep a separate active list instead of testing <code>if (active)</code> on thousands of idle items.</dd></dl>
+      <div class="livro-duas">
+        <div><h3>Cost & trade-off</h3><p>Scales linearly with active count; severe cache-miss penalty if iterating scattered heap objects.</p></div>
+        <div><h3>How to verify in your game</h3><p>Measure update CPU time when nothing moves on screen: idle objects should cost near zero.</p></div>
+      </div>
+      <h3>Connections in the library</h3>
+      <div class="conexoes-livro">
+        <div><span class="trilha-rotulo">Game Engine Architecture</span><a class="chip" href="/livros/engine#gameplay-chunks">Ch. 15 · World Streaming, Handles, Batched Updates & Events</a><a class="chip" href="/livros/engine#loop-multiprocessamento">Ch. 7 · Game Loop, Time & Multiprocessor Job Systems</a></div>
+        <div><span class="trilha-rotulo">Visual techniques</span><a class="chip" href="/t/carpas">Swimming koi</a><a class="chip" href="/t/particulas">Particles</a></div>
+        <div><span class="trilha-rotulo">Glossary experiments</span><a class="chip" href="/glossario#loop">Game cycle</a><a class="chip" href="/glossario#cpu">Processor</a><a class="chip" href="/glossario#passo">Simulation step</a></div>
+      </div>
+      <div class="referencia">
+        <a href="/prompts#camera">Build prompt · Camera that follows the player →</a>
+        <a href="#update-method">Link to this chapter</a>
+      </div>
+    </div>
+  </details></section><section><h2>IV · Behavioral Patterns</h2><details id="bytecode" data-parte="comportamento" data-chaves="Bytecode (Virtual Machine) Data-Encoded Instructions &amp; Stack VM Executable Data Give behavior the flexibility of data by encoding it as compact instructions executed by a lightweight sandboxed virtual machine. bytecode vm virtual machine stack opcodes scripting executable data rules IV · Behavioral Patterns">
+    <summary><strong>Ch. 11 · Bytecode (Virtual Machine)</strong> <span>Data-Encoded Instructions & Stack VM · pp. 164-188</span></summary>
+    <div class="conceito livro-conceito">
+      <p class="livro-meta"><span class="pe g">IV · Behavioral Patterns</span> <span class="pe">Executable Data</span> <span class="mu">pp. 164-188</span></p>
+      <p class="intencao">Give behavior the flexibility of data by encoding it as compact instructions executed by a lightweight sandboxed virtual machine.</p>
+      <h3>How it works in practice</h3>
+      <p>Define a small instruction set (<code>OP_ADD</code>, <code>OP_PLAY_SOUND</code>, <code>OP_DAMAGE</code>) stored in a contiguous byte array.</p><p>A stack-based VM reads opcodes sequentially, pops operands, executes safe engine primitives and pushes results.</p><p>Because bytecode is dense, linear in memory and sandboxed, it outperforms tree-walking interpreters and lets designers ship rules or spells without recompiling native code.</p>
+      <h3>Structure & flow</h3>
+      <pre class="esquema"><code>Data:     [OP_LITERAL, 10, OP_GET_HP, OP_ADD, OP_SET_HP]
+Stack VM: push(10) ─&gt; push(hp) ─&gt; push(10+hp) ─&gt; apply()</code></pre>
+      <div class="livro-duas">
+        <div><h3>When to use it</h3><p>Games requiring designer-authored or modded composable behaviors (spells, card rules, safe sandboxes) where embedding Lua is too heavy.</p></div>
+        <div><h3>When to avoid & pitfalls</h3><p>Most Web/JS projects (where the runtime already has a JIT) or cases where simple declarative Type Objects / JSON suffice.</p></div>
+      </div>
+      <h3>Design decisions in the chapter</h3>
+      <dl class="decisoes"><dt>Stack VM or register VM?</dt><dd>Stack VMs are much simpler to write and emit smaller bytecode; register VMs execute fewer instructions per expression.</dd><dt>How is bytecode authored?</dt><dd>Never hand-edit bytes: build a small visual node graph or text compiler that validates errors before emitting bytecode.</dd></dl>
+      <div class="livro-duas">
+        <div><h3>Cost & trade-off</h3><p>Fast linear cache execution, but high tooling cost for compiler, debugger and error diagnostics.</p></div>
+        <div><h3>How to verify in your game</h3><p>Confirm a simple data table (Type Object) cannot solve the problem before investing in a custom VM.</p></div>
+      </div>
+      <h3>Connections in the library</h3>
+      <div class="conexoes-livro">
+        <div><span class="trilha-rotulo">Game Engine Architecture</span><a class="chip" href="/livros/engine#gameplay-chunks">Ch. 15 · World Streaming, Handles, Batched Updates & Events</a></div>
+        <div><span class="trilha-rotulo">Visual techniques</span><a class="chip" href="/t/gramatica">Shape grammar</a><a class="chip" href="/t/wfc">Wave function collapse</a></div>
+        <div><span class="trilha-rotulo">Glossary experiments</span><a class="chip" href="/glossario#cpu">Processor</a></div>
+      </div>
+      <div class="referencia">
+        <a href="/prompts#desacoplar">Build prompt · Decouple entities with Component, Type Object & FSM →</a>
+        <a href="#bytecode">Link to this chapter</a>
+      </div>
+    </div>
+  </details><details id="subclass-sandbox" data-parte="comportamento" data-chaves="Subclass Sandbox Protected Base Operations Behavior Define varied behaviors across many subclasses using only a controlled set of high-level operations exposed by a base class. subclass sandbox inheritance base class primitives powers behaviors IV · Behavioral Patterns">
+    <summary><strong>Ch. 12 · Subclass Sandbox</strong> <span>Protected Base Operations · pp. 189-201</span></summary>
+    <div class="conceito livro-conceito">
+      <p class="livro-meta"><span class="pe g">IV · Behavioral Patterns</span> <span class="pe">Behavior</span> <span class="mu">pp. 189-201</span></p>
+      <p class="intencao">Define varied behaviors across many subclasses using only a controlled set of high-level operations exposed by a base class.</p>
+      <h3>How it works in practice</h3>
+      <p>A base class (e.g. <code>Superpower</code>) declares an abstract <code>activate()</code> method and provides safe primitives (<code>move()</code>, <code>playSound()</code>, <code>spawnParticles()</code>).</p><p>Dozens of subclasses implement <code>activate()</code> purely via those primitives, shielding them from the rest of the engine.</p><p>When audio or particle internals change, only the base class needs updating.</p>
+      <h3>Structure & flow</h3>
+      <pre class="esquema"><code>Base Class (primitives: move, playSound, spawnParticles, sampleGround)
+   ├── Subclass A: activate() { move(); playSound(); }
+   ├── Subclass B: activate() { spawnParticles(); move(); }
+   └── Subclass C: activate() { sampleGround(); playSound(); }</code></pre>
+      <div class="livro-duas">
+        <div><h3>When to use it</h3><p>Large catalogs of similar designer/engineer behaviors needing a clean firewall from engine internals.</p></div>
+        <div><h3>When to avoid & pitfalls</h3><p>When the base class bloats into a God Object importing every subsystem; in modern JS/TS, pure functions receiving a <code>ctx</code> object achieve the same safety without inheritance.</p></div>
+      </div>
+      <h3>Design decisions in the chapter</h3>
+      <dl class="decisoes"><dt>Which operations belong in the base?</dt><dd>Only primitives used by many subclasses; niche helpers should live in small external helper modules.</dd><dt>How does the base obtain subsystem references?</dt><dd>Two-stage <code>init()</code>, constructor injection or passing a context object to <code>activate(ctx)</code>.</dd></dl>
+      <div class="livro-duas">
+        <div><h3>Cost & trade-off</h3><p>Risk of coupling centralization in the base class if the primitive surface grows unchecked.</p></div>
+        <div><h3>How to verify in your game</h3><p>Count how many engine subsystems the base class imports: above 4 or 5, split into smaller composable helpers.</p></div>
+      </div>
+      <h3>Connections in the library</h3>
+      <div class="conexoes-livro">
+        <div><span class="trilha-rotulo">Game Engine Architecture</span><a class="chip" href="/livros/engine#gameplay-chunks">Ch. 15 · World Streaming, Handles, Batched Updates & Events</a><a class="chip" href="/livros/engine#anatomia-mundo">Ch. 14 · Anatomy of a Game World & Data-Driven Engines</a></div>
+        <div><span class="trilha-rotulo">Visual techniques</span><a class="chip" href="/t/gramatica">Shape grammar</a><a class="chip" href="/t/particulas">Particles</a></div>
+        <div><span class="trilha-rotulo">Glossary experiments</span><a class="chip" href="/glossario#fsm">Finite state machine</a><a class="chip" href="/glossario#particulas">Particle system</a></div>
+      </div>
+      <div class="referencia">
+        <a href="/prompts#desacoplar">Build prompt · Decouple entities with Component, Type Object & FSM →</a>
+        <a href="#subclass-sandbox">Link to this chapter</a>
+      </div>
+    </div>
+  </details><details id="type-object" data-parte="comportamento" data-chaves="Type Object Data-Defined Archetypes &amp; Families Data-Driven Create new object "types" flexibly in data without adding new code classes, by giving each generic instance a reference to a shared type descriptor. type object species families data driven catalog config table archetypes IV · Behavioral Patterns">
+    <summary><strong>Ch. 13 · Type Object</strong> <span>Data-Defined Archetypes & Families · pp. 202-218</span></summary>
+    <div class="conceito livro-conceito">
+      <p class="livro-meta"><span class="pe g">IV · Behavioral Patterns</span> <span class="pe">Data-Driven</span> <span class="mu">pp. 202-218</span></p>
+      <p class="intencao">Create new object "types" flexibly in data without adding new code classes, by giving each generic instance a reference to a shared type descriptor.</p>
+      <h3>How it works in practice</h3>
+      <p>Instead of coding subclasses <code>Oak</code>, <code>Palm</code>, <code>Tower60s</code>, <code>ArtDecoShop</code>, define one <code>Species</code>/<code>Family</code> Type Object and one generic instance pointing to its descriptor.</p><p>Adding new plant species, vehicle kinds, building families or monster breeds becomes a pure data edit — no new class hierarchy or shader explosion.</p><p>Type Objects can even inherit defaults from a parent Type Object, blending cleanly with Prototype.</p>
+      <h3>Structure & flow</h3>
+      <pre class="esquema"><code>Type (shared data):  Species { name, avgHeight, crownShape, palette, stiffness }
+                         ▲
+Instances (many):    Plant { species: ref(Species), x, y, age, seed }</code></pre>
+      <div class="livro-duas">
+        <div><h3>When to use it</h3><p>Vegetation species, vehicle catalogs, architectural families, weapons, items, monsters and data-driven biomes.</p></div>
+        <div><h3>When to avoid & pitfalls</h3><p>When every type needs radically different algorithmic code (combine with Strategy/Component or keyed functions instead).</p></div>
+      </div>
+      <h3>Design decisions in the chapter</h3>
+      <dl class="decisoes"><dt>Encapsulate or expose the type object?</dt><dd>Encapsulating lets instances override attributes dynamically (e.g. a dry tree shifting tint without mutating the species); exposing keeps read-only lookups simple.</dd><dt>Can an instance change type at runtime?</dt><dd>With Type Object, changing type is swapping one reference/index — trivial compared to reconstructing a new subclass.</dd></dl>
+      <div class="livro-duas">
+        <div><h3>Cost & trade-off</h3><p>Cuts code complexity and memory (acts as a metadata Flyweight); needs schema validation on data files.</p></div>
+        <div><h3>How to verify in your game</h3><p>Try adding a new species or building family solely by adding one table entry: if no <code>if/switch</code> needs editing, the pattern works.</p></div>
+      </div>
+      <h3>Connections in the library</h3>
+      <div class="conexoes-livro">
+        <div><span class="trilha-rotulo">Game Engine Architecture</span><a class="chip" href="/livros/engine#anatomia-mundo">Ch. 14 · Anatomy of a Game World & Data-Driven Engines</a><a class="chip" href="/livros/engine#gameplay-chunks">Ch. 15 · World Streaming, Handles, Batched Updates & Events</a></div>
+        <div><span class="trilha-rotulo">Visual techniques</span><a class="chip" href="/t/gramatica">Shape grammar</a><a class="chip" href="/t/variacao">Color per piece</a><a class="chip" href="/t/fractal">Branching tree</a><a class="chip" href="/t/instancia">Instanced copies</a></div>
+        <div><span class="trilha-rotulo">Glossary experiments</span><a class="chip" href="/glossario#semente">Generation seed</a></div>
+      </div>
+      <div class="referencia">
+        <a href="/prompts#desacoplar">Build prompt · Decouple entities with Component, Type Object & FSM →</a>
+        <a href="#type-object">Link to this chapter</a>
+      </div>
+    </div>
+  </details></section><section><h2>V · Decoupling Patterns</h2><details id="component" data-parte="desacoplamento" data-chaves="Component Domain Composition &amp; ECS Roots Decoupling Allow a single entity to span multiple independent domains (input, physics, rendering, audio) without coupling those domains together. component ecs composition domains physics render audio decouple V · Decoupling Patterns">
+    <summary><strong>Ch. 14 · Component</strong> <span>Domain Composition & ECS Roots · pp. 219-239</span></summary>
+    <div class="conceito livro-conceito">
+      <p class="livro-meta"><span class="pe g">V · Decoupling Patterns</span> <span class="pe">Decoupling</span> <span class="mu">pp. 219-239</span></p>
+      <p class="intencao">Allow a single entity to span multiple independent domains (input, physics, rendering, audio) without coupling those domains together.</p>
+      <h3>How it works in practice</h3>
+      <p>Instead of a 3,000-line monolithic <code>Player</code> class tangling physics, shaders, audio and controls, an entity becomes a thin container (or integer ID in ECS) wired to focused components.</p><p>Each domain evolves in its own module and composes freely (a house can have rendering + collision + footstep material without AI).</p><p>Storing components of the same type in contiguous arrays per domain unites Component with Data Locality to form modern ECS.</p>
+      <h3>Structure & flow</h3>
+      <pre class="esquema"><code>Entity #42
+  ├── TransformComponent (x, y, z, yaw)
+  ├── MeshComponent      (page, triangle range)
+  ├── CollisionComponent (AABB / layer)
+  └── AudioComponent     (surface footstep kind)</code></pre>
+      <div class="livro-duas">
+        <div><h3>When to use it</h3><p>Multi-faceted game objects, reusable engine modules and worlds where you want to unload one domain (distant meshes) while keeping another (collision or picking metadata).</p></div>
+        <div><h3>When to avoid & pitfalls</h3><p>Tiny homogeneous single-domain items (individual particles or bricks), where component indirection wastes memory and cache.</p></div>
+      </div>
+      <h3>Design decisions in the chapter</h3>
+      <dl class="decisoes"><dt>How do components talk to each other?</dt><dd>Three options: (1) shared state on the container (position/velocity), (2) direct reference when coupling is natural (render reads physics), or (3) lightweight messages for full independence.</dd><dt>Where should components live in memory?</dt><dd>In contiguous per-type pools (Data Locality / Property-Centric) rather than scattered <code>new</code> heap objects.</dd></dl>
+      <div class="livro-duas">
+        <div><h3>Cost & trade-off</h3><p>Extra wiring overhead; without contiguous storage, adds pointer chasing.</p></div>
+        <div><h3>How to verify in your game</h3><p>Run physics and world rules headless in Node without importing the renderer: domains should work cleanly in isolation.</p></div>
+      </div>
+      <h3>Connections in the library</h3>
+      <div class="conexoes-livro">
+        <div><span class="trilha-rotulo">Game Engine Architecture</span><a class="chip" href="/livros/engine#gameplay-chunks">Ch. 15 · World Streaming, Handles, Batched Updates & Events</a><a class="chip" href="/livros/engine#anatomia-mundo">Ch. 14 · Anatomy of a Game World & Data-Driven Engines</a></div>
+        <div><span class="trilha-rotulo">Visual techniques</span><a class="chip" href="/t/instancia">Instanced copies</a><a class="chip" href="/t/culling">Hidden object culling</a></div>
+        <div><span class="trilha-rotulo">Glossary experiments</span><a class="chip" href="/glossario#colisao">Collision layers</a><a class="chip" href="/glossario#loop">Game cycle</a><a class="chip" href="/glossario#cpu">Processor</a></div>
+      </div>
+      <div class="referencia">
+        <a href="/prompts#desacoplar">Build prompt · Decouple entities with Component, Type Object & FSM →</a>
+        <a href="#component">Link to this chapter</a>
+      </div>
+    </div>
+  </details><details id="event-queue" data-parte="desacoplamento" data-chaves="Event Queue Ring Buffers, Coalescing &amp; Frame Budgets Async &amp; Budgets Decouple **when** a message or job is sent from **when** it is processed, using a FIFO queue (often a fixed ring buffer). event queue ring buffer async coalescing messages audio gpu upload budget V · Decoupling Patterns">
+    <summary><strong>Ch. 15 · Event Queue</strong> <span>Ring Buffers, Coalescing & Frame Budgets · pp. 240-258</span></summary>
+    <div class="conceito livro-conceito">
+      <p class="livro-meta"><span class="pe g">V · Decoupling Patterns</span> <span class="pe">Async & Budgets</span> <span class="mu">pp. 240-258</span></p>
+      <p class="intencao">Decouple <strong>when</strong> a message or job is sent from <strong>when</strong> it is processed, using a FIFO queue (often a fixed ring buffer).</p>
+      <h3>How it works in practice</h3>
+      <p>Producers push compact records to the tail of the queue and return immediately, with zero dynamic allocations when backed by a fixed ring buffer.</p><p>Consumers drain the queue at the right point in the frame under a strict time or byte budget (time-slicing), prioritizing, <strong>coalescing</strong> duplicates and canceling stale entries.</p><p>Classic example from the book: an audio queue merges 5 simultaneous collisions in one frame into 1 sound at the loudest volume instead of clipping channels.</p>
+      <h3>Structure & flow</h3>
+      <pre class="esquema"><code>Fixed Ring Buffer: [ ev3 | ev4 | ev5 |  -  |  -  | ev1 | ev2 ]
+                                 ▲                 ▲
+                               tail              head
+Producer: enqueue(ev) in O(1) (or coalesce duplicate)
+Consumer: drain N items within the frame ms / MB budget</code></pre>
+      <div class="livro-duas">
+        <div><h3>When to use it</h3><p>Audio mixing, GPU upload queues, chunk streaming, Web Worker job dispatch, shadow-map invalidation and buffered input events.</p></div>
+        <div><h3>When to avoid & pitfalls</h3><p>As a blanket replacement for simple direct calls: queues hide control flow, add 1+ frame latency and can create subtle feedback loops.</p></div>
+      </div>
+      <h3>Design decisions in the chapter</h3>
+      <dl class="decisoes"><dt>Events (broadcast) or messages/jobs (single consumer)?</dt><dd>Events allow multiple listeners; directed job queues simplify worker and GPU upload pipelines.</dd><dt>How do you handle bursts and staleness?</dt><dd>Use <strong>coalescing</strong> (upgrade priority instead of duplicating a pending request) and <strong>cancellation</strong> (drop chunks that left view before finishing).</dd></dl>
+      <div class="livro-duas">
+        <div><h3>Cost & trade-off</h3><p>Ring buffer is <code>O(1)</code> with zero allocation; introduces controlled latency of one or more frames.</p></div>
+        <div><h3>How to verify in your game</h3><p>Fire 50 sound or chunk requests in one frame: the queue should coalesce/prioritize and keep frame time under budget without spikes.</p></div>
+      </div>
+      <h3>Connections in the library</h3>
+      <div class="conexoes-livro">
+        <div><span class="trilha-rotulo">Game Engine Architecture</span><a class="chip" href="/livros/engine#gameplay-chunks">Ch. 15 · World Streaming, Handles, Batched Updates & Events</a><a class="chip" href="/livros/engine#recursos-streaming">Ch. 6 · File System & Resource Manager</a><a class="chip" href="/livros/engine#sistema-audio">Ch. 13 · Audio Technology & Architecture</a><a class="chip" href="/livros/engine#loop-multiprocessamento">Ch. 7 · Game Loop, Time & Multiprocessor Job Systems</a></div>
+        <div><span class="trilha-rotulo">Visual techniques</span><a class="chip" href="/t/sombra">Soft sun shadows</a><a class="chip" href="/t/lod">Levels of detail</a></div>
+        <div><span class="trilha-rotulo">Glossary experiments</span><a class="chip" href="/glossario#streaming">Loading on demand</a><a class="chip" href="/glossario#orcamento">Frame budget</a><a class="chip" href="/glossario#cadencia">Even frame delivery</a></div>
+      </div>
+      <div class="referencia">
+        <a href="/prompts#event-queue">Build prompt · Prioritized frame-budgeted Event Queue →</a>
+        <a href="#event-queue">Link to this chapter</a>
+      </div>
+    </div>
+  </details><details id="service-locator" data-parte="desacoplamento" data-chaves="Service Locator Abstract Services, Decorators &amp; Null Service Decoupling Provide a central lookup point for an abstract service without coupling callers to the concrete implementation. service locator null service decorator audio logger profiler dependency V · Decoupling Patterns">
+    <summary><strong>Ch. 16 · Service Locator</strong> <span>Abstract Services, Decorators & Null Service · pp. 259-273</span></summary>
+    <div class="conceito livro-conceito">
+      <p class="livro-meta"><span class="pe g">V · Decoupling Patterns</span> <span class="pe">Decoupling</span> <span class="mu">pp. 259-273</span></p>
+      <p class="intencao">Provide a central lookup point for an abstract service without coupling callers to the concrete implementation.</p>
+      <h3>How it works in practice</h3>
+      <p>A <code>Locator</code> stores a reference to a service interface (<code>Audio</code>, <code>Profiler</code>, <code>Logger</code>) registered during startup.</p><p>Implementations can be swapped at runtime — wrapping a service in a logging/profiling <strong>Decorator</strong>, or binding a silent <strong>Null Service</strong> when hardware is unavailable or during headless tests.</p><p>Unlike Singleton, the concrete class never enforces global uniqueness and can be replaced freely.</p>
+      <h3>Structure & flow</h3>
+      <pre class="esquema"><code>Caller ──&gt; Locator.audio() ──&gt; Audio Interface
+                                  ├── RealAudio (production)
+                                  ├── LoggedAudio (decorator)
+                                  └── NullAudio (fallback / headless test)</code></pre>
+      <div class="livro-duas">
+        <div><h3>When to use it</h3><p>Optional cross-cutting services like in-game telemetry/profiling, logging or audio with silent fallback.</p></div>
+        <div><h3>When to avoid & pitfalls</h3><p>As an excuse to hide core domain dependencies; explicit parameter injection is clearer and safer.</p></div>
+      </div>
+      <h3>Design decisions in the chapter</h3>
+      <dl class="decisoes"><dt>What if no service is registered?</dt><dd>Initialize the locator with a <strong>Null Service</strong> so callers never scatter <code>if (audio != null)</code> checks everywhere.</dd><dt>Global scope or restricted scope?</dt><dd>Restricting lookup to a subsystem base class reduces global coupling.</dd></dl>
+      <div class="livro-duas">
+        <div><h3>Cost & trade-off</h3><p>One indirect call; defers dependency wiring until runtime.</p></div>
+        <div><h3>How to verify in your game</h3><p>Swap the real service for a Null Service or timing Decorator in automated tests without changing caller code.</p></div>
+      </div>
+      <h3>Connections in the library</h3>
+      <div class="conexoes-livro">
+        <div><span class="trilha-rotulo">Game Engine Architecture</span><a class="chip" href="/livros/engine#depuracao-profiling">Ch. 9 · Debugging, Profiling & Memory Stats</a><a class="chip" href="/livros/engine#sistemas-memoria">Ch. 5 · Start-Up, Memory Allocators & Containers</a></div>
+        <div><span class="trilha-rotulo">Visual techniques</span><a class="chip" href="/t/aa">Clean edges</a></div>
+        <div><span class="trilha-rotulo">Glossary experiments</span><a class="chip" href="/glossario#perfil">Performance analysis</a></div>
+      </div>
+      <div class="referencia">
+        <a href="/prompts#desacoplar">Build prompt · Decouple entities with Component, Type Object & FSM →</a>
+        <a href="#service-locator">Link to this chapter</a>
+      </div>
+    </div>
+  </details></section><section><h2>VI · Optimization Patterns</h2><details id="data-locality" data-parte="otimizacao" data-chaves="Data Locality CPU Cache, SoA &amp; Hot/Cold Splitting Core Optimization Accelerate memory access dramatically by laying out data contiguously to ride CPU L1/L2 cache lines. data locality cache miss l1 l2 soa aos hot cold splitting typedarray gc swap and pop VI · Optimization Patterns">
+    <summary><strong>Ch. 17 · Data Locality</strong> <span>CPU Cache, SoA & Hot/Cold Splitting · pp. 274-295</span></summary>
+    <div class="conceito livro-conceito">
+      <p class="livro-meta"><span class="pe g">VI · Optimization Patterns</span> <span class="pe">Core Optimization</span> <span class="mu">pp. 274-295</span></p>
+      <p class="intencao">Accelerate memory access dramatically by laying out data contiguously to ride CPU L1/L2 cache lines.</p>
+      <h3>How it works in practice</h3>
+      <p>Modern CPUs are hundreds of times faster than RAM. On every <em>cache miss</em>, the CPU stalls waiting for a full 64-byte cache line to arrive from main memory.</p><p>Classic object-oriented layouts scatter instances across the heap and force <em>pointer chasing</em>, wasting almost every fetched cache line.</p><p>Three core remedies: (1) <strong>Contiguous arrays</strong> of homogeneous components, (2) <strong>Packed active arrays</strong> (compacting active elements at the front with <em>swap-and-pop</em> on removal) and (3) <strong>Hot/Cold Splitting</strong> &amp; <strong>SoA (Structure of Arrays)</strong>, separating the few hot floats read every frame (<code>x, y, z, radius</code>) from cold metadata.</p>
+      <h3>Structure & flow</h3>
+      <pre class="esquema"><code>AoS (slow culling — drags cold metadata into cache):
+  [{ x,y,z,r, name, text, color, walls, ... }, { ... }]
+
+SoA + Hot/Cold (fast — 4 bounds per 64B cache line):
+  hotBounds  = Float32Array [ x0,y0,z0,r0, x1,y1,z1,r1, ... ]  // read every frame
+  coldDetail = [ ... ]                                         // read only if visible</code></pre>
+      <div class="livro-duas">
+        <div><h3>When to use it</h3><p>Any hot loop over hundreds or thousands of items: frustum/occlusion culling, particles, plants, collision, physics, animation and instance buffer packing.</p></div>
+        <div><h3>When to avoid & pitfalls</h3><p>Cold UI, menus or one-off loaders where readable plain objects matter far more than microseconds.</p></div>
+      </div>
+      <h3>Design decisions in the chapter</h3>
+      <dl class="decisoes"><dt>How do you keep arrays dense on removal?</dt><dd>Swap the removed element with the last active element (<code>swap-and-pop</code>) and decrement <code>activeCount</code>: <code>O(1)</code> removal with zero holes or <code>if (active)</code> branches.</dd><dt>How do you handle polymorphism without losing cache?</dt><dd>Store homogeneous collections per concrete type (trees in one array, herbs in another) instead of mixed arrays of virtual pointers.</dd><dt>What about JavaScript / WebGL?</dt><dd>Replacing thousands of small JS objects and tiny <code>Float32Array</code>s with a few flat <code>TypedArray</code>s cuts heap overhead and GC pauses by 5x-10x alongside CPU cache gains.</dd></dl>
+      <div class="livro-duas">
+        <div><h3>Cost & trade-off</h3><p>Often yields <strong>3x-50x</strong> speedups in hot CPU loops; requires integer-indexed code and careful add/remove bookkeeping.</p></div>
+        <div><h3>How to verify in your game</h3><p>Benchmark a culling or update loop over 10,000 items before (scattered objects) and after (<code>Float32Array</code> SoA), tracking both CPU ms and GC pauses.</p></div>
+      </div>
+      <h3>Connections in the library</h3>
+      <div class="conexoes-livro">
+        <div><span class="trilha-rotulo">Game Engine Architecture</span><a class="chip" href="/livros/engine#engenharia-cache">Ch. 3 · Data, Memory, Pipelines & CPU Caches</a><a class="chip" href="/livros/engine#sistemas-memoria">Ch. 5 · Start-Up, Memory Allocators & Containers</a><a class="chip" href="/livros/engine#gameplay-chunks">Ch. 15 · World Streaming, Handles, Batched Updates & Events</a></div>
+        <div><span class="trilha-rotulo">Visual techniques</span><a class="chip" href="/t/instancia">Instanced copies</a><a class="chip" href="/t/culling">Hidden object culling</a><a class="chip" href="/t/particulas">Particles</a><a class="chip" href="/t/dispersao">Plant scattering</a></div>
+        <div><span class="trilha-rotulo">Glossary experiments</span><a class="chip" href="/glossario#cpu">Processor</a><a class="chip" href="/glossario#perfil">Performance analysis</a><a class="chip" href="/glossario#instancing">Instanced copies</a><a class="chip" href="/glossario#culling">Visibility culling</a></div>
+      </div>
+      <div class="referencia">
+        <a href="/prompts#data-locality">Build prompt · Pack hot data into SoA arrays for CPU cache →</a>
+        <a href="#data-locality">Link to this chapter</a>
+      </div>
+    </div>
+  </details><details id="dirty-flag" data-parte="otimizacao" data-chaves="Dirty Flag Lazy Recompute &amp; Version Caching Core Optimization Avoid expensive redundant recomputation by deferring derived work until the result is actually needed — and only when inputs changed. dirty flag lazy recompute cache scene graph matrices frustum shadow version VI · Optimization Patterns">
+    <summary><strong>Ch. 18 · Dirty Flag</strong> <span>Lazy Recompute & Version Caching · pp. 296-310</span></summary>
+    <div class="conceito livro-conceito">
+      <p class="livro-meta"><span class="pe g">VI · Optimization Patterns</span> <span class="pe">Core Optimization</span> <span class="mu">pp. 296-310</span></p>
+      <p class="intencao">Avoid expensive redundant recomputation by deferring derived work until the result is actually needed — and only when inputs changed.</p>
+      <h3>How it works in practice</h3>
+      <p>Primary state (local scene transforms, camera matrices, edited lot geometry) changes often, and expensive derived data (world matrices, sorted multi-draw lists, shadow maps, occlusion skylines) depends on it.</p><p>Mutations simply set a boolean <code>dirty = true</code> (or bump a version integer) in <code>O(1)</code> without recomputing immediately.</p><p>When the consumer needs the derived result (e.g. at draw time), it reuses the cached output if clean, or recomputes once and clears the flag if dirty.</p>
+      <h3>Structure & flow</h3>
+      <pre class="esquema"><code>moveCamera() or editLot() ──&gt; dirty = true (O(1), zero work)
+                                  │
+at render time: if (!dirty) reuseCachedResult()
+                else        recompute(); dirty = false</code></pre>
+      <div class="livro-duas">
+        <div><h3>When to use it</h3><p>Scene graph world transforms, frustum culling and multi-draw sorting when the camera has not moved, distance LOD switching, occlusion skylines when only rotating in place, static shadow maps and UI layout.</p></div>
+        <div><h3>When to avoid & pitfalls</h3><p>When inputs change and are read every single frame anyway, or when deferring too long triggers a giant stall when finally read.</p></div>
+      </div>
+      <h3>Design decisions in the chapter</h3>
+      <dl class="decisoes"><dt>When should the flag be cleared?</dt><dd>On demand at read time (maximum savings), at fixed frame checkpoints (prevents sudden spikes) or asynchronously in background slices.</dd><dt>How fine-grained should tracking be?</dt><dd>Too coarse (whole scene) recomputes unchanged work; too fine (per vertex) wastes memory managing flags. Track per chunk, page or camera.</dd></dl>
+      <div class="livro-duas">
+        <div><h3>Cost & trade-off</h3><p>1 bit or integer version; main risk is forgetting to mark <code>dirty = true</code> on a mutation path (stale visuals).</p></div>
+        <div><h3>How to verify in your game</h3><p>Hold the camera still and profile CPU preparation: frustum culling, batch sorting and static map updates should drop near zero.</p></div>
+      </div>
+      <h3>Connections in the library</h3>
+      <div class="conexoes-livro">
+        <div><span class="trilha-rotulo">Game Engine Architecture</span><a class="chip" href="/livros/engine#motor-renderizacao">Ch. 10 · The Rendering Engine</a><a class="chip" href="/livros/engine#gameplay-chunks">Ch. 15 · World Streaming, Handles, Batched Updates & Events</a></div>
+        <div><span class="trilha-rotulo">Visual techniques</span><a class="chip" href="/t/culling">Hidden object culling</a><a class="chip" href="/t/lod">Levels of detail</a><a class="chip" href="/t/sombra">Soft sun shadows</a></div>
+        <div><span class="trilha-rotulo">Glossary experiments</span><a class="chip" href="/glossario#cpu">Processor</a><a class="chip" href="/glossario#culling">Visibility culling</a><a class="chip" href="/glossario#cadencia">Even frame delivery</a></div>
+      </div>
+      <div class="referencia">
+        <a href="/prompts#dirty-flag">Build prompt · Skip redundant per-frame work with Dirty Flag →</a>
+        <a href="#dirty-flag">Link to this chapter</a>
+      </div>
+    </div>
+  </details><details id="object-pool" data-parte="otimizacao" data-chaves="Object Pool Preallocated Slots &amp; O(1) Free Lists Core Optimization Improve speed and memory predictability by recycling objects or buffers from a fixed preallocated pool instead of allocating and freeing individually. object pool pooling free list allocation garbage collector fragmentation particles slots VI · Optimization Patterns">
+    <summary><strong>Ch. 19 · Object Pool</strong> <span>Preallocated Slots & O(1) Free Lists · pp. 311-324</span></summary>
+    <div class="conceito livro-conceito">
+      <p class="livro-meta"><span class="pe g">VI · Optimization Patterns</span> <span class="pe">Core Optimization</span> <span class="mu">pp. 311-324</span></p>
+      <p class="intencao">Improve speed and memory predictability by recycling objects or buffers from a fixed preallocated pool instead of allocating and freeing individually.</p>
+      <h3>How it works in practice</h3>
+      <p>Allocate a contiguous array of <code>N</code> slots upfront. Each slot tracks whether it is in use or free.</p><p>To acquire and release in <code>O(1)</code> without scanning, use an <strong>intrusive free list</strong>: each unused slot stores the index/pointer of the next free slot inside its own inactive memory.</p><p>Releasing pushes the slot back onto the free-list head — zero OS heap calls, zero fragmentation and zero GC pauses.</p>
+      <h3>Structure & flow</h3>
+      <pre class="esquema"><code>Pool[64] (contiguous memory):
+  [ used | free─┐ | used | free─┐ | free(end) ]
+                └───────────────┘   ▲
+  firstFree ────────────────────────┘  (acquire &amp; release in O(1))</code></pre>
+      <div class="livro-duas">
+        <div><h3>When to use it</h3><p>Particles, projectiles, impact decals, active streaming shader uniform slots (recycling 64 fade slots across thousands of city chunks), scratch buffers for decompression/culling and sound voices.</p></div>
+        <div><h3>When to avoid & pitfalls</h3><p>Long-lived rare objects or wildly varying sizes (sizing every slot to the largest object wastes RAM).</p></div>
+      </div>
+      <h3>Design decisions in the chapter</h3>
+      <dl class="decisoes"><dt>What happens when the pool is full?</dt><dd>Four standard policies: (1) drop new cosmetic requests, (2) recycle the oldest or farthest/off-screen item (great for decals and distant chunks), (3) grow in fixed chunks, or (4) assert in debug to tune capacity.</dd><dt>Who resets recycled state?</dt><dd>Always wipe every field on acquire/release (<code>reset()</code>): any stale field creates ghost bugs from the previous owner.</dd></dl>
+      <div class="livro-duas">
+        <div><h3>Cost & trade-off</h3><p><code>O(1)</code> acquire/release and strong cache locality; permanently reserves max pool capacity.</p></div>
+        <div><h3>How to verify in your game</h3><p>Run sustained bursts or walk across 30 sectors and verify the heap graph stays flat without GC sawtooth spikes.</p></div>
+      </div>
+      <h3>Connections in the library</h3>
+      <div class="conexoes-livro">
+        <div><span class="trilha-rotulo">Game Engine Architecture</span><a class="chip" href="/livros/engine#sistemas-memoria">Ch. 5 · Start-Up, Memory Allocators & Containers</a><a class="chip" href="/livros/engine#gameplay-chunks">Ch. 15 · World Streaming, Handles, Batched Updates & Events</a></div>
+        <div><span class="trilha-rotulo">Visual techniques</span><a class="chip" href="/t/particulas">Particles</a><a class="chip" href="/t/decal">Decals</a><a class="chip" href="/t/instancia">Instanced copies</a></div>
+        <div><span class="trilha-rotulo">Glossary experiments</span><a class="chip" href="/glossario#pool">Object reserve</a><a class="chip" href="/glossario#particulas">Particle system</a><a class="chip" href="/glossario#perfil">Performance analysis</a><a class="chip" href="/glossario#cadencia">Even frame delivery</a></div>
+      </div>
+      <div class="referencia">
+        <a href="/prompts#alocadores">Build prompt · Cut GC churn and fragmentation with pools →</a>
+        <a href="#object-pool">Link to this chapter</a>
+      </div>
+    </div>
+  </details><details id="spatial-partition" data-parte="otimizacao" data-chaves="Spatial Partition Uniform Grid, Quadtree, Octree, BVH &amp; k-d Tree Core Optimization Locate objects efficiently by position using a spatially organized data structure, cutting `O(n)` or `O(n²)` queries down to `O(1)` or `O(log n)`. spatial partition grid uniform quadtree octree bvh kd tree bsp broadphase raycast frustum VI · Optimization Patterns">
+    <summary><strong>Ch. 20 · Spatial Partition</strong> <span>Uniform Grid, Quadtree, Octree, BVH & k-d Tree · pp. 325-341</span></summary>
+    <div class="conceito livro-conceito">
+      <p class="livro-meta"><span class="pe g">VI · Optimization Patterns</span> <span class="pe">Core Optimization</span> <span class="mu">pp. 325-341</span></p>
+      <p class="intencao">Locate objects efficiently by position using a spatially organized data structure, cutting <code>O(n)</code> or <code>O(n²)</code> queries down to <code>O(1)</code> or <code>O(log n)</code>.</p>
+      <h3>How it works in practice</h3>
+      <p>Without spatial partitioning, finding neighbors, testing collisions, raycasting clicks or culling trees/houses forces scanning every object in the world.</p><p>In a <strong>2D uniform grid</strong>, map space is divided into fixed cells (e.g. 32 m or 62.5 m). Any <code>(x, z)</code> maps to its cell in <code>O(1)</code> via <code>floor(x / cellSize)</code> and <code>floor(z / cellSize)</code>.</p><p>When object density or sizes vary wildly across the world, hierarchical trees shine: <strong>Quadtree (2D)</strong>, <strong>Octree (3D)</strong>, <strong>BVH (Bounding Volume Hierarchy)</strong>, <strong>BSP</strong> and <strong>k-d tree</strong>.</p>
+      <h3>Structure & flow</h3>
+      <pre class="esquema"><code>2D Uniform Grid (O(1)):         Quadtree / BVH Hierarchy (O(log n)):
+  ┌───┬───┬───┬───┐               ┌───────────┬─────┬─────┐
+  │ · │   │▪▪ │   │               │           │ ▪▪  │     │
+  ├───┼───┼───┼───┤               │     ·     ├─────┼─────┤
+  │   │ ▪ │ · │   │               │           │  ▪  │  ·  │
+  └───┴───┴───┴───┘               └───────────┴─────┴─────┘
+  Query only cells inside the frustum or crossed by the ray (2D DDA).</code></pre>
+      <div class="livro-duas">
+        <div><h3>When to use it</h3><p>Frustum culling, front-to-back wall occlusion culling, click/touch raycasting, collision broadphase, AI proximity queries, chunk streaming and foliage scattering.</p></div>
+        <div><h3>When to avoid & pitfalls</h3><p>Tiny sets (<code>n &lt; 30</code>) where a flat contiguous array loop is faster and simpler.</p></div>
+      </div>
+      <h3>Design decisions in the chapter</h3>
+      <dl class="decisoes"><dt>Flat uniform grid or hierarchical tree (Quadtree/BVH)?</dt><dd>Uniform grids win in urban/regular worlds (<code>O(1)</code> index math, trivial front-to-back spiral and DDA ray traversal). Quadtree/BVH wins when sizes or density vary by orders of magnitude.</dd><dt>How big should each cell be?</dt><dd>Rule of thumb: roughly 2x the typical queried object size, or aligned cleanly to streaming/LOD chunk tiers (e.g. 250 m -&gt; 62.5 m -&gt; 31.25 m).</dd><dt>How do you handle objects crossing cell borders?</dt><dd>Small items live in one cell by center (queries include neighbors); large items register in every overlapping cell or stay in a higher tree level.</dd></dl>
+      <div class="livro-duas">
+        <div><h3>Cost & trade-off</h3><p>Cuts <code>O(n²)</code> / <code>O(n)</code> down to <code>O(1)</code> / <code>O(log n)</code>; maintenance cost is nearly zero for static scenery (buildings, streets, trees).</p></div>
+        <div><h3>How to verify in your game</h3><p>Double your map area (2x lots and trees) and measure street-level culling and touch raycast time: CPU cost should stay virtually constant.</p></div>
+      </div>
+      <h3>Connections in the library</h3>
+      <div class="conexoes-livro">
+        <div><span class="trilha-rotulo">Game Engine Architecture</span><a class="chip" href="/livros/engine#motor-renderizacao">Ch. 10 · The Rendering Engine</a><a class="chip" href="/livros/engine#colisao-fisica">Ch. 12 · Collision & Rigid Body Dynamics</a><a class="chip" href="/livros/engine#gameplay-chunks">Ch. 15 · World Streaming, Handles, Batched Updates & Events</a></div>
+        <div><span class="trilha-rotulo">Visual techniques</span><a class="chip" href="/t/culling">Hidden object culling</a><a class="chip" href="/t/lod">Levels of detail</a><a class="chip" href="/t/dispersao">Plant scattering</a><a class="chip" href="/t/clipmap">Ringed terrain mesh</a></div>
+        <div><span class="trilha-rotulo">Glossary experiments</span><a class="chip" href="/glossario#culling">Visibility culling</a><a class="chip" href="/glossario#raio">Ray query</a><a class="chip" href="/glossario#colisao">Collision layers</a><a class="chip" href="/glossario#streaming">Loading on demand</a></div>
+      </div>
+      <div class="referencia">
+        <a href="/prompts#spatial-partition">Build prompt · 2D/3D spatial index (grid, quadtree or BVH) →</a>
+        <a href="#spatial-partition">Link to this chapter</a>
+      </div>
+    </div>
+  </details></section>
+    </div>
+  </div>
+</main>
+<script src="/comum.js"></script><script type="module" src="/livros-busca.js"></script></body></html>

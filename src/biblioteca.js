@@ -1,4 +1,7 @@
-import {l,termos,outroTermo,cenas,TECNICAS,PESOS,outraFicha,outrosUsos} from './textos.js';
+import {
+  l,termos,outroTermo,cenas,TECNICAS,PESOS,outraFicha,outrosUsos,
+  LIVRO_PADROES,PADROES,LIVRO_ENGINE,ENGINE
+} from './textos.js';
 import {praticas} from './design/praticas.js';
 import {cap,leitura,livros} from './design/leitura.js';
 import {rota} from './design/rotas.js';
@@ -22,6 +25,21 @@ const destaques=[
 export const problemas=`<section class="problemas"><h2>${l('What’s going wrong?','O que está dando errado?')}</h2><div class="dupla">
   ${destaques.map(([id,url,nome,acao])=>`<a href="/${url}">${['sombra','vento'].includes(id)?`<img class="arte" width="80" height="56" src="/thumb/${id}-com.webp" alt="">`:arte(id)}<span><strong>${nome}</strong>${acao}</span>${icon('next')}</a>`).join('')}
 </div></section>`;
+export const livrosEngenharia=`<section class="livros-home" aria-label="${l('Architecture & engineering books','Livros de arquitetura e engenharia')}">
+  <div class="livros-topo"><h2>${l('Architecture & engineering books','Livros de arquitetura e engenharia')}</h2><a href="/livros">${l('All 4 books & tracks →','Todos os 4 livros e trilhas →')}</a></div>
+  <div class="livros-grade">
+    <a class="livro-cartao" href="/livros/padroes">
+      <span class="livro-tag">${l('20 chapters · 19 patterns','20 capítulos · 19 padrões')}</span>
+      <strong>${LIVRO_PADROES.titulo}</strong>
+      <span class="mu">${LIVRO_PADROES.autor} · ${l('Flyweight, Double Buffer, Game Loop, Data Locality, Dirty Flag, Object Pool, Spatial Partition and more.','Flyweight, Double Buffer, Game Loop, Data Locality, Dirty Flag, Object Pool, Spatial Partition e mais.')}</span>
+    </a>
+    <a class="livro-cartao" href="/livros/engine">
+      <span class="livro-tag">${l('16 chapters · 5 parts','16 capítulos · 5 partes')}</span>
+      <strong>${LIVRO_ENGINE.titulo} (${l('2nd ed.','2ª ed.')})</strong>
+      <span class="mu">${LIVRO_ENGINE.autor} · ${l('Memory allocators, CPU caches, streaming, Job Systems, Rendering Pipeline, collision, audio & World Chunks.','Alocadores de memória, cache de CPU, streaming, Job Systems, Rendering Pipeline, colisão, áudio e World Chunks.')}</span>
+    </a>
+  </div>
+</section>`;
 
 const escapar=s=>s.replace(/<[^>]+>/g,'').replaceAll('"','&quot;');
 function linha(tipo,id,caminho,imagem,titulo,texto,fonte,chaves='',dados='',links=''){
@@ -41,8 +59,16 @@ const exercicios=praticas.map(p=>{
 const estudos=termos.map(t=>linha('term','term-'+t.id,'glossario#'+t.id,`<img class="amostra" width="240" height="120" loading="lazy" alt="" src="/thumb/lab/${t.id}.webp">`,t.pt,t.definicao,t.en,
   t.busca+' '+outroTermo(t.id).busca+' '+outroTermo(t.id).nome,
   `data-termo="${t.id}" data-ids="${t.fichas.join(' ')}"`)).join('');
-const fontes=livros.map(b=>linha('book',b.id,'design#'+b.id,icon('books'),b.nome,b.autor,
-  b.capitulos.length+l(' chapters',' capítulos'))).join('');
+const fontes=[
+  ...livros.map(b=>linha('book',b.id,'design#'+b.id,icon('books'),b.nome,b.autor,
+    b.capitulos.length+l(' chapters',' capítulos'))),
+  linha('book','padroes','livros/padroes',icon('books'),LIVRO_PADROES.titulo,LIVRO_PADROES.autor,
+    PADROES.length+l(' chapters',' capítulos'),
+    [LIVRO_PADROES.autor,'gpp','patterns','padroes',...PADROES.flatMap(p=>[p.pt,p.en,p.busca])].join(' ')),
+  linha('book','engine','livros/engine',icon('books'),LIVRO_ENGINE.titulo,LIVRO_ENGINE.autor,
+    ENGINE.length+l(' chapters',' capítulos'),
+    [LIVRO_ENGINE.autor,'gea','engine','architecture','arquitetura',...ENGINE.flatMap(e=>[e.pt,e.en,e.busca])].join(' ')),
+].join('');
 const exemplos=cenas.map(c=>linha('scene',c.id,'cenas/'+c.id,`<img src="/thumb/${c.capa}-com.webp" alt="" loading="lazy">`,c.nome,c.intro,
   c.etapas.length+l(' steps',' etapas'),c.autor+' '+(c.engine||''))).join('');
 const visuais=TECNICAS.map(([id,cat,nome,en,use,evite,peso,jogos])=>`<article class="card c-${cat}" id="t-${id}" data-kind="visual" data-custo="${peso}" data-chaves="${escapar([busca(id),outrosUsos(id),evite,jogos,outraFicha(id)].join(' '))}">

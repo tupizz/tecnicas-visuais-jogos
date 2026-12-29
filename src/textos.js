@@ -12,6 +12,8 @@ export const {cenas,reelURL,tempo,ocorrencias}=await ler('cenas');
 export const {extras,rotulos,animados}=await ler('ilustracoes');
 export const {areas,termos,bibliografia}=await ler('engenharia');
 export const {situacoes,modos,engines,plataformas}=await ler('roteiros');
+export const {LIVRO_PADROES,PARTES_PADROES,PADROES,PADROES_MAP}=await ler('livros-padroes');
+export const {LIVRO_ENGINE,PARTES_ENGINE,ENGINE,ENGINE_MAP}=await ler('livros-engine');
 // The search answers in both languages, so each page also carries the names used in the other one.
 const outra=nome=>import(l('./','./en/')+nome+'.js');
 const {ids:nomes}=await outra('content');
