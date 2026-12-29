@@ -72,14 +72,23 @@ const manifest = JSON.parse(read('skills/manifest.json'));
 assert.equal(manifest.count, 36);
 assert.equal(manifest.skills.length, 36);
 
-for (const f of ['llms.txt', 'llms-full.txt', 'skills.md', 'livros.md', 'livros/padroes.md', 'livros/engine.md', 'glossario.md']) {
+for (const f of ['llms.txt', 'llms-full.txt', 'skills.md', 'livros.md', 'livros/padroes.md', 'livros/engine.md', 'glossario.md', 'orcamento.md', 'search-index.json']) {
   assert(exists(f) && read(f).length > 200, `Missing or empty ${f}`);
 }
+const searchIdx = JSON.parse(read('search-index.json'));
+assert(searchIdx.length >= 200, `Expected >= 200 entries in search-index.json, got ${searchIdx.length}`);
+for (const prefix of ['', 'pt/']) {
+  assert(read(`${prefix}orcamento.html`).includes('id="calculadora"'), `${prefix}orcamento.html missing calculator`);
+  assert(read(`${prefix}t/culling.html`).includes('class="barra-mestria"'), `${prefix}t/culling.html missing mastery bar`);
+  assert(read(`${prefix}skills/data-locality-soa-cache.html`).includes('class="barra-mestria"'), `${prefix}skill missing mastery bar`);
+  assert(read(`${prefix}index.html`).includes('/paleta.js'), `${prefix}index.html missing paleta.js`);
+}
 const llms = read('llms.txt');
+assert(llms.includes('/orcamento.md'), 'llms.txt missing /orcamento.md');
 for (const s of SKILLS_DADOS) assert(llms.includes(`/skills/${s.name}/SKILL.md`), `llms.txt missing ${s.name}`);
 for (const [id] of TECNICAS) {
   assert(exists(`t/${id}.md`) && read(`t/${id}.md`).length > 200, `Missing t/${id}.md`);
   assert(llms.includes(`/t/${id}.md`), `llms.txt missing t/${id}.md`);
 }
 
-console.log(`skills OK: 36 agentskills.io SKILL.md + 36 references + 38 SVG diagrams + llms.txt + llms-full.txt + ${TECNICAS.length} technique .md twins verified.`);
+console.log(`skills OK: 36 agentskills.io SKILL.md + 36 references + 38 SVG diagrams + ${searchIdx.length} Cmd+K entries + /orcamento + llms.txt + ${TECNICAS.length} technique .md twins verified.`);

@@ -8,6 +8,8 @@
 - [Complete Markdown digest (all books, skills, techniques & glossary)](https://tecnicas-visuais-jogos.vercel.app/llms-full.txt): Single-file knowledge corpus
 - [Agent Skills JSON manifest](https://tecnicas-visuais-jogos.vercel.app/skills/manifest.json): Machine-readable metadata for all 36 skills
 - [Agent Skills Markdown index](https://tecnicas-visuais-jogos.vercel.app/skills.md): All 36 skills grouped by book
+- [Frame Budget & Diagnostics Reference](https://tecnicas-visuais-jogos.vercel.app/orcamento.md): Production FPS, draw-call, VRAM & symptom triage targets
+- [Global Search Index JSON](https://tecnicas-visuais-jogos.vercel.app/search-index.json): Structured index of all 240+ techniques, skills, books, labs & prompts
 
 ## Complete Book Guides (Markdown)
 

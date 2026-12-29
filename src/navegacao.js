@@ -2,6 +2,7 @@ import {l} from './textos.js';
 export const marca=l('Game Development Library','Biblioteca de Desenvolvimento de Jogos');
 const caminhos={
   explore:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM16 8l-2.5 5.5L8 16l2.5-5.5Z',
+  budget:'M4 19h16M7 16V9m5 7V5m5 11v-4',
   visual:'M3 5h18v14H3zM3 16l6-6 5 5 3-3 4 4M16 8h.01',
   design:'M5 7h14l3 11-2 1-4-4H8l-4 4-2-1zM7 10v4m-2-2h4m7-1h.01M18 13h.01',
   engineering:'M7 7l-5 5 5 5M17 7l5 5-5 5M14 4l-4 16',
@@ -11,28 +12,43 @@ const caminhos={
   scenes:'M3 5h18v15H3zM3 10h18M10 5l-4 5M17 5l-4 5',
   glossary:'M4 4h16v16H4zM8 9h8M8 13h5',
   prompts:'M5 6l6 6-6 6m8 0h7',filter:'M3 7h10m4 0h4M3 17h4m4 0h10M13 4v6M7 14v6',
+  search:'M10 3a7 7 0 1 0 0 14 7 7 0 0 0 0-14Zm5 12 6 6',
   menu:'M3 6h18M3 12h18M3 18h18',next:'M5 12h14m-6-6 6 6-6 6'
 };
 export const icon=id=>`<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="${caminhos[id]}"/></svg>`;
-const paginas=[
-  ['explore','/',l('Explore','Explorar')],
-  ['visual','/#visual',l('Visual techniques','Técnicas visuais')],
-  ['design','/design','Game Design'],
-  ['engineering','/#engenharia',l('Game engineering','Engenharia de jogos')],
-  ['lab','/#laboratorio',l('Lab','Laboratório')],
-  ['books','/livros',l('Books','Livros')],
-  ['skills','/skills','Skills'],
-  ['scenes','/#cenas',l('Scenes','Cenas')],
-  ['glossary','/glossario',l('Glossary','Glossário')],
-  ['prompts','/prompts','Prompts']
+// Grouped workbench rail (Ref: OpenAI Docs 6e6c3457, Dub Docs 00923352, Reflag d26e085c, Cloudflare Refcat).
+const grupos=[
+  [l('Diagnose','Diagnosticar'),[
+    ['explore','/',l('Explore','Explorar'),l('Game dev workbench','Bancada de jogos'),''],
+    ['budget','/orcamento',l('Frame Budget','Orçamento'),'Frame Budget','16ms'],
+  ]],
+  [l('Visual & Labs','Visual e Labs'),[
+    ['visual','/#visual',l('Visual techniques','Técnicas visuais'),l('Visual techniques','Técnicas visuais'),'59'],
+    ['lab','/#laboratorio',l('Lab','Laboratório'),l('Lab','Laboratório'),'65'],
+    ['scenes','/#cenas',l('Scenes','Cenas'),l('Scenes','Cenas'),'5'],
+    ['glossary','/glossario',l('Glossary','Glossário'),l('Glossary','Glossário'),'61'],
+  ]],
+  [l('Books & Principles','Livros e Princípios'),[
+    ['books','/livros',l('Books','Livros'),l('Books','Livros'),'4'],
+    ['design','/design','Game Design','Game Design','31'],
+    ['engineering','/#engenharia',l('Game engineering','Engenharia de jogos'),l('Game engineering','Engenharia de jogos'),'61'],
+  ]],
+  [l('AI & Agents','IA e Agentes'),[
+    ['skills','/skills','Skills','Skills','36'],
+    ['prompts','/prompts','Prompts','Prompts','19'],
+  ]],
 ];
+const ativoItem=(ativa,id,href)=>ativa===href||ativa.startsWith('/design/')&&id==='design'||ativa.startsWith('/livros')&&id==='books'||ativa.startsWith('/skills')&&id==='skills'||ativa==='/matsynth'&&id==='lab'||ativa==='/orcamento'&&id==='budget';
 export const navegacao=ativa=>`<a href="/" class="marca-site"><svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true">
   <path fill="#55eaa9" d="M2 12 20 2l18 10-18 10z"/><path fill="#21996a" d="M2 15l16.5 9v14L2 29Z"/>
   <path fill="#3bc68e" d="m38 15-16.5 9v14L38 29Z"/><path fill="#14352c" d="m10 12 10-5 10 5-10 5Z"/></svg>
   <span>${marca}</span></a>
   <button type="button" aria-label="Menu" aria-controls="menu" aria-expanded="false">${icon('menu')}</button>
-  <div id="menu">${paginas.map(([id,href,nome])=>
-    `<a href="${href}" data-page="${id}"${ativa===href||ativa.startsWith('/design/')&&id==='design'||ativa.startsWith('/livros')&&id==='books'||ativa.startsWith('/skills')&&id==='skills'||ativa==='/matsynth'&&id==='lab'?' aria-current="page"':''}>${icon(id)}${nome}</a>`).join('')}</div>`;
+  <div id="menu">
+    <button type="button" class="ir-rapido" data-paleta aria-label="${l('Quick jump across the library (Cmd+K)','Busca rápida na biblioteca (Cmd+K)')}">${icon('search')}<span>${l('Quick jump','Ir rápido')}</span><kbd aria-hidden="true">⌘K</kbd></button>
+    ${grupos.map(([rotulo,itens])=>`<span class="nav-grupo">${rotulo}</span>${itens.map(([id,href,nome,titulo,qtd])=>
+      `<a href="${href}" data-page="${id}" data-titulo="${titulo}"${ativoItem(ativa,id,href)?' aria-current="page"':''}>${icon(id)}<span class="nav-txt">${nome}</span>${qtd?`<span class="nav-cnt">${qtd}</span>`:''}</a>`).join('')}`).join('')}
+  </div>`;
 
 // Small diagrams drawn on a shared grid. A symbol is defined once, even for long result lists.
 const desenhos={

@@ -4,14 +4,15 @@ import {
   idioma, l, lang, cenas, oficina, exercicios, extras, DETALHES, TECNICAS, SITUACOES, GENEROS, EXTRAS, PESOS, ids
 } from './src/textos.js';
 import { acoes, cabecalho, descoberta, editor, glossario, termosDaFicha, voltar } from './src/guia.js';
-import { livrosDaFicha, paginaEngine, paginaLivros, paginaPadroes } from './src/livros.js';
+import { barraMestriaFicha, livrosDaFicha, paginaEngine, paginaLivros, paginaPadroes } from './src/livros.js';
 import { SKILLS_DADOS, carregarRawSkills, gerarArquivosLLM, paginaSkill, paginaSkillsHub } from './src/skills.js';
+import { paginaOrcamento } from './src/orcamento.js';
 import { aprofundar, galeria, leituras, outras, paginaCena, prancha, videoCena } from './src/paginas.js';
 import fs from 'node:fs';
 import { guias } from './src/design/guia.js';
 import { documentar } from './src/design/markdown.js';
 import { marca, simbolos } from './src/navegacao.js';
-import { livrosEngenharia, problemas, resultados } from './src/biblioteca.js';
+import { bancadaAtalhos, livrosEngenharia, problemas, resultados } from './src/biblioteca.js';
 // One run per language. English goes to public/ and Portuguese to public/pt/.
 if (!process.env.IDIOMA) {
   for (const IDIOMA of ['en','pt']) {
@@ -47,9 +48,10 @@ ${fonte('cenas.css')}
 </style><link rel="stylesheet" href="/guia.css"><script src="/tema.js"></script></head><body><main class="biblioteca">
 ${cabecalho('/')}
 ${simbolos}
-<h1 id="explorar">${l('Explore','Explorar')}</h1>
+<h1 id="explorar">${l('Game dev workbench','Bancada de jogos')}</h1>
+<p class="lead-home">${l('Compare graphics before and after, test frame budgets and mechanics live, and grab 36 installable AI skills from four classic books.','Compare gráficos antes e depois, teste orçamentos de quadro e mecânicas ao vivo e baixe 36 skills de IA extraídas de quatro livros clássicos.')}</p>
 ${descoberta}
-<div id="inicio">${problemas}
+<div id="inicio">${bancadaAtalhos}${problemas}
 <section class="galeria"><h2>${l('Explore by scene','Explorar por cena')}</h2>${galeria}</section>${livrosEngenharia}</div>
 <div id="visual"><div class="resultado" id="lista"><h2 id="contador" role="status">${TECNICAS.length} ${l('visual techniques','técnicas visuais')}</h2>
 <a class="convite" hidden></a></div>
@@ -95,6 +97,7 @@ dl{margin:0;display:grid;grid-template-columns:58px 1fr;gap:8px 10px}dt{color:va
 ${fonte('ficha.css')}
 </style><link rel="stylesheet" href="/guia.css"><script src="/tema.js"></script></head><body><main class="tecnica">${cabecalho("/#visual")}<nav class="voltar">${voltar('/#t-'+id,l('All techniques','Todas as técnicas'))}<a class="topo" href="/prompts#${id}">${l('Build a prompt','Montar prompt')} →</a></nav>
 <h1>${nome}</h1><p class="en">${en}</p>
+${barraMestriaFicha(id)}
 <div class="g2"><div>
 ${prancha(id,nome)}
 ${oficina[id]?'<p class="observacao">'+l('Teaching illustration from this library. The result in a game depends on the implementation.','Ilustração didática da biblioteca. O resultado no jogo depende da implementação.')+'</p>':''}
@@ -130,7 +133,8 @@ function publicar(rota, conteudo) {
       : `${url}/llms.txt`;
     saida = saida.replace('</head>', `<link rel="alternate" type="text/markdown" href="${mdHref}"></head>`);
   }
-  saida=saida.replace('</head>','<link rel="stylesheet" href="/biblioteca.css"></head>');
+  saida=saida.replace('</head>','<link rel="stylesheet" href="/biblioteca.css"></head>')
+    .replace('</body>','<script type="module" src="/paleta.js"></script></body>');
   const arquivo = new URL(rota+'.html',pasta);
   fs.mkdirSync(new URL('.',arquivo),{recursive:true});
   fs.writeFileSync(arquivo,saida);
@@ -147,7 +151,7 @@ const estilo=html.slice(html.indexOf('<style>') + 7,html.indexOf('</style>'));
 const rawSkills = idioma === 'en'
   ? await gerarArquivosLLM(new URL('public/', import.meta.url))
   : await carregarRawSkills();
-for(const [rota,gerar] of Object.entries({glossario,prompts:editor,matsynth,livros:paginaLivros,'livros/padroes':paginaPadroes,'livros/engine':paginaEngine,skills:paginaSkillsHub})) {
+for(const [rota,gerar] of Object.entries({glossario,prompts:editor,matsynth,livros:paginaLivros,'livros/padroes':paginaPadroes,'livros/engine':paginaEngine,skills:paginaSkillsHub,orcamento:paginaOrcamento})) {
   publicar(rota,gerar(estilo));
 }
 for (const s of SKILLS_DADOS) {
@@ -167,7 +171,7 @@ fs.cpSync(new URL('src/design/jogar/',import.meta.url),new URL('public/design/jo
 for(const arq of ['guia.css','jogar.css','modelos.js','simulador.js','indice.js']){
   fs.writeFileSync(new URL('public/design/'+arq,import.meta.url),fonte('design/'+arq));
 }
-for(const arq of ['biblioteca.css','comparar.js','ilustracoes.js','comum.js','busca.js','livros-busca.js','skills-busca.js','guia.css','tema.js','matsynth.css','matsynth.js']) {
+for(const arq of ['biblioteca.css','comparar.js','ilustracoes.js','comum.js','busca.js','livros-busca.js','skills-busca.js','paleta.js','orcamento-app.js','guia.css','tema.js','matsynth.css','matsynth.js']) {
   fs.writeFileSync(new URL('public/'+arq,import.meta.url),fonte(arq));
 }
 fs.mkdirSync(new URL('public/lab/',import.meta.url),{recursive:true});

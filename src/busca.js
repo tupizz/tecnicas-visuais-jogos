@@ -185,6 +185,7 @@ function pesquisar(termos,prioridade,destaques,exemplo){
     convite.textContent=l('Build a prompt','Montar prompt')+' ↗';
   }
   um('#inicio').hidden=!!modo||!!termos.length;
+  const lead=um('.lead-home');if(lead)lead.hidden=!!modo||!!termos.length;
   um('#estimativa').hidden=!primeiro;
   um('.cartas').hidden=!!termos.length||!!modo&&modo!=='visual';
   um('.cards').classList.toggle('linhas',!!termos.length||!!modo&&modo!=='visual');
@@ -221,7 +222,7 @@ function filtrar(salvar=true) {
     const ativo=um('[data-page="'+pagina+'"]');
     for(const a of lista('[data-page]'))a.removeAttribute('aria-current');
     ativo.setAttribute('aria-current','page');
-    um('h1').textContent=ativo.textContent;
+    um('h1').textContent=ativo.dataset.titulo||ativo.textContent;
     atualizarFiltros();
     const unidade=params.size?l('result','resultado')+(n>1?'s':''):l('visual techniques','técnicas visuais');
     contador.textContent=n?n+' '+unidade:filtros.some(f=>f.value)?

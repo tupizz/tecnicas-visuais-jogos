@@ -66,6 +66,10 @@ O segundo mostra até quando soltar o botão ainda muda o pouso.
 - **Build a prompt.**
   The [prompt editor](https://tecnicas-visuais-jogos.vercel.app/prompts#vento) writes a request to add, fix or optimize a technique in the project you already have.
   It also covers game features such as [a patrol](https://tecnicas-visuais-jogos.vercel.app/prompts#patrulha) or [a checkpoint](https://tecnicas-visuais-jogos.vercel.app/prompts#checkpoint).
+- **Budget frames & diagnose bottlenecks.**
+  Open the [Frame Budget & Diagnostics Workbench](https://tecnicas-visuais-jogos.vercel.app/orcamento) to model 16.6 ms / 33.3 ms frame waterfalls, compare ASTC 4×4 vs. RGBA8 VRAM, and run a 3-step game triage that generates a custom engineering plan and `agentskills.io` skill pack.
+- **Jump anywhere with `⌘K` / `Ctrl+K`.**
+  A global command palette searches across all 240+ visuals, labs, books, skills, and prompts from any page (press `Shift+Enter` on a skill to copy its raw `SKILL.md` straight to clipboard).
 - **Test materials.**
   The [Matsynth guide](https://tecnicas-visuais-jogos.vercel.app/matsynth) compares bark, a dry floor and a wet floor with two seeds.
   The viewer reads maps made ahead of time and approximates the lighting in the browser.
@@ -116,7 +120,8 @@ This is what each part does.
 | `src/roteiros.js` | The prompts, with specific actions, constraints and checks. |
 | `src/cenas.js`, `src/fontes.js` | The steps of each scene and what each reference is useful for. |
 | `src/livros-padroes.js`, `src/livros-engine.js`, `src/livros-diagramas.js`, `src/livros.js`, `src/livros-busca.js` | Complete bilingual guides for *Game Programming Patterns* (20 chapters) and *Game Engine Architecture* (16 chapters), 38 inline SVG diagrams, the `/livros` hub, problem tracks, and cross-links. |
-| `src/skills-dados.js`, `src/skills.js`, `src/skills-busca.js` | Generator for 36 `agentskills.io` skills (`SKILL.md` + `references/chapter.md`), `/skills` pages, `manifest.json`, `/llms.txt`, `/llms-full.txt`, and `.md` twins. |
+| `src/skills-dados.js`, `src/skills.js`, `src/skills-busca.js` | Generator for 36 `agentskills.io` skills (`SKILL.md` + `references/chapter.md`), `/skills` pack builder, `manifest.json`, `search-index.json`, `/llms.txt`, `/llms-full.txt`, and `.md` twins. |
+| `src/orcamento.js`, `src/orcamento-app.js`, `src/paleta.js` | Interactive Frame Budget & Mobile VRAM estimator + 3-step game triage (`/orcamento`) and global `⌘K` Command Palette (`paleta.js`). |
 | `src/en/` | The English text, in files with the same names. Links and ids come from the originals. |
 | `src/textos.js` | Picks the language for the build. |
 | `src/biblioteca.js`, `src/navegacao.js`, `src/guia.js`, `src/paginas.js`, `src/guia-matsynth.js` | Page templates. |

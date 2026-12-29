@@ -1,9 +1,10 @@
-// Search, book/domain filters, / shortcut and clipboard copy for /skills and /skills/<slug>.
+// Search, book/domain filters, / shortcut, clipboard copy and interactive AI Skill Pack Builder for /skills.
 const pt = document.documentElement.lang === 'pt-BR';
 const l = (en, br) => (pt ? br : en);
 const um = s => document.querySelector(s);
 const lista = s => [...document.querySelectorAll(s)];
 const normalizar = s => s.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+const URL_BASE = 'https://tecnicas-visuais-jogos.vercel.app';
 
 // Copy buttons on both /skills hub and /skills/<slug> detail pages
 for (const btn of lista('[data-copiar]')) {
@@ -27,6 +28,74 @@ for (const btn of lista('[data-copiar]')) {
     }
     setTimeout(() => { if (status) status.textContent = ''; }, 2400);
   });
+}
+
+// Interactive AI Skill Pack Builder on /skills
+const packCmd = um('#pack-cmd');
+const packCopy = um('#pack-copy');
+const packDl = um('#pack-dl');
+const packTarget = um('#pack-target');
+const packCount = um('#pack-count');
+
+if (packCmd && packTarget) {
+  const PRESETS = {
+    city: ['data-locality-soa-cache', 'object-pool-zero-alloc', 'spatial-partition-indexing', 'flyweight-shared-state', 'rendering-pipeline-culling-pbr', 'world-streaming-handles-updates'],
+    action: ['game-loop-fixed-timestep', 'command-pattern-replay', 'hid-input-contexts-gestures', 'collision-broadphase-physics', '3d-audio-dsp-mixer', 'camera-feel-multiplayer-loop'],
+    llm: ['game-architecture-tradeoffs', 'type-object-archetypes', 'subclass-sandbox-dsl', 'component-ecs-composition', 'in-game-debug-telemetry', 'profiling-benchmarking-discipline'],
+    webgl: ['flyweight-shared-state', 'dirty-flag-lazy-eval', 'object-pool-zero-alloc', 'spatial-partition-indexing', 'rendering-pipeline-culling-pbr', 'resource-manager-asset-pipeline'],
+    clear: [],
+  };
+
+  let picked = new Set(PRESETS.city);
+  const checks = lista('[data-pack]');
+  const presetBtns = lista('[data-preset]');
+
+  function buildScript(dir) {
+    const slugs = [...picked];
+    if (!slugs.length) return l('# Select at least one skill below or pick a starter preset above.', '# Selecione ao menos uma skill abaixo ou escolha um preset acima.');
+    return `for s in ${slugs.join(' ')}; do\n  mkdir -p ${dir}/$s/references\n  curl -fsSL ${URL_BASE}/skills/$s/SKILL.md -o ${dir}/$s/SKILL.md\n  curl -fsSL ${URL_BASE}/skills/$s/references/chapter.md -o ${dir}/$s/references/chapter.md\ndone`;
+  }
+
+  function syncPack() {
+    for (const cb of checks) cb.checked = picked.has(cb.dataset.pack);
+    const dir = packTarget.value;
+    const cmd = buildScript(dir);
+    packCmd.textContent = cmd;
+    packCopy.dataset.copiar = cmd;
+    packCount.textContent = `${picked.size} skill${picked.size === 1 ? '' : 's'}`;
+  }
+
+  for (const cb of checks) {
+    cb.addEventListener('change', () => {
+      if (cb.checked) picked.add(cb.dataset.pack); else picked.delete(cb.dataset.pack);
+      for (const b of presetBtns) b.setAttribute('aria-pressed', 'false');
+      syncPack();
+    });
+  }
+  for (const b of presetBtns) {
+    b.addEventListener('click', () => {
+      const p = b.dataset.preset;
+      picked = new Set(PRESETS[p] || []);
+      for (const x of presetBtns) x.setAttribute('aria-pressed', String(x === b && p !== 'clear'));
+      syncPack();
+    });
+  }
+  packTarget.addEventListener('change', syncPack);
+  if (packDl) {
+    packDl.addEventListener('click', () => {
+      const script = '#!/usr/bin/env bash\nset -euo pipefail\n\n' + buildScript(packTarget.value) + '\necho "Installed ' + picked.size + ' game-dev skills into ' + packTarget.value + '"\n';
+      const blob = new Blob([script], { type: 'text/x-shellscript' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'install-skills.sh';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    });
+  }
+  syncPack();
 }
 
 const campo = um('.busca');

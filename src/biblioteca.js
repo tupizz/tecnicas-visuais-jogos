@@ -20,10 +20,30 @@ const destaques=[
   ['controle','design/controle#salto',l('I keep missing the platform','O salto não alcança a plataforma'),l('Compare a tap with a longer press.','Compare um toque curto com um longo.')],
   ['sombra','#q='+l('jagged+shadows','sombra+serrilhada'),l('Shadows look jagged','A sombra está serrilhada'),l('Compare shadow filters.','Compare os filtros de sombra.')],
   ['sorte','design/sorte#ensaio',l('Rewards take too long','O prêmio demora a sair'),l('Measure the odds of a losing streak.','Meça a chance de perder várias vezes seguidas.')],
-  ['vento','#q='+l('stuttering+forest','floresta+travando'),l('The game stutters in the forest','O jogo trava na floresta'),l('Draw more trees in fewer calls.','Desenhe mais árvores com menos chamadas.')]
+  ['vento','#q='+l('stuttering+forest','floresta+travando'),l('The game stutters in the forest','O jogo trava na floresta'),l('Draw more trees in fewer calls.','Desenhe mais árvores com menos chamadas.')],
+  ['hitches','skills/object-pool-zero-alloc',l('Mobile hitches & GC pauses','Travamentos e pausas de GC no celular'),l('Zero-alloc loops, SoA cache lines & Object Pools.','Loops sem alocação, SoA em cache e Object Pools.')],
+  ['vram','orcamento',l('Frame time or VRAM over budget','Quadro ou VRAM acima do orçamento'),l('Calculate 16.6 ms waterfall, ASTC vs RGBA8 & diagnose.','Calcule 16,6 ms, ASTC vs RGBA8 e diagnostique o jogo.')]
 ];
+export const bancadaAtalhos=`<section class="bancada-atalhos" aria-label="${l('Core game-dev tools','Ferramentas principais')}">
+  <a class="atalho-ferramenta destaque" href="/orcamento">
+    ${icon('budget')}
+    <div><strong>${l('Frame Budget & Triage','Orçamento e Diagnóstico')}</strong><span>${l('16.6 ms waterfall, mobile VRAM & guided fix stack','Cascata 16,6 ms, VRAM mobile e diagnóstico guiado')}</span></div>
+  </a>
+  <a class="atalho-ferramenta destaque" href="/skills">
+    ${icon('skills')}
+    <div><strong>${l('36 Agent Skills','36 Agent Skills')}</strong><span>${l('Build a 1-command SKILL.md pack for your AI agent','Monte um pacote SKILL.md em 1 comando para sua IA')}</span></div>
+  </a>
+  <a class="atalho-ferramenta" href="/#laboratorio">
+    ${icon('lab')}
+    <div><strong>${l('65 Interactive Labs','65 Labs Interativos')}</strong><span>${l('Live sliders for shaders, physics, braking & economy','Controles ao vivo para shaders, física, freio e economia')}</span></div>
+  </a>
+  <a class="atalho-ferramenta" href="/prompts">
+    ${icon('prompts')}
+    <div><strong>${l('AI Prompt Builder','Editor de Prompts')}</strong><span>${l('Engine-specific specs for Three.js, Unity, Godot, Unreal','Pedidos por motor para Three.js, Unity, Godot e Unreal')}</span></div>
+  </a>
+</section>`;
 export const problemas=`<section class="problemas"><h2>${l('What’s going wrong?','O que está dando errado?')}</h2><div class="dupla">
-  ${destaques.map(([id,url,nome,acao])=>`<a href="/${url}">${['sombra','vento'].includes(id)?`<img class="arte" width="80" height="56" src="/thumb/${id}-com.webp" alt="">`:arte(id)}<span><strong>${nome}</strong>${acao}</span>${icon('next')}</a>`).join('')}
+  ${destaques.map(([id,url,nome,acao])=>`<a href="/${url}">${['sombra','vento'].includes(id)?`<img class="arte" width="80" height="56" src="/thumb/${id}-com.webp" alt="">`:id==='hitches'||id==='vram'?`<span class="arte-icone">${icon(id==='vram'?'budget':'skills')}</span>`:arte(id)}<span><strong>${nome}</strong>${acao}</span>${icon('next')}</a>`).join('')}
 </div></section>`;
 export const livrosEngenharia=`<section class="livros-home" aria-label="${l('Architecture, engineering books & AI skills','Livros de arquitetura e Agent Skills')}">
   <div class="livros-topo"><h2>${l('Engineering books & AI Agent Skills','Livros de engenharia e Agent Skills')}</h2><a href="/livros">${l('All 4 books & tracks →','Todos os 4 livros e trilhas →')}</a></div>

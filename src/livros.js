@@ -123,6 +123,33 @@ const linksTermos = lista => lista.filter(id => TERMOS_MAP[id]).map(id => `<a cl
 const linksPadroes = lista => lista.filter(id => PADROES_MAP[id]).map(id => `<a class="chip" href="/livros/padroes#${id}">${capPref} ${PADROES_MAP[id].num} · ${PADROES_MAP[id].pt}</a>`).join('');
 const linksEngine = lista => lista.filter(id => ENGINE_MAP[id]).map(id => `<a class="chip" href="/livros/engine#${id}">${capPref} ${ENGINE_MAP[id].num} · ${ENGINE_MAP[id].pt}</a>`).join('');
 
+// Unified Mastery Bar shown on technique pages (/t/:id): Visual -> Lab -> Book -> Skill -> Prompt.
+// Ranks matches by specificity (exact id -> primary ficha -> non-intro chapter) so links feel hand-curated.
+export function barraMestriaFicha(id) {
+  const termo = termos
+    .filter(t => t.fichas.includes(id))
+    .sort((a, b) => (b.id === id) - (a.id === id) || (b.fichas[0] === id) - (a.fichas[0] === id) || a.fichas.length - b.fichas.length)[0];
+  const candidatos = [
+    ...PADROES.filter(x => x.fichas.includes(id)).map(x => ({ book: 'padroes', item: x, label: `GPP ${capPref} ${x.num}`, href: `/livros/padroes#${x.id}` })),
+    ...ENGINE.filter(x => x.fichas.includes(id)).map(x => ({ book: 'engine', item: x, label: `GEA ${capPref} ${x.num}`, href: `/livros/engine#${x.id}` })),
+  ].sort((a, b) =>
+    (b.item.busca.toLowerCase().includes(id)) - (a.item.busca.toLowerCase().includes(id))
+    || (b.item.fichas[0] === id) - (a.item.fichas[0] === id)
+    || (b.item.num > 1 && b.item.id !== 'singleton') - (a.item.num > 1 && a.item.id !== 'singleton')
+    || a.item.fichas.length - b.item.fichas.length
+  );
+  const top = candidatos[0];
+  const skill = top ? SKILL_BY_CHAPTER[`${top.book}:${top.item.id}`] : null;
+  const items = [
+    `<span class="mestria-passo ativo">${l('1. Visual diff', '1. Visual')}</span>`,
+    termo ? `<a class="mestria-passo" href="/glossario#${termo.id}">${l('2. Lab', '2. Lab')}: ${termo.pt}</a>` : '',
+    top ? `<a class="mestria-passo" href="${top.href}">${l('3. Book', '3. Livro')}: ${top.label}</a>` : '',
+    skill ? `<a class="mestria-passo" href="/skills/${skill.name}">${l('4. AI Skill', '4. Skill IA')}: ${skill.name}</a>` : '',
+    `<a class="mestria-passo" href="/prompts#${id}">${l('5. Prompt', '5. Prompt')} →</a>`,
+  ].filter(Boolean);
+  return `<nav class="barra-mestria" aria-label="${l('Learning and implementation path', 'Caminho de estudo e implementação')}">${items.join('')}</nav>`;
+}
+
 // Cross-link section displayed on each of the 59 visual technique pages (/t/:id).
 export function livrosDaFicha(id) {
   const ps = PADROES.filter(p => p.fichas.includes(id));

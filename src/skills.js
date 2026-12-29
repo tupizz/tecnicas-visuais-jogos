@@ -10,6 +10,7 @@ import { cabecalho, voltar } from './guia.js';
 import { marca } from './navegacao.js';
 import { diagramaLivro } from './livros-diagramas.js';
 import { DOMINIOS_SKILLS, SKILLS_DADOS, SKILLS_MAP } from './skills-dados.js';
+import { renderOrcamentoMarkdown } from './orcamento.js';
 
 const URL_BASE = 'https://tecnicas-visuais-jogos.vercel.app';
 const TERMOS_MAP = Object.fromEntries(termos.map(t => [t.id, t]));
@@ -178,16 +179,19 @@ export function paginaSkillsHub(estilo) {
       <p class="skill-slug"><code>${s.name}/SKILL.md</code></p>
       <p class="cap-resumo">${esc(s.description)}</p>
       <div class="skill-acoes">
-        <a class="mais" href="/skills/${s.name}">${l('Open skill & diagram →', 'Abrir skill e diagrama →')}</a>
+        <label class="pack-check"><input type="checkbox" data-pack="${s.name}"><span>${l('In pack', 'No pacote')}</span></label>
+        <a class="mais" href="/skills/${s.name}">${l('Open →', 'Abrir →')}</a>
         <a class="chip" href="/skills/${s.name}/SKILL.md" data-raw>SKILL.md</a>
         <a class="chip" href="/skills/${s.name}/SKILL.md" download="${s.name}-SKILL.md" data-raw>${l('Download', 'Baixar')}</a>
       </div>
     </article>`;
   }).join('');
 
-  const installSnippet = `mkdir -p ~/.agents/skills/data-locality-soa-cache/references
-curl -fsSL ${URL_BASE}/skills/data-locality-soa-cache/SKILL.md -o ~/.agents/skills/data-locality-soa-cache/SKILL.md
-curl -fsSL ${URL_BASE}/skills/data-locality-soa-cache/references/chapter.md -o ~/.agents/skills/data-locality-soa-cache/references/chapter.md`;
+  const defaultPackCmd = `for s in data-locality-soa-cache object-pool-zero-alloc spatial-partition-indexing flyweight-shared-state rendering-pipeline-culling-pbr world-streaming-handles-updates; do
+  mkdir -p ~/.agents/skills/$s/references
+  curl -fsSL ${URL_BASE}/skills/$s/SKILL.md -o ~/.agents/skills/$s/SKILL.md
+  curl -fsSL ${URL_BASE}/skills/$s/references/chapter.md -o ~/.agents/skills/$s/references/chapter.md
+done`;
 
   const conteudo = `
   <nav class="voltar">${voltar('/livros', l('Books & architecture', 'Livros e arquitetura'))}<a class="topo" href="/llms.txt" data-raw>llms.txt (LLM Index) →</a></nav>
@@ -199,17 +203,37 @@ curl -fsSL ${URL_BASE}/skills/data-locality-soa-cache/references/chapter.md -o ~
 
   ${diagramaLivro('hub-skills', isPt)}
 
-  <section class="llm-caixa" aria-label="${l('Quick install & LLM endpoints', 'Instalação rápida e endpoints para LLMs')}">
-    <div class="llm-col">
-      <h2>${l('Install any skill in 1 command', 'Instale qualquer skill em 1 comando')}</h2>
+  <section class="llm-caixa" aria-label="${l('Skill Pack Builder & LLM endpoints', 'Montador de pacotes e endpoints para LLMs')}">
+    <div class="llm-col pack-builder" id="pack-builder">
+      <div class="pack-topo">
+        <h2>${l('Build your 1-command AI Skill Pack', 'Monte seu pacote de Skills em 1 comando')}</h2>
+        <span class="pe g" id="pack-count">6 skills</span>
+      </div>
       <p class="mu">${l(
-        'Compatible with Claude Code, Codex, Cursor, Antigravity and any tool supporting the open Agent Skills standard (progressive disclosure: ~80 tokens metadata, full SKILL.md on trigger, references/chapter.md on demand).',
-        'Compatível com Claude Code, Codex, Cursor, Antigravity e qualquer ferramenta que siga o padrão aberto Agent Skills (carga progressiva: ~80 tokens no catálogo, SKILL.md ao ativar, references/chapter.md sob demanda).'
+        'Pick a curated starter preset or check any skills below to generate one install command (or downloadable shell script) for Claude Code, Codex, Cursor or Antigravity.',
+        'Escolha um preset pronto ou marque quaisquer skills abaixo para gerar um único comando de instalação (ou script .sh) para Claude Code, Codex, Cursor ou Antigravity.'
       )}</p>
+      <div class="pack-presets" role="group" aria-label="${l('Curated skill presets', 'Presets de skills')}">
+        <button type="button" class="pack-pre" data-preset="city" aria-pressed="true">${l('Mobile 3D Open World', 'Mundo Aberto 3D Mobile')}</button>
+        <button type="button" class="pack-pre" data-preset="action" aria-pressed="false">${l('Snappy Action & Feel', 'Ação e Game Feel')}</button>
+        <button type="button" class="pack-pre" data-preset="llm" aria-pressed="false">${l('Zero-Slop AI Game', 'Jogo c/ IA sem Slop')}</button>
+        <button type="button" class="pack-pre" data-preset="webgl" aria-pressed="false">${l('WebGL / Three.js Rescue', 'Resgate WebGL / Three.js')}</button>
+        <button type="button" class="pack-pre" data-preset="clear" aria-pressed="false">${l('Clear', 'Limpar')}</button>
+      </div>
+      <label class="pack-dir">${l('Install folder', 'Pasta de destino')}
+        <select id="pack-target">
+          <option value="~/.agents/skills">~/.agents/skills (${l('Universal / Antigravity / Codex', 'Universal / Antigravity / Codex')})</option>
+          <option value=".claude/skills">.claude/skills (Claude Code)</option>
+          <option value=".cursor/skills">.cursor/skills (Cursor)</option>
+        </select>
+      </label>
       <div class="cmd-wrap">
-        <pre class="esquema"><code>${esc(installSnippet)}</code></pre>
-        <button type="button" class="cop" data-copiar="${escAttr(installSnippet)}">${l('Copy command', 'Copiar comando')}</button>
-        <span class="mu status-cop" role="status"></span>
+        <pre class="esquema"><code id="pack-cmd">${esc(defaultPackCmd)}</code></pre>
+        <div class="pack-acoes">
+          <button type="button" class="cop" id="pack-copy" data-copiar="${escAttr(defaultPackCmd)}">${l('Copy pack command', 'Copiar comando')}</button>
+          <button type="button" class="btn-sec" id="pack-dl">${l('Download install-skills.sh', 'Baixar install-skills.sh')}</button>
+          <span class="mu status-cop" role="status"></span>
+        </div>
       </div>
     </div>
     <div class="llm-col">
@@ -218,8 +242,10 @@ curl -fsSL ${URL_BASE}/skills/data-locality-soa-cache/references/chapter.md -o ~
         <li><a href="/llms.txt" data-raw><code>/llms.txt</code></a> — ${l('Complete Markdown discovery index (llmstxt.org)', 'Índice completo em Markdown (llmstxt.org)')}</li>
         <li><a href="/llms-full.txt" data-raw><code>/llms-full.txt</code></a> — ${l('Single-fetch Markdown digest of all 36 chapters, 36 skills, 59 visuals & 61 terms', 'Digest único em Markdown com 36 capítulos, 36 skills, 59 técnicas e 61 termos')}</li>
         <li><a href="/skills/manifest.json" data-raw><code>/skills/manifest.json</code></a> — ${l('Machine-readable JSON catalog of all 36 skills & URLs', 'Catálogo JSON legível por máquinas com as 36 skills e URLs')}</li>
+        <li><a href="/orcamento.md" data-raw><code>/orcamento.md</code></a> — ${l('Production frame-budget & VRAM targets in Markdown', 'Metas de quadro e VRAM em Markdown')}</li>
         <li><a href="/skills.md" data-raw><code>/skills.md</code></a> · <a href="/livros/padroes.md" data-raw><code>/livros/padroes.md</code></a> · <a href="/livros/engine.md" data-raw><code>/livros/engine.md</code></a> — ${l('Clean Markdown mirrors', 'Espelhos limpos em Markdown')}</li>
       </ul>
+      <p class="mu" style="margin-top:12px">${l('Tip: press ⌘K / Ctrl+K on any page and hit Shift+Enter on a skill to copy its SKILL.md instantly.', 'Dica: pressione ⌘K / Ctrl+K em qualquer página e use Shift+Enter em uma skill para copiar o SKILL.md na hora.')}</p>
     </div>
   </section>
 
@@ -278,6 +304,16 @@ export function paginaSkill(skill, estilo, rawSkillMd) {
     .filter(Boolean)
     .map(x => `<a class="chip" href="/skills/${x.name}">${x.name}</a>`).join('');
 
+  const firstFicha = (ch.fichas || []).find(id => ids[id]);
+  const firstTermo = (ch.termos || []).find(id => TERMOS_MAP[id]);
+  const masteryBar = `<nav class="barra-mestria" aria-label="${l('Learning and implementation path', 'Caminho de estudo e implementação')}">
+    <a class="mestria-passo" href="${bookRouteOf(skill)}">${l('1. Book', '1. Livro')}: ${skill.book === 'padroes' ? 'GPP' : 'GEA'} ${l('Ch.', 'Cap.')} ${ch.num}</a>
+    ${firstFicha ? `<a class="mestria-passo" href="/t/${firstFicha}">${l('2. Visual', '2. Visual')}: ${ids[firstFicha][2]}</a>` : ''}
+    ${firstTermo ? `<a class="mestria-passo" href="/glossario#${firstTermo}">${l('3. Lab', '3. Lab')}: ${TERMOS_MAP[firstTermo].pt}</a>` : ''}
+    <span class="mestria-passo ativo">${l('4. AI Skill', '4. Skill IA')}</span>
+    ${ch.prompt ? `<a class="mestria-passo" href="/prompts#${ch.prompt}">${l('5. Prompt', '5. Prompt')} →</a>` : ''}
+  </nav>`;
+
   const conteudo = `
   <nav class="voltar">${voltar('/skills', l('All 36 Agent Skills', 'Todas as 36 Agent Skills'))}<a class="topo" href="${bookRouteOf(skill)}">${l('Open book chapter', 'Abrir capítulo do livro')} →</a></nav>
   <p class="livro-meta">
@@ -288,6 +324,7 @@ export function paginaSkill(skill, estilo, rawSkillMd) {
   </p>
   <h1>${esc(title)}</h1>
   <p class="skill-slug-lg"><code>skills/${skill.name}/SKILL.md</code></p>
+  ${masteryBar}
 
   <div class="skill-toolbar">
     <button type="button" class="cop" data-copiar="${escAttr(rawSkillMd)}">${l('Copy SKILL.md', 'Copiar SKILL.md')}</button>
@@ -529,6 +566,83 @@ export async function gerarArquivosLLM(publicDir) {
     ].join('\n')),
   ].join('\n');
   write('glossario.md', glossMd);
+  write('orcamento.md', renderOrcamentoMarkdown());
+
+  // Global bilingual search index for Cmd+K Command Palette (/search-index.json)
+  const ptContent = await import('./content.js');
+  const ptEng = await import('./engenharia.js');
+  const ptPad = await import('./livros-padroes.js');
+  const ptGea = await import('./livros-engine.js');
+  const ptRoteiros = await import('./roteiros.js');
+  const enRoteiros = await import('./en/roteiros.js');
+  const { livros: designLivros } = await import('./design/livros.js');
+  const ptTechMap = Object.fromEntries(ptContent.TECNICAS.map(t => [t[0], t]));
+  const ptTermMap = Object.fromEntries(ptEng.termos.map(t => [t.id, t]));
+
+  const searchIndex = [
+    { kind: 'tool', href: '/orcamento', tEn: 'Frame Budget & Mobile VRAM Estimator', tPt: 'Orçamento de Quadro e VRAM Mobile', sEn: '16.6ms waterfall, ASTC vs RGBA8 & 3-step game triage', sPt: 'Cascata 16,6ms, ASTC vs RGBA8 e triagem em 3 passos', k: 'fps budget calculator vram astc diagnose triage stutter mobile' },
+    { kind: 'tool', href: '/skills', tEn: '36 Agent Skills & Pack Builder', tPt: '36 Agent Skills e Montador de Pacotes', sEn: 'Installable agentskills.io SKILL.md packs for AI agents', sPt: 'Pacotes SKILL.md instaláveis para agentes de IA', k: 'skills agentskills claude codex cursor pack bundle install' },
+    { kind: 'tool', href: '/matsynth', tEn: 'Matsynth PBR Material Studio', tPt: 'Estúdio de Materiais PBR Matsynth', sEn: 'Move light across six procedural bark and floor materials', sPt: 'Mova a luz em seis materiais procedurais', k: 'matsynth pbr textures normal roughness material' },
+    { kind: 'tool', href: '/llms.txt', raw: true, tEn: 'llms.txt — LLM Discovery Index', tPt: 'llms.txt — Índice Markdown para LLMs', sEn: 'Clean Markdown endpoints for every book, skill and technique', sPt: 'Endpoints limpos em Markdown para livros, skills e técnicas', k: 'llms txt markdown raw ai crawler' },
+    ...SKILLS_DADOS.map(s => {
+      const ch = s.book === 'padroes' ? enPad.PADROES_MAP[s.chapterId] : enEng.ENGINE_MAP[s.chapterId];
+      return {
+        kind: 'skill', slug: s.name, href: `/skills/${s.name}`,
+        tEn: s.title, tPt: s.titlePt,
+        sEn: `${s.name} · ${s.book === 'padroes' ? 'GPP' : 'GEA'} Ch. ${ch.num}`,
+        sPt: `${s.name} · ${s.book === 'padroes' ? 'GPP' : 'GEA'} Cap. ${ch.num}`,
+        k: `${s.name} ${s.domain} ${ch.busca}`,
+      };
+    }),
+    ...TECNICAS.map(([id, , nomeEn, en, useEn]) => {
+      const ptRow = ptTechMap[id];
+      return {
+        kind: 'visual', href: `/t/${id}`,
+        tEn: nomeEn, tPt: ptRow ? ptRow[2] : nomeEn,
+        sEn: `${en} — ${useEn}`, sPt: ptRow ? `${en} — ${ptRow[4]}` : useEn,
+        k: `${id} ${en}`,
+      };
+    }),
+    ...enPad.PADROES.map(p => {
+      const pPt = ptPad.PADROES_MAP[p.id];
+      return {
+        kind: 'book', href: `/livros/padroes#${p.id}`,
+        tEn: `GPP Ch. ${p.num} · ${p.pt}`, tPt: `GPP Cap. ${p.num} · ${pPt.pt}`,
+        sEn: p.en, sPt: pPt.en, k: `${p.busca} ${pPt.busca} nystrom patterns`,
+      };
+    }),
+    ...enEng.ENGINE.map(e => {
+      const ePt = ptGea.ENGINE_MAP[e.id];
+      return {
+        kind: 'book', href: `/livros/engine#${e.id}`,
+        tEn: `GEA Ch. ${e.num} · ${e.pt}`, tPt: `GEA Cap. ${e.num} · ${ePt.pt}`,
+        sEn: e.en, sPt: ePt.en, k: `${e.busca} ${ePt.busca} gregory engine`,
+      };
+    }),
+    ...termos.map(t => {
+      const tPt = ptTermMap[t.id];
+      return {
+        kind: 'lab', href: `/glossario#${t.id}`,
+        tEn: t.pt, tPt: tPt ? tPt.pt : t.pt,
+        sEn: t.definicao, sPt: tPt ? tPt.definicao : t.definicao,
+        k: `${t.en} ${t.busca} ${tPt ? tPt.busca : ''}`,
+      };
+    }),
+    ...designLivros.flatMap(b => b.capitulos.map(([capNome, , pergunta], i) => ({
+      kind: 'design', href: `/design/${b.id}-${i + 1}`,
+      tEn: `${b.id === 'sellers' ? 'Sellers' : 'Swink'} Ch. ${i + 1} · ${capNome}`,
+      tPt: `${b.id === 'sellers' ? 'Sellers' : 'Swink'} Cap. ${i + 1} · ${capNome}`,
+      sEn: pergunta, sPt: pergunta,
+      k: `${b.id} ${b.nome} ${i + 1} ${capNome} game design feel`,
+    }))),
+    ...Object.entries(enRoteiros.situacoes).map(([id, [nomeEn]]) => ({
+      kind: 'prompt', href: `/prompts#${id}`,
+      tEn: `Prompt: ${nomeEn}`, tPt: `Prompt: ${ptRoteiros.situacoes[id]?.[0] || nomeEn}`,
+      sEn: 'Engine-specific AI coding prompt recipe', sPt: 'Roteiro de prompt por motor',
+      k: `prompt ${id}`,
+    })),
+  ];
+  write('search-index.json', JSON.stringify(searchIndex));
 
   // Standard /llms.txt (llmstxt.org format)
   const llmsTxt = [
@@ -542,6 +656,8 @@ export async function gerarArquivosLLM(publicDir) {
     `- [Complete Markdown digest (all books, skills, techniques & glossary)](${URL_BASE}/llms-full.txt): Single-file knowledge corpus`,
     `- [Agent Skills JSON manifest](${URL_BASE}/skills/manifest.json): Machine-readable metadata for all 36 skills`,
     `- [Agent Skills Markdown index](${URL_BASE}/skills.md): All 36 skills grouped by book`,
+    `- [Frame Budget & Diagnostics Reference](${URL_BASE}/orcamento.md): Production FPS, draw-call, VRAM & symptom triage targets`,
+    `- [Global Search Index JSON](${URL_BASE}/search-index.json): Structured index of all 240+ techniques, skills, books, labs & prompts`,
     '',
     '## Complete Book Guides (Markdown)',
     '',
