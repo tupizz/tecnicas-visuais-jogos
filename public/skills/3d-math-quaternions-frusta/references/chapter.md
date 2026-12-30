@@ -5,6 +5,7 @@
 - **Pages:** pp. 165-228
 - **Focus:** Math
 - **Skill:** `3d-math-quaternions-frusta` (https://tecnicas-visuais-jogos.vercel.app/skills/3d-math-quaternions-frusta/SKILL.md)
+- **Animated video chapter (pt-BR):** https://youtu.be/Mampqi_BVZM?t=326 (05:26–07:26, 2m 00s)
 - **Interactive web page:** https://tecnicas-visuais-jogos.vercel.app/livros/engine#matematica-3d
 
 ## Chapter summary

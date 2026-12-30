@@ -5,6 +5,7 @@
 - **Pages:** pp. 743-844
 - **Focus:** Audio
 - **Skill:** `acoustic-portals-dialog-music` (https://tecnicas-visuais-jogos.vercel.app/skills/acoustic-portals-dialog-music/SKILL.md)
+- **Animated video chapter (pt-BR):** https://youtu.be/Mampqi_BVZM?t=1380 (23:00–24:58, 1m 58s)
 - **Interactive web page:** https://tecnicas-visuais-jogos.vercel.app/livros/engine#sistema-audio
 
 ## Chapter summary

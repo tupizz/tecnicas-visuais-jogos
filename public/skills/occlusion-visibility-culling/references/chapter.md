@@ -5,6 +5,7 @@
 - **Pages:** pp. 443-542
 - **Focus:** Graphics & Performance
 - **Skill:** `occlusion-visibility-culling` (https://tecnicas-visuais-jogos.vercel.app/skills/occlusion-visibility-culling/SKILL.md)
+- **Animated video chapter (pt-BR):** https://youtu.be/Mampqi_BVZM?t=1012 (16:52–18:59, 2m 07s)
 - **Interactive web page:** https://tecnicas-visuais-jogos.vercel.app/livros/engine#motor-renderizacao
 
 ## Chapter summary

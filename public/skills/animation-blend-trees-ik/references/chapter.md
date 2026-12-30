@@ -5,6 +5,7 @@
 - **Pages:** pp. 543-646
 - **Focus:** Motion
 - **Skill:** `animation-blend-trees-ik` (https://tecnicas-visuais-jogos.vercel.app/skills/animation-blend-trees-ik/SKILL.md)
+- **Animated video chapter (pt-BR):** https://youtu.be/Mampqi_BVZM?t=1139 (18:59–20:56, 1m 57s)
 - **Interactive web page:** https://tecnicas-visuais-jogos.vercel.app/livros/engine#sistema-animacao
 
 ## Chapter summary

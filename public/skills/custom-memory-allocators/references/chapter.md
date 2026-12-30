@@ -5,6 +5,7 @@
 - **Pages:** pp. 231-296
 - **Focus:** Core Optimization
 - **Skill:** `custom-memory-allocators` (https://tecnicas-visuais-jogos.vercel.app/skills/custom-memory-allocators/SKILL.md)
+- **Animated video chapter (pt-BR):** https://youtu.be/Mampqi_BVZM?t=446 (07:26–09:24, 1m 58s)
 - **Interactive web page:** https://tecnicas-visuais-jogos.vercel.app/livros/engine#sistemas-memoria
 
 ## Chapter summary

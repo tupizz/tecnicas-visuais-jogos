@@ -5,6 +5,7 @@
 - **Pages:** pp. 411-440
 - **Focus:** Observability
 - **Skill:** `in-game-debug-telemetry` (https://tecnicas-visuais-jogos.vercel.app/skills/in-game-debug-telemetry/SKILL.md)
+- **Animated video chapter (pt-BR):** https://youtu.be/Mampqi_BVZM?t=901 (15:01–16:52, 1m 51s)
 - **Interactive web page:** https://tecnicas-visuais-jogos.vercel.app/livros/engine#depuracao-profiling
 
 ## Chapter summary

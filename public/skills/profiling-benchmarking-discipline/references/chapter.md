@@ -5,6 +5,7 @@
 - **Pages:** pp. 63-96
 - **Focus:** Engineering
 - **Skill:** `profiling-benchmarking-discipline` (https://tecnicas-visuais-jogos.vercel.app/skills/profiling-benchmarking-discipline/SKILL.md)
+- **Animated video chapter (pt-BR):** https://youtu.be/Mampqi_BVZM?t=103 (01:43–03:31, 1m 48s)
 - **Interactive web page:** https://tecnicas-visuais-jogos.vercel.app/livros/engine#ferramentas-perfil
 
 ## Chapter summary

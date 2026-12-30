@@ -17,6 +17,7 @@ import { diagramaLivro } from './livros-diagramas.js';
 import { capaLivro, emblemaCapitulo, graficoBibliotecaLivros, iconeExplicacao } from './livros-capas.js';
 import { SKILL_BY_CHAPTER, SKILLS_BY_CHAPTER, SKILLS_DADOS } from './skills-dados.js';
 import { GPP_VIDEO_COMPLETO, GPP_VIDEOS, gppWatchUrl } from './livros-padroes-videos.js';
+import { GEA_VIDEO_COMPLETO, GEA_VIDEOS, geaWatchUrl } from './livros-engine-videos.js';
 
 const URL_BASE = 'https://tecnicas-visuais-jogos.vercel.app';
 const TERMOS_MAP = Object.fromEntries(termos.map(t => [t.id, t]));
@@ -47,6 +48,7 @@ export const LIVROS_ESTRUTURADOS = [
       'Todos os 16 capítulos e seções críticas de Game Engine Architecture 2ª Edição (Jason Gregory) detalhados em português com diagramas, trade-offs e conexões práticas.'
     ),
     chavesExtra: 'gea gregory engine architecture arquitetura',
+    videos: { completo: GEA_VIDEO_COMPLETO, capitulos: GEA_VIDEOS, watchUrl: geaWatchUrl },
   },
   {
     id: 'ux-ui',
@@ -438,7 +440,7 @@ export function paginaLivros(estilo) {
     </a>
     <a class="livro-cartao com-capa" href="/livros/engine">
       ${capaLivro('engine', isPt())}
-      <span class="livro-tag">${l(`Book 2 · ${ENGINE.length} chapters · 1,018 pages`, `Livro 2 · ${ENGINE.length} capítulos · 1.018 páginas`)}</span>
+      <span class="livro-tag">${l(`Book 2 · ${ENGINE.length} chapters · 16 videos`, `Livro 2 · ${ENGINE.length} capítulos · 16 vídeos`)}</span>
       <strong>${LIVRO_ENGINE.titulo}</strong>
       <span class="mu">${LIVRO_ENGINE.autor} · ${LIVRO_ENGINE.edicao}</span>
       <span class="livro-cta">${l('Open all 16 chapters →', 'Abrir todos os 16 capítulos →')}</span>
@@ -683,15 +685,34 @@ export function paginaPadroes(estilo) {
 
 // 3. Reusable deep-dive book reader used for GEA, UX/UI, Game Design Theory, Narrative Toolbox, Game Writing & Interactive Storytelling.
 function paginaLivroEstruturado(spec, estilo) {
-  const { id: bookId, rota, livro, partes, caps, proxRota, proxRotulo, placeholder, desc } = spec;
+  const { id: bookId, rota, livro, partes, caps, proxRota, proxRotulo, placeholder, desc, videos } = spec;
   const numPartes = Object.keys(partes).length;
+  const blocoVideoCap = c => {
+    const v = videos?.capitulos?.[c.id];
+    if (!v) return '';
+    const watch = videos.watchUrl(c.id);
+    const label = l(
+      `Play animated chapter ${c.num}: ${c.pt} (${v.dur}, Portuguese narration)`,
+      `Assistir aula animada do Cap. ${c.num}: ${c.pt} (${v.dur})`
+    );
+    return `\n      <figure class="cap-video">
+      <div class="cap-video-bar">
+        <span class="cap-video-tag"><span class="cap-vid-dot" aria-hidden="true"></span>${l('Animated chapter video (pt-BR)', 'Aula animada do capítulo')}</span>
+        <span class="cap-video-meta">${v.ts}–${v.endTs} · ${v.dur} · <a href="${watch}" target="_blank" rel="noopener">YouTube ↗</a></span>
+      </div>
+      <button class="cap-vid-btn" type="button" data-yt-id="${videos.completo.youtubeId}" data-yt-start="${v.start}" data-yt-end="${v.end}" aria-label="${esc(label)}">
+        <img src="${v.poster}" width="800" height="450" loading="lazy" alt="${esc(label)}">
+        <span class="cap-vid-play" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v14l11-7-11-7z"/></svg><span>${l('Watch chapter', 'Assistir capítulo')} · ${v.dur}</span></span>
+      </button>
+    </figure>`;
+  };
   const bloco = c => `<details id="${c.id}" data-parte="${c.parte}" data-chaves="${esc([c.pt, c.en, c.foco, c.busca, partes[c.parte]].join(' '))}">
     <summary><strong>${capPref} ${c.num} · ${c.pt}</strong> <span>${c.en} · ${c.paginas}</span></summary>
     <div class="conceito livro-conceito">
       ${emblemaCapitulo(bookId, c, isPt(), (SKILLS_BY_CHAPTER[`${bookId}:${c.id}`] || []).length)}
       <p class="livro-meta"><span class="pe g">${partes[c.parte]}</span> <span class="pe">${c.foco}</span> <span class="mu">${c.paginas}</span></p>
       ${skillBar(bookId, c.id)}
-      <p class="intencao">${fmt(c.resumo)}</p>
+      <p class="intencao">${fmt(c.resumo)}</p>${blocoVideoCap(c)}
       <h3>${iconeExplicacao('diagrama')} ${l('Interactive illustrated concept chart', 'Diagrama visual interativo do conceito')}</h3>
       ${diagramaLivro(c.id, isPt())}
       <h3>${l('Section map & core concepts', 'Mapa das seções e conceitos-chave')}</h3>
@@ -721,21 +742,31 @@ function paginaLivroEstruturado(spec, estilo) {
 
   const bkSkillsCount = SKILLS_DADOS.filter(s => s.book === bookId).length;
   const bkTablesCount = caps.filter(c => c.tabela).length;
+  const vidCount = videos ? Object.keys(videos.capitulos).length : 0;
   const conteudo = `
   <nav class="voltar">${voltar('/livros', l('All 9 books', 'Todos os 9 livros'))}<a class="topo" href="${proxRota}">${proxRotulo}</a></nav>
   <header class="livro-heroi">
     ${capaLivro(bookId, isPt(), true)}
     <div class="livro-heroi-info">
-      <div class="livro-meta"><span class="pe g">${caps.length} ${l('chapters', 'capítulos')}</span> <span class="pe">${bkSkillsCount} Agent Skills</span>${bkTablesCount ? ` <span class="pe">${bkTablesCount} ${l('matrices', 'tabelas')}</span>` : ''}</div>
+      <div class="livro-meta"><span class="pe g">${caps.length} ${l('chapters', 'capítulos')}</span>${videos ? ` <span class="pe">▶ ${vidCount} ${l(`videos · ${videos.completo.minutos}`, `vídeos · ${videos.completo.minutos}`)}</span>` : ''} <span class="pe">${bkSkillsCount} Agent Skills</span>${bkTablesCount ? ` <span class="pe">${bkTablesCount} ${l('matrices', 'tabelas')}</span>` : ''}</div>
       <h1>${livro.titulo}</h1>
       <p class="mu">${livro.autor} · ${livro.edicao}</p>
-      <div class="livro-heroi-acoes">
+      <div class="livro-heroi-acoes">${videos ? `\n        <a class="chip chip-yt" href="${videos.completo.url}" target="_blank" rel="noopener">▶ ${l(`Full book video on YouTube (${videos.completo.minutos}) ↗`, `Livro completo no YouTube (${videos.completo.minutos}) ↗`)}</a>` : ''}
         <a class="chip" href="/${rota}.md" data-raw>${l('Raw Markdown (.md)', 'Markdown puro (.md)')}</a>
         <a class="chip" href="/skills#livro=${bookId}">${l(`Browse ${bkSkillsCount} Agent Skills →`, `Ver ${bkSkillsCount} Agent Skills →`)}</a>
         <a class="chip" href="${livro.url}" target="_blank" rel="noopener">${l('Publisher / book page ↗', 'Página do livro ↗')}</a>
       </div>
     </div>
-  </header>
+  </header>${videos ? `
+  <details class="livro-video-completo">
+    <summary><strong>▶ ${l(`Watch the full illustrated book (all ${vidCount} chapters · ${videos.completo.duracao} · pt-BR)`, `Assistir ao livro completo ilustrado (todos os ${vidCount} capítulos · ${videos.completo.duracao})`)}</strong> <span class="mu">${l('Or open any chapter below to jump straight to its segment', 'Ou abra qualquer capítulo abaixo para assistir ao trecho exato')}</span></summary>
+    <figure class="cap-video cap-video-full">
+      <button class="cap-vid-btn" type="button" data-yt-id="${videos.completo.youtubeId}" data-yt-start="0" aria-label="${esc(l(videos.completo.tituloEn, videos.completo.tituloPt))}">
+        <img src="${videos.completo.poster}" width="960" height="540" loading="lazy" alt="${esc(l(videos.completo.tituloEn, videos.completo.tituloPt))}">
+        <span class="cap-vid-play" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v14l11-7-11-7z"/></svg><span>${l('Play full book', 'Reproduzir livro completo')} · ${videos.completo.duracao}</span></span>
+      </button>
+    </figure>
+  </details>` : ''}
   <div class="filtros livros-leitor-filtros">
     ${campoBusca(placeholder)}
     <select disabled id="parte" aria-label="${l('Book part', 'Parte do livro')}">

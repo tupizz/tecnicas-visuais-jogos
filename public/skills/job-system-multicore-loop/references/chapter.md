@@ -5,6 +5,7 @@
 - **Pages:** pp. 339-380
 - **Focus:** Parallelism & Pacing
 - **Skill:** `job-system-multicore-loop` (https://tecnicas-visuais-jogos.vercel.app/skills/job-system-multicore-loop/SKILL.md)
+- **Animated video chapter (pt-BR):** https://youtu.be/Mampqi_BVZM?t=676 (11:16–13:08, 1m 52s)
 - **Interactive web page:** https://tecnicas-visuais-jogos.vercel.app/livros/engine#loop-multiprocessamento
 
 ## Chapter summary

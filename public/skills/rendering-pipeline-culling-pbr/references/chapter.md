@@ -5,6 +5,7 @@
 - **Pages:** pp. 443-542
 - **Focus:** Graphics & Performance
 - **Skill:** `rendering-pipeline-culling-pbr` (https://tecnicas-visuais-jogos.vercel.app/skills/rendering-pipeline-culling-pbr/SKILL.md)
+- **Animated video chapter (pt-BR):** https://youtu.be/Mampqi_BVZM?t=1012 (16:52–18:59, 2m 07s)
 - **Interactive web page:** https://tecnicas-visuais-jogos.vercel.app/livros/engine#motor-renderizacao
 
 ## Chapter summary

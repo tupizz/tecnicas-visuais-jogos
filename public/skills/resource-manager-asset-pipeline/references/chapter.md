@@ -5,6 +5,7 @@
 - **Pages:** pp. 297-338
 - **Focus:** Loading & Streaming
 - **Skill:** `resource-manager-asset-pipeline` (https://tecnicas-visuais-jogos.vercel.app/skills/resource-manager-asset-pipeline/SKILL.md)
+- **Animated video chapter (pt-BR):** https://youtu.be/Mampqi_BVZM?t=564 (09:24–11:16, 1m 52s)
 - **Interactive web page:** https://tecnicas-visuais-jogos.vercel.app/livros/engine#recursos-streaming
 
 ## Chapter summary

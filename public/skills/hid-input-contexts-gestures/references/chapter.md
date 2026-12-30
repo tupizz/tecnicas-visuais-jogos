@@ -5,6 +5,7 @@
 - **Pages:** pp. 381-410
 - **Focus:** Interaction
 - **Skill:** `hid-input-contexts-gestures` (https://tecnicas-visuais-jogos.vercel.app/skills/hid-input-contexts-gestures/SKILL.md)
+- **Animated video chapter (pt-BR):** https://youtu.be/Mampqi_BVZM?t=788 (13:08–15:01, 1m 53s)
 - **Interactive web page:** https://tecnicas-visuais-jogos.vercel.app/livros/engine#entrada-hid
 
 ## Chapter summary

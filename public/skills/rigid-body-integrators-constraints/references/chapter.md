@@ -5,6 +5,7 @@
 - **Pages:** pp. 647-742
 - **Focus:** Physics & Space
 - **Skill:** `rigid-body-integrators-constraints` (https://tecnicas-visuais-jogos.vercel.app/skills/rigid-body-integrators-constraints/SKILL.md)
+- **Animated video chapter (pt-BR):** https://youtu.be/Mampqi_BVZM?t=1256 (20:56–23:00, 2m 04s)
 - **Interactive web page:** https://tecnicas-visuais-jogos.vercel.app/livros/engine#colisao-fisica
 
 ## Chapter summary
