@@ -20,7 +20,7 @@
 - **Pages:** pp. 3-62
 - **Focus:** System Overview
 - **Skill:** `runtime-engine-layers` (https://tecnicas-visuais-jogos.vercel.app/skills/runtime-engine-layers/SKILL.md)
-- **Animated video chapter (pt-BR):** https://youtu.be/Mampqi_BVZM (00:00–01:43, 1m 43s)
+- **Animated video chapter (pt-BR):** https://youtu.be/Us7hVK9ckhk (00:00–01:43, 1m 43s)
 - **Interactive web page:** https://tecnicas-visuais-jogos.vercel.app/livros/engine#arquitetura-runtime
 
 ## Chapter summary
@@ -107,7 +107,7 @@ Mixing gameplay logic into rendering code, letting expensive asset conversion ha
 - **Pages:** pp. 63-96
 - **Focus:** Engineering
 - **Skill:** `profiling-benchmarking-discipline` (https://tecnicas-visuais-jogos.vercel.app/skills/profiling-benchmarking-discipline/SKILL.md)
-- **Animated video chapter (pt-BR):** https://youtu.be/Mampqi_BVZM?t=103 (01:43–03:31, 1m 48s)
+- **Animated video chapter (pt-BR):** https://youtu.be/Us7hVK9ckhk?t=103 (01:43–03:31, 1m 48s)
 - **Interactive web page:** https://tecnicas-visuais-jogos.vercel.app/livros/engine#ferramentas-perfil
 
 ## Chapter summary
@@ -173,7 +173,7 @@ Benchmarking Debug builds, judging performance by average FPS (which hides p95/p
 - **Pages:** pp. 97-164
 - **Focus:** Core Optimization
 - **Skill:** `cpu-cache-memory-layout` (https://tecnicas-visuais-jogos.vercel.app/skills/cpu-cache-memory-layout/SKILL.md)
-- **Animated video chapter (pt-BR):** https://youtu.be/Mampqi_BVZM?t=211 (03:31–05:26, 1m 55s)
+- **Animated video chapter (pt-BR):** https://youtu.be/Us7hVK9ckhk?t=211 (03:31–05:26, 1m 55s)
 - **Interactive web page:** https://tecnicas-visuais-jogos.vercel.app/livros/engine#engenharia-cache
 
 ## Chapter summary
@@ -248,7 +248,7 @@ Assuming fewer ALU ops always run faster (cheap recomputation beats a RAM miss),
 - **Pages:** pp. 165-228
 - **Focus:** Math
 - **Skill:** `3d-math-quaternions-frusta` (https://tecnicas-visuais-jogos.vercel.app/skills/3d-math-quaternions-frusta/SKILL.md)
-- **Animated video chapter (pt-BR):** https://youtu.be/Mampqi_BVZM?t=326 (05:26–07:26, 2m 00s)
+- **Animated video chapter (pt-BR):** https://youtu.be/Us7hVK9ckhk?t=326 (05:26–07:26, 2m 00s)
 - **Interactive web page:** https://tecnicas-visuais-jogos.vercel.app/livros/engine#matematica-3d
 
 ## Chapter summary
@@ -327,7 +327,7 @@ Transforming normals with a non-uniformly scaled model matrix (skews lighting), 
 - **Pages:** pp. 231-296
 - **Focus:** Core Optimization
 - **Skill:** `custom-memory-allocators` (https://tecnicas-visuais-jogos.vercel.app/skills/custom-memory-allocators/SKILL.md)
-- **Animated video chapter (pt-BR):** https://youtu.be/Mampqi_BVZM?t=446 (07:26–09:24, 1m 58s)
+- **Animated video chapter (pt-BR):** https://youtu.be/Us7hVK9ckhk?t=446 (07:26–09:24, 1m 58s)
 - **Interactive web page:** https://tecnicas-visuais-jogos.vercel.app/livros/engine#sistemas-memoria
 
 ## Chapter summary
@@ -408,7 +408,7 @@ Letting fragmented GPU mega-buffers retain 40%+ dead space without incremental c
 - **Pages:** pp. 297-338
 - **Focus:** Loading & Streaming
 - **Skill:** `resource-manager-asset-pipeline` (https://tecnicas-visuais-jogos.vercel.app/skills/resource-manager-asset-pipeline/SKILL.md)
-- **Animated video chapter (pt-BR):** https://youtu.be/Mampqi_BVZM?t=564 (09:24–11:16, 1m 52s)
+- **Animated video chapter (pt-BR):** https://youtu.be/Us7hVK9ckhk?t=564 (09:24–11:16, 1m 52s)
 - **Interactive web page:** https://tecnicas-visuais-jogos.vercel.app/livros/engine#recursos-streaming
 
 ## Chapter summary
@@ -473,7 +473,7 @@ Loading duplicate copies for lack of a registry, holding CPU TypedArrays alive a
 - **Pages:** pp. 339-380
 - **Focus:** Parallelism & Pacing
 - **Skill:** `job-system-multicore-loop` (https://tecnicas-visuais-jogos.vercel.app/skills/job-system-multicore-loop/SKILL.md)
-- **Animated video chapter (pt-BR):** https://youtu.be/Mampqi_BVZM?t=676 (11:16–13:08, 1m 52s)
+- **Animated video chapter (pt-BR):** https://youtu.be/Us7hVK9ckhk?t=676 (11:16–13:08, 1m 52s)
 - **Interactive web page:** https://tecnicas-visuais-jogos.vercel.app/livros/engine#loop-multiprocessamento
 
 ## Chapter summary
@@ -553,7 +553,7 @@ Storing accumulated time in `float32`, structured-cloning giant JS object graphs
 - **Pages:** pp. 381-410
 - **Focus:** Interaction
 - **Skill:** `hid-input-contexts-gestures` (https://tecnicas-visuais-jogos.vercel.app/skills/hid-input-contexts-gestures/SKILL.md)
-- **Animated video chapter (pt-BR):** https://youtu.be/Mampqi_BVZM?t=788 (13:08–15:01, 1m 53s)
+- **Animated video chapter (pt-BR):** https://youtu.be/Us7hVK9ckhk?t=788 (13:08–15:01, 1m 53s)
 - **Interactive web page:** https://tecnicas-visuais-jogos.vercel.app/livros/engine#entrada-hid
 
 ## Chapter summary
@@ -619,7 +619,7 @@ Hardcoding raw key codes inside camera/character logic, using axial dead zones, 
 - **Pages:** pp. 411-440
 - **Focus:** Observability
 - **Skill:** `in-game-debug-telemetry` (https://tecnicas-visuais-jogos.vercel.app/skills/in-game-debug-telemetry/SKILL.md)
-- **Animated video chapter (pt-BR):** https://youtu.be/Mampqi_BVZM?t=901 (15:01–16:52, 1m 51s)
+- **Animated video chapter (pt-BR):** https://youtu.be/Us7hVK9ckhk?t=901 (15:01–16:52, 1m 51s)
 - **Interactive web page:** https://tecnicas-visuais-jogos.vercel.app/livros/engine#depuracao-profiling
 
 ## Chapter summary
@@ -684,7 +684,7 @@ Formatting debug log strings even when logging is disabled, refreshing DOM overl
 - **Pages:** pp. 443-542
 - **Focus:** Graphics & Performance
 - **Skill:** `rendering-pipeline-culling-pbr` (https://tecnicas-visuais-jogos.vercel.app/skills/rendering-pipeline-culling-pbr/SKILL.md)
-- **Animated video chapter (pt-BR):** https://youtu.be/Mampqi_BVZM?t=1012 (16:52–18:59, 2m 07s)
+- **Animated video chapter (pt-BR):** https://youtu.be/Us7hVK9ckhk?t=1012 (16:52–18:59, 2m 07s)
 - **Interactive web page:** https://tecnicas-visuais-jogos.vercel.app/livros/engine#motor-renderizacao
 
 ## Chapter summary
@@ -781,7 +781,7 @@ Submitting 80-90% hidden street geometry without occlusion culling, creating 1 m
 - **Pages:** pp. 543-646
 - **Focus:** Motion
 - **Skill:** `skeletal-animation-blending` (https://tecnicas-visuais-jogos.vercel.app/skills/skeletal-animation-blending/SKILL.md)
-- **Animated video chapter (pt-BR):** https://youtu.be/Mampqi_BVZM?t=1139 (18:59–20:56, 1m 57s)
+- **Animated video chapter (pt-BR):** https://youtu.be/Us7hVK9ckhk?t=1139 (18:59–20:56, 1m 57s)
 - **Interactive web page:** https://tecnicas-visuais-jogos.vercel.app/livros/engine#sistema-animacao
 
 ## Chapter summary
@@ -870,7 +870,7 @@ Evaluating 60 Hz full skeletons off-screen, omitting `dot(q1,q2) < 0` in cross-f
 - **Pages:** pp. 647-742
 - **Focus:** Physics & Space
 - **Skill:** `collision-broadphase-physics` (https://tecnicas-visuais-jogos.vercel.app/skills/collision-broadphase-physics/SKILL.md)
-- **Animated video chapter (pt-BR):** https://youtu.be/Mampqi_BVZM?t=1256 (20:56–23:00, 2m 04s)
+- **Animated video chapter (pt-BR):** https://youtu.be/Us7hVK9ckhk?t=1256 (20:56–23:00, 2m 04s)
 - **Interactive web page:** https://tecnicas-visuais-jogos.vercel.app/livros/engine#colisao-fisica
 
 ## Chapter summary
@@ -960,7 +960,7 @@ Colliding against high-detail visual meshes (slow and snags players), using Expl
 - **Pages:** pp. 743-844
 - **Focus:** Audio
 - **Skill:** `3d-audio-dsp-mixer` (https://tecnicas-visuais-jogos.vercel.app/skills/3d-audio-dsp-mixer/SKILL.md)
-- **Animated video chapter (pt-BR):** https://youtu.be/Mampqi_BVZM?t=1380 (23:00–24:58, 1m 58s)
+- **Animated video chapter (pt-BR):** https://youtu.be/Us7hVK9ckhk?t=1380 (23:00–24:58, 1m 58s)
 - **Interactive web page:** https://tecnicas-visuais-jogos.vercel.app/livros/engine#sistema-audio
 
 ## Chapter summary
@@ -1046,7 +1046,7 @@ Firing dozens of identical voices in the same millisecond (clipping & comb filte
 - **Pages:** pp. 847-868
 - **Focus:** World Architecture
 - **Skill:** `world-chunks-data-driven` (https://tecnicas-visuais-jogos.vercel.app/skills/world-chunks-data-driven/SKILL.md)
-- **Animated video chapter (pt-BR):** https://youtu.be/Mampqi_BVZM?t=1498 (24:58–26:50, 1m 52s)
+- **Animated video chapter (pt-BR):** https://youtu.be/Us7hVK9ckhk?t=1498 (24:58–26:50, 1m 52s)
 - **Interactive web page:** https://tecnicas-visuais-jogos.vercel.app/livros/engine#anatomia-mundo
 
 ## Chapter summary
@@ -1112,7 +1112,7 @@ Keeping heavy authoring/generation metadata pinned in RAM during exploration (cl
 - **Pages:** pp. 869-978
 - **Focus:** Scale & Streaming
 - **Skill:** `world-streaming-handles-updates` (https://tecnicas-visuais-jogos.vercel.app/skills/world-streaming-handles-updates/SKILL.md)
-- **Animated video chapter (pt-BR):** https://youtu.be/Mampqi_BVZM?t=1610 (26:50–28:57, 2m 07s)
+- **Animated video chapter (pt-BR):** https://youtu.be/Us7hVK9ckhk?t=1610 (26:50–28:57, 2m 07s)
 - **Interactive web page:** https://tecnicas-visuais-jogos.vercel.app/livros/engine#gameplay-chunks
 
 ## Chapter summary
@@ -1210,7 +1210,7 @@ Uploading an entire chunk to the GPU in one frame (hitch), forgetting generation
 - **Pages:** pp. 981-986
 - **Focus:** System Overview
 - **Skill:** `camera-feel-multiplayer-loop` (https://tecnicas-visuais-jogos.vercel.app/skills/camera-feel-multiplayer-loop/SKILL.md)
-- **Animated video chapter (pt-BR):** https://youtu.be/Mampqi_BVZM?t=1737 (28:57–31:00, 2m 03s)
+- **Animated video chapter (pt-BR):** https://youtu.be/Us7hVK9ckhk?t=1737 (28:57–31:00, 2m 03s)
 - **Interactive web page:** https://tecnicas-visuais-jogos.vercel.app/livros/engine#alem-do-motor
 
 ## Chapter summary

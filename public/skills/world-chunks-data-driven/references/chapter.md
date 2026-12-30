@@ -5,7 +5,7 @@
 - **Pages:** pp. 847-868
 - **Focus:** World Architecture
 - **Skill:** `world-chunks-data-driven` (https://tecnicas-visuais-jogos.vercel.app/skills/world-chunks-data-driven/SKILL.md)
-- **Animated video chapter (pt-BR):** https://youtu.be/Mampqi_BVZM?t=1498 (24:58–26:50, 1m 52s)
+- **Animated video chapter (pt-BR):** https://youtu.be/Us7hVK9ckhk?t=1498 (24:58–26:50, 1m 52s)
 - **Interactive web page:** https://tecnicas-visuais-jogos.vercel.app/livros/engine#anatomia-mundo
 
 ## Chapter summary

@@ -5,7 +5,7 @@
 - **Pages:** pp. 3-62
 - **Focus:** System Overview
 - **Skill:** `runtime-engine-layers` (https://tecnicas-visuais-jogos.vercel.app/skills/runtime-engine-layers/SKILL.md)
-- **Animated video chapter (pt-BR):** https://youtu.be/Mampqi_BVZM (00:00–01:43, 1m 43s)
+- **Animated video chapter (pt-BR):** https://youtu.be/Us7hVK9ckhk (00:00–01:43, 1m 43s)
 - **Interactive web page:** https://tecnicas-visuais-jogos.vercel.app/livros/engine#arquitetura-runtime
 
 ## Chapter summary

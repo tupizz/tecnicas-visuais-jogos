@@ -1,8 +1,8 @@
 // Animated video chapter metadata for Game Engine Architecture, 2nd Ed. (Jason Gregory).
 // Full-book 31m 00s illustrated video published on YouTube with 16 chapter timestamps.
 export const GEA_VIDEO_COMPLETO = {
-  youtubeId: 'Mampqi_BVZM',
-  url: 'https://youtu.be/Mampqi_BVZM',
+  youtubeId: 'Us7hVK9ckhk',
+  url: 'https://youtu.be/Us7hVK9ckhk',
   tituloPt: 'Game Engine Architecture do Zero | Todos os 16 Capítulos Ilustrados (Jason Gregory)',
   tituloEn: 'Game Engine Architecture from scratch | All 16 illustrated chapters (Portuguese, pt-BR)',
   duracao: '31m 00s',

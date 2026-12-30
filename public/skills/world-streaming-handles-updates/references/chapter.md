@@ -5,7 +5,7 @@
 - **Pages:** pp. 869-978
 - **Focus:** Scale & Streaming
 - **Skill:** `world-streaming-handles-updates` (https://tecnicas-visuais-jogos.vercel.app/skills/world-streaming-handles-updates/SKILL.md)
-- **Animated video chapter (pt-BR):** https://youtu.be/Mampqi_BVZM?t=1610 (26:50–28:57, 2m 07s)
+- **Animated video chapter (pt-BR):** https://youtu.be/Us7hVK9ckhk?t=1610 (26:50–28:57, 2m 07s)
 - **Interactive web page:** https://tecnicas-visuais-jogos.vercel.app/livros/engine#gameplay-chunks
 
 ## Chapter summary

@@ -5,7 +5,7 @@
 - **Pages:** pp. 97-164
 - **Focus:** Core Optimization
 - **Skill:** `cpu-cache-memory-layout` (https://tecnicas-visuais-jogos.vercel.app/skills/cpu-cache-memory-layout/SKILL.md)
-- **Animated video chapter (pt-BR):** https://youtu.be/Mampqi_BVZM?t=211 (03:31–05:26, 1m 55s)
+- **Animated video chapter (pt-BR):** https://youtu.be/Us7hVK9ckhk?t=211 (03:31–05:26, 1m 55s)
 - **Interactive web page:** https://tecnicas-visuais-jogos.vercel.app/livros/engine#engenharia-cache
 
 ## Chapter summary

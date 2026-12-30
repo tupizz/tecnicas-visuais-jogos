@@ -5,7 +5,7 @@
 - **Pages:** pp. 981-986
 - **Focus:** System Overview
 - **Skill:** `camera-feel-multiplayer-loop` (https://tecnicas-visuais-jogos.vercel.app/skills/camera-feel-multiplayer-loop/SKILL.md)
-- **Animated video chapter (pt-BR):** https://youtu.be/Mampqi_BVZM?t=1737 (28:57–31:00, 2m 03s)
+- **Animated video chapter (pt-BR):** https://youtu.be/Us7hVK9ckhk?t=1737 (28:57–31:00, 2m 03s)
 - **Interactive web page:** https://tecnicas-visuais-jogos.vercel.app/livros/engine#alem-do-motor
 
 ## Chapter summary

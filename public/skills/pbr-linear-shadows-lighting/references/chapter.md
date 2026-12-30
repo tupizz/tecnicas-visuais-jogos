@@ -5,7 +5,7 @@
 - **Pages:** pp. 443-542
 - **Focus:** Graphics & Performance
 - **Skill:** `pbr-linear-shadows-lighting` (https://tecnicas-visuais-jogos.vercel.app/skills/pbr-linear-shadows-lighting/SKILL.md)
-- **Animated video chapter (pt-BR):** https://youtu.be/Mampqi_BVZM?t=1012 (16:52–18:59, 2m 07s)
+- **Animated video chapter (pt-BR):** https://youtu.be/Us7hVK9ckhk?t=1012 (16:52–18:59, 2m 07s)
 - **Interactive web page:** https://tecnicas-visuais-jogos.vercel.app/livros/engine#motor-renderizacao
 
 ## Chapter summary
