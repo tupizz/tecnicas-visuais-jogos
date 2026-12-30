@@ -5,6 +5,7 @@
 - **Pages:** pp. 117-132
 - **Focus:** Sequencing & Render
 - **Skill:** `double-buffer-atomic-swap` (https://tecnicas-visuais-jogos.vercel.app/skills/double-buffer-atomic-swap/SKILL.md)
+- **Animated video chapter (pt-BR):** https://youtu.be/VLsxTAzx-JA?t=992 (16:32–18:40, 2m 08s)
 - **Interactive web page:** https://tecnicas-visuais-jogos.vercel.app/livros/padroes#double-buffer
 
 ## Core intent

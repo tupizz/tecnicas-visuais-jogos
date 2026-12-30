@@ -5,6 +5,7 @@
 - **Pages:** pp. 311-324
 - **Focus:** Core Optimization
 - **Skill:** `object-pool-zero-alloc` (https://tecnicas-visuais-jogos.vercel.app/skills/object-pool-zero-alloc/SKILL.md)
+- **Animated video chapter (pt-BR):** https://youtu.be/VLsxTAzx-JA?t=2344 (39:04–41:03, 1m 59s)
 - **Interactive web page:** https://tecnicas-visuais-jogos.vercel.app/livros/padroes#object-pool
 
 ## Core intent

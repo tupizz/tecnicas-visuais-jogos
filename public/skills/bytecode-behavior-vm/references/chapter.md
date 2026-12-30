@@ -5,6 +5,7 @@
 - **Pages:** pp. 164-188
 - **Focus:** Executable Data
 - **Skill:** `bytecode-behavior-vm` (https://tecnicas-visuais-jogos.vercel.app/skills/bytecode-behavior-vm/SKILL.md)
+- **Animated video chapter (pt-BR):** https://youtu.be/VLsxTAzx-JA?t=1367 (22:47–24:52, 2m 05s)
 - **Interactive web page:** https://tecnicas-visuais-jogos.vercel.app/livros/padroes#bytecode
 
 ## Core intent

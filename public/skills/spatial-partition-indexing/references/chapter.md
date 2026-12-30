@@ -5,6 +5,7 @@
 - **Pages:** pp. 325-341
 - **Focus:** Core Optimization
 - **Skill:** `spatial-partition-indexing` (https://tecnicas-visuais-jogos.vercel.app/skills/spatial-partition-indexing/SKILL.md)
+- **Animated video chapter (pt-BR):** https://youtu.be/VLsxTAzx-JA?t=2463 (41:03–43:08, 2m 05s)
 - **Interactive web page:** https://tecnicas-visuais-jogos.vercel.app/livros/padroes#spatial-partition
 
 ## Core intent

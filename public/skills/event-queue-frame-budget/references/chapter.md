@@ -5,6 +5,7 @@
 - **Pages:** pp. 240-258
 - **Focus:** Async & Budgets
 - **Skill:** `event-queue-frame-budget` (https://tecnicas-visuais-jogos.vercel.app/skills/event-queue-frame-budget/SKILL.md)
+- **Animated video chapter (pt-BR):** https://youtu.be/VLsxTAzx-JA?t=1863 (31:03–33:02, 1m 59s)
 - **Interactive web page:** https://tecnicas-visuais-jogos.vercel.app/livros/padroes#event-queue
 
 ## Core intent

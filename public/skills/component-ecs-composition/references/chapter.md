@@ -5,6 +5,7 @@
 - **Pages:** pp. 219-239
 - **Focus:** Decoupling
 - **Skill:** `component-ecs-composition` (https://tecnicas-visuais-jogos.vercel.app/skills/component-ecs-composition/SKILL.md)
+- **Animated video chapter (pt-BR):** https://youtu.be/VLsxTAzx-JA?t=1741 (29:01–31:03, 2m 02s)
 - **Interactive web page:** https://tecnicas-visuais-jogos.vercel.app/livros/padroes#component
 
 ## Core intent

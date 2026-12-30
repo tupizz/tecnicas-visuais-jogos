@@ -710,7 +710,58 @@ dialog.paleta-dialog::backdrop{background:rgba(4,9,9,.72);backdrop-filter:blur(5
   .livro-heroi .capa-hero{max-width:100%}
   .cap-cena{grid-template-columns:1fr;gap:10px}
 }
+
+/* Illustrated YouTube chapter video blocks */
+.chip-yt{
+  background:var(--tint,var(--secondary));
+  border:1px solid var(--tint-border,var(--border));
+  color:var(--link);font-weight:600;
+}
+.livro-video-completo{
+  margin:14px 0 22px;padding:12px 16px;
+  border:1px solid var(--border);border-radius:12px;background:var(--panel,var(--secondary));
+}
+.livro-video-completo summary{
+  cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;
+  font-size:15px;line-height:1.4;
+}
+.livro-video-completo summary::-webkit-details-marker{display:none}
+.livro-video-completo summary strong{color:var(--link)}
+.livro-video-completo summary .mu{font-size:13.5px}
+.livro-video-completo .cap-video-full{margin:14px 0 2px;border:0;padding:0;background:transparent}
+.cap-video{
+  margin:18px 0 22px;padding:12px;border:1px solid var(--border);border-radius:12px;
+  background:var(--panel,var(--secondary));
+}
+.cap-video-bar{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;
+  margin-bottom:10px;font:12.5px/1.35 var(--mono);color:var(--muted-foreground);
+}
+.cap-video-tag{display:inline-flex;align-items:center;gap:7px;font-weight:600;color:var(--foreground)}
+.cap-vid-dot{width:8px;height:8px;border-radius:50%;background:#ef4444;flex:none}
+.cap-video-meta a{color:var(--link);font-weight:600;text-decoration:none}
+.cap-video-meta a:hover{text-decoration:underline}
+.cap-vid-btn,.cap-vid-frame{
+  position:relative;display:block;width:100%;aspect-ratio:16/9;border-radius:9px;
+  overflow:hidden;border:1px solid var(--border);background:#111;padding:0;
+}
+.cap-vid-btn{cursor:pointer}
+.cap-vid-btn img,.cap-vid-frame iframe{
+  position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover;display:block;
+}
+.cap-vid-btn img{transition:transform 260ms var(--ease,ease),filter 260ms var(--ease,ease)}
+.cap-vid-btn:hover img{transform:scale(1.018);filter:brightness(.94)}
+.cap-vid-play{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  display:inline-flex;align-items:center;gap:9px;padding:11px 20px;border-radius:999px;
+  background:rgba(20,22,26,.88);color:#fff;font:600 14.5px/1 var(--font-sans,system-ui,sans-serif);
+  box-shadow:0 8px 24px rgba(0,0,0,.35);backdrop-filter:blur(6px);
+  transition:background 160ms ease,transform 160ms ease;
+}
+.cap-vid-btn:hover .cap-vid-play{background:#dc2626;transform:translate(-50%,-50%) scale(1.04)}
+.cap-vid-btn:focus-visible{outline:3px solid var(--ring);outline-offset:2px}
 @media(prefers-reduced-motion:reduce){
   .anim-flow,.anim-float-slow,.anim-float-mid,.anim-float-rev,.anim-pulse,.anim-pulse-delay,.anim-spin-slow,.anim-spin-rev,.anim-bounce-arc,.anim-bar-1,.anim-bar-2,.anim-bar-3,.diag-ponto{animation:none!important}
   .capa-brilho{display:none}
+  .cap-vid-btn img,.cap-vid-play{transition:none!important}
 }

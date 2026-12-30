@@ -16,6 +16,7 @@ import { marca } from './navegacao.js';
 import { diagramaLivro } from './livros-diagramas.js';
 import { capaLivro, emblemaCapitulo, graficoBibliotecaLivros, iconeExplicacao } from './livros-capas.js';
 import { SKILL_BY_CHAPTER, SKILLS_BY_CHAPTER, SKILLS_DADOS } from './skills-dados.js';
+import { GPP_VIDEO_COMPLETO, GPP_VIDEOS, gppWatchUrl } from './livros-padroes-videos.js';
 
 const URL_BASE = 'https://tecnicas-visuais-jogos.vercel.app';
 const TERMOS_MAP = Object.fromEntries(termos.map(t => [t.id, t]));
@@ -430,7 +431,7 @@ export function paginaLivros(estilo) {
   <div class="livros-grade livros-grade-3 livros-destaque">
     <a class="livro-cartao com-capa" href="/livros/padroes">
       ${capaLivro('padroes', isPt())}
-      <span class="livro-tag">${l(`Book 1 · ${PADROES.length} chapters · 19 patterns`, `Livro 1 · ${PADROES.length} capítulos · 19 padrões`)}</span>
+      <span class="livro-tag">${l(`Book 1 · ${PADROES.length} chapters · 20 videos`, `Livro 1 · ${PADROES.length} capítulos · 20 vídeos`)}</span>
       <strong>${LIVRO_PADROES.titulo}</strong>
       <span class="mu">${LIVRO_PADROES.autor} · ${LIVRO_PADROES.edicao}</span>
       <span class="livro-cta">${l('Open all 20 chapters →', 'Abrir todos os 20 capítulos →')}</span>
@@ -564,6 +565,26 @@ export function paginaLivros(estilo) {
 
 // 2. Game Programming Patterns reader (/livros/padroes and /pt/livros/padroes)
 export function paginaPadroes(estilo) {
+  const blocoVideoCap = p => {
+    const v = GPP_VIDEOS[p.id];
+    if (!v) return '';
+    const watch = gppWatchUrl(p.id);
+    const label = l(
+      `Play animated chapter ${p.num}: ${p.pt} (${v.dur}, Portuguese narration)`,
+      `Assistir aula animada do Cap. ${p.num}: ${p.pt} (${v.dur})`
+    );
+    return `<figure class="cap-video">
+      <div class="cap-video-bar">
+        <span class="cap-video-tag"><span class="cap-vid-dot" aria-hidden="true"></span>${l('Animated chapter video (pt-BR)', 'Aula animada do capítulo')}</span>
+        <span class="cap-video-meta">${v.ts}–${v.endTs} · ${v.dur} · <a href="${watch}" target="_blank" rel="noopener">YouTube ↗</a></span>
+      </div>
+      <button class="cap-vid-btn" type="button" data-yt-id="${GPP_VIDEO_COMPLETO.youtubeId}" data-yt-start="${v.start}" data-yt-end="${v.end}" aria-label="${esc(label)}">
+        <img src="${v.poster}" width="800" height="450" loading="lazy" alt="${esc(label)}">
+        <span class="cap-vid-play" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v14l11-7-11-7z"/></svg><span>${l('Watch chapter', 'Assistir capítulo')} · ${v.dur}</span></span>
+      </button>
+    </figure>`;
+  };
+
   const bloco = p => `<details id="${p.id}" data-parte="${p.parte}" data-chaves="${esc([p.pt, p.en, p.foco, p.intencao, p.busca, PARTES_PADROES[p.parte]].join(' '))}">
     <summary><strong>${capPref} ${p.num} · ${p.pt}</strong> <span>${p.en} · ${p.paginas}</span></summary>
     <div class="conceito livro-conceito">
@@ -571,6 +592,7 @@ export function paginaPadroes(estilo) {
       <p class="livro-meta"><span class="pe g">${PARTES_PADROES[p.parte]}</span> <span class="pe">${p.foco}</span> <span class="mu">${p.paginas}</span></p>
       ${skillBar('padroes', p.id)}
       <p class="intencao">${fmt(p.intencao)}</p>
+      ${blocoVideoCap(p)}
       <h3>${iconeExplicacao('diagrama')} ${l('Interactive visual architecture chart', 'Diagrama visual interativo da arquitetura')}</h3>
       ${diagramaLivro(p.id, isPt())}
       <h3>${l('How it works in practice', 'Como funciona na prática')}</h3>
@@ -607,16 +629,26 @@ export function paginaPadroes(estilo) {
   <header class="livro-heroi">
     ${capaLivro('padroes', isPt(), true)}
     <div class="livro-heroi-info">
-      <div class="livro-meta"><span class="pe g">${PADROES.length} ${l('chapters', 'capítulos')}</span> <span class="pe">${gppSkillsCount} Agent Skills</span> <span class="pe">4 ${l('matrices', 'tabelas')}</span></div>
+      <div class="livro-meta"><span class="pe g">${PADROES.length} ${l('chapters', 'capítulos')}</span> <span class="pe">▶ 20 ${l('videos · 43 min', 'vídeos · 43 min')}</span> <span class="pe">${gppSkillsCount} Agent Skills</span> <span class="pe">4 ${l('matrices', 'tabelas')}</span></div>
       <h1>${LIVRO_PADROES.titulo}</h1>
       <p class="mu">${LIVRO_PADROES.autor} · ${LIVRO_PADROES.edicao}</p>
       <div class="livro-heroi-acoes">
+        <a class="chip chip-yt" href="${GPP_VIDEO_COMPLETO.url}" target="_blank" rel="noopener">▶ ${l('Full book video on YouTube (43m) ↗', 'Livro completo no YouTube (43 min) ↗')}</a>
         <a class="chip" href="/livros/padroes.md" data-raw>${l('Raw Markdown (.md)', 'Markdown puro (.md)')}</a>
         <a class="chip" href="/skills#livro=padroes">${l('Browse 20 Agent Skills →', 'Ver 20 Agent Skills →')}</a>
         <a class="chip" href="${LIVRO_PADROES.url}" target="_blank" rel="noopener">${l('Original web book ↗', 'Versão web original ↗')}</a>
       </div>
     </div>
   </header>
+  <details class="livro-video-completo">
+    <summary><strong>▶ ${l('Watch the full illustrated book (all 20 chapters · 43m 08s · pt-BR)', 'Assistir ao livro completo ilustrado (todos os 20 capítulos · 43m 08s)')}</strong> <span class="mu">${l('Or open any chapter below to jump straight to its segment', 'Ou abra qualquer capítulo abaixo para assistir ao trecho exato')}</span></summary>
+    <figure class="cap-video cap-video-full">
+      <button class="cap-vid-btn" type="button" data-yt-id="${GPP_VIDEO_COMPLETO.youtubeId}" data-yt-start="0" aria-label="${esc(l(GPP_VIDEO_COMPLETO.tituloEn, GPP_VIDEO_COMPLETO.tituloPt))}">
+        <img src="${GPP_VIDEO_COMPLETO.poster}" width="960" height="540" loading="lazy" alt="${esc(l(GPP_VIDEO_COMPLETO.tituloEn, GPP_VIDEO_COMPLETO.tituloPt))}">
+        <span class="cap-vid-play" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v14l11-7-11-7z"/></svg><span>${l('Play full book', 'Reproduzir livro completo')} · ${GPP_VIDEO_COMPLETO.duracao}</span></span>
+      </button>
+    </figure>
+  </details>
   <div class="filtros livros-leitor-filtros">
     ${campoBusca(l('Pattern, symptom or term (e.g. cache, pool, dirty flag, quadtree, FSM)', 'Padrão, sintoma ou termo (ex.: cache, pool, dirty flag, quadtree, FSM)'))}
     <select disabled id="parte" aria-label="${l('Book part', 'Parte do livro')}">

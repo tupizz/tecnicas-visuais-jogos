@@ -5,6 +5,7 @@
 - **Pages:** pp. 97-116
 - **Focus:** Control Flow
 - **Skill:** `state-machines-hfsm` (https://tecnicas-visuais-jogos.vercel.app/skills/state-machines-hfsm/SKILL.md)
+- **Animated video chapter (pt-BR):** https://youtu.be/VLsxTAzx-JA?t=864 (14:24–16:32, 2m 08s)
 - **Interactive web page:** https://tecnicas-visuais-jogos.vercel.app/livros/padroes#state
 
 ## Core intent

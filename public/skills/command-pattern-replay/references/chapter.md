@@ -5,6 +5,7 @@
 - **Pages:** pp. 28-39
 - **Focus:** Decoupling
 - **Skill:** `command-pattern-replay` (https://tecnicas-visuais-jogos.vercel.app/skills/command-pattern-replay/SKILL.md)
+- **Animated video chapter (pt-BR):** https://youtu.be/VLsxTAzx-JA?t=241 (04:01–06:21, 2m 20s)
 - **Interactive web page:** https://tecnicas-visuais-jogos.vercel.app/livros/padroes#command
 
 ## Core intent

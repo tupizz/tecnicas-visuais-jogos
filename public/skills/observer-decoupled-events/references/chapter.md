@@ -5,6 +5,7 @@
 - **Pages:** pp. 50-66
 - **Focus:** Decoupling
 - **Skill:** `observer-decoupled-events` (https://tecnicas-visuais-jogos.vercel.app/skills/observer-decoupled-events/SKILL.md)
+- **Animated video chapter (pt-BR):** https://youtu.be/VLsxTAzx-JA?t=506 (08:26–10:27, 2m 01s)
 - **Interactive web page:** https://tecnicas-visuais-jogos.vercel.app/livros/padroes#observer
 
 ## Core intent

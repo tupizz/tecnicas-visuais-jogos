@@ -5,6 +5,7 @@
 - **Pages:** pp. 296-310
 - **Focus:** Core Optimization
 - **Skill:** `dirty-flag-lazy-eval` (https://tecnicas-visuais-jogos.vercel.app/skills/dirty-flag-lazy-eval/SKILL.md)
+- **Animated video chapter (pt-BR):** https://youtu.be/VLsxTAzx-JA?t=2224 (37:04–39:04, 2m 00s)
 - **Interactive web page:** https://tecnicas-visuais-jogos.vercel.app/livros/padroes#dirty-flag
 
 ## Core intent

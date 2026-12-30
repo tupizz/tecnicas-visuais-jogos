@@ -5,6 +5,7 @@
 - **Pages:** pp. 17-27
 - **Focus:** Foundation
 - **Skill:** `game-architecture-tradeoffs` (https://tecnicas-visuais-jogos.vercel.app/skills/game-architecture-tradeoffs/SKILL.md)
+- **Animated video chapter (pt-BR):** https://youtu.be/VLsxTAzx-JA (00:00–04:01, 4m 01s)
 - **Interactive web page:** https://tecnicas-visuais-jogos.vercel.app/livros/padroes#arquitetura-performance
 
 ## Core intent

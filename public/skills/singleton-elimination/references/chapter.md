@@ -5,6 +5,7 @@
 - **Pages:** pp. 82-96
 - **Focus:** Anti-Pattern
 - **Skill:** `singleton-elimination` (https://tecnicas-visuais-jogos.vercel.app/skills/singleton-elimination/SKILL.md)
+- **Animated video chapter (pt-BR):** https://youtu.be/VLsxTAzx-JA?t=746 (12:26–14:24, 1m 58s)
 - **Interactive web page:** https://tecnicas-visuais-jogos.vercel.app/livros/padroes#singleton
 
 ## Core intent

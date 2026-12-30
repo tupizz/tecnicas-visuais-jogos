@@ -2,6 +2,27 @@
 // chapter vignettes and Replay/Pause diagram controls. Respects prefers-reduced-motion.
 const pt = document.documentElement.lang === 'pt-BR';
 const l = (en, br) => (pt ? br : en);
+
+// Lazy click-to-play YouTube chapter embeds (zero iframe overhead until clicked)
+document.addEventListener('click', e => {
+  const btn = e.target.closest('.cap-vid-btn');
+  if (!btn) return;
+  const id = btn.dataset.ytId;
+  if (!id) return;
+  const params = new URLSearchParams({ autoplay: '1', rel: '0' });
+  if (btn.dataset.ytStart) params.set('start', btn.dataset.ytStart);
+  if (btn.dataset.ytEnd) params.set('end', btn.dataset.ytEnd);
+  const wrap = document.createElement('div');
+  wrap.className = 'cap-vid-frame';
+  const iframe = document.createElement('iframe');
+  iframe.src = `https://www.youtube-nocookie.com/embed/${id}?${params.toString()}`;
+  iframe.title = btn.getAttribute('aria-label') || l('Chapter video', 'Vídeo do capítulo');
+  iframe.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+  iframe.allowFullscreen = true;
+  wrap.append(iframe);
+  btn.replaceWith(wrap);
+});
+
 const reduzido = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const alvos = [...document.querySelectorAll('.diagrama-svg, .grafico-hub, .cap-cena, .livro-heroi')];
 

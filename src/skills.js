@@ -16,6 +16,7 @@ import { marca } from './navegacao.js';
 import { diagramaLivro } from './livros-diagramas.js';
 import { capaLivro, emblemaCapitulo, iconeExplicacao } from './livros-capas.js';
 import { DOMINIOS_SKILLS, SKILLS_DADOS, SKILLS_MAP } from './skills-dados.js';
+import { GPP_VIDEOS, gppWatchUrl } from './livros-padroes-videos.js';
 import { renderOrcamentoMarkdown } from './orcamento.js';
 
 const URL_BASE = 'https://tecnicas-visuais-jogos.vercel.app';
@@ -144,6 +145,7 @@ export function renderSkillMarkdown(skill, enBooks, enIds, enTermosMap) {
 // Render any chapter (GPP or structured book) to clean Markdown (used for both references/chapter.md and /livros/<book>.md).
 export function renderChapterMarkdown(bk, ch, skill = null) {
   const partName = bk.partes[ch.parte];
+  const gppVid = bk.isGpp ? GPP_VIDEOS[ch.id] : null;
   const out = [
     `# Ch. ${ch.num}: ${ch.pt}`,
     '',
@@ -152,6 +154,7 @@ export function renderChapterMarkdown(bk, ch, skill = null) {
     `- **Pages:** ${ch.paginas}`,
     `- **Focus:** ${ch.foco}`,
     ...(skill ? [`- **Skill:** \`${skill.name}\` (${URL_BASE}/skills/${skill.name}/SKILL.md)`] : []),
+    ...(gppVid ? [`- **Animated video chapter (pt-BR):** ${gppWatchUrl(ch.id)} (${gppVid.ts}–${gppVid.endTs}, ${gppVid.dur})`] : []),
     `- **Interactive web page:** ${URL_BASE}${bk.route}#${ch.id}`,
     '',
   ];

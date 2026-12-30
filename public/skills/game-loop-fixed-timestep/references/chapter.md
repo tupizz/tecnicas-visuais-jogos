@@ -5,6 +5,7 @@
 - **Pages:** pp. 133-147
 - **Focus:** Time & Pacing
 - **Skill:** `game-loop-fixed-timestep` (https://tecnicas-visuais-jogos.vercel.app/skills/game-loop-fixed-timestep/SKILL.md)
+- **Animated video chapter (pt-BR):** https://youtu.be/VLsxTAzx-JA?t=1120 (18:40–20:48, 2m 08s)
 - **Interactive web page:** https://tecnicas-visuais-jogos.vercel.app/livros/padroes#game-loop
 
 ## Core intent

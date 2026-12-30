@@ -5,6 +5,7 @@
 - **Pages:** pp. 189-201
 - **Focus:** Behavior
 - **Skill:** `subclass-sandbox-dsl` (https://tecnicas-visuais-jogos.vercel.app/skills/subclass-sandbox-dsl/SKILL.md)
+- **Animated video chapter (pt-BR):** https://youtu.be/VLsxTAzx-JA?t=1492 (24:52–26:56, 2m 04s)
 - **Interactive web page:** https://tecnicas-visuais-jogos.vercel.app/livros/padroes#subclass-sandbox
 
 ## Core intent

@@ -5,6 +5,7 @@
 - **Pages:** pp. 202-218
 - **Focus:** Data-Driven
 - **Skill:** `type-object-archetypes` (https://tecnicas-visuais-jogos.vercel.app/skills/type-object-archetypes/SKILL.md)
+- **Animated video chapter (pt-BR):** https://youtu.be/VLsxTAzx-JA?t=1616 (26:56–29:01, 2m 05s)
 - **Interactive web page:** https://tecnicas-visuais-jogos.vercel.app/livros/padroes#type-object
 
 ## Core intent

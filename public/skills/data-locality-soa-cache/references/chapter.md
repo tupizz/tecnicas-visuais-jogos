@@ -5,6 +5,7 @@
 - **Pages:** pp. 274-295
 - **Focus:** Core Optimization
 - **Skill:** `data-locality-soa-cache` (https://tecnicas-visuais-jogos.vercel.app/skills/data-locality-soa-cache/SKILL.md)
+- **Animated video chapter (pt-BR):** https://youtu.be/VLsxTAzx-JA?t=2100 (35:00–37:04, 2m 04s)
 - **Interactive web page:** https://tecnicas-visuais-jogos.vercel.app/livros/padroes#data-locality
 
 ## Core intent

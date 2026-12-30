@@ -20,6 +20,7 @@
 - **Pages:** pp. 17-27
 - **Focus:** Foundation
 - **Skill:** `game-architecture-tradeoffs` (https://tecnicas-visuais-jogos.vercel.app/skills/game-architecture-tradeoffs/SKILL.md)
+- **Animated video chapter (pt-BR):** https://youtu.be/VLsxTAzx-JA (00:00–04:01, 4m 01s)
 - **Interactive web page:** https://tecnicas-visuais-jogos.vercel.app/livros/padroes#arquitetura-performance
 
 ## Core intent
@@ -82,6 +83,7 @@ Label experiments clearly as disposable; once the mechanic proves fun, establish
 - **Pages:** pp. 28-39
 - **Focus:** Decoupling
 - **Skill:** `command-pattern-replay` (https://tecnicas-visuais-jogos.vercel.app/skills/command-pattern-replay/SKILL.md)
+- **Animated video chapter (pt-BR):** https://youtu.be/VLsxTAzx-JA?t=241 (04:01–06:21, 2m 20s)
 - **Interactive web page:** https://tecnicas-visuais-jogos.vercel.app/livros/padroes#command
 
 ## Core intent
@@ -147,6 +149,7 @@ Cap undo history in a fixed ring buffer (e.g. last 128 commands) or recycle comm
 - **Pages:** pp. 40-49
 - **Focus:** Memory & GPU
 - **Skill:** `flyweight-shared-state` (https://tecnicas-visuais-jogos.vercel.app/skills/flyweight-shared-state/SKILL.md)
+- **Animated video chapter (pt-BR):** https://youtu.be/VLsxTAzx-JA?t=381 (06:21–08:26, 2m 05s)
 - **Interactive web page:** https://tecnicas-visuais-jogos.vercel.app/livros/padroes#flyweight
 
 ## Core intent
@@ -211,6 +214,7 @@ Because there are very few intrinsic descriptors (e.g. 4 terrain kinds), they re
 - **Pages:** pp. 50-66
 - **Focus:** Decoupling
 - **Skill:** `observer-decoupled-events` (https://tecnicas-visuais-jogos.vercel.app/skills/observer-decoupled-events/SKILL.md)
+- **Animated video chapter (pt-BR):** https://youtu.be/VLsxTAzx-JA?t=506 (08:26–10:27, 2m 01s)
 - **Interactive web page:** https://tecnicas-visuais-jogos.vercel.app/livros/padroes#observer
 
 ## Core intent
@@ -272,6 +276,7 @@ Observer executes inline (zero latency, risks stalling or re-entrancy); switch t
 - **Pages:** pp. 67-81
 - **Focus:** Data Modeling
 - **Skill:** `prototype-data-templates` (https://tecnicas-visuais-jogos.vercel.app/skills/prototype-data-templates/SKILL.md)
+- **Animated video chapter (pt-BR):** https://youtu.be/VLsxTAzx-JA?t=627 (10:27–12:26, 1m 59s)
 - **Interactive web page:** https://tecnicas-visuais-jogos.vercel.app/livros/padroes#prototype
 
 ## Core intent
@@ -336,6 +341,7 @@ Live delegation propagates edits instantly inside editors; copy-on-load avoids w
 - **Pages:** pp. 82-96
 - **Focus:** Anti-Pattern
 - **Skill:** `singleton-elimination` (https://tecnicas-visuais-jogos.vercel.app/skills/singleton-elimination/SKILL.md)
+- **Animated video chapter (pt-BR):** https://youtu.be/VLsxTAzx-JA?t=746 (12:26–14:24, 1m 58s)
 - **Interactive web page:** https://tecnicas-visuais-jogos.vercel.app/livros/padroes#singleton
 
 ## Core intent
@@ -401,6 +407,7 @@ Top-level `const cache = new Map()` acts as an invisible Singleton: after WebGL 
 - **Pages:** pp. 97-116
 - **Focus:** Control Flow
 - **Skill:** `state-machines-hfsm` (https://tecnicas-visuais-jogos.vercel.app/skills/state-machines-hfsm/SKILL.md)
+- **Animated video chapter (pt-BR):** https://youtu.be/VLsxTAzx-JA?t=864 (14:24–16:32, 2m 08s)
 - **Interactive web page:** https://tecnicas-visuais-jogos.vercel.app/livros/padroes#state
 
 ## Core intent
@@ -477,6 +484,7 @@ Always inside `onEnter()` / `onExit()` on the state itself so no transition can 
 - **Pages:** pp. 117-132
 - **Focus:** Sequencing & Render
 - **Skill:** `double-buffer-atomic-swap` (https://tecnicas-visuais-jogos.vercel.app/skills/double-buffer-atomic-swap/SKILL.md)
+- **Animated video chapter (pt-BR):** https://youtu.be/VLsxTAzx-JA?t=992 (16:32–18:40, 2m 08s)
 - **Interactive web page:** https://tecnicas-visuais-jogos.vercel.app/livros/padroes#double-buffer
 
 ## Core intent
@@ -542,6 +550,7 @@ On high-DPR phones, size auxiliary ping-pong targets at half resolution or updat
 - **Pages:** pp. 133-147
 - **Focus:** Time & Pacing
 - **Skill:** `game-loop-fixed-timestep` (https://tecnicas-visuais-jogos.vercel.app/skills/game-loop-fixed-timestep/SKILL.md)
+- **Animated video chapter (pt-BR):** https://youtu.be/VLsxTAzx-JA?t=1120 (18:40–20:48, 2m 08s)
 - **Interactive web page:** https://tecnicas-visuais-jogos.vercel.app/livros/padroes#game-loop
 
 ## Core intent
@@ -619,6 +628,7 @@ Cap max simulation sub-steps per frame (e.g. 4-5) and profile any update that ex
 - **Pages:** pp. 148-163
 - **Focus:** Simulation
 - **Skill:** `update-method-batched` (https://tecnicas-visuais-jogos.vercel.app/skills/update-method-batched/SKILL.md)
+- **Animated video chapter (pt-BR):** https://youtu.be/VLsxTAzx-JA?t=1248 (20:48–22:47, 1m 59s)
 - **Interactive web page:** https://tecnicas-visuais-jogos.vercel.app/livros/padroes#update-method
 
 ## Core intent
@@ -681,6 +691,7 @@ Snapshot `initialCount` before iterating and queue removals until the end of the
 - **Pages:** pp. 164-188
 - **Focus:** Executable Data
 - **Skill:** `bytecode-behavior-vm` (https://tecnicas-visuais-jogos.vercel.app/skills/bytecode-behavior-vm/SKILL.md)
+- **Animated video chapter (pt-BR):** https://youtu.be/VLsxTAzx-JA?t=1367 (22:47–24:52, 2m 05s)
 - **Interactive web page:** https://tecnicas-visuais-jogos.vercel.app/livros/padroes#bytecode
 
 ## Core intent
@@ -747,6 +758,7 @@ Build a small visual node graph or text compiler that catches syntax and type er
 - **Pages:** pp. 189-201
 - **Focus:** Behavior
 - **Skill:** `subclass-sandbox-dsl` (https://tecnicas-visuais-jogos.vercel.app/skills/subclass-sandbox-dsl/SKILL.md)
+- **Animated video chapter (pt-BR):** https://youtu.be/VLsxTAzx-JA?t=1492 (24:52–26:56, 2m 04s)
 - **Interactive web page:** https://tecnicas-visuais-jogos.vercel.app/livros/padroes#subclass-sandbox
 
 ## Core intent
@@ -805,6 +817,7 @@ Nystrom compares 4 options: (1) constructor pass-through (painful in subclasses)
 - **Pages:** pp. 202-218
 - **Focus:** Data-Driven
 - **Skill:** `type-object-archetypes` (https://tecnicas-visuais-jogos.vercel.app/skills/type-object-archetypes/SKILL.md)
+- **Animated video chapter (pt-BR):** https://youtu.be/VLsxTAzx-JA?t=1616 (26:56–29:01, 2m 05s)
 - **Interactive web page:** https://tecnicas-visuais-jogos.vercel.app/livros/padroes#type-object
 
 ## Core intent
@@ -870,6 +883,7 @@ Copy-down on load gives `O(1)` reads with zero pointer hops; dynamic delegation 
 - **Pages:** pp. 219-239
 - **Focus:** Decoupling
 - **Skill:** `component-ecs-composition` (https://tecnicas-visuais-jogos.vercel.app/skills/component-ecs-composition/SKILL.md)
+- **Animated video chapter (pt-BR):** https://youtu.be/VLsxTAzx-JA?t=1741 (29:01–31:03, 2m 02s)
 - **Interactive web page:** https://tecnicas-visuais-jogos.vercel.app/livros/padroes#component
 
 ## Core intent
@@ -933,6 +947,7 @@ In contiguous per-type pools (Data Locality / Property-Centric) rather than scat
 - **Pages:** pp. 240-258
 - **Focus:** Async & Budgets
 - **Skill:** `event-queue-frame-budget` (https://tecnicas-visuais-jogos.vercel.app/skills/event-queue-frame-budget/SKILL.md)
+- **Animated video chapter (pt-BR):** https://youtu.be/VLsxTAzx-JA?t=1863 (31:03–33:02, 1m 59s)
 - **Interactive web page:** https://tecnicas-visuais-jogos.vercel.app/livros/padroes#event-queue
 
 ## Core intent
@@ -1008,6 +1023,7 @@ Copy small structs by value directly inside the ring buffer (best cache, zero he
 - **Pages:** pp. 259-273
 - **Focus:** Decoupling
 - **Skill:** `service-locator-testability` (https://tecnicas-visuais-jogos.vercel.app/skills/service-locator-testability/SKILL.md)
+- **Animated video chapter (pt-BR):** https://youtu.be/VLsxTAzx-JA?t=1982 (33:02–35:00, 1m 58s)
 - **Interactive web page:** https://tecnicas-visuais-jogos.vercel.app/livros/padroes#service-locator
 
 ## Core intent
@@ -1069,6 +1085,7 @@ Global access is convenient but widens coupling; restricting lookup to a subsyst
 - **Pages:** pp. 274-295
 - **Focus:** Core Optimization
 - **Skill:** `data-locality-soa-cache` (https://tecnicas-visuais-jogos.vercel.app/skills/data-locality-soa-cache/SKILL.md)
+- **Animated video chapter (pt-BR):** https://youtu.be/VLsxTAzx-JA?t=2100 (35:00–37:04, 2m 04s)
 - **Interactive web page:** https://tecnicas-visuais-jogos.vercel.app/livros/padroes#data-locality
 
 ## Core intent
@@ -1139,6 +1156,7 @@ Replacing thousands of small JS objects and tiny `Float32Array`s with a few flat
 - **Pages:** pp. 296-310
 - **Focus:** Core Optimization
 - **Skill:** `dirty-flag-lazy-eval` (https://tecnicas-visuais-jogos.vercel.app/skills/dirty-flag-lazy-eval/SKILL.md)
+- **Animated video chapter (pt-BR):** https://youtu.be/VLsxTAzx-JA?t=2224 (37:04–39:04, 2m 00s)
 - **Interactive web page:** https://tecnicas-visuais-jogos.vercel.app/livros/padroes#dirty-flag
 
 ## Core intent
@@ -1202,6 +1220,7 @@ An integer `version++` shines when multiple independent readers (e.g. main camer
 - **Pages:** pp. 311-324
 - **Focus:** Core Optimization
 - **Skill:** `object-pool-zero-alloc` (https://tecnicas-visuais-jogos.vercel.app/skills/object-pool-zero-alloc/SKILL.md)
+- **Animated video chapter (pt-BR):** https://youtu.be/VLsxTAzx-JA?t=2344 (39:04–41:03, 1m 59s)
 - **Interactive web page:** https://tecnicas-visuais-jogos.vercel.app/livros/padroes#object-pool
 
 ## Core intent
@@ -1268,6 +1287,7 @@ Inside `pool.create(x, y)` guarantees full cleanup but couples the pool to const
 - **Pages:** pp. 325-341
 - **Focus:** Core Optimization
 - **Skill:** `spatial-partition-indexing` (https://tecnicas-visuais-jogos.vercel.app/skills/spatial-partition-indexing/SKILL.md)
+- **Animated video chapter (pt-BR):** https://youtu.be/VLsxTAzx-JA?t=2463 (41:03–43:08, 2m 05s)
 - **Interactive web page:** https://tecnicas-visuais-jogos.vercel.app/livros/padroes#spatial-partition
 
 ## Core intent

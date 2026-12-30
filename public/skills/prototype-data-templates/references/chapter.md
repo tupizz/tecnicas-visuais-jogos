@@ -5,6 +5,7 @@
 - **Pages:** pp. 67-81
 - **Focus:** Data Modeling
 - **Skill:** `prototype-data-templates` (https://tecnicas-visuais-jogos.vercel.app/skills/prototype-data-templates/SKILL.md)
+- **Animated video chapter (pt-BR):** https://youtu.be/VLsxTAzx-JA?t=627 (10:27–12:26, 1m 59s)
 - **Interactive web page:** https://tecnicas-visuais-jogos.vercel.app/livros/padroes#prototype
 
 ## Core intent

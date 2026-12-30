@@ -5,6 +5,7 @@
 - **Pages:** pp. 259-273
 - **Focus:** Decoupling
 - **Skill:** `service-locator-testability` (https://tecnicas-visuais-jogos.vercel.app/skills/service-locator-testability/SKILL.md)
+- **Animated video chapter (pt-BR):** https://youtu.be/VLsxTAzx-JA?t=1982 (33:02–35:00, 1m 58s)
 - **Interactive web page:** https://tecnicas-visuais-jogos.vercel.app/livros/padroes#service-locator
 
 ## Core intent

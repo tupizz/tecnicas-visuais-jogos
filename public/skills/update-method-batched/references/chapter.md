@@ -5,6 +5,7 @@
 - **Pages:** pp. 148-163
 - **Focus:** Simulation
 - **Skill:** `update-method-batched` (https://tecnicas-visuais-jogos.vercel.app/skills/update-method-batched/SKILL.md)
+- **Animated video chapter (pt-BR):** https://youtu.be/VLsxTAzx-JA?t=1248 (20:48–22:47, 1m 59s)
 - **Interactive web page:** https://tecnicas-visuais-jogos.vercel.app/livros/padroes#update-method
 
 ## Core intent

@@ -5,6 +5,7 @@
 - **Pages:** pp. 40-49
 - **Focus:** Memory & GPU
 - **Skill:** `flyweight-shared-state` (https://tecnicas-visuais-jogos.vercel.app/skills/flyweight-shared-state/SKILL.md)
+- **Animated video chapter (pt-BR):** https://youtu.be/VLsxTAzx-JA?t=381 (06:21–08:26, 2m 05s)
 - **Interactive web page:** https://tecnicas-visuais-jogos.vercel.app/livros/padroes#flyweight
 
 ## Core intent
