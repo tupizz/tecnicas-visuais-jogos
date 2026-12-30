@@ -16,6 +16,8 @@ Here a boat tows a buoy.
 A stronger cable survives a turn but may also hide a snag.
 Before choosing its strength, try both an ordinary corner and the situation that should warn the player of danger.
 
+[Animated chapter video (pt-BR · 19:35–20:57, 1m 22s)](https://youtu.be/gSqpoCFHdb0?t=1175)
+
 [Try it](https://tecnicas-visuais-jogos.vercel.app/design/swink-16#jogar)
 
 ## Worked example

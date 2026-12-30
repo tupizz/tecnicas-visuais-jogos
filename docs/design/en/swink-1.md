@@ -16,6 +16,8 @@ Speed is hard to judge.
 Posts passing the window give you a reference and a spark tells you when the side touches a wall.
 Before speeding up the car, give drivers something to judge motion against.
 
+[Animated chapter video (pt-BR · 00:00–01:10, 1m 10s)](https://youtu.be/gSqpoCFHdb0)
+
 [Try it](https://tecnicas-visuais-jogos.vercel.app/design/swink-1#jogar)
 
 ## Worked example

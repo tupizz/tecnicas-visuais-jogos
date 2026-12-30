@@ -16,6 +16,8 @@ Se a roda continua encostada, repetir o clarão a cada imagem sugere várias bat
 Marque uma vez o início do contato e reserve um sinal contínuo para o atrito.
 Compare o momento em que cada sinal aparece com o encontro da roda e da cerca.
 
+[Aula animada do capítulo (10:06–11:29 · 1m 23s)](https://youtu.be/gSqpoCFHdb0?t=606)
+
 [Experimentar](https://tecnicas-visuais-jogos.vercel.app/pt/design/swink-9#jogar)
 
 ## Exemplo do guia

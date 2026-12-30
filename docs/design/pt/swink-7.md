@@ -17,6 +17,8 @@ Ao soltar, ele ainda percorre um trecho até parar.
 Se o motorista sempre passa da vaga, observe quanto anda depois de soltar.
 Você pode encurtar esse trecho sem mudar a arrancada.
 
+[Aula animada do capítulo (07:27–08:45 · 1m 18s)](https://youtu.be/gSqpoCFHdb0?t=447)
+
 [Experimentar](https://tecnicas-visuais-jogos.vercel.app/pt/design/swink-7#jogar)
 
 ## Exemplo do guia

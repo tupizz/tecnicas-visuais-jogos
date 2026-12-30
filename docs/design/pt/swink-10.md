@@ -17,6 +17,8 @@ Faça as duas deslizarem do mesmo jeito.
 Se alguém esperava que uma parasse antes, descubra qual detalhe criou essa expectativa.
 Escolha se quer mudar o desenho ou o movimento para ensinar a regra.
 
+[Aula animada do capítulo (11:29–12:44 · 1m 15s)](https://youtu.be/gSqpoCFHdb0?t=689)
+
 [Experimentar](https://tecnicas-visuais-jogos.vercel.app/pt/design/swink-10#jogar)
 
 ## Exemplo do guia

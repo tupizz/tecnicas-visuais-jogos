@@ -18,6 +18,8 @@ Depois restaure o freio e atrase só a resposta.
 Em um caso o carro vai mais longe, no outro começa a reagir mais tarde.
 Pergunte a quem dirigiu qual diferença chamou a atenção.
 
+[Aula animada do capítulo (04:49–06:05 · 1m 16s)](https://youtu.be/gSqpoCFHdb0?t=289)
+
 [Experimentar](https://tecnicas-visuais-jogos.vercel.app/pt/design/swink-5#jogar)
 
 ## Exemplo do guia

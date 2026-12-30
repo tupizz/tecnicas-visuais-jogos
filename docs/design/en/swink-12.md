@@ -17,6 +17,8 @@ Turning north only changes where its nose points.
 A push in that direction sends it diagonally.
 Show the nose and the path separately so players can learn to correct a drift.
 
+[Animated chapter video (pt-BR · 14:05–15:26, 1m 21s)](https://youtu.be/gSqpoCFHdb0?t=845)
+
 [Try it](https://tecnicas-visuais-jogos.vercel.app/design/swink-12#jogar)
 
 ## Worked example

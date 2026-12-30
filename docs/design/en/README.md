@@ -53,6 +53,8 @@ Swink follows the movement from your hand to the screen and back to your next co
 
 [Game Feel: A Game Designer’s Guide to Virtual Sensation](https://www.routledge.com/Game-Feel/Swink/p/book/9780123743282) · CRC Press, first edition, 2008 · [Printed contents](https://books.google.com/books/about/Game_Feel.html?id=3oFjDwAAQBAJ)
 
+[Full animated book video (19 chapters, pt-BR · 25m 09s)](https://youtu.be/gSqpoCFHdb0)
+
 | # | Chapter | What to investigate |
 | --- | --- | --- |
 | <a name="swink-1"></a>1 | [Defining Game Feel](swink-1.md) · [Try it](https://tecnicas-visuais-jogos.vercel.app/design/swink-1#jogar) | [Is steering worth repeating on an empty track?](teste.md#alcance) |

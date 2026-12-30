@@ -16,6 +16,8 @@ Revelar uma curva mais cedo dá tempo para reagir.
 Alargar o portão permite um desvio maior.
 Descubra qual das duas coisas está faltando antes de mudar a direção.
 
+[Aula animada do capítulo (08:45–10:06 · 1m 21s)](https://youtu.be/gSqpoCFHdb0?t=525)
+
 [Experimentar](https://tecnicas-visuais-jogos.vercel.app/pt/design/swink-8#jogar)
 
 ## Exemplo do guia

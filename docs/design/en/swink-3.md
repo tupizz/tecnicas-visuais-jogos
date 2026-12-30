@@ -16,6 +16,8 @@ To find the missing correction, mark when the game received the command, when th
 If the car has already turned, stronger steering may make the mistake worse.
 The driver needs to see the turn sooner.
 
+[Animated chapter video (pt-BR · 02:22–03:36, 1m 14s)](https://youtu.be/gSqpoCFHdb0?t=142)
+
 [Try it](https://tecnicas-visuais-jogos.vercel.app/design/swink-3#jogar)
 
 ## Worked example

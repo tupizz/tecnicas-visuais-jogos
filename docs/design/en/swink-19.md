@@ -16,6 +16,8 @@ Our drawing on glass stands in for tilting a steering wheel.
 If a short turn steers all the way, a small error also moves the car more.
 Compare two settings and check whether you can still make a sharp turn while staying precise on straights.
 
+[Animated chapter video (pt-BR · 23:43–25:09, 1m 26s)](https://youtu.be/gSqpoCFHdb0?t=1423)
+
 [Try it](https://tecnicas-visuais-jogos.vercel.app/design/swink-19#jogar)
 
 ## Worked example

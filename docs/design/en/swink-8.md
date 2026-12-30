@@ -16,6 +16,8 @@ Revealing a bend earlier gives them time to react.
 Widening the gate lets them stray farther from centre.
 Find out which is missing before adjusting the steering.
 
+[Animated chapter video (pt-BR · 08:45–10:06, 1m 21s)](https://youtu.be/gSqpoCFHdb0?t=525)
+
 [Try it](https://tecnicas-visuais-jogos.vercel.app/design/swink-8#jogar)
 
 ## Worked example

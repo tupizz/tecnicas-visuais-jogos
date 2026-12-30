@@ -16,6 +16,8 @@ If the camera turns in midair, holding a finger still can send the jump sideways
 Try keeping the takeoff direction until landing.
 A ground marker helps players check where the body will land.
 
+[Animated chapter video (pt-BR · 18:05–19:35, 1m 30s)](https://youtu.be/gSqpoCFHdb0?t=1085)
+
 [Try it](https://tecnicas-visuais-jogos.vercel.app/design/swink-15#jogar)
 
 ## Worked example

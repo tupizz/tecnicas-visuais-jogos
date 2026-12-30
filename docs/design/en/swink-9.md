@@ -16,6 +16,8 @@ If the wheel stays in contact, flashing on every frame suggests repeated hits.
 Mark the start of contact once and reserve a continuous cue for sliding.
 Compare each cue’s timing with the moment the wheel meets the fence.
 
+[Animated chapter video (pt-BR · 10:06–11:29, 1m 23s)](https://youtu.be/gSqpoCFHdb0?t=606)
+
 [Try it](https://tecnicas-visuais-jogos.vercel.app/design/swink-9#jogar)
 
 ## Worked example

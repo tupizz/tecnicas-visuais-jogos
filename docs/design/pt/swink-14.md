@@ -15,6 +15,8 @@ No nosso guindaste, uma carga cruza o canal sempre pelo mesmo arco.
 Se a doca aparece tarde, sobra pouco tempo para soltar.
 Experimente mostrar o destino mais cedo antes de dar à pessoa mais controle sobre a trajetória.
 
+[Aula animada do capítulo (16:44–18:05 · 1m 21s)](https://youtu.be/gSqpoCFHdb0?t=1004)
+
 [Experimentar](https://tecnicas-visuais-jogos.vercel.app/pt/design/swink-14#jogar)
 
 ## Exemplo do guia

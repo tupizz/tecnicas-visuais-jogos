@@ -15,6 +15,8 @@ Our crane carries a parcel across a canal along the same arc each time.
 If the dock comes into view late, there is little time to release.
 Try showing the destination earlier before giving the player more control over the path.
 
+[Animated chapter video (pt-BR · 16:44–18:05, 1m 21s)](https://youtu.be/gSqpoCFHdb0?t=1004)
+
 [Try it](https://tecnicas-visuais-jogos.vercel.app/design/swink-14#jogar)
 
 ## Worked example

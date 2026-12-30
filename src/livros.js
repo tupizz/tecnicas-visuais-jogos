@@ -470,7 +470,9 @@ export function paginaLivros(estilo) {
     </a>
     ${livrosDesign.map((b, i) => `<a class="livro-cartao com-capa" href="/design#${b.id}">
       ${capaLivro(b.id, isPt())}
-      <span class="livro-tag">${l(`Book ${i + 5} · ${b.capitulos.length} playable chapters`, `Livro ${i + 5} · ${b.capitulos.length} capítulos jogáveis`)}</span>
+      <span class="livro-tag">${b.id === 'swink'
+        ? l(`Book ${i + 5} · ${b.capitulos.length} playable chapters · 19 videos`, `Livro ${i + 5} · ${b.capitulos.length} capítulos jogáveis · 19 vídeos`)
+        : l(`Book ${i + 5} · ${b.capitulos.length} playable chapters`, `Livro ${i + 5} · ${b.capitulos.length} capítulos jogáveis`)}</span>
       <strong>${b.nome}</strong>
       <span class="mu">${b.autor} · ${b.resumo}</span>
       <span class="livro-cta">${l('Open interactive chapter index →', 'Abrir índice interativo →')}</span>

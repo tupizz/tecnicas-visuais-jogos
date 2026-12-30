@@ -17,6 +17,8 @@ Girar para o norte só muda a frente do drone.
 Um impulso nessa direção faz o drone avançar na diagonal.
 Mostre a direção da frente e o caminho percorrido separadamente para que a pessoa aprenda a corrigir a deriva.
 
+[Aula animada do capítulo (14:05–15:26 · 1m 21s)](https://youtu.be/gSqpoCFHdb0?t=845)
+
 [Experimentar](https://tecnicas-visuais-jogos.vercel.app/pt/design/swink-12#jogar)
 
 ## Exemplo do guia

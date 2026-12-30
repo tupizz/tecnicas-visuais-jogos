@@ -16,6 +16,8 @@ Se a câmera vira no ar, manter o dedo parado pode desviar o salto para o lado.
 Experimente conservar a direção da saída até o pouso.
 Uma marca no chão ajuda a verificar onde o corpo vai cair.
 
+[Aula animada do capítulo (18:05–19:35 · 1m 30s)](https://youtu.be/gSqpoCFHdb0?t=1085)
+
 [Experimentar](https://tecnicas-visuais-jogos.vercel.app/pt/design/swink-15#jogar)
 
 ## Exemplo do guia

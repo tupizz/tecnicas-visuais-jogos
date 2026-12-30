@@ -17,6 +17,8 @@ Give both the same slide.
 If someone expected one to stop sooner, find out which detail led to that prediction.
 Decide whether to teach the rule by changing the picture or the motion.
 
+[Animated chapter video (pt-BR · 11:29–12:44, 1m 15s)](https://youtu.be/gSqpoCFHdb0?t=689)
+
 [Try it](https://tecnicas-visuais-jogos.vercel.app/design/swink-10#jogar)
 
 ## Worked example

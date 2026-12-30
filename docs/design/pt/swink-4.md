@@ -16,6 +16,8 @@ Se o jogo só permite virar quando a corrida termina, o que vale é a decisão d
 Se libera a direção no meio, ainda dá para escapar.
 Mostre pelo movimento quando a direção volta a responder.
 
+[Aula animada do capítulo (03:36–04:49 · 1m 13s)](https://youtu.be/gSqpoCFHdb0?t=216)
+
 [Experimentar](https://tecnicas-visuais-jogos.vercel.app/pt/design/swink-4#jogar)
 
 ## Exemplo do guia

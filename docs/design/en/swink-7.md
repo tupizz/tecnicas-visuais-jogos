@@ -17,6 +17,8 @@ When you let go, it still travels some distance before stopping.
 If drivers keep overshooting a parking spot, check how far they roll after release.
 You can shorten that stretch without changing the start.
 
+[Animated chapter video (pt-BR · 07:27–08:45, 1m 18s)](https://youtu.be/gSqpoCFHdb0?t=447)
+
 [Try it](https://tecnicas-visuais-jogos.vercel.app/design/swink-7#jogar)
 
 ## Worked example

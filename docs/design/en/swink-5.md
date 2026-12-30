@@ -18,6 +18,8 @@ Then restore the brake and delay only the response.
 In one case the car goes farther, in the other it starts responding later.
 Ask drivers which difference they noticed.
 
+[Animated chapter video (pt-BR · 04:49–06:05, 1m 16s)](https://youtu.be/gSqpoCFHdb0?t=289)
+
 [Try it](https://tecnicas-visuais-jogos.vercel.app/design/swink-5#jogar)
 
 ## Worked example

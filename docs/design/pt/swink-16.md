@@ -16,6 +16,8 @@ Aqui um barco reboca uma boia.
 Reforçar o cabo evita que arrebente na curva, mas também pode esconder que a boia enroscou.
 Antes de escolher a resistência, experimente a curva normal e a situação em que você quer avisar do perigo.
 
+[Aula animada do capítulo (19:35–20:57 · 1m 22s)](https://youtu.be/gSqpoCFHdb0?t=1175)
+
 [Experimentar](https://tecnicas-visuais-jogos.vercel.app/pt/design/swink-16#jogar)
 
 ## Exemplo do guia

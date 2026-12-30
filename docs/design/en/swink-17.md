@@ -16,6 +16,8 @@ On one the brake changes strength without warning.
 On the other the gate moves in plain sight.
 Both require adaptation, but only the second lets players plan around the stop they have learned.
 
+[Animated chapter video (pt-BR · 20:57–22:22, 1m 25s)](https://youtu.be/gSqpoCFHdb0?t=1257)
+
 [Try it](https://tecnicas-visuais-jogos.vercel.app/design/swink-17#jogar)
 
 ## Worked example

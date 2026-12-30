@@ -16,6 +16,8 @@ Imagine dirigir por uma estrada sem marcas.
 Postes que passam pela janela dão uma referência e uma faísca mostra quando a lateral encosta no muro.
 Antes de acelerar o carro, experimente dar a quem dirige algo pelo qual medir o movimento.
 
+[Aula animada do capítulo (00:00–01:10 · 1m 10s)](https://youtu.be/gSqpoCFHdb0)
+
 [Experimentar](https://tecnicas-visuais-jogos.vercel.app/pt/design/swink-1#jogar)
 
 ## Exemplo do guia

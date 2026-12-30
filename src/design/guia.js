@@ -8,6 +8,27 @@ import { estudos, estudo, rotulos, laboratorios } from './capitulos.js';
 import { paginaEstudo } from './pagina.js';
 import { trajetorias, legendaSalto } from './figura.js';
 import { livros, porRota, porLivro, porId, leitura, cap, fontes, nomeLink, partes, sobre, referencia, seguir, indice, capitulosTitulo, nomeLab } from './leitura.js';
+import { GF_VIDEO_COMPLETO } from './swink-videos.js';
+
+const videoLivroSwink=()=>{
+  const label=l(
+    `Play full animated book: ${GF_VIDEO_COMPLETO.tituloEn} (${GF_VIDEO_COMPLETO.duracao})`,
+    `Assistir livro completo animado: ${GF_VIDEO_COMPLETO.tituloPt} (${GF_VIDEO_COMPLETO.duracao})`
+  );
+  return `<details class="livro-video-completo">
+      <summary><span class="cap-vid-dot" aria-hidden="true"></span><strong>${l('Full animated book video (all 19 chapters · pt-BR)','Vídeo completo do livro (todos os 19 capítulos animados)')}</strong> <span class="mu">${GF_VIDEO_COMPLETO.duracao} · YouTube</span></summary>
+      <figure class="cap-video cap-video-full">
+        <div class="cap-video-bar">
+          <span class="cap-video-tag">${l(GF_VIDEO_COMPLETO.tituloEn,GF_VIDEO_COMPLETO.tituloPt)}</span>
+          <span class="cap-video-meta">${GF_VIDEO_COMPLETO.duracao} · <a href="${GF_VIDEO_COMPLETO.url}" target="_blank" rel="noopener">YouTube ↗</a></span>
+        </div>
+        <button class="cap-vid-btn" type="button" data-yt-id="${GF_VIDEO_COMPLETO.youtubeId}" aria-label="${label}">
+          <img src="${GF_VIDEO_COMPLETO.poster}" width="960" height="540" loading="lazy" alt="${label}">
+          <span class="cap-vid-play" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v14l11-7-11-7z"/></svg><span>${l('Watch full book','Assistir livro completo')} · ${GF_VIDEO_COMPLETO.duracao}</span></span>
+        </button>
+      </figure>
+    </details>`;
+};
 
 const url=p=>'/design/'+p.rota+'#'+p.id;
 function inicio(){
@@ -38,6 +59,7 @@ function sumario(b){
       <p><a href="${b.ficha}" lang="en">${b.nome} ↗</a></p>
       <p class="mu">${b.edicao}${b.indice?` · <a href="${b.indice}">${indice}</a>`:''}</p></div>
     </div>
+    ${b.id==='swink'?videoLivroSwink():''}
     <ol>${porLivro(b.id).map(c=>{
       const p=porId(c.alvo);
       const e=estudo(c);

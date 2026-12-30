@@ -16,6 +16,8 @@ Em uma, o freio muda de força sem aviso.
 Na outra, o portão muda de lugar à vista de todos.
 As duas exigem adaptação, mas só a segunda permite planejar a partir da frenagem que a pessoa já aprendeu.
 
+[Aula animada do capítulo (20:57–22:22 · 1m 25s)](https://youtu.be/gSqpoCFHdb0?t=1257)
+
 [Experimentar](https://tecnicas-visuais-jogos.vercel.app/pt/design/swink-17#jogar)
 
 ## Exemplo do guia

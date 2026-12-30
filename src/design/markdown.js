@@ -5,6 +5,7 @@ import { idioma, l } from '../textos.js';
 import { titulo, rotas } from './rotas.js';
 import { estudos, nomeEstudo, rotulos as r } from './capitulos.js';
 import { livros, porRota, porLivro, porId, leitura, cap, fontes, nomeLink, partes, sobre, referencia, seguir, indice, nomeLab } from './leitura.js';
+import { GF_VIDEO_COMPLETO, GF_VIDEOS, gfWatchUrl } from './swink-videos.js';
 
 const destino=new URL('../../docs/design/'+idioma+'/',import.meta.url);
 const site='https://tecnicas-visuais-jogos.vercel.app'+l('','/pt')+'/';
@@ -23,12 +24,15 @@ const arquivo=(arq,conteudo)=>{
 
 function sumario(livro){
   const tabela=porLivro(livro.id).map(c=>`| ${ancora(c.id)}${c.numero} | ${linha(c.nome,c.id+'.md')} · ${jogar(c.id)} | ${linha(c.pergunta,destinoPratica(porId(c.alvo)))} |`);
+  const video = livro.id==='swink'
+    ? `\n\n${linha(l('Full animated book video (19 chapters, pt-BR · '+GF_VIDEO_COMPLETO.duracao+')','Vídeo completo do livro (19 capítulos animados · '+GF_VIDEO_COMPLETO.duracao+')'), GF_VIDEO_COMPLETO.url)}`
+    : '';
   return `${ancora(livro.id)}
 ## ${livro.autor}
 
 ${livro.resumo}
 
-${linha(livro.nome,livro.ficha)} · ${livro.edicao}${livro.indice?' · '+linha(indice,livro.indice):''}
+${linha(livro.nome,livro.ficha)} · ${livro.edicao}${livro.indice?' · '+linha(indice,livro.indice):''}${video}
 
 | # | ${l('Chapter','Capítulo')} | ${l('What to investigate','O que investigar')} |
 | --- | --- | --- |
@@ -57,10 +61,15 @@ function capitulo(e){
   const tabela=e.tabela&&[e.tabela[0],e.tabela[0].map(()=>'---'),...e.tabela.slice(1)]
     .map(cols=>'| '+cols.join(' | ')+' |').join('\n');
   const indice=linha(r.indice+' · '+cap(e),'README.md#'+e.id);
+  const vid=GF_VIDEOS[e.id];
+  const videoLinha=vid&&linha(
+    l(`Animated chapter video (pt-BR · ${vid.ts}–${vid.endTs}, ${vid.dur})`,`Aula animada do capítulo (${vid.ts}–${vid.endTs} · ${vid.dur})`),
+    gfWatchUrl(e.id)
+  );
   return [
     '# '+e.titulo,indice+' · '+idiomaLink(e.id),
     e.livro.autor+' · '+linha(e.livro.nome,e.livro.ficha)+' · '+e.numero+' · '+e.nome,
-    '## '+r.ideia,e.ideia,e.aplicacao,jogar(e.id),'## '+r.exemplo,e.exemplo,
+    '## '+r.ideia,e.ideia,e.aplicacao,videoLinha,jogar(e.id),'## '+r.exemplo,e.exemplo,
     e.id==='swink-13'&&'!'+linha(legendaSalto,'salto.svg'),tabela,
     e.codigo&&'```text\n'+e.codigo+'\n```',
     '## '+r.escolha,e.escolha,'## '+r.teste,e.teste,

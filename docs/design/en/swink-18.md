@@ -16,6 +16,8 @@ On this track, try stopping on target by tuning the brake.
 If the car overshoots, increase the force and repeat the same press.
 Showing the distance to the target gives players a reason to choose the next adjustment instead of guessing a number.
 
+[Animated chapter video (pt-BR · 22:22–23:43, 1m 21s)](https://youtu.be/gSqpoCFHdb0?t=1342)
+
 [Try it](https://tecnicas-visuais-jogos.vercel.app/design/swink-18#jogar)
 
 ## Worked example

@@ -16,6 +16,8 @@ If steering resumes only at the end, the starting decision is what counts.
 If steering returns partway through, you still have a chance to dodge.
 Let the movement show when control returns.
 
+[Animated chapter video (pt-BR · 03:36–04:49, 1m 13s)](https://youtu.be/gSqpoCFHdb0?t=216)
+
 [Try it](https://tecnicas-visuais-jogos.vercel.app/design/swink-4#jogar)
 
 ## Worked example

@@ -53,6 +53,8 @@ Swink acompanha o movimento desde o gesto da mão até a resposta na tela e a pr
 
 [Game Feel: A Game Designer’s Guide to Virtual Sensation](https://www.routledge.com/Game-Feel/Swink/p/book/9780123743282) · CRC Press, primeira edição, 2008 · [Índice impresso](https://books.google.com/books/about/Game_Feel.html?id=3oFjDwAAQBAJ)
 
+[Vídeo completo do livro (19 capítulos animados · 25m 09s)](https://youtu.be/gSqpoCFHdb0)
+
 | # | Capítulo | O que investigar |
 | --- | --- | --- |
 | <a name="swink-1"></a>1 | [Defining Game Feel](swink-1.md) · [Experimentar](https://tecnicas-visuais-jogos.vercel.app/pt/design/swink-1#jogar) | [Dá vontade de dirigir de novo com a pista vazia?](teste.md#alcance) |
