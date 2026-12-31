@@ -9,7 +9,7 @@ import {execFileSync,spawnSync} from 'node:child_process';
 const {chromium}=await import(process.env.PLAYWRIGHT_CORE||'playwright-core');
 const [site,dir]=process.argv.slice(2);
 fs.mkdirSync(dir,{recursive:true});
-const browser=await chromium.launch({executablePath:process.env.BRAVE,args:['--ignore-gpu-blocklist']});
+const browser=await chromium.launch({executablePath:process.env.BRAVE,args:['--enable-gpu','--ignore-gpu-blocklist',...(process.platform==='darwin'?['--use-angle=metal']:[])]});
 const PESADOS=/\/guarda\/(three-visor\.js|[^/]+\.glb|filme\.mp4)$/;
 // Names and lengths come from the finished file itself, at 30 frames per second.
 const glb=fs.readFileSync(new URL('../public/guarda/guarda-da-caravana-plain.glb',import.meta.url));
@@ -21,6 +21,7 @@ const nota=(caso,dados)=>relatorio.casos.push({caso,...dados});
 
 async function abrir(rota,largura,{movimento='no-preference',antes}={}){
   const contexto=await browser.newContext({viewport:{width:largura,height:largura<600?844:900},reducedMotion:movimento,hasTouch:largura<600});
+  contexto.setDefaultTimeout(60000);
   const p=await contexto.newPage(),erros=[],pedidos=[];
   p.on('console',m=>{if(['error','warning'].includes(m.type())&&!/favicon/.test(m.location().url))erros.push(m.text())});
   p.on('pageerror',e=>erros.push(e.message));
@@ -141,7 +142,9 @@ const testes=[
   ()=>instalacao('/personagem-3d',p=>p.locator('#usar [data-copiar]').first().getAttribute('data-copiar')),
   ()=>instalacao('/skills',async p=>{await p.locator('button',{hasText:'Animated 3D Character'}).click();return p.locator('pre',{hasText:'curl'}).first().innerText()}),
 ];
-const resultados=await Promise.allSettled(testes.map(t=>t()));
+// Two at a time: several 3D pages at once make a busy computer too slow to answer.
+const resultados=[];
+await Promise.all([0,1].map(async()=>{while(testes.length)resultados.push(...await Promise.allSettled([testes.shift()()]))}));
 relatorio.falhas=resultados.filter(r=>r.status==='rejected').map(r=>r.reason.stack);
 fs.writeFileSync(path.join(dir,'personagem.json'),JSON.stringify(relatorio,null,2));
 await browser.close();
