@@ -9,7 +9,7 @@
 - [Agent Skills JSON manifest](https://tecnicas-visuais-jogos.vercel.app/skills/manifest.json): Machine-readable metadata for all 60 skills
 - [Agent Skills Markdown index](https://tecnicas-visuais-jogos.vercel.app/skills.md): All 60 skills grouped by book
 - [Frame Budget & Diagnostics Reference](https://tecnicas-visuais-jogos.vercel.app/orcamento.md): Production FPS, draw-call, VRAM & symptom triage targets
-- [Global Search Index JSON](https://tecnicas-visuais-jogos.vercel.app/search-index.json): Structured index of all 315 techniques, skills, book chapters, labs & prompts
+- [Global Search Index JSON](https://tecnicas-visuais-jogos.vercel.app/search-index.json): Structured index of all 316 techniques, skills, book chapters, labs & prompts
 
 ## Complete Book Guides (Markdown)
 
@@ -20,6 +20,7 @@
 - [The Game Narrative Toolbox (Heussner, Finley, Hepler & Lemay) (9 chapters)](https://tecnicas-visuais-jogos.vercel.app/livros/narrativa.md): 1st Edition (Focal Press, 2015 · ISBN 978-1-138-78708-7 · 9 chapters · 263 pages)
 - [Game Writing: Narrative Skills for Videogames, 2nd Ed. (Chris Bateman et al.) (9 chapters)](https://tecnicas-visuais-jogos.vercel.app/livros/escrita.md): 2nd Edition (Bloomsbury Academic, 2021 · ISBN 978-1-5013-4895-2 · 18 chapters · 457 pages)
 - [Interactive Storytelling (Andrew Glassner) (7 chapters)](https://tecnicas-visuais-jogos.vercel.app/livros/storytelling.md): 1st Edition (A K Peters / CRC Press, 2004 · 5 parts · 14 chapters · 529 pages)
+- [GEA Ch. 10 Deep Edition — The Rendering Engine (168/168 Ledger · 65 Visually Inspected Figures)](https://tecnicas-visuais-jogos.vercel.app/livros/engine/motor-renderizacao.md): Full 3-provenance synthesis, redrawn figures & 2025–2026 updates
 - [Books Hub (9 books)](https://tecnicas-visuais-jogos.vercel.app/livros.md): Overview connecting engine, design, UX/UI and narrative books
 - [Engineering Glossary (61 terms)](https://tecnicas-visuais-jogos.vercel.app/glossario.md): Definitions, mechanics and game verification checks
 

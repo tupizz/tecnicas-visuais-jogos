@@ -872,7 +872,7 @@ const outX = mag > 0 ? (x / mag) * scaled : 0;`,
     checklist: [
       'Enable float **Reversed-Z** (`near=1, far=0`) or push `near` plane out as far as possible to kill distant z-fighting.',
       'Compress GPU textures to hardware block formats (ASTC 4x4 on iOS/mobile, BC7/ETC2) with mipmaps and anisotropic filtering (4x VRAM + bandwidth win).',
-      'Sort opaque meshes **front-to-back** (maximizing GPU Early-Z / TBDR HSR) and transparent meshes back-to-front; minimize alpha-test `discard` on mobile foliage.',
+      'Sort opaque meshes via a **64-bit render sort key** (pass/shader/material + **front-to-back** depth to maximize GPU Early-Z / TBDR HSR), isolate alpha-tested `discard` geometry into a separate late/prepass bucket, and render transparent meshes **back-to-front** with `depthWrite = false`.',
       'Collapse draw calls via state sorting, Flyweight shared materials, `InstancedMesh`, `BatchedMesh`, or multi-draw indirect.',
       'Apply texel snapping on Cascaded Shadow Maps (kills shadow swimming), compute all PBR/IBL lighting in linear HDR space, apply ACES tone mapping + sRGB encode once, and warm up shader variants before gameplay.',
     ],
@@ -1066,7 +1066,8 @@ Multiplayer loop: Local Input -> Predict (0ms) + Send(seq) -> Server Ack(seq, st
       'Audit all world-space positions: any world spanning > 4 km from `(0, 0, 0)` loses sub-millimeter precision in `float32` (23-bit mantissa).',
       'Represent authoritative positions as `float64` or `(sectorX: Int32, sectorZ: Int32, localX: Float32, localZ: Float32)`.',
       'Shift the rendering origin to the camera (camera-relative rendering: `modelViewPos = float32(objWorld64 - camWorld64)`) on the CPU before uploading matrices to the GPU.',
-      'Re-center physics/streaming origin whenever the player travels > 2 km from the current local origin ("floating origin shift").',
+      'Re-center physics/streaming/particles/audio origin atomically whenever the player travels > 2 km from the current local origin ("floating origin shift") and pair with **Reversed-Z** (`fp32`) for multi-kilometer sightlines.',
+      'Verify with an automated **25–50 km far-coordinate teleport soak test** asserting sub-millimeter vertex stability and clean physics contacts.',
       'Store all accumulated simulation/real-time clocks as 64-bit integer ticks (microseconds or BigInt), converting only small per-frame `dt` deltas to `float32`.',
     ],
     blueprint: `// Camera-relative rendering kills 10 km vertex & shadow wobble:
@@ -1124,8 +1125,8 @@ const relZ = objWorld64.z - camWorld64.z; // near 0 -> full 23-bit Float32 preci
     checklist: [
       'Verify texture color spaces: Albedo/Emissive = `sRGB` decoded to linear; Normal/Roughness/Metallic/AO/Height = `Linear` (never gamma-decoded!).',
       'Validate Tangent-Space TBN normal maps (orthogonal tangent/bitangent/normal, consistent OpenGL `+Y` vs. DirectX `-Y` green channel convention).',
-      'Compute energy-conserving PBR (GGX NDF, Smith Geometry, Schlick Fresnel) plus split-sum IBL (irradiance + roughness-mip specular cubemap + BRDF LUT) in HDR linear buffers.',
-      'Eliminate CSM artifacts: apply slope-scaled + normal-offset bias (stops shadow acne without peter-panning) and snap each cascade center to integer texel steps in light space (stops shadow swimming!).',
+      'Compute energy-conserving PBR (GGX NDF, Smith Geometry, Schlick Fresnel) plus split-sum IBL (irradiance + roughness-mip specular cubemap + BRDF LUT) in HDR linear buffers so metals (`F0` from albedo, zero diffuse) reflect sky/environment instead of turning black.',
+      'Eliminate CSM artifacts: apply slope-scaled + normal-offset bias (stops shadow acne without peter-panning), snap each cascade center to integer texel steps in light space (stops shadow swimming!), and soften edges with **PCF / PCSS** filtering.',
       'Apply filmic tone mapping (ACES) and encode linear -> sRGB exactly once at output.',
     ],
     blueprint: `Texture Space Gate:
@@ -1363,7 +1364,8 @@ Focus Stack Invariant:
     defaultRule: 'Limit functional HUD palettes to 2-4 high-contrast colors ALWAYS paired with distinct shapes/icons (zero color-only encoding), reserve +40% text width for localization, ship scalable speaker-tagged subtitles, and provide hold-to-toggle + full input remapping.',
     checklist: [
       'Eliminate color-only encoding (Color Vision Deficiency / CVD): pair every team, rarity, health, or alert state with a distinct **shape, icon, pattern, or label** plus customizable CVD palettes.',
-      'Verify text contrast `>= 4.5:1` over live 3D backgrounds (using soft scrims/outlines), legible font sizes on TV & mobile, and dyslexia-friendly spacing (avoid long ALL-CAPS blocks).',
+      'Composite 2D HUD & overlays in a dedicated pass **AFTER HDR tone mapping, bloom, and motion blur** (GEA § 10.4.4), verifying text contrast `>= 4.5:1` over live 3D backgrounds (with scrims/outlines), legible font sizes on TV & mobile, and dyslexia-friendly spacing (avoid long ALL-CAPS blocks).',
+      'Expose independent user toggles for **motion blur, camera shake, bloom intensity, and flashing effects** (reduced-motion & photosensitivity safety).',
       'Reserve a **+40% character buffer** in every button, badge, and tooltip so German, Portuguese, and Russian translations never clip or wrap awkwardly.',
       'Include auditory & visual redundancy: speaker-tagged scalable subtitles, visual directional indicators for critical off-screen sounds, and respect `prefers-reduced-motion` (screen shake/flash toggles).',
       'Provide motor & cognitive options: full key/button remapping, hold-vs-toggle accessibility switches, and clear objective reminders.',

@@ -30,6 +30,9 @@ const checkBiArr = (ctx, obj, field, minItems = 1) => {
   for (const lang of ['en', 'pt']) {
     if (!Array.isArray(obj[lang]) || obj[lang].length < minItems) {
       err(ctx, `${field}.${lang} must be array with >=${minItems} items`);
+    } else {
+      const bad = obj[lang].filter(x => typeof x !== 'string' || x.trim().length < 10);
+      if (bad.length) err(ctx, `${field}.${lang} has ${bad.length} empty or <10 char item(s)`);
     }
   }
 };
