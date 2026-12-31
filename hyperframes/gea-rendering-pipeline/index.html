@@ -1,0 +1,213 @@
+<!doctype html>
+<html
+  lang="en"
+  data-composition-variables='[{"id":"title","type":"string","label":"Concept Title","default":"GPU Rendering Pipeline, Early-Z & Reversed-Z"},{"id":"subtitle","type":"string","label":"Book Credit","default":"Game Engine Architecture 2e · Ch. 10 · Jason Gregory"}]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --bg: #0f172a;
+        --bg2: #162033;
+        --rule: #26334a;
+        --ink: #f8fafc;
+        --muted: #94a3b8;
+        --accent: #3b82f6;
+        --ok: #34d399;
+        --heat: #fb923c;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body {
+        width: 1920px; height: 1080px; overflow: hidden;
+        background: var(--bg); color: var(--ink);
+        font-family: "Inter", sans-serif;
+      }
+      #root {
+        position: relative; width: 1920px; height: 1080px;
+        background: var(--bg);
+        background-image:
+          linear-gradient(to right, rgba(148,163,184,0.06) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(148,163,184,0.06) 1px, transparent 1px);
+        background-size: 48px 48px;
+      }
+      .hdr {
+        position: absolute; left: 192px; top: 88px; right: 192px;
+        display: flex; justify-content: space-between; align-items: baseline;
+        border-bottom: 1px solid var(--rule); padding-bottom: 20px;
+      }
+      .hdr-kicker {
+        font-family: "JetBrains Mono", monospace; font-size: 20px;
+        letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent);
+      }
+      .hdr-sub {
+        font-family: "JetBrains Mono", monospace; font-size: 18px; color: var(--muted);
+      }
+      #headline {
+        position: absolute; left: 192px; top: 158px;
+        font-size: 52px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.1;
+      }
+      .stage-left {
+        position: absolute; left: 192px; top: 256px; width: 740px; height: 616px;
+        background: var(--bg2); border: 1px solid var(--rule); border-radius: 16px;
+      }
+      .stage-right {
+        position: absolute; left: 972px; top: 256px; width: 756px; height: 616px;
+        background: var(--bg2); border: 1px solid var(--rule); border-radius: 16px;
+      }
+      .panel-tag {
+        position: absolute; left: 28px; top: 24px;
+        font-family: "JetBrains Mono", monospace; font-size: 17px;
+        letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted);
+      }
+      #takeaway {
+        position: absolute; left: 192px; right: 192px; bottom: 86px;
+        font-family: "JetBrains Mono", monospace; font-size: 23px; font-weight: 600;
+        color: var(--ok); text-align: center;
+      }
+      .draw-line {
+        stroke-dasharray: 100 120;
+        stroke-dashoffset: 110;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="12" data-width="1920" data-height="1080">
+      <div id="hdr-clip" class="clip" data-start="0" data-duration="12" data-track-index="0">
+        <div class="hdr" id="hdr-inner">
+          <span class="hdr-kicker">[GEA 2E · CH. 10 · §§ 10.2.1–10.2.7]</span>
+          <span class="hdr-sub" data-var-text="subtitle">Game Engine Architecture 2e · Ch. 10 · Jason Gregory</span>
+        </div>
+        <h1 id="headline" data-var-text="title">GPU Rendering Pipeline, Early-Z &amp; Reversed-Z</h1>
+      </div>
+
+      <!-- Left Stage: Culling -> Sort -> GPU Stages -->
+      <div id="left-clip" class="clip" data-start="0.4" data-duration="11.6" data-track-index="1">
+        <div class="stage-left" id="left-box">
+          <div class="panel-tag">01 · CULLING &amp; FRONT-TO-BACK EARLY-Z FLOW</div>
+          <svg viewBox="0 0 740 550" width="740" height="550" style="position:absolute;left:0;top:54px">
+            <!-- Stage 1: Scene Frustum Culling -->
+            <g id="stg-cull">
+              <rect x="44" y="28" width="652" height="84" rx="10" fill="#172554" stroke="#3b82f6" stroke-width="2"/>
+              <text x="72" y="64" fill="#93c5fd" font-family="JetBrains Mono" font-size="18" font-weight="700">1. FRUSTUM + OCCLUSION CULLING (CPU / GPU)</text>
+              <text x="72" y="92" fill="#cbd5e1" font-family="Inter" font-size="17">Discards 70–90% of meshes outside camera planes before draw submission</text>
+            </g>
+
+            <!-- Arrow 1->2 -->
+            <path id="arr-1" class="draw-line" pathLength="100" d="M 370 114 L 370 154" stroke="#60a5fa" stroke-width="3" fill="none"/>
+
+            <!-- Stage 2: Sort Key -->
+            <g id="stg-sort">
+              <rect x="44" y="156" width="652" height="84" rx="10" fill="#1e293b" stroke="#60a5fa" stroke-width="2"/>
+              <text x="72" y="192" fill="#e2e8f0" font-family="JetBrains Mono" font-size="16" font-weight="700">2. SORT: OPAQUE FRONT-TO-BACK · ALPHA BACK-TO-FRONT</text>
+              <text x="72" y="220" fill="#94a3b8" font-family="Inter" font-size="17">Groups shader/material state + primes Z-Buffer for Early-Z fragment kill</text>
+            </g>
+
+            <!-- Arrow 2->3 -->
+            <path id="arr-2" class="draw-line" pathLength="100" d="M 370 242 L 370 282" stroke="#60a5fa" stroke-width="3" fill="none"/>
+
+            <!-- Stage 3: Vertex + Rasterizer -->
+            <g id="stg-rast">
+              <rect x="44" y="284" width="312" height="96" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+              <text x="200" y="324" fill="#bae6fd" font-family="JetBrains Mono" font-size="18" text-anchor="middle" font-weight="700">3. VERTEX + CLIP</text>
+              <text x="200" y="356" fill="#94a3b8" font-family="Inter" font-size="16" text-anchor="middle">Model → World → View → Clip</text>
+
+              <rect x="384" y="284" width="312" height="96" rx="10" fill="#064e3b" stroke="#34d399" stroke-width="2.5"/>
+              <text x="540" y="324" fill="#a7f3d0" font-family="JetBrains Mono" font-size="18" text-anchor="middle" font-weight="700">4. EARLY-Z REJECT</text>
+              <text x="540" y="356" fill="#d1fae5" font-family="Inter" font-size="16" text-anchor="middle">Occluded pixels skip Pixel Shader!</text>
+            </g>
+
+            <!-- Arrow 3->4 -->
+            <path id="arr-3" class="draw-line" pathLength="100" d="M 358 332 L 382 332" stroke="#34d399" stroke-width="3" fill="none"/>
+            <path id="arr-4" class="draw-line" pathLength="100" d="M 540 382 L 540 422" stroke="#34d399" stroke-width="3" fill="none"/>
+
+            <!-- Stage 5: Pixel Shader + Frame Buffer -->
+            <g id="stg-pixel">
+              <rect x="44" y="424" width="652" height="90" rx="10" fill="#0f2942" stroke="#34d399" stroke-width="2.5"/>
+              <text x="72" y="462" fill="#34d399" font-family="JetBrains Mono" font-size="18" font-weight="700">5. PIXEL SHADING (PBR / SHADOWS) → DOUBLE-BUFFERED SWAP</text>
+              <text x="72" y="492" fill="#cbd5e1" font-family="Inter" font-size="17">Only surviving visible fragments pay full BRDF &amp; texture bandwidth cost</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Right Stage: Standard Z vs Reversed-Z Precision -->
+      <div id="right-clip" class="clip" data-start="2.4" data-duration="9.6" data-track-index="2">
+        <div class="stage-right" id="right-box">
+          <div class="panel-tag">02 · Z-BUFFER NON-LINEARITY: STANDARD VS. REVERSED-Z</div>
+          <svg viewBox="0 0 756 550" width="756" height="550" style="position:absolute;left:0;top:54px">
+            <!-- Axes -->
+            <line x1="84" y1="418" x2="696" y2="418" stroke="#475569" stroke-width="2.5"/>
+            <line x1="84" y1="418" x2="84" y2="62" stroke="#475569" stroke-width="2.5"/>
+            <text x="692" y="458" fill="#94a3b8" font-family="JetBrains Mono" font-size="16" text-anchor="end">DISTANCE FROM CAMERA (NEAR → FAR) →</text>
+            <text x="98" y="84" fill="#94a3b8" font-family="JetBrains Mono" font-size="16">EFFECTIVE DEPTH PRECISION ↑</text>
+
+            <!-- Standard Z Precision Collapse Curve -->
+            <path id="std-z-curve" class="draw-line" pathLength="100"
+              d="M 96 96 C 140 280, 220 375, 360 402 C 490 412, 600 414, 684 415"
+              fill="none" stroke="#fb923c" stroke-width="5" stroke-linecap="round"/>
+
+            <!-- Reversed-Z Uniform Precision Curve -->
+            <path id="rev-z-curve" class="draw-line" pathLength="100"
+              d="M 96 168 C 230 176, 400 184, 540 192 C 610 196, 650 198, 684 202"
+              fill="none" stroke="#34d399" stroke-width="5.5" stroke-linecap="round"/>
+
+            <!-- Z-Fighting Danger Zone -->
+            <g id="zfight-zone">
+              <rect x="432" y="344" width="248" height="58" rx="8" fill="#7c2d12" stroke="#fb923c" stroke-width="2"/>
+              <text x="556" y="370" fill="#fed7aa" font-family="JetBrains Mono" font-size="16" text-anchor="middle" font-weight="700">Z-FIGHTING ZONE</text>
+              <text x="556" y="392" fill="#fdba74" font-family="Inter" font-size="14" text-anchor="middle">90% bits wasted near camera</text>
+            </g>
+
+            <!-- Labels -->
+            <text id="lbl-rev" x="684" y="162" fill="#34d399" font-family="JetBrains Mono" font-size="19" text-anchor="end" font-weight="700">REVERSED-Z (near=1.0 → far=0.0, fp32)</text>
+            <text id="lbl-std" x="356" y="290" fill="#fdba74" font-family="JetBrains Mono" font-size="18" font-weight="700">STANDARD Z (near=0 → far=1)</text>
+
+            <!-- Bottom equation strip -->
+            <g id="eq-box">
+              <rect x="84" y="480" width="612" height="48" rx="8" fill="#0f2942" stroke="#3b82f6" stroke-width="1.5"/>
+              <text x="390" y="510" fill="#bfdbfe" font-family="JetBrains Mono" font-size="17" text-anchor="middle">IEEE-754 float exponent around 0.0 cancels 1/z compression</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Bottom Single-Line Synthesis -->
+      <div id="takeaway-clip" class="clip" data-start="7.8" data-duration="4.2" data-track-index="3">
+        <div id="takeaway">CULL BEFORE DRAW · SORT FRONT-TO-BACK FOR EARLY-Z · USE REVERSED-Z</div>
+      </div>
+    </div>
+
+    <script>
+      const tl = gsap.timeline({ paused: true });
+
+      tl.fromTo("#hdr-inner", { opacity: 0, y: -14 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 0.05);
+      tl.fromTo("#headline", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" }, 0.25);
+
+      tl.fromTo("#left-box", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 0.45);
+      tl.fromTo("#stg-cull", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.45, ease: "power2.out" }, 0.75);
+      tl.to("#arr-1", { strokeDashoffset: 0, autoRound: false, duration: 0.35, ease: "power2.out" }, 1.15);
+      tl.fromTo("#stg-sort", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.45, ease: "power2.out" }, 1.4);
+      tl.to("#arr-2", { strokeDashoffset: 0, autoRound: false, duration: 0.35, ease: "power2.out" }, 1.8);
+      tl.fromTo("#stg-rast", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 2.05);
+      tl.to("#arr-3", { strokeDashoffset: 0, autoRound: false, duration: 0.25, ease: "power2.out" }, 2.45);
+      tl.to("#arr-4", { strokeDashoffset: 0, autoRound: false, duration: 0.35, ease: "power2.out" }, 2.65);
+      tl.fromTo("#stg-pixel", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" }, 2.95);
+
+      tl.fromTo("#right-box", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 2.5);
+      tl.to("#std-z-curve", { strokeDashoffset: 0, autoRound: false, duration: 1.4, ease: "power2.inOut" }, 3.2);
+      tl.fromTo("#lbl-std", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 4.2);
+      tl.fromTo("#zfight-zone", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, transformOrigin: "556px 373px", duration: 0.45, ease: "back.out(1.4)" }, 4.6);
+
+      tl.to("#rev-z-curve", { strokeDashoffset: 0, autoRound: false, duration: 1.4, ease: "power2.inOut" }, 5.2);
+      tl.fromTo("#lbl-rev", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 6.3);
+      tl.fromTo("#eq-box", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }, 6.8);
+
+      tl.fromTo("#takeaway", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" }, 7.9);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

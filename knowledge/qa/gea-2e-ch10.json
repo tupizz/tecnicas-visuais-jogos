@@ -1,0 +1,251 @@
+{
+  "schemaVersion": "1.0.0",
+  "bookSlug": "gea-2e",
+  "chapterNum": 10,
+  "testedAt": "2026-12-31",
+  "model": "Gemini Neon (High)",
+  "protocol": "3-session adversarial blind exam with real gap-fix loop: Session A extracted pp. 443–542 + 86 PNGs; fresh Session B wrote 10 hard questions (68 required facts) from original PDF+20 PNGs (blind to stored JSON); fresh Session C answered blind from gea-2e-ch10.json (Round 1: 6/10 clean, flagged Part 4 empty-array merge bug + 3 subtle gaps in Q5/Q7/Q8); original pages reread and patched; fresh Session C2 re-tested Q5/Q7/Q8/Q10 blind -> 10/10 pass.",
+  "sessionBInspectedPages": [
+    "p0476.png",
+    "p0479.png",
+    "p0491.png",
+    "p0493.png",
+    "p0500.png",
+    "p0502.png",
+    "p0509.png",
+    "p0510.png",
+    "p0514.png",
+    "p0515.png",
+    "p0518.png",
+    "p0523.png",
+    "p0535.png",
+    "p0539.png",
+    "p0545.png",
+    "p0548.png",
+    "p0552.png",
+    "p0554.png",
+    "p0559.png",
+    "p0567.png"
+  ],
+  "round1Score": 6,
+  "score": 10,
+  "total": 10,
+  "passThreshold": 9,
+  "gapsFixed": [
+    "Q10 / Part 4 (§§ 10.4.1–10.4.6): Fixed empty-array merge defect in fullTheory/steps/commonMistakes by re-reading original book pp. 532–541 and restoring complete bilingual prose (projected decals + near-plane z-bias, sky-first vs sky-last max_z - 1, single-axis normalized/relative HUD, CRT gamma 2.2 vs 1/2.2, full-screen quad motion blur & DoF). Hardened scripts/validate-deep.mjs to fail on empty array items.",
+    "Q5 (§ 10.2.5 / Fig. 10.44): Added explicit three-tier classification for Stream Output & Primitive Assembly plus algebraic non-commutativity proof of alpha blending C_out = A_S*C_S + (1 - A_S)*C_D.",
+    "Q7 (§ 10.2.8 / Fig. 10.51): Added exact 3D BSP straddling triangle split (into 3 new triangles) and explicit rationale for why a secondary frustum culling step is still needed during BSP back-to-front traversal.",
+    "Q8 (§ 10.1.2.2): Added explicit tangent/bitangent (u,v) texture-axis alignment and cross-product runtime reconstruction of bitangent b_i = (n_i x t_i) * sign."
+  ],
+  "results": [
+    {
+      "id": "Q1",
+      "topic": "Triangle Mesh Topology, Winding Order, Strips vs. Fans, and Vertex Cache Optimization (§ 10.1.1)",
+      "bookPages": "pp. 447–452",
+      "question": "In § 10.1.1, how is a triangle's unit face normal derived from its three vertices (Figure 10.5), and why does consistent winding order matter for back-face culling (including for transparent objects)? Compare raw triangle lists, indexed triangle lists, triangle strips (Figure 10.8), and triangle fans (Figure 10.9)—specifically explaining how a triangle strip preserves consistent winding order across successive triangles versus how a triangle fan defines each new triangle. Finally, explain how offline vertex cache optimization (such as Sony's Edge library) can outperform triangle stripping on indexed triangle lists.",
+      "retestedAfterFix": false,
+      "authoritativeAnswer": "Given vertices p1, p2, p3, triangle edges are e12 = p2 - p1 and e13 = p3 - p1, yielding unit face normal N = (e12 x e13) / |e12 x e13| (Fig. 10.5, p. 449). Specifying a consistent CW or CCW winding order across all game assets defines front vs. back faces so graphics APIs (e.g., Direct3D D3DCULLMODE_CW) can cull back-facing triangles, avoiding wasted shading work and preventing visual anomalies on transparent meshes (pp. 449–450). Raw triangle lists duplicate shared vertices, wasting memory and forcing the GPU to transform and light the same vertex repeatedly; indexed triangle lists deduplicate vertices in a vertex buffer and reference triples with compact (usually 16-bit) indices in an index buffer (pp. 450–451). Triangle strips and fans eliminate the index buffer while reducing duplication and improving VRAM cache coherency: in a strip (Fig. 10.8, p. 452), V0..V5 are interpreted as 0-1-2, 1-3-2, 2-3-4, 3-5-4—swapping the previous two neighbors after every triangle to keep winding order consistent—whereas in a fan (Fig. 10.9), V0..V4 produce 0-1-2, 0-2-3, 0-3-4 by pairing each new vertex with the previous vertex and V0. Indexed strips/fans can further eliminate vertex duplication while retaining coherency. Even better, offline vertex cache optimizers reorder an indexed triangle list according to the target GPU's post-transform vertex cache size and eviction policy; Gregory cites Sony's Edge vertex cache optimizer achieving up to 4% better throughput than triangle stripping (pp. 451–452).",
+      "blindAnswerSummary": "1. Unit face normal derivation (Figure 10.5): Given three triangle vertex positions p1, p2, p3, form directed edge vectors e12 = p2 − p1, e13 = p3 − p1 (and e23 = p3 − p2). Applying the right-hand rule from e12 to e13 gives the unit face normal N = (e12 × e13) / |e12 × e13|, perpendicular to the triangle plane and pointing out of the front face. Because swapping the cross-product operands negates N, vertex ordering d...",
+      "citedSections": [
+        "gea-sec-10.1.1"
+      ],
+      "citedFigures": [
+        "gea-fig-10.5",
+        "gea-fig-10.6",
+        "gea-fig-10.7",
+        "gea-fig-10.8",
+        "gea-fig-10.9"
+      ],
+      "missingInStoredKnowledge": [],
+      "passed": true
+    },
+    {
+      "id": "Q2",
+      "topic": "Phong vs. Blinn-Phong Local Illumination, BRDF Plots, Gouraud Shading, and Normal Transformation (§ 10.1.1.5, § 10.1.2.4, § 10.1.3.2)",
+      "bookPages": "pp. 454, 460–462, 471–475",
+      "question": "Write out the vector Phong reflection equation from § 10.1.3.2 (defining each term and the component-wise operator) and derive the reflected light vector R from light direction L and unit surface normal N (Figure 10.24). Explain how Blinn-Phong alters the specular calculation and its engineering trade-off. Contrast the 2D BRDF plots of the Phong diffuse and specular terms (Figures 10.25–10.26), explain why Gouraud shading of per-vertex lighting breaks down for specular highlights on low-tessellation meshes (Figure 10.14), and state the exact rule for transforming surface normal vectors from model space to world space (§ 10.1.1.5).",
+      "retestedAfterFix": false,
+      "authoritativeAnswer": "The Phong reflection model expresses reflected RGB intensity as I = (k_A ⊗ A) + Σ_i [k_D (N · L_i) + k_S (R_i · V)^α] ⊗ C_i (p. 472), where ⊗ is the component-wise Hadamard product, k_A/k_D/k_S are surface ambient/diffuse/specular reflectivities, A is ambient light, C_i is light i's color/intensity, α is the specular glossiness exponent, N is the surface normal, L_i points from reflection point to light i, and V points to the camera. To derive R_i (Fig. 10.24, p. 473), decompose L = L_N + L_T where L_N = (N · L)N; negating the tangential part gives R = L_N - L_T = L_N - (L - L_N) = 2L_N - L = 2(N · L)N - L. Blinn-Phong substitutes (N · H)^a for (R · V)^α, using the halfway vector H between V and L and a tuned exponent a, giving higher runtime efficiency (used in early fixed-function GPUs) and sometimes better empirical fit (p. 474). In BRDF plots (Figs. 10.25–10.26, pp. 474–475), diffuse reflection depends only on N · L and forms a constant-radius hemisphere independent of V, while specular reflection forms a narrow lobe peaking at V = R and falling off quickly with angle. Gouraud shading linearly interpolates vertex colors (allowing radial vertex normals to smooth a box into a cylinder, Fig. 10.13, p. 461), but linear interpolation across coarse triangles badly distorts localized specular highlights (Fig. 10.14, pp. 461–462). Finally, transforming surface normals from model to world space requires multiplying by the inverse transpose of M_{M->W}; if M_{M->W} has no scale or shear, setting w = 0 and multiplying directly by M_{M->W} is sufficient (p. 454).",
+      "blindAnswerSummary": "1. Vector Phong reflection equation (§ 10.1.3.2, Figure 10.23):\n  I = (k_A ⊗ A) + Σ_i [ k_D (N · L_i) + k_S (R_i · V)^α ] ⊗ C_i\nwhere:\n- ⊗ denotes component-wise vector multiplication (Hadamard product) across RGB color channels;\n- I is the outgoing shaded RGB light intensity;\n- k_A is the surface's ambient reflectance/color and A is the global ambient light color/intensity (coarse constant indirect-light approximati...",
+      "citedSections": [
+        "gea-sec-10.1.1",
+        "gea-sec-10.1.2",
+        "gea-sec-10.1.3"
+      ],
+      "citedFigures": [
+        "gea-fig-10.14",
+        "gea-fig-10.23",
+        "gea-fig-10.24",
+        "gea-fig-10.25",
+        "gea-fig-10.26"
+      ],
+      "missingInStoredKnowledge": [],
+      "passed": true
+    },
+    {
+      "id": "Q3",
+      "topic": "Vertex Formats, Texture Addressing, Compression (S3TC), Texel Density, Mipmapping, and Filtering (§ 10.1.2.2–10.1.2.5)",
+      "bookPages": "pp. 457–468",
+      "question": "Explain how game engines handle vertex attribute format proliferation (including concrete examples from § 10.1.2.3 such as storing 4 joint influences in `Vertex1P1D1S2UV4J`). For texture mapping (§ 10.1.2.5): (a) contrast all four hardware texture addressing modes (Figure 10.16); (b) explain why S3TC/DXT compressed textures are not only smaller in memory but also *faster* to render; (c) distinguish screen-space texel density from world-space texel density, explaining the visual artifacts when screen-space texel density is much less than 1 vs. much greater than 1 (Figure 10.17) and how mipmapping (Figure 10.18) addresses this; and (d) compare nearest-neighbor, bilinear, trilinear, and anisotropic filtering.",
+      "retestedAfterFix": false,
+      "authoritativeAnswer": "Because arbitrary combinations of vertex attributes create an unbounded number of vertex formats, engines either constrain allowed permutations (e.g., 0, 2, or 4 joint weights; at most 2 UV sets) or adopt a single 'überformat' from which capable GPUs extract only the attributes needed by a shader. Gregory illustrates `Vertex1P` (position-only for z-prepass, shadow volume extrusion, silhouette detection) and `Vertex1P1D1S2UV4J`, which stores `U8 m_k[4]` joint indices but only `F32 m_w[3]` weights since the fourth is derived from the first three (pp. 458–459). For UVs outside [0,1] (Fig. 10.16, pp. 463–464), hardware supports Wrap (infinite tiling), Mirror (flipped about v for odd integer u multiples and about u for odd v multiples), Clamp (repeating boundary texels), and Border color (constant user color). S3TC/DXT divides textures into 4x4 blocks with small local palettes; in addition to cutting memory, it improves rendering speed because 4x4 adjacent pixels pack into one 64- or 128-bit word, yielding cache-friendly access patterns and letting more of the texture reside in cache at once (pp. 464–465). Screen-space texel density (texels/pixel) << 1 makes individual texel edges visibly blocky, whereas >> 1 produces moiré banding (Fig. 10.17), swimming/flickering pixels, and wasted VRAM; mipmapping pregenerates half-width/half-height levels down to 1x1 (Fig. 10.18) to keep screen-space density near 1, whereas world-space texel density (texels per world area, e.g., 256^2/2^2 = 16,384 for a 2 m cube) should remain consistent across object faces/assets (pp. 465–467). Finally, nearest-neighbor picks the single closest texel (mip >= ideal); bilinear averages the 4 surrounding texels on the nearest mip; trilinear linearly blends bilinear samples from the two nearest mips to eliminate mip transition seams; and anisotropic filtering samples a view-angle-adjusted trapezoidal region rather than a 2x2 square, improving oblique surfaces (p. 467).",
+      "blindAnswerSummary": "1. Managing vertex attribute format proliferation (§ 10.1.2.3, Code 10.1): Because permutations of vertex attributes (position, normal, tangent/bitangent, diffuse/specular colors, multiple UV sets, skeletal joint indices and blend weights) are theoretically unbounded, game engines prevent format explosion either by capping the supported canonical combinations (e.g., 0, 2, or 4 joint influences and at most 2 UV sets) ...",
+      "citedSections": [
+        "gea-sec-10.1.2"
+      ],
+      "citedFigures": [
+        "gea-fig-10.15",
+        "gea-fig-10.16",
+        "gea-fig-10.17",
+        "gea-fig-10.18"
+      ],
+      "missingInStoredKnowledge": [],
+      "passed": true
+    },
+    {
+      "id": "Q4",
+      "topic": "Virtual Camera Spaces, Perspective Projection Matrices, Perspective-Correct Interpolation, and Z-Buffer vs. W-Buffer Precision (§ 10.1.4)",
+      "bookPages": "pp. 477–489",
+      "question": "Trace a vertex through the camera transformation chain from model space to screen space in § 10.1.4, highlighting the common bug involving the view matrix and the clip-space z-range difference between OpenGL and DirectX (including how the perspective projection matrix differs between them and how Equation (10.1) achieves division by z). State the formula for perspective-correct attribute interpolation. Finally, explain why the painter's algorithm breaks down (Figure 10.38), why a standard z-buffer suffers from worsening z-fighting at distance (Figure 10.39), and how w-buffering achieves linear depth precision along with its runtime cost.",
+      "retestedAfterFix": false,
+      "authoritativeAnswer": "Vertices transform from model space to world space via M_{M->W}, then to view space via M_{W->V} = M_{V->W}^{-1} (often pre-concatenated into M_{M->V}); forgetting that the camera matrix must be inverted relative to object matrices is a frequent bug (pp. 478–479). Projection maps view space into left-handed homogeneous clip space (x, y in [-1, 1], with z in [-1, 1] in OpenGL vs. [0, 1] in DirectX), followed by screen mapping into pixel screen space whose origin is top-left with y downward due to CRT scan order (pp. 481–485). Under Gregory's row-vector convention, the OpenGL perspective projection matrix puts -(f+n)/(f-n) and -2nf/(f-n) in column 3 rows 3–4, while DirectX uses -f/(f-n) and -nf/(f-n); both put -1 in row 3 col 4 so p_V * M_{V->H} = [a, b, c, -p_Vz] (Eq. 10.1), causing homogeneous division by w to divide x, y, and z by -p_Vz for perspective foreshortening (pp. 482–484). Screen-space perspective-correct interpolation computes A/p_z = (1-t)(A_1/p_{1z}) + t(A_2/p_{2z}) (p. 484). Back-to-front painter's sorting fails on mutually intersecting triangles (Fig. 10.38, p. 487), solved by a z-buffer (usually 24-bit integer depth + 8-bit stencil in 32 bpp). Because clip-space depth varies nonlinearly as p_Hz = 1/p_Vz (Fig. 10.39, p. 488), precision clusters near the camera and a fixed Δp_Vz shrinks to a tiny Δp_Hz at far distances, causing z-fighting. W-buffering instead stores linear view-space depth p_Vz (available in p_Hw = -p_Vz), giving uniform precision at higher cost because depths must be inverted before interpolation and re-inverted before writing to the w-buffer (pp. 488–489).",
+      "blindAnswerSummary": "1. Vertex transformation chain (model space -> screen space):\n- Model space -> World space: Multiply by model-to-world matrix M_{M→W}.\n- World space -> View/Camera space (§ 10.1.4.1, Figure 10.31): Camera origin is the focal point looking along −z (right-handed) or +z (left-handed) with +y up. Positioning the camera in the world uses M_{V→W}, so transforming scene vertices into view space requires its INVERSE, the vi...",
+      "citedSections": [
+        "gea-sec-10.1.4"
+      ],
+      "citedFigures": [
+        "gea-fig-10.31",
+        "gea-fig-10.32",
+        "gea-fig-10.33",
+        "gea-fig-10.35",
+        "gea-fig-10.36",
+        "gea-fig-10.38",
+        "gea-fig-10.39"
+      ],
+      "missingInStoredKnowledge": [],
+      "passed": true
+    },
+    {
+      "id": "Q5",
+      "topic": "5-Stage Conceptual Pipeline vs. GPU Hardware Pipeline, Early-Z & Alpha Blending, Shader Registers, and Effect Files (§ 10.2.1–10.2.6)",
+      "bookPages": "pp. 489–505",
+      "question": "List the 5 high-level stages of Gregory's rendering pipeline and trace how the geometric data format transforms across them (Figure 10.41). Then map out the GPU hardware substages in Figure 10.44, strictly classifying which are programmable, which are fixed-function configurable, and which are fixed non-configurable (and explain a concrete use case for Stream Output). Explain how Early Z-Test saves work, why alpha blending (`C'_D = A_S C_S + (1 - A_S) C_D`) requires back-to-front sorting of translucent geometry, how shaders access memory via the four 128-bit SIMD register types and textures (including PS4's SRT exception), and how Effect files organize Techniques and Passes.",
+      "retestedAfterFix": true,
+      "authoritativeAnswer": "Gregory's 5-stage pipeline comprises Tools (offline), Asset Conditioning / ACP (offline), Application (CPU/SPUs), Geometry Processing (GPU), and Rasterization (GPU). Across these stages (Fig. 10.41, pp. 490–491), geometry mutates from meshes/materials/textures to mesh instances and single-material submeshes, then to parallel individual vertices, reconstructed triangles, rasterized fragments, and finally frame-buffer pixels. Inside the GPU (Fig. 10.44, pp. 496–499), Vertex Shader, Geometry Shader, and Pixel Shader are programmable; Clipping, Early Z Test, and Merge/ROP are configurable; and Screen Mapping, Triangle Setup, and Triangle Traversal are fixed non-configurable. Stream Output writes processed geometry back to memory to loop into the pipeline without CPU help—e.g., simulating hair spline physics in the vertex shader, tessellating splines in the geometry shader, and streaming segments back to render (p. 497). Early Z-Test rejects occluded fragments before invoking the expensive pixel shader, whereas older GPUs tested depth post-shader (p. 498). In Merge/ROP, standard transparency blending C'_D = A_S C_S + (1 - A_S) C_D requires rendering translucent surfaces back-to-front after opaque geometry because depth updates ignore transparency, so out-of-order rendering causes depth-test failures that discard farther translucent layers (p. 499). Shaders cannot address RAM directly (except novel features like PS4's Shader Resource Tables over the 'garlic' bus, p. 501n) and rely on read-only textures (written indirectly via render-to-texture) plus four types of 128-bit SIMD registers (float4/half4): Input, Constant (`uniform`), Temporary, and Output, with vertex outputs reused via the post-transform vertex cache (pp. 500–502). Effect files (CgFX, OGRE material, COLLADA) wrap shaders hierarchically into global scope (structs, shader functions, globals), Techniques (primary and hardware fallbacks), and Passes (per-pass shader entry points, parameter bindings, and render states) (pp. 504–505).",
+      "blindAnswerSummary": "1. Five High-Level Stages & Data-Format Transformation (§ 10.2.1, Figure 10.41):\nGregory defines five coarse-grained rendering pipeline stages:\n  (1) Tools Stage (offline PC/Linux): artists author 3D geometry and materials.\n  (2) Asset Conditioning Stage / ACP (offline): compiles exported assets into cohesive, platform-native binary layouts.\n  (3) Application Stage (CPU or coprocessors such as PS3 SPUs): visibility c...",
+      "citedSections": [
+        "gea-sec-10.2.1 (§ 10.2.1–10.2.4, pp. 489–496)",
+        "gea-sec-10.2.5 (§ 10.2.5–10.2.6, pp. 496–505)"
+      ],
+      "citedFigures": [
+        "Figure 10.41 (p. 491)",
+        "Figure 10.44 (p. 496)"
+      ],
+      "missingInStoredKnowledge": [],
+      "passed": true
+    },
+    {
+      "id": "Q6",
+      "topic": "Antialiasing Trade-Offs: FSAA/SSAA vs. MSAA vs. CSAA vs. MLAA/FXAA (§ 10.2.7)",
+      "bookPages": "pp. 505–509",
+      "question": "Compare the four antialiasing techniques covered in § 10.2.7—FSAA/SSAA, MSAA (Figures 10.46–10.47), CSAA, and MLAA/FXAA—across memory footprint, pixel-shader invocation cost, and exact rasterization mechanics. Specifically, explain the key insight that makes MSAA dramatically cheaper in GPU bandwidth than FSAA, trace step-by-step what happens during 4× MSAA when 2 of 4 vs. 4 of 4 subsamples fall inside a triangle (Figure 10.47), and explain exactly how NVIDIA's 4× CSAA differs from 4× MSAA.",
+      "retestedAfterFix": false,
+      "authoritativeAnswer": "FSAA/SSAA renders into a higher-resolution frame buffer (e.g., 2x width by 2x height for 4x SSAA) and downsamples afterward, multiplying both video RAM usage and pixel shader executions by 4x—making it prohibitively expensive (p. 506). MSAA exploits the observation that texture mipmapping already antialiases triangle interiors, so aliasing is primarily an edge artifact (pp. 506–507). Separating rasterization into coverage, depth testing, and pixel shading, Nx MSAA (N = 2, 4, 5, 8, or 16) allocates N subsample slots per pixel in the color, depth, and stencil buffers (same Nx memory as FSAA) and executes coverage and depth tests at all N subsamples, but invokes the pixel shader only once at the pixel center if at least one subsample passes (p. 507). In Fig. 10.47 (p. 508), when 2 of 4 subsamples lie inside the triangle, that single shader color fills only those 2 slots and averages to 50% during final downsampling; when 4 of 4 lie inside, all 4 slots fill for 100%. NVIDIA's 4x CSAA decouples coverage further: 1x pixel shading, 4 depth/color subsamples, and 16 coverage subsamples per fragment, delivering 8x–16x MSAA edge smoothness at 4x MSAA memory/compute cost (p. 507). By contrast, MLAA and FXAA render at standard resolution and perform post-process pattern scanning to identify stair-stepped regions and selectively blur them (p. 509).",
+      "blindAnswerSummary": "1. Comparison of the four antialiasing techniques (§ 10.2.7, Figure 10.45):\n- FSAA / SSAA (§ 10.2.7.1): Renders the entire scene into a supersampled framebuffer larger than display resolution and downsamples afterward. For 4× SSAA (2× width × 2× height), both framebuffer VRAM and pixel-shader invocations scale by 4× (every subsample runs full coverage test, depth test, and pixel shader). Rarely practical in real-time...",
+      "citedSections": [
+        "gea-sec-10.2.7"
+      ],
+      "citedFigures": [
+        "gea-fig-10.45",
+        "gea-fig-10.46",
+        "gea-fig-10.47"
+      ],
+      "missingInStoredKnowledge": [],
+      "passed": true
+    },
+    {
+      "id": "Q7",
+      "topic": "Visibility Culling, Portals vs. Antiportals, Opaque Sorting & Z-Prepass, and Spatial Scene Graphs / BSP Traversal (§ 10.2.8)",
+      "bookPages": "pp. 509–519",
+      "question": "In the application stage (§ 10.2.8): (a) show how bounding-sphere frustum culling avoids physically shifting the six frustum planes; (b) explain how offline PVS generation works and contrast when Portals (Figure 10.48) vs. Occlusion Volumes / Antiportals (Figure 10.49) are optimal; (c) explain the fundamental opaque-geometry sorting conflict between minimizing GPU render-state changes and exploiting Early Z-Test, and detail how Z-Prepass resolves it (plus contrast back-to-front translucent sorting with Order-Independent Transparency); and (d) describe how a BSP tree partitions straddling triangles and give the exact recursive back-to-front traversal algorithm (Figure 10.51), noting why a secondary frustum cull is still required.",
+      "retestedAfterFix": true,
+      "authoritativeAnswer": "To frustum-cull a bounding sphere without explicitly shifting planes outward by radius r, plug the sphere center P into each frustum plane equation h_i = ax + by + cz + d = n · P - n · P_0 and compare each signed distance h_i against r (p. 510). Automated offline PVS builders divide a world into regions, assign each region a unique color, render from random vantage points per region, and scan the framebuffer to collect visible region IDs (erring conservatively on inclusion, with manual overrides) (pp. 510–511). Portals (Fig. 10.48) form frustum-like visibility volumes from the camera focal point through doorway/window edges—best for enclosed indoor rooms where portals cover a small portion of the frustum—whereas occlusion volumes/antiportals (Fig. 10.49) extrude culling pyramids through occluder silhouette edges—best for dense ground-level outdoor scenes where nearby objects block large frustum swaths (pp. 511–512). Because render state is global, changing materials flushes the GPU pipeline (demanding material sorting), which conflicts with the front-to-back ordering required by Early Z-Test to avoid opaque overdraw (pp. 514–515). Z-Prepass reconciles both: pass 1 uses the GPU's double-speed z-only mode (pixel shaders disabled) to draw opaque meshes front-to-back into the z-buffer; pass 2 re-sorts them by material for full-color shading with minimal state changes and zero overdraw (p. 515). Afterward, translucent objects are rendered back-to-front, or via Order-Independent Transparency (OIT), which stores and sorts multiple fragments per pixel at high memory cost (p. 515). Finally, a BSP tree splits any triangle straddling a dividing plane into three triangles (p. 517). For back-to-front traversal (Fig. 10.51, p. 518), if the camera is in front of a node's plane, visit back children, draw coplanar triangles, then visit front children (reversing front/back if behind); because traversal depends only on camera position and visits all triangles regardless of look direction, a secondary frustum cull is still required.",
+      "blindAnswerSummary": "(a) Bounding-Sphere Frustum Culling Without Shifting Planes (§ 10.2.8.1):\nEach of the six frustum planes is represented by its plane equation with inward-pointing unit normal `n = (a, b, c)` and offset `d = -n · P_0`, giving signed distance `h_i = a x + b y + c z + d = n · P - n · P_0` at the bounding sphere's center `P = (cx, cy, cz)`. Rather than physically mutating/shifting the six planes outward by the sphere rad...",
+      "citedSections": [
+        "gea-sec-10.2.8 (§ 10.2.8, pp. 509–519)"
+      ],
+      "citedFigures": [
+        "Figure 10.48 (p. 512)",
+        "Figure 10.49 (p. 512)",
+        "Figure 10.51 (p. 518)"
+      ],
+      "missingInStoredKnowledge": [
+        "The degenerate tie-breaking branch in BSP traversal when the camera viewpoint P lies strictly coplanar with a node's dividing plane is not explicitly specified (only the 'P in front' and 'P behind' cases are explicitly stated)."
+      ],
+      "passed": true
+    },
+    {
+      "id": "Q8",
+      "topic": "Image-Based Lighting (Normal/Height/Specular/Environment Maps) and HDR Lighting & Log-LUV (§ 10.1.2.2, § 10.3.1–10.3.2)",
+      "bookPages": "pp. 457, 520–524",
+      "question": "In § 10.3.1–10.3.2: (a) how is tangent space defined at a vertex, and how are normal vectors encoded in a normal map (including the two-channel optimization)? (b) Compare bump mapping, parallax occlusion mapping, and displacement/relief mapping (Figure 10.53) in how each uses a grayscale heightmap and which visual phenomena only displacement mapping accurately reproduces. (c) Distinguish a gloss map (specular mask) from a specular power map. (d) Explain how an environment map is sampled, why spherical environment maps suffer from resolution degradation near the poles, and how cube maps solve it. (e) Explain HDR lighting, tone mapping (and two visual effects it enables), and how the log-LUV color model encodes HDR values compared to 32-bit float RGB.",
+      "retestedAfterFix": true,
+      "authoritativeAnswer": "Tangent space is formed by mutually orthogonal unit vertex normal n, tangent t, and bitangent b (sometimes misnamed binormal, p. 457). Normal maps encode per-texel normals into RGB using a bias to represent signed components in positive color channels, or store only two components and compute the third at runtime using unit-vector length (p. 520). All three techniques in Fig. 10.53 (pp. 520–521) read a grayscale heightmap: bump mapping cheaply derives surface normals (now largely superseded by normal maps); parallax occlusion mapping shifts texture coordinates based on height and view angle to fake depth on flat triangles (used for Uncharted bullet decals); and displacement/relief mapping tessellates and extrudes actual vertices, uniquely achieving accurate self-occlusion and self-shadowing. For specularity (pp. 521–522), a gloss map / specular mask stores k_S per texel (scaling or masking out highlights), while a specular power map stores α per texel (controlling highlight focus). Environment maps reflect the ray from camera to surface point P about P's normal and intersect an infinite sphere or cube: spherical maps addressed in spherical coordinates lose horizontal (zenith) resolution down to a single texel as the azimuthal angle nears vertical, whereas cube maps avoid this with six directional faces (up, down, left, right, front, back) on an infinite box (pp. 522–523). HDR lighting avoids clamping intensities to [0,1] during shading and then applies tone mapping to fit display range—enabling eye-adaptation blindness and bloom—and can be stored in 32-bit float RGB or in log-LUV format, which allocates 16 bits to a base-2 logarithmic intensity channel L and 8 bits each to chromaticity channels U and V because human vision is far more sensitive to luminance than chromaticity (p. 524).",
+      "blindAnswerSummary": "(a) Tangent Space Definition & Normal Map Encoding (§ 10.1.2.2, § 10.3.1.1, Figure 10.52):\n- Tangent Space at a Vertex: Defined by three mutually orthogonal unit basis vectors at each vertex: the unit vertex normal `n_i`, plus perpendicular unit tangent (`t_i`) and bitangent (`b_i`, often confusingly called \"binormal\" even though it is not normal to the surface). In practical engine conditioning, `t_i` and `b_i` are ...",
+      "citedSections": [
+        "gea-sec-10.1.2 (§ 10.1.2.2, p. 457)",
+        "gea-10.3.1-10.3.2 (§ 10.3.1–10.3.2, pp. 519–524)"
+      ],
+      "citedFigures": [
+        "Figure 10.52 (p. 520)",
+        "Figure 10.53 (p. 521)",
+        "Figure 10.54 (p. 522)",
+        "Figure 10.55 (p. 523)"
+      ],
+      "missingInStoredKnowledge": [],
+      "passed": true
+    },
+    {
+      "id": "Q9",
+      "topic": "Global Illumination (Shadow Volumes, Shadow Maps, AO, Subsurface Scattering, PRT) and Deferred Rendering vs. Forward + PBR (§ 10.3.3–10.3.5)",
+      "bookPages": "pp. 524–532",
+      "question": "Compare Shadow Volumes (Figure 10.56) and Shadow Maps (Figure 10.57) step-by-step—including the stencil buffer increment/decrement logic for shadow volumes, and the light-space projection choices (point vs. directional), double-speed rendering mode, and light-space z comparison for shadow maps. Explain how Ambient Occlusion, depth-map-based Subsurface Scattering (BSSRDF), and Precomputed Radiance Transfer (PRT) work. Finally, explain the two core inefficiencies of traditional view-space/forward rendering that Deferred Rendering solves, list the per-pixel attributes stored in a G-buffer (such as Guerrilla Games' Killzone 2 in Figure 10.62), and state the core artist-workflow problem solved by Physically Based Shading (§ 10.3.5).",
+      "retestedAfterFix": false,
+      "authoritativeAnswer": "To limit light-object pairs, engines classify objects as shadow casters, receivers, or excluded, and tag shadow-generating lights (p. 525). Shadow volumes (Fig. 10.56, pp. 525–526) extrude each caster's light-view silhouette edges along light rays; after rendering the unshadowed scene + z-buffer and clearing the stencil buffer to 0, volumes are drawn from the camera incrementing stencil by +1 on front faces and decrementing by -1 on back faces—areas outside or where both faces are visible cancel to 0, whereas pixels where scene geometry occludes the back face hold 1 (nonzero) and are darkened in a third pass. Shadow maps (Fig. 10.57, pp. 526–527) first render depth-only from the light's POV in double-speed z-only mode (perspective for point lights, orthographic for directional lights), then during camera rendering interpolate vertices' light-space positions, map light-space (x,y) to shadow-map (u,v), and treat fragments whose light-space z exceeds the shadow-map depth as shadowed. Ambient occlusion computes the visible fraction of a large hemisphere around a point and, being view- and light-direction-independent, is precomputed offline into textures for static objects (pp. 527–528). Subsurface scattering (BSSRDF) can be simulated with depth-map-based subsurface scattering by measuring light travel thickness through an occluder via a shadow map and adding an artificial diffuse term on the shadowed side inversely proportional to distance so thin parts glow (pp. 529–530). PRT simulates radiosity by precomputing each surface point's hemispherical light response as a linear combination of spherical harmonic basis functions (p. 530). Traditional view-space forward rendering wastes work shading occluded geometry and explodes into shader variants for varying light counts, light types, and skinning weights; Deferred Rendering renders unlit surface attributes into a screen-space G-buffer (Killzone 2 Fig. 10.62: albedo, depth, view-space normal, 2D screen-space motion vector, specular power, specular intensity, and optionally PRT coefficients) and shades in screen space (pp. 531–532). Physically Based Shading replaces unintuitive parameters that break across lighting setups with physically grounded, real-world units that remain consistent under changing lighting (pp. 531–532).",
+      "blindAnswerSummary": "1. Shadow Volumes vs. Shadow Maps (§ 10.3.3.1):\n- Shadow Volumes (Figure 10.56): Extrude each shadow caster's light-view silhouette edges along light rays to construct a 3D occluded volume mesh. Rendering proceeds in three passes using the stencil buffer:\n  (1) Render the unshadowed scene to produce an accurate z-buffer and clear the stencil buffer to 0.\n  (2) Render the shadow-volume geometry from the camera's viewp...",
+      "citedSections": [
+        "gea-10.3.3",
+        "gea-10.3.4-10.3.5"
+      ],
+      "citedFigures": [
+        "gea-fig-10.56",
+        "gea-fig-10.57",
+        "gea-fig-10.58",
+        "gea-fig-10.61",
+        "gea-fig-10.62"
+      ],
+      "missingInStoredKnowledge": [],
+      "passed": true
+    },
+    {
+      "id": "Q10",
+      "topic": "Visual Effects, Sky Optimization, Overlays/HUD Coordinates, Gamma Correction Math, and Post-FX (§ 10.4.1–10.4.6)",
+      "bookPages": "pp. 532–541",
+      "question": "Across § 10.4: (a) describe the exact geometric pipeline for generating and rendering projected decals without z-fighting; (b) contrast the legacy sky-first rendering method with the modern sky-last optimization (specifying exact z-test/z-write settings and why a skybox can be tiny); (c) explain why normalized HUD coordinates must span `[0.0, 1.0]` along only one axis (e.g., y-axis) rather than both, and how relative screen coordinates preserve layout across 4:3 and 16:9 aspect ratios; (d) give the CRT gamma response equation and inverse correction exponent (Figures 10.66–10.67), explaining why a high-quality engine must both gamma-decode textures and gamma-encode the final frame buffer; and (e) explain how full-screen post effects (specifically motion blur and depth-of-field) are implemented.",
+      "retestedAfterFix": true,
+      "authoritativeAnswer": "Modern projected decals cast a rectangle along a ray to form a 3D rectangular prism, extract and clip the first intersected geometry's triangles against the prism's four bounding planes, generate UVs, and render them (often parallax-mapped) with a slight z-bias—commonly implemented by shifting the near plane slightly—to prevent z-fighting (p. 534). Traditionally, skies (or camera-centered skyboxes/domes, whose physical size is irrelevant once depth is set to max) were drawn first at maximum z; on modern GPUs with costly pixel shaders, the z-buffer is cleared to max, the scene is drawn, and the sky is rendered LAST with z-testing enabled, z-writes disabled, and a z-test value of (max - 1), running the sky shader only for unoccluded pixels (pp. 535–536). For 2D overlays (drawn last with z-test disabled under orthographic projection), normalized coordinates should run [0.0, 1.0] along only one axis—e.g., y in [0, 1] with x in [0, 1.333] at 4:3 and [0, 1.777] at 16:9—because mapping both axes to [0, 1] makes square elements non-square and stretches them inconsistently across aspect ratios; relative coordinates (e.g., positive from top-left, negative from bottom-right) let HUD items stay pinned to screen edges regardless of aspect ratio (pp. 538–539). CRT monitors exhibit nonlinear luminance V_out = V_in^γ with γ_CRT = 2.2 (darkening midtones—linear 0.5 drops to ~0.218 in Fig. 10.67), corrected by applying γ_corr ≈ 1/2.2 = 0.455; because texture bitmaps are often already gamma-encoded, high-quality engines gamma-decode textures prior to rendering and re-encode the final rendered frame (pp. 539–540). Full-screen post effects draw a full-screen quad textured with the unfiltered scene through a pixel shader: motion blur samples a screen-space velocity vector buffer to selectively blur via a discrete convolution kernel, while depth-of-field adjusts per-pixel blur strength from the depth buffer (pp. 540–541).",
+      "blindAnswerSummary": "(a) Exact Geometric Pipeline for Projected Decals Without Z-Fighting (§ 10.4.2, Figure 10.64):\n1. Project a rectangular area along a ray to form a 3D rectangular prism.\n2. Find the first surface intersected by the ray/prism.\n3. Extract that surface's triangles and clip them against the four bounding planes of the projected rectangular prism.\n4. Generate decal texture coordinates (UVs) for each clipped vertex.\n5. Rend...",
+      "citedSections": [
+        "gea-ch10-s10.4.1-10.4.3 (§ 10.4.1–10.4.3, pp. 532–538)",
+        "gea-ch10-s10.4.4-10.4.6 (§ 10.4.4–10.4.6, pp. 538–542)"
+      ],
+      "citedFigures": [
+        "Figure 10.64 (p. 535)",
+        "Figure 10.66 (p. 540)",
+        "Figure 10.67 (p. 540)"
+      ],
+      "missingInStoredKnowledge": [],
+      "passed": true
+    }
+  ]
+}

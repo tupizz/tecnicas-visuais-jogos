@@ -712,6 +712,7 @@ function paginaLivroEstruturado(spec, estilo) {
     <div class="conceito livro-conceito">
       ${emblemaCapitulo(bookId, c, isPt(), (SKILLS_BY_CHAPTER[`${bookId}:${c.id}`] || []).length)}
       <p class="livro-meta"><span class="pe g">${partes[c.parte]}</span> <span class="pe">${c.foco}</span> <span class="mu">${c.paginas}</span></p>
+      ${bookId === 'engine' && c.id === 'motor-renderizacao' ? `<div class="deep-cta-banner"><div><strong>${l('Deep Chapter Edition (Steps 1–8 Verified · 168/168 Ledger · 65 Visually Inspected Figures)', 'Edição Profunda do Capítulo (Etapas 1–8 Verificadas · 168/168 Ledger · 65 Figuras Inspecionadas)')}</strong><span class="mu">${l('3-provenance split, 25 redrawn SVGs + 65 ASCII diagrams, HyperFrames explainer, interactive Z-Buffer calculator, cross-book map & 2025–2026 updates.', 'Separação em 3 proveniências, 25 SVGs + 65 diagramas ASCII, explicador HyperFrames, calculadora de Z-Buffer, mapa entre livros e atualizações 2025–2026.')}</span></div><a class="chip chip-acao" href="/livros/engine/motor-renderizacao">${l('Open Deep Chapter →', 'Abrir Capítulo Profundo →')}</a></div>` : ''}
       ${skillBar(bookId, c.id)}
       <p class="intencao">${fmt(c.resumo)}</p>${blocoVideoCap(c)}
       <h3>${iconeExplicacao('diagrama')} ${l('Interactive illustrated concept chart', 'Diagrama visual interativo do conceito')}</h3>

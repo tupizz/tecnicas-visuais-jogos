@@ -8,6 +8,7 @@ import {
   barraMestriaFicha, livrosDaFicha, paginaEngine, paginaEscrita, paginaLivros,
   paginaNarrativa, paginaPadroes, paginaStorytelling, paginaTeoria, paginaUxUi
 } from './src/livros.js';
+import { paginaCapituloProfundoGea } from './src/capitulo-profundo.js';
 import { SKILLS_DADOS, carregarRawSkills, gerarArquivosLLM, paginaSkill, paginaSkillPropria, paginaSkillsHub } from './src/skills.js';
 import { paginaOrcamento } from './src/orcamento.js';
 import { paginaPersonagem } from './src/personagem-3d.js';
@@ -162,6 +163,7 @@ const rawSkills = idioma === 'en'
 for(const [rota,gerar] of Object.entries({
   glossario,prompts:editor,matsynth,
   livros:paginaLivros,'livros/padroes':paginaPadroes,'livros/engine':paginaEngine,
+  'livros/engine/motor-renderizacao':paginaCapituloProfundoGea,
   'livros/ux-ui':paginaUxUi,'livros/teoria':paginaTeoria,'livros/narrativa':paginaNarrativa,
   'livros/escrita':paginaEscrita,'livros/storytelling':paginaStorytelling,
   skills:paginaSkillsHub,orcamento:paginaOrcamento,'personagem-3d':paginaPersonagem
@@ -194,7 +196,7 @@ fs.cpSync(new URL('src/design/jogar/',import.meta.url),new URL('public/design/jo
 for(const arq of ['guia.css','jogar.css','modelos.js','simulador.js','indice.js']){
   fs.writeFileSync(new URL('public/design/'+arq,import.meta.url),fonte('design/'+arq));
 }
-for(const arq of ['biblioteca.css','comparar.js','ilustracoes.js','comum.js','busca.js','livros-busca.js','livros-motion.js','skills-busca.js','paleta.js','orcamento-app.js','guarda.js','personagem-3d.css','guia.css','tema.js','matsynth.css','matsynth.js']) {
+for(const arq of ['biblioteca.css','comparar.js','ilustracoes.js','comum.js','busca.js','livros-busca.js','livros-motion.js','skills-busca.js','paleta.js','orcamento-app.js','capitulo-profundo-app.js','guarda.js','personagem-3d.css','guia.css','tema.js','matsynth.css','matsynth.js']) {
   fs.writeFileSync(new URL('public/'+arq,import.meta.url),fonte(arq));
 }
 fs.mkdirSync(new URL('public/lab/',import.meta.url),{recursive:true});

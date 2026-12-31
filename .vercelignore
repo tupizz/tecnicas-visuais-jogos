@@ -1,0 +1,7 @@
+sources/
+exports/
+hyperframes/
+**/.hyperframes/
+**/qa-review/
+undefined/
+*.pdf

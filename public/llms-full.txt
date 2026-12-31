@@ -2185,7 +2185,7 @@ Use lean Forward rendering on mobile/WebGL with float Reversed-Z, hardware-compr
 Progress:
 - [ ] Step 1: Enable float **Reversed-Z** (`near=1, far=0`) or push `near` plane out as far as possible to kill distant z-fighting.
 - [ ] Step 2: Compress GPU textures to hardware block formats (ASTC 4x4 on iOS/mobile, BC7/ETC2) with mipmaps and anisotropic filtering (4x VRAM + bandwidth win).
-- [ ] Step 3: Sort opaque meshes **front-to-back** (maximizing GPU Early-Z / TBDR HSR) and transparent meshes back-to-front; minimize alpha-test `discard` on mobile foliage.
+- [ ] Step 3: Sort opaque meshes via a **64-bit render sort key** (pass/shader/material + **front-to-back** depth to maximize GPU Early-Z / TBDR HSR), isolate alpha-tested `discard` geometry into a separate late/prepass bucket, and render transparent meshes **back-to-front** with `depthWrite = false`.
 - [ ] Step 4: Collapse draw calls via state sorting, Flyweight shared materials, `InstancedMesh`, `BatchedMesh`, or multi-draw indirect.
 - [ ] Step 5: Apply texel snapping on Cascaded Shadow Maps (kills shadow swimming), compute all PBR/IBL lighting in linear HDR space, apply ACES tone mapping + sRGB encode once, and warm up shader variants before gameplay.
 
@@ -2720,8 +2720,9 @@ Progress:
 - [ ] Step 1: Audit all world-space positions: any world spanning > 4 km from `(0, 0, 0)` loses sub-millimeter precision in `float32` (23-bit mantissa).
 - [ ] Step 2: Represent authoritative positions as `float64` or `(sectorX: Int32, sectorZ: Int32, localX: Float32, localZ: Float32)`.
 - [ ] Step 3: Shift the rendering origin to the camera (camera-relative rendering: `modelViewPos = float32(objWorld64 - camWorld64)`) on the CPU before uploading matrices to the GPU.
-- [ ] Step 4: Re-center physics/streaming origin whenever the player travels > 2 km from the current local origin ("floating origin shift").
-- [ ] Step 5: Store all accumulated simulation/real-time clocks as 64-bit integer ticks (microseconds or BigInt), converting only small per-frame `dt` deltas to `float32`.
+- [ ] Step 4: Re-center physics/streaming/particles/audio origin atomically whenever the player travels > 2 km from the current local origin ("floating origin shift") and pair with **Reversed-Z** (`fp32`) for multi-kilometer sightlines.
+- [ ] Step 5: Verify with an automated **25–50 km far-coordinate teleport soak test** asserting sub-millimeter vertex stability and clean physics contacts.
+- [ ] Step 6: Store all accumulated simulation/real-time clocks as 64-bit integer ticks (microseconds or BigInt), converting only small per-frame `dt` deltas to `float32`.
 
 ## Structural blueprint
 
@@ -2888,8 +2889,8 @@ Decode sRGB color textures to linear on sample, keep normal/roughness/metallic/A
 Progress:
 - [ ] Step 1: Verify texture color spaces: Albedo/Emissive = `sRGB` decoded to linear; Normal/Roughness/Metallic/AO/Height = `Linear` (never gamma-decoded!).
 - [ ] Step 2: Validate Tangent-Space TBN normal maps (orthogonal tangent/bitangent/normal, consistent OpenGL `+Y` vs. DirectX `-Y` green channel convention).
-- [ ] Step 3: Compute energy-conserving PBR (GGX NDF, Smith Geometry, Schlick Fresnel) plus split-sum IBL (irradiance + roughness-mip specular cubemap + BRDF LUT) in HDR linear buffers.
-- [ ] Step 4: Eliminate CSM artifacts: apply slope-scaled + normal-offset bias (stops shadow acne without peter-panning) and snap each cascade center to integer texel steps in light space (stops shadow swimming!).
+- [ ] Step 3: Compute energy-conserving PBR (GGX NDF, Smith Geometry, Schlick Fresnel) plus split-sum IBL (irradiance + roughness-mip specular cubemap + BRDF LUT) in HDR linear buffers so metals (`F0` from albedo, zero diffuse) reflect sky/environment instead of turning black.
+- [ ] Step 4: Eliminate CSM artifacts: apply slope-scaled + normal-offset bias (stops shadow acne without peter-panning), snap each cascade center to integer texel steps in light space (stops shadow swimming!), and soften edges with **PCF / PCSS** filtering.
 - [ ] Step 5: Apply filmic tone mapping (ACES) and encode linear -> sRGB exactly once at output.
 
 ## Structural blueprint
@@ -3499,10 +3500,11 @@ Limit functional HUD palettes to 2-4 high-contrast colors ALWAYS paired with dis
 
 Progress:
 - [ ] Step 1: Eliminate color-only encoding (Color Vision Deficiency / CVD): pair every team, rarity, health, or alert state with a distinct **shape, icon, pattern, or label** plus customizable CVD palettes.
-- [ ] Step 2: Verify text contrast `>= 4.5:1` over live 3D backgrounds (using soft scrims/outlines), legible font sizes on TV & mobile, and dyslexia-friendly spacing (avoid long ALL-CAPS blocks).
-- [ ] Step 3: Reserve a **+40% character buffer** in every button, badge, and tooltip so German, Portuguese, and Russian translations never clip or wrap awkwardly.
-- [ ] Step 4: Include auditory & visual redundancy: speaker-tagged scalable subtitles, visual directional indicators for critical off-screen sounds, and respect `prefers-reduced-motion` (screen shake/flash toggles).
-- [ ] Step 5: Provide motor & cognitive options: full key/button remapping, hold-vs-toggle accessibility switches, and clear objective reminders.
+- [ ] Step 2: Composite 2D HUD & overlays in a dedicated pass **AFTER HDR tone mapping, bloom, and motion blur** (GEA § 10.4.4), verifying text contrast `>= 4.5:1` over live 3D backgrounds (with scrims/outlines), legible font sizes on TV & mobile, and dyslexia-friendly spacing (avoid long ALL-CAPS blocks).
+- [ ] Step 3: Expose independent user toggles for **motion blur, camera shake, bloom intensity, and flashing effects** (reduced-motion & photosensitivity safety).
+- [ ] Step 4: Reserve a **+40% character buffer** in every button, badge, and tooltip so German, Portuguese, and Russian translations never clip or wrap awkwardly.
+- [ ] Step 5: Include auditory & visual redundancy: speaker-tagged scalable subtitles, visual directional indicators for critical off-screen sounds, and respect `prefers-reduced-motion` (screen shake/flash toggles).
+- [ ] Step 6: Provide motor & cognitive options: full key/button remapping, hold-vs-toggle accessibility switches, and clear objective reminders.
 
 ## Structural blueprint
 

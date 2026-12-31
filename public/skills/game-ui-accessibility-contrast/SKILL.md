@@ -27,10 +27,11 @@ Limit functional HUD palettes to 2-4 high-contrast colors ALWAYS paired with dis
 
 Progress:
 - [ ] Step 1: Eliminate color-only encoding (Color Vision Deficiency / CVD): pair every team, rarity, health, or alert state with a distinct **shape, icon, pattern, or label** plus customizable CVD palettes.
-- [ ] Step 2: Verify text contrast `>= 4.5:1` over live 3D backgrounds (using soft scrims/outlines), legible font sizes on TV & mobile, and dyslexia-friendly spacing (avoid long ALL-CAPS blocks).
-- [ ] Step 3: Reserve a **+40% character buffer** in every button, badge, and tooltip so German, Portuguese, and Russian translations never clip or wrap awkwardly.
-- [ ] Step 4: Include auditory & visual redundancy: speaker-tagged scalable subtitles, visual directional indicators for critical off-screen sounds, and respect `prefers-reduced-motion` (screen shake/flash toggles).
-- [ ] Step 5: Provide motor & cognitive options: full key/button remapping, hold-vs-toggle accessibility switches, and clear objective reminders.
+- [ ] Step 2: Composite 2D HUD & overlays in a dedicated pass **AFTER HDR tone mapping, bloom, and motion blur** (GEA § 10.4.4), verifying text contrast `>= 4.5:1` over live 3D backgrounds (with scrims/outlines), legible font sizes on TV & mobile, and dyslexia-friendly spacing (avoid long ALL-CAPS blocks).
+- [ ] Step 3: Expose independent user toggles for **motion blur, camera shake, bloom intensity, and flashing effects** (reduced-motion & photosensitivity safety).
+- [ ] Step 4: Reserve a **+40% character buffer** in every button, badge, and tooltip so German, Portuguese, and Russian translations never clip or wrap awkwardly.
+- [ ] Step 5: Include auditory & visual redundancy: speaker-tagged scalable subtitles, visual directional indicators for critical off-screen sounds, and respect `prefers-reduced-motion` (screen shake/flash toggles).
+- [ ] Step 6: Provide motor & cognitive options: full key/button remapping, hold-vs-toggle accessibility switches, and clear objective reminders.
 
 ## Structural blueprint
 

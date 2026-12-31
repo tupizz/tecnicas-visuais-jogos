@@ -1,0 +1,166 @@
+{
+  "schemaVersion": "1.0.0",
+  "repo": "tecnicas-visuais-jogos",
+  "updatedAt": "2026-12-31",
+  "description": {
+    "en": "Cross-book concept map synthesizing agreements, tensions, and context-dependent trade-offs across Game Engine Architecture 2e, Game Programming Patterns, Game Feel, Advanced Game Design, Pocket Mentor for Video Game UX UI, Game Design Theory, Game Narrative Toolbox, Game Writing 2e, and Interactive Storytelling.",
+    "pt": "Mapa conceitual entre livros sintetizando convergências, tensões e trade-offs contextuais entre Game Engine Architecture 2ª ed., Game Programming Patterns, Game Feel, Advanced Game Design, Pocket Mentor for Video Game UX UI, Game Design Theory, Game Narrative Toolbox, Game Writing 2ª ed. e Interactive Storytelling."
+  },
+  "concepts": [
+    {
+      "id": "visibility-spatial-indexing",
+      "name": {
+        "en": "Visibility, Spatial Indexing & Culling Hierarchies",
+        "pt": "Visibilidade, Indexação Espacial e Hierarquias de Culling"
+      },
+      "mergedAliases": [
+        "Spatial Partition",
+        "Scene Graph",
+        "Frustum Culling",
+        "PVS / Portals",
+        "Occlusion Culling",
+        "BVH / Octree / BSP"
+      ],
+      "sources": [
+        { "book": "engine", "bookTitle": "Game Engine Architecture (2nd Ed.)", "chapter": "Ch. 10 (10.2.7)", "pages": "pp. 512–519", "route": "/livros/engine/motor-renderizacao#gea-10-2-7" },
+        { "book": "padroes", "bookTitle": "Game Programming Patterns", "chapter": "Ch. 20 (Spatial Partition)", "pages": "pp. 327–349", "route": "/livros/padroes#spatial-partition" },
+        { "book": "engine", "bookTitle": "Game Engine Architecture (2nd Ed.)", "chapter": "Ch. 12 (Collision Broad-Phase)", "pages": "pp. 661–672", "route": "/livros/engine#colisao-fisica" }
+      ],
+      "whereAuthorsAgree": {
+        "en": "Both Jason Gregory (GEA) and Robert Nystrom (GPP) agree that brute-force O(N) visibility or O(N^2) proximity checks collapse frame budgets as worlds scale, and that spatial data structures must remain decoupled from logical gameplay object hierarchies.",
+        "pt": "Tanto Jason Gregory (GEA) quanto Robert Nystrom (GPP) concordam que checagens de visibilidade O(N) ou proximidade O(N^2) por força bruta destroem o orçamento de quadro conforme o mundo cresce, e que estruturas espaciais devem ficar desacopladas da hierarquia lógica de gameplay."
+      },
+      "whereAuthorsDisagree": {
+        "en": "GPP defaults to a flat Uniform Grid for simplicity, O(1) cell moves, and cache-friendly fixed arrays. GEA Ch. 10 warns that real 3D scenes span huge scale ratios (small props next to mountains) and complex interior occlusion, pushing engines toward BVHs, Octrees, Portal/Sector graphs, PVS, and GPU occlusion queries.",
+        "pt": "GPP favorece uma Grade Uniforme plana pela simplicidade, movimentação O(1) entre células e arrays contíguos em cache. GEA Cap. 10 alerta que cenas 3D reais combinam escalas muito distintas (objetos pequenos ao lado de montanhas) e oclusão interna complexa, exigindo BVHs, Octrees, grafos de Portais/Setores, PVS e occlusion queries na GPU."
+      },
+      "whenEachIsRight": {
+        "en": "Use GPP's Uniform Grid for dynamic, roughly uniform-sized moving actors (2D/2.5D combat, projectiles, crowd avoidance). Use GEA's hierarchical BVH + frustum/occlusion culling for static and multi-scale 3D environments, indoor architectural spaces (portals), and large open cities where overdraw dominates.",
+        "pt": "Use a Grade Uniforme do GPP para atores móveis de tamanho semelhante (combate 2D/2.5D, projéteis, multidões). Use BVH hierárquica + frustum/occlusion culling do GEA para ambientes 3D estáticos de múltiplas escalas, interiores arquitetônicos (portais) e cidades abertas onde o overdraw domina."
+      }
+    },
+    {
+      "id": "shared-assets-vs-gpu-batching",
+      "name": {
+        "en": "Shared Asset Flyweights, Data Locality & GPU State Sorting",
+        "pt": "Flyweight de Assets, Localidade de Dados e Ordenação de Estado na GPU"
+      },
+      "mergedAliases": [
+        "Flyweight",
+        "Data Locality / SoA",
+        "Material & Shader Instancing",
+        "Draw Call Batching",
+        "Render State Sorting"
+      ],
+      "sources": [
+        { "book": "engine", "bookTitle": "Game Engine Architecture (2nd Ed.)", "chapter": "Ch. 10 (10.1.2–10.1.3, 10.2.3)", "pages": "pp. 446–488, 505–509", "route": "/livros/engine/motor-renderizacao#gea-10-1-3" },
+        { "book": "padroes", "bookTitle": "Game Programming Patterns", "chapter": "Ch. 3 (Flyweight) & Ch. 17 (Data Locality)", "pages": "pp. 45–56, 281–304", "route": "/livros/padroes#flyweight" }
+      ],
+      "whereAuthorsAgree": {
+        "en": "Both books emphasize splitting heavy immutable intrinsic data (meshes, textures, shader bytecode) from tiny extrinsic per-instance state (world transform, tint, LOD index), and packing hot traversal arrays contiguously in memory to avoid CPU cache misses.",
+        "pt": "Ambos os livros destacam separar dados intrínsecos pesados e imutáveis (malhas, texturas, bytecode de shader) do estado extrínseco minúsculo por instância (matriz de mundo, cor, índice de LOD), além de compactar arrays quentes em memória contígua para evitar cache misses na CPU."
+      },
+      "whereAuthorsDisagree": {
+        "en": "GPP frames Flyweight and Data Locality primarily around CPU RAM footprint and L1/L2 cache lines. GEA Ch. 10 adds a second constraint: GPU pipeline state switches (shader program, blend mode, textures) and Early-Z rejection, where sorting draw calls by material key and front-to-back depth order can beat pure entity-array order.",
+        "pt": "GPP enquadra Flyweight e Data Locality principalmente em torno de RAM na CPU e linhas de cache L1/L2. GEA Cap. 10 adiciona uma segunda restrição: o custo de troca de estado no pipeline da GPU (shader, blend mode, texturas) e rejeição Early-Z, onde ordenar draw calls por chave de material e ordem frente-para-trás supera a ordenação ingênua de entidades."
+      },
+      "whenEachIsRight": {
+        "en": "Apply GPP's Flyweight + SoA layout in simulation, animation, and culling loops (CPU-bound). Apply GEA's sort-key command buffer (opaque sorted by shader/material + front-to-back for Early-Z; transparent strictly back-to-front) during draw submission (GPU/driver-bound).",
+        "pt": "Aplique Flyweight + SoA do GPP em laços de simulação, animação e culling (limitados por CPU). Aplique o buffer de comandos com chave de ordenação do GEA (opacos por shader/material + frente-para-trás para Early-Z; transparentes estritamente trás-para-frente) na submissão de draw calls (limitada por GPU/driver)."
+      }
+    },
+    {
+      "id": "buffering-frame-pacing-vs-input-latency",
+      "name": {
+        "en": "Swap-Chain Buffering, Frame Pacing & Perceived Input Feel",
+        "pt": "Buffering de Swap Chain, Cadência de Quadros e Sensação de Resposta"
+      },
+      "mergedAliases": [
+        "Double Buffering",
+        "Triple Buffering",
+        "VSync / Frame Pacing",
+        "Input Latency Budget",
+        "100ms Perceptual Threshold"
+      ],
+      "sources": [
+        { "book": "engine", "bookTitle": "Game Engine Architecture (2nd Ed.)", "chapter": "Ch. 10 (10.2.5 Frame Buffers)", "pages": "pp. 509–512", "route": "/livros/engine/motor-renderizacao#gea-10-2-5" },
+        { "book": "padroes", "bookTitle": "Game Programming Patterns", "chapter": "Ch. 8 (Double Buffer) & Ch. 9 (Game Loop)", "pages": "pp. 125–156", "route": "/livros/padroes#double-buffer" },
+        { "book": "design", "bookTitle": "Game Feel (Steve Swink)", "chapter": "Real-Time Control & Response", "pages": "Ch. 1–4", "route": "/design#swink" }
+      ],
+      "whereAuthorsAgree": {
+        "en": "All three authors agree that screen tearing and erratic frame-time spikes break visual coherence and immersion, and that front/back buffer swapping is mandatory for clean presentation.",
+        "pt": "Todos os três autores concordam que tearing na tela e picos irregulares de tempo de quadro quebram a coerência visual e a imersão, e que a troca front/back buffer é obrigatória para apresentação limpa."
+      },
+      "whereAuthorsDisagree": {
+        "en": "GEA Ch. 10 highlights Triple Buffering as a practical way to keep the GPU busy and prevent halving frame rate when missing VSync. Swink's Game Feel cautions that every extra queued frame adds 16.7–33.3 ms to the input-to-photon loop, pushing twitch action games closer to the ~100 ms responsiveness ceiling where controls feel sluggish.",
+        "pt": "GEA Cap. 10 destaca o Triple Buffering como forma prática de manter a GPU ocupada sem cortar o FPS pela metade ao perder o VSync. Game Feel (Swink) alerta que cada quadro extra na fila soma 16,7–33,3 ms ao ciclo entrada-fóton, aproximando jogos de ação rápida do teto perceptual de ~100 ms onde o controle parece pesado."
+      },
+      "whenEachIsRight": {
+        "en": "Prefer double buffering (with VRR / dynamic resolution scaling / low-latency frame pacing) for competitive shooters, fighters, and precision platformers. Use triple buffering for cinematic 30 fps console/mobile games or heavy open worlds where steady throughput matters more than 1 frame of extra latency.",
+        "pt": "Prefira double buffering (com VRR / escala dinâmica de resolução / pacing de baixa latência) em shooters competitivos, jogos de luta e plataformas de precisão. Use triple buffering em títulos cinemáticos de 30 fps no celular/console ou mundos abertos pesados onde estabilidade de throughput importa mais que 1 quadro extra de latência."
+      }
+    },
+    {
+      "id": "forward-vs-deferred-art-lighting",
+      "name": {
+        "en": "Forward vs. Deferred Rendering, Lighting Readability & Visual Guidance",
+        "pt": "Forward vs. Deferred Rendering, Legibilidade de Iluminação e Direção Visual"
+      },
+      "mergedAliases": [
+        "Forward Rendering",
+        "Deferred Shading / G-Buffer",
+        "Pre-Pass Lighting",
+        "Figure-Ground Contrast",
+        "Environmental Guidance"
+      ],
+      "sources": [
+        { "book": "engine", "bookTitle": "Game Engine Architecture (2nd Ed.)", "chapter": "Ch. 10 (10.3.2–10.3.3 Lighting Architectures)", "pages": "pp. 521–532", "route": "/livros/engine/motor-renderizacao#gea-10-3-2" },
+        { "book": "ux-ui", "bookTitle": "The Pocket Mentor for Video Game UX UI", "chapter": "Visual Hierarchy & Contrast", "pages": "Ch. 3–5", "route": "/livros/ux-ui" },
+        { "book": "narrativa", "bookTitle": "The Game Narrative Toolbox", "chapter": "Play, Don't Tell & Environmental Cues", "pages": "Ch. 2–3", "route": "/livros/narrativa" }
+      ],
+      "whereAuthorsAgree": {
+        "en": "Lighting is never merely cosmetic: physically consistent shading (GEA) creates depth cues, guides player sightlines without intrusive HUD markers (Narrative Toolbox), and establishes figure-ground separation (Pocket Mentor UX UI).",
+        "pt": "Iluminação nunca é mero enfeite: sombreamento consistente (GEA) cria pistas de profundidade, guia o olhar do jogador sem poluir o HUD (Narrative Toolbox) e estabelece separação figura-fundo (Pocket Mentor UX UI)."
+      },
+      "whereAuthorsDisagree": {
+        "en": "GEA Ch. 10 shows how Deferred Shading scales gracefully to hundreds of local lights in O(geometry + lights) screen space, yet cripples hardware MSAA, complicates alpha-blended materials, and inflates G-buffer memory bandwidth on mobile tile-based GPUs. Meanwhile UX and stylized art guides often prioritize razor-sharp edges, rich transparent FX, and predictable material shading over raw light count.",
+        "pt": "GEA Cap. 10 mostra como Deferred Shading escala para centenas de luzes locais em espaço de tela O(geometria + luzes), mas sacrifica MSAA em hardware, complica materiais transparentes e explode a largura de banda do G-buffer em GPUs móveis tile-based. Já guias de UX e arte estilizada priorizam bordas nítidas, transparências ricas e leitura previsível acima da contagem bruta de luzes."
+      },
+      "whenEachIsRight": {
+        "en": "Use Deferred / Light Pre-Pass on desktop/console scenes packed with dynamic local lights and minimal full-screen transparency. Use Forward / Clustered Forward+ on mobile TBDR GPUs (iOS/Android), VR (where MSAA is critical), or stylized worlds needing diverse custom material models and crisp edges.",
+        "pt": "Use Deferred / Light Pre-Pass em cenas desktop/console cheias de luzes dinâmicas locais e pouca transparência de tela cheia. Use Forward / Clustered Forward+ em GPUs móveis TBDR (iOS/Android), VR (onde MSAA é vital) ou mundos estilizados que exigem modelos de material variados e bordas limpas."
+      }
+    },
+    {
+      "id": "post-processing-juice-vs-ux-accessibility",
+      "name": {
+        "en": "HDR Post-Processing & Visual Effects vs. HUD Clarity & Accessibility",
+        "pt": "Pós-Processamento HDR e Efeitos Visuais vs. Clareza de HUD e Acessibilidade"
+      },
+      "mergedAliases": [
+        "HDR Tone Mapping",
+        "Bloom / Motion Blur / DoF",
+        "sRGB / Gamma Pipeline",
+        "Juice & Feedback",
+        "Accessibility Toggles / WCAG"
+      ],
+      "sources": [
+        { "book": "engine", "bookTitle": "Game Engine Architecture (2nd Ed.)", "chapter": "Ch. 10 (10.4 Visual Effects & Overlays)", "pages": "pp. 532–542", "route": "/livros/engine/motor-renderizacao#gea-10-4" },
+        { "book": "ux-ui", "bookTitle": "The Pocket Mentor for Video Game UX UI", "chapter": "HUD, Contrast & Accessibility", "pages": "Ch. 6–9", "route": "/livros/ux-ui" },
+        { "book": "design", "bookTitle": "Game Feel (Steve Swink)", "chapter": "Polish & Sensory Amplification", "pages": "Ch. 5, 16", "route": "/design#swink" }
+      ],
+      "whereAuthorsAgree": {
+        "en": "All three agree that post-processing and overlays must serve communication, and that the 3D scene must finish linear-space lighting and tone mapping before crisp UI/HUD overlays are composited.",
+        "pt": "Todos os três concordam que pós-processamento e overlays existem para comunicar, e que a cena 3D precisa concluir iluminação em espaço linear e tone mapping antes de compor overlays nítidos de UI/HUD."
+      },
+      "whereAuthorsDisagree": {
+        "en": "GEA Ch. 10 and Swink celebrate aggressive bloom, depth of field, motion blur, and particle bursts as hallmarks of visual richness and tactile impact. Simon Brewer (Pocket Mentor UX UI) warns that uncontrolled bloom washes out HUD legibility, rapid flashes risk photosensitive triggers, and motion blur / chromatic aberration induce nausea for a large subset of players.",
+        "pt": "GEA Cap. 10 e Swink celebram bloom intenso, profundidade de campo, motion blur e partículas densas como marcas de riqueza visual e impacto tátil. Simon Brewer (Pocket Mentor UX UI) alerta que bloom descontrolado apaga a legibilidade do HUD, flashes rápidos trazem risco fotossensível e motion blur / aberração cromática provocam enjoo em boa parte dos jogadores."
+      },
+      "whenEachIsRight": {
+        "en": "Always composite 2D HUD overlays AFTER HDR tone mapping and post-processing (GEA 10.4.3), keep diegetic/world-space UI legible across luminance ranges, and expose independent toggles for motion blur, DoF, screen shake, and bloom intensity (Pocket Mentor UX UI).",
+        "pt": "Sempre componha overlays 2D de HUD APÓS o tone mapping HDR e o pós-processamento (GEA 10.4.3), mantenha UI diegética legível em toda faixa de luminância e exponha controles independentes para motion blur, DoF, tremor de câmera e intensidade de bloom (Pocket Mentor UX UI)."
+      }
+    }
+  ]
+}
