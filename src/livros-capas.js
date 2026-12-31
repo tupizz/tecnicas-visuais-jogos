@@ -211,7 +211,7 @@ export function capaLivro(id, pt = false, grande = false) {
         <circle r="44" fill="none" stroke="${th.cor}" stroke-opacity=".28" stroke-width="1.3" stroke-dasharray="4 5" class="anim-spin-slow"/>
         <circle r="27" fill="none" stroke="${th.cor2}" stroke-opacity=".45" stroke-width="1.5" stroke-dasharray="9 5" class="anim-spin-rev"/>
         <polygon points="0,-18 16,-9 16,9 0,18 -16,9 -16,-9" fill="${th.cor}" fill-opacity=".28" stroke="${th.cor}" stroke-width="2" class="anim-pulse"/>
-        <text x="0" y="4" text-anchor="middle" font-size="9" font-family="var(--mono)" font-weight="700" fill="#f0f9ff">60</text>
+        <text x="0" y="4" text-anchor="middle" font-size="9" font-family="var(--mono)" font-weight="700" fill="#f0f9ff">61</text>
         <circle cx="44" cy="0" r="4" fill="${th.cor}"/>
         <circle cx="-44" cy="0" r="4" fill="${th.cor2}"/>
         <circle cx="22" cy="-38" r="3.5" fill="#fbbf24"/>
@@ -232,7 +232,7 @@ export function capaLivro(id, pt = false, grande = false) {
     storytelling: t('STORY · 14 CH', 'STORY · 14 CAPS'),
     sellers: t('SYSTEMS · 12 SIMS', 'SISTEMAS · 12 SIMS'),
     swink: t('FEEL · 19 SIMS', 'FEEL · 19 SIMS'),
-    skills: t('AGENTSKILLS · 60', 'AGENTSKILLS · 60'),
+    skills: t('AGENTSKILLS · 61', 'AGENTSKILLS · 61'),
   }[id] || badge;
 
   return `<div class="${cls}" style="--capa-cor:${th.cor};--capa-cor2:${th.cor2};--capa-bg:${th.bg}" aria-hidden="true">

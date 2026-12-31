@@ -1,0 +1,93 @@
+/* Guide /personagem-3d. Colours, type and controls come from guia.css and biblioteca.css. */
+.personagem .voltar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px}
+.personagem h2{font-size:clamp(22px,2.4vw,27px);margin:0 0 14px;scroll-margin-top:20px}
+.personagem h3{font-size:17.5px;line-height:1.35;margin:0 0 6px}
+.personagem section{margin-top:64px;scroll-margin-top:24px}
+.personagem p,.personagem li{line-height:1.65}
+.personagem section a:not(.chip,.btn-sec),.p3-lead a{color:var(--link)}
+.p3-lead{font-size:17px;max-width:62ch;color:var(--muted-foreground);margin-bottom:22px}
+.p3-texto{max-width:70ch}
+.p3-texto ul{padding-left:20px;margin:0 0 16px;display:grid;gap:9px}
+
+/* The guard. The filled buttons are a little darker than --primary so that white text reads well in both themes. */
+#guarda{--cheio:color-mix(in srgb,var(--primary) 80%,#000)}
+.personagem #guarda{display:grid;grid-template-columns:minmax(0,1.32fr) minmax(300px,1fr);margin-top:0;border:1px solid var(--border-hi,var(--border));border-radius:16px;overflow:hidden;background:var(--panel)}
+.g3-cena{position:relative;aspect-ratio:1/1;max-height:640px;width:100%;overflow:hidden;background:radial-gradient(90% 70% at 50% 42%,#a9b5a3,#77856f)}
+:root[data-tema=claro] .g3-cena{background:radial-gradient(90% 70% at 50% 42%,#dfe6da,#b3bfab)}
+.g3-foto,.g3-cena canvas{position:absolute;inset:0;width:100%;height:100%}
+.g3-foto{object-fit:contain}
+.g3-cena canvas{visibility:hidden;touch-action:pan-y;cursor:grab}
+.g3-cena canvas:active{cursor:grabbing}
+.g3-cena canvas:focus-visible{outline-offset:-4px}
+.vivo .g3-cena canvas{visibility:visible}
+.vivo .g3-foto{visibility:hidden}
+.g3-cena [data-abrir]{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);min-height:46px;padding:10px 22px;border:0;border-radius:9px;background:var(--cheio);color:#fff;font:560 15px/1.2 var(--font-sans);white-space:nowrap;box-shadow:0 4px 18px rgb(0 0 0/.28)}
+#guarda [data-abrir]:disabled{opacity:1}
+.g3-cena [data-abrir]:hover{background:color-mix(in srgb,var(--cheio) 88%,#000)}
+.g3-cena [data-abrir][hidden]{display:none}
+.personagem .g3-aviso{position:absolute;inset:auto 16px 78px;margin:0;text-align:center;color:#14201a;font-size:15px}
+.g3-painel{padding:clamp(16px,2vw,26px);display:flex;flex-direction:column;gap:18px;min-width:0}
+.personagem .g3-legenda{font-size:18px;line-height:1.5;min-height:6em;margin:0;text-wrap:pretty}
+.g3-clipes{display:flex;flex-wrap:wrap;gap:7px}
+#guarda .g3-painel button{min-height:44px;padding:8px 13px;border-radius:9px;border:1px solid var(--border-hi,var(--border));background:var(--secondary);font:520 14px/1.2 var(--font-sans)}
+#guarda .g3-painel button:hover:not(:disabled){border-color:var(--link)}
+#guarda .g3-painel button[aria-pressed=true]{background:var(--cheio);border-color:var(--cheio);color:#fff}
+#guarda button:disabled,#guarda input:disabled{opacity:.5;cursor:default}
+.g3-vistas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:auto}
+.g3-tempo{display:grid;grid-template-columns:86px minmax(0,1fr);gap:4px 12px;align-items:center}
+.g3-tempo input{width:100%;height:44px;margin:0;accent-color:var(--primary)}
+.g3-tempo output{grid-column:2;font:13px var(--mono);color:var(--muted-foreground);font-variant-numeric:tabular-nums}
+.g3-extras{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+
+.p3-numeros{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin:24px 0 0;border-block:1px solid var(--border)}
+.p3-numeros div{display:flex;flex-direction:column-reverse;padding:16px 14px 16px 0}
+.p3-numeros dt{font-size:14px;color:var(--muted-foreground)}
+.p3-numeros dd{margin:0;font-size:24px;font-weight:560;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.p3-indice{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.p3-indice .chip{margin:0;min-height:40px;display:inline-flex;align-items:center;padding:6px 13px}
+
+.personagem .st td{font-size:15px;line-height:1.55;width:33.33%}
+.personagem .st+.p3-texto{margin-top:16px}
+.p3-duas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
+.p3-duas>div{min-width:0}
+.p3-duas details{border-top:1px solid var(--border)}
+.p3-duas details:last-child{border-bottom:1px solid var(--border)}
+.p3-duas summary{min-height:48px;padding:12px 0;font-weight:540}
+.p3-duas details .cmd-wrap{margin:0 0 16px}
+.p3-duas details .esquema{white-space:pre-wrap;font:15px/1.55 var(--font-sans)}
+.p3-duas div>.cmd-wrap{margin-bottom:14px}
+
+.p3-passos{list-style:none;counter-reset:p;margin:0;padding:0}
+.p3-passos>li{counter-increment:p;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 44px;align-items:start;padding:34px 0;border-top:1px solid var(--border)}
+.p3-passos>li:first-child{padding-top:26px}
+.p3-passos h3{font-size:20px;letter-spacing:-.015em;margin-bottom:10px}
+.p3-passos h3:before{content:counter(p) ". ";color:var(--link);font-variant-numeric:tabular-nums}
+.p3-passos p:last-child{margin-bottom:0}
+/* Left: what to do. Right: what happened with the guard. */
+.p3-guarda .p3-fotos{margin-bottom:14px}
+.p3-caso{color:var(--muted-foreground)}
+.p3-caso strong{color:var(--foreground)}
+.p3-fotos{display:grid;gap:10px}
+.p3-fotos.n2:not(.largas){grid-template-columns:1fr 1fr}
+.p3-fotos figure{margin:0;position:relative}
+.p3-fotos img{display:block;width:100%;height:auto;border-radius:11px;background:radial-gradient(90% 70% at 50% 42%,#a9b5a3,#77856f)}
+.p3-fotos figcaption{margin-top:6px;font-size:14px;color:var(--muted-foreground)}
+.p3-pescoco{max-width:760px;margin-bottom:22px}
+#filme video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:14px;background:#2b322a}
+.personagem .skill-toolbar{margin:0 0 18px}
+
+@media(max-width:1180px){.personagem #guarda{grid-template-columns:minmax(0,1fr)}.g3-cena{max-height:560px}.personagem .g3-legenda{min-height:0}}
+@media(max-width:860px){
+  .p3-duas,.p3-passos>li{grid-template-columns:minmax(0,1fr)}
+  .p3-numeros{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .p3-numeros div{padding:11px 0}
+  .personagem section{margin-top:52px}
+}
+@media(max-width:560px){
+  .personagem .st td{width:auto}
+  .personagem .st td[data-l]:before{color:var(--subtle,var(--muted-foreground))}
+  .g3-cena{aspect-ratio:1/1.05}
+  .g3-cena [data-abrir]{bottom:9px;min-height:44px}
+  .personagem .g3-legenda{min-height:6em;font-size:17px}
+  #guarda .g3-painel button{padding:8px 11px}
+}

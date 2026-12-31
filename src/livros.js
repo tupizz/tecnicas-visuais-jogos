@@ -15,6 +15,7 @@ import { livros as livrosDesign } from './design/leitura.js';
 import { marca } from './navegacao.js';
 import { diagramaLivro } from './livros-diagramas.js';
 import { capaLivro, emblemaCapitulo, graficoBibliotecaLivros, iconeExplicacao } from './livros-capas.js';
+import { TOTAL_SKILLS } from './skills-proprias.js';
 import { SKILL_BY_CHAPTER, SKILLS_BY_CHAPTER, SKILLS_DADOS } from './skills-dados.js';
 import { GPP_VIDEO_COMPLETO, GPP_VIDEOS, gppWatchUrl } from './livros-padroes-videos.js';
 import { GEA_VIDEO_COMPLETO, GEA_VIDEOS, geaWatchUrl } from './livros-engine-videos.js';
@@ -376,8 +377,8 @@ function shellPagina({ rota, titulo, descricao, estilo, classe, conteudo, ativa 
 ${cabecalho(ativa)}
 ${conteudo}
 <footer class="mu"><p>${l(
-  'LLM &amp; Agent access: <a href="/llms.txt" data-raw>llms.txt</a> · <a href="/' + rota + '.md" data-raw>Raw Markdown</a> · <a href="/skills">' + SKILLS_DADOS.length + ' Agent Skills (agentskills.io)</a>.',
-  'Acesso para LLMs e Agentes: <a href="/llms.txt" data-raw>llms.txt</a> · <a href="/' + rota + '.md" data-raw>Markdown puro</a> · <a href="/skills">' + SKILLS_DADOS.length + ' Agent Skills (agentskills.io)</a>.'
+  'LLM &amp; Agent access: <a href="/llms.txt" data-raw>llms.txt</a> · <a href="/' + rota + '.md" data-raw>Raw Markdown</a> · <a href="/skills">' + TOTAL_SKILLS + ' Agent Skills (agentskills.io)</a>.',
+  'Acesso para LLMs e Agentes: <a href="/llms.txt" data-raw>llms.txt</a> · <a href="/' + rota + '.md" data-raw>Markdown puro</a> · <a href="/skills">' + TOTAL_SKILLS + ' Agent Skills (agentskills.io)</a>.'
 )}</p></footer>
 </main>
 <script src="/comum.js"></script><script type="module" src="/livros-busca.js"></script></body></html>`;
@@ -450,7 +451,7 @@ export function paginaLivros(estilo) {
       <span class="livro-tag">${l(`AI Agents · ${SKILLS_DADOS.length} SKILL.md files`, `Agentes IA · ${SKILLS_DADOS.length} arquivos SKILL.md`)}</span>
       <strong>${l('Shareable Agent Skills', 'Agent Skills Compartilháveis')}</strong>
       <span class="mu">${l('All 7 structured books distilled into agentskills.io skills with triggers, gotchas, measurable gates, 62 SVGs & llms.txt.', 'Todos os 7 livros estruturados destilados em skills agentskills.io com gatilhos, armadilhas, métricas, 62 SVGs e llms.txt.')}</span>
-      <span class="livro-cta">${l(`Browse & download ${SKILLS_DADOS.length} skills →`, `Explorar e baixar ${SKILLS_DADOS.length} skills →`)}</span>
+      <span class="livro-cta">${l(`Browse & download ${TOTAL_SKILLS} skills →`, `Explorar e baixar ${TOTAL_SKILLS} skills →`)}</span>
     </a>
   </div>
 

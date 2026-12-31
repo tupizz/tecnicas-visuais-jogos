@@ -1,4 +1,4 @@
-// Strict validator for all 60 agentskills.io skills across 7 classic books, 60 references/chapter.md,
+// Strict validator for the 60 agentskills.io skills from 7 classic books, the skill from our own project, 60 references/chapter.md,
 // 75 rendered chapter SVGs (62 distinct SVGs), 26 reference tables, manifest.json, llms.txt, llms-full.txt & .md twins.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -10,6 +10,7 @@ import { CAPS_TEORIA } from '../src/en/livros-teoria.js';
 import { CAPS_NARRATIVA } from '../src/en/livros-narrativa.js';
 import { CAPS_ESCRITA } from '../src/en/livros-escrita.js';
 import { CAPS_STORYTELLING } from '../src/en/livros-storytelling.js';
+import { SKILLS_PROPRIAS } from '../src/skills-proprias.js';
 import { TECNICAS } from '../src/en/content.js';
 
 const pub = new URL('../public/', import.meta.url);
@@ -100,8 +101,8 @@ for (const prefix of ['', 'pt/']) {
 
 // 4. Validate manifest.json, llms.txt, llms-full.txt and .md twins across all 7 books
 const manifest = JSON.parse(read('skills/manifest.json'));
-assert.equal(manifest.count, 60);
-assert.equal(manifest.skills.length, 60);
+assert.equal(manifest.count, 61);
+assert.equal(manifest.skills.length, 61);
 
 const mdTwins = [
   'llms.txt', 'llms-full.txt', 'skills.md', 'livros.md',
@@ -133,4 +134,37 @@ for (const [id] of TECNICAS) {
   assert(llms.includes(`/t/${id}.md`), `llms.txt missing t/${id}.md`);
 }
 
-console.log(`skills OK: 60 agentskills.io SKILL.md + 60 references + 75 book SVGs + 26 reference tables + ${searchIdx.length} Cmd+K entries + 7 book .md mirrors + llms.txt + ${TECNICAS.length} technique .md twins verified.`);
+// 5. The skill from our own project: every published file matches its source, the links inside it work, and the site leads to it
+const sitemap = read('sitemap.xml');
+assert.equal(SKILLS_PROPRIAS.length, 1);
+for (const s of SKILLS_PROPRIAS) {
+  const pasta = `skills/${s.name}/`;
+  const entrada = manifest.skills.find(x => x.name === s.name);
+  assert(entrada && NAME_RE.test(s.name) && !uniqueNames.has(s.name));
+  assert(s.description.length >= 60 && s.description.length <= 1024 && /\bUse when\b/.test(s.description), `${s.name} description`);
+  assert(read(`${pasta}SKILL.md`).split('\n').length < 500 && read(`${pasta}SKILL.md`).length < 20000, `${s.name} too long`);
+  assert.deepEqual(entrada.files.map(u => u.split(pasta)[1]).sort(), [...s.arquivos].sort());
+  for (const f of s.arquivos) {
+    const texto = read(pasta + f);
+    assert.equal(texto, fs.readFileSync(new URL(`../src/skills/${s.name}/${f}`, import.meta.url), 'utf8'), f);
+    if (f.endsWith('.md')) for (const [, alvo] of texto.matchAll(/\]\((?!https?:|#)([^)#]+)/g)) {
+      assert(exists(new URL(alvo, `file:///${pasta}${f}`).pathname.slice(1)), `${f} links to missing ${alvo}`);
+    }
+  }
+  assert(llms.includes(`/${pasta}SKILL.md`) && llms.includes('/personagem-3d'), 'llms.txt');
+  assert(read('llms-full.txt').includes(s.raw.slice(-400).trim()), 'llms-full.txt has the text of the skill');
+  assert(searchIdx.some(x => JSON.stringify(x).includes('/personagem-3d')) && searchIdx.some(x => JSON.stringify(x).includes(`/skills/${s.name}`)), 'search index');
+  assert(read('personagem-3d.md').length > 5000);
+  for (const [prefix, raiz] of [['', ''], ['pt/', '/pt']]) {
+    for (const rota of [`skills/${s.name}`, 'personagem-3d']) {
+      const html = read(`${prefix}${rota}.html`);
+      const semCodigo = html.replace(/<pre[\s\S]*?<\/pre>/g, '');
+      assert(html.includes('fluidanimation.dev') && !semCodigo.includes('undefined'), prefix + rota);
+      assert(sitemap.includes(`<loc>https://tecnicas-visuais-jogos.vercel.app${raiz}/${rota}</loc>`), `sitemap ${prefix}${rota}`);
+    }
+    assert(read(`${prefix}skills.html`).includes(`href="${raiz}/personagem-3d"`), 'hub leads to the guide');
+    assert(read(`${prefix}index.html`).includes(`href="${raiz}/personagem-3d"`), 'home leads to the guide');
+  }
+}
+
+console.log(`skills OK: 60 book skills + ${SKILLS_PROPRIAS.length} from our own project, agentskills.io format + 60 references + 75 book SVGs + 26 reference tables + ${searchIdx.length} Cmd+K entries + 7 book .md mirrors + llms.txt + ${TECNICAS.length} technique .md twins verified.`);

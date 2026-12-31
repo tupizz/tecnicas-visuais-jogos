@@ -21,6 +21,7 @@ export const DOMINIOS_SKILLS = {
   ux: ['Game UX, HUD & Accessibility', 'UX de Jogos, HUD e Acessibilidade'],
   design: ['Game Design Theory & Balance', 'Teoria de Game Design e Balanço'],
   narrative: ['Narrative, Dialogue & Worldbuilding', 'Narrativa, Diálogo e Worldbuilding'],
+  characters: ['3D Characters & Animation', 'Personagens 3D e Animação'],
 };
 
 export const SKILLS_DADOS = [

@@ -9,6 +9,7 @@ const caminhos={
   lab:'M9 3h6M10 3v6L4 19q-1 2 1 2h14q2 0 1-2L14 9V3M8 14h8',
   books:'M3 4q6-1 9 2 3-3 9-2v15q-6-1-9 2-3-3-9-2zM12 6v15',
   skills:'M12 3l2.5 5 5.5.8-4 3.9.9 5.5L12 15.6 7.1 18.2l.9-5.5-4-3.9 5.5-.8Z',
+  character:'M12 3a4 4 0 0 1 4 4v3H8V7a4 4 0 0 1 4-4ZM9 7.5h6M5 21v-5a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v5M9 21v-5m6 5v-5',
   scenes:'M3 5h18v15H3zM3 10h18M10 5l-4 5M17 5l-4 5',
   glossary:'M4 4h16v16H4zM8 9h8M8 13h5',
   prompts:'M5 6l6 6-6 6m8 0h7',filter:'M3 7h10m4 0h4M3 17h4m4 0h10M13 4v6M7 14v6',
@@ -34,7 +35,8 @@ const grupos=[
     ['engineering','/#engenharia',l('Game engineering','Engenharia de jogos'),l('Game engineering','Engenharia de jogos'),'61'],
   ]],
   [l('AI & Agents','IA e Agentes'),[
-    ['skills','/skills','Skills','Skills','60'],
+    ['skills','/skills','Skills','Skills','61'],
+    ['character','/personagem-3d',l('3D character','Personagem 3D'),l('3D character','Personagem 3D'),''],
     ['prompts','/prompts','Prompts','Prompts','24'],
   ]],
 ];

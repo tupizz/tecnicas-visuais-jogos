@@ -1,7 +1,11 @@
 # Game Development Agent Skills (agentskills.io)
 
-> 60 spec-compliant Agent Skills distilled from 7 classic game development books (Engine, Patterns, UX/UI, Design Theory, Narrative Design, Game Writing & Interactive Storytelling).
+> 61 spec-compliant Agent Skills: 60 distilled from 7 classic game development books (Engine, Patterns, UX/UI, Design Theory, Narrative Design, Game Writing & Interactive Storytelling) and 1 from a real 3D character.
 > Machine catalog: https://tecnicas-visuais-jogos.vercel.app/skills/manifest.json · Full site index: https://tecnicas-visuais-jogos.vercel.app/llms.txt
+
+## From a real project
+
+- [animated-3d-character](https://tecnicas-visuais-jogos.vercel.app/skills/animated-3d-character/SKILL.md): Animated 3D Game Character, from One Sentence to a Checked .glb. [Guide](https://tecnicas-visuais-jogos.vercel.app/personagem-3d.md), files: [build.md](https://tecnicas-visuais-jogos.vercel.app/skills/animated-3d-character/references/build.md), [guard-example.md](https://tecnicas-visuais-jogos.vercel.app/skills/animated-3d-character/references/guard-example.md), [prompts.md](https://tecnicas-visuais-jogos.vercel.app/skills/animated-3d-character/references/prompts.md), [troubleshooting.md](https://tecnicas-visuais-jogos.vercel.app/skills/animated-3d-character/references/troubleshooting.md), [check-glb.mjs](https://tecnicas-visuais-jogos.vercel.app/skills/animated-3d-character/scripts/check-glb.mjs)
 
 ## Game Programming Patterns (Robert Nystrom) (20 skills)
 

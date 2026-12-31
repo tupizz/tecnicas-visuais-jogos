@@ -16,7 +16,7 @@ export function paginaOrcamento(estilo) {
   );
 
   const conteudo = `
-  <nav class="voltar">${voltar('/', l('Library', 'Biblioteca'))}<a class="topo" href="/skills">${l('All 44 Agent Skills', 'Todas as 44 Agent Skills')} →</a></nav>
+  <nav class="voltar">${voltar('/', l('Library', 'Biblioteca'))}<a class="topo" href="/skills">${l('All 61 Agent Skills', 'Todas as 61 Agent Skills')} →</a></nav>
   <h1>${titulo}</h1>
   <p class="intro-livros">${l(
     'Stress-test your frame time and GPU texture memory before writing code, or diagnose your primary bottleneck to get a tailored visual + book + <code>agentskills.io</code> action stack.',

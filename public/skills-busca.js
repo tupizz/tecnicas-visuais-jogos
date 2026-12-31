@@ -47,6 +47,7 @@ if (packCmd && packTarget) {
     ux: ['game-ux-psychology-gestalt', 'game-ui-diegetic-hud-layout', 'game-ui-accessibility-contrast', 'game-ux-wireframing-playtesting', 'invisible-onboarding-teaching'],
     narrative: ['narrative-design-pillars-bible', 'nonlinear-story-structures', 'interactive-dialogue-trees-barks', 'dialogue-engines-interchangeable', 'environmental-storytelling-cities', 'game-characters-player-mask', 'participatory-story-environments'],
     design: ['game-systems-taxonomy-elegance', 'meaningful-decisions-randomness', 'invisible-onboarding-teaching', 'game-ux-wireframing-playtesting', 'game-architecture-tradeoffs'],
+    character: ['animated-3d-character', 'animation-blend-trees-ik', 'pbr-linear-shadows-lighting', 'resource-manager-asset-pipeline'],
     clear: [],
   };
 
@@ -57,7 +58,15 @@ if (packCmd && packTarget) {
   function buildScript(dir) {
     const slugs = [...picked];
     if (!slugs.length) return l('# Select at least one skill below or pick a starter preset above.', '# Selecione ao menos uma skill abaixo ou escolha um preset acima.');
-    return `for s in ${slugs.join(' ')}; do\n  mkdir -p ${dir}/$s/references\n  curl -fsSL ${URL_BASE}/skills/$s/SKILL.md -o ${dir}/$s/SKILL.md\n  curl -fsSL ${URL_BASE}/skills/$s/references/chapter.md -o ${dir}/$s/references/chapter.md\ndone`;
+    // Skills from our own projects bring several files; the ones from books always have the same two.
+    const arquivos = Object.fromEntries(checks.filter(c => c.dataset.arquivos).map(c => [c.dataset.pack, c.dataset.arquivos.split(' ')]));
+    const proprias = slugs.filter(s => arquivos[s]).map(s => {
+      const pastas = [...new Set(arquivos[s].filter(f => f.includes('/')).map(f => `${dir}/${s}/${f.split('/')[0]}`))];
+      return `mkdir -p ${pastas.join(' ')}\nfor f in ${arquivos[s].join(' ')}; do\n  curl -fsSL ${URL_BASE}/skills/${s}/$f -o ${dir}/${s}/$f\ndone`;
+    });
+    const livros = slugs.filter(s => !arquivos[s]);
+    if (!livros.length) return proprias.join('\n');
+    return `for s in ${livros.join(' ')}; do\n  mkdir -p ${dir}/$s/references\n  curl -fsSL ${URL_BASE}/skills/$s/SKILL.md -o ${dir}/$s/SKILL.md\n  curl -fsSL ${URL_BASE}/skills/$s/references/chapter.md -o ${dir}/$s/references/chapter.md\ndone` + proprias.map(c => '\n' + c).join('');
   }
 
   function syncPack() {
