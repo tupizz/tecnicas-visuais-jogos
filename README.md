@@ -31,7 +31,22 @@ The examples and experiments are original teaching models.
 | Michael Sellers · Advanced Game Design | [12 chapters](docs/design/en/README.md#sellers) · [When does the second machine arrive?](docs/design/en/sellers-2.md) | [12 capítulos](docs/design/pt/README.md#sellers) · [Quando chega a segunda máquina?](docs/design/pt/sellers-2.md) |
 | Steve Swink · Game Feel | [19 chapters](docs/design/en/README.md#swink) · [Can a longer press clear the gap?](docs/design/en/swink-13.md) | [19 capítulos](docs/design/pt/README.md#swink) · [Segurar o botão basta para cruzar o vão?](docs/design/pt/swink-13.md) |
 
-Browse all **9 classic books** and **9 problem tracks** in the [Books hub](https://tecnicas-visuais-jogos.vercel.app/livros) ([em português](https://tecnicas-visuais-jogos.vercel.app/pt/livros)), or install any of the **60 shareable [Agent Skills](https://tecnicas-visuais-jogos.vercel.app/skills)** (`agentskills.io` format — each with `SKILL.md`, `references/chapter.md`, 62 inline SVG diagrams, and 26 comparison matrices).
+## Make an animated 3D character
+
+[![A caravan guard looks at the rim of his turquoise shield](public/guarda/og.jpg)](https://tecnicas-visuais-jogos.vercel.app/personagem-3d)
+
+The [guide](https://tecnicas-visuais-jogos.vercel.app/personagem-3d) ([em português](https://tecnicas-visuais-jogos.vercel.app/pt/personagem-3d)) follows one guard from a sentence to a file with 11 animations.
+Turn him in 3D, see what he cost, and read what went wrong and how it was corrected.
+The [skill](https://tecnicas-visuais-jogos.vercel.app/skills/animated-3d-character) gives the same twelve steps to your AI agent, with prompts and a program that measures the finished `.glb`.
+
+The guard was built with [3D Character Fluid Animation](https://fluidanimation.dev), a paid skill by another author.
+It is not included here, and our skill also works without it.
+
+## Books and Agent Skills
+
+Browse all **9 classic books** and **9 problem tracks** in the [Books hub](https://tecnicas-visuais-jogos.vercel.app/livros) ([em português](https://tecnicas-visuais-jogos.vercel.app/pt/livros)), or install any of the **61 shareable [Agent Skills](https://tecnicas-visuais-jogos.vercel.app/skills)** in the `agentskills.io` format.
+Sixty come from the books, each with `SKILL.md` and `references/chapter.md`, and share 62 inline SVG diagrams and 26 comparison matrices.
+The other one comes from making the guard above.
 
 For LLMs and AI agents, the library exposes [`/llms.txt`](https://tecnicas-visuais-jogos.vercel.app/llms.txt), [`/llms-full.txt`](https://tecnicas-visuais-jogos.vercel.app/llms-full.txt), [`/skills/manifest.json`](https://tecnicas-visuais-jogos.vercel.app/skills/manifest.json), and clean `.md` mirrors for every book, skill, glossary entry, and visual technique.
 
@@ -125,7 +140,9 @@ This is what each part does.
 | `src/roteiros.js` | The prompts, with specific actions, constraints and checks. |
 | `src/cenas.js`, `src/fontes.js` | The steps of each scene and what each reference is useful for. |
 | `src/livros-*.js`, `src/livros-diagramas.js`, `src/livros.js`, `src/livros-busca.js` | Complete bilingual guides for 7 structured books (GPP 20 ch., GEA 16 ch., Brewer UX/UI 8 mod., Burgun Theory 6 ch., Narrative Toolbox 9 ch., Game Writing 9 mod., Interactive Storytelling 7 mod. — 75 chapters, 26 reference matrices, 62 inline SVGs), the `/livros` 9-book hub, 9 problem tracks, and cross-links. |
-| `src/skills-dados.js`, `src/skills.js`, `src/skills-busca.js` | Generator for 60 `agentskills.io` skills (`SKILL.md` + `references/chapter.md`), `/skills` pack builder with 8 curated presets, `manifest.json`, `search-index.json`, `/llms.txt`, `/llms-full.txt`, and `.md` twins for all 7 structured books. |
+| `src/skills-dados.js`, `src/skills.js`, `src/skills-busca.js` | Generator for the 60 `agentskills.io` skills from the books (`SKILL.md` + `references/chapter.md`), `/skills` pack builder with 9 curated presets, `manifest.json`, `search-index.json`, `/llms.txt`, `/llms-full.txt`, and `.md` twins for all 7 structured books. |
+| `src/skills/`, `src/skills-proprias.js` | Skills written from our own projects. The folder is published exactly as it is, and the list in `skills-proprias.js` puts it on the hub, in the manifest and in the search. |
+| `src/personagem-3d.js`, `src/personagem-3d.css`, `src/guarda.js` | The 3D character guide in both languages, and the viewer that loads the guard when asked. |
 | `src/orcamento.js`, `src/orcamento-app.js`, `src/paleta.js` | Interactive Frame Budget & Mobile VRAM estimator + 3-step game triage (`/orcamento`) and global `⌘K` Command Palette (`paleta.js`). |
 | `src/en/` | The English text, in files with the same names. Links and ids come from the originals. |
 | `src/textos.js` | Picks the language for the build. |
@@ -135,7 +152,7 @@ This is what each part does.
 | `src/design/` | Problems, practices and chapter links shared by the site and GitHub. The live experiments use the models in `modelos.js`. |
 | `src/shaders.js` | GLSL shaders for the original 32 techniques. `ON` is 0 on the "without" half and 1 on the "with" half. |
 | `src/ilustracoes.js` | Canvas drawings for the newer techniques, used for the still image and for the animation. |
-| `render/` | Local tools that save the images. [Matsynth recipes and instructions](render/matsynth/README.md) are there too. |
+| `render/` | Local tools that save the images. [Matsynth recipes and instructions](render/matsynth/README.md) and the [3D library of the guard's viewer](render/visor/README.md) are there too. |
 | `test/` | The checks described below. |
 
 ### Add a design reference
@@ -156,6 +173,14 @@ This is what each part does.
    Reuse a chapter module in a quick practice through `src/design/experiencias.js`.
 6. Update the expected chapter destinations in `test/design.mjs` and run the build.
    The site and Markdown indexes, backlinks and drawings come from the same sources.
+
+### Add a skill from a project
+
+1. Create `src/skills/<name>/SKILL.md`, with `references/` and `scripts/` if it needs them.
+   Publish only what you wrote or what an open license lets you share.
+2. Add one entry to `SKILLS_PROPRIAS` in `src/skills-proprias.js`, with the titles, the Portuguese description, the picture and the guide.
+3. Build and run `node test/skills.mjs`.
+   It compares every published file with its source and follows the links inside the skill.
 
 ### Add a technique
 
@@ -223,6 +248,7 @@ node test/oficinas.mjs http://localhost:8790 ../evidence
 node test/gestos.mjs http://localhost:8790 ../evidence
 node test/experiencias.mjs http://localhost:8790 ../evidence
 node test/leitura.mjs http://localhost:8790 ../evidence
+node test/personagem.mjs http://localhost:8790 ../evidence
 ```
 
 - `explorar.mjs` checks bilingual problem searches, chapter numbers, filtering, direct links, back navigation and the lab.
@@ -230,6 +256,7 @@ node test/leitura.mjs http://localhost:8790 ../evidence
 - `oficinas.mjs` checks purchase timing, savings and the extra part on the direct workshop link.
 - `gestos.mjs` checks release outside a control, focus loss, cancellation, drawing and timed inputs between frames.
 - `leitura.mjs` follows the index and verifies the explanation and worked examples with JavaScript disabled.
+- `personagem.mjs` opens the guard in 3D, plays the 11 clips, turns him with the keyboard, recovers from a failed download, and runs the copied install command in an empty folder.
 - `catalogo.mjs` exercises every comparison and opens all 26 chapter destinations in each language.
 - `capitulos.mjs` opens all 31 readings in both languages, checks keyboard focus and touch navigation back to filtered results, and follows links across the books.
   Set `AXE` to the local path of `axe.min.js` for automated accessibility checks.
@@ -248,7 +275,7 @@ Video playback depends on the original service and is not tested.
 
 ## What is ready
 
-The 59 techniques, the 61 terms, the five scenes, the prompt editor (24 custom situations + 59 techniques), the Matsynth guide, the Frame Budget workbench, 60 installable Agent Skills, and 7 complete structured book guides (75 chapters across Engine, Patterns, UX/UI, Design Theory, Narrative Design, Game Writing, and Interactive Storytelling) are complete in both languages.
+The 59 techniques, the 61 terms, the five scenes, the prompt editor (24 custom situations + 59 techniques), the Matsynth guide, the Frame Budget workbench, 61 installable Agent Skills, the 3D character guide, and 7 complete structured book guides (75 chapters across Engine, Patterns, UX/UI, Design Theory, Narrative Design, Game Writing, and Interactive Storytelling) are complete in both languages.
 The design guide covers all 12 chapters of *Advanced Game Design* and 19 of *Game Feel*.
 
 ## Limits
