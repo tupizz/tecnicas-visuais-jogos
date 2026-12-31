@@ -19,6 +19,7 @@ import { DOMINIOS_SKILLS, SKILLS_DADOS, SKILLS_MAP } from './skills-dados.js';
 import { GPP_VIDEOS, gppWatchUrl } from './livros-padroes-videos.js';
 import { GEA_VIDEOS, geaWatchUrl } from './livros-engine-videos.js';
 import { renderOrcamentoMarkdown } from './orcamento.js';
+import { renderDeepChapterMarkdownGea } from './capitulo-profundo.js';
 
 const URL_BASE = 'https://tecnicas-visuais-jogos.vercel.app';
 const TERMOS_MAP = Object.fromEntries(termos.map(t => [t.id, t]));
@@ -636,6 +637,8 @@ export async function gerarArquivosLLM(publicDir) {
   ].join('\n');
   write('glossario.md', glossMd);
   write('orcamento.md', renderOrcamentoMarkdown());
+  const deepGeaMd = renderDeepChapterMarkdownGea();
+  if (deepGeaMd) write('livros/engine/motor-renderizacao.md', deepGeaMd);
 
   // Global bilingual search index for Cmd+K Command Palette (/search-index.json)
   const [
@@ -704,6 +707,14 @@ export async function gerarArquivosLLM(publicDir) {
         k: `${ch.busca} ${cPt.busca} ${bk.sigla} ${bk.livro.autor}`,
       };
     })),
+    ...(deepGeaMd ? [{
+      kind: 'book', href: '/livros/engine/motor-renderizacao',
+      tEn: 'GEA Ch. 10 Deep Edition · The Rendering Engine',
+      tPt: 'GEA Cap. 10 Profundo · O Motor de Renderização',
+      sEn: 'Steps 1–8 verified: 168/168 ledger, 65 inspected figures, Z-Buffer calculator & 2025–2026 updates',
+      sPt: 'Etapas 1–8 verificadas: 168/168 ledger, 65 figuras inspecionadas, calculadora Z-Buffer e atualizações 2025–2026',
+      k: 'rendering engine z-buffer reversed-z early-z deferred pbr shadows gamma deep chapter',
+    }] : []),
     ...termos.map(t => {
       const tPt = ptTermMap[t.id];
       return {
@@ -747,6 +758,7 @@ export async function gerarArquivosLLM(publicDir) {
     '## Complete Book Guides (Markdown)',
     '',
     ...enBookList.map(bk => `- [${bk.authorLabel} (${bk.caps.length} chapters)](${URL_BASE}/${bk.mdFile}): ${bk.livro.edicao}`),
+    ...(deepGeaMd ? [`- [GEA Ch. 10 Deep Edition — The Rendering Engine (168/168 Ledger · 65 Visually Inspected Figures)](${URL_BASE}/livros/engine/motor-renderizacao.md): Full 3-provenance synthesis, redrawn figures & 2025–2026 updates`] : []),
     `- [Books Hub (9 books)](${URL_BASE}/livros.md): Overview connecting engine, design, UX/UI and narrative books`,
     `- [Engineering Glossary (61 terms)](${URL_BASE}/glossario.md): Definitions, mechanics and game verification checks`,
     '',

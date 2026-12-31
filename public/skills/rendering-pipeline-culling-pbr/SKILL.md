@@ -28,7 +28,7 @@ Use lean Forward rendering on mobile/WebGL with float Reversed-Z, hardware-compr
 Progress:
 - [ ] Step 1: Enable float **Reversed-Z** (`near=1, far=0`) or push `near` plane out as far as possible to kill distant z-fighting.
 - [ ] Step 2: Compress GPU textures to hardware block formats (ASTC 4x4 on iOS/mobile, BC7/ETC2) with mipmaps and anisotropic filtering (4x VRAM + bandwidth win).
-- [ ] Step 3: Sort opaque meshes **front-to-back** (maximizing GPU Early-Z / TBDR HSR) and transparent meshes back-to-front; minimize alpha-test `discard` on mobile foliage.
+- [ ] Step 3: Sort opaque meshes via a **64-bit render sort key** (pass/shader/material + **front-to-back** depth to maximize GPU Early-Z / TBDR HSR), isolate alpha-tested `discard` geometry into a separate late/prepass bucket, and render transparent meshes **back-to-front** with `depthWrite = false`.
 - [ ] Step 4: Collapse draw calls via state sorting, Flyweight shared materials, `InstancedMesh`, `BatchedMesh`, or multi-draw indirect.
 - [ ] Step 5: Apply texel snapping on Cascaded Shadow Maps (kills shadow swimming), compute all PBR/IBL lighting in linear HDR space, apply ACES tone mapping + sRGB encode once, and warm up shader variants before gameplay.
 

@@ -1,0 +1,87 @@
+{
+  "schemaVersion": "1.0.0",
+  "repo": "tecnicas-visuais-jogos",
+  "updatedAt": "2026-12-31",
+  "policy": {
+    "en": "Stored strictly apart from classic book content. Every item cites a primary source (official specification, hardware vendor engineering blog, or W3C/Khronos document) with URL, date, and explicit verdict on whether recent 2025–2026 advances confirm, update, or contradict the book.",
+    "pt": "Armazenado estritamente separado do conteúdo clássico dos livros. Cada item cita fonte primária (especificação oficial, blog de engenharia de fabricante de GPU ou documento W3C/Khronos) com URL, data e veredito explícito indicando se o avanço de 2025–2026 confirma, atualiza ou contradiz o livro."
+  },
+  "updates": [
+    {
+      "id": "gea-ch10-work-graphs-mesh-shaders",
+      "bookSlug": "gea-2e",
+      "chapterNum": 10,
+      "chapterRoute": "/livros/engine/motor-renderizacao",
+      "topic": {
+        "en": "GPU-Driven Pipelines: DirectX 12 Work Graphs, Mesh Nodes & Vulkan Mesh Shaders",
+        "pt": "Pipelines Guiados pela GPU: DirectX 12 Work Graphs, Mesh Nodes e Vulkan Mesh Shaders"
+      },
+      "stance": "updates",
+      "date": "2025–2026",
+      "summary": {
+        "en": "GEA 2e (2014) describes a CPU-submitted fixed vertex/tessellation/geometry pipeline where the CPU performs frustum/occlusion culling and submits individual draw calls. In 2025–2026, DirectX 12 Work Graphs with Mesh Nodes and Vulkan Mesh Shaders (VK_EXT_mesh_shader) replace the fixed input-assembler/vertex/geometry stages with cooperative GPU Task + Mesh shaders and self-scheduling GPU producer/consumer graphs, eliminating CPU draw-call submission loops and enabling meshlet-level culling + visibility-buffer shading.",
+        "pt": "GEA 2ª ed. (2014) descreve um pipeline fixo de vértice/tesselação/geometria submetido pela CPU, onde a CPU faz frustum/occlusion culling e despacha draw calls individuais. Em 2025–2026, DirectX 12 Work Graphs com Mesh Nodes e Vulkan Mesh Shaders (VK_EXT_mesh_shader) substituem o input assembler/vertex/geometry fixo por Task + Mesh shaders cooperativos e grafos produtor/consumidor na própria GPU, eliminando o gargalo de submissão pela CPU e viabilizando culling por meshlet + visibility buffer."
+      },
+      "impactOnBook": {
+        "en": "Updates GEA §§ 10.2.1–10.2.7: the core math (transforms, frustum planes, Reversed-Z, Early-Z) remains identical, but scene-graph submission and LOD culling increasingly move from CPU loops into GPU compute/task shaders and Work Graph nodes.",
+        "pt": "Atualiza GEA §§ 10.2.1–10.2.7: a matemática central (transformações, planos do frustum, Reversed-Z, Early-Z) continua idêntica, mas a submissão do scene graph e o culling de LOD migram cada vez mais de laços na CPU para compute/task shaders e nós de Work Graphs na GPU."
+      },
+      "sources": [
+        { "title": "Microsoft DirectX Specs — D3D12 Work Graphs Specification", "url": "https://microsoft.github.io/DirectX-Specs/d3d/WorkGraphs.html", "org": "Microsoft DirectX" },
+        { "title": "Microsoft DirectX Developer Blog — D3D12 Work Graphs", "url": "https://devblogs.microsoft.com/directx/d3d12-work-graphs/", "org": "Microsoft" },
+        { "title": "AMD GPUOpen — Getting Started with Mesh Nodes in GPU Work Graphs", "url": "https://gpuopen.com/learn/work_graphs_mesh_nodes/work_graphs_mesh_nodes-getting_started/", "org": "AMD GPUOpen" },
+        { "title": "Khronos Group — Mesh Shading for Vulkan", "url": "https://www.khronos.org/blog/mesh-shading-for-vulkan", "org": "Khronos Group" }
+      ]
+    },
+    {
+      "id": "gea-ch10-webgpu-cross-browser",
+      "bookSlug": "gea-2e",
+      "chapterNum": 10,
+      "chapterRoute": "/livros/engine/motor-renderizacao",
+      "topic": {
+        "en": "WebGPU Cross-Browser Shipped Baseline (Chrome, Firefox & Safari)",
+        "pt": "WebGPU em Produção em Todos os Navegadores Principais (Chrome, Firefox e Safari)"
+      },
+      "stance": "updates",
+      "date": "2025–2026",
+      "summary": {
+        "en": "When GEA 2e was written, browser graphics meant fixed-overhead WebGL 1/2 modeled on OpenGL ES without compute shaders or explicit pipeline state objects. Through 2025–2026, WebGPU reached W3C Candidate Recommendation with production support across Chromium (Chrome/Edge), Firefox, and Apple Safari (macOS/iOS/visionOS), bringing explicit RenderPipeline objects, bind groups, storage buffers, and GPU compute shaders directly to the web atop Metal, Vulkan, and D3D12.",
+        "pt": "Quando GEA 2ª ed. foi escrito, gráficos na web significavam WebGL 1/2 sobre OpenGL ES sem compute shaders nem pipeline state objects explícitos. Entre 2025 e 2026, o WebGPU chegou ao estágio W3C Candidate Recommendation com suporte em produção no Chromium (Chrome/Edge), Firefox e Safari (macOS/iOS/visionOS), trazendo RenderPipeline explícitos, bind groups, storage buffers e compute shaders direto para a web sobre Metal, Vulkan e D3D12."
+      },
+      "impactOnBook": {
+        "en": "Confirms GEA § 10.2.6's emphasis on minimizing driver state overhead and updates web rendering practice: browser engines can now run GPU frustum culling, instanced particle simulation, and clustered lighting in WGSL compute passes rather than paying JS-to-GL draw-call overhead.",
+        "pt": "Confirma a ênfase de GEA § 10.2.6 em reduzir overhead de estado do driver e atualiza a prática web: engines no navegador agora executam frustum culling, simulação de partículas instanciadas e clustered lighting em passes compute WGSL em vez de pagar overhead JS-para-GL por draw call."
+      },
+      "sources": [
+        { "title": "W3C WebGPU Candidate Recommendation Specification", "url": "https://www.w3.org/TR/webgpu/", "org": "W3C GPU for the Web WG" },
+        { "title": "web.dev — WebGPU is now supported in major browsers", "url": "https://web.dev/blog/webgpu-supported-major-browsers", "org": "Chrome / web.dev" },
+        { "title": "Chrome for Developers — WebGPU Overview", "url": "https://developer.chrome.com/docs/web-platform/webgpu/overview", "org": "Google Chrome" }
+      ]
+    },
+    {
+      "id": "gea-ch10-neural-rendering-upscaling",
+      "bookSlug": "gea-2e",
+      "chapterNum": 10,
+      "chapterRoute": "/livros/engine/motor-renderizacao",
+      "topic": {
+        "en": "Neural Rendering, Transformer Upscaling (DLSS 4/4.5, FSR Redstone) & Real-Time Path Tracing",
+        "pt": "Renderização Neural, Upscaling por Transformers (DLSS 4/4.5, FSR Redstone) e Path Tracing em Tempo Real"
+      },
+      "stance": "updates",
+      "date": "2025–2026",
+      "summary": {
+        "en": "GEA 2e § 10.3.3–10.3.4 treats Global Illumination as heavily precomputed (lightmaps, SH/PRT, SSAO) and antialiasing as MSAA/FXAA/SMAA at native resolution. In 2025–2026, hardware ray tracing paired with neural denoising and transformer-based temporal reconstruction (NVIDIA DLSS 4 / 4.5 Ray Reconstruction & Multi-Frame Generation; AMD FSR Redstone neural radiance caching & ML upscaling) shifted modern AAA pipelines to render internal buffers at lower native resolutions while reconstructing crisp anti-aliased frames and dynamic path-traced GI in real time.",
+        "pt": "GEA 2ª ed. §§ 10.3.3–10.3.4 trata Iluminação Global como fortemente pré-calculada (lightmaps, SH/PRT, SSAO) e anti-aliasing como MSAA/FXAA/SMAA em resolução nativa. Em 2025–2026, ray tracing em hardware combinado a denoisers neurais e reconstrução temporal baseada em transformers (NVIDIA DLSS 4 / 4.5 Ray Reconstruction & Multi-Frame Generation; AMD FSR Redstone neural radiance caching & upscaling ML) levou pipelines AAA modernos a renderizar buffers internos em resolução menor e reconstruir quadros nítidos e GI dinâmica em tempo real."
+      },
+      "impactOnBook": {
+        "en": "Updates GEA §§ 10.3.3 & 10.4.2: accurate per-pixel motion vectors, jittered projection matrices, and clean depth/roughness buffers are now mandatory pipeline outputs (not optional post-FX extras), while traditional lightmap baking and Forward/Mobile raster budgets remain essential on mobile, handhelds, and WebGL/WebGPU targets without dedicated RT/Tensor cores.",
+        "pt": "Atualiza GEA §§ 10.3.3 e 10.4.2: vetores de movimento precisos por pixel, matrizes de projeção com jitter e buffers limpos de profundidade/rugosidade agora são saídas obrigatórias do pipeline (não extras opcionais), enquanto lightmaps pré-calculados e rasterização Forward continuam essenciais em mobile, portáteis e WebGL/WebGPU sem núcleos RT/Tensor dedicados."
+      },
+      "sources": [
+        { "title": "NVIDIA Research — DLSS 4 Transformer-Based Neural Rendering", "url": "https://research.nvidia.com/labs/adlr/DLSS4/", "org": "NVIDIA Research" },
+        { "title": "NVIDIA Developer Blog — DLSS 4.5 Super Resolution & Dynamic Multi-Frame Generation", "url": "https://developer.nvidia.com/blog/nvidia-dlss-4-5-delivers-super-resolution-upgrades-and-new-dynamic-multi-frame-generation/", "org": "NVIDIA" },
+        { "title": "AMD GPUOpen — AMD FSR Redstone & Neural Rendering for Developers", "url": "https://gpuopen.com/learn/amd-fsr-redstone-developers-neural-rendering/", "org": "AMD GPUOpen" }
+      ]
+    }
+  ]
+}

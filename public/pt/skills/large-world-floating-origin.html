@@ -142,8 +142,9 @@ Progress:
 - [ ] Step 1: Audit all world-space positions: any world spanning &gt; 4 km from `(0, 0, 0)` loses sub-millimeter precision in `float32` (23-bit mantissa).
 - [ ] Step 2: Represent authoritative positions as `float64` or `(sectorX: Int32, sectorZ: Int32, localX: Float32, localZ: Float32)`.
 - [ ] Step 3: Shift the rendering origin to the camera (camera-relative rendering: `modelViewPos = float32(objWorld64 - camWorld64)`) on the CPU before uploading matrices to the GPU.
-- [ ] Step 4: Re-center physics/streaming origin whenever the player travels &gt; 2 km from the current local origin (&quot;floating origin shift&quot;).
-- [ ] Step 5: Store all accumulated simulation/real-time clocks as 64-bit integer ticks (microseconds or BigInt), converting only small per-frame `dt` deltas to `float32`.
+- [ ] Step 4: Re-center physics/streaming/particles/audio origin atomically whenever the player travels &gt; 2 km from the current local origin (&quot;floating origin shift&quot;) and pair with **Reversed-Z** (`fp32`) for multi-kilometer sightlines.
+- [ ] Step 5: Verify with an automated **25–50 km far-coordinate teleport soak test** asserting sub-millimeter vertex stability and clean physics contacts.
+- [ ] Step 6: Store all accumulated simulation/real-time clocks as 64-bit integer ticks (microseconds or BigInt), converting only small per-frame `dt` deltas to `float32`.
 
 ## Structural blueprint
 
@@ -235,7 +236,7 @@ LLMs default to raw single-precision world coordinates and float elapsed timers 
     <p>Store authoritative world coordinates in <code>float64</code> (or integer sector ID + local <code>float32</code> offset), render camera-relative (<code>posWorld - cameraWorld</code>) before casting to <code>float32</code> for GPU shaders, and store game clocks as 64-bit integer hardware ticks.</p>
 
     <h2>Checklist passo a passo</h2>
-    <ul class="skill-check"><li>Audit all world-space positions: any world spanning &gt; 4 km from <code>(0, 0, 0)</code> loses sub-millimeter precision in <code>float32</code> (23-bit mantissa).</li><li>Represent authoritative positions as <code>float64</code> or <code>(sectorX: Int32, sectorZ: Int32, localX: Float32, localZ: Float32)</code>.</li><li>Shift the rendering origin to the camera (camera-relative rendering: <code>modelViewPos = float32(objWorld64 - camWorld64)</code>) on the CPU before uploading matrices to the GPU.</li><li>Re-center physics/streaming origin whenever the player travels &gt; 2 km from the current local origin ("floating origin shift").</li><li>Store all accumulated simulation/real-time clocks as 64-bit integer ticks (microseconds or BigInt), converting only small per-frame <code>dt</code> deltas to <code>float32</code>.</li></ul>
+    <ul class="skill-check"><li>Audit all world-space positions: any world spanning &gt; 4 km from <code>(0, 0, 0)</code> loses sub-millimeter precision in <code>float32</code> (23-bit mantissa).</li><li>Represent authoritative positions as <code>float64</code> or <code>(sectorX: Int32, sectorZ: Int32, localX: Float32, localZ: Float32)</code>.</li><li>Shift the rendering origin to the camera (camera-relative rendering: <code>modelViewPos = float32(objWorld64 - camWorld64)</code>) on the CPU before uploading matrices to the GPU.</li><li>Re-center physics/streaming/particles/audio origin atomically whenever the player travels &gt; 2 km from the current local origin ("floating origin shift") and pair with <strong>Reversed-Z</strong> (<code>fp32</code>) for multi-kilometer sightlines.</li><li>Verify with an automated <strong>25–50 km far-coordinate teleport soak test</strong> asserting sub-millimeter vertex stability and clean physics contacts.</li><li>Store all accumulated simulation/real-time clocks as 64-bit integer ticks (microseconds or BigInt), converting only small per-frame <code>dt</code> deltas to <code>float32</code>.</li></ul>
 
     <h2>Esqueleto estrutural</h2>
     <pre class="esquema"><code>// Camera-relative rendering kills 10 km vertex &amp; shadow wobble:
@@ -300,8 +301,9 @@ Progress:
 - [ ] Step 1: Audit all world-space positions: any world spanning &gt; 4 km from `(0, 0, 0)` loses sub-millimeter precision in `float32` (23-bit mantissa).
 - [ ] Step 2: Represent authoritative positions as `float64` or `(sectorX: Int32, sectorZ: Int32, localX: Float32, localZ: Float32)`.
 - [ ] Step 3: Shift the rendering origin to the camera (camera-relative rendering: `modelViewPos = float32(objWorld64 - camWorld64)`) on the CPU before uploading matrices to the GPU.
-- [ ] Step 4: Re-center physics/streaming origin whenever the player travels &gt; 2 km from the current local origin ("floating origin shift").
-- [ ] Step 5: Store all accumulated simulation/real-time clocks as 64-bit integer ticks (microseconds or BigInt), converting only small per-frame `dt` deltas to `float32`.
+- [ ] Step 4: Re-center physics/streaming/particles/audio origin atomically whenever the player travels &gt; 2 km from the current local origin ("floating origin shift") and pair with **Reversed-Z** (`fp32`) for multi-kilometer sightlines.
+- [ ] Step 5: Verify with an automated **25–50 km far-coordinate teleport soak test** asserting sub-millimeter vertex stability and clean physics contacts.
+- [ ] Step 6: Store all accumulated simulation/real-time clocks as 64-bit integer ticks (microseconds or BigInt), converting only small per-frame `dt` deltas to `float32`.
 
 ## Structural blueprint
 

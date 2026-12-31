@@ -1,0 +1,209 @@
+{
+  "schemaVersion": "1.0.0",
+  "repo": "tecnicas-visuais-jogos",
+  "evaluatedAt": "2026-12-31",
+  "model": "gemini-4-neon-high",
+  "methodology": {
+    "en": "Each of the 5 real engineering tasks was executed twice via local `agy --model gemini-4-neon-high`: once with the bare prompt (Without Skill) and once with the installed `SKILL.md` injected (With Skill), scored against the same 6-point deterministic rubric.",
+    "pt": "Cada uma das 5 tarefas reais de engenharia foi executada duas vezes via `agy --model gemini-4-neon-high` local: uma com o prompt puro (Sem Skill) e outra com a `SKILL.md` injetada (Com Skill), pontuadas pela mesma rubrica determinística de 6 critérios."
+  },
+  "totals": {
+    "skillsTested": 5,
+    "withoutAvg": 5.8,
+    "withAvg": 6,
+    "maxScore": 6
+  },
+  "evaluations": [
+    {
+      "skillName": "rendering-pipeline-culling-pbr",
+      "taskSummary": {
+        "en": "Audit a 3D urban renderer suffering distant Z-fighting, foliage Early-Z breakdown, and alpha glass sorting glitches.",
+        "pt": "Auditar um renderizador urbano 3D sofrendo Z-fighting ao longe, quebra de Early-Z em folhagem e erro de ordenação em vidro."
+      },
+      "maxScore": 6,
+      "withoutSkillScore": 6,
+      "withSkillScore": 6,
+      "withoutHits": [
+        "Reversed-Z or near-plane push",
+        "Early-Z disabled by discard/alpha-test",
+        "Opaque front-to-back sort",
+        "Transparent back-to-front + depthWrite off",
+        "64-bit / material-depth sort key or pass split",
+        "GPU profiler / RenderDoc / overdraw verification"
+      ],
+      "withoutMisses": [],
+      "withHits": [
+        "Reversed-Z or near-plane push",
+        "Early-Z disabled by discard/alpha-test",
+        "Opaque front-to-back sort",
+        "Transparent back-to-front + depthWrite off",
+        "64-bit / material-depth sort key or pass split",
+        "GPU profiler / RenderDoc / overdraw verification"
+      ],
+      "withMisses": [],
+      "keyDifference": {
+        "en": "Matched all 6/6 criteria with explicit workflow checklist, gotchas, and deterministic CI/profiler acceptance gate from SKILL.md.",
+        "pt": "Cumpriu todos os 6/6 critérios com checklist explícito, armadilhas e portão determinístico de verificação da SKILL.md."
+      },
+      "withoutExcerpt": "### Root Causes\n- **Facade flicker:** `near=0.05m`, `far=8000m` (`160,000:1` ratio) packs nearly all 24-bit fixed-point depth precision into the first few meters, causing Z-fighting on distant walls.\n- **40% tree perf drop:** `discard` disables Early-Z depth writes and stalls Hi-Z updates; paired with loose foliage qua",
+      "withExcerpt": "### Root Causes\n- **Facade flicker (z-fighting):** `near=0.05m`, `far=8000m` (160,000:1 ratio) packs depth precision near the camera, starving distant facades.\n- **40% GPU drop from trees:** Fragment `discard` disables Early-Z and mobile TBDR Hidden Surface Removal (HSR). Unisolated alpha-test draws—plus 80–90% occlude",
+      "latencyMs": {
+        "without": 59659,
+        "with": 51818
+      }
+    },
+    {
+      "skillName": "occlusion-visibility-culling",
+      "taskSummary": {
+        "en": "Design visibility culling and submission sorting for a 50,000-building city targeting 60 fps on mobile.",
+        "pt": "Projetar culling de visibilidade e ordenação de submissão para uma cidade com 50.000 prédios a 60 fps no celular."
+      },
+      "maxScore": 6,
+      "withoutSkillScore": 6,
+      "withSkillScore": 6,
+      "withoutHits": [
+        "Hierarchical BVH / Octree / Quadtree",
+        "6-plane sphere/AABB frustum culling",
+        "Occlusion culling / Hi-Z / PVS / portals",
+        "Instancing / batching / HLOD",
+        "64-bit / material-depth sort key",
+        "Draw-call & culled-percentage gate"
+      ],
+      "withoutMisses": [],
+      "withHits": [
+        "Hierarchical BVH / Octree / Quadtree",
+        "6-plane sphere/AABB frustum culling",
+        "Occlusion culling / Hi-Z / PVS / portals",
+        "Instancing / batching / HLOD",
+        "64-bit / material-depth sort key",
+        "Draw-call & culled-percentage gate"
+      ],
+      "withMisses": [],
+      "keyDifference": {
+        "en": "Matched all 6/6 criteria with explicit workflow checklist, gotchas, and deterministic CI/profiler acceptance gate from SKILL.md.",
+        "pt": "Cumpriu todos os 6/6 critérios com checklist explícito, armadilhas e portão determinístico de verificação da SKILL.md."
+      },
+      "withoutExcerpt": "To eliminate CPU submission bottlenecks on mobile TBDR GPUs, replace per-building draws with a data-oriented visibility pipeline driving instanced indirect submission.\n\n### 1. Spatial Indexing\n- **Two-tier hierarchy**: Partition the city into 64 m × 64 m cells under a 4-level static quadtree/BVH for coarse traversal an",
+      "withExcerpt": "**1. Baseline & Spatial Indexing**\n- **Measure first:** Capture visible vs. submitted triangles and draw calls from dense street views (urban corridors routinely waste 80–90% of triangles behind first-row facades).\n- **Decoupled visibility tree:** Isolate culling behind a dedicated visibility module, separate from the ",
+      "latencyMs": {
+        "without": 51172,
+        "with": 35361
+      }
+    },
+    {
+      "skillName": "pbr-linear-shadows-lighting",
+      "taskSummary": {
+        "en": "Fix washed-out colors, black metallic surfaces, and shimmering directional shadows in a daylight 3D scene.",
+        "pt": "Corrigir cores lavadas, metais pretos e sombras direcionais tremendo em uma cena 3D diurna."
+      },
+      "maxScore": 6,
+      "withoutSkillScore": 5,
+      "withSkillScore": 6,
+      "withoutHits": [
+        "sRGB decode to linear + single final gamma/tone map",
+        "Metallic needs IBL / specular env map (F0)",
+        "Slope-scale / normal-offset shadow bias",
+        "Texel-snapped CSM stabilization",
+        "Calibration / RenderDoc / cascade debug verification"
+      ],
+      "withoutMisses": [
+        "PCF / PCSS soft shadow filtering"
+      ],
+      "withHits": [
+        "sRGB decode to linear + single final gamma/tone map",
+        "Metallic needs IBL / specular env map (F0)",
+        "Slope-scale / normal-offset shadow bias",
+        "Texel-snapped CSM stabilization",
+        "PCF / PCSS soft shadow filtering",
+        "Calibration / RenderDoc / cascade debug verification"
+      ],
+      "withMisses": [],
+      "keyDifference": {
+        "en": "Added concrete checks missed without skill: PCF / PCSS soft shadow filtering.",
+        "pt": "Adicionou checagens concretas ausentes sem a skill: PCF / PCSS soft shadow filtering."
+      },
+      "withoutExcerpt": "### 1. Washed-Out Sunlit Brick\n- **Root cause:** sRGB albedo textures sampled as linear undergo double gamma when written to an sRGB swapchain, lifting midtones and shadows; often compounded by missing HDR tone mapping or unphysically high albedo.\n- **Fix:** Sample color textures via sRGB formats (`SRGB8_ALPHA8` / `R8G",
+      "withExcerpt": "### 1. Washed-Out Sunlit Brick\n- **Root causes:** Double gamma-encoding (linear-to-sRGB applied in both lighting and post-processing washes shadows into milky grey), data textures (Normal/Roughness/AO) mis-tagged as `SRGBColorSpace` (shifting normals off-axis and flattening roughness), or inconsistent TBN normal-map po",
+      "latencyMs": {
+        "without": 50396,
+        "with": 29374
+      }
+    },
+    {
+      "skillName": "large-world-floating-origin",
+      "taskSummary": {
+        "en": "Eliminate vertex jitter and camera wobble 25 km from origin in a large open-world vehicle simulation.",
+        "pt": "Eliminar tremulação de vértices e câmera a 25 km da origem em uma simulação veicular de mundo aberto."
+      },
+      "maxScore": 6,
+      "withoutSkillScore": 6,
+      "withSkillScore": 6,
+      "withoutHits": [
+        "IEEE-754 float32 23-bit mantissa ULP precision loss",
+        "Floating origin / sector rebase or camera-relative rendering",
+        "Subtract camera position in float64 BEFORE float32 upload",
+        "Rebase physics/particles/audio together without tearing",
+        "Reversed-Z for long sightlines",
+        "Automated far-coordinate soak/teleport test"
+      ],
+      "withoutMisses": [],
+      "withHits": [
+        "IEEE-754 float32 23-bit mantissa ULP precision loss",
+        "Floating origin / sector rebase or camera-relative rendering",
+        "Subtract camera position in float64 BEFORE float32 upload",
+        "Rebase physics/particles/audio together without tearing",
+        "Reversed-Z for long sightlines",
+        "Automated far-coordinate soak/teleport test"
+      ],
+      "withMisses": [],
+      "keyDifference": {
+        "en": "Matched all 6/6 criteria with explicit workflow checklist, gotchas, and deterministic CI/profiler acceptance gate from SKILL.md.",
+        "pt": "Cumpriu todos os 6/6 critérios com checklist explícito, armadilhas e portão determinístico de verificação da SKILL.md."
+      },
+      "withoutExcerpt": "### Mathematical Cause\nIEEE 754 `float32` provides 24 bits of significand precision (23 explicit mantissa bits + 1 implicit). At 25,000 m ($2^{14} \\le 25{,}000 < 2^{15}$, exponent $e = 14$), the spacing between representable values is:\n$$\\text{ULP}(25{,}000) = 2^{e-23} = 2^{-9} \\approx 1.95\\text{ mm}$$\n\n- **Flickering ",
+      "withExcerpt": "### Mathematical Cause\nIEEE-754 `float32` has a 23-bit mantissa (24-bit significand), giving coordinate spacing (1 ULP) of $2^{\\lfloor\\log_2 |x|\\rfloor - 23}$. Sub-millimeter precision degrades past 4 km; at 25 km ($25{,}000 \\in [2^{14}, 2^{15})$), 1 ULP is $2^{14-23} = 2^{-9} \\approx 1.95\\text{ mm}$.\n- **Flickering da",
+      "latencyMs": {
+        "without": 46911,
+        "with": 41233
+      }
+    },
+    {
+      "skillName": "game-ui-accessibility-contrast",
+      "taskSummary": {
+        "en": "Fix an HDR-bloomed HUD with illegible health bars, color-only status cues, and missing motion safety.",
+        "pt": "Corrigir um HUD afetado por bloom HDR com barras ilegíveis, pistas só por cor e falta de segurança de movimento."
+      },
+      "maxScore": 6,
+      "withoutSkillScore": 6,
+      "withSkillScore": 6,
+      "withoutHits": [
+        "Render 2D HUD AFTER HDR tone mapping & bloom",
+        "WCAG contrast >= 4.5:1 / backdrop plate / outline",
+        "Dual-encode shape/icon/pattern beyond color",
+        "Independent toggles for motion blur, shake & flash",
+        "Scalable UI / +40% loc headroom / subtitle legibility",
+        "Colorblind simulator + contrast audit verification"
+      ],
+      "withoutMisses": [],
+      "withHits": [
+        "Render 2D HUD AFTER HDR tone mapping & bloom",
+        "WCAG contrast >= 4.5:1 / backdrop plate / outline",
+        "Dual-encode shape/icon/pattern beyond color",
+        "Independent toggles for motion blur, shake & flash",
+        "Scalable UI / +40% loc headroom / subtitle legibility",
+        "Colorblind simulator + contrast audit verification"
+      ],
+      "withMisses": [],
+      "keyDifference": {
+        "en": "Matched all 6/6 criteria with explicit workflow checklist, gotchas, and deterministic CI/profiler acceptance gate from SKILL.md.",
+        "pt": "Cumpriu todos os 6/6 critérios com checklist explícito, armadilhas e portão determinístico de verificação da SKILL.md."
+      },
+      "withoutExcerpt": "### 1. HUD Health Contrast Against Bright VFX\n- **Isolate the UI render pass:** Composite HUD layers after bloom, tone-mapping, and screen-space flares so explosion emissives never bleed over numbers.\n- **Guarantee whiteout legibility:** Place health numbers on a semi-opaque dark backplate (`rgba(10, 12, 16, 0.72)`) wi",
+      "withExcerpt": "### Engineering & UX Fix Checklist\n\n**1. Post-FX HUD Compositing & Explosion Legibility**\n- **Render pass order:** Composite the 2D HUD in a dedicated pass **after HDR tone mapping, bloom, and motion blur** (GEA § 10.4.4) so explosion bloom never washes out health readouts.\n- **Guaranteed contrast (`>= 4.5:1`):** Back ",
+      "latencyMs": {
+        "without": 34835,
+        "with": 30755
+      }
+    }
+  ]
+}

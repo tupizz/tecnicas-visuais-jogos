@@ -28,8 +28,8 @@ Decode sRGB color textures to linear on sample, keep normal/roughness/metallic/A
 Progress:
 - [ ] Step 1: Verify texture color spaces: Albedo/Emissive = `sRGB` decoded to linear; Normal/Roughness/Metallic/AO/Height = `Linear` (never gamma-decoded!).
 - [ ] Step 2: Validate Tangent-Space TBN normal maps (orthogonal tangent/bitangent/normal, consistent OpenGL `+Y` vs. DirectX `-Y` green channel convention).
-- [ ] Step 3: Compute energy-conserving PBR (GGX NDF, Smith Geometry, Schlick Fresnel) plus split-sum IBL (irradiance + roughness-mip specular cubemap + BRDF LUT) in HDR linear buffers.
-- [ ] Step 4: Eliminate CSM artifacts: apply slope-scaled + normal-offset bias (stops shadow acne without peter-panning) and snap each cascade center to integer texel steps in light space (stops shadow swimming!).
+- [ ] Step 3: Compute energy-conserving PBR (GGX NDF, Smith Geometry, Schlick Fresnel) plus split-sum IBL (irradiance + roughness-mip specular cubemap + BRDF LUT) in HDR linear buffers so metals (`F0` from albedo, zero diffuse) reflect sky/environment instead of turning black.
+- [ ] Step 4: Eliminate CSM artifacts: apply slope-scaled + normal-offset bias (stops shadow acne without peter-panning), snap each cascade center to integer texel steps in light space (stops shadow swimming!), and soften edges with **PCF / PCSS** filtering.
 - [ ] Step 5: Apply filmic tone mapping (ACES) and encode linear -> sRGB exactly once at output.
 
 ## Structural blueprint

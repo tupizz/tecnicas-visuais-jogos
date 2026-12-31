@@ -141,7 +141,7 @@ Use lean Forward rendering on mobile/WebGL with float Reversed-Z, hardware-compr
 Progress:
 - [ ] Step 1: Enable float **Reversed-Z** (`near=1, far=0`) or push `near` plane out as far as possible to kill distant z-fighting.
 - [ ] Step 2: Compress GPU textures to hardware block formats (ASTC 4x4 on iOS/mobile, BC7/ETC2) with mipmaps and anisotropic filtering (4x VRAM + bandwidth win).
-- [ ] Step 3: Sort opaque meshes **front-to-back** (maximizing GPU Early-Z / TBDR HSR) and transparent meshes back-to-front; minimize alpha-test `discard` on mobile foliage.
+- [ ] Step 3: Sort opaque meshes via a **64-bit render sort key** (pass/shader/material + **front-to-back** depth to maximize GPU Early-Z / TBDR HSR), isolate alpha-tested `discard` geometry into a separate late/prepass bucket, and render transparent meshes **back-to-front** with `depthWrite = false`.
 - [ ] Step 4: Collapse draw calls via state sorting, Flyweight shared materials, `InstancedMesh`, `BatchedMesh`, or multi-draw indirect.
 - [ ] Step 5: Apply texel snapping on Cascaded Shadow Maps (kills shadow swimming), compute all PBR/IBL lighting in linear HDR space, apply ACES tone mapping + sRGB encode once, and warm up shader variants before gameplay.
 
@@ -311,7 +311,7 @@ Synthesizes Gregory Ch. 10 into a single GPU-aware checklist that keeps AI-gener
     <p>Use lean Forward rendering on mobile/WebGL with float Reversed-Z, hardware-compressed KTX2/ASTC textures, front-to-back opaque submission (avoiding <code>discard</code> where possible), spatial+occlusion culling, instancing/multi-draw, and precompiled shader warm-up.</p>
 
     <h2>Checklist passo a passo</h2>
-    <ul class="skill-check"><li>Enable float <strong>Reversed-Z</strong> (<code>near=1, far=0</code>) or push <code>near</code> plane out as far as possible to kill distant z-fighting.</li><li>Compress GPU textures to hardware block formats (ASTC 4x4 on iOS/mobile, BC7/ETC2) with mipmaps and anisotropic filtering (4x VRAM + bandwidth win).</li><li>Sort opaque meshes <strong>front-to-back</strong> (maximizing GPU Early-Z / TBDR HSR) and transparent meshes back-to-front; minimize alpha-test <code>discard</code> on mobile foliage.</li><li>Collapse draw calls via state sorting, Flyweight shared materials, <code>InstancedMesh</code>, <code>BatchedMesh</code>, or multi-draw indirect.</li><li>Apply texel snapping on Cascaded Shadow Maps (kills shadow swimming), compute all PBR/IBL lighting in linear HDR space, apply ACES tone mapping + sRGB encode once, and warm up shader variants before gameplay.</li></ul>
+    <ul class="skill-check"><li>Enable float <strong>Reversed-Z</strong> (<code>near=1, far=0</code>) or push <code>near</code> plane out as far as possible to kill distant z-fighting.</li><li>Compress GPU textures to hardware block formats (ASTC 4x4 on iOS/mobile, BC7/ETC2) with mipmaps and anisotropic filtering (4x VRAM + bandwidth win).</li><li>Sort opaque meshes via a <strong>64-bit render sort key</strong> (pass/shader/material + <strong>front-to-back</strong> depth to maximize GPU Early-Z / TBDR HSR), isolate alpha-tested <code>discard</code> geometry into a separate late/prepass bucket, and render transparent meshes <strong>back-to-front</strong> with <code>depthWrite = false</code>.</li><li>Collapse draw calls via state sorting, Flyweight shared materials, <code>InstancedMesh</code>, <code>BatchedMesh</code>, or multi-draw indirect.</li><li>Apply texel snapping on Cascaded Shadow Maps (kills shadow swimming), compute all PBR/IBL lighting in linear HDR space, apply ACES tone mapping + sRGB encode once, and warm up shader variants before gameplay.</li></ul>
 
     <h2>Esqueleto estrutural</h2>
     <pre class="esquema"><code>CPU Application Stage -&gt; Spatial/Frustum/Occlusion Cull -&gt; LOD -&gt; Front-to-Back State Sort -&gt; Instanced Submit
@@ -373,7 +373,7 @@ Use lean Forward rendering on mobile/WebGL with float Reversed-Z, hardware-compr
 Progress:
 - [ ] Step 1: Enable float **Reversed-Z** (`near=1, far=0`) or push `near` plane out as far as possible to kill distant z-fighting.
 - [ ] Step 2: Compress GPU textures to hardware block formats (ASTC 4x4 on iOS/mobile, BC7/ETC2) with mipmaps and anisotropic filtering (4x VRAM + bandwidth win).
-- [ ] Step 3: Sort opaque meshes **front-to-back** (maximizing GPU Early-Z / TBDR HSR) and transparent meshes back-to-front; minimize alpha-test `discard` on mobile foliage.
+- [ ] Step 3: Sort opaque meshes via a **64-bit render sort key** (pass/shader/material + **front-to-back** depth to maximize GPU Early-Z / TBDR HSR), isolate alpha-tested `discard` geometry into a separate late/prepass bucket, and render transparent meshes **back-to-front** with `depthWrite = false`.
 - [ ] Step 4: Collapse draw calls via state sorting, Flyweight shared materials, `InstancedMesh`, `BatchedMesh`, or multi-draw indirect.
 - [ ] Step 5: Apply texel snapping on Cascaded Shadow Maps (kills shadow swimming), compute all PBR/IBL lighting in linear HDR space, apply ACES tone mapping + sRGB encode once, and warm up shader variants before gameplay.
 
