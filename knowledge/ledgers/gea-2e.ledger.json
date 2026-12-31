@@ -4200,7 +4200,8 @@
       "title": "Foundations of Depth-Buffered",
       "bookPage": 444,
       "pdfPage": 471,
-      "status": "pending"
+      "status": "extracted",
+      "targetSection": "gea-sec-10.1.1"
     },
     {
       "id": "gea-sec-10.1.1",
@@ -4210,7 +4211,8 @@
       "title": "Describing a Scene",
       "bookPage": 445,
       "pdfPage": 472,
-      "status": "pending"
+      "status": "extracted",
+      "targetSection": "gea-sec-10.1.1"
     },
     {
       "id": "gea-sec-10.1.1.1",
@@ -4220,7 +4222,8 @@
       "title": "Representations Used by High-End Rendering Packages",
       "bookPage": 446,
       "pdfPage": 473,
-      "status": "pending"
+      "status": "extracted",
+      "targetSection": "gea-sec-10.1.1"
     },
     {
       "id": "gea-sec-10.1.1.2",
@@ -4230,7 +4233,8 @@
       "title": "Triangle Meshes",
       "bookPage": 447,
       "pdfPage": 474,
-      "status": "pending"
+      "status": "extracted",
+      "targetSection": "gea-sec-10.1.1"
     },
     {
       "id": "gea-sec-10.1.1.3",
@@ -4240,7 +4244,8 @@
       "title": "Constructing a Triangle Mesh",
       "bookPage": 449,
       "pdfPage": 476,
-      "status": "pending"
+      "status": "extracted",
+      "targetSection": "gea-sec-10.1.1"
     },
     {
       "id": "gea-sec-10.1.1.4",
@@ -4250,7 +4255,8 @@
       "title": "Model Space",
       "bookPage": 452,
       "pdfPage": 479,
-      "status": "pending"
+      "status": "extracted",
+      "targetSection": "gea-sec-10.1.1"
     },
     {
       "id": "gea-sec-10.1.1.5",
@@ -4260,7 +4266,8 @@
       "title": "World Space and Mesh Instancing",
       "bookPage": 453,
       "pdfPage": 480,
-      "status": "pending"
+      "status": "extracted",
+      "targetSection": "gea-sec-10.1.1"
     },
     {
       "id": "gea-sec-10.1.2",
@@ -4270,7 +4277,8 @@
       "title": "Describing the Visual Properties of a Surface",
       "bookPage": 454,
       "pdfPage": 481,
-      "status": "pending"
+      "status": "extracted",
+      "targetSection": "gea-sec-10.1.2"
     },
     {
       "id": "gea-sec-10.1.2.1",
@@ -4280,7 +4288,8 @@
       "title": "Introduction to Light and Color",
       "bookPage": 455,
       "pdfPage": 482,
-      "status": "pending"
+      "status": "extracted",
+      "targetSection": "gea-sec-10.1.2"
     },
     {
       "id": "gea-sec-10.1.2.2",
@@ -4290,7 +4299,8 @@
       "title": "Vertex Attributes",
       "bookPage": 457,
       "pdfPage": 484,
-      "status": "pending"
+      "status": "extracted",
+      "targetSection": "gea-sec-10.1.2"
     },
     {
       "id": "gea-sec-10.1.2.3",
@@ -4300,7 +4310,8 @@
       "title": "Vertex Formats",
       "bookPage": 458,
       "pdfPage": 485,
-      "status": "pending"
+      "status": "extracted",
+      "targetSection": "gea-sec-10.1.2"
     },
     {
       "id": "gea-sec-10.1.2.4",
@@ -4310,7 +4321,8 @@
       "title": "Attribute Interpolation",
       "bookPage": 459,
       "pdfPage": 486,
-      "status": "pending"
+      "status": "extracted",
+      "targetSection": "gea-sec-10.1.2"
     },
     {
       "id": "gea-sec-10.1.2.5",
@@ -4320,7 +4332,8 @@
       "title": "Textures",
       "bookPage": 461,
       "pdfPage": 488,
-      "status": "pending"
+      "status": "extracted",
+      "targetSection": "gea-sec-10.1.2"
     },
     {
       "id": "gea-sec-10.1.2.6",
@@ -4330,7 +4343,8 @@
       "title": "Materials",
       "bookPage": 468,
       "pdfPage": 495,
-      "status": "pending"
+      "status": "extracted",
+      "targetSection": "gea-sec-10.1.2"
     },
     {
       "id": "gea-sec-10.1.3",
@@ -4340,7 +4354,8 @@
       "title": "Lighting Basics",
       "bookPage": 468,
       "pdfPage": 495,
-      "status": "pending"
+      "status": "extracted",
+      "targetSection": "gea-sec-10.1.3"
     },
     {
       "id": "gea-sec-10.1.3.1",
@@ -4350,7 +4365,8 @@
       "title": "Local and Global Illumination Models",
       "bookPage": 470,
       "pdfPage": 497,
-      "status": "pending"
+      "status": "extracted",
+      "targetSection": "gea-sec-10.1.3"
     },
     {
       "id": "gea-sec-10.1.3.2",
@@ -4360,7 +4376,8 @@
       "title": "The Phong Lighting Model",
       "bookPage": 471,
       "pdfPage": 498,
-      "status": "pending"
+      "status": "extracted",
+      "targetSection": "gea-sec-10.1.3"
     },
     {
       "id": "gea-sec-10.1.3.3",
@@ -4370,7 +4387,8 @@
       "title": "Modeling Light Sources",
       "bookPage": 475,
       "pdfPage": 502,
-      "status": "pending"
+      "status": "extracted",
+      "targetSection": "gea-sec-10.1.3"
     },
     {
       "id": "gea-sec-10.1.4",
@@ -4380,7 +4398,8 @@
       "title": "The Virtual Camera",
       "bookPage": 477,
       "pdfPage": 504,
-      "status": "pending"
+      "status": "extracted",
+      "targetSection": "gea-sec-10.1.4"
     },
     {
       "id": "gea-sec-10.1.4.1",
@@ -4390,7 +4409,8 @@
       "title": "View Space",
       "bookPage": 478,
       "pdfPage": 505,
-      "status": "pending"
+      "status": "extracted",
+      "targetSection": "gea-sec-10.1.4"
     },
     {
       "id": "gea-sec-10.1.4.2",
@@ -4400,7 +4420,8 @@
       "title": "Projections",
       "bookPage": 479,
       "pdfPage": 506,
-      "status": "pending"
+      "status": "extracted",
+      "targetSection": "gea-sec-10.1.4"
     },
     {
       "id": "gea-sec-10.1.4.3",
@@ -4410,7 +4431,8 @@
       "title": "The View Volume and the Frustum",
       "bookPage": 480,
       "pdfPage": 507,
-      "status": "pending"
+      "status": "extracted",
+      "targetSection": "gea-sec-10.1.4"
     },
     {
       "id": "gea-sec-10.1.4.4",
@@ -4420,7 +4442,8 @@
       "title": "Projection and Homogeneous Clip Space",
       "bookPage": 481,
       "pdfPage": 508,
-      "status": "pending"
+      "status": "extracted",
+      "targetSection": "gea-sec-10.1.4"
     },
     {
       "id": "gea-sec-10.1.4.5",
@@ -4430,7 +4453,8 @@
       "title": "Screen Space and Aspect Ratios",
       "bookPage": 485,
       "pdfPage": 512,
-      "status": "pending"
+      "status": "extracted",
+      "targetSection": "gea-sec-10.1.4"
     },
     {
       "id": "gea-sec-10.1.4.6",
@@ -4440,7 +4464,8 @@
       "title": "The Frame Buffer",
       "bookPage": 485,
       "pdfPage": 512,
-      "status": "pending"
+      "status": "extracted",
+      "targetSection": "gea-sec-10.1.4"
     },
     {
       "id": "gea-sec-10.1.4.7",
@@ -4450,7 +4475,8 @@
       "title": "Triangle Rasterization and Fragments",
       "bookPage": 486,
       "pdfPage": 513,
-      "status": "pending"
+      "status": "extracted",
+      "targetSection": "gea-sec-10.1.4"
     },
     {
       "id": "gea-sec-10.1.4.8",
@@ -4460,7 +4486,8 @@
       "title": "Occlusion and the Depth Buffer",
       "bookPage": 486,
       "pdfPage": 513,
-      "status": "pending"
+      "status": "extracted",
+      "targetSection": "gea-sec-10.1.4"
     },
     {
       "id": "gea-sec-10.2",
@@ -4470,7 +4497,8 @@
       "title": "The Rendering Pipeline",
       "bookPage": 489,
       "pdfPage": 516,
-      "status": "pending"
+      "status": "merged",
+      "mergedInto": "gea-sec-10.2.1"
     },
     {
       "id": "gea-sec-10.2.1",
@@ -4480,7 +4508,8 @@
       "title": "Overview of the Rendering Pipeline",
       "bookPage": 490,
       "pdfPage": 517,
-      "status": "pending"
+      "status": "extracted",
+      "targetSection": "gea-sec-10.2.1"
     },
     {
       "id": "gea-sec-10.2.1.1",
@@ -4490,7 +4519,8 @@
       "title": "How the Rendering Pipeline Transforms Data",
       "bookPage": 491,
       "pdfPage": 518,
-      "status": "pending"
+      "status": "merged",
+      "mergedInto": "gea-sec-10.2.1"
     },
     {
       "id": "gea-sec-10.2.1.2",
@@ -4500,7 +4530,8 @@
       "title": "Implementation of the Pipeline",
       "bookPage": 491,
       "pdfPage": 518,
-      "status": "pending"
+      "status": "merged",
+      "mergedInto": "gea-sec-10.2.1"
     },
     {
       "id": "gea-sec-10.2.2",
@@ -4510,7 +4541,8 @@
       "title": "The Tools Stage",
       "bookPage": 491,
       "pdfPage": 518,
-      "status": "pending"
+      "status": "merged",
+      "mergedInto": "gea-sec-10.2.1"
     },
     {
       "id": "gea-sec-10.2.3",
@@ -4520,7 +4552,8 @@
       "title": "The Asset Conditioning Stage",
       "bookPage": 493,
       "pdfPage": 520,
-      "status": "pending"
+      "status": "merged",
+      "mergedInto": "gea-sec-10.2.1"
     },
     {
       "id": "gea-sec-10.2.4",
@@ -4530,7 +4563,8 @@
       "title": "A Brief History of the GPU",
       "bookPage": 494,
       "pdfPage": 521,
-      "status": "pending"
+      "status": "merged",
+      "mergedInto": "gea-sec-10.2.1"
     },
     {
       "id": "gea-sec-10.2.5",
@@ -4540,7 +4574,8 @@
       "title": "The GPU Pipeline",
       "bookPage": 496,
       "pdfPage": 523,
-      "status": "pending"
+      "status": "extracted",
+      "targetSection": "gea-sec-10.2.5"
     },
     {
       "id": "gea-sec-10.2.5.1",
@@ -4550,7 +4585,8 @@
       "title": "Vertex Shader",
       "bookPage": 496,
       "pdfPage": 523,
-      "status": "pending"
+      "status": "merged",
+      "mergedInto": "gea-sec-10.2.5"
     },
     {
       "id": "gea-sec-10.2.5.2",
@@ -4560,7 +4596,8 @@
       "title": "Geometry Shader",
       "bookPage": 497,
       "pdfPage": 524,
-      "status": "pending"
+      "status": "merged",
+      "mergedInto": "gea-sec-10.2.5"
     },
     {
       "id": "gea-sec-10.2.5.3",
@@ -4570,7 +4607,8 @@
       "title": "Stream Output",
       "bookPage": 497,
       "pdfPage": 524,
-      "status": "pending"
+      "status": "merged",
+      "mergedInto": "gea-sec-10.2.5"
     },
     {
       "id": "gea-sec-10.2.5.4",
@@ -4580,7 +4618,8 @@
       "title": "Clipping",
       "bookPage": 497,
       "pdfPage": 524,
-      "status": "pending"
+      "status": "merged",
+      "mergedInto": "gea-sec-10.2.5"
     },
     {
       "id": "gea-sec-10.2.5.5",
@@ -4590,7 +4629,8 @@
       "title": "Screen Mapping",
       "bookPage": 497,
       "pdfPage": 524,
-      "status": "pending"
+      "status": "merged",
+      "mergedInto": "gea-sec-10.2.5"
     },
     {
       "id": "gea-sec-10.2.5.6",
@@ -4600,7 +4640,8 @@
       "title": "Triangle Set-up",
       "bookPage": 498,
       "pdfPage": 525,
-      "status": "pending"
+      "status": "merged",
+      "mergedInto": "gea-sec-10.2.5"
     },
     {
       "id": "gea-sec-10.2.5.7",
@@ -4610,7 +4651,8 @@
       "title": "Triangle Traversal",
       "bookPage": 498,
       "pdfPage": 525,
-      "status": "pending"
+      "status": "merged",
+      "mergedInto": "gea-sec-10.2.5"
     },
     {
       "id": "gea-sec-10.2.5.8",
@@ -4620,7 +4662,8 @@
       "title": "Early z-Test",
       "bookPage": 498,
       "pdfPage": 525,
-      "status": "pending"
+      "status": "merged",
+      "mergedInto": "gea-sec-10.2.5"
     },
     {
       "id": "gea-sec-10.2.5.9",
@@ -4630,7 +4673,8 @@
       "title": "Pixel Shader",
       "bookPage": 498,
       "pdfPage": 525,
-      "status": "pending"
+      "status": "merged",
+      "mergedInto": "gea-sec-10.2.5"
     },
     {
       "id": "gea-sec-10.2.5.10",
@@ -4640,7 +4684,8 @@
       "title": "Merging / Raster Operations Stage",
       "bookPage": 498,
       "pdfPage": 525,
-      "status": "pending"
+      "status": "merged",
+      "mergedInto": "gea-sec-10.2.5"
     },
     {
       "id": "gea-sec-10.2.6",
@@ -4650,7 +4695,8 @@
       "title": "Programmable Shaders",
       "bookPage": 500,
       "pdfPage": 527,
-      "status": "pending"
+      "status": "merged",
+      "mergedInto": "gea-sec-10.2.5"
     },
     {
       "id": "gea-sec-10.2.6.1",
@@ -4660,7 +4706,8 @@
       "title": "Accessing Memory",
       "bookPage": 500,
       "pdfPage": 527,
-      "status": "pending"
+      "status": "merged",
+      "mergedInto": "gea-sec-10.2.5"
     },
     {
       "id": "gea-sec-10.2.6.2",
@@ -4670,7 +4717,8 @@
       "title": "Introduction to High-Level Shader Language Syntax",
       "bookPage": 502,
       "pdfPage": 529,
-      "status": "pending"
+      "status": "merged",
+      "mergedInto": "gea-sec-10.2.5"
     },
     {
       "id": "gea-sec-10.2.6.3",
@@ -4680,7 +4728,8 @@
       "title": "Effect Files",
       "bookPage": 504,
       "pdfPage": 531,
-      "status": "pending"
+      "status": "merged",
+      "mergedInto": "gea-sec-10.2.5"
     },
     {
       "id": "gea-sec-10.2.6.4",
@@ -4690,7 +4739,8 @@
       "title": "Further Reading",
       "bookPage": 505,
       "pdfPage": 532,
-      "status": "pending"
+      "status": "merged",
+      "mergedInto": "gea-sec-10.2.5"
     },
     {
       "id": "gea-sec-10.2.7",
@@ -4700,7 +4750,8 @@
       "title": "Antialiasing",
       "bookPage": 505,
       "pdfPage": 532,
-      "status": "pending"
+      "status": "extracted",
+      "targetSection": "gea-sec-10.2.7"
     },
     {
       "id": "gea-sec-10.2.7.1",
@@ -4710,7 +4761,8 @@
       "title": "Full-Screen Antialiasing (FSAA)",
       "bookPage": 506,
       "pdfPage": 533,
-      "status": "pending"
+      "status": "merged",
+      "mergedInto": "gea-sec-10.2.7"
     },
     {
       "id": "gea-sec-10.2.7.2",
@@ -4720,7 +4772,8 @@
       "title": "Multisampled Antialiasing (MSAA)",
       "bookPage": 506,
       "pdfPage": 533,
-      "status": "pending"
+      "status": "merged",
+      "mergedInto": "gea-sec-10.2.7"
     },
     {
       "id": "gea-sec-10.2.7.3",
@@ -4730,7 +4783,8 @@
       "title": "Coverage Sample Antialiasing (CSAA)",
       "bookPage": 507,
       "pdfPage": 534,
-      "status": "pending"
+      "status": "merged",
+      "mergedInto": "gea-sec-10.2.7"
     },
     {
       "id": "gea-sec-10.2.7.4",
@@ -4740,7 +4794,8 @@
       "title": "Morphological Antialiasing (MLAA)",
       "bookPage": 509,
       "pdfPage": 536,
-      "status": "pending"
+      "status": "merged",
+      "mergedInto": "gea-sec-10.2.7"
     },
     {
       "id": "gea-sec-10.2.8",
@@ -4750,7 +4805,8 @@
       "title": "The Application Stage",
       "bookPage": 509,
       "pdfPage": 536,
-      "status": "pending"
+      "status": "extracted",
+      "targetSection": "gea-sec-10.2.8"
     },
     {
       "id": "gea-sec-10.2.8.1",
@@ -4760,7 +4816,8 @@
       "title": "Visibility Determination",
       "bookPage": 509,
       "pdfPage": 536,
-      "status": "pending"
+      "status": "merged",
+      "mergedInto": "gea-sec-10.2.8"
     },
     {
       "id": "gea-sec-10.2.8.2",
@@ -4770,7 +4827,8 @@
       "title": "Primitive Submission",
       "bookPage": 513,
       "pdfPage": 540,
-      "status": "pending"
+      "status": "merged",
+      "mergedInto": "gea-sec-10.2.8"
     },
     {
       "id": "gea-sec-10.2.8.3",
@@ -4780,7 +4838,8 @@
       "title": "Geometry Sorting",
       "bookPage": 514,
       "pdfPage": 541,
-      "status": "pending"
+      "status": "merged",
+      "mergedInto": "gea-sec-10.2.8"
     },
     {
       "id": "gea-sec-10.2.8.4",
@@ -4790,7 +4849,8 @@
       "title": "Scene Graphs",
       "bookPage": 515,
       "pdfPage": 542,
-      "status": "pending"
+      "status": "merged",
+      "mergedInto": "gea-sec-10.2.8"
     },
     {
       "id": "gea-sec-10.2.8.5",
@@ -4800,7 +4860,8 @@
       "title": "Choosing a Scene Graph",
       "bookPage": 519,
       "pdfPage": 546,
-      "status": "pending"
+      "status": "merged",
+      "mergedInto": "gea-sec-10.2.8"
     },
     {
       "id": "gea-sec-10.3",
@@ -4810,7 +4871,8 @@
       "title": "Advanced Lighting and Global Illumination",
       "bookPage": 519,
       "pdfPage": 546,
-      "status": "pending"
+      "status": "extracted",
+      "targetSection": "gea-ch10"
     },
     {
       "id": "gea-sec-10.3.1",
@@ -4820,7 +4882,8 @@
       "title": "Image-Based Lighting",
       "bookPage": 520,
       "pdfPage": 547,
-      "status": "pending"
+      "status": "extracted",
+      "targetSection": "gea-ch10"
     },
     {
       "id": "gea-sec-10.3.1.1",
@@ -4830,7 +4893,8 @@
       "title": "Normal Mapping",
       "bookPage": 520,
       "pdfPage": 547,
-      "status": "pending"
+      "status": "extracted",
+      "targetSection": "gea-ch10"
     },
     {
       "id": "gea-sec-10.3.1.2",
@@ -4840,7 +4904,8 @@
       "title": "Heightmaps: Bump, Parallax and Displacement Mapping",
       "bookPage": 520,
       "pdfPage": 547,
-      "status": "pending"
+      "status": "extracted",
+      "targetSection": "gea-ch10"
     },
     {
       "id": "gea-sec-10.3.1.3",
@@ -4850,7 +4915,8 @@
       "title": "Specular/Gloss Maps",
       "bookPage": 521,
       "pdfPage": 548,
-      "status": "pending"
+      "status": "extracted",
+      "targetSection": "gea-ch10"
     },
     {
       "id": "gea-sec-10.3.1.4",
@@ -4860,7 +4926,8 @@
       "title": "Environment Mapping",
       "bookPage": 522,
       "pdfPage": 549,
-      "status": "pending"
+      "status": "extracted",
+      "targetSection": "gea-ch10"
     },
     {
       "id": "gea-sec-10.3.1.5",
@@ -4870,7 +4937,8 @@
       "title": "Three-Dimensional Textures",
       "bookPage": 523,
       "pdfPage": 550,
-      "status": "pending"
+      "status": "extracted",
+      "targetSection": "gea-ch10"
     },
     {
       "id": "gea-sec-10.3.2",
@@ -4880,7 +4948,8 @@
       "title": "High Dynamic Range Lighting",
       "bookPage": 524,
       "pdfPage": 551,
-      "status": "pending"
+      "status": "extracted",
+      "targetSection": "gea-ch10"
     },
     {
       "id": "gea-sec-10.3.3",
@@ -4890,7 +4959,8 @@
       "title": "Global Illumination",
       "bookPage": 524,
       "pdfPage": 551,
-      "status": "pending"
+      "status": "extracted",
+      "targetSection": "gea-ch10"
     },
     {
       "id": "gea-sec-10.3.3.1",
@@ -4900,7 +4970,8 @@
       "title": "Shadow Rendering",
       "bookPage": 525,
       "pdfPage": 552,
-      "status": "pending"
+      "status": "extracted",
+      "targetSection": "gea-ch10"
     },
     {
       "id": "gea-sec-10.3.3.2",
@@ -4910,7 +4981,8 @@
       "title": "Ambient Occlusion",
       "bookPage": 527,
       "pdfPage": 554,
-      "status": "pending"
+      "status": "extracted",
+      "targetSection": "gea-ch10"
     },
     {
       "id": "gea-sec-10.3.3.3",
@@ -4920,7 +4992,8 @@
       "title": "Reflections",
       "bookPage": 528,
       "pdfPage": 555,
-      "status": "pending"
+      "status": "extracted",
+      "targetSection": "gea-ch10"
     },
     {
       "id": "gea-sec-10.3.3.4",
@@ -4930,7 +5003,8 @@
       "title": "Caustics",
       "bookPage": 528,
       "pdfPage": 555,
-      "status": "pending"
+      "status": "extracted",
+      "targetSection": "gea-ch10"
     },
     {
       "id": "gea-sec-10.3.3.5",
@@ -4940,7 +5014,8 @@
       "title": "Subsurface Scattering",
       "bookPage": 529,
       "pdfPage": 556,
-      "status": "pending"
+      "status": "extracted",
+      "targetSection": "gea-ch10"
     },
     {
       "id": "gea-sec-10.3.3.6",
@@ -4950,7 +5025,8 @@
       "title": "Precomputed Radiance Transfer (PRT)",
       "bookPage": 530,
       "pdfPage": 557,
-      "status": "pending"
+      "status": "extracted",
+      "targetSection": "gea-ch10"
     },
     {
       "id": "gea-sec-10.3.4",
@@ -4960,7 +5036,8 @@
       "title": "Deferred Rendering",
       "bookPage": 531,
       "pdfPage": 558,
-      "status": "pending"
+      "status": "extracted",
+      "targetSection": "gea-ch10"
     },
     {
       "id": "gea-sec-10.3.5",
@@ -4970,7 +5047,8 @@
       "title": "Physically Based Shading",
       "bookPage": 531,
       "pdfPage": 558,
-      "status": "pending"
+      "status": "extracted",
+      "targetSection": "gea-ch10"
     },
     {
       "id": "gea-sec-10.4",
@@ -4980,7 +5058,8 @@
       "title": "Visual Effects and Overlays",
       "bookPage": 532,
       "pdfPage": 559,
-      "status": "pending"
+      "status": "extracted",
+      "targetSection": "gea-ch10"
     },
     {
       "id": "gea-sec-10.4.1",
@@ -4990,7 +5069,8 @@
       "title": "Particle Effects",
       "bookPage": 533,
       "pdfPage": 560,
-      "status": "pending"
+      "status": "extracted",
+      "targetSection": "gea-ch10"
     },
     {
       "id": "gea-sec-10.4.2",
@@ -5000,7 +5080,8 @@
       "title": "Decals",
       "bookPage": 534,
       "pdfPage": 561,
-      "status": "pending"
+      "status": "extracted",
+      "targetSection": "gea-ch10"
     },
     {
       "id": "gea-sec-10.4.3",
@@ -5010,7 +5091,8 @@
       "title": "Environmental Effects",
       "bookPage": 535,
       "pdfPage": 562,
-      "status": "pending"
+      "status": "extracted",
+      "targetSection": "gea-ch10"
     },
     {
       "id": "gea-sec-10.4.3.1",
@@ -5020,7 +5102,8 @@
       "title": "Skies",
       "bookPage": 535,
       "pdfPage": 562,
-      "status": "pending"
+      "status": "extracted",
+      "targetSection": "gea-ch10"
     },
     {
       "id": "gea-sec-10.4.3.2",
@@ -5030,7 +5113,8 @@
       "title": "Terrain",
       "bookPage": 536,
       "pdfPage": 563,
-      "status": "pending"
+      "status": "extracted",
+      "targetSection": "gea-ch10"
     },
     {
       "id": "gea-sec-10.4.3.3",
@@ -5040,7 +5124,8 @@
       "title": "Water",
       "bookPage": 537,
       "pdfPage": 564,
-      "status": "pending"
+      "status": "extracted",
+      "targetSection": "gea-ch10"
     },
     {
       "id": "gea-sec-10.4.4",
@@ -5050,7 +5135,8 @@
       "title": "Overlays",
       "bookPage": 538,
       "pdfPage": 565,
-      "status": "pending"
+      "status": "extracted",
+      "targetSection": "gea-ch10"
     },
     {
       "id": "gea-sec-10.4.4.1",
@@ -5060,7 +5146,8 @@
       "title": "Normalized Screen Coordinates",
       "bookPage": 538,
       "pdfPage": 565,
-      "status": "pending"
+      "status": "extracted",
+      "targetSection": "gea-ch10"
     },
     {
       "id": "gea-sec-10.4.4.2",
@@ -5070,7 +5157,8 @@
       "title": "Relative Screen Coordinates",
       "bookPage": 539,
       "pdfPage": 566,
-      "status": "pending"
+      "status": "extracted",
+      "targetSection": "gea-ch10"
     },
     {
       "id": "gea-sec-10.4.4.3",
@@ -5080,7 +5168,8 @@
       "title": "Text and Fonts",
       "bookPage": 539,
       "pdfPage": 566,
-      "status": "pending"
+      "status": "extracted",
+      "targetSection": "gea-ch10"
     },
     {
       "id": "gea-sec-10.4.5",
@@ -5090,7 +5179,8 @@
       "title": "Gamma Correction",
       "bookPage": 539,
       "pdfPage": 566,
-      "status": "pending"
+      "status": "extracted",
+      "targetSection": "gea-ch10"
     },
     {
       "id": "gea-sec-10.4.6",
@@ -5100,7 +5190,8 @@
       "title": "Full-Screen Post Effects",
       "bookPage": 540,
       "pdfPage": 567,
-      "status": "pending"
+      "status": "extracted",
+      "targetSection": "gea-ch10"
     },
     {
       "id": "gea-sec-10.5",
@@ -5110,7 +5201,8 @@
       "title": "Further Reading",
       "bookPage": 541,
       "pdfPage": 568,
-      "status": "pending"
+      "status": "extracted",
+      "targetSection": "gea-ch10"
     },
     {
       "id": "gea-sec-11.1",
@@ -11590,7 +11682,8 @@
       "title": " Many different technologies can be used to perform the basic rendering",
       "bookPage": 444,
       "pdfPage": 471,
-      "status": "pending"
+      "status": "extracted",
+      "targetSection": "gea-fig-10.1"
     },
     {
       "id": "gea-fig-10.2",
@@ -11600,7 +11693,8 @@
       "title": "A mesh",
       "bookPage": 447,
       "pdfPage": 474,
-      "status": "pending"
+      "status": "extracted",
+      "targetSection": "gea-fig-10.2"
     },
     {
       "id": "gea-fig-10.3",
@@ -11610,7 +11704,8 @@
       "title": "Fixed tessellation can cause an object’s silhouette edges to look blocky, especially when the object is close to the camera.",
       "bookPage": 448,
       "pdfPage": 475,
-      "status": "pending"
+      "status": "extracted",
+      "targetSection": "gea-fig-10.3"
     },
     {
       "id": "gea-fig-10.4",
@@ -11620,7 +11715,8 @@
       "title": "A chain of LOD meshes, each with a fixed level of tessellation, can be used to approx- imate uniform triangle-to-pixel density. The leftmost torus is constructed from 5000 triangles,",
       "bookPage": 448,
       "pdfPage": 475,
-      "status": "pending"
+      "status": "extracted",
+      "targetSection": "gea-fig-10.4"
     },
     {
       "id": "gea-fig-10.5",
@@ -11630,7 +11726,8 @@
       "title": "To know the direction of the face normal (i.e., the sense of the edge cross product), we need to define which",
       "bookPage": 449,
       "pdfPage": 476,
-      "status": "pending"
+      "status": "extracted",
+      "targetSection": "gea-fig-10.5"
     },
     {
       "id": "gea-fig-10.6",
@@ -11640,7 +11737,8 @@
       "title": "",
       "bookPage": 450,
       "pdfPage": 477,
-      "status": "pending"
+      "status": "extracted",
+      "targetSection": "gea-fig-10.6"
     },
     {
       "id": "gea-fig-10.7",
@@ -11650,7 +11748,8 @@
       "title": "An indexed triangle list.",
       "bookPage": 451,
       "pdfPage": 478,
-      "status": "pending"
+      "status": "extracted",
+      "targetSection": "gea-fig-10.7"
     },
     {
       "id": "gea-fig-10.8",
@@ -11660,7 +11759,8 @@
       "title": " In a fan, the first three vertices define the first triangle and each subsequent",
       "bookPage": 451,
       "pdfPage": 478,
-      "status": "pending"
+      "status": "extracted",
+      "targetSection": "gea-fig-10.8"
     },
     {
       "id": "gea-fig-10.9",
@@ -11670,7 +11770,8 @@
       "title": "",
       "bookPage": 451,
       "pdfPage": 478,
-      "status": "pending"
+      "status": "extracted",
+      "targetSection": "gea-fig-10.9"
     },
     {
       "id": "gea-fig-10.10",
@@ -11680,7 +11781,8 @@
       "title": "One possible mapping of the model-space axes.",
       "bookPage": 453,
       "pdfPage": 480,
-      "status": "pending"
+      "status": "extracted",
+      "targetSection": "gea-fig-10.10"
     },
     {
       "id": "gea-fig-10.11",
@@ -11690,7 +11792,8 @@
       "title": "A Gouraud-shaded triangle with different shades of gray at the vertices.",
       "bookPage": 460,
       "pdfPage": 487,
-      "status": "pending"
+      "status": "extracted",
+      "targetSection": "gea-fig-10.11"
     },
     {
       "id": "gea-fig-10.12",
@@ -11700,7 +11803,8 @@
       "title": "Gouraud shading can make faceted objects appear to be smooth.",
       "bookPage": 460,
       "pdfPage": 487,
-      "status": "pending"
+      "status": "extracted",
+      "targetSection": "gea-fig-10.12"
     },
     {
       "id": "gea-fig-10.13",
@@ -11710,7 +11814,8 @@
       "title": "The directions of a mesh’s vertex normals can have a profound effect on the colors calculated during per-vertex lighting calculations.",
       "bookPage": 461,
       "pdfPage": 488,
-      "status": "pending"
+      "status": "extracted",
+      "targetSection": "gea-fig-10.13"
     },
     {
       "id": "gea-fig-10.14",
@@ -11720,7 +11825,8 @@
       "title": "",
       "bookPage": 461,
       "pdfPage": 488,
-      "status": "pending"
+      "status": "extracted",
+      "targetSection": "gea-fig-10.14"
     },
     {
       "id": "gea-fig-10.15",
@@ -11730,7 +11836,8 @@
       "title": "",
       "bookPage": 463,
       "pdfPage": 490,
-      "status": "pending"
+      "status": "extracted",
+      "targetSection": "gea-fig-10.15"
     },
     {
       "id": "gea-fig-10.16",
@@ -11740,7 +11847,8 @@
       "title": "Texture addressing modes.",
       "bookPage": 464,
       "pdfPage": 491,
-      "status": "pending"
+      "status": "extracted",
+      "targetSection": "gea-fig-10.16"
     },
     {
       "id": "gea-fig-10.17",
@@ -11750,7 +11858,8 @@
       "title": "Worse, a pixel’s color can appear to swim and flicker as different texels within the boundaries of the pixel dominate its color depend-",
       "bookPage": 465,
       "pdfPage": 492,
-      "status": "pending"
+      "status": "extracted",
+      "targetSection": "gea-fig-10.17"
     },
     {
       "id": "gea-fig-10.18",
@@ -11760,7 +11869,8 @@
       "title": "Once we have mipmapped our textures, the graphics hardware selects the appropriate mip level based on a triangle’s distance away from the",
       "bookPage": 466,
       "pdfPage": 493,
-      "status": "pending"
+      "status": "extracted",
+      "targetSection": "gea-fig-10.18"
     },
     {
       "id": "gea-fig-10.19",
@@ -11770,7 +11880,8 @@
       "title": "A variation on the classic “Cornell box” scene illustrating how realistic lighting can make even the simplest scene appear photorealistic.",
       "bookPage": 468,
       "pdfPage": 495,
-      "status": "pending"
+      "status": "extracted",
+      "targetSection": "gea-fig-10.19"
     },
     {
       "id": "gea-fig-10.20",
@@ -11780,7 +11891,8 @@
       "title": "A scene from The Last of Us (© 2013/™ SCEA. Created and developed by Naughty Dog, PlayStation 3) rendered without textures. (See Color Plate XIV.)",
       "bookPage": 469,
       "pdfPage": 496,
-      "status": "pending"
+      "status": "extracted",
+      "targetSection": "gea-fig-10.20"
     },
     {
       "id": "gea-fig-10.22",
@@ -11790,7 +11902,8 @@
       "title": "Notice the marked jump in realism when lighting is applied to the scene.",
       "bookPage": 469,
       "pdfPage": 496,
-      "status": "pending"
+      "status": "merged",
+      "mergedInto": "gea-fig-10.20"
     },
     {
       "id": "gea-fig-10.21",
@@ -11800,7 +11913,8 @@
       "title": "The same scene from The Last of Us (© 2013/™ SCEA. Created and developed by Naughty Dog, PlayStation 3) with only diffuse textures applied. (See Color Plate XV.)",
       "bookPage": 469,
       "pdfPage": 496,
-      "status": "pending"
+      "status": "merged",
+      "mergedInto": "gea-fig-10.20"
     },
     {
       "id": "gea-fig-10.23",
@@ -11810,7 +11924,8 @@
       "title": "Ambient, diffuse and specular terms are summed to calculate Phong reflection.",
       "bookPage": 472,
       "pdfPage": 499,
-      "status": "pending"
+      "status": "extracted",
+      "targetSection": "gea-fig-10.23"
     },
     {
       "id": "gea-fig-10.24",
@@ -11820,7 +11935,8 @@
       "title": "Calculation of the reflected lighting vector R from the original lighting vector L and the surface normal N.",
       "bookPage": 473,
       "pdfPage": 500,
-      "status": "pending"
+      "status": "extracted",
+      "targetSection": "gea-fig-10.24"
     },
     {
       "id": "gea-fig-10.25",
@@ -11830,7 +11946,8 @@
       "title": " The specular term of the Phong model is kD (R · V)α . This term is de-",
       "bookPage": 474,
       "pdfPage": 501,
-      "status": "pending"
+      "status": "extracted",
+      "targetSection": "gea-fig-10.25"
     },
     {
       "id": "gea-fig-10.26",
@@ -11840,7 +11957,8 @@
       "title": "The specular term of the Phong reflection model is at its maximum when the view- ing angle V coincides with the reflected light direction R and drops off quickly as V diverges",
       "bookPage": 475,
       "pdfPage": 502,
-      "status": "pending"
+      "status": "extracted",
+      "targetSection": "gea-fig-10.26"
     },
     {
       "id": "gea-fig-10.27",
@@ -11850,7 +11968,8 @@
       "title": "Model      as a light color C and a direction vector L. A directional light is depicted in of a directional light",
       "bookPage": 476,
       "pdfPage": 503,
-      "status": "pending"
+      "status": "extracted",
+      "targetSection": "gea-fig-10.27"
     },
     {
       "id": "gea-fig-10.28",
@@ -11860,7 +11979,8 @@
       "title": "Model and a maximum radius rmax . The rendering engine only applies the effects of a",
       "bookPage": 476,
       "pdfPage": 503,
-      "status": "pending"
+      "status": "extracted",
+      "targetSection": "gea-fig-10.28"
     },
     {
       "id": "gea-fig-10.29",
@@ -11870,7 +11990,8 @@
       "title": "Model",
       "bookPage": 477,
       "pdfPage": 504,
-      "status": "pending"
+      "status": "extracted",
+      "targetSection": "gea-fig-10.29"
     },
     {
       "id": "gea-fig-10.30",
@@ -11880,7 +12001,8 @@
       "title": "",
       "bookPage": 477,
       "pdfPage": 504,
-      "status": "pending"
+      "status": "extracted",
+      "targetSection": "gea-fig-10.30"
     },
     {
       "id": "gea-fig-10.31",
@@ -11890,7 +12012,8 @@
       "title": " The camera’s position and orientation can be specified using a view-to-",
       "bookPage": 478,
       "pdfPage": 505,
-      "status": "pending"
+      "status": "extracted",
+      "targetSection": "gea-fig-10.31"
     },
     {
       "id": "gea-fig-10.32",
@@ -11900,7 +12023,8 @@
       "title": "A cube rendered using a perspective projection (on the left) and an orthographic projection (on the right).",
       "bookPage": 480,
       "pdfPage": 507,
-      "status": "pending"
+      "status": "extracted",
+      "targetSection": "gea-fig-10.32"
     },
     {
       "id": "gea-fig-10.33",
@@ -11910,7 +12034,8 @@
       "title": "A perspective view volume (frustum).",
       "bookPage": 480,
       "pdfPage": 507,
-      "status": "pending"
+      "status": "extracted",
+      "targetSection": "gea-fig-10.33"
     },
     {
       "id": "gea-fig-10.34",
@@ -11920,7 +12045,8 @@
       "title": "An orthographic view volume.",
       "bookPage": 481,
       "pdfPage": 508,
-      "status": "pending"
+      "status": "extracted",
+      "targetSection": "gea-fig-10.34"
     },
     {
       "id": "gea-fig-10.35",
@@ -11930,7 +12056,8 @@
       "title": "Notice that the z-axis of clip space goes into the screen, with y up and x to the right. In other words, ho-",
       "bookPage": 481,
       "pdfPage": 508,
-      "status": "pending"
+      "status": "extracted",
+      "targetSection": "gea-fig-10.35"
     },
     {
       "id": "gea-fig-10.36",
@@ -11940,7 +12067,8 @@
       "title": "The two most prevalent screen-space aspect ratios are 4:3 and 16:9.",
       "bookPage": 485,
       "pdfPage": 512,
-      "status": "pending"
+      "status": "extracted",
+      "targetSection": "gea-fig-10.36"
     },
     {
       "id": "gea-fig-10.37",
@@ -11950,7 +12078,8 @@
       "title": "A fragment is a small region of a triangle corresponding to a pixel on the screen. It",
       "bookPage": 487,
       "pdfPage": 514,
-      "status": "pending"
+      "status": "extracted",
+      "targetSection": "gea-fig-10.37"
     },
     {
       "id": "gea-fig-10.38",
@@ -11960,7 +12089,8 @@
       "title": "The painter’s algorithm renders triangles in a back-to-front order to produce proper triangle occlusion. However, the algorithm breaks down when triangles intersect one",
       "bookPage": 487,
       "pdfPage": 514,
-      "status": "pending"
+      "status": "extracted",
+      "targetSection": "gea-fig-10.38"
     },
     {
       "id": "gea-fig-10.39",
@@ -11970,7 +12100,8 @@
       "title": "A plot of the function 1/pVz , showing how most of the precision lies close to the camera.",
       "bookPage": 488,
       "pdfPage": 515,
-      "status": "pending"
+      "status": "extracted",
+      "targetSection": "gea-fig-10.39"
     },
     {
       "id": "gea-fig-10.40",
@@ -11980,7 +12111,8 @@
       "title": "Ideally the stages operate in parallel (most of the time), and certain stages are capable of",
       "bookPage": 489,
       "pdfPage": 516,
-      "status": "pending"
+      "status": "extracted",
+      "targetSection": "gea-fig-10.40"
     },
     {
       "id": "gea-fig-10.41",
@@ -11990,7 +12122,8 @@
       "title": "The format of geometric data changes radically as it passes through the various stages of the rendering pipeline.",
       "bookPage": 491,
       "pdfPage": 518,
-      "status": "pending"
+      "status": "extracted",
+      "targetSection": "gea-fig-10.41"
     },
     {
       "id": "gea-fig-10.42",
@@ -12000,7 +12133,8 @@
       "title": " The Unreal Engine provides a powerful graphical shading language. Such",
       "bookPage": 492,
       "pdfPage": 519,
-      "status": "pending"
+      "status": "extracted",
+      "targetSection": "gea-fig-10.42"
     },
     {
       "id": "gea-fig-10.43",
@@ -12010,7 +12144,8 @@
       "title": " Materials may be stored and managed with the individual meshes. How-",
       "bookPage": 492,
       "pdfPage": 519,
-      "status": "pending"
+      "status": "extracted",
+      "targetSection": "gea-fig-10.43"
     },
     {
       "id": "gea-fig-10.44",
@@ -12020,7 +12155,8 @@
       "title": "The geometry processing and rasterization stages of the rendering pipeline, as implemented by a typical GPU.",
       "bookPage": 496,
       "pdfPage": 523,
-      "status": "pending"
+      "status": "extracted",
+      "targetSection": "gea-fig-10.44"
     },
     {
       "id": "gea-fig-10.45",
@@ -12030,7 +12166,8 @@
       "title": "No antialiasing (left), 4× MSAA (center) and Nvidia’s FXAA, preset 3 (right). Image from Nvidia’s FXAA white paper by Timothy Lottes (http://bit.ly/1mIzCTv). (See Color Plate XVIII.)",
       "bookPage": 506,
       "pdfPage": 533,
-      "status": "pending"
+      "status": "extracted",
+      "targetSection": "gea-fig-10.45"
     },
     {
       "id": "gea-fig-10.46",
@@ -12040,7 +12177,8 @@
       "title": "Rasterizing a triangle without antialiasing.",
       "bookPage": 508,
       "pdfPage": 535,
-      "status": "pending"
+      "status": "extracted",
+      "targetSection": "gea-fig-10.46"
     },
     {
       "id": "gea-fig-10.47",
@@ -12050,7 +12188,8 @@
       "title": "Multisampled antialiasing (MSAA).",
       "bookPage": 508,
       "pdfPage": 535,
-      "status": "pending"
+      "status": "extracted",
+      "targetSection": "gea-fig-10.47"
     },
     {
       "id": "gea-fig-10.49",
@@ -12060,7 +12199,8 @@
       "title": " Portals are best used when rendering enclosed indoor environments with",
       "bookPage": 511,
       "pdfPage": 538,
-      "status": "pending"
+      "status": "extracted",
+      "targetSection": "gea-fig-10.49"
     },
     {
       "id": "gea-fig-10.48",
@@ -12070,7 +12210,8 @@
       "title": "Portals are used to define frustum-like volumes, which are used to cull the contents of neighboring regions. In this example, objects A, B and D will be culled because they lie outside",
       "bookPage": 512,
       "pdfPage": 539,
-      "status": "pending"
+      "status": "extracted",
+      "targetSection": "gea-fig-10.48"
     },
     {
       "id": "gea-fig-10.50",
@@ -12080,7 +12221,8 @@
       "title": " An octree is the three-dimensional equivalent of a quadtree, dividing space",
       "bookPage": 516,
       "pdfPage": 543,
-      "status": "pending"
+      "status": "extracted",
+      "targetSection": "gea-fig-10.50"
     },
     {
       "id": "gea-fig-10.51",
@@ -12090,7 +12232,8 @@
       "title": "An example of back-to-front traversal of the triangles in a BSP tree. The triangles are shown edge-on in two dimensions for simplicity, but in a real BSP tree the triangles and dividing",
       "bookPage": 518,
       "pdfPage": 545,
-      "status": "pending"
+      "status": "extracted",
+      "targetSection": "gea-fig-10.51"
     },
     {
       "id": "gea-fig-10.52",
@@ -12100,7 +12243,8 @@
       "title": "An example of a normal-mapped surface.",
       "bookPage": 520,
       "pdfPage": 547,
-      "status": "pending"
+      "status": "extracted",
+      "targetSection": "gea-ch10"
     },
     {
       "id": "gea-fig-10.53",
@@ -12110,7 +12254,8 @@
       "title": "Comparison of bump mapping (left), parallax occlusion mapping (center) and displacement mapping (right).",
       "bookPage": 521,
       "pdfPage": 548,
-      "status": "pending"
+      "status": "extracted",
+      "targetSection": "gea-ch10"
     },
     {
       "id": "gea-fig-10.54",
@@ -12120,7 +12265,8 @@
       "title": "DirectX 9 displacement mapping. Simple source geometry is tessellated at runtime to produce the surface details.",
       "bookPage": 522,
       "pdfPage": 549,
-      "status": "pending"
+      "status": "extracted",
+      "targetSection": "gea-ch10"
     },
     {
       "id": "gea-fig-10.55",
@@ -12130,7 +12276,8 @@
       "title": "",
       "bookPage": 522,
       "pdfPage": 549,
-      "status": "pending"
+      "status": "extracted",
+      "targetSection": "gea-ch10"
     },
     {
       "id": "gea-fig-10.56",
@@ -12140,7 +12287,8 @@
       "title": "",
       "bookPage": 525,
       "pdfPage": 552,
-      "status": "pending"
+      "status": "extracted",
+      "targetSection": "gea-ch10"
     },
     {
       "id": "gea-fig-10.57",
@@ -12150,7 +12298,8 @@
       "title": "The far left image is a shadow map—the contents of the z-buffer as rendered from the point of view of a particular light source. The pixels of the center image are black where the",
       "bookPage": 527,
       "pdfPage": 554,
-      "status": "pending"
+      "status": "extracted",
+      "targetSection": "gea-ch10"
     },
     {
       "id": "gea-fig-10.58",
@@ -12160,7 +12309,8 @@
       "title": "A car rendered with ambient occlusion. Notice the darkened areas underneath the vehicle and in the wheel wells.",
       "bookPage": 528,
       "pdfPage": 555,
-      "status": "pending"
+      "status": "extracted",
+      "targetSection": "gea-ch10"
     },
     {
       "id": "gea-fig-10.60",
@@ -12170,7 +12320,8 @@
       "title": "",
       "bookPage": 528,
       "pdfPage": 555,
-      "status": "pending"
+      "status": "extracted",
+      "targetSection": "gea-ch10"
     },
     {
       "id": "gea-fig-10.59",
@@ -12180,7 +12331,8 @@
       "title": "Mirror reflections in The Last of Us (© 2013/™ SCEA. Created and developed by Naughty Dog, PlayStation 3) implemented by rendering the scene to a texture that is subsequently",
       "bookPage": 529,
       "pdfPage": 556,
-      "status": "pending"
+      "status": "extracted",
+      "targetSection": "gea-ch10"
     },
     {
       "id": "gea-fig-10.61",
@@ -12190,7 +12342,8 @@
       "title": "On the left, a dragon rendered without subsurface scattering (i.e., using a BRDF lighting model). On the right, the same dragon rendered with subsurface scattering (i.e., using a",
       "bookPage": 530,
       "pdfPage": 557,
-      "status": "pending"
+      "status": "extracted",
+      "targetSection": "gea-ch10"
     },
     {
       "id": "gea-fig-10.62",
@@ -12200,7 +12353,8 @@
       "title": "Screenshots from Killzone 2 by Guerrilla Games, showing some of the typical com- ponents of the G-buffer used in deferred rendering. The upper image shows the final rendered",
       "bookPage": 532,
       "pdfPage": 559,
-      "status": "pending"
+      "status": "extracted",
+      "targetSection": "gea-ch10"
     },
     {
       "id": "gea-fig-10.63",
@@ -12210,7 +12364,8 @@
       "title": "",
       "bookPage": 533,
       "pdfPage": 560,
-      "status": "pending"
+      "status": "extracted",
+      "targetSection": "gea-ch10"
     },
     {
       "id": "gea-fig-10.64",
@@ -12220,7 +12375,8 @@
       "title": " For more information on creating and rendering decals, see [7, Section 4.8]",
       "bookPage": 534,
       "pdfPage": 561,
-      "status": "pending"
+      "status": "extracted",
+      "targetSection": "gea-ch10"
     },
     {
       "id": "gea-fig-10.65",
@@ -12230,7 +12386,8 @@
       "title": " Terrain systems usually provide specialized tools for “painting” the height",
       "bookPage": 536,
       "pdfPage": 563,
-      "status": "pending"
+      "status": "extracted",
+      "targetSection": "gea-ch10"
     },
     {
       "id": "gea-fig-10.66",
@@ -12240,7 +12397,8 @@
       "title": "The effect of a CRT’s gamma response on image quality and how the effect can be corrected for. Image   courtesy of www.wikipedia.org.",
       "bookPage": 540,
       "pdfPage": 567,
-      "status": "pending"
+      "status": "extracted",
+      "targetSection": "gea-ch10"
     },
     {
       "id": "gea-fig-10.67",
@@ -12250,7 +12408,8 @@
       "title": "Gamma encoding and decoding curves. Image image quality and how the effect can be corrected for. Image   courtesy of www.wikipedia.org.",
       "bookPage": 540,
       "pdfPage": 567,
-      "status": "pending"
+      "status": "extracted",
+      "targetSection": "gea-ch10"
     },
     {
       "id": "gea-fig-11.1",
@@ -14070,7 +14229,8 @@
       "title": "Vertex structure with position, normal, tangent & UV coordinates (Vertex1P1N1UV / packed formats)",
       "bookPage": 458,
       "pdfPage": 485,
-      "status": "pending"
+      "status": "extracted",
+      "targetSection": "gea-sec-10.1.2"
     },
     {
       "id": "gea-code-10.2",
@@ -14080,7 +14240,8 @@
       "title": "HLSL/Cg Vertex & Pixel Shader examples (Phong diffuse/specular & sampler2D lookup)",
       "bookPage": 502,
       "pdfPage": 529,
-      "status": "pending"
+      "status": "extracted",
+      "targetSection": "gea-sec-10.2.5"
     },
     {
       "id": "gea-code-10.3",
@@ -14090,7 +14251,8 @@
       "title": "Effect file (.fx) technique/pass/render-state structure",
       "bookPage": 504,
       "pdfPage": 531,
-      "status": "pending"
+      "status": "extracted",
+      "targetSection": "gea-sec-10.2.5"
     },
     {
       "id": "gea-concept-10.1",
@@ -14100,7 +14262,8 @@
       "title": "Perspective-Correct Attribute Interpolation (hyperbolic 1/z vs affine screen-space lerp)",
       "bookPage": 459,
       "pdfPage": 486,
-      "status": "pending"
+      "status": "extracted",
+      "targetSection": "gea-sec-10.1.4"
     },
     {
       "id": "gea-concept-10.2",
@@ -14110,7 +14273,8 @@
       "title": "Non-linear Depth Buffer Precision, Z-Fighting & Floating-Point Reversed-Z",
       "bookPage": 486,
       "pdfPage": 513,
-      "status": "pending"
+      "status": "extracted",
+      "targetSection": "gea-sec-10.1.4"
     },
     {
       "id": "gea-concept-10.3",
@@ -14120,7 +14284,8 @@
       "title": "Early-Z / Hi-Z Rejection & Alpha-Test/Discard Pipeline Hazards",
       "bookPage": 498,
       "pdfPage": 525,
-      "status": "pending"
+      "status": "extracted",
+      "targetSection": "gea-sec-10.2.5"
     },
     {
       "id": "gea-concept-10.4",
@@ -14130,7 +14295,8 @@
       "title": "64-Bit Render Sort Keys (Layer, Viewport, Translucency, Material, Depth Front-to-Back / Back-to-Front)",
       "bookPage": 514,
       "pdfPage": 541,
-      "status": "pending"
+      "status": "extracted",
+      "targetSection": "gea-sec-10.2.8"
     },
     {
       "id": "gea-concept-10.5",
@@ -14140,7 +14306,8 @@
       "title": "Scene Graph Anti-Pattern vs. Dedicated Spatial Partitioning Structures (BSP, Octree, Portals, PVS, Antiportals)",
       "bookPage": 515,
       "pdfPage": 542,
-      "status": "pending"
+      "status": "extracted",
+      "targetSection": "gea-sec-10.2.8"
     },
     {
       "id": "gea-concept-10.6",
@@ -14150,7 +14317,8 @@
       "title": "Linear vs. sRGB Color Space & Gamma Correction Pipeline",
       "bookPage": 456,
       "pdfPage": 483,
-      "status": "pending"
+      "status": "extracted",
+      "targetSection": "gea-sec-10.1.2"
     }
   ]
 }
