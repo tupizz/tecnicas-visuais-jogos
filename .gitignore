@@ -2,3 +2,9 @@ node_modules
 .vercel
 .DS_Store
 .env*
+sources/
+exports/
+**/.hyperframes/
+**/qa-review/
+**/render-raw.mp4
+undefined/
