@@ -7,5 +7,5 @@
 - [The Game Narrative Toolbox (Heussner, Finley, Hepler & Lemay) (9 chapters)](https://tecnicas-visuais-jogos.vercel.app/livros/narrativa.md)
 - [Game Writing: Narrative Skills for Videogames, 2nd Ed. (Chris Bateman et al.) (9 chapters)](https://tecnicas-visuais-jogos.vercel.app/livros/escrita.md)
 - [Interactive Storytelling (Andrew Glassner) (7 chapters)](https://tecnicas-visuais-jogos.vercel.app/livros/storytelling.md)
-- [All 60 Agent Skills (agentskills.io)](https://tecnicas-visuais-jogos.vercel.app/skills.md)
+- [All 61 Agent Skills (agentskills.io)](https://tecnicas-visuais-jogos.vercel.app/skills.md)
 - [Interactive Game Design Books — Sellers (12 ch.) & Swink (19 ch.)](https://tecnicas-visuais-jogos.vercel.app/design)

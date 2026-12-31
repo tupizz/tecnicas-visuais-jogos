@@ -2,7 +2,7 @@
   "spec": "https://agentskills.io/specification",
   "bestPractices": "https://agentskills.io/skill-creation/best-practices",
   "library": "https://tecnicas-visuais-jogos.vercel.app",
-  "count": 60,
+  "count": 61,
   "skills": [
     {
       "name": "game-architecture-tradeoffs",
@@ -1639,6 +1639,25 @@
       "relatedGlossary": [
         "fsm",
         "navmesh"
+      ]
+    },
+    {
+      "name": "animated-3d-character",
+      "title": "Animated 3D Game Character, from One Sentence to a Checked .glb",
+      "titlePt": "Personagem 3D Animado, de uma Frase ao .glb Conferido",
+      "description": "Guide the making of an animated 3D game character from one sentence to a checked .glb file: character rule, picture prompts, spending ceiling, matching views, AI sculpture, light mesh, built props, skeleton and weights, clips, measuring, export and a browser check. Use when someone asks for an animated game character, hero, enemy or creature, wants to turn a picture into a rigged model, or needs to fix torn skin, bent wrists or loops that jump in a character .glb.",
+      "source": "project",
+      "domain": "characters",
+      "skillUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/animated-3d-character/SKILL.md",
+      "pageUrl": "https://tecnicas-visuais-jogos.vercel.app/skills/animated-3d-character",
+      "guideUrl": "https://tecnicas-visuais-jogos.vercel.app/personagem-3d",
+      "files": [
+        "https://tecnicas-visuais-jogos.vercel.app/skills/animated-3d-character/SKILL.md",
+        "https://tecnicas-visuais-jogos.vercel.app/skills/animated-3d-character/references/build.md",
+        "https://tecnicas-visuais-jogos.vercel.app/skills/animated-3d-character/references/guard-example.md",
+        "https://tecnicas-visuais-jogos.vercel.app/skills/animated-3d-character/references/prompts.md",
+        "https://tecnicas-visuais-jogos.vercel.app/skills/animated-3d-character/references/troubleshooting.md",
+        "https://tecnicas-visuais-jogos.vercel.app/skills/animated-3d-character/scripts/check-glb.mjs"
       ]
     }
   ]

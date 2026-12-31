@@ -1,15 +1,16 @@
 # Game Development Library
 
-> Bilingual open reference for game graphics, engine architecture, programming patterns, UX/UI, game design theory, game feel, interactive narrative, and 60 installable agentskills.io Agent Skills across 9 classic books.
+> Bilingual open reference for game graphics, engine architecture, programming patterns, UX/UI, game design theory, game feel, interactive narrative, and 61 installable agentskills.io Agent Skills from classic books and a real 3D character.
 > Every skill, book chapter, visual technique, and glossary entry is available in clean Markdown with zero HTML chrome.
 
 ## Full Digest & Machine Catalogs
 
-- [Complete Markdown digest (all 7 structured books, 60 skills, 59 visuals & 61 glossary terms)](https://tecnicas-visuais-jogos.vercel.app/llms-full.txt): Single-file knowledge corpus
-- [Agent Skills JSON manifest](https://tecnicas-visuais-jogos.vercel.app/skills/manifest.json): Machine-readable metadata for all 60 skills
-- [Agent Skills Markdown index](https://tecnicas-visuais-jogos.vercel.app/skills.md): All 60 skills grouped by book
+- [Complete Markdown digest (all 7 structured books, 61 skills, 59 visuals & 61 glossary terms)](https://tecnicas-visuais-jogos.vercel.app/llms-full.txt): Single-file knowledge corpus
+- [Agent Skills JSON manifest](https://tecnicas-visuais-jogos.vercel.app/skills/manifest.json): Machine-readable metadata for all 61 skills
+- [Agent Skills Markdown index](https://tecnicas-visuais-jogos.vercel.app/skills.md): All 61 skills grouped by source
 - [Frame Budget & Diagnostics Reference](https://tecnicas-visuais-jogos.vercel.app/orcamento.md): Production FPS, draw-call, VRAM & symptom triage targets
-- [Global Search Index JSON](https://tecnicas-visuais-jogos.vercel.app/search-index.json): Structured index of all 316 techniques, skills, book chapters, labs & prompts
+- [Guide: make an animated 3D game character](https://tecnicas-visuais-jogos.vercel.app/personagem-3d.md): Steps, prompts, real cost, defects with cause and fix, limits, and a sample .glb
+- [Global Search Index JSON](https://tecnicas-visuais-jogos.vercel.app/search-index.json): Structured index of all 318 techniques, skills, book chapters, labs & prompts
 
 ## Complete Book Guides (Markdown)
 
@@ -23,6 +24,10 @@
 - [GEA Ch. 10 Deep Edition — The Rendering Engine (168/168 Ledger · 65 Visually Inspected Figures)](https://tecnicas-visuais-jogos.vercel.app/livros/engine/motor-renderizacao.md): Full 3-provenance synthesis, redrawn figures & 2025–2026 updates
 - [Books Hub (9 books)](https://tecnicas-visuais-jogos.vercel.app/livros.md): Overview connecting engine, design, UX/UI and narrative books
 - [Engineering Glossary (61 terms)](https://tecnicas-visuais-jogos.vercel.app/glossario.md): Definitions, mechanics and game verification checks
+
+## Agent Skills: from a real project
+
+- [animated-3d-character](https://tecnicas-visuais-jogos.vercel.app/skills/animated-3d-character/SKILL.md): Animated 3D Game Character, from One Sentence to a Checked .glb. [Guide](https://tecnicas-visuais-jogos.vercel.app/personagem-3d.md), files: [build.md](https://tecnicas-visuais-jogos.vercel.app/skills/animated-3d-character/references/build.md), [guard-example.md](https://tecnicas-visuais-jogos.vercel.app/skills/animated-3d-character/references/guard-example.md), [prompts.md](https://tecnicas-visuais-jogos.vercel.app/skills/animated-3d-character/references/prompts.md), [troubleshooting.md](https://tecnicas-visuais-jogos.vercel.app/skills/animated-3d-character/references/troubleshooting.md), [check-glb.mjs](https://tecnicas-visuais-jogos.vercel.app/skills/animated-3d-character/scripts/check-glb.mjs)
 
 ## Agent Skills — Game Programming Patterns (Robert Nystrom) (20 SKILL.md files)
 

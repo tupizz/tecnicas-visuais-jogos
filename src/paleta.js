@@ -29,7 +29,8 @@ const KIND_BADGE = {
 
 const STARTERS = [
   { kind: 'tool', title: l('Frame Budget & Mobile VRAM Estimator', 'Orçamento de Quadro e VRAM Mobile'), sub: l('Calculate 16.6ms waterfall, ASTC vs RGBA8 & diagnose your game', 'Calcule cascata 16,6ms, ASTC vs RGBA8 e diagnostique o jogo'), href: '/orcamento' },
-  { kind: 'tool', title: l('44 Agent Skills & Pack Builder (agentskills.io)', '44 Agent Skills e Montador de Pacotes'), sub: l('Install shareable SKILL.md bundles for Claude Code, Codex & Cursor', 'Instale pacotes SKILL.md para Claude Code, Codex e Cursor'), href: '/skills' },
+  { kind: 'tool', title: l('61 Agent Skills & Pack Builder (agentskills.io)', '61 Agent Skills e Montador de Pacotes'), sub: l('Install shareable SKILL.md bundles for Claude Code, Codex & Cursor', 'Instale pacotes SKILL.md para Claude Code, Codex e Cursor'), href: '/skills' },
+  { kind: 'tool', title: l('Make an animated 3D character', 'Crie um personagem 3D animado'), sub: l('Step by step, real cost and a guard to turn in 3D', 'Passo a passo, custo real e um guarda para girar em 3D'), href: '/personagem-3d' },
   { kind: 'skill', slug: 'data-locality-soa-cache', title: 'data-locality-soa-cache', sub: l('Pack hot bounds into 64B cache lines (GPP Ch. 17)', 'Empacote dados quentes em linhas de cache 64B (GPP Cap. 17)'), href: '/skills/data-locality-soa-cache' },
   { kind: 'visual', title: l('Soft sun shadows', 'Sombras suaves do sol'), sub: l('Before/after shadow maps, PCF & PCSS', 'Antes/depois de mapas de sombra, PCF e PCSS'), href: '/t/sombra' },
   { kind: 'design', title: l('Economy simulator (Sellers)', 'Simulador de economia (Sellers)'), sub: l('Test production loops and runaway inflation live', 'Teste loops de produção e inflação ao vivo'), href: '/design/economia#ensaio' },
@@ -178,7 +179,7 @@ function render() {
   if (!currentHits.length) {
     listEl.innerHTML = `<div class="paleta-vazio">
       <p>${l('No direct matches for', 'Nada encontrado para')} <strong>${q.replace(/</g, '&lt;')}</strong>.</p>
-      <p><a href="${raiz}/">${l('Open full Explore search', 'Abrir busca completa')}</a> · <a href="${raiz}/skills">${l('Browse 36 Agent Skills', 'Ver 36 Agent Skills')}</a></p>
+      <p><a href="${raiz}/">${l('Open full Explore search', 'Abrir busca completa')}</a> · <a href="${raiz}/skills">${l('Browse 61 Agent Skills', 'Ver 61 Agent Skills')}</a></p>
     </div>`;
     return;
   }

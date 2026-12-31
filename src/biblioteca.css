@@ -558,3 +558,15 @@ img.arte{object-fit:cover}
 .linhas article:first-child .aprofundar a{background:none;padding:0}
 .linhas .aprofundar a:hover{text-decoration:underline}
 @media(max-width:760px){.linhas .aprofundar{margin-left:76px}}
+
+/* Link from /skills to the guide of a skill made from a real project. */
+.skill-destaque{display:grid;grid-template-columns:132px minmax(0,1fr);align-items:center;gap:22px;margin:0 0 24px;border:1px solid var(--border-hi,var(--border));border-radius:14px;background:var(--panel);overflow:hidden;text-decoration:none;color:var(--muted-foreground)}
+.skill-destaque img{display:block;width:132px;height:132px;object-fit:cover;background:radial-gradient(90% 70% at 50% 42%,#a9b5a3,#77856f)}
+.skill-destaque span{padding:14px 20px 14px 0;line-height:1.55;max-width:66ch}
+.skill-destaque strong{display:block;color:var(--foreground);font-size:19px;font-weight:560;letter-spacing:-.015em;margin-bottom:3px}
+.skill-destaque:hover{border-color:var(--link)}
+.skill-destaque:hover strong{color:var(--link)}
+/* The text of our own skills reads like prose: wrap it instead of scrolling sideways. */
+.propria .raw-pre pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:70vh;overflow-y:auto}
+.propria .raw-skill-box .chip{margin-top:12px}
+@media(max-width:560px){.skill-destaque{grid-template-columns:112px minmax(0,1fr);gap:14px}.skill-destaque img{width:112px;height:100%;object-fit:contain}.skill-destaque strong{font-size:17px}}

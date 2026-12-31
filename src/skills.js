@@ -19,6 +19,8 @@ import { DOMINIOS_SKILLS, SKILLS_DADOS, SKILLS_MAP } from './skills-dados.js';
 import { GPP_VIDEOS, gppWatchUrl } from './livros-padroes-videos.js';
 import { GEA_VIDEOS, geaWatchUrl } from './livros-engine-videos.js';
 import { renderOrcamentoMarkdown } from './orcamento.js';
+import { renderPersonagemMarkdown } from './personagem-3d.js';
+import { SKILLS_PROPRIAS, TOTAL_SKILLS, comandoInstalar } from './skills-proprias.js';
 import { renderDeepChapterMarkdownGea } from './capitulo-profundo.js';
 
 const URL_BASE = 'https://tecnicas-visuais-jogos.vercel.app';
@@ -202,8 +204,8 @@ function shellSkillPage({ rota, titulo, descricao, estilo, classe, conteudo, mdP
 ${cabecalho('/skills')}
 ${conteudo}
 <footer class="mu"><p>${l(
-  `All ${SKILLS_DADOS.length} skills follow the open <a href="https://agentskills.io/skill-creation/best-practices" target="_blank" rel="noopener">agentskills.io</a> specification (MIT license). For LLMs &amp; crawlers: <a href="/llms.txt" data-raw>llms.txt</a> · <a href="/llms-full.txt" data-raw>llms-full.txt</a> · <a href="/skills/manifest.json" data-raw>manifest.json</a>.`,
-  `Todas as ${SKILLS_DADOS.length} skills seguem a especificação aberta <a href="https://agentskills.io/skill-creation/best-practices" target="_blank" rel="noopener">agentskills.io</a> (licença MIT). Para LLMs e agentes: <a href="/llms.txt" data-raw>llms.txt</a> · <a href="/llms-full.txt" data-raw>llms-full.txt</a> · <a href="/skills/manifest.json" data-raw>manifest.json</a>.`
+  `All ${TOTAL_SKILLS} skills follow the open <a href="https://agentskills.io/skill-creation/best-practices" target="_blank" rel="noopener">agentskills.io</a> specification (MIT license). For LLMs &amp; crawlers: <a href="/llms.txt" data-raw>llms.txt</a> · <a href="/llms-full.txt" data-raw>llms-full.txt</a> · <a href="/skills/manifest.json" data-raw>manifest.json</a>.`,
+  `Todas as ${TOTAL_SKILLS} skills seguem a especificação aberta <a href="https://agentskills.io/skill-creation/best-practices" target="_blank" rel="noopener">agentskills.io</a> (licença MIT). Para LLMs e agentes: <a href="/llms.txt" data-raw>llms.txt</a> · <a href="/llms-full.txt" data-raw>llms-full.txt</a> · <a href="/skills/manifest.json" data-raw>manifest.json</a>.`
 )}</p></footer>
 </main><script src="/comum.js"></script><script type="module" src="/skills-busca.js"></script></body></html>`;
 }
@@ -240,6 +242,22 @@ export function paginaSkillsHub(estilo) {
     </article>`;
   }).join('');
 
+  const proprias = SKILLS_PROPRIAS.map(s => `<article class="skill-card" data-livro="projeto" data-dominio="${s.domain}" data-chaves="${escAttr([s.name, s.title, s.titlePt, s.description, s.descriptionPt, s.search].join(' '))}">
+      <div class="cap-meta">
+        <span class="pe g">${l('Real project', 'Projeto real')}</span>
+        <span class="pe">${domainLabel(s.domain, isPt)}</span>
+      </div>
+      <h3><a href="/skills/${s.name}">${esc(isPt ? s.titlePt : s.title)}</a></h3>
+      <p class="skill-slug"><code>${s.name}/SKILL.md</code></p>
+      <p class="cap-resumo">${esc(isPt ? s.descriptionPt : s.description)}</p>
+      <div class="skill-acoes">
+        <label class="pack-check"><input type="checkbox" data-pack="${s.name}" data-arquivos="${s.arquivos.join(' ')}"><span>${l('In pack', 'No pacote')}</span></label>
+        <a class="mais" href="/skills/${s.name}">${l('Open →', 'Abrir →')}</a>
+        <a class="chip" href="${s.guide}">${l('Guide', 'Guia')}</a>
+        <a class="chip" href="/skills/${s.name}/SKILL.md" data-raw>SKILL.md</a>
+      </div>
+    </article>`).join('');
+
   const defaultPackCmd = `for s in data-locality-soa-cache object-pool-zero-alloc spatial-partition-indexing flyweight-shared-state rendering-pipeline-culling-pbr occlusion-visibility-culling large-world-floating-origin world-streaming-handles-updates; do
   mkdir -p ~/.agents/skills/$s/references
   curl -fsSL ${URL_BASE}/skills/$s/SKILL.md -o ~/.agents/skills/$s/SKILL.md
@@ -251,14 +269,16 @@ done`;
   <header class="livro-heroi">
     ${capaLivro('skills', isPt, true)}
     <div class="livro-heroi-info">
-      <div class="livro-meta"><span class="pe g">agentskills.io · MIT</span> <span class="pe">${SKILLS_DADOS.length} Skills</span> <span class="pe">7 ${l('books', 'livros')}</span></div>
+      <div class="livro-meta"><span class="pe g">agentskills.io · MIT</span> <span class="pe">${TOTAL_SKILLS} Skills</span> <span class="pe">7 ${l('books', 'livros')}</span></div>
       <h1>${l('Game Dev Agent Skills', 'Agent Skills de Jogos')}</h1>
       <p class="mu">${l(
-        `Distilled from 7 classic books (GPP, GEA, Brewer UX/UI, Burgun Theory, Narrative Toolbox, Game Writing & Interactive Storytelling) into ${SKILLS_DADOS.length} shareable Agent Skills with checklists, LLM gotchas, 62 animated SVGs & clean Markdown twins.`,
-        `Destiladas de 7 livros clássicos (GPP, GEA, Brewer UX/UI, Burgun Teoria, Narrative Toolbox, Game Writing e Interactive Storytelling) em ${SKILLS_DADOS.length} Agent Skills com checklists, armadilhas, 62 SVGs animados e espelhos em Markdown.`
+        `Distilled from 7 classic books (GPP, GEA, Brewer UX/UI, Burgun Theory, Narrative Toolbox, Game Writing & Interactive Storytelling) into ${SKILLS_DADOS.length} shareable Agent Skills with checklists, LLM gotchas, 62 animated SVGs & clean Markdown twins. One more comes from making a real animated character.`,
+        `Destiladas de 7 livros clássicos (GPP, GEA, Brewer UX/UI, Burgun Teoria, Narrative Toolbox, Game Writing e Interactive Storytelling) em ${SKILLS_DADOS.length} Agent Skills com checklists, armadilhas, 62 SVGs animados e espelhos em Markdown. Mais uma nasceu da criação de um personagem animado de verdade.`
       )}</p>
     </div>
   </header>
+
+  ${SKILLS_PROPRIAS.map(s => `<a class="skill-destaque" href="${s.guide}"><img src="${s.image}" width="180" height="180" alt=""><span><strong>${l('Make an animated 3D character', 'Crie um personagem 3D animado')}</strong>${l('Turn the guard in 3D, see what he cost and follow the steps from one sentence to eleven animations.', 'Gire o guarda em 3D, veja quanto ele custou e siga os passos de uma frase a onze animações.')}</span></a>`).join('')}
 
   ${diagramaLivro('hub-skills', isPt)}
 
@@ -280,6 +300,7 @@ done`;
         <button type="button" class="pack-pre" data-preset="narrative" aria-pressed="false">${l('Narrative, Dialogue & World', 'Narrativa, Diálogo e Mundo')}</button>
         <button type="button" class="pack-pre" data-preset="webgl" aria-pressed="false">${l('WebGL / Three.js Rescue', 'Resgate WebGL / Three.js')}</button>
         <button type="button" class="pack-pre" data-preset="llm" aria-pressed="false">${l('Zero-Slop AI Game', 'Jogo c/ IA sem Slop')}</button>
+        <button type="button" class="pack-pre" data-preset="character" aria-pressed="false">${l('Animated 3D Character', 'Personagem 3D Animado')}</button>
         <button type="button" class="pack-pre" data-preset="multi" aria-pressed="false">${l('Netcode, Saves & Audio', 'Rede, Saves e Áudio')}</button>
         <button type="button" class="pack-pre" data-preset="clear" aria-pressed="false">${l('Clear', 'Limpar')}</button>
       </div>
@@ -303,8 +324,8 @@ done`;
       <h2>${l('Direct LLM & Agent endpoints', 'Endpoints diretos para LLMs e Agentes')}</h2>
       <ul class="llm-lista">
         <li><a href="/llms.txt" data-raw><code>/llms.txt</code></a> — ${l('Complete Markdown discovery index (llmstxt.org)', 'Índice completo em Markdown (llmstxt.org)')}</li>
-        <li><a href="/llms-full.txt" data-raw><code>/llms-full.txt</code></a> — ${l(`Single-fetch Markdown digest of all 75 chapters, ${SKILLS_DADOS.length} skills, 59 visuals & 61 terms`, `Digest único em Markdown com 75 capítulos, ${SKILLS_DADOS.length} skills, 59 técnicas e 61 termos`)}</li>
-        <li><a href="/skills/manifest.json" data-raw><code>/skills/manifest.json</code></a> — ${l(`Machine-readable JSON catalog of all ${SKILLS_DADOS.length} skills & URLs`, `Catálogo JSON legível por máquinas com as ${SKILLS_DADOS.length} skills e URLs`)}</li>
+        <li><a href="/llms-full.txt" data-raw><code>/llms-full.txt</code></a> — ${l(`Single-fetch Markdown digest of all 75 chapters, ${TOTAL_SKILLS} skills, 59 visuals & 61 terms`, `Digest único em Markdown com 75 capítulos, ${TOTAL_SKILLS} skills, 59 técnicas e 61 termos`)}</li>
+        <li><a href="/skills/manifest.json" data-raw><code>/skills/manifest.json</code></a> — ${l(`Machine-readable JSON catalog of all ${TOTAL_SKILLS} skills & URLs`, `Catálogo JSON legível por máquinas com as ${TOTAL_SKILLS} skills e URLs`)}</li>
         <li><a href="/orcamento.md" data-raw><code>/orcamento.md</code></a> — ${l('Production frame-budget & VRAM targets in Markdown', 'Metas de quadro e VRAM em Markdown')}</li>
         <li><a href="/livros.md" data-raw><code>/livros.md</code></a> · <a href="/livros/padroes.md" data-raw><code>padroes.md</code></a> · <a href="/livros/engine.md" data-raw><code>engine.md</code></a> · <a href="/livros/ux-ui.md" data-raw><code>ux-ui.md</code></a> · <a href="/livros/teoria.md" data-raw><code>teoria.md</code></a> · <a href="/livros/narrativa.md" data-raw><code>narrativa.md</code></a> · <a href="/livros/escrita.md" data-raw><code>escrita.md</code></a> · <a href="/livros/storytelling.md" data-raw><code>storytelling.md</code></a></li>
       </ul>
@@ -313,7 +334,7 @@ done`;
   </section>
 
   <section class="catalogo-livros">
-    <h2>${l(`Browse & filter all ${SKILLS_DADOS.length} Agent Skills`, `Explorar e filtrar todas as ${SKILLS_DADOS.length} Agent Skills`)}</h2>
+    <h2>${l(`Browse & filter all ${TOTAL_SKILLS} Agent Skills`, `Explorar e filtrar todas as ${TOTAL_SKILLS} Agent Skills`)}</h2>
     <div class="filtros livros-filtros">
       <div class="pesquisa">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
@@ -321,7 +342,8 @@ done`;
         <kbd aria-hidden="true">/</kbd>
       </div>
       <select disabled id="livro" aria-label="${l('Source book', 'Livro-fonte')}">
-        <option value="">${l(`All 7 books (${SKILLS_DADOS.length} skills)`, `Todos os 7 livros (${SKILLS_DADOS.length} skills)`)}</option>
+        <option value="">${l(`All sources (${TOTAL_SKILLS} skills)`, `Todas as origens (${TOTAL_SKILLS} skills)`)}</option>
+        <option value="projeto">${l('Real project', 'Projeto real')} (${SKILLS_PROPRIAS.length})</option>
         <option value="padroes">Game Programming Patterns (${countBook('padroes')})</option>
         <option value="engine">Game Engine Architecture (${countBook('engine')})</option>
         <option value="ux-ui">Pocket Mentor UX UI (${countBook('ux-ui')})</option>
@@ -335,16 +357,16 @@ done`;
         ${dominiosOpcoes}
       </select>
     </div>
-    <div class="resultado"><span id="contador" role="status">${SKILLS_DADOS.length} skills</span><button type="button" id="limpar" hidden>${l('Clear search and filters', 'Limpar busca e filtros')}</button></div>
-    <div class="lista-skills">${cards}</div>
+    <div class="resultado"><span id="contador" role="status">${TOTAL_SKILLS} skills</span><button type="button" id="limpar" hidden>${l('Clear search and filters', 'Limpar busca e filtros')}</button></div>
+    <div class="lista-skills">${proprias}${cards}</div>
   </section>`;
 
   return shellSkillPage({
     rota: 'skills',
-    titulo: l(`Game Dev Agent Skills (${SKILLS_DADOS.length} agentskills.io Skills)`, `Agent Skills de Jogos (${SKILLS_DADOS.length} Skills agentskills.io)`),
+    titulo: l(`Game Dev Agent Skills (${TOTAL_SKILLS} agentskills.io Skills)`, `Agent Skills de Jogos (${TOTAL_SKILLS} Skills agentskills.io)`),
     descricao: l(
-      `${SKILLS_DADOS.length} shareable, agentskills.io-compliant Agent Skills distilled from 7 classic game development books (Engine, Patterns, UX/UI, Design Theory, Narrative & Storytelling), with 62 inline SVG diagrams and llms.txt.`,
-      `${SKILLS_DADOS.length} Agent Skills compartilháveis no padrão agentskills.io extraídas de 7 livros clássicos de jogos (Engine, Padrões, UX/UI, Teoria de Design, Narrativa e Storytelling), com 62 diagramas SVG e llms.txt.`
+      `${TOTAL_SKILLS} shareable, agentskills.io-compliant Agent Skills from 7 classic game development books (Engine, Patterns, UX/UI, Design Theory, Narrative & Storytelling) and one real 3D character, with 62 inline SVG diagrams and llms.txt.`,
+      `${TOTAL_SKILLS} Agent Skills compartilháveis no padrão agentskills.io, de 7 livros clássicos de jogos (Engine, Padrões, UX/UI, Teoria de Design, Narrativa e Storytelling) e de um personagem 3D real, com 62 diagramas SVG e llms.txt.`
     ),
     estilo,
     classe: 'livros-hub skills-hub',
@@ -392,7 +414,7 @@ export function paginaSkill(skill, estilo, rawSkillMd) {
   </nav>`;
 
   const conteudo = `
-  <nav class="voltar">${voltar('/skills', l(`All ${SKILLS_DADOS.length} Agent Skills`, `Todas as ${SKILLS_DADOS.length} Agent Skills`))}<a class="topo" href="${bookRouteOf(skill)}">${l('Open book chapter', 'Abrir capítulo do livro')} →</a></nav>
+  <nav class="voltar">${voltar('/skills', l(`All ${TOTAL_SKILLS} Agent Skills`, `Todas as ${TOTAL_SKILLS} Agent Skills`))}<a class="topo" href="${bookRouteOf(skill)}">${l('Open book chapter', 'Abrir capítulo do livro')} →</a></nav>
   <p class="livro-meta">
     <span class="pe g">agentskills.io · MIT</span>
     ${skill.specialty ? `<span class="pe">${l('Deep-Dive Specialty', 'Aprofundamento')}</span>` : ''}
@@ -479,6 +501,45 @@ export function paginaSkill(skill, estilo, rawSkillMd) {
   });
 }
 
+// Page of a skill written from our own project. It has several files, so it shows each one.
+export function paginaSkillPropria(s, estilo) {
+  const isPt = pt();
+  const title = isPt ? s.titlePt : s.title;
+  const instalar = comandoInstalar(s, URL_BASE);
+  const conteudo = `
+  <nav class="voltar">${voltar('/skills', l(`All ${TOTAL_SKILLS} Agent Skills`, `Todas as ${TOTAL_SKILLS} Agent Skills`))}<a class="topo" href="${s.guide}">${l('Open the guide', 'Abrir o guia')} →</a></nav>
+  <p class="livro-meta"><span class="pe g">agentskills.io · MIT</span> <span class="pe">${l('Real project', 'Projeto real')}</span> <span class="pe">${domainLabel(s.domain, isPt)}</span></p>
+  <h1>${esc(title)}</h1>
+  <p class="skill-slug-lg"><code>skills/${s.name}/SKILL.md</code></p>
+  <div class="skill-toolbar">
+    <button type="button" class="cop" data-copiar="${escAttr(s.raw)}">${l('Copy SKILL.md', 'Copiar SKILL.md')}</button>
+    <a class="btn-sec" href="${s.guide}">${l('Step by step, with pictures', 'Passo a passo, com imagens')}</a>
+    <span class="mu status-cop" role="status"></span>
+  </div>
+  <div class="conceito livro-conceito propria">
+    <h2>${l('What it is for', 'Para que serve')}</h2>
+    <p class="intencao">${esc(isPt ? s.descriptionPt : s.description)}</p>
+    <h2>${l('Install the whole folder', 'Instale a pasta inteira')}</h2>
+    <p>${fmt(l('For Claude Code, change `~/.agents` to `~/.claude` in the first line.', 'No Claude Code, troque `~/.agents` por `~/.claude` na primeira linha.'))}</p>
+    <div class="cmd-wrap">
+      <pre class="esquema" tabindex="0"><code>${esc(instalar)}</code></pre>
+      <button type="button" class="cop" data-copiar="${escAttr(instalar)}">${l('Copy install command', 'Copiar comando')}</button>
+      <span class="mu status-cop" role="status"></span>
+    </div>
+    <h2>${l('Read the files', 'Leia os arquivos')}</h2>
+    ${isPt ? '<p>Os arquivos estão em inglês, como nas outras skills. O agente conversa com você em português.</p>' : ''}
+    ${s.arquivos.map((f, i) => `<details class="raw-skill-box"${i ? '' : ' open'}>
+      <summary>${f}</summary>
+      <div class="raw-pre"><pre tabindex="0" aria-label="${f}"><code>${esc(s.textos[f])}</code></pre></div>
+      <p><a class="chip" href="/skills/${s.name}/${f}" data-raw>${l('Open the raw file', 'Abrir o arquivo puro')}</a></p>
+    </details>`).join('')}
+  </div>`;
+  return shellSkillPage({
+    rota: `skills/${s.name}`, titulo: `${title} · Agent Skill`, descricao: isPt ? s.descriptionPt : s.description,
+    estilo, classe: 'livros-hub skill-pagina', conteudo, mdPath: `/skills/${s.name}/SKILL.md`,
+  });
+}
+
 // 3. Generate ALL machine/LLM files once on the English build pass.
 export async function gerarArquivosLLM(publicDir) {
   const write = (rel, text) => {
@@ -526,6 +587,17 @@ export async function gerarArquivosLLM(publicDir) {
     });
   }
 
+  for (const s of SKILLS_PROPRIAS) manifest.push({
+    name: s.name, title: s.title, titlePt: s.titlePt, description: s.description,
+    source: 'project', domain: s.domain,
+    skillUrl: `${URL_BASE}/skills/${s.name}/SKILL.md`,
+    pageUrl: `${URL_BASE}/skills/${s.name}`,
+    guideUrl: `${URL_BASE}${s.guide}`,
+    files: s.arquivos.map(f => `${URL_BASE}/skills/${s.name}/${f}`),
+  });
+  const mdProprias = manifest.filter(m => m.source === 'project')
+    .map(m => `- [${m.name}](${m.skillUrl}): ${m.title}. [Guide](${m.guideUrl}.md), files: ${m.files.slice(1).map(u => `[${u.split('/').pop()}](${u})`).join(', ')}`);
+
   write('skills/manifest.json', JSON.stringify({
     spec: 'https://agentskills.io/specification',
     bestPractices: 'https://agentskills.io/skill-creation/best-practices',
@@ -538,9 +610,10 @@ export async function gerarArquivosLLM(publicDir) {
   const skillsIndexMd = [
     '# Game Development Agent Skills (agentskills.io)',
     '',
-    `> ${manifest.length} spec-compliant Agent Skills distilled from 7 classic game development books (Engine, Patterns, UX/UI, Design Theory, Narrative Design, Game Writing & Interactive Storytelling).`,
+    `> ${manifest.length} spec-compliant Agent Skills: ${SKILLS_DADOS.length} distilled from 7 classic game development books (Engine, Patterns, UX/UI, Design Theory, Narrative Design, Game Writing & Interactive Storytelling) and ${SKILLS_PROPRIAS.length} from a real 3D character.`,
     `> Machine catalog: ${URL_BASE}/skills/manifest.json · Full site index: ${URL_BASE}/llms.txt`,
     '',
+    '## From a real project', '', ...mdProprias, '',
     ...enBookList.flatMap(bk => {
       const items = manifest.filter(m => m.book === bk.id);
       return [
@@ -579,7 +652,7 @@ export async function gerarArquivosLLM(publicDir) {
     '# 9 Classic Game Development Books',
     '',
     ...enBookList.map(bk => `- [${bk.authorLabel} (${bk.caps.length} chapters)](${URL_BASE}/${bk.mdFile})`),
-    `- [All ${SKILLS_DADOS.length} Agent Skills (agentskills.io)](${URL_BASE}/skills.md)`,
+    `- [All ${TOTAL_SKILLS} Agent Skills (agentskills.io)](${URL_BASE}/skills.md)`,
     `- [Interactive Game Design Books — Sellers (12 ch.) & Swink (19 ch.)](${URL_BASE}/design)`,
     '',
   ].join('\n');
@@ -637,6 +710,7 @@ export async function gerarArquivosLLM(publicDir) {
   ].join('\n');
   write('glossario.md', glossMd);
   write('orcamento.md', renderOrcamentoMarkdown());
+  write('personagem-3d.md', renderPersonagemMarkdown());
   const deepGeaMd = renderDeepChapterMarkdownGea();
   if (deepGeaMd) write('livros/engine/motor-renderizacao.md', deepGeaMd);
 
@@ -672,10 +746,14 @@ export async function gerarArquivosLLM(publicDir) {
 
   const searchIndex = [
     { kind: 'tool', href: '/orcamento', tEn: 'Frame Budget & Mobile VRAM Estimator', tPt: 'Orçamento de Quadro e VRAM Mobile', sEn: '16.6ms waterfall, ASTC vs RGBA8 & 3-step game triage', sPt: 'Cascata 16,6ms, ASTC vs RGBA8 e triagem em 3 passos', k: 'fps budget calculator vram astc diagnose triage stutter mobile' },
-    { kind: 'tool', href: '/skills', tEn: `${SKILLS_DADOS.length} Agent Skills & Pack Builder`, tPt: `${SKILLS_DADOS.length} Agent Skills e Montador de Pacotes`, sEn: 'Installable agentskills.io SKILL.md packs across 7 books', sPt: 'Pacotes SKILL.md instaláveis de 7 livros clássicos', k: 'skills agentskills claude codex cursor pack bundle install' },
+    { kind: 'tool', href: '/skills', tEn: `${TOTAL_SKILLS} Agent Skills & Pack Builder`, tPt: `${TOTAL_SKILLS} Agent Skills e Montador de Pacotes`, sEn: 'Installable agentskills.io SKILL.md packs from 7 books and a real character', sPt: 'Pacotes SKILL.md de 7 livros clássicos e de um personagem real', k: 'skills agentskills claude codex cursor pack bundle install' },
     { kind: 'tool', href: '/livros', tEn: '9 Classic Game Dev Books Hub', tPt: 'Hub dos 9 Livros Clássicos de Jogos', sEn: 'Engine, Patterns, UX/UI, Design Theory, Narrative, Writing & Storytelling', sPt: 'Engine, Padrões, UX/UI, Teoria, Narrativa, Escrita e Storytelling', k: 'books livros gpp gea brewer burgun heussner bateman glassner sellers swink' },
     { kind: 'tool', href: '/matsynth', tEn: 'Matsynth PBR Material Studio', tPt: 'Estúdio de Materiais PBR Matsynth', sEn: 'Move light across six procedural bark and floor materials', sPt: 'Mova a luz em seis materiais procedurais', k: 'matsynth pbr textures normal roughness material' },
     { kind: 'tool', href: '/llms.txt', raw: true, tEn: 'llms.txt — LLM Discovery Index', tPt: 'llms.txt — Índice Markdown para LLMs', sEn: 'Clean Markdown endpoints for every book, skill and technique', sPt: 'Endpoints limpos em Markdown para livros, skills e técnicas', k: 'llms txt markdown raw ai crawler' },
+    ...SKILLS_PROPRIAS.flatMap(s => [
+      { kind: 'tool', href: s.guide, tEn: 'Make an animated 3D character', tPt: 'Crie um personagem 3D animado', sEn: 'Step by step, real cost, defects and a guard to turn in 3D', sPt: 'Passo a passo, custo real, defeitos e um guarda para girar em 3D', k: s.search },
+      { kind: 'skill', slug: s.name, href: `/skills/${s.name}`, tEn: s.title, tPt: s.titlePt, sEn: `${s.name} · Real project`, sPt: `${s.name} · Projeto real`, k: `${s.name} ${s.domain} ${s.search}` },
+    ]),
     ...SKILLS_DADOS.map(s => {
       const bk = enBooks[s.book];
       const ch = bk.map[s.chapterId];
@@ -744,15 +822,16 @@ export async function gerarArquivosLLM(publicDir) {
   const llmsTxt = [
     '# Game Development Library',
     '',
-    `> Bilingual open reference for game graphics, engine architecture, programming patterns, UX/UI, game design theory, game feel, interactive narrative, and ${SKILLS_DADOS.length} installable agentskills.io Agent Skills across 9 classic books.`,
+    `> Bilingual open reference for game graphics, engine architecture, programming patterns, UX/UI, game design theory, game feel, interactive narrative, and ${TOTAL_SKILLS} installable agentskills.io Agent Skills from classic books and a real 3D character.`,
     '> Every skill, book chapter, visual technique, and glossary entry is available in clean Markdown with zero HTML chrome.',
     '',
     '## Full Digest & Machine Catalogs',
     '',
-    `- [Complete Markdown digest (all 7 structured books, ${SKILLS_DADOS.length} skills, 59 visuals & 61 glossary terms)](${URL_BASE}/llms-full.txt): Single-file knowledge corpus`,
-    `- [Agent Skills JSON manifest](${URL_BASE}/skills/manifest.json): Machine-readable metadata for all ${SKILLS_DADOS.length} skills`,
-    `- [Agent Skills Markdown index](${URL_BASE}/skills.md): All ${SKILLS_DADOS.length} skills grouped by book`,
+    `- [Complete Markdown digest (all 7 structured books, ${TOTAL_SKILLS} skills, 59 visuals & 61 glossary terms)](${URL_BASE}/llms-full.txt): Single-file knowledge corpus`,
+    `- [Agent Skills JSON manifest](${URL_BASE}/skills/manifest.json): Machine-readable metadata for all ${TOTAL_SKILLS} skills`,
+    `- [Agent Skills Markdown index](${URL_BASE}/skills.md): All ${TOTAL_SKILLS} skills grouped by source`,
     `- [Frame Budget & Diagnostics Reference](${URL_BASE}/orcamento.md): Production FPS, draw-call, VRAM & symptom triage targets`,
+    `- [Guide: make an animated 3D game character](${URL_BASE}/personagem-3d.md): Steps, prompts, real cost, defects with cause and fix, limits, and a sample .glb`,
     `- [Global Search Index JSON](${URL_BASE}/search-index.json): Structured index of all ${searchIndex.length} techniques, skills, book chapters, labs & prompts`,
     '',
     '## Complete Book Guides (Markdown)',
@@ -762,6 +841,7 @@ export async function gerarArquivosLLM(publicDir) {
     `- [Books Hub (9 books)](${URL_BASE}/livros.md): Overview connecting engine, design, UX/UI and narrative books`,
     `- [Engineering Glossary (61 terms)](${URL_BASE}/glossario.md): Definitions, mechanics and game verification checks`,
     '',
+    '## Agent Skills: from a real project', '', ...mdProprias, '',
     ...enBookList.flatMap(bk => {
       const items = manifest.filter(m => m.book === bk.id);
       return [
@@ -784,13 +864,15 @@ export async function gerarArquivosLLM(publicDir) {
     '# Game Development Library — Complete LLM Digest',
     '',
     `> Source: ${URL_BASE} · Spec: https://agentskills.io/specification`,
-    `> Contains: ${SKILLS_DADOS.length} agentskills.io SKILL.md specs + ${totalChapters} structured book chapters across 7 books + 59 visual techniques + 61 glossary terms.`,
+    `> Contains: ${TOTAL_SKILLS} agentskills.io SKILL.md specs + ${totalChapters} structured book chapters across 7 books + 59 visual techniques + 61 glossary terms.`,
     '',
     '========================================================================',
-    `PART 1: ALL ${SKILLS_DADOS.length} AGENT SKILLS (AGENTSKILLS.IO FORMAT)`,
+    `PART 1: ALL ${TOTAL_SKILLS} AGENT SKILLS (AGENTSKILLS.IO FORMAT)`,
     '========================================================================',
     '',
     ...SKILLS_DADOS.map(s => rawSkillsByName[s.name]),
+    ...SKILLS_PROPRIAS.flatMap(s => s.arquivos.filter(f => f.endsWith('.md')).map(f => s.textos[f])),
+    renderPersonagemMarkdown(),
     '',
     ...enBookList.flatMap((bk, idx) => [
       '========================================================================',

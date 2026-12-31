@@ -1,3 +1,4 @@
+import { SKILLS_PROPRIAS } from './skills-proprias.js';
 import {
   l,lang,termos,outroTermo,cenas,TECNICAS,CATEGORIAS,PESOS,outraFicha,outrosUsos,
   LIVRO_PADROES,PADROES,LIVRO_ENGINE,ENGINE,
@@ -33,7 +34,7 @@ export const bancadaAtalhos=`<section class="bancada-atalhos" aria-label="${l('C
   </a>
   <a class="atalho-ferramenta destaque" href="/skills">
     <span class="atalho-ic">${icon('skills')}</span>
-    <div><strong>${l('60 Agent Skills','60 Agent Skills')}</strong><span>${l('Build a 1-command SKILL.md pack from 7 books','Monte um pacote SKILL.md em 1 comando de 7 livros')}</span></div>
+    <div><strong>${l('61 Agent Skills','61 Agent Skills')}</strong><span>${l('Build a 1-command SKILL.md pack from books and a real character','Monte um pacote SKILL.md em 1 comando, com livros e um personagem real')}</span></div>
   </a>
   <a class="atalho-ferramenta" href="/#laboratorio">
     <span class="atalho-ic">${icon('lab')}</span>
@@ -52,8 +53,8 @@ export const problemas=`<section class="problemas"><h2>${l('What’s going wrong
   ${destaques.map(([id,url,nome,acao])=>`<a href="/${url}">${['sombra','vento'].includes(id)?`<img class="arte" width="80" height="56" src="/thumb/${id}-com.webp" alt="">`:arte(id)}<span><strong>${nome}</strong>${acao}</span>${icon('next')}</a>`).join('')}
 </div></section>`;
 const isPtHome = lang === 'pt-BR';
-export const livrosEngenharia=`<section class="livros-home" aria-label="${l('9 classic game dev books & 60 AI Agent Skills','9 livros clássicos de jogos e 60 Agent Skills')}">
-  <div class="livros-topo"><h2>${l('9 classic books & 60 AI Agent Skills','9 livros clássicos e 60 Agent Skills')}</h2><a href="/livros">${l('All 9 books & 9 tracks →','Todos os 9 livros e 9 trilhas →')}</a></div>
+export const livrosEngenharia=`<section class="livros-home" aria-label="${l('9 classic game dev books & 61 AI Agent Skills','9 livros clássicos de jogos e 61 Agent Skills')}">
+  <div class="livros-topo"><h2>${l('9 classic books & 61 AI Agent Skills','9 livros clássicos e 61 Agent Skills')}</h2><a href="/livros">${l('All 9 books & 9 tracks →','Todos os 9 livros e 9 trilhas →')}</a></div>
   <div class="livros-grade livros-grade-3">
     <a class="livro-cartao com-capa" href="/livros/padroes">
       ${capaLivro('padroes', isPtHome)}
@@ -69,7 +70,7 @@ export const livrosEngenharia=`<section class="livros-home" aria-label="${l('9 c
     </a>
     <a class="livro-cartao com-capa" href="/skills">
       ${capaLivro('skills', isPtHome)}
-      <span class="livro-tag">${l('60 skills · agentskills.io','60 skills · agentskills.io')}</span>
+      <span class="livro-tag">${l('61 skills · agentskills.io','61 skills · agentskills.io')}</span>
       <strong>${l('Agent Skills & llms.txt','Agent Skills e llms.txt')}</strong>
       <span class="mu">${l('Downloadable SKILL.md packs covering engine, patterns, UX/UI, design theory & interactive narrative — with 62 SVGs.','Pacotes SKILL.md de engine, padrões, UX/UI, teoria de design e narrativa interativa — com 62 diagramas SVG.')}</span>
     </a>
@@ -92,7 +93,8 @@ function linha(tipo,id,caminho,imagem,titulo,texto,fonte,chaves='',dados='',link
 }
 const demos=sims.map(([id,titulo,texto])=>linha('lab',id,'design/'+id+'#ensaio',arte(id),titulo,texto,
   l('Lab','Laboratório'),rota(id).chaves+' '+rota(id).nome)).join('')+
-  linha('lab','matsynth','matsynth',icon('visual'),'Matsynth',l('Move the light across six procedural materials.','Mova a luz sobre seis materiais procedurais.'),l('Lab','Laboratório'),'mat synth materials materiais');
+  linha('lab','matsynth','matsynth',icon('visual'),'Matsynth',l('Move the light across six procedural materials.','Mova a luz sobre seis materiais procedurais.'),l('Lab','Laboratório'),'mat synth materials materiais')+
+  linha('guide','personagem-3d','personagem-3d',`<img width="80" height="56" loading="lazy" alt="" src="/guarda/miniatura.webp">`,l('Make an animated 3D character','Crie um personagem 3D animado'),l('From one sentence to eleven animations, with a guard to turn in 3D.','De uma frase a onze animações, com um guarda para girar em 3D.'),l('Guide and skill','Guia e skill'),SKILLS_PROPRIAS[0].search);
 const exercicios=praticas.map(p=>{
   const refs=leitura(p).filter(c=>c.alvo===p.id);
   return linha('practice',p.id,'design/'+p.rota+'#'+p.id,p.id==='salto'?arte('controle'):icon('books'),p.nome,refs[0].pergunta,

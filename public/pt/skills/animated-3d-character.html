@@ -1,0 +1,782 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Personagem 3D Animado, de uma Frase ao .glb Conferido · Agent Skill · Biblioteca de Desenvolvimento de Jogos</title>
+<meta name="description" content="Conduz a criação de um personagem 3D animado: regra de atuação, prompts, teto de gasto, vistas, escultura por IA, malha leve, armas construídas, esqueleto e pesos, animações, medição, exportação e conferência no navegador. Use para criar um personagem do zero, animar um modelo que você já tem ou corrigir pele rasgada e animações que pulam."><link rel="canonical" href="https://tecnicas-visuais-jogos.vercel.app/pt/skills/animated-3d-character"><link rel="alternate" hreflang="en" href="https://tecnicas-visuais-jogos.vercel.app/skills/animated-3d-character"><link rel="alternate" hreflang="pt-BR" href="https://tecnicas-visuais-jogos.vercel.app/pt/skills/animated-3d-character"><link rel="alternate" hreflang="x-default" href="https://tecnicas-visuais-jogos.vercel.app/skills/animated-3d-character">
+<link rel="alternate" type="text/markdown" href="https://tecnicas-visuais-jogos.vercel.app/skills/animated-3d-character/SKILL.md">
+<meta property="og:title" content="Personagem 3D Animado, de uma Frase ao .glb Conferido · Agent Skill · Biblioteca de Desenvolvimento de Jogos"><meta property="og:description" content="Conduz a criação de um personagem 3D animado: regra de atuação, prompts, teto de gasto, vistas, escultura por IA, malha leve, armas construídas, esqueleto e pesos, animações, medição, exportação e conferência no navegador. Use para criar um personagem do zero, animar um modelo que você já tem ou corrigir pele rasgada e animações que pulam."><meta property="og:image" content="https://tecnicas-visuais-jogos.vercel.app/og.jpg"><meta property="og:url" content="https://tecnicas-visuais-jogos.vercel.app/pt/skills/animated-3d-character"><meta property="og:locale" content="pt_BR"><meta property="og:locale:alternate" content="en_US"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
+<style>
+:root{color-scheme:light dark;--background:#fff;--foreground:#171717;--muted-foreground:#5f6368;--border:#dcdee1;--secondary:#eff1f3;--secondary-foreground:#171717;--accent:#e0e4e8;--accent-foreground:#171717;--primary:#171717;--primary-foreground:#fff;--ring:#2563eb;--radius:10px}
+@media(prefers-color-scheme:dark){:root{--background:#131517;--foreground:#eceef0;--muted-foreground:#a2a8ae;--border:#2f3438;--secondary:#24282c;--secondary-foreground:#eceef0;--accent:#343a40;--accent-foreground:#fff;--primary:#eceef0;--primary-foreground:#131517;--ring:#7aa7ff}}
+main{max-width:1160px;margin:0 auto;padding:28px 18px 56px}h1{font-size:clamp(26px,6vw,38px);line-height:1.12;margin:0 0 26px;letter-spacing:-.02em;text-wrap:balance}footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--border)}
+*{box-sizing:border-box}html,body{margin:0}body{background:var(--background,#fff);color:var(--foreground,#171717);font:15px/1.45 var(--font-sans,system-ui,sans-serif)}
+h2{font-size:19px;margin:34px 0 10px;line-height:1.25}h2:first-child{margin-top:0}p{margin:0 0 12px}.mu{color:var(--muted-foreground,#666)}
+a{color:inherit;text-underline-offset:3px;text-decoration-color:var(--muted-foreground,#888)}
+table{width:100%;border-collapse:collapse}th{text-align:left;font-size:13px;font-weight:600;color:var(--muted-foreground,#666);padding:6px 12px 6px 0;border-bottom:1px solid var(--border,#ddd)}td{padding:10px 12px 10px 0;border-bottom:1px solid var(--border,#ddd);vertical-align:top}td:first-child{font-weight:600}
+.chip{display:inline-block;margin:0 5px 5px 0;padding:3px 9px;border-radius:7px;background:var(--secondary,#f0f0f0);color:var(--secondary-foreground,#171717);text-decoration:none;font-size:13.5px;font-weight:500}.chip:hover{background:var(--accent,#e5e5e5);color:var(--accent-foreground,#171717)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:26px 20px}.card{min-width:0;scroll-margin-top:12px}.card:target h3{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.mais{display:inline-block;margin-top:9px;font-weight:600;font-size:14.5px}h3 a{text-decoration:none}h3 a:hover{text-decoration:underline}.im{display:block;position:relative;border-radius:var(--radius,10px);overflow:hidden;aspect-ratio:12/5}.im img{width:100%;height:100%;display:block;object-fit:cover}.im span{position:absolute;bottom:6px;background:rgba(0,0,0,.72);color:#fff;font-size:12px;padding:1px 7px;border-radius:5px}.im .a{left:6px}.im .b{left:calc(50% + 6px)}
+.hd{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:9px 0 5px}h3{font-size:16px;margin:0;line-height:1.3}h3 small{display:block;font-weight:400;font-size:13px;color:var(--muted-foreground,#666)}
+.pe{flex:none;font-size:12.5px;font-weight:600;padding:2px 8px;border-radius:6px}.g{background:#d5efdc;color:#11512a}.y{background:#fbe9b5;color:#5f4300}.r{background:#f9d3cd;color:#7a1c10}
+dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:3px 8px;font-size:14px}dt{color:var(--muted-foreground,#666)}dd{margin:0}
+@media(max-width:560px){.st thead{display:none}.st tr{display:block;padding:10px 0;border-bottom:1px solid var(--border,#ddd)}.st td{display:block;border:0;padding:0 0 5px}.st td[data-l]:before{content:attr(data-l) ": ";color:var(--muted-foreground,#666);font-size:13px}}
+.atalhos{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px;font-weight:600;flex-wrap:wrap}
+#cenas{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+#cenas a{text-decoration:none;display:block;line-height:1.25}
+#cenas a:hover strong{text-decoration:underline}
+#cenas img{width:100%;aspect-ratio:6/5;object-fit:cover;height:auto;display:block;border-radius:var(--radius)}
+#cenas strong{display:block;margin:9px 0 4px;text-wrap:balance}
+#cenas .mu,.etapas .mu{font-size:13px}
+#tecnicas{scroll-margin-top:18px}
+.busca{width:min(100%,520px);font:inherit;padding:11px 12px;border:1px solid var(--border);border-radius:8px;color:inherit;background:var(--background);margin:0 0 12px}
+[hidden]{display:none!important}
+.cena{max-width:924px;font-size:16px;line-height:1.48}
+.cena h1{margin-bottom:12px}
+.cena>p{max-width:660px}
+.cena>p.mu{font-size:14px}
+.etapas{padding:0;margin:24px 0 40px;list-style:none;border-bottom:1px solid var(--border)}
+.etapas li{display:grid;grid-template-columns:minmax(0,44%) minmax(0,1fr);gap:28px;align-items:center;padding:24px 0;scroll-margin-top:12px;border-top:1px solid var(--border)}
+.etapas li:target h2{text-decoration:underline;text-underline-offset:4px}
+.etapas h2{margin:4px 0 6px;font-size:21px}
+.etapas p{margin:0 0 6px}
+.etapas .link{font-size:15px;margin-right:15px;padding:6px 0;display:inline-block;font-weight:600}
+@media(max-width:700px){
+  #cenas{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}
+  #cenas a:last-child{grid-column:span 2;display:grid;grid-template-columns:calc(50% - 6px) 1fr;gap:4px 12px}
+  #cenas a:last-child img{grid-row:span 2;aspect-ratio:1.8;height:100%}
+  #cenas a:last-child strong{align-self:end;margin-top:0}
+  #cenas img{aspect-ratio:1.56;height:auto}
+  .etapas li{grid-template-columns:1fr;gap:12px}
+  .cena{padding-top:20px}
+}
+
+</style><link rel="stylesheet" href="/guia.css"><script src="/tema.js"></script><link rel="stylesheet" href="/biblioteca.css"></head><body><main class="livros-hub skill-pagina">
+<nav class="principal" aria-label="Principal">
+  <a href="/pt/" class="marca-site"><svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true">
+  <path fill="#93c5fd" d="M2 12 20 2l18 10-18 10z"/><path fill="#2563eb" d="M2 15l16.5 9v14L2 29Z"/>
+  <path fill="#3b82f6" d="m38 15-16.5 9v14L38 29Z"/><path fill="#172554" d="m10 12 10-5 10 5-10 5Z"/></svg>
+  <span>Biblioteca de Desenvolvimento de Jogos</span></a>
+  <button type="button" aria-label="Menu" aria-controls="menu" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  <div id="menu">
+    <button type="button" class="ir-rapido" data-paleta aria-label="Busca rápida na biblioteca (Cmd+K)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M10 3a7 7 0 1 0 0 14 7 7 0 0 0 0-14Zm5 12 6 6"/></svg><span>Ir rápido</span><kbd aria-hidden="true">⌘K</kbd></button>
+    <span class="nav-grupo">Diagnosticar</span><a href="/pt/" data-page="explore" data-titulo="Bancada de jogos"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM16 8l-2.5 5.5L8 16l2.5-5.5Z"/></svg><span class="nav-txt">Explorar</span></a><a href="/pt/orcamento" data-page="budget" data-titulo="Frame Budget"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M4 19h16M7 16V9m5 7V5m5 11v-4"/></svg><span class="nav-txt">Orçamento</span><span class="nav-cnt">16ms</span></a><span class="nav-grupo">Visual e Labs</span><a href="/pt/#visual" data-page="visual" data-titulo="Técnicas visuais"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M3 5h18v14H3zM3 16l6-6 5 5 3-3 4 4M16 8h.01"/></svg><span class="nav-txt">Técnicas visuais</span><span class="nav-cnt">59</span></a><a href="/pt/#laboratorio" data-page="lab" data-titulo="Laboratório"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M9 3h6M10 3v6L4 19q-1 2 1 2h14q2 0 1-2L14 9V3M8 14h8"/></svg><span class="nav-txt">Laboratório</span><span class="nav-cnt">65</span></a><a href="/pt/#cenas" data-page="scenes" data-titulo="Cenas"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M3 5h18v15H3zM3 10h18M10 5l-4 5M17 5l-4 5"/></svg><span class="nav-txt">Cenas</span><span class="nav-cnt">5</span></a><a href="/pt/glossario" data-page="glossary" data-titulo="Glossário"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M4 4h16v16H4zM8 9h8M8 13h5"/></svg><span class="nav-txt">Glossário</span><span class="nav-cnt">61</span></a><span class="nav-grupo">Livros e Princípios</span><a href="/pt/livros" data-page="books" data-titulo="Livros"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M3 4q6-1 9 2 3-3 9-2v15q-6-1-9 2-3-3-9-2zM12 6v15"/></svg><span class="nav-txt">Livros</span><span class="nav-cnt">9</span></a><a href="/pt/design" data-page="design" data-titulo="Game Design"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 7h14l3 11-2 1-4-4H8l-4 4-2-1zM7 10v4m-2-2h4m7-1h.01M18 13h.01"/></svg><span class="nav-txt">Game Design</span><span class="nav-cnt">31</span></a><a href="/pt/#engenharia" data-page="engineering" data-titulo="Engenharia de jogos"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M7 7l-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"/></svg><span class="nav-txt">Engenharia de jogos</span><span class="nav-cnt">61</span></a><span class="nav-grupo">IA e Agentes</span><a href="/pt/skills" data-page="skills" data-titulo="Skills" aria-current="page"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M12 3l2.5 5 5.5.8-4 3.9.9 5.5L12 15.6 7.1 18.2l.9-5.5-4-3.9 5.5-.8Z"/></svg><span class="nav-txt">Skills</span><span class="nav-cnt">61</span></a><a href="/pt/personagem-3d" data-page="character" data-titulo="Personagem 3D"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M12 3a4 4 0 0 1 4 4v3H8V7a4 4 0 0 1 4-4ZM9 7.5h6M5 21v-5a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v5M9 21v-5m6 5v-5"/></svg><span class="nav-txt">Personagem 3D</span></a><a href="/pt/prompts" data-page="prompts" data-titulo="Prompts"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 6l6 6-6 6m8 0h7"/></svg><span class="nav-txt">Prompts</span><span class="nav-cnt">24</span></a>
+  </div>
+<a class="idioma" data-idioma="en" href="/skills/animated-3d-character" hreflang="en" title="View in English" aria-label="EN, view in English" lang="en">EN</a>
+<button type="button" data-tema aria-label="Ativar tema claro" title="Ativar tema claro">
+  <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+    <g><circle cx="12" cy="12" r="4"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/></g>
+    <path d="M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12Z"/>
+  </svg></button>
+</nav>
+
+  <nav class="voltar"><a class="topo" data-volta href="/pt/skills">← Todas as 61 Agent Skills</a><a class="topo" href="/pt/personagem-3d">Abrir o guia →</a></nav>
+  <p class="livro-meta"><span class="pe g">agentskills.io · MIT</span> <span class="pe">Projeto real</span> <span class="pe">Personagens 3D e Animação</span></p>
+  <h1>Personagem 3D Animado, de uma Frase ao .glb Conferido</h1>
+  <p class="skill-slug-lg"><code>skills/animated-3d-character/SKILL.md</code></p>
+  <div class="skill-toolbar">
+    <button type="button" class="cop" data-copiar="---
+name: animated-3d-character
+description: &quot;Guide the making of an animated 3D game character from one sentence to a checked .glb file: character rule, picture prompts, spending ceiling, matching views, AI sculpture, light mesh, built props, skeleton and weights, clips, measuring, export and a browser check. Use when someone asks for an animated game character, hero, enemy or creature, wants to turn a picture into a rigged model, or needs to fix torn skin, bent wrists or loops that jump in a character .glb.&quot;
+license: MIT
+compatibility: &quot;Works with any agent that can read files and run commands. Node 18+ for the bundled checker. Blender or another 3D program for mesh, skeleton and clips. An image service and an image-to-3D service are optional and paid separately.&quot;
+metadata:
+  author: tupizz/tecnicas-visuais-jogos
+  version: &quot;1.0.0&quot;
+  domain: &quot;characters&quot;
+  canonical_url: &quot;https://tecnicas-visuais-jogos.vercel.app/skills/animated-3d-character&quot;
+  raw_url: &quot;https://tecnicas-visuais-jogos.vercel.app/skills/animated-3d-character/SKILL.md&quot;
+  guide_url: &quot;https://tecnicas-visuais-jogos.vercel.app/personagem-3d&quot;
+---
+
+# Animated 3D game character
+
+&gt; Written from one real job: a caravan guard who is terrified of scratching his shield. 11 pictures, 1 sculpture, US$ 1.20 in services, 9,322 triangles, 31 bones, 11 clips.
+&gt; The full story, with pictures and the guard in 3D: https://tecnicas-visuais-jogos.vercel.app/personagem-3d
+
+## Default recommendation
+
+Decide who the character is before what it looks like, and turn that into **one acting rule** that every clip must obey. Then spend in the order of the price of a mistake: words are free, a picture costs cents, a sculpture costs more, and a skeleton on the wrong sculpture costs a day.
+
+## Load only what the step needs
+
+- [references/prompts.md](references/prompts.md): before ordering any picture (steps 2 to 5).
+- [references/build.md](references/build.md): before touching the mesh, skeleton or clips (steps 6 to 10).
+- [references/troubleshooting.md](references/troubleshooting.md): when something looks wrong or a number is out of range.
+- [references/guard-example.md](references/guard-example.md): when you want to see how the guard answered each step.
+- [scripts/check-glb.mjs](scripts/check-glb.mjs): run it after every export (steps 9 to 12).
+
+## Before you start
+
+Ask only for what is missing, all in one message:
+
+1. Who is it, and what does this character fear or protect?
+2. What does it do in the game, and from which camera will people see it?
+3. Which engine or web page will load it, and are there limits for triangles, bones or file size?
+4. What is the most you may spend on outside services? With no answer the ceiling is zero: do the free steps and stop.
+
+If the person has no limits in mind, propose these for a character seen on a phone: 10,000 triangles, 40 bones, one 1024 px material, 1 MB compressed.
+
+Work in one folder per character: `brief.md`, `prompts/`, `art/`, `model/`, `out/` and `ledger.json`. Never write a key, a token or the path of a key file in any of them.
+
+## Workflow checklist
+
+Progress:
+
+- [ ] Step 1: **Character rule.** Write a one-page brief: who it is in two sentences, the silhouette in one line, what each hand carries, what is seen from behind and from above, what must never appear, and the acting rule. Test the rule by saying what each clip does with it.
+- [ ] Step 2: **Prompts on paper.** Write the prompts for the concept pictures and show them with the brief. Order nothing until the owner agrees.
+- [ ] Step 3: **Spending ceiling.** Create `ledger.json`. Before every order, write the item and its highest price, then add up. If the total would pass the ceiling, do not order: explain and ask.
+- [ ] Step 4: **Concept.** Order two pictures, one at rest and one in the main action. Compare both with the brief, not only with your taste. Correct the better one by naming the few things that change and saying that all the rest stays.
+- [ ] Step 5: **Views.** From the approved picture order front, right side, back and left side: same pose, empty hands, arms away from the body, legs apart, no perspective. Put them side by side over horizontal lines. Helmet, belt, hands and feet must meet the same lines and every part must exist in every view. Order the props and a strip of their materials separately.
+- [ ] Step 6: **Sculpture.** Only now order the image-to-3D model, once. Look at it from eight sides and from below before accepting it. Keep the untouched original.
+- [ ] Step 7: **Light mesh.** Close holes, reduce to the triangle limit, unwrap, bake colour and relief from the sculpture onto the light mesh, and repaint what the generator smeared.
+- [ ] Step 8: **Built props.** Build weapon, shield and other hard things from simple shapes by code or by hand. Each one belongs to a single bone.
+- [ ] Step 9: **Skeleton and weights.** Read the joint positions off the sculpture. Hard parts follow one bone, cloth follows the body under it, and only the joints blend. Bend every joint to its limit and look before you write a clip.
+- [ ] Step 10: **Clips.** Start with rest, run and one attack. Get those right, then make the others. Every clip has to show the acting rule.
+- [ ] Step 11: **Measure and look.** Run the checker, look at the worst frames from close by, find the cause, change one thing, repeat. Expect about three rounds.
+- [ ] Step 12: **Export and check in the browser.** Write one compressed file for the web and one plain file for editors. Open the web file on a page, play every clip, look at the console, and open it on a phone.
+
+Stop and show the owner twice: after step 5, because the sculpture is the expensive order, and after the first three clips, because taste is cheaper to correct there.
+
+## Gotchas
+
+- **Asking for the sculpture with the weapon in the hand.** The generator melts it into the glove. Views have empty hands.
+- **A part that exists in only one view.** The guard had a pack that showed from the front and not from behind. Erase it or draw it everywhere before the sculpture, because the generator will invent the missing side.
+- **Starting again when one detail is wrong.** A correction costs one picture and keeps what already works.
+- **Splitting the body by height alone.** A helmet that hangs lower in front will leave its tip stuck to the scarf. Split by shape and colour as well.
+- **Trusting a good number.** A clip can pass every limit and still look dead. A clip can look fine from the game camera and tear from close by.
+- **Fixing the place where it shows.** The tear at the guard's shoulder plate came from cloth that followed the head bone. Changing the plate did nothing.
+- **Reporting what was not checked.** Say which clips you looked at, from which side, and which numbers come from the compressed file, where the checker cannot see the skin.
+
+## Validation loop
+
+1. Run `node scripts/check-glb.mjs out/character-plain.glb --loops idle,run --max-triangles 10000 --max-bones 40` with your own names and limits.
+2. For each clip open the frame with the longest stretch, from close by, and also the first, the middle and the last frame from the front, the side and behind.
+3. Ask of every clip: with the sound off and the name hidden, would someone know who this is and what is happening?
+4. Fix the cause, export and run it again. Keep the last good version next to the new one.
+5. The character is ready when the limits hold, the loops do not jump, the feet stay on the floor, the web file opens without console errors, and whatever is still imperfect is written down for the owner.
+
+## If the reader has the paid pack
+
+[3D Character Fluid Animation](https://fluidanimation.dev) is a separate commercial skill by another author. It automates much of steps 4 to 12 and is what built the guard. This skill does not include it, has no affiliation with it and works without it.
+
+- Look for an installed skill called `3d-character-fluid-animation`. If it is there, let its own instructions run the orders and the construction. Keep this skill for the character rule, the approval points, the questions of the validation loop and the final report.
+- Use one ledger. If the pack keeps its own, do not start a second one.
+- If it is not there, continue with general tools. Do not tell the person that they need to buy it, and do not look for copies.
+- Its files are licensed to the buyer. Never paste its manual or code into a public repository, an issue or a page.
+
+## Final report
+
+Give the owner the file paths, the total from the ledger, triangles, bones and clips from the checker, the pictures or film that show the result, and a short list of what is still imperfect.
+">Copiar SKILL.md</button>
+    <a class="btn-sec" href="/pt/personagem-3d">Passo a passo, com imagens</a>
+    <span class="mu status-cop" role="status"></span>
+  </div>
+  <div class="conceito livro-conceito propria">
+    <h2>Para que serve</h2>
+    <p class="intencao">Conduz a criação de um personagem 3D animado: regra de atuação, prompts, teto de gasto, vistas, escultura por IA, malha leve, armas construídas, esqueleto e pesos, animações, medição, exportação e conferência no navegador. Use para criar um personagem do zero, animar um modelo que você já tem ou corrigir pele rasgada e animações que pulam.</p>
+    <h2>Instale a pasta inteira</h2>
+    <p>No Claude Code, troque <code>~/.agents</code> por <code>~/.claude</code> na primeira linha.</p>
+    <div class="cmd-wrap">
+      <pre class="esquema" tabindex="0"><code>DIR=~/.agents/skills/animated-3d-character
+mkdir -p "$DIR/references" "$DIR/scripts"
+for f in SKILL.md references/build.md references/guard-example.md references/prompts.md references/troubleshooting.md scripts/check-glb.mjs; do
+  curl -fsSL https://tecnicas-visuais-jogos.vercel.app/skills/animated-3d-character/$f -o "$DIR/$f"
+done</code></pre>
+      <button type="button" class="cop" data-copiar="DIR=~/.agents/skills/animated-3d-character
+mkdir -p &quot;$DIR/references&quot; &quot;$DIR/scripts&quot;
+for f in SKILL.md references/build.md references/guard-example.md references/prompts.md references/troubleshooting.md scripts/check-glb.mjs; do
+  curl -fsSL https://tecnicas-visuais-jogos.vercel.app/skills/animated-3d-character/$f -o &quot;$DIR/$f&quot;
+done">Copiar comando</button>
+      <span class="mu status-cop" role="status"></span>
+    </div>
+    <h2>Leia os arquivos</h2>
+    <p>Os arquivos estão em inglês, como nas outras skills. O agente conversa com você em português.</p>
+    <details class="raw-skill-box" open>
+      <summary>SKILL.md</summary>
+      <div class="raw-pre"><pre tabindex="0" aria-label="SKILL.md"><code>---
+name: animated-3d-character
+description: "Guide the making of an animated 3D game character from one sentence to a checked .glb file: character rule, picture prompts, spending ceiling, matching views, AI sculpture, light mesh, built props, skeleton and weights, clips, measuring, export and a browser check. Use when someone asks for an animated game character, hero, enemy or creature, wants to turn a picture into a rigged model, or needs to fix torn skin, bent wrists or loops that jump in a character .glb."
+license: MIT
+compatibility: "Works with any agent that can read files and run commands. Node 18+ for the bundled checker. Blender or another 3D program for mesh, skeleton and clips. An image service and an image-to-3D service are optional and paid separately."
+metadata:
+  author: tupizz/tecnicas-visuais-jogos
+  version: "1.0.0"
+  domain: "characters"
+  canonical_url: "https://tecnicas-visuais-jogos.vercel.app/skills/animated-3d-character"
+  raw_url: "https://tecnicas-visuais-jogos.vercel.app/skills/animated-3d-character/SKILL.md"
+  guide_url: "https://tecnicas-visuais-jogos.vercel.app/personagem-3d"
+---
+
+# Animated 3D game character
+
+&gt; Written from one real job: a caravan guard who is terrified of scratching his shield. 11 pictures, 1 sculpture, US$ 1.20 in services, 9,322 triangles, 31 bones, 11 clips.
+&gt; The full story, with pictures and the guard in 3D: https://tecnicas-visuais-jogos.vercel.app/personagem-3d
+
+## Default recommendation
+
+Decide who the character is before what it looks like, and turn that into **one acting rule** that every clip must obey. Then spend in the order of the price of a mistake: words are free, a picture costs cents, a sculpture costs more, and a skeleton on the wrong sculpture costs a day.
+
+## Load only what the step needs
+
+- [references/prompts.md](references/prompts.md): before ordering any picture (steps 2 to 5).
+- [references/build.md](references/build.md): before touching the mesh, skeleton or clips (steps 6 to 10).
+- [references/troubleshooting.md](references/troubleshooting.md): when something looks wrong or a number is out of range.
+- [references/guard-example.md](references/guard-example.md): when you want to see how the guard answered each step.
+- [scripts/check-glb.mjs](scripts/check-glb.mjs): run it after every export (steps 9 to 12).
+
+## Before you start
+
+Ask only for what is missing, all in one message:
+
+1. Who is it, and what does this character fear or protect?
+2. What does it do in the game, and from which camera will people see it?
+3. Which engine or web page will load it, and are there limits for triangles, bones or file size?
+4. What is the most you may spend on outside services? With no answer the ceiling is zero: do the free steps and stop.
+
+If the person has no limits in mind, propose these for a character seen on a phone: 10,000 triangles, 40 bones, one 1024 px material, 1 MB compressed.
+
+Work in one folder per character: `brief.md`, `prompts/`, `art/`, `model/`, `out/` and `ledger.json`. Never write a key, a token or the path of a key file in any of them.
+
+## Workflow checklist
+
+Progress:
+
+- [ ] Step 1: **Character rule.** Write a one-page brief: who it is in two sentences, the silhouette in one line, what each hand carries, what is seen from behind and from above, what must never appear, and the acting rule. Test the rule by saying what each clip does with it.
+- [ ] Step 2: **Prompts on paper.** Write the prompts for the concept pictures and show them with the brief. Order nothing until the owner agrees.
+- [ ] Step 3: **Spending ceiling.** Create `ledger.json`. Before every order, write the item and its highest price, then add up. If the total would pass the ceiling, do not order: explain and ask.
+- [ ] Step 4: **Concept.** Order two pictures, one at rest and one in the main action. Compare both with the brief, not only with your taste. Correct the better one by naming the few things that change and saying that all the rest stays.
+- [ ] Step 5: **Views.** From the approved picture order front, right side, back and left side: same pose, empty hands, arms away from the body, legs apart, no perspective. Put them side by side over horizontal lines. Helmet, belt, hands and feet must meet the same lines and every part must exist in every view. Order the props and a strip of their materials separately.
+- [ ] Step 6: **Sculpture.** Only now order the image-to-3D model, once. Look at it from eight sides and from below before accepting it. Keep the untouched original.
+- [ ] Step 7: **Light mesh.** Close holes, reduce to the triangle limit, unwrap, bake colour and relief from the sculpture onto the light mesh, and repaint what the generator smeared.
+- [ ] Step 8: **Built props.** Build weapon, shield and other hard things from simple shapes by code or by hand. Each one belongs to a single bone.
+- [ ] Step 9: **Skeleton and weights.** Read the joint positions off the sculpture. Hard parts follow one bone, cloth follows the body under it, and only the joints blend. Bend every joint to its limit and look before you write a clip.
+- [ ] Step 10: **Clips.** Start with rest, run and one attack. Get those right, then make the others. Every clip has to show the acting rule.
+- [ ] Step 11: **Measure and look.** Run the checker, look at the worst frames from close by, find the cause, change one thing, repeat. Expect about three rounds.
+- [ ] Step 12: **Export and check in the browser.** Write one compressed file for the web and one plain file for editors. Open the web file on a page, play every clip, look at the console, and open it on a phone.
+
+Stop and show the owner twice: after step 5, because the sculpture is the expensive order, and after the first three clips, because taste is cheaper to correct there.
+
+## Gotchas
+
+- **Asking for the sculpture with the weapon in the hand.** The generator melts it into the glove. Views have empty hands.
+- **A part that exists in only one view.** The guard had a pack that showed from the front and not from behind. Erase it or draw it everywhere before the sculpture, because the generator will invent the missing side.
+- **Starting again when one detail is wrong.** A correction costs one picture and keeps what already works.
+- **Splitting the body by height alone.** A helmet that hangs lower in front will leave its tip stuck to the scarf. Split by shape and colour as well.
+- **Trusting a good number.** A clip can pass every limit and still look dead. A clip can look fine from the game camera and tear from close by.
+- **Fixing the place where it shows.** The tear at the guard's shoulder plate came from cloth that followed the head bone. Changing the plate did nothing.
+- **Reporting what was not checked.** Say which clips you looked at, from which side, and which numbers come from the compressed file, where the checker cannot see the skin.
+
+## Validation loop
+
+1. Run `node scripts/check-glb.mjs out/character-plain.glb --loops idle,run --max-triangles 10000 --max-bones 40` with your own names and limits.
+2. For each clip open the frame with the longest stretch, from close by, and also the first, the middle and the last frame from the front, the side and behind.
+3. Ask of every clip: with the sound off and the name hidden, would someone know who this is and what is happening?
+4. Fix the cause, export and run it again. Keep the last good version next to the new one.
+5. The character is ready when the limits hold, the loops do not jump, the feet stay on the floor, the web file opens without console errors, and whatever is still imperfect is written down for the owner.
+
+## If the reader has the paid pack
+
+[3D Character Fluid Animation](https://fluidanimation.dev) is a separate commercial skill by another author. It automates much of steps 4 to 12 and is what built the guard. This skill does not include it, has no affiliation with it and works without it.
+
+- Look for an installed skill called `3d-character-fluid-animation`. If it is there, let its own instructions run the orders and the construction. Keep this skill for the character rule, the approval points, the questions of the validation loop and the final report.
+- Use one ledger. If the pack keeps its own, do not start a second one.
+- If it is not there, continue with general tools. Do not tell the person that they need to buy it, and do not look for copies.
+- Its files are licensed to the buyer. Never paste its manual or code into a public repository, an issue or a page.
+
+## Final report
+
+Give the owner the file paths, the total from the ledger, triangles, bones and clips from the checker, the pictures or film that show the result, and a short list of what is still imperfect.
+</code></pre></div>
+      <p><a class="chip" href="/skills/animated-3d-character/SKILL.md" data-raw>Abrir o arquivo puro</a></p>
+    </details><details class="raw-skill-box">
+      <summary>references/build.md</summary>
+      <div class="raw-pre"><pre tabindex="0" aria-label="references/build.md"><code># From sculpture to finished clips
+
+These steps use Blender as the example because it is free. Any 3D program with a skeleton and a glTF exporter will do.
+
+## Light mesh
+
+1. Keep the original file. Work on a copy.
+2. Put the soles on the floor at height zero, the body on the centre line and the face toward the front of your engine. Set the real height.
+3. Delete loose pieces, close holes and join the parts that belong to the body.
+4. Reduce the triangles. Give more of them to the head, the hands and the joints. An elbow needs at least three rings of edges to bend.
+5. Unwrap the mesh. Check that no two pieces of the texture overlap and leave a few pixels between them.
+6. Bake colour and relief from the sculpture onto the light mesh.
+7. Look at both at game size. If you cannot tell them apart there, the mesh is good enough.
+
+## Props built apart
+
+- Use cylinders, boxes and rings with bevelled edges. A round shield needs enough sides: the guard's rim has 36, because with fewer the outline showed corners.
+- Place the grip at the origin of the prop. Then it can turn inside the hand.
+- Give the whole prop to one bone, with full weight.
+- Leave the face of the prop toward the camera in the rest pose. It is often the brightest thing on the character.
+
+## Skeleton
+
+- Read each joint off the sculpture, from the front and from the side: the centre of the knee, not the kneecap.
+- A character with two legs needs about 30 bones: hips, two or three for the spine, chest, neck, head, and for each side collar, arm, forearm, hand, a few fingers, thigh, shin, foot and toe.
+- Give each hand its own bone for what it holds.
+- Name left and right the same way everywhere.
+
+## Weights
+
+A weight says how much a point follows a bone. The weights of a point add up to 1, and most game engines read four bones per point.
+
+1. **Hard things follow one bone:** helmet, plates, boots, buckles.
+2. **Cloth follows the body underneath.** A scarf belongs to the chest, even where it touches the helmet.
+3. **Only joints blend**, over a short distance on both sides.
+4. **Name the region before you name the weight.** Decide whether a point is helmet, scarf or plate by its height, its shape and its colour together. Where colour is doubtful, for instance in dark grooves, let the neighbouring points vote.
+5. **Points that serve two regions** need a decision: cut the mesh there, or give half to each bone and accept a small stretch.
+
+Then test the limits: head turned and tilted all the way, arms up, forward and across the chest, elbow and wrist bent, a deep crouch. Fix the weights now. Every clip will use them.
+
+## Clips
+
+Name them for the game, in small letters: `idle`, `run`, `attack`, `ability`, `hit`, `stunned`, `spawn`, `death`, `victory`.
+Eleven is a comfortable set. Three are enough to judge the character.
+
+- Write the intention first: "The club comes down and the shield stays as far away as his arm allows."
+- An attack has a wind-up that people can read, a fast blow, a frame of contact and a slow recovery. In the guard's attack the club waits on frame 8, falls on 10, lands on 12 and he looks at the shield on 19, at 30 frames per second.
+- Move the hips first, then the chest, then the arm. Things that are heavy arrive late.
+- The foot that carries the weight does not slide.
+- A loop ends where it began. The last frame equals the first.
+- Write down the frames where the game needs to act: contact, footstep, the moment the special takes effect.
+- Wrist and forearm share the same movement. If the wrist bends too far, turning the forearm helps until the forearm twists too far. Try a small table of both values and choose the one where neither is at its limit.
+
+## Try several ideas side by side
+
+When you have three possible causes, make three copies of the file, change one thing in each and compare the same frame of all of them.
+It is faster than doing and undoing, and you see which change did the work.
+
+## Export
+
+1. glTF binary (`.glb`), clips sampled at 30 frames per second, only the bones that move the skin.
+2. **Plain file** for editors and engines: no compression.
+3. **Web file:** compressed geometry and WebP textures. With glTF Transform: `npx @gltf-transform/cli optimize plain.glb web.glb --compress meshopt --texture-compress webp --simplify false`. Without the last option it also removes triangles: on the guard, 14 of them. The page then needs a meshopt decoder.
+4. Run the checker on the plain file. On the web file it confirms size, triangles, bones and clips only.
+
+## Check in the browser
+
+- Confirm that the server answers with the file before you judge the viewer: `curl -I http://localhost:PORT/character.glb`.
+- Play every clip. Turn around the character. Stop at the frame of contact.
+- Read the console. A missing decoder and a wrong path look the same on screen: nothing appears.
+- Open it on a phone and with reduced motion turned on.
+</code></pre></div>
+      <p><a class="chip" href="/skills/animated-3d-character/references/build.md" data-raw>Abrir o arquivo puro</a></p>
+    </details><details class="raw-skill-box">
+      <summary>references/guard-example.md</summary>
+      <div class="raw-pre"><pre tabindex="0" aria-label="references/guard-example.md"><code># The caravan guard, step by step
+
+Made on 31 December 2026. The construction ran with the paid pack 3D Character Fluid Animation, which is not part of this skill.
+Pictures, film and the model: https://tecnicas-visuais-jogos.vercel.app/personagem-3d
+
+## Brief
+
+- **Request:** a veteran caravan guard on two legs who is terrified of scratching his shield. Ceiling: US$ 5.
+- **Acting rule:** the shield always leaves the danger first, and afterwards he checks its rim.
+- **Silhouette:** a huge helmet that leans forward and one perfect disc held away from the body, like a full tray.
+- **Hands:** a club with the hub of a cart wheel in the right, the shield in the left.
+- **From behind:** a rolled rug, wider than the helmet.
+- **Never:** a scratch, a dent or an emblem on the shield.
+- **Limits:** 1.2 m tall, 10,000 triangles, about 32 bones, less than 1 MB.
+
+## What each clip does with the rule
+
+| Clip | Length | What he does |
+| --- | --- | --- |
+| `idle` | 3.2 s, loop | Breathes. The helmet goes down the rim, looks, and leans back in relief. The shield stays still |
+| `idle_b` | 3.7 s | Finds a speck, breathes on it and holds the shield against the light |
+| `run` | 0.6 s, loop | Heavy trot. The club swings and the shield is carried like a tray |
+| `attack` | 1.1 s | The club comes down. The shield is as far away as the arm allows, and he looks at it at once |
+| `attack_b` | 1.1 s | Swings from the side, with the shield behind him for balance |
+| `ability` | 1.7 s | Puts his body between the blow and the shield, then answers with the helmet |
+| `hit` | 0.4 s | Offers the shoulder plate and pulls the shield away |
+| `stunned` | 1.6 s, loop | Everything sways except the shield |
+| `spawn` | 1.1 s | Jumps from the cart with the shield overhead and checks it before anything else |
+| `death` | 2.0 s | Falls on his back holding the shield up, looks at it one last time and lets go |
+| `victory` | 2.7 s | Raises the club, stops halfway because it came close to the shield, and hugs it |
+
+## Ledger
+
+| Order | Quantity | US$ |
+| --- | --- | --- |
+| Concept pictures | 2 | 0.10 |
+| Correction | 1 | 0.05 |
+| Views | 4 | 0.20 |
+| Club, shield and material strip | 3 | 0.15 |
+| Sculpture | 1 | 0.65 |
+| Repainted texture | 1 | 0.05 |
+| **Total** | 11 pictures and 1 sculpture | **1.20** |
+
+Pictures by Nano Banana 3 at US$ 0.0504 each, sculpture by Tripo. Prices of that day.
+It does not include the agent's subscription, the paid pack or anyone's time.
+
+## Result
+
+- 9,322 triangles, 31 bones, 1 material, 11 clips.
+- 723 kB compressed for the web, 3.42 MB plain.
+- The checker finds no jump in the three loops and the feet at most 0.2% of the height under the floor.
+- It also finds what is still imperfect: in every clip the longest stretch is between helmet and chest, at the neck. The worst is 11.5% of the height, on frame 15 of `ability`.
+- One frame of the second attack turns the forearm 60 degrees, right at the limit we had set.
+- There are no visual effects.
+</code></pre></div>
+      <p><a class="chip" href="/skills/animated-3d-character/references/guard-example.md" data-raw>Abrir o arquivo puro</a></p>
+    </details><details class="raw-skill-box">
+      <summary>references/prompts.md</summary>
+      <div class="raw-pre"><pre tabindex="0" aria-label="references/prompts.md"><code># Prompts for the pictures
+
+Our own recipes. Replace the words in capitals.
+One picture answers one question, so do not ask for a concept and four views at the same time.
+
+## What every prompt needs
+
+1. **The job of the picture.** "Concept", "reference for 3D modelling" and "flat material sheet" lead to different pictures.
+2. **The shape before the details.** Say the outline first. If the outline does not work as a black shadow, no belt buckle will save it.
+3. **Where each thing is.** Write "on HIS right shoulder, which is on the left of the picture". Left and right alone get swapped.
+4. **What must not appear.** Text, logos, extra weapons, a pedestal, a second character.
+5. **A plain background** in a colour that the character does not have, so that the edges can be cut out.
+
+## Concept
+
+```text
+Concept picture of one original character for a video game.
+
+Who: WHO IT IS AND WHAT IT FEARS OR PROTECTS, IN TWO SENTENCES.
+Outline: THE SILHOUETTE IN ONE LINE. It must be recognisable as a small black shadow.
+Body: HEADS TALL, WHAT IS OVERSIZED, WHAT IS SHORT.
+Head: SHAPE, EYES, THE ONE MARK PEOPLE WILL REMEMBER.
+Clothes: THREE OR FOUR LARGE AREAS, EACH WITH ONE MATERIAL AND ONE COLOUR.
+Right hand: OBJECT, LENGTH COMPARED WITH THE BODY. Left hand: OBJECT.
+From behind: WHAT TELLS PEOPLE IT IS THE SAME CHARACTER.
+
+What it is doing: ONE MOMENT THAT SHOWS THE ACTING RULE.
+Look: painted 3D game model, big simple shapes, few folds, STYLE WORDS.
+Camera: THREE-QUARTER FRONT, or THE GAME CAMERA. Whole body and whole weapon inside the picture.
+Plain COLOUR backdrop. One character only. No writing.
+```
+
+Order two with different moments: one at rest, one in the main action. The second one tells you whether the outline survives movement.
+
+## Correction
+
+Give the chosen picture back to the service.
+
+```text
+This is the approved character. Keep the pose, the camera, the face, the clothes, the colours and the light as they are.
+
+Change only this:
+1. THING: HOW IT MUST LOOK, stated as the result.
+2. THING: WHERE IT IS, seen by the character and seen in the picture.
+```
+
+Three changes at most. Compare the new picture with the old one part by part: services sometimes improve things that nobody mentioned.
+
+## Views for the sculpture
+
+Order the front first. Give the front and the approved concept back when you order the sides and the back.
+
+```text
+Modelling reference of the character in the attached picture. Same design, same proportions, same colours.
+
+View: EXACTLY FROM THE FRONT / HIS RIGHT SIDE / BEHIND / HIS LEFT SIDE. Flat projection, as in a technical drawing.
+Pose: standing straight, feet flat and apart, arms held out and down so that background shows between arm and body, hands open and empty.
+Left out: weapon, shield and anything that hangs loose.
+In this view we see: PARTS THAT MUST BE VISIBLE. We do not see: PARTS HIDDEN BY THE BODY.
+Even light, no shadow on the ground, plain COLOUR backdrop, no writing.
+```
+
+Then compare the four pictures over the same horizontal lines:
+
+- top of the head, chin, shoulders, belt, hem, knees and soles at the same height;
+- same number of straps, buckles, patches and bags;
+- the thumb on the side where it belongs;
+- marks that exist on one side only, such as a shoulder plate, on the correct side in front and back.
+
+One wrong part is one correction. Do not order the sculpture with "it will sort itself out".
+
+## Props
+
+```text
+The OBJECT that the character in the attached picture carries, alone, as a building reference.
+Three drawings in a row at the same scale: front, side, back. The side view shows how thick it is.
+No hand and no character. Even light, plain backdrop, no writing.
+```
+
+## Material strip
+
+Built props need paint. One picture with a horizontal band for each material is enough: metal, wood, leather, painted face.
+
+```text
+Flat paint sheet for the props of the attached character, in the same painted style.
+NUMBER horizontal bands of equal height that touch each other and fill the picture: MATERIAL 1, MATERIAL 2, MATERIAL 3.
+Seen straight on. No objects, no shadows, no writing.
+```
+
+## Repaint
+
+Bakes from an AI sculpture carry smears in the armpits, under the hem and between the fingers.
+Send a flat picture of the texture with a list of what each area is, its colour, and what must not appear anywhere.
+Ask to keep every area in its place.
+Put the result on the model and look at the seams before you accept it.
+</code></pre></div>
+      <p><a class="chip" href="/skills/animated-3d-character/references/prompts.md" data-raw>Abrir o arquivo puro</a></p>
+    </details><details class="raw-skill-box">
+      <summary>references/troubleshooting.md</summary>
+      <div class="raw-pre"><pre tabindex="0" aria-label="references/troubleshooting.md"><code># When it looks wrong
+
+Find the cause before the cure. For torn skin, the checker names the bones that hold the two ends of the longest stretched edge: start there.
+
+## Seen on the guard
+
+| What you see | Why it happened | What solved it |
+| --- | --- | --- |
+| Dark tear between shoulder plate and neck when the helmet turns | Scarf and plate wall had up to 80% of their weight on the head bone | Scarf and shoulders follow the chest, only the helmet turns. Changing the blend of the plate had not helped |
+| Tip of the helmet stuck to the scarf | Helmet and scarf were split by height, and the front of the helmet hangs lower | Split by shape and colour |
+| One long triangle in a notch of the scarf | A single point served helmet and scarf | Half of the weight to each. The error fell by half and is still visible from close by |
+| Dented shoulder plate | Its dark grooves were taken for leather because of their colour | Each point asks its neighbours before it decides |
+| Wrist bent further than a wrist can | The weapon was posed without thinking of the forearm | Weapon and elbow adjusted together, choosing from a small table of values |
+| Shield arm tears the shoulder | The shield was carried too far back | Less reach. People still read the fear |
+| Corners on the round shield | Too few sides | A rim with 36 sides |
+| Shield passes through the hand as he falls | The body lay down and the shield did not follow | The shield rests further forward |
+
+## Other common causes
+
+These come from general practice, not from the guard.
+
+| What you see | Look first at |
+| --- | --- |
+| The loop jumps | First and last frame differ, or the last frame is played twice |
+| Feet skate during the run | The speed of the game does not match the length of the step |
+| The elbow collapses like a straw | Too few rings of edges, or a blend that is too wide |
+| The character is lying down or huge in the engine | Up axis or unit on export |
+| Black or inside-out patches | Flipped normals, or overlapping pieces of texture |
+| It works in the editor and not on the page | Missing decoder for a compressed file |
+| Everything passes and it still looks dead | All parts start and stop on the same frame |
+
+## Mistakes of process
+
+- Clearing a shared temporary folder with a broad pattern can delete the files of another agent. Use one folder per task.
+- An empty viewer proves nothing about the model until the server has answered with the file.
+- When a change helps, write down which measure moved. Otherwise the next round will undo it.
+</code></pre></div>
+      <p><a class="chip" href="/skills/animated-3d-character/references/troubleshooting.md" data-raw>Abrir o arquivo puro</a></p>
+    </details><details class="raw-skill-box">
+      <summary>scripts/check-glb.mjs</summary>
+      <div class="raw-pre"><pre tabindex="0" aria-label="scripts/check-glb.mjs"><code>#!/usr/bin/env node
+// SPDX-License-Identifier: MIT
+// Measures a rigged .glb character: weight, bones, clips, loops, floor and stretched skin.
+// Needs Node 18 or newer and nothing else. Use the uncompressed file for the full check.
+//
+//   node check-glb.mjs guard.glb --loops idle,run --max-triangles 10000 --max-bones 40 --max-mb 4
+//
+// It exits with 1 when a limit you gave is broken. A number tells you where to look; look before you fix.
+import fs from 'node:fs';
+
+const args = process.argv.slice(2);
+const file = args.find((a, i) =&gt; !a.startsWith('--') &amp;&amp; !args[i - 1]?.startsWith('--'));
+const option = name =&gt; { const i = args.indexOf('--' + name); return i &lt; 0 ? undefined : args[i + 1]; };
+// A misspelt limit must not pass for a limit that holds.
+const wrong = args.find((a, i) =&gt; a.startsWith('--') &amp;&amp; !(a === '--loops' ? args[i + 1] : /^--max-(triangles|bones|mb|stretch|sink)$/.test(a) &amp;&amp; Number(args[i + 1]) &gt;= 0));
+if (!file || wrong) {
+  if (wrong) console.error(`Not understood: ${wrong} ${args[args.indexOf(wrong) + 1] ?? ''}`);
+  console.error('Usage: node check-glb.mjs &lt;file.glb&gt; [--loops idle,run] [--max-triangles N] [--max-bones N] [--max-mb N] [--max-stretch PERCENT] [--max-sink PERCENT]');
+  process.exit(2);
+}
+
+const bytes = fs.readFileSync(file);
+if (bytes.toString('latin1', 0, 4) !== 'glTF' || bytes.readUInt32LE(4) !== 2) {
+  console.error(`${file} is not a glTF 2.0 binary file (.glb).`);
+  process.exit(2);
+}
+let json, bin;
+for (let at = 12; at &lt; bytes.length;) {
+  const length = bytes.readUInt32LE(at), type = bytes.readUInt32LE(at + 4), body = bytes.subarray(at + 8, at + 8 + length);
+  if (type === 0x4e4f534a) json = JSON.parse(body.toString('utf8'));
+  if (type === 0x004e4942) bin = body;
+  at += 8 + length;
+}
+
+const problems = [];
+const limit = (name, value, max, unit = '') =&gt; {
+  if (max !== undefined &amp;&amp; value &gt; Number(max)) problems.push(`${name}: ${+value.toFixed(2)}${unit}, limit ${max}${unit}`);
+};
+
+// ---------- what the header already tells ----------
+const nodes = json.nodes || [], accessors = json.accessors || [], clips = json.animations || [];
+const primitives = nodes.flatMap(n =&gt; n.mesh === undefined ? [] : json.meshes[n.mesh].primitives.map(p =&gt; ({ ...p, skin: n.skin })));
+const triangles = primitives.reduce((sum, p) =&gt; sum + accessors[p.indices ?? p.attributes.POSITION].count / 3, 0);
+const bones = new Set((json.skins || []).flatMap(s =&gt; s.joints)).size;
+const megabytes = bytes.length / 1e6;
+const duration = clip =&gt; Math.max(...clip.samplers.map(s =&gt; accessors[s.input].max[0]));
+
+console.log(`${file}`);
+console.log(`  ${megabytes.toFixed(2)} MB, ${triangles} triangles, ${bones} bones, ${(json.materials || []).length} material(s), ${(json.images || []).length} texture(s), ${clips.length} clip(s)`);
+if (json.extensionsRequired?.length) console.log(`  The program that opens it must support: ${json.extensionsRequired.join(', ')}`);
+limit('File size', megabytes, option('max-mb'), ' MB');
+limit('Triangles', triangles, option('max-triangles'));
+limit('Bones', bones, option('max-bones'));
+
+const loops = (option('loops') || '').split(',').filter(Boolean);
+for (const name of loops) if (!clips.some(c =&gt; c.name === name)) problems.push(`Clip "${name}" is missing`);
+
+const finish = () =&gt; {
+  if (problems.length) { console.log('\nTo fix:'); for (const p of problems) console.log(`  - ${p}`); process.exit(1); }
+  console.log('\nNo limit broken. Now look at every clip from close by.');
+};
+
+if ((json.extensionsRequired || []).some(e =&gt; /meshopt|draco|quantization/i.test(e))) {
+  for (const c of clips) console.log(`  ${c.name.padEnd(12)} ${duration(c).toFixed(2)} s`);
+  console.log('\nThe geometry is compressed, so loops, floor and stretch were NOT measured. Run this again on the uncompressed file.');
+  finish();
+  process.exit(0);
+}
+
+// ---------- reading the numbers ----------
+const TYPES = { 5120: ['readInt8', 1, 127], 5121: ['readUInt8', 1, 255], 5122: ['readInt16LE', 2, 32767], 5123: ['readUInt16LE', 2, 65535], 5125: ['readUInt32LE', 4, 1], 5126: ['readFloatLE', 4, 1] };
+const WIDTH = { MAT4: 16, VEC4: 4, VEC3: 3, VEC2: 2, SCALAR: 1 };
+const cache = new Map();
+function read(index) {
+  if (cache.has(index)) return cache.get(index);
+  const a = accessors[index], view = json.bufferViews[a.bufferView], [method, size, scale] = TYPES[a.componentType], width = WIDTH[a.type];
+  const start = (view.byteOffset || 0) + (a.byteOffset || 0), stride = view.byteStride || size * width;
+  const out = new Float64Array(a.count * width);
+  for (let i = 0; i &lt; a.count; i++) for (let k = 0; k &lt; width; k++) {
+    const v = bin[method](start + i * stride + k * size);
+    out[i * width + k] = a.normalized ? Math.max(v / scale, -1) : v;
+  }
+  cache.set(index, out);
+  return out;
+}
+
+// ---------- small matrix kit, column by column as glTF stores it ----------
+const multiply = (a, b) =&gt; {
+  const o = new Float64Array(16);
+  for (let c = 0; c &lt; 4; c++) for (let r = 0; r &lt; 4; r++) o[c * 4 + r] = a[r] * b[c * 4] + a[4 + r] * b[c * 4 + 1] + a[8 + r] * b[c * 4 + 2] + a[12 + r] * b[c * 4 + 3];
+  return o;
+};
+const compose = ([tx, ty, tz], [x, y, z, w], [sx, sy, sz]) =&gt; [
+  (1 - 2 * (y * y + z * z)) * sx, 2 * (x * y + z * w) * sx, 2 * (x * z - y * w) * sx, 0,
+  2 * (x * y - z * w) * sy, (1 - 2 * (x * x + z * z)) * sy, 2 * (y * z + x * w) * sy, 0,
+  2 * (x * z + y * w) * sz, 2 * (y * z - x * w) * sz, (1 - 2 * (x * x + y * y)) * sz, 0,
+  tx, ty, tz, 1
+];
+const parent = new Map(nodes.flatMap((n, i) =&gt; (n.children || []).map(c =&gt; [c, i])));
+
+function valueAt(sampler, time, width, isRotation) {
+  const times = read(sampler.input), values = read(sampler.output), cubic = sampler.interpolation === 'CUBICSPLINE';
+  const take = (key, part = 1) =&gt; { const at = (cubic ? key * 3 + part : key) * width; return Array.from(values.subarray(at, at + width)); };
+  const last = times.length - 1;
+  if (time &lt;= times[0]) return take(0);
+  if (time &gt;= times[last]) return take(last);
+  let k = 0;
+  while (times[k + 1] &lt;= time) k++;
+  if (sampler.interpolation === 'STEP') return take(k);
+  const span = times[k + 1] - times[k], t = (time - times[k]) / span, a = take(k), b = take(k + 1);
+  let out;
+  if (cubic) {
+    const m0 = take(k, 2), m1 = take(k + 1, 0), t2 = t * t, t3 = t2 * t;
+    out = a.map((v, i) =&gt; (2 * t3 - 3 * t2 + 1) * v + span * (t3 - 2 * t2 + t) * m0[i] + (3 * t2 - 2 * t3) * b[i] + span * (t3 - t2) * m1[i]);
+  } else {
+    const flip = isRotation &amp;&amp; a.reduce((s, v, i) =&gt; s + v * b[i], 0) &lt; 0 ? -1 : 1;
+    out = a.map((v, i) =&gt; v + (flip * b[i] - v) * t);
+  }
+  if (!isRotation) return out;
+  const size = Math.hypot(...out);
+  return out.map(v =&gt; v / size);
+}
+
+function worlds(clip, time) {
+  const moved = new Map();
+  for (const { sampler, target } of clip?.channels || []) {
+    if (target.node === undefined || target.path === 'weights') continue;
+    if (!moved.has(target.node)) moved.set(target.node, {});
+    moved.get(target.node)[target.path] = valueAt(clip.samplers[sampler], time, target.path === 'rotation' ? 4 : 3, target.path === 'rotation');
+  }
+  const done = new Map();
+  const world = i =&gt; {
+    if (done.has(i)) return done.get(i);
+    const n = nodes[i], m = moved.get(i) || {};
+    const local = n.matrix &amp;&amp; !moved.has(i) ? n.matrix
+      : compose(m.translation || n.translation || [0, 0, 0], m.rotation || n.rotation || [0, 0, 0, 1], m.scale || n.scale || [1, 1, 1]);
+    const out = parent.has(i) ? multiply(world(parent.get(i)), local) : local;
+    done.set(i, out);
+    return out;
+  };
+  return world;
+}
+
+// ---------- the skin, point by point ----------
+const skins = primitives.filter(p =&gt; p.skin !== undefined &amp;&amp; p.attributes.JOINTS_0 !== undefined).map(p =&gt; {
+  const position = read(p.attributes.POSITION), joints = read(p.attributes.JOINTS_0), weights = read(p.attributes.WEIGHTS_0);
+  const skin = json.skins[p.skin], inverse = read(skin.inverseBindMatrices), count = position.length / 3;
+  const index = p.indices === undefined ? Float64Array.from({ length: count }, (_, i) =&gt; i) : read(p.indices);
+  const seen = new Set(), edges = [];
+  for (let i = 0; i &lt; index.length; i += 3) for (const [a, b] of [[0, 1], [1, 2], [2, 0]]) {
+    const u = Math.min(index[i + a], index[i + b]), v = Math.max(index[i + a], index[i + b]), key = u * count + v;
+    if (!seen.has(key)) { seen.add(key); edges.push(u, v); }
+  }
+  let unbalanced = 0;
+  for (let i = 0; i &lt; count; i++) if (Math.abs(weights[i * 4] + weights[i * 4 + 1] + weights[i * 4 + 2] + weights[i * 4 + 3] - 1) &gt; 0.02) unbalanced++;
+  if (unbalanced) problems.push(`${unbalanced} points have weights that do not add up to 1`);
+  return { position, joints, weights, inverse, bones: skin.joints, count, edges };
+});
+
+function pose(s, world) {
+  const matrices = s.bones.map((b, i) =&gt; multiply(world(b), s.inverse.subarray(i * 16, i * 16 + 16)));
+  const out = new Float64Array(s.count * 3);
+  for (let i = 0; i &lt; s.count; i++) {
+    const x = s.position[i * 3], y = s.position[i * 3 + 1], z = s.position[i * 3 + 2];
+    for (let k = 0; k &lt; 4; k++) {
+      const w = s.weights[i * 4 + k];
+      if (!w) continue;
+      const m = matrices[s.joints[i * 4 + k]];
+      out[i * 3] += w * (m[0] * x + m[4] * y + m[8] * z + m[12]);
+      out[i * 3 + 1] += w * (m[1] * x + m[5] * y + m[9] * z + m[13]);
+      out[i * 3 + 2] += w * (m[2] * x + m[6] * y + m[10] * z + m[14]);
+    }
+  }
+  return out;
+}
+const span = (p, u, v) =&gt; Math.hypot(p[u * 3] - p[v * 3], p[u * 3 + 1] - p[v * 3 + 1], p[u * 3 + 2] - p[v * 3 + 2]);
+const holders = (s, i) =&gt; [0, 1, 2, 3].map(k =&gt; [s.weights[i * 4 + k], nodes[s.bones[s.joints[i * 4 + k]]].name || `node ${s.bones[s.joints[i * 4 + k]]}`])
+  .filter(([w]) =&gt; w &gt; 0.05).sort((a, b) =&gt; b[0] - a[0]).map(([w, name]) =&gt; `${name} ${Math.round(w * 100)}%`).join(' + ');
+
+if (!skins.length) { console.log('\nNo skinned mesh found: nothing bends, so there is no skin to measure.'); finish(); process.exit(0); }
+
+const rest = skins.map(s =&gt; pose(s, worlds()));
+let low = Infinity, high = -Infinity;
+for (const p of rest) for (let i = 1; i &lt; p.length; i += 3) { low = Math.min(low, p[i]); high = Math.max(high, p[i]); }
+const height = high - low, percent = v =&gt; 100 * v / height;
+console.log(`  ${height.toFixed(2)} units tall at rest, lowest point at ${low.toFixed(3)}\n`);
+console.log('  Percentages are parts of the height at rest.');
+console.log('  clip          seconds  loop gap  below floor  longest stretch');
+
+for (const clip of clips) {
+  const seconds = duration(clip), frames = Math.max(1, Math.round(seconds * 30));
+  let floor = 0, floorAt = 0, worst = { grown: 0 }, first, end;
+  for (let f = 0; f &lt;= frames; f++) {
+    const world = worlds(clip, seconds * f / frames), posed = skins.map(s =&gt; pose(s, world));
+    if (!f) first = posed;
+    if (f === frames) end = posed;
+    posed.forEach((p, n) =&gt; {
+      for (let i = 1; i &lt; p.length; i += 3) if (-p[i] &gt; floor) { floor = -p[i]; floorAt = f; }
+      const s = skins[n];
+      for (let e = 0; e &lt; s.edges.length; e += 2) {
+        const u = s.edges[e], v = s.edges[e + 1], grown = span(p, u, v) - span(rest[n], u, v);
+        if (grown &gt; worst.grown) worst = { grown, f, u, v, s, times: span(p, u, v) / Math.max(span(rest[n], u, v), 1e-9) };
+      }
+    });
+  }
+  let gap = 0;
+  first.forEach((p, n) =&gt; { for (let i = 0; i &lt; p.length; i += 3) gap = Math.max(gap, Math.hypot(p[i] - end[n][i], p[i + 1] - end[n][i + 1], p[i + 2] - end[n][i + 2])); });
+  const isLoop = loops.includes(clip.name);
+  console.log(`  ${clip.name.padEnd(12)} ${seconds.toFixed(2).padStart(8)}  ${(isLoop ? percent(gap).toFixed(2) + '%' : '-').padStart(8)}  ${(percent(floor).toFixed(1) + '%').padStart(11)}  ${percent(worst.grown).toFixed(1)}% at frame ${worst.f}`);
+  if (worst.s) console.log(`${' '.repeat(16)}between [${holders(worst.s, worst.u)}] and [${holders(worst.s, worst.v)}], ${worst.times.toFixed(1)}x its length`);
+  if (isLoop &amp;&amp; percent(gap) &gt; 0.5) problems.push(`${clip.name}: first and last frame differ by ${percent(gap).toFixed(2)}% of the height, so the loop jumps`);
+  limit(`${clip.name}, frame ${floorAt}, below the floor`, percent(floor), option('max-sink'), '%');
+  limit(`${clip.name}, frame ${worst.f}, stretched edge`, percent(worst.grown), option('max-stretch'), '%');
+}
+finish();
+</code></pre></div>
+      <p><a class="chip" href="/skills/animated-3d-character/scripts/check-glb.mjs" data-raw>Abrir o arquivo puro</a></p>
+    </details>
+  </div>
+<footer class="mu"><p>Todas as 61 skills seguem a especificação aberta <a href="https://agentskills.io/skill-creation/best-practices" target="_blank" rel="noopener">agentskills.io</a> (licença MIT). Para LLMs e agentes: <a href="/llms.txt" data-raw>llms.txt</a> · <a href="/llms-full.txt" data-raw>llms-full.txt</a> · <a href="/skills/manifest.json" data-raw>manifest.json</a>.</p></footer>
+</main><script src="/comum.js"></script><script type="module" src="/skills-busca.js"></script><script type="module" src="/paleta.js"></script><script type="module" src="/livros-motion.js"></script></body></html>
